@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atorline · Production URL review by Kanishk Thakar</title><meta name="description" content="Independent review of the public URL metadata on Atorline’s junior backend job listing, with a local regression check."><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f1eb;color:#21231d;font:17px/1.65 Inter,Arial,sans-serif}main{max-width:860px;padding:32px 20px 65px;margin:auto}header{border-bottom:2px solid #222;padding-bottom:16px}h1{font-size:clamp(37px,7vw,72px);line-height:1.04;letter-spacing:-.06em;margin-bottom:22px}section{border-top:1px solid #888f7c;margin-top:28px;padding-top:8px}h2{font-size:26px;line-height:1.25}a{color:#354b1b}code{overflow-wrap:anywhere;background:#e6e8dc;padding:2px}label{display:block}select,output{display:block;margin:8px 0;padding:12px;font:inherit;color:inherit}output{background:#e1e9cf;border-left:4px solid #62743e;overflow-wrap:anywhere}small{color:#495142}
+</style></head><body><main><header>Atorline / Independent engineering notes / Kanishk Thakar</header><h1>A live role points to a placeholder host.</h1><p>The Junior Backend Developer page loads on <code>atorline.com</code>. Several fields describing the same page name <code>atorline.invalid</code>. The apply button still opens the published hiring address.</p>
+<section><h2>Reproduce from the public listing</h2><p>Open the role, view page source, and find <code>atorline.invalid</code>. The canonical link, Open Graph URL and structured job URL point to that hostname. The Open Graph and Twitter preview-image URLs also use it. The careers index repeats the placeholder in its social metadata.</p><p>A parser that follows the job URL gets a non-resolving destination. A preview service that fetches the image receives an unusable URL. Search engines can choose their own canonical URL; this check does not measure ranking or index coverage.</p><a href="https://atorline.com/careers/junior-backend-developer/">Role page</a> · <a href="https://atorline.com/careers/">Careers index</a></section>
+<section><h2>Test the contract before deployment</h2><p>This example checks three URL fields against the production hostname. Change the local fixture to compare the observed markup with a corrected version.</p><label for="fixture">Metadata fixture</label><select id="fixture"><option value="atorline.invalid">Observed host</option><option value="atorline.com">Production host</option></select><output id="result" aria-live="polite"></output></section>
+<section><h2>Where I would put the fix</h2><p>Set the public site origin in the production build and generate the page metadata and structured records from it. In CI, parse the rendered role page and assert the expected origin separately for each public URL. Keep a separate request check for the preview image, since a valid hostname cannot establish that the asset exists.</p><small>Public HTML reviewed December 10, 2026. The fixture runs locally and makes no network requests.</small></section></main>
+<script>
+const rolePath = "/careers/junior-backend-developer/";
+const selector = document.querySelector("#fixture");
+function validateFixture() {
+  const base = "https://" + selector.value;
+  const fields = {canonical:base + rolePath, jobUrl:base + rolePath, image:base + "/og-default.svg"};
+  const mismatches = Object.entries(fields).filter(([,url]) => new URL(url).hostname !== "atorline.com").map(([name]) => name);
+  document.querySelector("#result").textContent = mismatches.length ? "Host mismatch in " + mismatches.join(", ") + "." : "All three fields use the expected production host.";
+}
+selector.addEventListener("change", validateFixture);
+validateFixture();
+</script></body></html>
