@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>AgentBus work sample | Show incomplete spend clearly</title>
+<style>
+body{margin:0;background:#f4f5f8;color:#202839;font:1.05rem/1.65 system-ui}main{width:min(47rem,100% - 2rem);margin:3rem auto}h1{font-size:clamp(2.35rem,7vw,4.35rem);line-height:1.06;letter-spacing:-.045em}section{margin:2rem 0}.card{background:white;border:1px solid #c1cae1;border-radius:14px;padding:1.3rem}label{display:block}select{margin-top:.35rem;max-width:100%;font:inherit;padding:.3rem}dl{display:grid;grid-template-columns:auto 1fr;column-gap:1.3rem}dt{font-weight:650}dd{margin:0}a{color:#385495}output{font-weight:650}
+</style>
+</head>
+<body><main>
+<header><p>Independent work sample · Kanishk Thakar</p><h1>Show when a spend total is incomplete.</h1><p>A synthetic dashboard prototype for AgentBus per-agent cost totals.</p></header>
+<section class="card"><h2>Change the cost record</h2><label for="example">Synthetic agent record</label>
+<select id="example"><option value="complete">All calls priced</option><option value="partial">One call unpriced</option><option value="none">No usable cost data</option></select>
+<dl><dt>Model calls</dt><dd id="calls"></dd><dt>Spend</dt><dd id="spend"></dd></dl>
+<output id="status" aria-live="polite"></output></section>
+<section><h2>Start after the API work lands</h2>
+<p>The upstream API proposal includes a value indicating whether the available cost data is complete. The Cockpit display was left out of that proposal. Use the API result directly and avoid deriving a complete total from the number of calls.</p>
+<ul><li>With all calls priced, show the total.</li><li>With a known subtotal and an unpriced call, label the amount as partial.</li><li>With no usable cost data, say it is unavailable. Keep the call count visible.</li></ul>
+<p>Verify the final API contract before mapping a no-data state. This sample uses fictional inputs and does not connect to AgentBus.</p>
+<p><a href="https://github.com/StaysUp/agentbus/issues/377">Per-agent spend issue</a> · <a href="https://github.com/StaysUp/agentbus/pull/378">API pull request</a></p></section>
+</main>
+<script>
+const records = {
+ complete: {calls: 6, spend: '$1.42', status: 'Complete total'},
+ partial: {calls: 6, spend: '$1.42', status: 'Known subtotal. At least one call is unpriced.'},
+ none: {calls: 6, spend: 'Unavailable', status: 'The call count is available. The cost is unknown.'}
+};
+const example = document.querySelector('#example');
+function render() {
+ const current = records[example.value];
+ document.querySelector('#calls').textContent = current.calls;
+ document.querySelector('#spend').textContent = current.spend;
+ document.querySelector('#status').textContent = current.status;
+}
+example.addEventListener('change', render);
+render();
+</script>
+</body></html>
