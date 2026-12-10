@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SigNoz | Pages that declare the wrong URL for themselves</title>
+<meta name="description" content="Independent work sample by Kanishk Thakar: the signoz.io homepage and 25 FAQ pages publish canonical or og:url values that point somewhere else, with a fix, a CI check and a working checker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+:root{--bg:#0a0c10;--l2:#121317;--l3:#16181d;--line:#23262e;--line2:#2c303a;--fg:#eceef2;--fg2:#adb4c2;--fg3:#8f96a5;--robin:#4e74f8;--robin-h:#7190f9;--robin-soft:#101d49;--cherry:#ea6d71;--cherry-soft:#320f10;--forest:#50e7a7;--forest-soft:#0f5a3a;--amber:#ffcc56;--amber-soft:#423109;--r:6px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:60rem;margin:auto;padding-inline:clamp(1rem,4vw,2rem)}
+.notice{border-bottom:1px solid var(--line);background:var(--l2);position:sticky;top:0;z-index:5}
+.notice .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1rem;padding-block:.6rem;font-size:.82rem;color:var(--fg2)}
+.notice b{color:var(--fg);font-weight:600}
+main{padding-block:2.5rem 3rem}
+.byline{font-size:.85rem;color:var(--fg3);margin:0}
+.tag{display:inline-block;border:1px solid var(--line2);color:var(--fg2);font-size:.75rem;font-weight:500;padding:.15rem .55rem;border-radius:99px;margin-top:.9rem}
+h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.1;letter-spacing:-.03em;font-weight:600;margin:.7rem 0 1rem;max-width:24ch;text-wrap:balance}
+h1 em{font-style:normal;color:var(--robin-h)}
+h2{font-size:clamp(1.3rem,3vw,1.7rem);letter-spacing:-.02em;font-weight:600;margin:3rem 0 .6rem}
+h3{font-size:1.02rem;font-weight:600;margin:1.4rem 0 .4rem}
+p{max-width:68ch;color:var(--fg2)}p strong{color:var(--fg)}
+.lede{font-size:1.08rem;color:var(--fg)}
+a{color:var(--robin-h);text-underline-offset:3px;overflow-wrap:anywhere}
+.card{border:1px solid var(--line);border-radius:10px;padding:1.1rem;background:var(--l2)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.8rem;margin:1.4rem 0}
+.stat .n{font-size:1.75rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--fg)}
+.stat .l{font-size:.85rem;color:var(--fg2)}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:34rem}
+th,td{text-align:left;padding:.5rem .65rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--fg3);font-weight:600;background:var(--l3)}
+td{color:var(--fg2)}td code{color:var(--fg)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+pre{background:var(--l3);border:1px solid var(--line);border-radius:var(--r);padding:.9rem;overflow:auto;font-size:.8rem;line-height:1.55;color:var(--fg)}
+code{font-family:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+.pill{display:inline-block;font-size:.72rem;font-weight:600;padding:.08rem .45rem;border-radius:4px;white-space:nowrap}
+.bad{background:var(--cherry-soft);color:var(--cherry)}.ok{background:var(--forest-soft);color:var(--forest)}.warn{background:var(--amber-soft);color:var(--amber)}
+.btns{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+button{font:500 .88rem/1 Inter,ui-sans-serif,system-ui,sans-serif;border-radius:var(--r);padding:.6rem .9rem;cursor:pointer;border:1px solid var(--line2);background:var(--l3);color:var(--fg)}
+button:hover{border-color:var(--fg3)}
+button.primary{background:var(--robin);border-color:var(--robin);color:#fff}
+button.primary:hover{background:var(--robin-h)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--robin-h);outline-offset:2px}
+label{display:block;font-size:.82rem;font-weight:500;color:var(--fg2);margin:.8rem 0 .3rem}
+input,textarea{width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--line2);border-radius:var(--r);padding:.6rem .7rem;font:13px/1.5 "SF Mono",ui-monospace,Menlo,monospace}
+textarea{min-height:9.5rem;resize:vertical}
+.out{margin-top:1rem}
+.verdict{font-weight:600;color:var(--fg);margin:.2rem 0 .6rem}
+details{border:1px solid var(--line);border-radius:10px;background:var(--l2);margin:1rem 0}
+summary{cursor:pointer;padding:.9rem 1.1rem;font-weight:600;color:var(--fg)}
+details>.inner{padding:0 1.1rem 1.1rem}
+ul{padding-left:1.2rem;color:var(--fg2)}li{margin:.25rem 0}li strong{color:var(--fg)}
+footer{border-top:1px solid var(--line);color:var(--fg3);font-size:.85rem}
+footer .wrap{padding-block:1.4rem}
+.muted{color:var(--fg3);font-size:.85rem}
+@media (max-width:600px){h2{margin-top:2.4rem}.card{padding:.9rem}}
+</style>
+</head>
+<body>
+<div class="notice"><div class="wrap"><span><b>Independent engineering work sample</b> · not affiliated with SigNoz</span><span>Passive checks only · 10 Dec 2026</span></div></div>
+<main class="wrap">
+<p class="byline">Kanishk Thakar · 10 December 2026 · for Exceptional Engineer (India, remote)</p>
+<span class="tag">Observation · URL metadata on signoz.io</span>
+<h1>26 signoz.io pages tell crawlers <em>the wrong URL</em> for themselves</h1>
+<p class="lede">The homepage declares its canonical URL as <code>https://signoz.io/index/</code>, and 25 of the 25 FAQ articles under <code>/faqs/</code> publish an <code>og:url</code> with the <code>/faqs/</code> segment missing. 17 of those 25 og:url values return 404.</p>
+
+<div class="stats">
+<div class="card stat"><div class="n">1,637</div><div class="l">sitemap URLs fetched (6 child sitemaps), all 200</div></div>
+<div class="card stat"><div class="n">1 / 1,637</div><div class="l">canonical differs from the page URL (the homepage)</div></div>
+<div class="card stat"><div class="n">25 / 25</div><div class="l">FAQ articles with og:url missing <code>/faqs/</code></div></div>
+<div class="card stat"><div class="n">17 / 25</div><div class="l">of those og:url values return 404 (8 return 308 back)</div></div>
+</div>
+
+<h2>Evidence</h2>
+<p>Checked on 10 December 2026 with plain HTTP GETs (no JavaScript), from <a href="https://signoz.io/sitemap.xml">signoz.io/sitemap.xml</a> and its six child sitemaps. Anyone can repeat each row with <code>curl</code>.</p>
+<div class="tbl"><table>
+<thead><tr><th>Page (in sitemap)</th><th>Tag</th><th>Expected</th><th>Observed</th><th>Status of observed</th></tr></thead>
+<tbody>
+<tr><td><a href="https://signoz.io/">signoz.io/</a></td><td><code>rel=canonical</code></td><td><code>https://signoz.io/</code></td><td><code>https://signoz.io/index/</code></td><td><span class="pill warn">200, a duplicate</span></td></tr>
+<tr><td><a href="https://signoz.io/">signoz.io/</a></td><td><code>og:url</code></td><td><code>https://signoz.io/</code></td><td><code>https://signoz.io/index/</code></td><td><span class="pill warn">200, a duplicate</span></td></tr>
+<tr><td><a href="https://signoz.io/faqs/search-kubernetes-logs-after-restart/">/faqs/search-kubernetes-logs-after-restart/</a></td><td><code>og:url</code></td><td><code>…/faqs/search-kubernetes-logs-after-restart/</code></td><td><code>…/search-kubernetes-logs-after-restart/</code></td><td><span class="pill bad">404</span></td></tr>
+<tr><td><a href="https://signoz.io/faqs/who-uses-signoz-in-production/">/faqs/who-uses-signoz-in-production/</a></td><td><code>og:url</code></td><td><code>…/faqs/who-uses-signoz-in-production/</code></td><td><code>…/who-uses-signoz-in-production/</code></td><td><span class="pill warn">308 to /faqs/…</span></td></tr>
+</tbody></table></div>
+<p class="muted">The rest of each page is consistent: on the FAQ pages, <code>rel=canonical</code> and the JSON-LD <code>url</code> both include <code>/faqs/</code>. On the homepage, the JSON-LD <code>url</code> and the sitemap say <code>https://signoz.io/</code>, while <code>/index/</code> also serves the homepage with a canonical that points to itself.</p>
+
+<h3>Why it matters</h3>
+<ul>
+<li><strong>Search:</strong> the homepage asks search engines to index <code>/index/</code> instead of <code>/</code>. That sends mixed signals, because the sitemap and JSON-LD both name <code>/</code>.</li>
+<li><strong>Sharing:</strong> link-preview crawlers (LinkedIn, Facebook, Slack and others) use <code>og:url</code> as the URL of the shared object. Sharing one of the 17 FAQ articles sends them to a 404, so the post can show a broken or empty preview. These are the long-tail answer pages a launch or community thread links to.</li>
+<li><strong>Analytics:</strong> shares and referrals get split between <code>/</code> and <code>/index/</code>, and between two forms of each FAQ URL.</li>
+</ul>
+
+<h2>The fix</h2>
+<p>The site is built with Next.js (the response header says <code>x-powered-by: Next.js</code>). The source isn't public, so this is the pattern rather than a patch. Build every self-referencing URL from the route's full path in one helper. Map the <code>index</code> slug to <code>/</code>, and never build a URL from the slug alone.</p>
+<pre><code>// lib/page-url.ts
+export const SITE = "https://signoz.io";
+
+/** Single source of truth for canonical, og:url, JSON-LD url and sitemap &lt;loc&gt;. */
+export function pageUrl(segments: string[]): string {
+  const clean = segments.filter(Boolean).filter((s, i, a) =&gt; !(s === "index" &amp;&amp; i === a.length - 1));
+  return clean.length ? `${SITE}/${clean.join("/")}/` : `${SITE}/`;
+}
+
+// app/faqs/[slug]/page.tsx
+export async function generateMetadata({ params }: { params: Promise&lt;{ slug: string }&gt; }) {
+  const { slug } = await params;
+  const url = pageUrl(["faqs", slug]);              // was effectively pageUrl([slug])
+  return { alternates: { canonical: url }, openGraph: { url } };
+}
+
+// app/page.tsx (home)
+export const metadata = { alternates: { canonical: pageUrl([]) }, openGraph: { url: pageUrl([]) } };</code></pre>
+<p>Add a 308 from <code>/index/</code> to <code>/</code> so the duplicate stops serving. Then add a check to CI, so the next section that builds a URL from its slug fails the build before it ships:</p>
+<pre><code># scripts/check_self_urls.py  (stdlib only; run against a preview deploy)
+import re, sys, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+
+BASE = sys.argv[1].rstrip("/")            # e.g. https://preview.example.vercel.app
+get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "url-check"}), timeout=30).read().decode()
+def locs(xml): return re.findall(r"&lt;loc&gt;([^&lt;]+)&lt;/loc&gt;", xml)
+
+def check(loc):
+    path = loc.replace("https://signoz.io", "")
+    html = get(BASE + path)
+    found = {
+        "canonical": re.search(r'&lt;link rel="canonical" href="([^"]+)"', html),
+        "og:url": re.search(r'&lt;meta property="og:url" content="([^"]+)"', html),
+    }
+    return [(loc, k, m.group(1)) for k, m in found.items() if m and m.group(1).rstrip("/") != loc.rstrip("/")]
+
+urls = [u for sm in locs(get(BASE + "/sitemap.xml")) for u in locs(get(BASE + sm.replace("https://signoz.io", "")))]
+with ThreadPoolExecutor(4) as ex:
+    bad = [row for rows in ex.map(check, urls) for row in rows]
+for loc, tag, val in bad: print(f"{tag:10} {loc}  -&gt;  {val}")
+sys.exit(1 if bad else 0)</code></pre>
+
+<h2>Try it: URL identity checker</h2>
+<p>Paste a page URL and its <code>&lt;head&gt;</code> HTML. The checker pulls out every URL the page declares for itself and compares each one with the page URL. The buttons load the markup captured from signoz.io on 10 December, and the same markup after the fix. Everything runs in this page, and nothing is sent anywhere.</p>
+<div class="card">
+<div class="btns" role="group" aria-label="Load a sample">
+<button type="button" data-s="home">Homepage (captured)</button>
+<button type="button" data-s="faq">FAQ article (captured)</button>
+<button type="button" data-s="fixed">FAQ article (after fix)</button>
+</div>
+<label for="u">Page URL</label>
+<input id="u" type="url" spellcheck="false" autocomplete="off">
+<label for="h">HTML (head is enough)</label>
+<textarea id="h" spellcheck="false"></textarea>
+<div class="btns"><button type="button" class="primary" id="run">Check declared URLs</button></div>
+<div class="out" id="out" aria-live="polite"></div>
+</div>
+
+<h3>Fix test bench: the helper against all 26 affected routes</h3>
+<p>This runs the <code>pageUrl()</code> logic above (ported to JavaScript) on the homepage and all 25 FAQ slugs. It shows the URL the page publishes today, the HTTP status of that URL as observed on 10 December, and the URL the helper returns.</p>
+<div class="btns"><button type="button" class="primary" id="bench">Run test bench</button></div>
+<div id="benchout" aria-live="polite"></div>
+
+<h2>The docs journey I started from</h2>
+<p>I began with the <a href="https://signoz.io/docs/instrumentation/python/fastapi-native-opentelemetry/">FastAPI native OpenTelemetry guide</a> and ran it as a new user would. I used a fresh Python 3.15 virtualenv, <code>pip install "fastapi[standard]"</code> (which resolved to FastAPI 0.166.0 and OpenTelemetry SDK 1.46.1), and a local OTLP/HTTP receiver standing in for SigNoz Cloud. <strong>It works as written.</strong> Every claim I could check locally held:</p>
+<div class="tbl"><table>
+<thead><tr><th>Claim in the guide</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>With <code>FASTAPI_OTEL_AUTO_CONFIGURE=true</code>, traces, metrics and logs go to the OTLP endpoint, with the ingestion-key header</td><td><span class="pill ok">held</span> /v1/traces, /v1/metrics, /v1/logs received</td></tr>
+<tr><td><code>GET /otel-check/abc</code> returns 422 and logs <code>Request validation failed</code></td><td><span class="pill ok">held</span></td></tr>
+<tr><td>Child spans <code>fastapi.dependencies</code> and <code>fastapi.endpoint</code>, plus metrics <code>http.server.request.duration</code> and <code>http.server.active_requests</code></td><td><span class="pill ok">held</span></td></tr>
+<tr><td>Without the variable, FastAPI sends nothing and prints no warning</td><td><span class="pill ok">held</span> 0 requests received</td></tr>
+<tr><td><code>OTEL_EXPORTER_OTLP_PROTOCOL=grpc</code> leads to "automatic telemetry configuration failed"</td><td><span class="pill ok">held</span> exact message printed</td></tr>
+<tr><td>Using <code>opentelemetry-instrument</code> together with the variable duplicates data</td><td><span class="pill ok">held</span> each span exported twice</td></tr>
+<tr><td><code>OTEL_PYTHON_DISABLED_INSTRUMENTATIONS=fastapi</code> routes native telemetry through opentelemetry-instrument</td><td><span class="pill ok">held</span> native spans and logs, one copy</td></tr>
+</tbody></table></div>
+<p class="muted">One drift note: the guide lists "Python 3.10 or newer", and that still works. FastAPI 0.163.0 and later declare <code>requires-python &gt;=3.11</code>, so on 3.10 pip will resolve to 0.162.0 or earlier. The general <a href="https://signoz.io/docs/instrumentation/opentelemetry-python/">Python guide</a> says "Python 3.9+" and "Tested with … SDK v1.27.0". The current <code>opentelemetry-sdk</code> (1.46.1) and <code>opentelemetry-distro</code> (0.67b1) need Python 3.10 or newer.</p>
+
+<details>
+<summary>Full audit (denominators, 10 Dec 2026)</summary>
+<div class="inner">
+<h3>Routing and SEO: 1,637 of 1,637 sitemap URLs</h3>
+<ul>
+<li><strong>Status:</strong> 1,637 returned 200. 3 sitemap URLs reach that 200 through a 308 redirect, and each target is also listed in the sitemap: <code>/docs/audit-logs/query-api/</code>, <code>/docs/integrations/opentelemetry-hasura/</code> and <code>/blog/alien-intelligence-ai-sre-workflow-signoz/</code>. That listing is the source of the 3 duplicate-title groups (6 pages) found below.</li>
+<li><strong>Canonical:</strong> 1,637 present. 1 differs from the page URL (the homepage, above).</li>
+<li><strong>og:url:</strong> 27 missing. 29 differ from the page URL: the homepage, 25 FAQ articles and the 3 redirected URLs.</li>
+<li><strong>og:image:</strong> 1,027 pages have none, including 995 of 996 docs pages. The docs pages declare <code>twitter:card=summary_large_image</code>, so a shared docs link gets a large card with no image.</li>
+<li><strong>Titles:</strong> 0 empty, 5 under 15 characters, 654 over 60 characters. <strong>Descriptions:</strong> 0 missing, 37 under 50 characters, 310 over 160. Duplicate descriptions: 5 groups across 12 pages.</li>
+<li><strong>h1:</strong> 1,625 pages have exactly one. 10 have none (6 under <code>/product-comparison/</code>, 2 event pages, <code>/enterprise/</code>, <code>/pricing/metrics-cost-estimation/</code>). <code>/teams/</code> has 2 and <code>/comparisons/logstash-alternatives/</code> has 3.</li>
+<li><strong>JSON-LD:</strong> present on 1,576 pages, and 0 blocks failed to parse. <strong>hreflang:</strong> none (the site is English only, <code>lang="en-us"</code> on all 1,637). <strong>robots meta:</strong> <code>index, follow</code> on all 1,637.</li>
+<li><strong>robots.txt:</strong> allows everything except <code>/resource-center</code> and references the sitemap index. <strong>Made-up path:</strong> returns a real 404 with <code>noindex</code>. The 404 page also carries a second <code>robots</code> tag saying <code>index, follow</code>, which conflicts with the first.</li>
+</ul>
+<h3>Links: 361 links on 5 key pages</h3>
+<p>Home (60), pricing (51), FastAPI guide (71), Python guide (115) and docs introduction (64). Every in-page anchor was checked against an element id. 0 broken. <code>/slack/</code> returns 308 to the Slack invite, which answers 403 to non-browser clients, so it needs a browser check. One external link, <code>bugs.python.org/issue6721</code>, returned 503 once and 200 on retry. The careers link goes to the Ashby board (15 openings, read through the public posting API).</p>
+<h3>Accessibility basics: 4 key pages</h3>
+<ul>
+<li><code>lang</code> is set on all 1,637 sitemap pages. Images without <code>alt</code>: 0 of 60 across home, pricing and the two Python guides (15 on home use <code>alt=""</code> as decoration).</li>
+<li>Pricing: 12 form controls (<code>select</code> overlays with <code>opacity-0</code>) have no label, <code>aria-label</code> or <code>title</code> in the server HTML, and the page skips heading levels 3 times (h1→h4, h3→h5, h2→h4). The docs pages had no skipped levels.</li>
+<li>Contrast spot checks on the dark theme: body text <code>#eceef2</code> on <code>#0a0c10</code> is about 16.8:1, and secondary text <code>#adb4c2</code> is about 9.4:1. Both pass WCAG AA.</li>
+<li>On <code>/about-us/</code>, the link text "ankit at signoz dot io" points to <code>mailto:pranay@…</code>, so its text and target don't match.</li>
+</ul>
+<h3>Performance basics (server HTML)</h3>
+<ul>
+<li>HTML weight: home 378 KB, pricing 880 KB, FastAPI guide 411 KB, Python guide 748 KB. The median across all 1,637 sitemap pages is 306 KB. Much of this is the inlined React Server Components payload.</li>
+<li>Requests named in the HTML: home has 5 stylesheets and 24 script tags. The docs guides have 8 stylesheets and 34 script tags. Each page has 1 script in <code>&lt;head&gt;</code> without <code>async</code> or <code>defer</code>, and the stylesheets are render-blocking, as usual for Next.js.</li>
+</ul>
+<h3>Passive security hygiene (response headers only)</h3>
+<ul>
+<li>HTTP and <code>www</code> both 308 to <code>https://signoz.io/</code>. HSTS is set (<code>max-age=31536000; includeSubDomains</code>), along with <code>X-Content-Type-Options: nosniff</code>, <code>Referrer-Policy: strict-origin-when-cross-origin</code>, a <code>Permissions-Policy</code> and a CSP.</li>
+<li><code>X-Frame-Options: DENY</code> is sent alongside a CSP <code>frame-ancestors</code> that allows signoz.io and the SigNoz Cloud domains. Modern browsers apply <code>frame-ancestors</code>, so the two headers say different things, and it may be worth checking which one is intended.</li>
+<li><code>/.well-known/security.txt</code>: 404. No source-map references were found in the HTML of the 4 pages checked.</li>
+</ul>
+<h3>Functional test</h3>
+<p>The FastAPI guide's code blocks were run as described above: 7 of 7 checkable claims held.</p>
+</div>
+</details>
+
+<h2>Why I fit</h2>
+<p>I build Python services and the checks around them. At Taiuo Tech I build FastAPI backends for US clients' skin-analysis workflows, with photo-quality gates and structured response validation, so bad input is caught before it reaches the model. In NyayaLens I built OCR pipelines with PaddleOCR, OpenCV and FastAPI. For the NMIMS exam timetable generator, I paired a CP-SAT solver with an independent validator that re-checks every output. This page uses the same approach: I ran the quickstart as a user, then checked every URL the site declares against every URL it serves. I'm studying for a B.Tech in Data Science at NMIMS in Mumbai. I can start now and overlap with US hours.</p>
+</main>
+<footer><div class="wrap">Independent work sample prepared by Kanishk Thakar. SigNoz did not commission or review it. Observations are from public pages fetched on 10 December 2026 and may have changed since.</div></footer>
+<script>
+(function(){
+var SITE="https://signoz.io";
+var S={
+home:{u:"https://signoz.io/",h:'<head>\n<title>SigNoz | The Open Source Datadog Alternative</title>\n<link rel="canonical" href="https://signoz.io/index/"/>\n<meta property="og:url" content="https://signoz.io/index/"/>\n<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"SigNoz","url":"https://signoz.io/"}<\/script>\n</head>'},
+faq:{u:"https://signoz.io/faqs/search-kubernetes-logs-after-restart/",h:'<head>\n<link rel="canonical" href="https://signoz.io/faqs/search-kubernetes-logs-after-restart/"/>\n<meta property="og:url" content="https://signoz.io/search-kubernetes-logs-after-restart/"/>\n<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","url":"https://signoz.io/faqs/search-kubernetes-logs-after-restart"}<\/script>\n</head>'},
+fixed:{u:"https://signoz.io/faqs/search-kubernetes-logs-after-restart/",h:'<head>\n<link rel="canonical" href="https://signoz.io/faqs/search-kubernetes-logs-after-restart/"/>\n<meta property="og:url" content="https://signoz.io/faqs/search-kubernetes-logs-after-restart/"/>\n<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","url":"https://signoz.io/faqs/search-kubernetes-logs-after-restart/"}<\/script>\n</head>'}
+};
+var FAQ=[["search-kubernetes-logs-after-restart",404],["follow-failed-requests-across-logs-and-traces",404],["alert-on-new-exception-types",404],["collect-existing-application-log-files",404],["log-management-platforms-cost-comparison",404],["control-log-management-costs-signoz-cloud",404],["diagnose-crashing-pods-with-logs-and-metrics",404],["claude-code-production-logs-debugging",404],["managed-logging-for-small-engineering-teams",404],["measure-error-rates-from-logs",404],["log-management-data-residency",404],["signoz-deployment-operations-and-recovery",404],["investigate-logs-in-plain-english",404],["investigate-incidents-across-application-and-cloud-logs",404],["move-logs-off-datadog-keep-monitoring",404],["find-failed-requests-with-user-ids-and-json",404],["reduce-log-costs-without-losing-incident-evidence",404],["can-signoz-handle-large-scale-production-environments-effectively",308],["how-signozs-integration-with-opentelemetry-simplifies-instrumentation",308],["who-uses-signoz-in-production",308],["how-signoz-ensures-data-security-and-privacy",308],["how-signozs-advanced-filtering-and-aggregation-capabilities-improve-root-cause-analysis",308],["can-i-integrate-signoz-with-other-tools",308],["are-there-any-hidden-costs-associated-with-using-signoz",308],["how-signozs-columnar-datastore-enhances-query-performance",308]];
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function norm(u){try{var x=new URL(u);return (x.origin+x.pathname).replace(/\/+$/,"")}catch(e){return null}}
+function pageUrl(seg){var c=seg.filter(Boolean).filter(function(s,i,a){return !(s==="index"&&i===a.length-1)});return c.length?SITE+"/"+c.join("/")+"/":SITE+"/"}
+function attr(tag,name){var m=new RegExp(name+'\\s*=\\s*"([^"]*)"',"i").exec(tag)||new RegExp(name+"\\s*=\\s*'([^']*)'","i").exec(tag);return m?m[1]:null}
+function extract(html){
+ var rows=[],m,re;
+ re=/<link\b[^>]*>/gi;while((m=re.exec(html))){if(/rel\s*=\s*["']canonical["']/i.test(m[0]))rows.push(["rel=canonical",attr(m[0],"href")])}
+ re=/<meta\b[^>]*>/gi;while((m=re.exec(html))){var p=attr(m[0],"property")||attr(m[0],"name");if(p&&/^(og:url|twitter:url)$/i.test(p))rows.push([p,attr(m[0],"content")])}
+ re=/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi;
+ while((m=re.exec(html))){try{var j=JSON.parse(m[1]);(Array.isArray(j)?j:[j]).forEach(function(o){if(o&&typeof o.url==="string")rows.push(["JSON-LD url ("+(o["@type"]||"?")+")",o.url])})}catch(e){rows.push(["JSON-LD","(invalid JSON)"])}}
+ return rows;
+}
+var u=document.getElementById("u"),h=document.getElementById("h"),out=document.getElementById("out");
+function load(k){u.value=S[k].u;h.value=S[k].h;run()}
+function run(){
+ var page=norm(u.value.trim());
+ if(!page){out.innerHTML='<p class="verdict"><span class="pill bad">Invalid</span> Enter a full page URL, for example https://signoz.io/pricing/</p>';return}
+ var rows=extract(h.value);
+ if(!rows.length){out.innerHTML='<p class="verdict"><span class="pill warn">Nothing found</span> No canonical, og:url, twitter:url or JSON-LD url in this HTML.</p>';return}
+ var bad=0,t='<div class="tbl"><table><thead><tr><th>Declared by</th><th>URL</th><th>vs page URL</th></tr></thead><tbody>';
+ rows.forEach(function(r){var n=norm(r[1]||""),okk=n===page,slash=okk&&r[1]&&!/\/$/.test(new URL(r[1]).pathname);if(!okk)bad++;
+  t+='<tr><td><code>'+esc(r[0])+'</code></td><td><code>'+esc(r[1]||"(empty)")+'</code></td><td>'+(okk?'<span class="pill ok">match</span>'+(slash?' <span class="pill warn">no trailing slash</span>':''):'<span class="pill bad">differs</span>')+'</td></tr>'});
+ t+='</tbody></table></div>';
+ out.innerHTML='<p class="verdict">'+(bad?'<span class="pill bad">'+bad+' of '+rows.length+' differ</span> This page names a different URL for itself.':'<span class="pill ok">All '+rows.length+' match</span> Every self-declared URL agrees with the page URL.')+'</p>'+t;
+}
+document.querySelectorAll("[data-s]").forEach(function(b){b.addEventListener("click",function(){load(b.getAttribute("data-s"))})});
+document.getElementById("run").addEventListener("click",run);
+document.getElementById("bench").addEventListener("click",function(){
+ var routes=[{seg:["index"],now:"https://signoz.io/index/",st:200,expect:"https://signoz.io/"}];
+ FAQ.forEach(function(f){routes.push({seg:["faqs",f[0]],now:SITE+"/"+f[0]+"/",st:f[1],expect:SITE+"/faqs/"+f[0]+"/"})});
+ var pass=0,brokenNow=0,t='<div class="tbl"><table><thead><tr><th>Route</th><th>Published today</th><th class="n">Status</th><th>pageUrl() returns</th><th>Test</th></tr></thead><tbody>';
+ routes.forEach(function(r){var got=pageUrl(r.seg),ok=got===r.expect;if(ok)pass++;if(r.st===404)brokenNow++;
+  t+='<tr><td><code>/'+esc(r.seg.join("/"))+'</code></td><td><code>'+esc(r.now.replace(SITE,""))+'</code></td><td class="n"><span class="pill '+(r.st===404?'bad':'warn')+'">'+r.st+'</span></td><td><code>'+esc(got.replace(SITE,""))+'</code></td><td><span class="pill '+(ok?'ok':'bad')+'">'+(ok?'pass':'fail')+'</span></td></tr>'});
+ t+='</tbody></table></div>';
+ document.getElementById("benchout").innerHTML='<p class="verdict"><span class="pill ok">'+pass+' of '+routes.length+' pass</span> Today '+brokenNow+' of '+routes.length+' published URLs return 404, and the rest point to a redirect or a duplicate.</p>'+t;
+});
+load("home");
+})();
+</script>
+</body>
+</html>
