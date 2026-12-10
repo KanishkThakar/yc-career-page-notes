@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Evaboot | 8 public agent templates call MCP tools the docs say were removed</title>
+<meta name="description" content="Independent work sample by Kanishk Thakar for the Evaboot Agentic Python Engineer role: 24 references in 12 files across 8 of 37 Evaboot Labs templates call search_sn_leads / search_sn_accounts, which the MCP docs say were removed. Includes a fix, a CI drift check, a full passive audit and a tool-name drift checker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+:root{--brand:#5719d9;--brand-d:#5420b0;--brand-l:#8b5cf6;--dark:#0f0a1e;--dark2:#1e1340;--surface:#f9f7ff;--soft:#f5f5f7;--line:#e8e8ea;--line2:#d9d6e3;--text:#1b1530;--muted:#6b7280;--ok:#15803d;--okbg:#e8f6ed;--bad:#c81e1e;--badbg:#fdecec;--warn:#92400e;--warnbg:#fef3c7;--r:4px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:400 16px/1.65 "IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:60rem;margin:auto;padding-inline:clamp(1rem,4vw,2rem)}
+.notice{background:var(--dark);color:#bdb4d6;position:sticky;top:0;z-index:5}
+.notice .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;padding-block:.5rem;font:400 12px/1.4 "JetBrains Mono",ui-monospace,monospace}
+.notice b{color:#fff;font-weight:500}
+.hero{background:linear-gradient(180deg,var(--surface),#fff);border-bottom:1px solid var(--line)}
+.hero .wrap{padding-block:2.4rem 2rem}
+.byline{font:400 13px/1.4 "JetBrains Mono",ui-monospace,monospace;color:var(--muted);margin:0}
+h1,h2,h3{font-family:Manrope,"IBM Plex Sans",sans-serif;color:var(--dark);letter-spacing:-.02em}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:800;margin:.9rem 0 1.1rem;max-width:24ch}
+h1 em{font-style:normal;color:var(--brand)}
+h2{font-size:clamp(22px,3.2vw,30px);font-weight:700;margin:2.8rem 0 .6rem;line-height:1.2}
+h3{font-size:17px;font-weight:700;margin:1.5rem 0 .35rem}
+p{max-width:70ch}strong{color:var(--dark);font-weight:600}
+.lede{font-size:18px}
+.muted{color:var(--muted);font-size:14px}
+a{color:var(--brand);text-underline-offset:3px;overflow-wrap:anywhere}
+main{padding-block:.5rem 3rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.1rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.7rem;margin:1.5rem 0 0}
+.stat .n{font:800 30px/1 Manrope,sans-serif;color:var(--dark);font-variant-numeric:tabular-nums}
+.stat.hi{background:var(--brand);border-color:var(--brand)}.stat.hi .n{color:#fff}.stat.hi .l{color:#e6dcff}
+.stat .l{font-size:14px;color:var(--muted);margin-top:.45rem}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.7rem;margin:1rem 0}
+.cmp h4{margin:0 0 .4rem;font:500 12px/1.3 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--brand)}
+.cmp p{margin:.3rem 0;font-size:15px}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--r)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:34rem}
+th,td{text-align:left;padding:.5rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font:600 12px/1.3 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--soft)}
+pre{background:var(--dark);color:#efeaff;border-radius:var(--r);padding:1rem 1.1rem;overflow:auto;font:400 13px/1.6 "JetBrains Mono",ui-monospace,monospace}
+code{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:.86em;background:var(--surface);color:var(--dark2);padding:.05rem .3rem;border-radius:3px;overflow-wrap:anywhere}
+pre code{background:none;color:inherit;padding:0}
+.pill{display:inline-block;font:500 12px/1 "JetBrains Mono",monospace;padding:.3rem .55rem;border-radius:3px;white-space:nowrap}
+.bad{background:var(--badbg);color:var(--bad)}.ok{background:var(--okbg);color:var(--ok)}.warn{background:var(--warnbg);color:var(--warn)}
+details{border:1px solid var(--line);border-radius:var(--r);margin:1rem 0;background:var(--soft)}
+summary{cursor:pointer;padding:1rem 1.2rem;font-weight:600;font-family:Manrope,sans-serif}
+details>.inner{padding:0 1.2rem 1.2rem}
+ul{padding-left:1.2rem}li{margin:.3rem 0}
+label{display:block;font:600 12px/1.3 Manrope,sans-serif;color:var(--muted);margin:.8rem 0 .3rem;text-transform:uppercase;letter-spacing:.05em}
+textarea{width:100%;min-height:9rem;font:400 13px/1.5 "JetBrains Mono",monospace;border:1px solid var(--line2);border-radius:var(--r);padding:.6rem .7rem;color:var(--text);background:#fff}
+button{font:700 14px/1 Manrope,sans-serif;border-radius:var(--r);padding:.75rem 1.1rem;cursor:pointer;border:1px solid var(--line2);background:#fff;color:var(--dark)}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+button.primary:hover{background:var(--brand-d)}
+button:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--brand-l);outline-offset:2px}
+.out{margin-top:1rem}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-block:1.4rem;font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="notice"><div class="wrap"><span><b>Independent work sample</b> · not affiliated with Evaboot / Nademode OÜ</span><span>Public docs and repos only · checked 11 Dec 2026</span></div></div>
+<header class="hero"><div class="wrap">
+<p class="byline">Kanishk Thakar · 11 December 2026 · for Agentic Python Engineer (remote, worldwide)</p>
+<h1><em>8 of 37</em> Evaboot Labs templates still call MCP tools that the docs say were removed</h1>
+<p class="lede">The MCP troubleshooting docs say a tool can answer “search_sn_leads was removed” (or <code>search_sn_accounts</code>), and that your client has cached an old tool list. The <a href="https://docs.evaboot.com/mcp-tools">MCP tools reference</a> lists 64 tools, and neither of those is among them. Yet <strong>24 references in 12 files across 8 public templates</strong> on <a href="https://github.com/evaboot-labs">github.com/evaboot-labs</a> still use them. That includes a Python script that calls the tool directly and an n8n workflow JSON.</p>
+<div class="stats">
+<div class="card stat hi"><div class="n">8 / 37</div><div class="l">public repos that reference a removed tool</div></div>
+<div class="card stat"><div class="n">12</div><div class="l">files: 2 Python scripts, 1 n8n builder, 1 n8n workflow JSON and 8 agent SKILL.md files</div></div>
+<div class="card stat"><div class="n">24</div><div class="l">references to <code>search_sn_leads</code> / <code>search_sn_accounts</code></div></div>
+<div class="card stat"><div class="n">0</div><div class="l">references in <code>evaboot-plugin</code>, the one repo updated in December</div></div>
+</div>
+</div></header>
+<main class="wrap">
+
+<h2>Evidence</h2>
+<div class="tbl"><table><thead><tr><th>Repository</th><th>File</th><th>Lines</th><th>Kind</th></tr></thead><tbody><tr><td><a href="https://github.com/evaboot-labs/ai-bdr-reply-agent">ai-bdr-reply-agent</a></td><td><a href="https://github.com/evaboot-labs/ai-bdr-reply-agent/blob/main/skills/ai-bdr-reply-agent/SKILL.md#L42"><code>skills/ai-bdr-reply-agent/SKILL.md</code></a></td><td>42, 43</td><td>agent skill (SKILL.md)</td></tr><tr><td><a href="https://github.com/evaboot-labs/ai-cold-email-writer">ai-cold-email-writer</a></td><td><a href="https://github.com/evaboot-labs/ai-cold-email-writer/blob/main/skills/ai-cold-emails/SKILL.md#L33"><code>skills/ai-cold-emails/SKILL.md</code></a></td><td>33</td><td>agent skill (SKILL.md)</td></tr><tr><td><a href="https://github.com/evaboot-labs/ai-linkedin-connection-notes">ai-linkedin-connection-notes</a></td><td><a href="https://github.com/evaboot-labs/ai-linkedin-connection-notes/blob/main/skills/ai-connection-notes/SKILL.md#L31"><code>skills/ai-connection-notes/SKILL.md</code></a></td><td>31</td><td>agent skill (SKILL.md)</td></tr><tr><td><a href="https://github.com/evaboot-labs/b2b-list-freshness-check">b2b-list-freshness-check</a></td><td><a href="https://github.com/evaboot-labs/b2b-list-freshness-check/blob/main/skills/b2b-list-freshness-check/SKILL.md#L59"><code>skills/b2b-list-freshness-check/SKILL.md</code></a></td><td>59, 60</td><td>agent skill (SKILL.md)</td></tr><tr><td><a href="https://github.com/evaboot-labs/ai-account-research-agent">ai-account-research-agent</a></td><td><a href="https://github.com/evaboot-labs/ai-account-research-agent/blob/main/research.py#L57"><code>research.py</code></a></td><td>57</td><td>Python script (docstring: input comes from this tool)</td></tr><tr><td><a href="https://github.com/evaboot-labs/ai-account-research-agent">ai-account-research-agent</a></td><td><a href="https://github.com/evaboot-labs/ai-account-research-agent/blob/main/n8n/build_workflow.py#L181"><code>n8n/build_workflow.py</code></a></td><td>181, 220, 228</td><td>n8n workflow builder</td></tr><tr><td><a href="https://github.com/evaboot-labs/ai-account-research-agent">ai-account-research-agent</a></td><td><a href="https://github.com/evaboot-labs/ai-account-research-agent/blob/main/n8n/ai-account-research-agent.json#L72"><code>n8n/ai-account-research-agent.json</code></a></td><td>72, 121, 176, 177</td><td>n8n workflow JSON</td></tr><tr><td><a href="https://github.com/evaboot-labs/ai-account-research-agent">ai-account-research-agent</a></td><td><a href="https://github.com/evaboot-labs/ai-account-research-agent/blob/main/skills/ai-account-research/SKILL.md#L32"><code>skills/ai-account-research/SKILL.md</code></a></td><td>32, 43, 44, 46</td><td>agent skill (SKILL.md)</td></tr><tr><td><a href="https://github.com/evaboot-labs/ai-prospecting-brief">ai-prospecting-brief</a></td><td><a href="https://github.com/evaboot-labs/ai-prospecting-brief/blob/main/skills/ai-prospecting-brief/SKILL.md#L33"><code>skills/ai-prospecting-brief/SKILL.md</code></a></td><td>33</td><td>agent skill (SKILL.md)</td></tr><tr><td><a href="https://github.com/evaboot-labs/unlimited-leads-system">unlimited-leads-system</a></td><td><a href="https://github.com/evaboot-labs/unlimited-leads-system/blob/main/unlimited_leads.py#L86"><code>unlimited_leads.py</code></a></td><td>86</td><td>Python script (calls the tool)</td></tr><tr><td><a href="https://github.com/evaboot-labs/unlimited-leads-system">unlimited-leads-system</a></td><td><a href="https://github.com/evaboot-labs/unlimited-leads-system/blob/main/skills/evaboot-unlimited-leads-system/SKILL.md#L59"><code>skills/evaboot-unlimited-leads-system/SKILL.md</code></a></td><td>59, 109, 110</td><td>agent skill (SKILL.md)</td></tr><tr><td><a href="https://github.com/evaboot-labs/ai-sdr-agent">ai-sdr-agent</a></td><td><a href="https://github.com/evaboot-labs/ai-sdr-agent/blob/main/skills/ai-sdr/SKILL.md#L31"><code>skills/ai-sdr/SKILL.md</code></a></td><td>31</td><td>agent skill (SKILL.md)</td></tr></tbody></table></div>
+<p class="muted">Default branches cloned on 11 Dec 2026 (last pushes 21–26 Oct). The docs page says “Last modified on December 8, 2026”. I checked twice: the cloned files, then the raw GitHub URLs and the docs markdown again.</p>
+<div class="cmp">
+<div class="card"><h4>Docs say</h4><p><code>mcp-server.md</code>, Troubleshooting: <em>“A tool answers "search_sn_leads was removed" (or search_sn_accounts). Your client cached an old tool list. Refresh it. A built search's size is the result_count that build_sn_search_from_prompt returns, and a pasted Sales Navigator URL goes straight to export_sn_search_or_list.”</em></p></div>
+<div class="card"><h4>Templates do</h4><p><code>unlimited_leads.py</code> line 86: <code>call("search_sn_accounts", {"search_url": …, "start": start, "count": PAGE})</code> sends that name straight to <code>https://mcp.evaboot.com/mcp</code>. Refreshing a client's tool list won't fix a hard-coded tool name. The 8 SKILL.md files tell Claude Code, Codex or Cursor agents to call the same tools.</p></div>
+<div class="card"><h4>Impact</h4><p>These repos are the “open-source templates” linked from the site's main menu. Someone who clones the Unlimited Leads System or the Account Research Agent gets a failing first run on their paid seat. An agent following the skill burns a turn and then has to guess the replacement.</p></div>
+</div>
+<h3>Reproduce</h3>
+<pre><code>curl -s https://docs.evaboot.com/mcp-server.md | grep -n 'was removed'
+curl -s https://docs.evaboot.com/mcp-tools.md  | grep -c 'search_sn_'        # 0
+
+gh api orgs/evaboot-labs/repos --paginate -q '.[].name' |
+  xargs -I{} git clone -q --depth 1 https://github.com/evaboot-labs/{}.git
+grep -rnoE '\b(search_sn_leads|search_sn_accounts)\b' . --exclude-dir=.git | wc -l   # 24</code></pre>
+
+<h2>The fix</h2>
+<p><strong>1. Port the calls</strong> to the flow the docs describe: <code>build_sn_search_from_prompt</code> (its <code>result_count</code> replaces the old lead count) or a pasted Sales Navigator URL, then <code>export_sn_search_or_list</code> and <code>get_export</code> for the rows. In <code>unlimited_leads.py</code>, the account-id loop becomes one export and one poll:</p>
+<pre><code>def account_ids(search_url, limit):
+    """Account ids for a Sales Navigator account search, via an export (search_sn_accounts was removed)."""
+    job = call("export_sn_search_or_list", {"url": search_url})          # starts an extraction
+    ids, start = [], 0
+    while len(ids) &lt; limit:                                              # get_export is paged by `start`,
+        page = call("get_export", {"extraction_id": job["extraction_id"], "start": start})   # as the plugin's skills read it
+        rows = page.get("prospects", [])
+        if page.get("status") not in (None, "done") and not rows:
+            time.sleep(10); continue                                     # still running
+        ids += [r["company_id"] for r in rows if r.get("company_id")]
+        start += len(rows)
+        if not rows or start &gt;= page.get("total", start):
+            break
+    return ids[:limit]</code></pre>
+<p class="muted">The argument and field names in this sketch (<code>url</code>, <code>extraction_id</code>, <code>prospects</code>, <code>status</code>, <code>company_id</code>) have to be checked against each tool's input schema in <code>tools/list</code>. I didn't call the live server, because that needs a paid key.</p>
+<p><strong>2. Stop it coming back.</strong> Add one GitHub Action to each template, or a reusable one at the org level, that compares every tool name in the repo with the live tool list:</p>
+<pre><code># scripts/check_tools.py: run in CI on every push and weekly on a schedule
+import pathlib, re, sys, urllib.request
+
+doc = urllib.request.urlopen("https://docs.evaboot.com/mcp-tools.md").read().decode()
+known = set(re.findall(r"^\| `([a-z_]+)`", doc, re.M))
+pat = re.compile(r'(?:call\(\s*["\']|mcp__evaboot__|"name"\s*:\s*"|`)([a-z]+(?:_[a-z]+){1,4})["`\']')
+bad = []
+for p in pathlib.Path(".").rglob("*"):
+    if p.is_file() and p.suffix in {".py", ".md", ".json", ".js", ".ts"} and ".git" not in p.parts:
+        for n, line in enumerate(p.read_text(errors="ignore").splitlines(), 1):
+            for name in pat.findall(line):
+                if ("_sn_" in name or name.startswith(("find_", "verify_", "export_", "get_", "list_")))
+                        and name not in known:
+                    bad.append(f"{p}:{n}: {name}")
+print("\n".join(bad) or f"ok: all tool names are in the {len(known)}-tool reference")
+sys.exit(1 if bad else 0)</code></pre>
+<p class="muted">Better still, the server's <code>tools/list</code> (with a CI key) is the source of truth. The docs table is a public stand-in that needs no secret.</p>
+
+<h2>Try it: tool-name drift checker</h2>
+<p>Paste a SKILL.md, a Python script or an n8n workflow. The checker pulls out every Evaboot-looking tool name and compares it with the 64-tool reference (embedded from today's <code>mcp-tools.md</code>). It flags removed tools with the documented replacement and suggests the nearest real name for typos. It's pre-filled with the real lines from <code>unlimited_leads.py</code> and the Account Research skill.</p>
+<div class="card">
+<label for="src">Source</label>
+<textarea id="src" spellcheck="false"># unlimited_leads.py (lines 85-88)
+    while len(ids) &lt; limit:
+        page = call(&quot;search_sn_accounts&quot;, {&quot;search_url&quot;: search_url, &quot;start&quot;: start, &quot;count&quot;: PAGE})
+        elements = page.get(&quot;elements&quot;, [])
+        ids += [company_id(e[&quot;entityUrn&quot;]) for e in elements if e.get(&quot;entityUrn&quot;)]
+
+# skills/ai-account-research/SKILL.md (lines 31-46)
+
+1. Call `search_sn_accounts` with a Sales Navigator account search URL for the name. The id is the number in `entityUrn` (`urn:li:fs_salesCompany:&lt;id&gt;`).
+2. If several results match, show the user the candidates with their size and location, and let them pick.
+3. If none match, tell the user and drop the company.
+
+Do not use `build_sn_search_from_prompt` to pin named companies: it does not resolve all of them.
+
+Show the resolved list (name, id, employees). On a yes, call `create_account_list_from_ids` with the ids. Keep the list id and the company ids.
+
+## Step 2: find the sales leaders, free
+
+1. Run `python3 research.py people-url --list &lt;account_list_id&gt;`. This is a people search on the account list with the titles from `TARGET.md`.
+2. Call `search_sn_leads` on that URL with `count: 100`. This preview costs nothing. Save the result to `data/search.json`.
+3. If `paging.total` is over 100, call `search_sn_leads` again with `start: 100` and add the elements to the file.
+4. Run `python3 research.py pick data/search.json --accounts &quot;&lt;the resolved company names&gt;&quot; --per-company 3`. It keeps the most senior buyers per company (CRO, then SVP, VP, Head of Sales, Director, global roles before regional ones), drops pre-sales, engineering and enablement roles, merges page-name variants (&quot;Quentic (an AMCS company)&quot;) and drops people whose company is not in the list (`dropped`).
+5. Show the picks per company. Flag the companies in `no_match`: small companies often have no sales title. Offer their founder or CEO instead, with a second `search_sn_leads` on a founder title.
+
+# a typo, for the demo
+call(&quot;verify_emails_bulks&quot;, {...})</textarea>
+<p style="margin-top:.8rem"><button class="primary" id="go">Check tool names</button> <button id="clr">Clear</button></p>
+<div class="out" id="out" aria-live="polite"></div>
+</div>
+
+<h2>Full audit</h2>
+<details><summary>evaboot.com: routing, SEO, links, accessibility, performance and headers (639 sitemap URLs)</summary><div class="inner">
+<h3>Routing and sitemap</h3><ul>
+<li><code>robots.txt</code> declares <code>sitemap-index.xml</code> (<code>/sitemap.xml</code> returns 301 to it), which lists <code>sitemap-0.xml</code>. I checked <strong>639 of 639</strong> URLs: <strong>all return 200</strong> with no redirects.</li>
+<li>639 of 639 pages are self-canonical, have unique titles and descriptions, exactly one h1, valid JSON-LD and a robots meta of <code>index, follow</code>. hreflang is on 602 pages, and <code>lang</code> matches the path on every page (en 268, fr 119, es 83, de 75, pt 49, it 31, and nl, pl and ru). This is a very well-kept site.</li>
+<li>57 pages have no og:image (including /about, /api, /blog and the bulk-tool pages). 68 titles are longer than 60 characters and 33 descriptions longer than 160.</li>
+<li><code>http://</code> and <code>www.</code> return 301 to <code>https://evaboot.com/</code>, and a made-up path returns a real 404. <code>/.well-known/webmcp.json</code> (linked as <code>rel="webmcp-manifest"</code>) declares 6 tools: all 6 pages return 200, 5 have an endpoint that answers GET with 405 (POST-only, as expected), and one is client-side only.</li></ul>
+<h3>Links</h3><ul><li><strong>63 of 79</strong> unique links on the home page, /pricing, /email-finder-mcp, /mcp and the MCP docs page return 200. The other 16 aren't broken: 14 G2 review links return 403 to automated requests (G2 blocks bots), and 2 are <code>cursor://</code> and <code>vscode:</code> one-click install deep links.</li></ul>
+<h3>Accessibility basics</h3><ul><li><strong>538 images without an alt attribute on 39 pages</strong>, mostly tool-roundup blog posts (for example 28 on <code>/blog/linkedin-automation-tools</code> and 25 on <code>/blog/b2b-lead-generation-companies</code>). Decorative logos still need <code>alt=""</code>. <code>lang</code> is correct everywhere and every page has one h1.</li></ul>
+<h3>Performance basics (from the HTML)</h3><ul><li>Home page: 311 KB of HTML, 9 script tags (none render-blocking), 1 stylesheet and 92 images. The median page is 176 KB of HTML.</li></ul>
+<h3>Passive security hygiene</h3><ul><li>Strong headers: HSTS with preload, an enforced CSP (<code>base-uri</code>, <code>object-src 'none'</code>, <code>frame-ancestors</code>, <code>form-action</code>) plus a report-only script-src policy, X-Frame-Options, nosniff, Referrer-Policy and Permissions-Policy. <code>/.well-known/security.txt</code> returns 404.</li></ul>
+<h3>Functional check</h3><ul><li>I followed the site's “GitHub Evaboot Labs · Open-source templates” menu link to the templates and compared every tool name they use with the MCP tools reference (the finding above). I cloned the public repos but did not run them, and I made no calls to <code>mcp.evaboot.com</code>.</li></ul>
+</div></details>
+
+<h2>Why I fit</h2>
+<p>I build agent systems in Python and check them, rather than trusting them. My Human Graph project runs voice agents on Ollama with Playwright tools, human approvals and a receipt for every action. My exam-timetable generator puts an LLM-assisted spreadsheet reading plan in front of OR-Tools CP-SAT, and every solution goes through an independent validator. At Taiuo Tech I shipped FastAPI + Next.js workflows with structured response validation for US clients. Tool-name drift between a server and its clients is exactly the kind of thing evaluations should catch. I'm in Mumbai and can start immediately.</p>
+
+<footer>Independent work sample prepared by Kanishk Thakar. Evaboot did not commission or review it. Code lines are quoted from public github.com/evaboot-labs repositories for review. I made no calls to Evaboot's MCP server or APIs, and all site checks were passive page loads. · <a href="https://kanishkthakar.github.io/yc-career-page-notes/">All work samples</a> · kanishkthakar@gmail.com</footer>
+</main>
+<script>
+const DOC=["build_sn_search_from_prompt", "get_search_build", "get_account_based_search_job", "cancel_sales_nav_job", "export_sn_search_or_list", "enrich_leads_bulk", "enrich_lead", "enrich_accounts_bulk", "enrich_account", "get_export", "list_exports", "find_linkedin_profile", "find_linkedin_profiles_bulk", "find_decision_makers", "get_lead_signals", "get_lead_signals_bulk", "get_account_signals", "get_account_signals_bulk", "get_signals_bulk_results", "create_recurring_export", "list_recurring_exports", "get_recurring_export", "update_recurring_export", "delete_recurring_export", "list_lead_lists", "create_lead_list", "add_leads_to_list", "create_lead_list_from_ids", "create_lead_list_from_search", "split_lead_search", "delete_lead_list", "list_account_lists", "create_account_list", "add_accounts_to_list", "create_account_list_from_ids", "create_account_list_from_search", "split_account_search", "delete_account_list", "get_list_from_search_status", "list_saved_searches", "save_search", "delete_saved_search", "read_alerts", "list_integrations", "connect_integration", "push_export", "get_push", "attach_recurring_export", "list_integration_targets", "list_folders", "test_integration", "retry_write_back", "list_lead_sources", "get_leads_from_integration", "find_email_single", "find_emails_bulk", "get_email_finder_job", "list_email_finder_jobs", "verify_email_single", "verify_emails_bulk", "get_email_verification_job", "list_email_verification_jobs", "get_daily_export_quota", "verify_token"];
+const REMOVED={search_sn_leads:'build_sn_search_from_prompt (result_count) → export_sn_search_or_list → get_export',search_sn_accounts:'export_sn_search_or_list on the account search URL → get_export'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function lev(a,b){const m=a.length,n=b.length;const d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n];}
+const looks=n=>/_sn_|^(find|verify|export|get|list|build|create|delete|update|enrich|push|attach|split|save|read|retry|test|connect|cancel|add)_/.test(n);
+function run(){const src=document.getElementById('src').value;const lines=src.split(/\r?\n/);const seen=new Map();
+ lines.forEach((l,i)=>{for(const m of l.matchAll(/\b[a-z]+(?:_[a-z]+){1,5}\b/g)){const n=m[0];if(!looks(n)&&!REMOVED[n])continue;if(!seen.has(n))seen.set(n,[]);seen.get(n).push(i+1);}});
+ const rows=[];let bad=0,ok=0;
+ for(const [n,ls] of seen){let v,s='';
+  if(REMOVED[n]){v='<span class="pill bad">removed</span>';s='Use '+esc(REMOVED[n]);bad++;}
+  else if(DOC.includes(n)){v='<span class="pill ok">in reference</span>';ok++;}
+  else{const best=DOC.map(d=>[lev(n,d),d]).sort((a,b)=>a[0]-b[0])[0];if(best[0]<=3){v='<span class="pill warn">unknown</span>';s='Did you mean <code>'+esc(best[1])+'</code>?';bad++;}else continue;}
+  rows.push(`<tr><td><code>${esc(n)}</code></td><td>${ls.slice(0,6).join(', ')}${ls.length>6?'…':''}</td><td>${v}</td><td>${s}</td></tr>`);}
+ document.getElementById('out').innerHTML=`<p><strong>${ok}</strong> documented tool name(s) and <strong>${bad}</strong> that would fail. ${bad?'Fix these before running the template.':'Nothing to fix.'}</p>`+(rows.length?'<div class="tbl"><table><thead><tr><th>Tool</th><th>Lines</th><th>Status</th><th>Suggestion</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div>':'');}
+document.getElementById('go').addEventListener('click',run);
+document.getElementById('clr').addEventListener('click',()=>{document.getElementById('src').value='';document.getElementById('out').innerHTML='';});
+run();
+</script>
+</body>
+</html>
