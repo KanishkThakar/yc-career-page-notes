@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Eight roles, eight distinct links | Kanishk Thakar</title><style>
+*{box-sizing:border-box}body{max-width:780px;margin:auto;padding:30px 22px 65px;background:#0c121b;color:#eaf3ff;font:17px/1.55 system-ui}header{border-bottom:1px solid #54718e;padding-bottom:14px;color:#9bcef8}h1{font-size:clamp(40px,7vw,68px);line-height:1.02;letter-spacing:-.05em}h2{margin-top:38px}a{color:#9bd8ff}pre{padding:20px;overflow:auto;background:#162536;border-radius:12px}code{color:#b6dbff}</style>
+<header>Kanishk Thakar · Independent work sample for Codazz</header><main><h1>Eight roles, eight distinct links.</h1><p>A small accessibility change for the Next.js component that renders Codazz’s job cards.</p>
+<h2>Observed on the careers page</h2><p>On December 11, 2026, all eight job cards used the link text “Apply Now.” Each email destination included the appropriate position in its subject. In the HTML, the application links had no role-specific accessible name. A person reading the cards in order has the heading for context. Someone navigating by a list of links sees the same action eight times. <a href="https://codazz.com/careers">Original careers page</a></p>
+<h2>Generate both strings from the same title</h2><p>Keep the visible button compact and give it a distinct accessible name. URL encoding preserves punctuation in job titles and keeps applicant email subjects consistent with the recruiting workflow.</p><pre><code>function ApplyLink({ title }: { title: string }) {
+  const subject = encodeURIComponent('Application: ' + title);
+  return (
+    &lt;a href={'mailto:careers@codazz.com?subject=' + subject}
+       aria-label={'Apply now for ' + title}&gt;
+      Apply now
+    &lt;/a&gt;
+  );
+}</code></pre><p>This isolated example covers the recipient and subject. In the existing component, retain the employer’s prefilled message body as a separately encoded parameter.</p>
+<h2>A regression check for the job board</h2><pre><code>const link = page.getByRole('link', {
+  name: 'Apply now for Full Stack Engineer — Node.js/Next.js',
+  exact: true
+});
+await expect(link).toHaveCount(1);
+const destination = new URL(await link.getAttribute('href'));
+expect(destination.pathname).toBe('careers@codazz.com');
+expect(destination.searchParams.get('subject')).toBe(
+  'Application: Full Stack Engineer — Node.js/Next.js'
+);</code></pre><p>The snippet is a proposed Playwright check for the revised component. The evidence above comes from the published page; no email was generated as part of the check.</p></main></html>
