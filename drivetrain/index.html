@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Which figure belongs in the answer? | Kanishk Thakar</title><style>*{box-sizing:border-box}body{max-width:780px;margin:auto;padding:32px 22px 72px;background:#f7fafc;color:#172b3e;font:17px/1.6 system-ui}header{border-bottom:2px solid #44718b;padding-bottom:12px}h1{font-size:clamp(38px,7vw,62px);line-height:1.04;letter-spacing:-.045em}h2{margin-top:34px}pre{padding:18px;background:#192f40;color:#e5f2fa;overflow:auto}a{color:#285672}</style><header>Kanishk Thakar · Independent Gen AI engineering work sample for Drivetrain</header><main><h1>Which figure belongs in the answer?</h1><p>A finance assistant answering “How far above plan was operating spend in Q2?” can retrieve an actual and a forecast for different quarters. The answer may be grammatically sound while comparing the wrong figures.</p><h2>One synthetic evaluation case</h2><pre><code>records = [
+    ("Q2", "actual", 108, "actual-q2"),
+    ("Q2", "plan",   100, "plan-q2"),
+    ("Q3", "plan",   120, "plan-q3"),
+]
+q2 = {kind: (amount, source) for quarter, kind, amount, source
+      in records if quarter == "Q2"}
+variance = q2["actual"][0] - q2["plan"][0]
+assert variance == 8
+assert {q2["actual"][1], q2["plan"][1]} == {"actual-q2", "plan-q2"}</code></pre><p>All numbers are synthetic and use the same unit. The distractor would reverse the direction of the variance if the system used the latest plan. For a retrieval evaluation I would require the quarter, scenario, unit and source IDs to agree before accepting a generated explanation. A missing plan should produce a request for data rather than an invented comparison.</p>
+<h2>One public application-form observation</h2><p>On December 11, 2026, the India internship description welcomed applicants currently pursuing a related degree. Its application required a value for “Current company,” without an adjacent instruction for a student who has no employer. Making that field optional or adding a student-specific example would remove an avoidable ambiguity. <a href="https://jobs.lever.co/drivetrain/bc1c17bc-86ac-4f00-a1e3-0eb85aae4fdc">Role</a> · <a href="https://jobs.lever.co/drivetrain/bc1c17bc-86ac-4f00-a1e3-0eb85aae4fdc/apply">India application</a></p></main></html>
