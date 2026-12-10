@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Populosoft QA sample | Expected-rate boundaries</title>
+<style>
+body{margin:0;background:#f4f7f6;color:#172925;font:1.05rem/1.65 system-ui}main{width:min(48rem,100% - 2rem);margin:3rem auto}h1{font-size:clamp(2.4rem,7vw,4.2rem);letter-spacing:-.045em;line-height:1.05}section{margin:2rem 0}a{color:#12604f}.panel{padding:1.3rem;background:white;border:1px solid #a9c5bd;border-radius:14px}input{font:inherit;width:8ch;padding:.25em}output{display:block;margin-top:.75rem;font-weight:650}table{border-collapse:collapse;width:100%}th,td{padding:.5rem;text-align:left;border-bottom:1px solid #bed1cb}
+</style>
+</head>
+<body><main>
+<header><p>Independent QA sample · Kanishk Thakar</p><h1>Check the edges of the advertised rate.</h1></header>
+<section><h2>Observed in Chromium</h2><p>The Junior QA Engineer listing advertises $4–$10 per billed hour. Its expected-rate input has native limits of $1 and $100 in $0.50 steps. In the public page’s browser validation, all four amounts below passed. No application was submitted. The behavior of the submission handler was outside this check.</p>
+<table><caption>Native validity results before submission</caption><thead><tr><th scope="col">Rate</th><th scope="col">Browser validity</th></tr></thead><tbody><tr><td>$3.50</td><td>Valid</td></tr><tr><td>$4.00</td><td>Valid</td></tr><tr><td>$10.00</td><td>Valid</td></tr><tr><td>$10.50</td><td>Valid</td></tr></tbody></table>
+<p><a href="https://www.populosoft.com/careers/junior-qa-engineer-india">Source: Populosoft Junior QA Engineer posting</a>, checked December 11, 2026.</p></section>
+<section class="panel"><h2>Try the boundary check</h2><label for="rate">Expected USD per billed hour</label> <input id="rate" type="number" min="4" max="10" step=".5" value="4" required><output id="result" aria-live="polite"></output><p>This demo assumes the stated range is a hard limit. If hiring welcomes rates outside the band, keep the broader field and make that explicit beside it.</p></section>
+<section><h2>Regression checks</h2><p>If the band is strict, check both inclusive endpoints and the nearest steps outside it. Confirm that the browser explains an invalid value and that the submission handler applies the same rule in a test environment. If the band is flexible, check that the field help describes how exceptions are handled.</p></section>
+</main><script>
+const rate = document.querySelector('#rate');
+const result = document.querySelector('#result');
+function showResult() {
+  result.textContent = rate.validity.valid ? 'Within the proposed range.' : 'Enter $4 to $10 in $0.50 steps.';
+}
+rate.addEventListener('input', showResult);
+showResult();
+</script></body></html>
