@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A résumé upload that explains its limits | Kanishk Thakar</title><style>
+*{box-sizing:border-box}body{margin:auto;max-width:800px;padding:32px 22px 64px;font:17px/1.6 system-ui;color:#f8f6ff;background:#151322}header{border-bottom:1px solid #696276;padding-bottom:14px;color:#d4bafb}h1{font-size:clamp(38px,7vw,68px);line-height:1.04;letter-spacing:-.05em}section{margin:35px 0}form{border:1px solid #72668d;background:#211c31;border-radius:16px;padding:22px}label,input,output{display:block}input{max-width:100%;font:inherit;margin:12px 0}input:focus-visible{outline:3px solid #d8b8ff;outline-offset:4px}a{color:#debfff}code{color:#e3caff}</style></head><body><header>Kanishk Thakar · Independent frontend work sample for DualLayer Creative</header>
+<main><h1>A résumé upload that explains its limits.</h1><p>On the agency’s application form, the file picker accepts PDF, DOC, and DOCX. The page also shows a 5 MB limit. Here is a small change to make that information available at the point where someone chooses a file.</p>
+<section><h2>What I found</h2><p>On December 11, 2026, I checked the public careers page’s HTML. The résumé label points to the file input correctly. The format and size hint sits in a separate paragraph with no ID, and the input has no <code>aria-describedby</code>. Assistive technology can encounter the hint in reading order, but the field has no explicit association with it. <a href="https://duallayercreative.com/careers#application-form">Original application form</a></p></section>
+<section><h2>Try the suggested interaction</h2><p>The picker below checks the filename and size in your browser. The page never reads or uploads the file contents.</p><form onsubmit="return false"><label for="cv">Choose a résumé</label><p id="limits">PDF, DOC, or DOCX, up to 5,000,000 bytes.</p><input id="cv" type="file" accept=".pdf,.doc,.docx" aria-describedby="limits"><output id="feedback" for="cv" aria-live="polite"></output></form></section>
+<section><h2>How I would verify it in a client build</h2><p>Tab to the picker and confirm the accessibility tree reports the format and size hint as its description. Select a small PDF and confirm the filename is announced. Switch to an oversized file, then to a valid one, and confirm the status updates both times. File acceptance and validation on the server would be checked separately in the client’s own test environment.</p></section></main>
+<script>
+const picker = document.querySelector('#cv');
+const feedback = document.querySelector('#feedback');
+picker.addEventListener('change', () => {
+  const file = picker.files[0];
+  if (!file) { feedback.textContent = ''; return; }
+  if (!/\.(pdf|docx?)$/i.test(file.name)) { feedback.textContent = 'Choose a PDF, DOC, or DOCX file.'; return; }
+  if (file.size > 5000000) { feedback.textContent = 'This file exceeds 5 MB. Choose a smaller file.'; return; }
+  feedback.textContent = file.name + ' meets the sample’s size and filename requirements.';
+});
+</script></body></html>
