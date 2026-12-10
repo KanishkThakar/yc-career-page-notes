@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DocsDocs · Payment posting work sample by Kanishk Thakar</title><meta name="description" content="A fictional remittance reconciliation exercise and a reproducible public metadata finding for DocsDocs."><style>
+*{box-sizing:border-box}body{margin:0;background:#fbf8ef;color:#182f35;font:17px/1.65 Arial,sans-serif}main{max-width:830px;margin:auto;padding:35px 20px 60px}header{border-bottom:1px solid #aab8b0;padding-bottom:16px;font-weight:600}h1,h2{font-family:Georgia,serif;line-height:1.13}h1{font-size:clamp(39px,7vw,70px);letter-spacing:-.045em;margin:38px 0 15px}section{padding:22px clamp(15px,4vw,32px);border:1px solid #ced8cd;background:#fffefb;border-radius:10px;margin:22px 0}h2{margin-top:6px}select{display:block;padding:10px;margin:5px 0 14px;font:inherit;width:100%;max-width:400px}output{display:block;background:#ecf5e8;padding:14px;border-left:4px solid #40674f}a{color:#245446}code{overflow-wrap:anywhere}small{color:#415651}
+</style></head><body><main><header>DocsDocs / Independent work sample by Kanishk Thakar</header><h1>Should this payment post?</h1><p>A retry can deliver a remittance twice. A deposit can differ from its service lines. This exercise shows what a billing specialist would see before an automated posting changes a ledger.</p>
+<section><h2>Reconcile a fictional payment</h2><p>The remittance contains two payer payments of $65 and $35. Choose an incoming event to compare it with a synthetic deposit and previously posted references. All amounts are stored in integer cents. No patient records are used.</p><label for="scenario">Event to check</label><select id="scenario"><option value="clean">New reference · $100 deposit</option><option value="retry">Repeated reference · $100 deposit</option><option value="short">New reference · $95 deposit</option><option value="conflict">Repeated reference · changed deposit</option></select><output id="decision" aria-live="polite"></output></section>
+<section><h2>Carry the check into production</h2><p>The demo makes a decision without writing a ledger entry. In a database-backed worker, give each payer and remittance reference a unique posting key and store the normalized payload alongside it. Insert the posting and its line items in one transaction. A retry with identical data can return the earlier result. A reused reference with different data belongs in review.</p></section>
+<section><h2>Public website observation</h2><p>The careers page and dental billing page each have their own HTML title. Both pages declare the homepage as <code>og:url</code> and use the homepage title in <code>og:title</code>. A shared link can therefore identify the company homepage in a preview even when its destination is hiring or payment reconciliation.</p><p>To reproduce, open either page’s source and compare its title, Open Graph title and Open Graph URL. Use the route-specific title and canonical destination for each preview, then check the rendered HTML in a release test. Individual preview clients may cache or override these fields.</p><a href="https://docs-docs.com/careers">Careers page</a> · <a href="https://docs-docs.com/back-office/claims#payment-reconciliation">Dental billing page</a></section><small>Public HTML checked December 10, 2026. The demo runs locally in your browser.</small></main>
+<script>
+const events = {
+  clean:{reference:"EX-102",deposit:10000},retry:{reference:"EX-101",deposit:10000},
+  short:{reference:"EX-102",deposit:9500},conflict:{reference:"EX-101",deposit:9500}
+};
+const posted = new Map([["EX-101",{deposit:10000,lines:[6500,3500]}]]);
+const lines=[6500,3500];
+function decide(event) {
+  const previous=posted.get(event.reference);
+  if(previous) {
+    const same=previous.deposit===event.deposit && previous.lines.length===lines.length && previous.lines.every((n,i)=>n===lines[i]);
+    return same ? "Skip duplicate. This reference and its amounts already appear in the ledger. New posting: $0." : "Hold for review. This reference already exists with a different deposit. New posting: $0.";
+  }
+  const difference=lines.reduce((total,n)=>total+n,0)-event.deposit;
+  if(difference!==0) return "Hold for review. The deposit is $" + (difference/100).toFixed(2) + " below the service-line total. New posting: $0.";
+  return "Ready to post $100.00. The reference is new and the deposit matches both service lines.";
+}
+const select=document.querySelector("#scenario");
+function render(){document.querySelector("#decision").textContent=decide(events[select.value]);}
+select.addEventListener("change",render);
+render();
+</script></body></html>
