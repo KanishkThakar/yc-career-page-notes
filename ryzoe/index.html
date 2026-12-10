@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Warehouse scan QA | Kanishk Thakar</title>
+<style>
+  :root { font: 17px/1.6 system-ui, sans-serif; color: #eaf6ed; background: #101f1b }
+  main { max-width: 49rem; margin: auto; padding: 3rem 1.2rem }
+  h1 { font-size: clamp(2.4rem,8vw,4.5rem); line-height: 1.05 }
+  section { padding: 1rem 1.2rem; background: #193129; margin: 1.25rem 0; border-radius: .9rem }
+  a { color: #a5ebbc }
+  button { font: inherit; margin: .2rem; padding: .5rem .7rem; border-radius: .45rem; border: 0; color: #102118; background: #acf0c2 }
+  :focus-visible { outline: 3px solid white; outline-offset: 3px }
+</style>
+</head>
+<body>
+<main>
+  <header><p>Independent QA work sample · Kanishk Thakar</p>
+    <h1>One physical pick, one inventory movement</h1>
+    <p>Ryzoe’s <a href="https://ryzoe.com/case-studies/warehouse-automation">illustrative warehouse scenario</a> describes queued handset scans and idempotent ERP jobs. This local fixture shows how I would verify a retry after a receipt is lost.</p>
+  </header>
+  <section aria-labelledby="scenario">
+    <h2 id="scenario">Try the synthetic scan</h2>
+    <button type="button" id="scan">Send scan and lose receipt</button>
+    <button type="button" id="retry">Reconnect and retry scan</button>
+    <button type="button" id="reset">Reset</button>
+    <p id="result" role="status">Ready. ERP stock: 12.</p>
+  </section>
+  <section aria-labelledby="coverage">
+    <h2 id="coverage">Regression coverage to add in staging</h2>
+    <ul>
+      <li>Drop connectivity before posting and verify that a queued scan survives reopening the app.</li>
+      <li>Drop connectivity after posting and verify that retries use the original movement ID and return the original receipt.</li>
+      <li>Scan a second legitimate movement with a different ID. Verify that it is counted even if bin, SKU and quantity match.</li>
+      <li>Check the handheld status and ERP movement history together. If the SKU mapping fails, preserve the queued scan and explain what the operator must correct.</li>
+    </ul>
+    <p>The sample uses synthetic stock and runs entirely in the browser.</p>
+  </section>
+</main>
+<script>
+const result = document.getElementById('result');
+const movementId = 'sample-pick-104';
+const posted = new Map();
+function postMovement(id) {
+  if (!posted.has(id)) posted.set(id, { receipt: id, picked: 1 });
+  return posted.get(id);
+}
+function stock() {
+  return 12 - [...posted.values()].reduce((total, movement) => total + movement.picked, 0);
+}
+document.getElementById('scan').addEventListener('click', () => {
+  postMovement(movementId);
+  result.textContent = `Receipt lost. Handheld status: awaiting confirmation. ERP stock: ${stock()}.`;
+});
+document.getElementById('retry').addEventListener('click', () => {
+  if (!posted.has(movementId)) {
+    result.textContent = `There is no pending scan to retry. ERP stock: ${stock()}.`;
+    return;
+  }
+  const receipt = postMovement(movementId).receipt;
+  result.textContent = `Confirmed with receipt ${receipt}. ERP movements: ${posted.size}. ERP stock: ${stock()}.`;
+});
+document.getElementById('reset').addEventListener('click', () => {
+  posted.clear();
+  result.textContent = 'Ready. ERP stock: 12.';
+});
+</script>
+</body>
+</html>
