@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recommendation shortlist · Kanishk Thakar for Softwise</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f1;color:#151915;font:17px/1.6 system-ui,sans-serif}main{max-width:860px;margin:auto;padding:4vw}header,footer{padding:1rem 0;border-bottom:1px solid #586253}h1{font-size:clamp(3rem,8vw,5rem);letter-spacing:-.075em;line-height:1.05;margin:2rem 0 .8rem}h2{font-size:1.6rem;letter-spacing:-.035em}section{margin:2rem 0}fieldset{background:#e9f1dc;padding:1rem;border:1px solid #657858}select{max-width:100%;font:inherit;padding:.3rem}ol{padding-left:2rem}output{font-weight:bold}a{color:#315529}li{padding:.2em}details{margin:1em 0}
+</style><main><header>Independent engineering work sample for Softwise · Kanishk Thakar</header>
+<h1>Recommendation shortlist</h1><p>A client launching a small catalog might start with popularity, then personalize as behavior data accumulates. Try three rankings on the same synthetic shopper and inspect the items that make each one succeed or fail.</p>
+<section><fieldset><legend>Offline evaluation</legend><label>Ranking method <select id="method"><option value="pop">Popularity</option><option value="fit">Content match</option><option value="blend">Equal-weight blend</option></select></label></fieldset><ol id="ranking"></ol><output id="metric" aria-live="polite"></output>
+<details><summary>How the evaluation works</summary><p>The shopper previously viewed trail gear. Each candidate has a synthetic popularity score and a content-match score between 0 and 1. The blend averages the two. Rank three items by descending score, then compute precision as the fraction of these three items present in the held-out purchase set. Purchases enter the metric only after ranking. One synthetic shopper illustrates the calculation and cannot establish model quality.</p></details></section>
+<section><h2>One role, two email instructions</h2><p>The AI Engineer page’s “Prefer email?” link addresses the talent mailbox and pre-fills the role. On the same page, “How do I apply for this role?” directs applicants to the general hello mailbox. Both addresses may work. The two instructions leave applicants to decide which team should receive their CV.</p><p>Use the same role-specific mail link in both spots. Verify its recipient and decoded subject on each link before publishing.</p><h2>Search metadata</h2><p>The initial HTML has a role-specific title that names Softwise and remote work, a description identifying the role as full-time and worldwide, and a canonical link pointing back to the job URL. Preserve these signals when updating the application copy.</p><a href="https://softwise.app/join-us/ai-engineer-recommendation-systems">Inspect the role and application FAQ</a> · <a href="https://softwise.app/join-us">Careers directory</a></section></main>
+<script>
+const items = [
+  {name:'City backpack',pop:.96,fit:.30},
+  {name:'Trail shoes',pop:.85,fit:.93},
+  {name:'Wool hiking socks',pop:.62,fit:.98},
+  {name:'Travel mug',pop:.90,fit:.20},
+  {name:'Trail poles',pop:.42,fit:.89}
+];
+const purchased = new Set(['Trail shoes','Wool hiking socks']);
+const method = document.querySelector('#method');
+function render() {
+  const ranked = items.map(item => ({name:item.name,score:method.value === 'blend' ? (item.pop + item.fit)/2 : item[method.value]})).sort((a,b) => b.score-a.score).slice(0,3);
+  const list = document.querySelector('#ranking');
+  list.replaceChildren();
+  for (const item of ranked) {
+    const line = document.createElement('li');
+    line.textContent = item.name + ' · ' + item.score.toFixed(2) + (purchased.has(item.name) ? ' · purchased' : ' · no purchase');
+    list.append(line);
+  }
+  const hits = ranked.filter(item => purchased.has(item.name)).length;
+  document.querySelector('#metric').textContent = 'Precision at 3: ' + hits + '/3 (' + Math.round(100*hits/3) + '%)';
+}
+method.addEventListener('change',render);
+render();
+</script></html>
