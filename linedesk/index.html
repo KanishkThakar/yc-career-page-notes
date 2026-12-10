@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Appointment call replay · Kanishk Thakar for Linedesk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f1;color:#19241d;font:17px/1.55 system-ui,sans-serif}main{max-width:820px;margin:auto;padding:4vw}header{padding:1rem 0;border-bottom:1px solid #b1b9ac}h1{font-size:clamp(3rem,8vw,5rem);line-height:.99;letter-spacing:-.06em;margin:2rem 0 .6rem}fieldset{background:white;padding:1rem;border:1px solid #a9b5a4}select{padding:.4rem;max-width:100%;font:inherit}output{display:block;background:#e2efdb;padding:.8rem}li{margin:.6rem 0}a{color:#245934}section{margin:2rem 0}
+</style><main><header>Independent voice engineering work sample for Linedesk · Kanishk Thakar</header>
+<h1>Appointment call replay</h1><p>A caller changes their mind halfway through a booking. What should the receptionist confirm? Replay the synthetic transcripts below and inspect which test would catch an incorrect booking.</p>
+<fieldset><legend>Receptionist call fixture</legend><select id="choice" aria-label="Call scenario"><option value="normal">Confirmed booking</option><option value="interrupt">Caller interrupts</option><option value="timeout">Calendar times out</option></select><ol id="lines"></ol><output id="check" aria-live="polite"></output></fieldset>
+<p>These are local text fixtures. They make no calls, access no calendar, and represent no observed Linedesk defect.</p>
+<section><h2>Where this comes from</h2><p>I built a local speech-to-speech pipeline that streams browser audio over WebSockets to a Node/TypeScript orchestrator. Transcription, turn detection and speech generation overlap. The moment a new user turn supersedes an old one matters just as much as the time to first audio. <a href="https://github.com/KanishkThakar/soul-yatri-ai">Read my voice project and implementation</a>.</p></section>
+<section><h2>Public application flow</h2><p>The Working Student page offers two paths to the same hiring inbox. “Apply by email” pre-fills the subject “Working Student.” The visible email address directly beside it opens a blank subject. A candidate copying or opening the plain address can miss the role identifier. Reuse the role-specific mail link for both clickable paths and keep the displayed address available to copy.</p><p>The job’s HTML title identifies the role and remote status. Its canonical URL points to the role itself. <a href="https://linedesk.ai/careers/working-student">Inspect the original role page</a>.</p></section></main>
+<script>
+const fixtures={
+ normal:{lines:['Caller: Thursday at two, please.','Receptionist: Thursday at two. May I book that?','Caller: Yes.','Calendar: booking confirmed.'],check:'Expected: confirm Thursday at two only after the calendar acknowledges the booking.'},
+ interrupt:{lines:['Caller: Thursday at two.','Receptionist starts reading back Thursday.','Caller interrupts: Sorry, Friday instead.','Calendar: Friday at two is available.'],check:'Expected: stop the stale readback, restate Friday and obtain confirmation before writing. Availability alone is insufficient.'},
+ timeout:{lines:['Caller confirms Friday at two.','Calendar write: timeout; outcome unknown.','Caller: Did it go through?'],check:'Expected: say the booking is unconfirmed. Check the original request status before retrying to avoid creating a duplicate.'}
+};
+const choice=document.querySelector('#choice');
+function show(){const record=fixtures[choice.value],list=document.querySelector('#lines');list.replaceChildren();for(const line of record.lines){const li=document.createElement('li');li.textContent=line;list.append(li);}document.querySelector('#check').textContent=record.check;}
+choice.addEventListener('change',show);show();
+</script></html>
