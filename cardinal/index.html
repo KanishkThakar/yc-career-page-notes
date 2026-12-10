@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cardinal | Careers listing reconciliation</title>
+<meta name="description" content="An independent, interactive comparison of Cardinal’s careers listings and its YC board by Kanishk Thakar.">
+<style>
+:root{--paper:#fff7dc;--red:#9f3f47;--ink:#38272a;--rule:#cba69c}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.65 system-ui,sans-serif}header,main,footer{max-width:59rem;margin:auto;padding-inline:clamp(1rem,5vw,4rem)}header{display:flex;justify-content:space-between;align-items:center;padding-block:1.3rem;border-bottom:1px solid var(--rule);gap:1rem}header b{font:700 1.8rem Georgia,serif;color:var(--red)}header span,.byline,footer{font-size:.88rem}main{padding-block:3rem}h1,h2{font-family:Georgia,serif;line-height:1.08;letter-spacing:-.035em;color:var(--red);text-wrap:balance}h1{font-size:clamp(2.7rem,7vw,5rem);max-width:17ch;margin:.45rem 0 1.3rem}h2{font-size:clamp(1.7rem,4vw,2.5rem);margin:2.4rem 0 .7rem}p{max-width:69ch}a{color:#813039;text-underline-offset:3px}a:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:3px}.demo{border-block:1px solid var(--rule);padding-bottom:1.5rem;margin-block:2rem}fieldset{border:0;margin:1.5rem 0;padding:0}legend{font-weight:650;margin-bottom:.45rem}label{display:inline-flex;align-items:center;gap:.3rem;margin:.3rem .9rem .3rem 0}input{accent-color:var(--red)}output{font-weight:700;color:var(--red)}ul{padding:0;list-style:none}li{display:flex;justify-content:space-between;gap:.6rem;align-items:baseline;border-top:1px solid var(--rule);padding:.5rem 0}li span{font: .82rem/1.4 system-ui;color:#615255;text-align:right}footer{padding-block:1.5rem 2rem;border-top:1px solid var(--rule)}@media(max-width:440px){li{display:block}li span{display:block;text-align:left}}
+</style>
+<header><b>Cardinal</b><span>Independent engineering work sample</span></header>
+<main>
+<p class="byline">Kanishk Thakar · 10 December 2026</p>
+<h1>One opening, two views of the hiring pipeline.</h1>
+<p>Cardinal’s careers page linked directly to five openings. Its YC board listed those same five and a sixth, Founding Growth Marketer. A candidate relying on the role cards could discover that opening only by following the separate link to the full board.</p>
+<section class="demo"><h2>Reconcile the two lists</h2>
+<p>This demo uses the posting IDs from the two public pages as a saved snapshot. Switch the view to inspect the difference. Each job title opens its original listing.</p>
+<fieldset><legend>Show roles from</legend><label><input type="radio" name="view" value="cardinal" checked>Cardinal careers</label><label><input type="radio" name="view" value="yc">YC board</label><label><input type="radio" name="view" value="missing">YC only</label></fieldset>
+<output id="count" aria-live="polite">5 direct role links</output><ul id="roles"></ul>
+<noscript>The YC-only role was Founding Growth Marketer. The five shared listings were Founding Engineer, Product Engineer, Design Engineer, Customer Engineer and AE.</noscript></section>
+<h2>A small release check</h2><p>Compare the public job IDs each time the careers page is published. If a role appears on only one source, flag its title and URL for the hiring team. If the team intentionally features a subset, “Selected openings” above the cards would explain the difference.</p>
+<p>Reproduce the check by comparing the role cards on <a href="https://www.trycardinal.com/careers">Cardinal Careers</a> with the roles on <a href="https://www.ycombinator.com/companies/trycardinal-ai/jobs">Cardinal’s YC board</a>. The finding concerns visibility across two entry points. The full-board link was present.</p>
+<h2>Why this matters in customer engineering</h2><p>An outbound team comparing two versions of a prospect list faces a similar question. Which records are missing, and where did they drop out? At Taiuo I built input-quality checks and structured-response validation into a customer-facing workflow. I built this example to show how I would turn an ambiguous mismatch into individual records someone can inspect.</p>
+<p><a href="https://github.com/KanishkThakar/yc-career-page-notes/blob/main/cardinal/index.html">Read the demo source</a></p></main><footer>Prepared independently by <a href="https://github.com/KanishkThakar">Kanishk Thakar</a>.</footer>
+<script>
+const jobs = [
+  ['Founding Engineer','vLd6N4I-founding-engineer',true],
+  ['Founding Product Engineer','HwZIbQl-founding-product-engineer',true],
+  ['Founding Design Engineer, Cardinal','Rkr4eov-founding-design-engineer-cardinal',true],
+  ['Founding Customer Engineer','Po0pWFA-founding-customer-engineer',true],
+  ['Founding AE','OsZ1pMy-founding-ae',true],
+  ['Founding Growth Marketer','Rpl8NC0-founding-growth-marketer',false]
+];
+function render() {
+  const view = document.querySelector('input:checked').value;
+  const rows = jobs.filter(([, , shared]) => view === 'yc' || (view === 'cardinal' ? shared : !shared));
+  const counts = {cardinal:'5 direct role links',yc:'6 YC listings',missing:'1 role listed only on YC'};
+  document.getElementById('count').textContent = counts[view];
+  document.getElementById('roles').replaceChildren(...rows.map(([title,slug,shared]) => {
+    const row = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = 'https://www.ycombinator.com/companies/trycardinal-ai/jobs/'+slug;
+    link.textContent = title;
+    const label = document.createElement('span');
+    label.textContent = shared ? 'Both pages' : 'YC only';
+    row.append(link,label);
+    return row;
+  }));
+}
+document.querySelectorAll('input').forEach(input => input.addEventListener('change',render));
+render();
+</script></html>
