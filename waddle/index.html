@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An independent work sample for Waddle Labs. Explore the latency budget of a three-stage inference loop and review the public careers path.">
+<title>Inference latency budget · Kanishk Thakar</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap");
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#272d3a;font:17px/1.65 Lato,system-ui,sans-serif}a{color:#00185e;text-underline-offset:.2em}header{border-bottom:1px solid #ddd9d9;background:#f4f3f3;padding:14px max(6vw,22px);font-size:.92rem}header strong{color:#00185e}main{max-width:720px;margin:0 auto;padding:42px 22px 64px}h1,h2{font-weight:400;line-height:1.13;color:#00185e;letter-spacing:-.04em}h1{font-size:clamp(2.5rem,6vw,4.1rem);margin:0 0 16px}h2{border-top:1px solid #ddd9d9;padding-top:25px;margin-top:32px}p{margin:0 0 16px}.panel{border:1px solid #ccc9c9;padding:clamp(12px,3vw,24px);background:#fcfbfb}.controls{display:grid;gap:12px}label{display:grid;grid-template-columns:1fr 4.5em;column-gap:10px;align-items:center;font-weight:700}input{width:100%;accent-color:#00185e;grid-column:1/-1}output{text-align:right;font:14px ui-monospace,monospace}.bar{display:flex;height:19px;background:#eee;overflow:hidden;margin:18px 0 8px}.capture{background:#39ad89}.infer{background:#00185e}.dispatch{background:#f4bc67}.status{color:#00185e;font-size:1.05em;font-weight:700;padding-top:8px}button{background:white;color:#00185e;border:1px solid #00185e;font:inherit;padding:6px 12px;cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #16826e;outline-offset:3px}.hint,footer{font-size:.9rem}.legend{font-size:.86rem;margin:0}.legend span{white-space:nowrap}.legend i{display:inline-block;width:10px;height:10px;margin-inline:3px}footer{border-top:1px solid #ddd9d9;margin-top:28px;padding-top:14px}
+</style></head><body><header><strong>Kanishk Thakar</strong> · Independent work sample for Waddle Labs</header>
+<main><h1>Inference latency budget</h1><p>When a sensor reading reaches a model, how much time remains to deliver its output? Change the inference time below, then raise the target update rate. The same pipeline can meet one deadline and miss the next.</p>
+<section class="panel" aria-label="Inference latency calculator">
+<p class="hint">Illustrative inputs for one serial pipeline on a single worker. All calculations run locally. These values are hypothetical and do not measure Waddle’s robots.</p>
+<div class="controls">
+<label>Sensor capture <output id="capVal" for="cap"></output><input id="cap" type="range" min="1" max="100" value="12" step="1"></label>
+<label>Model inference <output id="infVal" for="inf"></output><input id="inf" type="range" min="1" max="200" value="28" step="1"></label>
+<label>Output dispatch <output id="outVal" for="out"></output><input id="out" type="range" min="1" max="100" value="8" step="1"></label>
+<label>Target update rate <output id="rateVal" for="rate"></output><input id="rate" type="range" min="1" max="100" value="20" step="1"></label>
+</div>
+<div class="bar" aria-hidden="true"><span id="capBar" class="capture"></span><span id="infBar" class="infer"></span><span id="outBar" class="dispatch"></span></div>
+<p class="legend"><span><i class="capture"></i>Capture</span> · <span><i class="infer"></i>Inference</span> · <span><i class="dispatch"></i>Dispatch</span></p>
+<div aria-live="polite"><p id="result" class="status"></p><p id="breakdown"></p></div>
+<button id="reset" type="button">Restore example</button></section>
+<h2>What I would measure next</h2>
+<p>A 20 Hz target allows 50 ms from input to output. The example starts at 48 ms, so a 3 ms increase in inference misses the deadline. For a real evaluation, I would record monotonic timestamps for each stage on a common clock, report the p50 and p95 of complete traces, and count missed deadlines. Summing per-stage p95 values would discard the relationship between stages on the same request.</p>
+<p>I worked on a comparable timing problem in an on-device multilingual voice pipeline on Apple Silicon, where incremental codec decoding and interruption handling both affect when the listener hears the next chunk.</p>
+<h2>One change to the careers page</h2>
+<p>The <a href="https://www.waddlelabs.ai/careers">Founding Research Engineer page</a> ends with a working, pre-addressed email link. Its <a href="https://www.ycombinator.com/companies/waddle-labs/jobs/RaRUAQK-founding-research-engineer">YC listing</a> also gives applicants a salary range of $175,000–$350,000, San Francisco as the location, and visa sponsorship. On 10 December 2026 these details did not appear in the employer page’s role text. Adding them beside the email link would let an international candidate decide whether to apply without finding the same role on a second site.</p>
+<footer>Built by <a href="https://github.com/KanishkThakar">Kanishk Thakar</a>. Role context and application details come from Waddle Labs’ public postings.</footer></main>
+<script>
+const byId = id => document.getElementById(id);
+const controls = ['cap', 'inf', 'out', 'rate'].map(byId);
+function calculate() {
+  const [capture, inference, dispatch, rate] = controls.map(control => Number(control.value));
+  const total = capture + inference + dispatch;
+  const budget = 1000 / rate;
+  const margin = budget - total;
+  controls.forEach(control => {
+    byId(control.id + 'Val').value = control.value + (control.id === 'rate' ? ' Hz' : ' ms');
+    if (control.id !== 'rate') byId(control.id + 'Bar').style.width = (100 * Number(control.value) / total) + '%';
+  });
+  byId('result').textContent = total + ' ms total · ' + (margin < 0 ? Math.abs(margin).toFixed(1) + ' ms over budget' : margin.toFixed(1) + ' ms headroom');
+  byId('breakdown').textContent = 'At ' + rate + ' Hz the deadline is ' + budget.toFixed(1) + ' ms. Inference accounts for ' + Math.round(100 * inference / total) + '% of the total.';
+}
+controls.forEach(control => control.addEventListener('input', calculate));
+byId('reset').onclick = () => {controls.forEach(control => control.value = control.defaultValue);calculate();};
+calculate();
+</script></body></html>
