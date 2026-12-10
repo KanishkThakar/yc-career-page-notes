@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>HappyRobot careers QA | Locale and requisition checks</title>
+<style>
+body{margin:0;background:#f8f7f3;color:#262719;font:1.05rem/1.6 system-ui}main{width:min(47rem,100% - 2rem);margin:3rem auto}h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.05;letter-spacing:-.045em}section{margin:2rem 0}a{color:#335423}table{width:100%;border-collapse:collapse}th,td{padding:.55rem;text-align:left;border-bottom:1px solid #c6c8b5}caption{text-align:left;font-weight:650}
+</style>
+</head>
+<body><main>
+<header><p>Independent QA sample · Kanishk Thakar</p><h1>Keep the requisition stable across locales.</h1></header>
+<section><h2>All four link sets matched the public feed</h2><p>I compared public job IDs extracted from the HTML of each careers page against the public Ashby feed on December 11, 2026. All four pages returned HTTP 200, and all 35 distinct requisitions matched in each locale.</p>
+<table><caption>Requisitions linked by locale</caption><thead><tr><th scope="col">Careers route</th><th scope="col">Matching IDs</th></tr></thead><tbody><tr><td><a href="https://www.happyrobot.ai/careers">English</a></td><td>35 of 35</td></tr><tr><td><a href="https://www.happyrobot.ai/de/careers">German</a></td><td>35 of 35</td></tr><tr><td><a href="https://www.happyrobot.ai/es/careers">Spanish</a></td><td>35 of 35</td></tr><tr><td><a href="https://www.happyrobot.ai/fr/careers">French</a></td><td>35 of 35</td></tr></tbody></table></section>
+<section><h2>Keep location in the routing test</h2><p>Ten requisitions use the exact title “Forward Deployed Engineer.” A test that picks the first matching title could pass even when it opens the wrong vacancy. Locate the card by title and location, then assert the stable ID.</p>
+<ol><li>Find the San Francisco listing within each locale. Verify the target ends in <code>afd99ef3-78a8-47a1-8566-04f1cf73939d</code>.</li><li>Open Madrid or Chicago as a control and verify its distinct requisition ID.</li><li>When a requisition closes, rerun the ID comparison to catch a stale link without relying on a translated title.</li></ol>
+<p><a href="https://jobs.ashbyhq.com/happyrobot.ai/afd99ef3-78a8-47a1-8566-04f1cf73939d">San Francisco requisition</a> · <a href="https://api.ashbyhq.com/posting-api/job-board/happyrobot.ai?includeCompensation=true">Public Ashby job feed</a></p></section>
+</main></body></html>
