@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Taskdesk | Five slug functions, and a second login that replaces the first</title>
+<meta name="description" content="Independent work sample by Kanishk Thakar for the Taskdesk Student Software Engineer role: five slug implementations disagree on non-Latin and accented names, so taskdesk add --account with a Hindi label saves over the first login. Includes a fix, tests, a full passive site audit and a live slug playground.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Noto+Sans+Devanagari:wght@400;500&amp;display=swap">
+<style>
+:root{--bg:#fafaf8;--surface:#fff;--line:#e4e0d9;--line-strong:#d3cec6;--hover:#f3f2ee;--ink:#1c1917;--muted:#645d57;--faint:#a39d96;--live:#16a34a;--live-soft:#e7f5ec;--bad:#b42318;--bad-soft:#fdecea;--warn:#8a5a00;--warn-soft:#fff3d9;--band:#1c1917;--on-band:#fafaf8;--band-muted:#a8a29e;--r-sm:8px;--r-lg:12px;--r-xl:14px;--shadow:0 1px 2px rgb(41 37 36/.05),0 2px 8px -2px rgb(41 37 36/.08)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Geist,"Noto Sans Devanagari",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:60rem;margin:auto;padding-inline:clamp(1rem,4vw,2rem)}
+.notice{background:var(--band);color:var(--band-muted);position:sticky;top:0;z-index:5}
+.notice .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;padding-block:.5rem;font:400 12px/1.4 "Geist Mono",ui-monospace,monospace}
+.notice b{color:var(--on-band);font-weight:500}
+main{padding-block:2.6rem 3rem}
+.byline{font:400 13px/1.4 "Geist Mono",ui-monospace,monospace;color:var(--muted);margin:0}
+.live{display:inline-flex;align-items:center;gap:.45rem}.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 0 4px rgb(22 163 74/.18)}
+h1,h2,h3{color:var(--ink);letter-spacing:-.02em}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.08;font-weight:600;margin:.9rem 0 1.1rem;max-width:22ch}
+h2{font-size:clamp(24px,3.2vw,34px);font-weight:600;margin:3rem 0 .6rem;line-height:1.15}
+h3{font-size:18px;font-weight:600;margin:1.5rem 0 .35rem}
+p{max-width:70ch}
+.lede{font-size:18px;color:var(--ink)}
+.muted{color:var(--muted);font-size:14px}
+a{color:var(--ink);text-decoration-color:var(--faint);text-underline-offset:3px;overflow-wrap:anywhere}
+a:hover{text-decoration-color:var(--ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:1.15rem;box-shadow:var(--shadow)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.7rem;margin:1.6rem 0}
+.stat .n{font:600 30px/1 Geist,sans-serif;font-variant-numeric:tabular-nums}
+.stat .l{font-size:14px;color:var(--muted);margin-top:.45rem}
+.stat.dark{background:var(--band);border-color:var(--band)}.stat.dark .n{color:var(--on-band)}.stat.dark .l{color:var(--band-muted)}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.7rem;margin:1rem 0}
+.cmp h4{margin:0 0 .4rem;font:500 12px/1.3 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.cmp p{margin:.3rem 0;font-size:15px}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:38rem}
+th,td{text-align:left;padding:.5rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+td code,th code{white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font:500 12px/1.3 "Geist Mono",monospace;color:var(--muted);background:var(--hover)}
+pre{background:var(--band);color:var(--on-band);border-radius:var(--r-lg);padding:1rem 1.1rem;overflow:auto;font:400 13px/1.6 "Geist Mono",ui-monospace,monospace}
+code{font-family:"Geist Mono","Noto Sans Devanagari",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--hover);padding:.05rem .3rem;border-radius:6px;overflow-wrap:anywhere}
+pre code{background:none;padding:0}
+.e{color:var(--bad);font-weight:500}.c{color:var(--warn)}
+.pill{display:inline-block;font:500 12px/1 "Geist Mono",monospace;padding:.32rem .6rem;border-radius:999px;white-space:nowrap}
+.bad{background:var(--bad-soft);color:var(--bad)}.ok{background:var(--live-soft);color:var(--live)}.warn{background:var(--warn-soft);color:var(--warn)}
+details{border:1px solid var(--line);border-radius:var(--r-lg);margin:1rem 0;background:var(--surface)}
+summary{cursor:pointer;padding:1rem 1.2rem;font-weight:500}
+details>.inner{padding:0 1.2rem 1.2rem}
+ul{padding-left:1.2rem}li{margin:.3rem 0}
+label{display:block;font:500 12px/1.3 "Geist Mono",monospace;color:var(--muted);margin:.8rem 0 .3rem;text-transform:uppercase;letter-spacing:.04em}
+textarea,input[type=text]{width:100%;font:400 14px/1.5 "Geist Mono","Noto Sans Devanagari",monospace;border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:.6rem .7rem;color:var(--ink);background:#fff}
+textarea{min-height:7.5rem}
+button{font:500 14px/1 Geist,sans-serif;border-radius:999px;padding:.7rem 1.1rem;cursor:pointer;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink)}
+button.primary{background:var(--ink);border-color:var(--ink);color:var(--on-band)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--live);outline-offset:2px}
+.out{margin-top:1rem}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-block:1.4rem;font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="notice"><div class="wrap"><span><b>Independent work sample</b> · not affiliated with Taskdesk / Sauerbier &amp; Gutberlet GmbH</span><span>Public code and pages only · checked 11 Dec 2026</span></div></div>
+<main class="wrap">
+<p class="byline"><span class="live">Kanishk Thakar · 11 December 2026 · for Student Software Engineer (part-time)</span></p>
+<h1>Five slug functions, and a second login that quietly replaces the first</h1>
+<p class="lede">The comment in <code>kit/lib/connectors.mjs</code> says a second login to the same service gets “its own instance <code>&lt;service&gt;-&lt;account&gt;</code>”. That works for <code>--account work</code>. With <code>--account काम</code> (“work” in Hindi), <code>slug()</code> returns an empty string. <code>named()</code> then falls back to the bare service name. If a <code>gmail</code> connector already exists (the default login, or another non-Latin label), <code>connectors[name] = c</code> replaces it without a warning.</p>
+
+<div class="stats">
+<div class="card stat dark"><div class="n">5</div><div class="l">separate slug implementations I compared (kit, places, folders, 1Password, memory)</div></div>
+<div class="card stat"><div class="n">4 / 10</div><div class="l">test names that every one of them turns into <code>""</code> or a fixed fallback</div></div>
+<div class="card stat"><div class="n">3</div><div class="l">different ids for “Müller Bot”: <code>mu-ller-bot</code>, <code>m-ller-bot</code> and <code>muller-bot</code></div></div>
+<div class="card stat"><div class="n">13</div><div class="l">files on master matching the same <code>/[^a-z0-9]+/g</code> rule (GitHub code search)</div></div>
+</div>
+
+<h2>Evidence</h2>
+<h3>The second login</h3>
+<pre><code>// kit/lib/connectors.mjs @ b86edc9
+const label = account ? slug(account) : null              // slug('काम') === ''
+const named = base =&gt; wanted ?? (label ? `${base}-${label}` : base)   // '' is falsy → base
+…
+const connectors = loadConnectors()
+connectors[name] = c                                         // no "exists already" check here
+save(connectors)
+
+// kit/lib/util.mjs
+export const slug = s =&gt; s.toLowerCase().normalize('NFKD')
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')</code></pre>
+<div class="cmp">
+<div class="card"><h4>Expected</h4><p><code>taskdesk add gmail --account work</code>, then <code>taskdesk add gmail --account काम</code> leaves two connectors, as the comment promises. Or the second command refuses with “exists already”, as <code>renameConnector</code> already does a few lines later.</p></div>
+<div class="card"><h4>Observed</h4><p>The first command saves <code>gmail-work</code>. The second saves <code>gmail</code>, without its account label, because <code>if (label) c.account = label</code> skips it. If a plain <code>gmail</code> login already exists, it is replaced silently. A third login, with <code>--account राहुल</code>, replaces the second. Any name written only in Devanagari, Cyrillic, CJK or Arabic does the same.</p></div>
+<div class="card"><h4>Why it matters</h4><p>Taskdesk is “open to students at any university, in any country”, and its users will name things in their own languages. Open issues <a href="https://github.com/taskdeskdev/taskdesk/issues/1236">#1236</a> and <a href="https://github.com/taskdeskdev/taskdesk/issues/1248">#1248</a> and PRs <a href="https://github.com/taskdeskdev/taskdesk/pull/1221">#1221</a>, <a href="https://github.com/taskdeskdev/taskdesk/pull/1239">#1239</a> and <a href="https://github.com/taskdeskdev/taskdesk/pull/1253">#1253</a> fix this one call site at a time.</p></div>
+</div>
+
+<h3>The same ten names through all five implementations</h3>
+<p class="muted">Each function is copied as-is from <code>master</code> at <a href="https://github.com/taskdeskdev/taskdesk/commit/b86edc9">b86edc9</a> and run in Node 22 (MIT-licensed code, quoted for review). Results in red are empty or collapse to a shared fallback.</p>
+<div class="tbl"><table><thead><tr><th>Name</th><th><code>kit/lib/util.mjs</code> slug</th><th><code>server/places.ts</code></th><th><code>server/folderpick.ts</code></th><th><code>server/onepass.ts</code> slugOf</th><th><code>kit/lib/memstore.mjs</code> slugOf</th></tr></thead><tbody><tr><td>Müller Bot</td><td><code>mu-ller-bot</code></td><td><code>m-ller-bot</code></td><td><code>muller-bot</code></td><td><code>muller-bot</code></td><td><code>muller-bot</code></td></tr><tr><td>Déjà Vu</td><td><code>de-ja-vu</code></td><td><code>d-j-vu</code></td><td><code>deja-vu</code></td><td><code>deja-vu</code></td><td><code>deja-vu</code></td></tr><tr><td>Straße</td><td><code>stra-e</code></td><td><code>stra-e</code></td><td><code>strasse</code></td><td><code>stra-e</code></td><td><code>strasse</code></td></tr><tr><td>work</td><td><code>work</code></td><td><code>work</code></td><td><code>work</code></td><td><code>work</code></td><td><code>work</code></td></tr><tr><td>काम</td><td><span class="pill bad">""</span></td><td><code class="e">place</code></td><td><span class="pill bad">""</span></td><td><code class="e">vault</code></td><td><span class="pill bad">""</span></td></tr><tr><td>राहुल शर्मा</td><td><span class="pill bad">""</span></td><td><code class="e">place</code></td><td><span class="pill bad">""</span></td><td><code class="e">vault</code></td><td><span class="pill bad">""</span></td></tr><tr><td>東京</td><td><span class="pill bad">""</span></td><td><code class="e">place</code></td><td><span class="pill bad">""</span></td><td><code class="e">vault</code></td><td><span class="pill bad">""</span></td></tr><tr><td>Москва</td><td><span class="pill bad">""</span></td><td><code class="e">place</code></td><td><span class="pill bad">""</span></td><td><code class="e">vault</code></td><td><span class="pill bad">""</span></td></tr><tr><td>İstanbul</td><td><code>i-stanbul</code></td><td><code>i-stanbul</code></td><td><code>istanbul</code></td><td><code>istanbul</code></td><td><code>istanbul</code></td></tr><tr><td>Ærø</td><td><code>r</code></td><td><code>r</code></td><td><code>r</code></td><td><code>r</code></td><td><code>r</code></td></tr></tbody></table></div>
+<p class="muted">“Müller” is <code>mu-ller</code>, <code>m-ller</code> or <code>muller</code> depending on which file you ask. Two places named in Hindi both become <code>place</code>, and two 1Password vaults named in Russian both become <code>vault</code>. <code>Ærø</code> is <code>r</code> everywhere, because NFKD does not decompose Æ or ø.</p>
+
+<h2>The fix: one slug, with a stable fallback</h2>
+<p>Put one function in <code>kit/lib/util.mjs</code> and import it everywhere instead of redefining it. It folds the Latin letters NFKD can't handle, drops combining marks (as #1221 does), and gives every name that has no Latin letters a short, stable hash instead of <code>""</code>. That's the same idea #1253 uses for memory notes. The connector path also gets the “exists already” check that <code>renameConnector</code> has.</p>
+<pre><code>// kit/lib/util.mjs
+import { createHash } from 'node:crypto'
+const FOLD = { 'ß': 'ss', 'æ': 'ae', 'ø': 'o', 'œ': 'oe', 'đ': 'd', 'ł': 'l', 'þ': 'th', 'ı': 'i' }
+
+/** A stable ASCII id for any name. Never empty: names with no Latin letters get "&lt;prefix&gt;-&lt;8 hex&gt;". */
+export function slug(s, { max = 40, prefix = 'x' } = {}) {
+  const t = String(s ?? '').trim()
+  const ascii = t.toLowerCase()
+    .replace(/[ßæøœđłþı]/g, c =&gt; FOLD[c])
+    .normalize('NFKD').replace(/\p{M}/gu, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+    .slice(0, max).replace(/-+$/, '')
+  if (ascii) return ascii
+  if (!t) return ''
+  return `${prefix}-${createHash('sha1').update(t.normalize('NFC')).digest('hex').slice(0, 8)}`
+}
+
+// kit/lib/connectors.mjs
+const label = account ? slug(account, { prefix: 'account' }) : null
+…
+const connectors = loadConnectors()
+if (connectors[name] &amp;&amp; !replace) throw new Error(`${name} exists already. Use --name, or remove it first.`)
+connectors[name] = c</code></pre>
+<pre><code>// kit/test/util.test.mjs (node --test)
+test('slug: never empty, stable, distinct for different scripts', () =&gt; {
+  for (const n of ['काम', 'राहुल शर्मा', '東京', 'Москва']) {
+    assert.match(slug(n), /^x-[0-9a-f]{8}$/)
+    assert.equal(slug(n), slug(n))
+  }
+  assert.notEqual(slug('काम'), slug('राहुल शर्मा'))
+  assert.equal(slug('Straße'), 'strasse')
+  assert.equal(slug('Ærø'), 'aero')
+  assert.equal(slug('Müller Bot'), 'muller-bot')
+})</code></pre>
+<p class="muted">Changing the slug changes ids that are already saved (the open question in #1221). For connectors, nothing changes for names that already work, because only names that currently give <code>""</code> get a new form. A one-time migration can still match old dashed forms such as <code>mu-ller</code>, as #1221 suggests.</p>
+
+<h2>Try it: slug playground</h2>
+<p>Type names one per line. Every implementation above runs live in your browser, alongside the proposed one. The table flags empty results, names that collide within the same function, and functions that disagree with each other.</p>
+<div class="card">
+<label for="names">Names (one per line)</label>
+<textarea id="names" spellcheck="false">Müller Bot
+काम
+राहुल शर्मा
+work
+Straße
+東京
+Москва
+Ærø
+İstanbul
+Déjà Vu</textarea>
+<p style="margin-top:.8rem"><button class="primary" id="go">Run all slugs</button> <button id="conn">Simulate: taskdesk add gmail --account …</button></p>
+<div class="out" id="out" aria-live="polite"></div>
+</div>
+
+<h2>Full audit</h2>
+<details><summary>taskdesk.dev: routing, SEO, links, accessibility, performance and headers (46 sitemap URLs)</summary><div class="inner">
+<h3>Routing and sitemap</h3><ul>
+<li>Checked <strong>46 of 46</strong> sitemap URLs: <strong>all return 200</strong> with no redirects. All 46 are self-canonical, have a unique title and description, and have exactly one h1. og:title, og:image and og:url are on all 46, and all match. JSON-LD on 10 pages parses. Only 4 titles are longer than 60 characters and 3 descriptions longer than 160. This is one of the cleanest sites I've audited.</li>
+<li><code>http://</code> and <code>www.</code> return 301 to <code>https://taskdesk.dev/</code> (GitHub Pages). A made-up path returns a real 404. <code>/careers</code> and <code>/careers.html</code> both return 200, and the sitemap lists the .html one.</li>
+<li><strong>Job structured data vs page text:</strong> on all 3 careers pages, the visible text says “Fully remote: the US or anywhere in the world”. The JobPosting JSON-LD, however, limits <code>applicantLocationRequirements</code> to 14 countries (US, CA, GB, IE, DE, NL, FR, ES, PL, PT, IN, BR, MX, AU). Job search engines that read the JSON-LD may hide the roles from students in other countries. Either list more countries or make the text match.</li></ul>
+<h3>Links</h3><ul><li><strong>920 of 924</strong> unique links across all 46 pages return 200. The other 4: Vultr's and Scaleway's deploy consoles return 403 to logged-out requests (expected), and 2 TikTok URLs refused my connection (a network block on my side, not a broken link).</li></ul>
+<h3>Accessibility basics</h3><ul><li><code>lang="en"</code> on 46 of 46 pages, 0 images without alt, and one h1 per page.</li></ul>
+<h3>Performance basics</h3><ul><li>Median HTML is 13 KB (largest is 136 KB, the changelog). Fonts are self-hosted (<code>fonts/geist.woff2</code>) and there are two small stylesheets.</li></ul>
+<h3>Passive security hygiene</h3><ul><li>GitHub Pages serves HSTS (<code>max-age=31556952</code>). There is no CSP, X-Frame-Options, Referrer-Policy or Permissions-Policy header, which GitHub Pages doesn't let you set (a <code>&lt;meta http-equiv="Content-Security-Policy"&gt;</code> would partly cover it). <code>/.well-known/security.txt</code> returns 404, but <a href="https://taskdesk.dev/security.html">/security.html</a> and the repo's SECURITY.md explain how to report.</li></ul>
+<h3>Functional check</h3><ul><li>I followed the code path behind <code>taskdesk add &lt;name&gt; --account a</code> (documented in <code>kit/bin/taskdesk</code> usage) by reading the source and running its exact slug and naming logic in Node. I did not install or run Taskdesk against any account.</li></ul>
+</div></details>
+
+<h2>Why I fit</h2>
+<p>I'm a B.Tech Data Science student at NMIMS in Mumbai, and Hindi is one of the languages I build for. My Hindi voice LoRA lab measures WER and CER on Devanagari text, so normalization bugs like this one are familiar to me. I work in TypeScript and JavaScript (Next.js, Expo, Node) and Python. At Taiuo Tech I built FastAPI + Next.js + Expo apps for US clients. I can do 15–20 hours a week alongside my studies, with more during semester breaks.</p>
+
+<footer>Independent work sample prepared by Kanishk Thakar. Taskdesk did not commission or review it. Code excerpts are from github.com/taskdeskdev/taskdesk (MIT) and are quoted for review. All site checks were passive page loads. · <a href="https://kanishkthakar.github.io/yc-career-page-notes/">All work samples</a> · kanishkthakar@gmail.com</footer>
+</main>
+<script>
+const IMPL={
+ 'kit util.mjs':s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),
+ 'places.ts':s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)||'place',
+ 'folderpick.ts':n=>n.normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40).replace(/-+$/,''),
+ 'onepass.ts':n=>n.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'vault',
+ 'memstore.mjs':s=>String(s??'').replace(/ß/g,'ss').normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60).replace(/-+$/,'')
+};
+const FOLD={'ß':'ss','æ':'ae','ø':'o','œ':'oe','đ':'d','ł':'l','þ':'th','ı':'i'};
+// SHA-1 (synchronous, small) so the proposed slug matches node:crypto exactly
+function sha1(str){const b=new TextEncoder().encode(str);const l=b.length;const w=new Uint32Array(((l+9+63)>>6)<<4);for(let i=0;i<l;i++)w[i>>2]|=b[i]<<(24-(i&3)*8);w[l>>2]|=0x80<<(24-(l&3)*8);w[w.length-1]=l*8;
+ let h0=0x67452301,h1=0xefcdab89,h2=0x98badcfe,h3=0x10325476,h4=0xc3d2e1f0;const x=new Uint32Array(80);
+ for(let j=0;j<w.length;j+=16){for(let t=0;t<16;t++)x[t]=w[j+t];for(let t=16;t<80;t++){const v=x[t-3]^x[t-8]^x[t-14]^x[t-16];x[t]=(v<<1)|(v>>>31);}
+  let a=h0,b2=h1,c=h2,d=h3,e=h4;for(let t=0;t<80;t++){const f=t<20?(b2&c)|(~b2&d):t<40?b2^c^d:t<60?(b2&c)|(b2&d)|(c&d):b2^c^d;const k=t<20?0x5a827999:t<40?0x6ed9eba1:t<60?0x8f1bbcdc:0xca62c1d6;
+   const tmp=(((a<<5)|(a>>>27))+f+e+k+x[t])>>>0;e=d;d=c;c=((b2<<30)|(b2>>>2))>>>0;b2=a;a=tmp;}
+  h0=(h0+a)>>>0;h1=(h1+b2)>>>0;h2=(h2+c)>>>0;h3=(h3+d)>>>0;h4=(h4+e)>>>0;}
+ return [h0,h1,h2,h3,h4].map(v=>v.toString(16).padStart(8,'0')).join('');}
+function proposed(s,{max=40,prefix='x'}={}){const t=String(s??'').trim();const ascii=t.toLowerCase().replace(/[ßæøœđłþı]/g,c=>FOLD[c]).normalize('NFKD').replace(/\p{M}/gu,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,max).replace(/-+$/,'');
+ if(ascii)return ascii;if(!t)return '';return `${prefix}-${sha1(t.normalize('NFC')).slice(0,8)}`;}
+const ALL={...IMPL,'proposed':s=>proposed(s)};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+function run(){const names=[...new Set($('names').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean))].slice(0,40);
+ const res={};for(const k in ALL)res[k]=names.map(n=>ALL[k](n));
+ const fallbacks={'places.ts':'place','onepass.ts':'vault'};
+ let issues=0;let html='<div class="tbl"><table><thead><tr><th>Name</th>'+Object.keys(ALL).map(k=>`<th>${esc(k)}</th>`).join('')+'</tr></thead><tbody>';
+ names.forEach((n,i)=>{html+=`<tr><td>${esc(n)}</td>`;for(const k in ALL){const v=res[k][i];const dup=res[k].filter((x,j)=>x===v&&names[j]!==n).length>0;
+  const bad=v===''||v===fallbacks[k];if(bad||dup)issues++;
+  html+=`<td>${v===''?'<span class="pill bad">""</span>':`<code class="${bad?'e':dup?'c':''}">${esc(v)}</code>`}${dup?' <span class="pill warn">collides</span>':''}</td>`;}
+  html+='</tr>';});
+ html+='</tbody></table></div>';
+ const disagree=names.filter((n,i)=>new Set(Object.keys(IMPL).map(k=>res[k][i]).filter(v=>v&&v!=='place'&&v!=='vault')).size>1);
+ const pe=res['proposed'].filter(v=>v==='').length,pd=res['proposed'].filter((v,i)=>res['proposed'].indexOf(v)!==i).length;
+ $('out').innerHTML=`<p><strong>${names.length}</strong> names, with <strong>${issues}</strong> empty, fallback or colliding results across the five current functions. The current functions disagree on <strong>${disagree.length}</strong> name(s)${disagree.length?': '+disagree.map(esc).join(', '):''}. The proposed slug gives <strong>${pe}</strong> empty and <strong>${pd}</strong> colliding results.</p>`+html;}
+function conn(){const accounts=$('names').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean).slice(0,12);
+ const store={},log=[];for(const a of accounts){const label=IMPL['kit util.mjs'](a);const name=label?`gmail-${label}`:'gmail';log.push(`<tr><td>taskdesk add gmail --account ${esc(a)}</td><td><code>${esc(name)}</code></td><td>${store[name]?`<span class="pill bad">replaces “${esc(store[name])}”</span>`:'<span class="pill ok">new</span>'}</td><td><code>${esc('gmail-'+proposed(a,{prefix:'account'}))}</code></td></tr>`);store[name]=a;}
+ $('out').innerHTML='<p>The current code saves the connector under the name in the second column. The last column shows the name the proposed fix would use.</p><div class="tbl"><table><thead><tr><th>Command</th><th>Saved as (today)</th><th>Result</th><th>With the fix</th></tr></thead><tbody>'+log.join('')+'</tbody></table></div>';}
+$('go').addEventListener('click',run);$('conn').addEventListener('click',conn);run();
+</script>
+</body>
+</html>
