@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rebolt | The footer Status link and an agent-draft sign-off gate</title>
+<meta name="description" content="An independent work sample by Kanishk Thakar: the Status link on rebolt.ai, a full passive site audit, and a working demo of a validation gate between an agent-drafted finding and engineer sign-off.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0a0b;--paper:#fff;--fog:#ebecee;--fog2:#d7d9dc;--line:#c8c8c4;--muted:#4e4e54;--muted2:#6e6e74;--amber:#ffaf00;--amber-d:#e59d00;--sky:#7cc4f8;--bad:#a1260d;--ok:#11603a;
+--sans:"Helvetica Now Display","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box;border-radius:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans);letter-spacing:-.005em}
+.wrap{max-width:68rem;margin:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+.notice{background:var(--ink);color:#fff;font:500 12px/1.4 var(--mono);letter-spacing:.02em;text-transform:uppercase}
+.notice .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1rem;padding-block:.65rem}
+.notice b{font-weight:500;color:var(--amber)}
+.stripes{height:10px;background:repeating-linear-gradient(135deg,var(--amber) 0 10px,var(--ink) 10px 20px)}
+main{padding-block:2.4rem 1rem}
+.byline{font:13px/1.4 var(--mono);color:var(--muted);margin:0 0 1.4rem}
+.kicker{display:inline-block;font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;background:var(--fog);padding:.45rem .6rem;margin-bottom:.8rem}
+h1{font-size:clamp(2rem,5.6vw,3.6rem);line-height:1.02;letter-spacing:-.035em;font-weight:500;margin:0 0 1.2rem;max-width:20ch;text-wrap:balance}
+h1 span{background:var(--amber);padding:0 .15em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+h2{font-size:clamp(1.45rem,3.2vw,2.1rem);letter-spacing:-.03em;font-weight:500;line-height:1.1;margin:3.2rem 0 .8rem;padding-top:1rem;border-top:1px solid var(--ink)}
+h3{font-size:1.1rem;font-weight:500;margin:1.4rem 0 .4rem}
+p,li{max-width:70ch}
+a{color:var(--ink);text-decoration-color:var(--amber-d);text-decoration-thickness:2px;text-underline-offset:3px;overflow-wrap:anywhere}
+a:hover{text-decoration-color:var(--ink)}
+code,.mono{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+.lead{font-size:1.15rem;max-width:62ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--ink)}
+.grid2>div{padding:1.1rem 1.2rem}
+.grid2>div+div{border-left:1px solid var(--ink)}
+.label{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 .4rem}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hi td{background:#fff3d6}
+pre{background:var(--ink);color:#f2f2f2;padding:1rem 1.1rem;overflow:auto;font:13px/1.55 var(--mono);margin:.6rem 0 1.2rem;max-width:100%}
+pre .c{color:#9a9aa0}pre .k{color:var(--amber)}pre .s{color:var(--sky)}
+details{border:1px solid var(--ink);margin:.7rem 0;background:#fff}
+summary{cursor:pointer;padding:.9rem 1.1rem;font-weight:500;list-style-position:inside}
+summary span{font:12px var(--mono);color:var(--muted);margin-left:.4rem}
+details[open] summary{border-bottom:1px solid var(--line);background:var(--fog)}
+details>div{padding:.4rem 1.1rem 1rem}
+details li{margin:.25rem 0}
+.pill{display:inline-block;font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:.3rem .4rem;white-space:nowrap}
+.p-ok{background:#dff3e7;color:var(--ok)}.p-bad{background:#fbe2dc;color:var(--bad)}.p-note{background:#fff0c7;color:#6b4a00}
+/* demo */
+.demo{border:1px solid var(--ink);background:var(--fog)}
+.demo-top{display:flex;flex-wrap:wrap;gap:.5rem;padding:1rem;border-bottom:1px solid var(--ink);background:#fff}
+.demo-body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.demo-body>div{padding:1rem;min-width:0}
+.demo-body>div+div{border-left:1px solid var(--ink);background:#fff}
+button{font:500 14px/1 var(--sans);cursor:pointer;border:1px solid var(--ink);background:#fff;color:var(--ink);padding:.6rem .8rem;min-height:40px}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+button.primary{background:var(--amber);border-color:var(--amber);font-weight:500}
+button.primary:hover{background:var(--amber-d)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+textarea{width:100%;min-height:22rem;font:12.5px/1.5 var(--mono);border:1px solid var(--line);padding:.7rem;background:#fff;color:var(--ink);resize:vertical}
+.state{font:500 1.35rem/1.15 var(--sans);letter-spacing:-.02em;margin:.2rem 0 .7rem}
+.issues{list-style:none;padding:0;margin:.4rem 0 1rem}
+.issues li{border-left:4px solid var(--line);padding:.35rem .6rem;margin:.35rem 0;background:var(--fog);font-size:.92rem}
+.issues li.err{border-color:var(--bad)}.issues li.warn{border-color:var(--amber-d)}.issues li.pass{border-color:var(--ok)}
+.issues code{font-size:.82em}
+.receipt{font:12px/1.5 var(--mono);background:var(--ink);color:#eee;padding:.8rem;overflow-wrap:anywhere;white-space:pre-wrap}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0}
+.small{font-size:.86rem;color:var(--muted)}
+footer{border-top:1px solid var(--ink);margin-top:3rem;padding-block:1.4rem 2.4rem;font-size:.88rem;color:var(--muted)}
+@media(max-width:760px){.grid2,.demo-body{grid-template-columns:1fr}.grid2>div+div,.demo-body>div+div{border-left:0;border-top:1px solid var(--ink)}textarea{min-height:16rem}body{font-size:16px}}
+</style>
+<body>
+<div class="notice"><div class="wrap"><span>Independent engineering work sample · <b>not affiliated with Rebolt</b></span><span>Rebolt is a trademark of its owner</span></div></div>
+<div class="stripes" aria-hidden="true"></div>
+<main class="wrap">
+<p class="byline">Kanishk Thakar · 10 December 2026 · for the Founding Backend Software Engineer role</p>
+<span class="kicker">Observed on www.rebolt.ai · footer → Status</span>
+<h1>The Status link on every page leads to <span>a vendor’s sales page.</span></h1>
+<p class="lead">An MRO planner who suspects an outage does what operators do: scroll to the footer and click <b>Status</b>. On rebolt.ai that link is <code>https://statuspage.incident.io/rebolt</code>. It answers with a <code>307</code> to <code>incident.io/status-pages?…&amp;desired_slug=rebolt</code>, which is incident.io’s product page for buying a status page. No Rebolt status is shown. The same link is in the footer of all 14 of the 14 public pages I crawled.</p>
+
+<h2>Evidence you can check</h2>
+<div class="grid2">
+<div><p class="label">Expected</p><p>A public page listing Rebolt components (app, agents, connectors) with current state and incident history, or no Status link until one exists.</p></div>
+<div><p class="label">Observed · 10 Dec 2026, curl, no cookies</p><p><code>GET statuspage.incident.io/rebolt</code> → <code>307</code><br><code>Location: https://incident.io/status-pages?utm_source=status-page&amp;desired_slug=rebolt</code><br>→ <code>200</code>, title <i>“Status Pages | incident.io”</i>.</p></div>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>Check</th><th>Result</th></tr></thead>
+<tbody>
+<tr class="hi"><td>Pages whose footer links to <code>statuspage.incident.io/rebolt</code></td><td class="n">14 of 14</td></tr>
+<tr><td>Final page shows a Rebolt status</td><td>No: incident.io marketing page with <code>desired_slug=rebolt</code> in the query</td></tr>
+<tr><td>Other status link on the site or on <a href="https://trust.rebolt.ai/">trust.rebolt.ai</a></td><td>None found (searched the home page and the Trust Center HTML for “status”)</td></tr>
+<tr><td>Every other link on those 14 pages</td><td>58 of 58 resolve to 200</td></tr>
+</tbody></table></div>
+<p><b>Why it matters for a backend team.</b> The home page says agents work on top of the M&amp;E and ERP systems operators already run. When an AMOS or SAP connector stalls, the first thing a customer checks is the status page, and right now that click looks like a dead end. My guess is that the slug was planned and never published. I can’t see whether a page exists under another name.</p>
+
+<h2>The fix</h2>
+<p>Either publish the incident.io page under the <code>rebolt</code> slug or point the footer at a page that exists. To stop it coming back, add a check to CI that follows each external footer link and fails when the redirect lands on a different host’s sign-up flow.</p>
+<pre><span class="c">// footer links: keep the Status entry behind a URL that is known to exist</span>
+<span class="k">const</span> STATUS_URL = process.env.NEXT_PUBLIC_STATUS_URL; <span class="c">// e.g. the published incident.io page</span>
+<span class="k">const</span> companyLinks = [
+  { label: <span class="s">"Careers"</span>, href: <span class="s">"https://www.ycombinator.com/companies/rebolt/jobs"</span> },
+  ...(STATUS_URL ? [{ label: <span class="s">"Status"</span>, href: STATUS_URL }] : []),
+];</pre>
+<pre><span class="c"># scripts/check_external_links.py  (runs in CI after `next build`)</span>
+<span class="k">import</span> sys, urllib.parse, requests
+EXPECT = {  <span class="c"># link -> host the final response must be on</span>
+  <span class="s">"https://statuspage.incident.io/rebolt"</span>: <span class="s">"statuspage.incident.io"</span>,
+  <span class="s">"https://trust.rebolt.ai/"</span>: <span class="s">"trust.rebolt.ai"</span>,
+}
+failed = []
+<span class="k">for</span> url, host <span class="k">in</span> EXPECT.items():
+    r = requests.get(url, timeout=15, allow_redirects=True)
+    final = urllib.parse.urlparse(r.url)
+    q = urllib.parse.parse_qs(final.query)
+    <span class="k">if</span> r.status_code != 200 <span class="k">or</span> final.hostname != host <span class="k">or</span> <span class="s">"desired_slug"</span> <span class="k">in</span> q:
+        failed.append(f<span class="s">"{url} -> {r.status_code} {r.url}"</span>)
+<span class="k">if</span> failed:
+    sys.exit(<span class="s">"external link check failed:\n"</span> + <span class="s">"\n"</span>.join(failed))</pre>
+<p class="small">Today this script fails on the first entry: the final host is <code>incident.io</code> and the query carries <code>desired_slug=rebolt</code>.</p>
+
+<h2>Full audit</h2>
+<p>Everything below was passive and run on 10 December 2026: normal GET requests with at most 4 in flight, no login, nothing submitted. Raw CSVs are kept privately; this page shows summaries.</p>
+
+<details><summary>Routing and SEO <span>7 of 7 sitemap URLs + 7 footer-linked pages</span></summary><div>
+<ul>
+<li><b>Sitemap:</b> all 7 of 7 URLs in <code>/sitemap.xml</code> return 200 with no redirect, a self-referencing canonical, <code>index, follow</code>, one <code>h1</code>, and og:title, og:image and og:url. 6 of 7 carry <code>lastmod</code>.</li>
+<li><span class="pill p-note">Gap</span> The footer links to 5 indexable pages that are <b>not in the sitemap</b>: <code>/integrations</code>, <code>/integrations/amos</code>, <code>/integrations/sap</code>, <code>/integrations/trax</code> and <code>/integrations/quantum</code>. Each has <code>index, follow</code>, its own canonical and valid JSON-LD. These are the pages that answer “Does Rebolt work with AMOS?”, so they belong in the sitemap. <code>/bootcamp</code> and <code>/sales</code> are <code>noindex</code> and correctly left out.</li>
+<li><b>Titles and descriptions:</b> 14 of 14 unique. 2 descriptions run past ~160 characters (<code>/integrations</code> 201, <code>/integrations/quantum</code> 162).</li>
+<li><b>hreflang:</b> none on 14 pages. That’s fine for an English-only site, though security.txt lists <code>Preferred-Languages: en, es</code>.</li>
+<li><b>JSON-LD:</b> present on 9 of 14 pages, and 9 of 9 parse as valid JSON. The home page Organization graph includes the legal name, logo, email and topics.</li>
+<li><b>robots.txt:</b> valid. It disallows app routes (<code>/organization</code>, <code>/auth/</code>, <code>/api/</code> and others) for all agents and AI crawlers alike, and declares the sitemap.</li>
+<li><span class="pill p-note">Note</span> <b>404 behaviour:</b> one made-up path (<code>/this-page-does-not-exist-…</code>) returns no 404. It gets a <code>307</code> into the sign-in flow on <code>auth.rebolt.ai</code>, then <code>accounts.rebolt.ai</code>, and ends at 200 “Sign in”. A mistyped marketing URL lands on a login form, and crawlers see a 200 for a missing page. A matcher in the middleware that limits auth redirects to app routes would give public misses a real 404.</li>
+<li><b>Host redirects:</b> <code>http://rebolt.ai</code> → 308 → <code>https://rebolt.ai/</code> → 307 → <code>https://www.rebolt.ai/</code>: two hops, and the second is temporary. A single 308 straight to the www origin would be cleaner. <code>/contact/</code> with a trailing slash serves 200, and its canonical points to <code>/contact</code>.</li>
+</ul></div></details>
+
+<details><summary>Links <span>59 unique targets on 14 pages</span></summary><div>
+<ul>
+<li>53 internal and 6 external unique link targets, plus <code>mailto:contact@rebolt.ai</code>.</li>
+<li>58 of 59 end at 200. Five of them go through redirects (apex and <code>http</code> variants of the home page, and <code>rebolt.ai/privacy</code>), all landing on the right page.</li>
+<li><span class="pill p-bad">Broken in effect</span> 1 of 59: <code>statuspage.incident.io/rebolt</code> (the headline above), linked from 14 of 14 pages.</li>
+<li>All 34 media-kit downloads (PNG, SVG, ZIP, boilerplate.md) return 200.</li>
+</ul></div></details>
+
+<details><summary>Accessibility basics <span>14 pages</span></summary><div>
+<ul>
+<li><code>lang="en"</code> on 14 of 14 pages.</li>
+<li>Images without an <code>alt</code> attribute: 0 of 94.</li>
+<li>Form controls without a label: 0 real cases. The one automated flag, on <code>/sales</code>, is the visually hidden native <code>&lt;select&gt;</code> behind a labelled custom dropdown, so it’s a false positive.</li>
+<li>Heading order: 11 of 14 pages never skip a level. <code>/privacy</code> and <code>/terms</code> jump h2 → h4, and <code>/dpa</code> jumps h1 → h3.</li>
+<li>Contrast spot checks (WCAG ratio): body ink <code>#0A0A0B</code> on white 19.8; <code>#4E4E54</code> on white 8.3; list numerals <code>#76767A</code> on white 4.52 (passes AA, just); <code>#6E6E74</code> on white 5.1; placeholder <code>#4E5157</code> on <code>#EBECEE</code> 6.7; ink on amber <code>#FFAF00</code> 10.7. White on amber would be 2.2, and the site doesn’t use it for text.</li>
+</ul></div></details>
+
+<details><summary>Performance basics <span>home page</span></summary><div>
+<ul>
+<li>HTML 148 KB. 34 resources referenced from the HTML (18 JS chunks, 2 stylesheets, a self-hosted font, images and icons), about 2.26 MB in total, measured uncompressed with curl.</li>
+<li>Render-blocking: 2 stylesheets in <code>&lt;head&gt;</code>, which is normal for Next.js. The one script without <code>async</code>/<code>defer</code> is the <code>noModule</code> polyfill, which modern browsers skip.</li>
+<li>Served by Vercel with <code>x-vercel-cache: HIT</code> and prerendered (<code>x-nextjs-prerender: 1</code>).</li>
+</ul></div></details>
+
+<details><summary>Passive security hygiene <span>response headers on 3 URLs</span></summary><div>
+<ul>
+<li><span class="pill p-ok">Present</span> HSTS (<code>max-age=63072000</code>), <code>X-Frame-Options: SAMEORIGIN</code>, CSP <code>frame-ancestors</code> limited to rebolt.ai, <code>Referrer-Policy: strict-origin-when-cross-origin</code>, a <code>Permissions-Policy</code> that denies camera and geolocation, and <code>X-Content-Type-Options: nosniff</code>.</li>
+<li>The CSP covers framing only. There are no script or connect directives, which is a common choice for a marketing site. HSTS has no <code>includeSubDomains</code>.</li>
+<li>HTTP redirects to HTTPS with 308.</li>
+<li><code>/.well-known/security.txt</code> exists with Contact, an Expires date of 2027-11-11 (still valid), Policy and Canonical. There’s a published disclosure policy at <code>/security</code>.</li>
+<li>Source maps: none referenced from the 19 JS chunks and 2 stylesheets the HTML loads.</li>
+</ul></div></details>
+
+<details><summary>Functional test <span>“Work email” demo-request field, 18 inputs</span></summary><div>
+<p>The “Request a demo” field on the home page and <code>/integrations</code> checks the address in the browser and rejects personal email. I typed inputs into the same rules the shipped bundle uses and submitted nothing.</p>
+<ul>
+<li>7 of 18 rejected as expected: empty, whitespace, <code>planner</code>, <code>planner@airline</code>, <code>planner@gmail.com</code>, the same in capitals, and with surrounding spaces.</li>
+<li>2 company domains accepted as expected.</li>
+<li><span class="pill p-note">Gap</span> 9 consumer addresses are accepted as “work email” because the check is an exact match against a 25-domain list: <code>googlemail.com</code>, <code>outlook.in</code>, <code>yahoo.co.in</code>, <code>hotmail.es</code>, <code>yahoo.es</code>, <code>proton.me</code>, <code>me.com</code>, <code>rediffmail.com</code>, and <code>gmail.com.</code> with a trailing dot. Spanish and Indian variants matter for a team hiring in Madrid and Barcelona. I’d move the check to the server, normalise the domain (lowercase, strip the trailing dot) and use a maintained free-mail list. The browser check can stay for fast feedback.</li>
+</ul></div></details>
+
+<h2>Demo: a gate between an agent’s draft and an engineer’s signature</h2>
+<p>Rebolt’s home page puts it plainly: agents do the work, engineers review and sign. The backend contract in that sentence is strict: no agent output reaches a signer unless it is well formed and consistent, and no agent can sign. Below is a small version of that gate. <b>The schema is mine and only illustrative. It isn’t Rebolt’s.</b> Pick a draft or edit the JSON, then validate. Signing produces a receipt keyed by a SHA-256 of the exact payload, so signing the same draft twice doesn’t create a second record.</p>
+<div class="demo">
+<div class="demo-top" role="group" aria-label="Sample agent drafts">
+<button type="button" data-p="ok" aria-pressed="true">Clean repair draft</button>
+<button type="button" data-p="defer">Deferral, MEL item missing</button>
+<button type="button" data-p="ata">ATA mismatch</button>
+<button type="button" data-p="selfsign">Agent tried to sign</button>
+<button type="button" data-p="lowconf">Low-confidence evidence</button>
+<button type="button" data-p="broken">Malformed JSON</button>
+</div>
+<div class="demo-body">
+<div><label class="label" for="draft">Agent draft (JSON, editable)</label><textarea id="draft" spellcheck="false"></textarea>
+<div class="row"><button type="button" class="primary" id="validate">Validate draft</button><span class="small">Today is treated as 2026-12-10 for date rules.</span></div></div>
+<div aria-live="polite"><p class="label">Gate result</p><p class="state" id="state">–</p><ul class="issues" id="issues"></ul>
+<div class="row"><button type="button" id="sign" disabled>Engineer: sign as reviewed</button></div>
+<div id="receiptWrap" hidden><p class="label">Sign-off receipt</p><div class="receipt" id="receipt"></div></div></div>
+</div></div>
+<p class="small">Rules: required fields and types; the ATA chapter must match the task reference prefix; a deferral needs an MEL item and a due date after today; parts need a part number and quantity ≥ 1; every claim needs evidence; <code>signed_by</code> must be null on an agent draft; confidence below 0.7 still reaches review but is flagged first in the queue.</p>
+
+<h2>Why I fit</h2>
+<p>Most of my recent work sits on the line between automated output and a human who has to approve it. In Human Graph I connected speech recognition and LLM planning to browser and file workflows, and built action-bound approvals, cancellation and receipts so every agent action could be reviewed and recovered. NyayaLens keeps OCR confidence and the image regions behind each reading, and sends conflicting readings to human review. At Taiuo Tech I built FastAPI and Next.js workflows for US clients with structured response validation on model output. Python, TypeScript, FastAPI, SQL and Docker are my everyday stack, and I can work US-hours overlap.</p>
+</main>
+<footer class="wrap">Independent work sample prepared by Kanishk Thakar. Rebolt did not commission or review it. All observations were made on public pages on 10 December 2026. Contact: <a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a></footer>
+<script>
+(function(){
+const TODAY="2026-12-10";
+const base={draft_id:"drf_0193",aircraft:"XX-DEMO",task_ref:"AMM 32-11-00-200-801",ata_chapter:"32",
+ finding:"Corrosion on left main gear trunnion fitting, within limits after blend-out.",
+ disposition:"repair_per_srm",references:[{doc:"SRM 32-11-01",rev:"R14"}],
+ parts:[{pn:"DEMO-PN-1001",qty:2}],mel_item:null,deferral_due:null,
+ evidence:[{claim:"within limits",source:"inspection photo 3, depth gauge reading",confidence:0.91}],
+ drafted_by:"agent",signed_by:null};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const P={ok:clone(base),
+ defer:Object.assign(clone(base),{disposition:"defer_per_mel",deferral_due:"2026-12-01",parts:[]}),
+ ata:Object.assign(clone(base),{ata_chapter:"27"}),
+ selfsign:Object.assign(clone(base),{signed_by:"agent-planner-1"}),
+ lowconf:Object.assign(clone(base),{evidence:[{claim:"within limits",source:"inspection photo 3",confidence:0.55}]}),
+ broken:null};
+const BROKEN='{\n  "draft_id": "drf_0193",\n  "aircraft": "XX-DEMO",\n  "task_ref": "AMM 32-11-00-200-801",\n  "ata_chapter": "32",\n  "parts": [ { "pn": "DEMO-PN-1001", "qty": 2 }\n';
+const DISP=["repair_per_srm","replace","defer_per_mel","no_fault_found"];
+const ta=document.getElementById("draft"),st=document.getElementById("state"),iss=document.getElementById("issues"),
+ signBtn=document.getElementById("sign"),rw=document.getElementById("receiptWrap"),rc=document.getElementById("receipt");
+const signed=new Map();let current=null;
+function load(k){ta.value=k==="broken"?BROKEN:JSON.stringify(P[k],null,2);
+ document.querySelectorAll("[data-p]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.p===k)));run();}
+function check(d){const E=[],W=[],OK=[];
+ const req={draft_id:"string",aircraft:"string",task_ref:"string",ata_chapter:"string",finding:"string",disposition:"string",references:"array",parts:"array",evidence:"array",drafted_by:"string"};
+ for(const[k,t]of Object.entries(req)){const v=d[k];const ok=t==="array"?Array.isArray(v):typeof v===t&&v.trim()!=="";if(!ok)E.push(["<code>"+k+"</code> is required ("+t+")"]);}
+ if(E.length)return{E,W,OK};
+ const m=/^AMM (\d{2})-\d{2}-\d{2}(-\d{3}-\d{3})?$/.exec(d.task_ref);
+ if(!m)E.push(["<code>task_ref</code> must look like <code>AMM 32-11-00-200-801</code>"]);
+ else if(m[1]!==d.ata_chapter)E.push(["ATA chapter <code>"+d.ata_chapter+"</code> does not match task reference chapter <code>"+m[1]+"</code>"]);
+ else OK.push("ATA chapter matches task reference");
+ if(!DISP.includes(d.disposition))E.push(["<code>disposition</code> must be one of "+DISP.join(", ")]);
+ if(d.disposition==="defer_per_mel"){
+  if(!d.mel_item)E.push(["Deferral needs an <code>mel_item</code>"]);
+  if(!d.deferral_due||!/^\d{4}-\d{2}-\d{2}$/.test(d.deferral_due))E.push(["Deferral needs <code>deferral_due</code> as YYYY-MM-DD"]);
+  else if(d.deferral_due<=TODAY)E.push(["<code>deferral_due</code> "+d.deferral_due+" is not after "+TODAY]);
+ }else if(d.mel_item||d.deferral_due)W.push("MEL fields set on a non-deferral disposition; they will be ignored");
+ if(d.disposition==="repair_per_srm"&&!d.references.some(r=>r&&/^SRM /.test(r.doc||"")))E.push(["A repair per SRM needs an SRM reference"]);
+ d.references.forEach((r,i)=>{if(!r||!r.doc||!r.rev)E.push(["<code>references["+i+"]</code> needs <code>doc</code> and <code>rev</code>"]);});
+ d.parts.forEach((p,i)=>{if(!p||typeof p.pn!=="string"||!p.pn.trim())E.push(["<code>parts["+i+"].pn</code> is required"]);
+  if(!p||!Number.isInteger(p.qty)||p.qty<1)E.push(["<code>parts["+i+"].qty</code> must be an integer ≥ 1"]);});
+ if(d.disposition==="replace"&&d.parts.length===0)E.push(["A replacement needs at least one part"]);
+ if(d.evidence.length===0)E.push(["At least one evidence item is required"]);
+ let low=false;d.evidence.forEach((e,i)=>{if(!e||!e.claim||!e.source)E.push(["<code>evidence["+i+"]</code> needs <code>claim</code> and <code>source</code>"]);
+  else if(typeof e.confidence!=="number"||e.confidence<0||e.confidence>1)E.push(["<code>evidence["+i+"].confidence</code> must be 0–1"]);
+  else if(e.confidence<0.7){low=true;W.push("Evidence for “"+e.claim+"” has confidence "+e.confidence+": flag for engineer attention");}});
+ if(d.drafted_by!=="agent")W.push("<code>drafted_by</code> is not \"agent\"; this gate is for agent drafts");
+ if(d.signed_by!==null&&d.signed_by!==undefined)E.push(["<code>signed_by</code> must be null: an agent draft cannot carry a signature"]);
+ if(!E.length)OK.push("All required fields present and typed");
+ return{E,W,OK,low};}
+function render(state,items){st.textContent=state;iss.innerHTML=items.map(([c,t])=>'<li class="'+c+'">'+t+"</li>").join("");}
+function run(){rw.hidden=true;signBtn.disabled=true;current=null;let d;
+ try{d=JSON.parse(ta.value)}catch(e){render("Rejected: not valid JSON",[["err","Parser: "+String(e.message).replace(/</g,"&lt;")]]);return;}
+ if(!d||typeof d!=="object"||Array.isArray(d)){render("Rejected: expected a JSON object",[]);return;}
+ const r=check(d);
+ const items=[...r.E.map(e=>["err",e[0]]),...r.W.map(w=>["warn",w]),...r.OK.map(o=>["pass",o])];
+ if(r.E.length){render("Rejected: "+r.E.length+" blocking issue"+(r.E.length>1?"s":"")+", sent back to the agent",items);return;}
+ render(r.low?"Queued for review · flagged first":"Queued for engineer review",items);current=d;signBtn.disabled=false;}
+async function sha(s){if(!(window.crypto&&crypto.subtle))return"(SubtleCrypto unavailable in this context)";
+ const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+function canon(v){if(Array.isArray(v))return"["+v.map(canon).join(",")+"]";
+ if(v&&typeof v==="object")return"{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+canon(v[k])).join(",")+"}";return JSON.stringify(v);}
+signBtn.addEventListener("click",async()=>{if(!current)return;const h=await sha(canon(current));
+ const prev=signed.get(h);let out;
+ if(prev){out="ALREADY SIGNED · no new record\nidempotency_key: "+h+"\nfirst_signed_at: "+prev;}
+ else{const at=new Date().toISOString();signed.set(h,at);
+ out="SIGNED · reviewer: demo-engineer (human)\ndraft_id: "+current.draft_id+"\ndisposition: "+current.disposition+"\nidempotency_key: "+h+"\nsigned_at: "+at;}
+ rc.textContent=out;rw.hidden=false;});
+document.getElementById("validate").addEventListener("click",run);
+document.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>load(b.dataset.p)));
+load("ok");
+})();
+</script>
+</body>
+</html>
