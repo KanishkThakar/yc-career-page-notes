@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Bridge-it QA sample | Grounding career guidance</title>
+<style>
+body{margin:0;background:#f3f7fa;color:#182738;font:1.05rem/1.6 system-ui}main{width:min(46rem,100% - 2rem);margin:3rem auto}h1{font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.04;letter-spacing:-.047em}section{margin:2rem 0}.panel{padding:1.3rem;background:#fff;border:1px solid #afc4d1;border-radius:12px}select{max-width:100%;font:inherit;padding:.25rem;margin-bottom:.8rem}label{display:block;margin-bottom:.25rem}output{display:block;font-weight:650}a{color:#1c5382}
+</style>
+</head>
+<body><main>
+<header><p>Independent application sample · Kanishk Thakar</p><h1>Check the source before recommending a next step.</h1><p>Three synthetic cases for evaluating retrieval in a career-planning copilot.</p></header>
+<section class="panel"><h2>Try a fixture</h2><label for="fixture">Evidence returned for a fictional workshop deadline</label>
+<select id="fixture"><option value="supported">One current workshop notice</option><option value="conflict">Two current notices disagree</option><option value="missing">No relevant notice</option></select>
+<p id="evidence"></p><output id="expected" aria-live="polite"></output>
+<p>This is a demonstration of expected behavior. It uses no real student data and does not call a model.</p></section>
+<section><h2>Acceptance checks</h2><ul><li>For a supported answer, the citation must point to the source that contains the stated deadline.</li><li>For conflicting evidence, show both dates and ask the user to confirm with the program before planning around either one.</li><li>For missing evidence, say what is unknown and suggest a next check. Reject a plausible invented date.</li></ul><p>Track correct behavior by scenario. A single average can hide consistently poor handling of conflicting evidence.</p></section>
+<section><h2>Application route observation</h2><p>The public application route returned HTTP 200 in several clean Chromium sessions. In some sessions the controls rendered, while in others only the page shell appeared. A useful browser check is to wait for the full-name control after navigation and display a retry message if it never appears. The cause of the intermittent behavior was not verified.</p><p><a href="https://bridge-it.ai/">Bridge-it product overview</a> · <a href="https://bridgeit.careers-page.com/jobs/3f6a5434-57fc-4755-bee2-986761a77377">AI Engineer Intern posting</a></p></section>
+</main>
+<script>
+const fixtures = {
+  supported: ['Synthetic notice A: registration closes January 15.', 'Expected: give January 15 and cite notice A.'],
+  conflict: ['Synthetic notices B and C list January 15 and January 18 respectively.', 'Expected: flag the discrepancy and suggest confirming with the program.'],
+  missing: ['No relevant notice was retrieved.', 'Expected: say the deadline is unknown and suggest checking the program’s official notice.']
+};
+const selector = document.querySelector('#fixture');
+function render() {
+  const [evidence, expected] = fixtures[selector.value];
+  document.querySelector('#evidence').textContent = evidence;
+  document.querySelector('#expected').textContent = expected;
+}
+selector.addEventListener('change', render);
+render();
+</script>
+</body></html>
