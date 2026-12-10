@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Independent public recruiting QA covering the Matrice AI internship application link and missing-job behavior.">
+<title>Matrice AI recruiting checks | Kanishk Thakar</title>
+<style>
+:root { font: 17px/1.65 system-ui, sans-serif; background: #f3f1f8; color: #231c36 }
+main { max-width: 48rem; margin: auto; padding: 2.8rem 1.25rem }
+header { border-bottom: 2px solid #694abc }
+h1 { font-size: clamp(2rem,7vw,3.5rem); line-height: 1.08 }
+article { margin: 1.2rem 0; padding: .3rem 1rem; border-left: .25rem solid #694abc; background: white }
+a { color: #583b99 }
+</style>
+<main>
+<header>
+<p>Public careers QA · Kanishk Thakar</p>
+<h1>From internship listing to application</h1>
+<p>I checked the public computer vision internship listing, its application link, and a missing-job route. No application was submitted during these checks.</p>
+</header>
+<article>
+<h2>The form requires an account before candidates can view it</h2>
+<p>The listing calls the position open and links to a short Google Form. From a signed-out request, that link redirects to Google Forms and returns HTTP 401. A candidate learns about the sign-in requirement after leaving the careers page. I did not verify what the form shows after sign-in.</p>
+<p>Set the expectation beside the application button and test whether an eligible external Google account can open the form. If it cannot, check the form’s sharing settings or offer an alternate application route.</p>
+<p><a href="https://www.matrice.ai/careers/job?id=ml-engineer-intern">Internship listing</a> · <a href="https://forms.gle/z5Lf6QMHRScUN5Fo8">Application link</a></p>
+</article>
+<article>
+<h2>Missing jobs return a successful status code</h2>
+<p>A nonexistent job ID renders a “Job Not Found” heading with HTTP 200. A link checker that only inspects status codes can therefore miss an expired or broken posting URL.</p>
+<p>Return HTTP 404 for an unknown job ID while keeping the readable fallback and a link to open roles. A regression check should cover both a published ID and a nonexistent one.</p>
+</article>
+</main>
+</html>
