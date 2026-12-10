@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>RedChip careers QA | Kanishk Thakar</title>
+  <style>
+    :root { font: 17px/1.65 system-ui, sans-serif; color: #271c21; background: #faf6f3 }
+    main { max-width: 46rem; margin: auto; padding: 3rem 1.2rem }
+    h1 { font-size: clamp(2.5rem, 7vw, 4.7rem); line-height: 1.02 }
+    h2 { line-height: 1.2 }
+    section { border-top: 2px solid #a02736; margin-top: 2rem }
+    a { color: #921b30; text-underline-offset: .16em }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p>Independent careers QA by Kanishk Thakar · December 11, 2026</p>
+    <h1>One RedChip vacancy, two employment labels</h1>
+    <p>Requisition 27 is a useful case for testing how job metadata follows a candidate from discovery to application.</p>
+  </header>
+  <section>
+    <h2>What a candidate can verify</h2>
+    <ol>
+      <li>Open <a href="https://www.redchip.com/careers/">RedChip Careers</a> and locate Software Engineer (AI / Data Platform). The title describes a remote contract and the card displays a Full-Time badge.</li>
+      <li>Follow Apply Now to <a href="https://redchip.bamboohr.com/careers/27">the BambooHR requisition</a>. The public listing data identifies the engagement as Contractor and the location as India.</li>
+    </ol>
+    <p>Contract type and expected hours can both be true. Showing both as separate fields would help candidates understand the arrangement and see the hiring region before opening the application.</p>
+  </section>
+  <section>
+    <h2>Regression checks</h2>
+    <ul>
+      <li>Render employment arrangement, hours and region from separate fields. Use an explicit disclosure when hours or region are unknown.</li>
+      <li>For requisition 27, compare the careers card and the application destination for title, engagement and location.</li>
+      <li>When a listing closes, verify that the careers page removes the card and that the previous direct link explains its status.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>How I would test filing ingestion</h2>
+    <p>Use three synthetic documents: an original filing, a byte-identical retry, and an amendment. Verify that the retry creates one record, the amendment preserves the original and its own filing identifier, and every search result cites the exact version used. Repeat with out-of-order delivery to check that ingestion time does not silently override filing time.</p>
+  </section>
+</main>
+</body>
+</html>
