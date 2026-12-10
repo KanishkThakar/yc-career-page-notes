@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bitwarden help sitemap: 377 PDFs that robots.txt blocks | Kanishk Thakar</title>
+<meta name="description" content="Independent work sample by Kanishk Thakar for the Bitwarden Implementation Engineer (APAC) role: the help-center sitemap submits 377 PDFs that robots.txt disallows and that are served noindex, a full passive audit, a fix and a self-host environment pre-flight checker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+:root{--blue:#175ddc;--blue-h:#0c3276;--indigo:#020f66;--sky:#79a1e9;--teal:#2cdde9;--teal-soft:#e6fbfd;--g50:#f3f6f9;--g100:#d8e2eb;--g300:#99a7b5;--g600:#555d6b;--g700:#303946;--g900:#0a171f;--red:#cb263a;--red-soft:#fdecee;--green:#0c8018;--green-soft:#e7f5e8;--amber:#8a5a00;--amber-soft:#fff6d6;--r:12px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--g900);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:62rem;margin:auto;padding-inline:clamp(1rem,4vw,2.25rem)}
+.notice{background:var(--g900);color:#fff;font-size:.82rem;position:sticky;top:0;z-index:5}
+.notice .wrap{display:flex;flex-wrap:wrap;gap:.25rem 1rem;justify-content:space-between;padding-block:.55rem}
+.notice span{color:var(--g100)}
+.hero{background:var(--indigo);color:#fff;padding-block:3rem 3.25rem;background-image:linear-gradient(115deg,var(--blue) 0%,var(--indigo) 70%)}
+.byline{font-size:.88rem;color:var(--g100);margin:0}
+.chip{display:inline-block;border:1px solid rgba(255,255,255,.35);color:#fff;font-size:.75rem;font-weight:500;padding:.18rem .7rem;border-radius:999px;margin-top:1rem}
+h1{font-size:clamp(1.9rem,5.2vw,3.1rem);line-height:1.08;letter-spacing:-.025em;font-weight:700;margin:.8rem 0 1rem;max-width:22ch;text-wrap:balance}
+h1 em{font-style:normal;color:var(--teal)}
+.lede{font-size:1.1rem;max-width:62ch;color:#eef3ff;margin:0}
+main{padding-block:2.5rem 3rem}
+h2{font-size:clamp(1.35rem,3vw,1.8rem);letter-spacing:-.02em;font-weight:700;margin:3rem 0 .7rem;color:var(--indigo)}
+h3{font-size:1.04rem;font-weight:600;margin:1.5rem 0 .4rem}
+p{max-width:70ch;color:var(--g700)}
+a{color:var(--blue);text-underline-offset:3px;overflow-wrap:anywhere}
+a:hover{color:var(--blue-h)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.9rem;margin:1.6rem 0}
+.stat{background:var(--g50);border-radius:var(--r);padding:1rem 1.1rem}
+.stat .n{font-size:1.9rem;font-weight:700;letter-spacing:-.02em;color:var(--indigo);font-variant-numeric:tabular-nums}
+.stat .l{font-size:.86rem;color:var(--g600)}
+.card{border:1px solid var(--g100);border-radius:var(--r);padding:1.1rem 1.2rem;background:#fff}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--g100);border-radius:var(--r);margin:1rem 0}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:36rem}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--g100);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--g600);background:var(--g50);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+pre{background:var(--g900);color:#e8eef7;border-radius:10px;padding:1rem;overflow:auto;font-size:.8rem;line-height:1.55}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;overflow-wrap:anywhere}
+p code,li code,td code{background:var(--g50);padding:.05rem .3rem;border-radius:4px}
+.pill{display:inline-block;font-size:.72rem;font-weight:600;padding:.1rem .5rem;border-radius:999px;white-space:nowrap}
+.bad{background:var(--red-soft);color:var(--red)}.ok{background:var(--green-soft);color:var(--green)}.warn{background:var(--amber-soft);color:var(--amber)}.info{background:var(--teal-soft);color:#05636b}
+ul{padding-left:1.2rem;color:var(--g700)}li{margin:.3rem 0}
+details{border:1px solid var(--g100);border-radius:var(--r);margin:1rem 0;background:#fff}
+summary{cursor:pointer;padding:1rem 1.2rem;font-weight:600;color:var(--indigo)}
+details>.inner{padding:0 1.2rem 1.2rem}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0}
+button{font:600 .9rem/1 Inter,ui-sans-serif,system-ui,sans-serif;border-radius:999px;padding:.75rem 1.25rem;cursor:pointer;border:2px solid var(--blue);background:#fff;color:var(--blue)}
+button.primary{background:var(--blue);color:#fff}
+button.primary:hover{background:var(--blue-h);border-color:var(--blue-h)}
+button:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+label{display:block;font-size:.85rem;font-weight:600;color:var(--g700);margin:.6rem 0 .35rem}
+textarea{width:100%;min-height:15rem;resize:vertical;border:1px solid var(--g300);border-radius:10px;padding:.75rem;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--g900);background:var(--g50)}
+.res{list-style:none;padding:0;margin:1rem 0}
+.res li{display:flex;gap:.6rem;align-items:flex-start;border-bottom:1px solid var(--g100);padding:.55rem 0}
+.res li .pill{flex:none;margin-top:.15rem}
+.summary{font-weight:600;color:var(--indigo)}
+.muted{color:var(--g600);font-size:.88rem}
+footer{border-top:1px solid var(--g100);padding-block:1.5rem 2.5rem;color:var(--g600);font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="notice"><div class="wrap"><b>Independent engineering work sample · not affiliated with Bitwarden</b><span>Passive checks only · checked 11 Dec 2026 (IST)</span></div></div>
+
+<header class="hero"><div class="wrap">
+<p class="byline">Kanishk Thakar · 11 December 2026 · for Implementation Engineer, Customer Support (APAC)</p>
+<span class="chip">Help center · sitemap · self-host pre-flight</span>
+<h1>The help sitemap asks search engines to index <em>377 PDFs</em> that robots.txt blocks</h1>
+<p class="lede">The help center is where customers go when they self-host Bitwarden. Its sitemap lists every article twice, once as a page and once as a PDF. All 377 PDF URLs are blocked by bitwarden.com's own robots.txt and also send <code style="background:rgba(255,255,255,.12);color:#fff">X-Robots-Tag: noindex</code>, so the sitemap contradicts itself on almost half of its 755 entries.</p>
+</div></header>
+
+<main class="wrap">
+
+<div class="stats">
+ <div class="stat"><div class="n">755</div><div class="l">URLs in <code>sitemap-help.xml</code></div></div>
+ <div class="stat"><div class="n">377</div><div class="l">of them are <code>.pdf</code>, 377 of 377 blocked by <code>Disallow: /*.pdf$</code></div></div>
+ <div class="stat"><div class="n">377 / 377</div><div class="l">return 200 <code>application/pdf</code> with <code>X-Robots-Tag: noindex</code></div></div>
+ <div class="stat"><div class="n">256.8 MB</div><div class="l">of PDFs submitted for crawling (sum of Content-Length)</div></div>
+</div>
+
+<h2>The observation</h2>
+<p>Each help article has a "Download PDF" link, for example <code>/help/install-on-premise-linux.pdf</code> from the <a href="https://bitwarden.com/help/install-on-premise-linux/">Linux self-host install guide</a>. The sitemap generator includes those PDF URLs next to the HTML articles. The other two signals say the opposite:</p>
+<div class="tbl"><table>
+<thead><tr><th>Signal</th><th>Where</th><th>What it says about <code>/help/*.pdf</code></th></tr></thead>
+<tbody>
+<tr><td>Sitemap</td><td><a href="https://bitwarden.com/sitemap-help.xml">sitemap-help.xml</a></td><td><span class="pill warn">crawl &amp; index</span> 377 <code>&lt;loc&gt;</code> entries, priority 0.8</td></tr>
+<tr><td>robots.txt</td><td><a href="https://bitwarden.com/robots.txt">robots.txt</a>, group <code>User-agent: *</code></td><td><span class="pill bad">do not crawl</span> <code>Disallow: /*.pdf$</code> is longer than <code>Allow: /</code> and wins; <code>Allow: /pdf/*.pdf$</code> does not match <code>/help/…</code></td></tr>
+<tr><td>Response header</td><td>HEAD on all 377 URLs</td><td><span class="pill bad">do not index</span> <code>X-Robots-Tag: noindex</code></td></tr>
+</tbody></table></div>
+
+<h3>Evidence</h3>
+<ul>
+<li><strong>Checked:</strong> 10–11 Dec 2026 UTC/IST. robots.txt and <code>sitemap-help.xml</code> were fetched three separate times on 10–11 Dec, and every fetch gave the same counts (755 entries, 377 PDFs, 377 disallowed). The CI check below also prints "377 of 755".</li>
+<li><strong>Expected:</strong> a sitemap lists only canonical, indexable 200 URLs that robots.txt allows.</li>
+<li><strong>Observed:</strong> 377 of 755 entries (49.9%) are URLs that robots.txt disallows. Because crawling is blocked, Google can't even see the <code>noindex</code> header. In Search Console this usually shows as "Submitted URL blocked by robots.txt".</li>
+<li><strong>Related:</strong> <code>sitemap-help.xml</code> is not listed in <a href="https://bitwarden.com/sitemap-index.xml">sitemap-index.xml</a> or in robots.txt. The only place it appears is as a <em>page</em> (<code>/sitemap-help.xml/</code>, with a trailing slash) inside <code>sitemap.xml</code>, along with 7 other XML files (RSS feeds and the sitemaps themselves).</li>
+<li><strong>Impact:</strong> this is mostly crawl-report noise and wasted crawl requests, not a security issue. The HTML articles are indexed normally. Still, the sitemap is the one file whose job is to be correct, and half of the help sitemap points crawlers at URLs the site has decided to hide.</li>
+</ul>
+
+<h2>The fix</h2>
+<p>Choose one intent and make all three signals agree. If the PDFs are meant to stay out of search (as the header and robots.txt suggest), drop them from the sitemap. Then list the help sitemap in the index and stop listing XML files as pages.</p>
+<pre><code>// sitemap generation: keep only indexable HTML routes
+const entries = helpArticles.flatMap(a =&gt; [
+  { loc: `${BASE}/help/${a.slug}/`, lastmod: a.updatedAt },
+  // removed: { loc: `${BASE}/help/${a.slug}.pdf`, ... }   // robots: Disallow /*.pdf$, header: noindex
+]);
+
+// sitemap-index.xml: add the help sitemap explicitly
+&lt;sitemap&gt;&lt;loc&gt;https://bitwarden.com/sitemap-help.xml&lt;/loc&gt;&lt;/sitemap&gt;
+
+// sitemap.xml: exclude non-HTML routes (feeds, sitemaps)
+const isPage = (path) =&gt; !/\.(xml|pdf|md)\/?$/.test(path);</code></pre>
+<p>And a CI check, so the three signals can't drift apart again. It uses Google's longest-match rule for robots.txt:</p>
+<pre><code>import re, sys, urllib.request
+def get(u): return urllib.request.urlopen(u, timeout=60).read().decode()
+groups, cur, prev_ua = [], None, False
+for line in get("https://bitwarden.com/robots.txt").splitlines():
+    k, _, v = line.split("#")[0].partition(":"); k, v = k.strip().lower(), v.strip()
+    if not k: continue
+    if k == "user-agent":
+        if not prev_ua: cur = {"agents": [], "rules": []}; groups.append(cur)
+        cur["agents"].append(v); prev_ua = True
+    else:
+        prev_ua = False
+        if cur and k in ("allow", "disallow") and v: cur["rules"].append((k, v))
+rules = [r for g in groups if "*" in g["agents"] for r in g["rules"]]
+def rx(p):
+    end = p.endswith("$"); p = p.rstrip("$")
+    return re.compile("^" + re.escape(p).replace(r"\*", ".*") + ("$" if end else ""))
+def blocked(path):  # longest match wins; allow wins a tie
+    hits = [(len(p), k == "allow") for k, p in rules if rx(p).match(path)]
+    return bool(hits) and not max(hits)[1]
+locs = re.findall(r"&lt;loc&gt;([^&lt;]+)", get("https://bitwarden.com/sitemap-help.xml"))
+bad = [u for u in locs if blocked(u.replace("https://bitwarden.com", ""))]
+print(f"{len(bad)} of {len(locs)} sitemap URLs are disallowed by robots.txt")
+sys.exit(1 if bad else 0)</code></pre>
+
+<details>
+<summary>Full audit (passive, with denominators)</summary>
+<div class="inner">
+<h3>Routing and SEO: English <code>sitemap.xml</code>, 1,418 of 1,418 URLs</h3>
+<p class="muted">The sitemap index lists 10 sitemaps (English plus 9 locales). I checked the English one in full: every URL's status and redirect chain, plus everything in its <code>&lt;head&gt;</code>. Concurrency was 4.</p>
+<div class="tbl"><table><thead><tr><th>Check</th><th class="n">Result</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Status</td><td class="n">1,417 × 200 · 1 × 404</td><td><code>/events/2022-Developer-forum/</code> is in the sitemap but returns 404</td></tr>
+<tr><td>Redirecting sitemap URLs</td><td class="n">9</td><td>Includes <code>/download/duckduckgo-password-manager/</code> → <code>chromewebstore.google.com/</code> (the store homepage, not a listing), and two help URLs that take two hops to <code>/help/courses/</code></td></tr>
+<tr><td>Non-HTML files listed as pages</td><td class="n">8</td><td>5 RSS feeds and 3 sitemaps, all with a trailing slash</td></tr>
+<tr><td>Sitemap URLs with a robots meta restriction</td><td class="n">4</td><td><code>/products/secrets-manager/</code> and <code>/products/business-support/</code> send <code>nofollow</code>; 2 author pages send <code>noindex</code></td></tr>
+<tr><td>Self-referencing canonical</td><td class="n">1,400 / 1,401</td><td>Counts HTML pages that don't redirect; the exception is the 404</td></tr>
+<tr><td>Title ends "| Bitwarden | Bitwarden"</td><td class="n">15</td><td>Including the homepage</td></tr>
+<tr><td>Title longer than 60 chars</td><td class="n">553</td><td>Mostly blog and resources</td></tr>
+<tr><td>Duplicate titles</td><td class="n">30 groups / 79 pages</td><td>e.g. 6 pages titled "Contact Business Sales | Bitwarden"</td></tr>
+<tr><td>Missing meta description</td><td class="n">163</td><td>Includes <code>/contact/</code> and <code>/developers/</code></td></tr>
+<tr><td>Duplicate descriptions</td><td class="n">31 groups / 111 pages</td><td></td></tr>
+<tr><td>hreflang set (11 alternates incl. x-default)</td><td class="n">1,408 / 1,418</td><td>The 10 without it: 8 XML files, the 404 and the DuckDuckGo redirect</td></tr>
+<tr><td>JSON-LD</td><td class="n">878 pages, 0 invalid</td><td>Every block parsed as JSON</td></tr>
+<tr><td>og:title / og:image</td><td class="n">1,409 / 1,418</td><td>The 9 missing are non-HTML files plus the 404</td></tr>
+<tr><td>robots.txt</td><td class="n">OK</td><td>Points to the sitemap index; separate rules for AI crawlers</td></tr>
+<tr><td>Made-up path</td><td class="n">404</td><td>Returns a real 404 with <code>noindex, follow</code></td></tr>
+</tbody></table></div>
+
+<h3>Links on key pages</h3>
+<p>Home, pricing, the Linux install guide and careers: 1,065 anchors, 459 unique targets. <strong>0 broken.</strong> Reddit (403) and LinkedIn (999) refuse automated requests; they open fine in a browser.</p>
+
+<h3>Accessibility basics (same 4 pages)</h3>
+<ul>
+<li><code>lang="en-US"</code> on 4 of 4; exactly one <code>h1</code> on 4 of 4.</li>
+<li>Images: 70 in total, 0 missing <code>alt</code>.</li>
+<li>Heading levels that skip a step: pricing 2, install guide 1, home 0, careers 0.</li>
+<li>Form fields: the install guide has 1 of 2 inputs with no label or aria-label; the other pages have 0 unlabelled.</li>
+<li>Contrast spot check: brand blue <code>#175ddc</code> on white is 5.8:1 (passes AA for body text).</li>
+</ul>
+
+<h3>Performance basics (from the HTML)</h3>
+<ul>
+<li>HTML size: home 623 KB (113 KB compressed), pricing 553 KB (79 KB), install guide 551 KB (95 KB), careers 902 KB (173 KB). Most of it is server-rendered page data embedded in the HTML.</li>
+<li>2 render-blocking stylesheets in <code>&lt;head&gt;</code> on every page checked. Scripts are module preloads, so they don't block rendering.</li>
+<li>Resources referenced in the HTML: home 57, careers 19, pricing 8, install guide 6.</li>
+</ul>
+
+<h3>Passive security hygiene</h3>
+<ul>
+<li>HTTP → HTTPS: 301. HSTS: <code>max-age=31557600</code>, without <code>includeSubDomains</code>.</li>
+<li>A CSP is present. <code>script-src</code> includes <code>'unsafe-inline'</code> and <code>'unsafe-eval'</code>, which is common with tag managers. <code>frame-ancestors</code> lets the CMS preview frame the site, and <code>X-Frame-Options: SAMEORIGIN</code> is also sent.</li>
+<li><code>Referrer-Policy: strict-origin-when-cross-origin</code>; <code>Permissions-Policy</code> disables microphone and camera; <code>X-Content-Type-Options: nosniff</code>.</li>
+<li><code>/security.txt</code> exists (200, expires 2027-01-31, points to the HackerOne program), but <code>/.well-known/security.txt</code> returns 404. RFC 9116 names <code>/.well-known/</code> as the location.</li>
+<li>No <code>sourceMappingURL</code> on the homepage.</li>
+</ul>
+
+<h3>Functional check: the self-host download step</h3>
+<p>The install guide's command fetches <code>https://func.bitwarden.com/api/dl/?app=self-host&amp;platform=linux</code>. I sent a HEAD request (nothing was downloaded or run). It returns 302 to the GitHub release <code>v2026.11.1/bitwarden.sh</code>, and the Windows variant goes to <code>bitwarden.ps1</code> from the same release. Both are consistent.</p>
+</div>
+</details>
+
+<h2>Demo: <code>global.override.env</code> pre-flight</h2>
+<p>Much of an implementation call goes to a self-hosted instance that installed fine but has no working email, an open sign-up page or a vault URL that defaults to <code>localhost</code>. Paste an env file below and the checker flags these before <code>./bitwarden.sh restart</code>. Every rule cites a line from Bitwarden's <a href="https://bitwarden.com/help/environment-variables/">environment variables</a> page; rules marked "heuristic" are general SMTP practice. Everything runs in your browser and secret values are masked.</p>
+<label for="env">global.override.env</label>
+<textarea id="env" spellcheck="false"></textarea>
+<div class="btns">
+ <button class="primary" id="run" type="button">Run pre-flight</button>
+ <button id="ex1" type="button">Load: risky example</button>
+ <button id="ex2" type="button">Load: clean example</button>
+</div>
+<div id="out" aria-live="polite"></div>
+
+<h2>Why I fit this role</h2>
+<p>I build and debug systems that run on someone else's machine. At Taiuo Tech I worked on client projects for US clients: FastAPI and Next.js skin-analysis workflows with local vision models and structured response validation. Before that I was a software developer intern at Wavenet Technologies, working on AI pipelines. My own projects ship as FastAPI services and Docker setups that other people have to configure: OCR pipelines (PaddleOCR, OpenCV), an on-device speech-to-speech stack streaming 24 kHz audio over WebSockets, and an exam-timetable generator with an independent validator that checks the solver's output. That's the same habit as this page: check the config before you trust the deployment. I'm in Mumbai (APAC), can start immediately and can overlap with US hours.</p>
+
+</main>
+<footer><div class="wrap">Independent work sample prepared by Kanishk Thakar. Bitwarden did not commission or review it. All checks were passive (GET/HEAD on public URLs, at most 4 requests at a time); no accounts, forms or Bitwarden services were used. Contact: kanishkthakar@gmail.com</div></footer>
+
+<script>
+(function(){
+const risky=`##### SMTP
+globalSettings__mail__replyToEmail=no-reply@vault.example
+globalSettings__mail__smtp__host=smtp.example.com
+globalSettings__mail__smtp__port=587
+globalSettings__mail__smtp__ssl=true
+globalSettings__mail__smtp__username=bitwarden
+globalSettings__mail__smtp__password=Sup3r$ecret!
+globalSettings__mail__smtp__trustServer=true
+##### Instance
+globalSettings__baseServiceUri__vault=http://vault.example.com/
+globalSettings__disableUserRegistration=false
+adminSettings__admins=it-admin@example.com, not-an-email
+globalSettings__mail__smtp__port=25`;
+const clean=`globalSettings__baseServiceUri__vault=https://vault.example.com
+globalSettings__mail__replyToEmail=no-reply@example.com
+globalSettings__mail__smtp__host=smtp.example.com
+globalSettings__mail__smtp__port=587
+globalSettings__mail__smtp__ssl=false
+globalSettings__mail__smtp__startTls=true
+globalSettings__mail__smtp__username=bitwarden@example.com
+globalSettings__mail__smtp__password=CorrectHorseBatteryStaple
+globalSettings__disableUserRegistration=true
+adminSettings__admins=it-admin@example.com,secops@example.com`;
+const $=id=>document.getElementById(id);
+const env=$('env'); env.value=risky;
+const email=/^[^\s@,]+@[^\s@,]+\.[^\s@,]+$/;
+const secret=/password|secret|key|clientSecret/i;
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function parse(txt){
+  const vars={},dups=[],bad=[];
+  txt.split(/\r?\n/).forEach((raw,i)=>{
+    const line=raw.trim(); if(!line||line.startsWith('#'))return;
+    const eq=line.indexOf('=');
+    if(eq<1){bad.push(i+1);return}
+    const k=line.slice(0,eq).trim(),v=line.slice(eq+1).trim();
+    if(k in vars)dups.push({k,line:i+1});
+    vars[k]={v,line:i+1};
+  });
+  return {vars,dups,bad};
+}
+function check(txt){
+  const {vars,dups,bad}=parse(txt),R=[];
+  const g=k=>vars[k]?vars[k].v:undefined, L=k=>vars[k]?` (line ${vars[k].line})`:'';
+  const add=(lvl,msg,src)=>R.push({lvl,msg,src});
+  bad.forEach(n=>add('bad',`Line ${n} is not KEY=value.`,'env file format'));
+  dups.forEach(d=>add('warn',`<code>${esc(d.k)}</code> is set more than once (again on line ${d.line}). Only one value will apply, so keep one.`,'heuristic'));
+  const vault=g('globalSettings__baseServiceUri__vault');
+  if(vault===undefined||vault==='') add('bad','<code>baseServiceUri__vault</code> is not set. The docs say it defaults to <code>localhost</code>, so links in emails and clients will be wrong.','docs: "If not configured, domain will default to localhost."');
+  else{
+    if(/\/$/.test(vault)) add('bad',`Vault URL ends with a slash${L('globalSettings__baseServiceUri__vault')}.`,'docs: "Must not include a trailing slash."');
+    if(!/^https:\/\//i.test(vault)) add('warn',`Vault URL is not https${L('globalSettings__baseServiceUri__vault')}. Clients and browser crypto APIs expect a secure origin.`,'heuristic');
+    if(/localhost|127\.0\.0\.1/.test(vault)) add('warn','Vault URL points to localhost.','docs');
+    if(!/\/$/.test(vault)&&/^https:\/\//i.test(vault)&&!/localhost/.test(vault)) add('ok',`Vault URL looks right: <code>${esc(vault)}</code>.`,'docs');
+  }
+  const host=g('globalSettings__mail__smtp__host'),port=g('globalSettings__mail__smtp__port'),ssl=(g('globalSettings__mail__smtp__ssl')||'').toLowerCase(),stls=(g('globalSettings__mail__smtp__startTls')||'').toLowerCase();
+  if(!host) add('bad','No SMTP host. Invitations, email verification and two-step login emails won\'t be sent.','docs: smtp__host');
+  if(!port) add('warn','No SMTP port.','docs: smtp__port');
+  if(port==='587'&&ssl==='true') add('warn','Port 587 with <code>smtp__ssl=true</code>. 587 normally means STARTTLS, so try <code>ssl=false</code> with <code>startTls=true</code>.','heuristic + docs: ssl true = SSL, false = TLS');
+  if(port==='465'&&ssl!=='true') add('warn','Port 465 usually expects implicit SSL; consider <code>smtp__ssl=true</code>.','heuristic');
+  if(port==='25'&&ssl!=='true'&&stls!=='true') add('warn','Port 25 without SSL/STARTTLS: mail goes out unencrypted.','heuristic');
+  const pw=g('globalSettings__mail__smtp__password');
+  if(pw&&pw.includes('$')) add('bad',`SMTP password contains <code>$</code>${L('globalSettings__mail__smtp__password')}.`,'docs: "Dollar sign $ characters are not supported in SMTP passwords."');
+  if(host&&!g('globalSettings__mail__smtp__username')) add('info',"No SMTP username. That's fine only if your relay accepts unauthenticated mail from this host.",'docs: smtp__username');
+  if((g('globalSettings__mail__smtp__trustServer')||'').toLowerCase()==='true') add('warn','<code>smtp__trustServer=true</code> trusts any certificate from the SMTP server.','docs: "not recommended for production"');
+  const rt=g('globalSettings__mail__replyToEmail');
+  if(rt!==undefined&&!email.test(rt)) add('warn',`replyToEmail <code>${esc(rt)}</code> is not a valid address.`,'docs: replyToEmail');
+  if(host&&port&&!(pw||'').includes('$')&&!(port==='587'&&ssl==='true')) add('ok',`SMTP looks complete: <code>${esc(host)}:${esc(port)}</code>.`,'docs');
+  const admins=g('adminSettings__admins');
+  if(!admins) add('warn','No <code>adminSettings__admins</code>, so nobody can sign in to the System Administrator Portal.','docs: adminSettings__admins');
+  else{
+    const list=admins.split(',').map(s=>s.trim()).filter(Boolean),badA=list.filter(a=>!email.test(a));
+    if(badA.length) add('bad',`Admin list has ${badA.length} invalid address(es): ${badA.map(a=>'<code>'+esc(a)+'</code>').join(', ')}.`,'docs: adminSettings__admins');
+    else add('ok',`${list.length} System Administrator Portal admin(s) configured.`,'docs');
+  }
+  if((g('globalSettings__disableUserRegistration')||'').toLowerCase()!=='true') add('info','Anyone who can reach the vault can register an account. Set <code>disableUserRegistration=true</code> if accounts should only come from invites or SSO.','docs: disableUserRegistration');
+  add('info','After any change, run <code>./bitwarden.sh restart</code>.','docs: "Whenever you make changes to global.override.env, perform a ./bitwarden.sh restart"');
+  return {R,vars};
+}
+function render(){
+  const {R,vars}=check(env.value);
+  const order={bad:0,warn:1,info:2,ok:3},label={bad:'Fix',warn:'Check',info:'Note',ok:'OK'};
+  R.sort((a,b)=>order[a.lvl]-order[b.lvl]);
+  const n=l=>R.filter(r=>r.lvl===l).length;
+  const masked=Object.entries(vars).filter(([k])=>secret.test(k)).map(([k,o])=>`<code>${esc(k)}</code> = ${'•'.repeat(Math.min(o.v.length,12))}`).join('<br>');
+  $('out').innerHTML=`<p class="summary">${n('bad')} to fix · ${n('warn')} to check · ${n('ok')} OK · ${Object.keys(vars).length} variables read</p>`+
+   `<ul class="res">${R.map(r=>`<li><span class="pill ${r.lvl}">${label[r.lvl]}</span><span>${r.msg}<br><span class="muted">${esc(r.src)}</span></span></li>`).join('')}</ul>`+
+   (masked?`<p class="muted">Secrets read (masked): <br>${masked}</p>`:'');
+}
+$('run').addEventListener('click',render);
+$('ex1').addEventListener('click',()=>{env.value=risky;render()});
+$('ex2').addEventListener('click',()=>{env.value=clean;render()});
+render();
+})();
+</script>
+</body>
+</html>
