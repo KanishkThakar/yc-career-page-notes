@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>LiteLLM | One quickstart, two different network exposures</title>
+<meta name="description" content="Independent work sample by Kanishk Thakar for the LiteLLM Senior Support Engineer (EMEA and APAC) role: the manual Docker quickstart publishes the gateway and Admin UI on every interface while the other two paths stay on loopback, with a one-line docs fix, a full passive audit and a support preflight checker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+:root{--blue:#0117be;--blue-d:#000e8f;--ink:#0a0f32;--ink2:#272b37;--mute:#5d6170;--line:#e2e2e6;--line2:#d3d3d5;--bg:#fff;--s1:#f6f6f6;--s2:#f3f3f3;--ok:#16a34a;--okbg:#e8f6ed;--bad:#c81e1e;--badbg:#fdeaea;--warn:#8a5a00;--warnbg:#fff3d6;--r:.75rem}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink2);font:400 16px/1.65 Geist,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:60rem;margin:auto;padding-inline:clamp(1rem,4vw,2rem)}
+.notice{background:var(--ink);color:#c9cbe0;position:sticky;top:0;z-index:5}
+.notice .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;padding-block:.5rem;font:400 .74rem/1.4 "Geist Mono",ui-monospace,monospace}
+.notice b{color:#fff;font-weight:500}
+main{padding-block:2.4rem 3rem}
+.byline{font:400 .78rem/1.4 "Geist Mono",ui-monospace,monospace;color:var(--mute);margin:0}
+h1,h2,h3{color:var(--ink);letter-spacing:-.02em}
+h1{font-size:clamp(1.9rem,5.2vw,3rem);line-height:1.08;font-weight:600;margin:.9rem 0 1.1rem;max-width:23ch}
+h1 em{font-style:normal;color:var(--blue)}
+h2{font-size:clamp(1.35rem,3.3vw,1.8rem);font-weight:600;margin:2.9rem 0 .6rem;line-height:1.2}
+h3{font-size:1.02rem;font-weight:600;margin:1.5rem 0 .35rem}
+p{max-width:70ch}strong{color:var(--ink);font-weight:600}
+.lede{font-size:1.1rem;color:var(--ink)}
+a{color:var(--blue);text-underline-offset:3px;overflow-wrap:anywhere}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:1.15rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.7rem;margin:1.6rem 0}
+.stat .n{font:600 1.9rem/1 Geist,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat.hi{background:var(--ink);border-color:var(--ink)}.stat.hi .n{color:#fff}.stat.hi .l{color:#c9cbe0}
+.stat .l{font-size:.85rem;color:var(--mute);margin-top:.45rem}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.7rem;margin:1rem 0}
+.cmp h4{margin:0 0 .4rem;font:500 .72rem/1.3 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.cmp p{margin:.3rem 0;font-size:.94rem}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--r)}
+table{width:100%;border-collapse:collapse;font-size:.87rem;min-width:32rem}
+th,td{text-align:left;padding:.55rem .75rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font:500 .7rem/1.3 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);background:var(--s1)}
+pre{background:var(--ink);color:#eef0ff;border-radius:var(--r);padding:1rem 1.1rem;overflow:auto;font:400 .78rem/1.6 "Geist Mono",ui-monospace,monospace}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.86em;color:var(--ink);background:var(--s2);padding:.05rem .3rem;border-radius:.35rem;overflow-wrap:anywhere}
+pre code{background:none;color:inherit;padding:0}
+.pill{display:inline-block;font:500 .7rem/1 "Geist Mono",monospace;padding:.32rem .6rem;border-radius:999px;white-space:nowrap}
+.bad{background:var(--badbg);color:var(--bad)}.ok{background:var(--okbg);color:var(--ok)}.warn{background:var(--warnbg);color:var(--warn)}
+details{border:1px solid var(--line);border-radius:var(--r);margin:1rem 0;background:var(--s1)}
+summary{cursor:pointer;padding:1rem 1.2rem;font-weight:600;color:var(--ink)}
+details>.inner{padding:0 1.2rem 1.2rem}
+ul{padding-left:1.2rem}li{margin:.3rem 0}
+label{display:block;font:500 .74rem/1.3 "Geist Mono",monospace;color:var(--mute);margin:.8rem 0 .3rem;text-transform:uppercase;letter-spacing:.04em}
+textarea{width:100%;min-height:7rem;font:400 .82rem/1.5 "Geist Mono",monospace;border:1px solid var(--line2);border-radius:.5rem;padding:.6rem .7rem;color:var(--ink);background:#fff}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.2rem 1rem}
+button{font:500 .9rem/1 Geist,sans-serif;border-radius:.5rem;padding:.75rem 1.15rem;cursor:pointer;border:1px solid var(--line2);background:#fff;color:var(--ink)}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+button.primary:hover{background:var(--blue-d)}
+button:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.out{margin-top:1rem}
+.chk{display:flex;gap:.6rem;align-items:flex-start;padding:.55rem 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.chk:last-child{border-bottom:0}
+.muted{color:var(--mute);font-size:.88rem}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-block:1.4rem;font-size:.85rem;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="notice"><div class="wrap"><span><b>Independent work sample</b> · not affiliated with LiteLLM / BerriAI</span><span>Public pages only · checked 11 Dec 2026</span></div></div>
+<main class="wrap">
+<p class="byline">Kanishk Thakar · 11 December 2026 · for Senior Support Engineer, EMEA and APAC (India, remote)</p>
+<h1>The Docker quickstart offers three ways to start. <em>One of them listens on every interface.</em></h1>
+<p class="lede"><a href="https://docs.litellm.ai/docs/proxy/docker_quick_start">Quickstart (Docker)</a> offers three ways to start the gateway: the one-line <code>quickstart.sh</code>, the three manual Compose commands, and the database-free <code>docker run</code>. The script and <code>docker run</code> bind port 4000 to <code>127.0.0.1</code>. The manual Compose commands write a <code>.env</code> without <code>LITELLM_BIND</code>, so <code>docker-compose.quickstart.yml</code> publishes <code>4000:4000</code> on all interfaces. That port carries the Admin UI, where the login is <code>admin</code> plus the master key. The page doesn't mention the difference.</p>
+
+<div class="stats">
+<div class="card stat hi"><div class="n">1 of 3</div><div class="l">start paths on the page that bind beyond localhost</div></div>
+<div class="card stat"><div class="n">0</div><div class="l">mentions of the bind address on the page (“listen”, “127.0.0.1” and “LITELLM_BIND” do not appear in the prose)</div></div>
+<div class="card stat"><div class="n">1,876 / 1,876</div><div class="l">sitemap URLs returning 200 (docs + litellm.ai)</div></div>
+<div class="card stat"><div class="n">118 / 118</div><div class="l">docs links in the GitHub README that resolve</div></div>
+</div>
+
+<h2>Evidence</h2>
+<div class="tbl"><table>
+<thead><tr><th>Start path on the page</th><th>What sets the port</th><th>Listens on</th></tr></thead>
+<tbody>
+<tr><td>“Up and running in a minute”: <code>curl … quickstart.sh | sh</code></td><td>The script writes <code>LITELLM_BIND=127.0.0.1:</code> to .env (script comment: “New installs listen on this machine only (127.0.0.1)”)</td><td><span class="pill ok">127.0.0.1:4000</span></td></tr>
+<tr><td>“1. Start LiteLLM”: <code>curl -sSLO …docker-compose.quickstart.yml</code>, then <code>printf 'LITELLM_MASTER_KEY=…\nLITELLM_SALT_KEY=…\n' &gt; .env</code>, then <code>docker compose … up -d</code></td><td>Compose file: <code>"${LITELLM_BIND:-}${LITELLM_PORT:-4000}:4000"</code>. The printed .env has no LITELLM_BIND, so the default applies.</td><td><span class="pill bad">0.0.0.0:4000</span></td></tr>
+<tr><td>“Running without a database”: <code>docker run … -p 127.0.0.1:4000:4000</code></td><td>Explicit in the command</td><td><span class="pill ok">127.0.0.1:4000</span></td></tr>
+</tbody></table></div>
+<div class="cmp">
+<div class="card"><h4>Expected</h4><p>The manual path should behave like the one-liner it sits beside. Otherwise the page should say that this path exposes port 4000 to the network and point to the TLS guidance the script already gives (“remove LITELLM_BIND from .env and put it behind TLS”).</p></div>
+<div class="card"><h4>Observed</h4><p>The compose file's own comment explains it: “LITELLM_BIND is empty by default, so this stays "4000:4000". The quickstart script sets it to "127.0.0.1:"”. The docs page copies the compose header's three commands without that line.</p></div>
+<div class="card"><h4>Impact</h4><p>Someone evaluating on a cloud VM or a shared office network gets a gateway and Admin UI that other machines can reach, protected only by the master key. The generated key is long and random, so this is not a vulnerability. It is a surprise, and one that's hard to spot later when a customer asks why the UI is reachable from outside.</p></div>
+</div>
+<h3>Reproduce</h3>
+<pre><code>curl -s https://docs.litellm.ai/docs/proxy/docker_quick_start | grep -o "printf 'LITELLM_MASTER_KEY[^&lt;]*"
+curl -sL https://github.com/BerriAI/litellm/raw/main/litellm/deploy/docker/docker-compose.quickstart.yml | grep -n 'LITELLM_BIND'
+curl -s https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/scripts/quickstart.sh | grep -n '127.0.0.1'
+
+# after the manual path:
+docker compose -f docker-compose.quickstart.yml ps --format '{{.Ports}}'
+# typically: 0.0.0.0:4000-&gt;4000/tcp, [::]:4000-&gt;4000/tcp</code></pre>
+<p class="muted">Checked twice on 11 Dec 2026 against <code>main</code>. The compose file was last changed in commit <a href="https://github.com/BerriAI/litellm/commit/6efbaf5">6efbaf5</a> (“move deployment sources under litellm/deploy”). I did not run anything against any LiteLLM-hosted service. The last command is what a user would see on their own machine.</p>
+
+<h2>The fix (one line in the docs)</h2>
+<p>Write the same <code>LITELLM_BIND</code> value the script writes, and say so in the sentence below the block:</p>
+<pre><code>curl -sSLO https://github.com/BerriAI/litellm/raw/main/litellm/deploy/docker/docker-compose.quickstart.yml
+
+printf 'LITELLM_MASTER_KEY=sk-%s\nLITELLM_SALT_KEY=sk-%s\nLITELLM_BIND=127.0.0.1:\n' \
+  "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" &gt; .env
+
+docker compose -f docker-compose.quickstart.yml up -d</code></pre>
+<p><em>“Like the one-line installer, this listens on 127.0.0.1 only. To reach the gateway from other machines, remove <code>LITELLM_BIND</code> from .env and put it behind TLS.”</em> Optionally, the compose header comment could carry the same <code>LITELLM_BIND=127.0.0.1:</code> line, so that anyone who reads the file instead of the docs gets the same default.</p>
+
+<h2>Try it: a support preflight for “my LiteLLM won't behave”</h2>
+<p>This is the first five minutes of a support ticket, done in the browser. Paste the customer's <code>.env</code> (with the keys redacted, or not, since nothing leaves this page) and the output of <code>docker compose ps</code> or <code>docker ps</code>. It checks the issues this quickstart page warns about: the bind address, both keys being present, salt-key stability, a database for virtual keys and budgets, and <code>max_budget</code> without a database. It then writes a reply you could send.</p>
+<div class="card">
+<div class="row">
+<div><label for="env">.env</label><textarea id="env" spellcheck="false">LITELLM_MASTER_KEY=sk-REDACTED
+LITELLM_SALT_KEY=sk-REDACTED</textarea></div>
+<div><label for="ps">docker compose ps / docker ps</label><textarea id="ps" spellcheck="false">NAME                IMAGE                                       PORTS
+litellm-litellm-1   docker.litellm.ai/berriai/litellm:latest   0.0.0.0:4000-&gt;4000/tcp, [::]:4000-&gt;4000/tcp
+litellm-db-1        postgres:16                                 5432/tcp</textarea></div>
+</div>
+<label for="cfg">config.yaml (optional)</label><textarea id="cfg" spellcheck="false" style="min-height:4.5rem">litellm_settings:
+  max_budget: 100</textarea>
+<p style="margin-top:1rem"><button class="primary" id="go">Run preflight</button> <button id="ex2">Example: docker run, no database</button></p>
+<div class="out" id="out" aria-live="polite"></div>
+<details style="background:#fff"><summary>Suggested reply to the customer</summary><div class="inner"><pre id="reply" style="white-space:pre-wrap"></pre></div></details>
+</div>
+
+<h2>Full audit</h2>
+<details><summary>Routing, SEO, links, accessibility, performance and headers (1,876 sitemap URLs)</summary><div class="inner">
+<h3>Routing and sitemaps</h3><ul>
+<li>Checked <strong>1,876 of 1,876</strong> sitemap URLs (1,855 from docs.litellm.ai/sitemap.xml and 21 from www.litellm.ai/sitemap.xml, concurrency 4). <strong>All 1,876 return 200</strong>, none redirect.</li>
+<li><code>litellm.ai</code> returns 301 to <code>https://www.litellm.ai/</code>. <code>http://docs.</code> returns 308 to https. Made-up paths return real 404s on both hosts. <code>/.well-known/security.txt</code> returns 404 on both (the GitHub repo lists <code>security@berri.ai</code> instead).</li>
+<li>Canonicals: 1,850 of 1,855 docs pages are self-canonical. <strong>5 <code>/docs/projects/…</code> pages put a raw space in the canonical URL</strong> (for example <code>/docs/projects/Agent Lightning</code> while the URL is <code>Agent%20Lightning</code>), so og:url doesn't match on the same 5. <code>www.litellm.ai/sales</code> is canonical to <code>/enterprise#talk-to-sales</code>, which is intentional.</li>
+<li>Descriptions: 253 docs pages have none. <strong>4 auth docs pages use an MDX comment as their meta description</strong>, <code>{/ keep-version-note /}</code> (api_key_auth, jwt_auth_reference, jwt_user_team_auth, ui_edit_logo). 16 pages share the description “Overview”. 248 descriptions are longer than 160 characters.</li>
+<li>Titles: 72 docs pages share 31 duplicated titles, mostly multi-version release notes (×4) and tool guides such as “Claude Code | LiteLLM” (×3). 310 titles are longer than 60 characters.</li>
+<li>Headings: 1,830 of 1,855 docs pages have one h1. 4 blog tag pages have 6–9 h1s (one per post card). On www, <code>/blog</code> has 3 h1s and <code>/sales</code> has none.</li>
+<li>Open Graph: og:title, og:image and og:url are on all docs pages. On www, og:url is missing on all 21 pages and og:title/og:image on 6 (legal pages, /add-your-logo, /sales). JSON-LD is on 1,536 docs pages and 2 www pages, and all of it parses. hreflang is present on docs (English only). No noindex anywhere.</li></ul>
+<h3>Links</h3><ul><li>115 unique links on www.litellm.ai/, /enterprise, docs /docs/ and the Docker quickstart, and the Ashby board: <strong>111 return 200</strong>. Of the other 4: 2 are JavaScript template strings that my parser pulled out of inline scripts (not real links), the Slack workspace returns 403 to logged-out requests as expected, and <code>localhost:4000/ui</code> is the intended local link.</li>
+<li>All <strong>118 of 118</strong> unique docs.litellm.ai links in the GitHub README return 200 with no redirects. The files the quickstart downloads (<code>quickstart.sh</code>, <code>docker-compose.quickstart.yml</code>) both return 200.</li></ul>
+<h3>Accessibility basics</h3><ul><li><code>lang="en"</code> on all 1,876 pages. 9 images without alt across 1 docs page and none on www. The www home page has 15 inputs and 15 labels or aria-labels. On the docs quickstart, the newsletter email input has only a placeholder and no label (the other input is a hidden honeypot).</li></ul>
+<h3>Performance basics (from the HTML)</h3><ul><li>www home page: 363 KB of HTML, 13 script tags (1 render-blocking in &lt;head&gt;), 2 stylesheets and 68 images. Docs quickstart: 91 KB, 4 script tags, none render-blocking. Median docs page: 61 KB of HTML.</li></ul>
+<h3>Passive security hygiene</h3><ul><li>www (Cloudflare): HSTS 1 year, nosniff, <code>frame-ancestors 'self'</code> and X-Frame-Options SAMEORIGIN. No Referrer-Policy or Permissions-Policy. docs (Vercel): HSTS 2 years, and no CSP, X-Frame-Options or Referrer-Policy on the HTML.</li></ul>
+<h3>Functional check</h3><ul><li>I read the Docker quickstart as a new user would, comparing all three start paths with the files they download (the finding above). I didn't start the stack against anything of LiteLLM's and didn't submit any form.</li></ul>
+</div></details>
+
+<h2>Why I fit</h2>
+<p>Support for a developer gateway means reproducing someone else's setup exactly, then finding the root cause instead of the nearest workaround. I've built and run the kind of stack LiteLLM sits in front of: FastAPI services with structured response validation for US clients at Taiuo Tech, an on-device speech-to-speech pipeline (ASR → LLM → TTS over WebSockets), and Human Graph voice agents on Ollama with tool calls, approvals and receipts. I debug Docker and Python every day, I write clear step-by-step replies, and from Mumbai I cover the APAC queue and the start of EMEA hours.</p>
+
+<footer>Independent work sample prepared by Kanishk Thakar. LiteLLM / BerriAI did not commission or review it. All checks were passive page loads of public URLs and public GitHub files. · <a href="https://kanishkthakar.github.io/yc-career-page-notes/">All work samples</a> · kanishkthakar@gmail.com</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function parseEnv(t){const o={};t.split(/\r?\n/).forEach(l=>{const m=l.match(/^\s*(?:export\s+)?([A-Z0-9_]+)\s*=\s*(.*)\s*$/);if(m)o[m[1]]=m[2].replace(/^["']|["']$/g,'');});return o;}
+function ports(t){const out=[];const re=/((?:\d{1,3}(?:\.\d{1,3}){3})|\[::\]|::|\[::1\]):(\d+)->(\d+)\/tcp/g;let m;while((m=re.exec(t)))out.push({host:m[1],hp:+m[2],cp:+m[3]});
+ const bare=t.match(/(^|\s)(\d+)->4000\/tcp/);if(bare&&!out.length)out.push({host:'0.0.0.0',hp:+bare[2],cp:4000});return out;}
+function run(){
+ const env=parseEnv($('env').value),ps=$('ps').value,cfg=$('cfg').value;const R=[];const reply=[];
+ const add=(lvl,msg)=>R.push(`<div class="chk"><span class="pill ${lvl}">${lvl==='ok'?'OK':lvl==='bad'?'FIX':'CHECK'}</span><div>${msg}</div></div>`);
+ const P=ports(ps).filter(p=>p.cp===4000);const hasDbSvc=/postgres|\bdb-1\b|_db_|5432\/tcp/i.test(ps)||!!env.DATABASE_URL;
+ if(!P.length)add('warn','No published port for container port 4000 was found in the ps output. Ask for <code>docker compose ps</code> or <code>docker ps</code>.');
+ else{const pub=P.filter(p=>!/^(127\.|\[::1\])/.test(p.host));
+  if(pub.length){add('bad',`Port 4000 is published on <code>${esc(pub.map(p=>p.host+':'+p.hp).join(', '))}</code>, so the gateway <em>and</em> the Admin UI at <code>/ui</code> can be reached from other machines.`+(env.LITELLM_BIND!==undefined?'':' The .env has no <code>LITELLM_BIND</code>, which is the manual-Compose default.'));
+   reply.push(`Your gateway is listening on all interfaces (${pub.map(p=>p.host+':'+p.hp).join(', ')}), so the Admin UI is reachable from your network. If that wasn't intended, add this line to .env and restart:\n  LITELLM_BIND=127.0.0.1:\n  docker compose -f docker-compose.quickstart.yml up -d\nIf you do need remote access, keep it but put the gateway behind TLS.`);}
+  else add('ok',`Port 4000 listens on loopback only (<code>${esc(P.map(p=>p.host+':'+p.hp).join(', '))}</code>).`);
+  const hp=P[0].hp;if(hp!==4000)add('warn',`The host port is <code>${hp}</code>, not 4000. Any docs example that uses <code>http://localhost:4000</code> needs <code>:${hp}</code>.`);}
+ const mk=env.LITELLM_MASTER_KEY,sk=env.LITELLM_SALT_KEY;
+ if(mk===undefined)add('bad','<code>LITELLM_MASTER_KEY</code> is missing. The quickstart compose file refuses to start without it (<code>${LITELLM_MASTER_KEY:?…}</code>).'),reply.push('LITELLM_MASTER_KEY is missing from .env. Generate one with openssl rand -hex 32 and restart.');
+ else if(/^sk-?$/.test(mk)||mk==='')add('bad','<code>LITELLM_MASTER_KEY</code> is empty. It doubles as the Admin UI password.');
+ else add('ok','<code>LITELLM_MASTER_KEY</code> is set. It authorises management calls and is the Admin UI password.');
+ if(sk===undefined&&hasDbSvc)add('bad','<code>LITELLM_SALT_KEY</code> is missing, but a database is in use. Provider keys added in the UI are encrypted with it.'),reply.push('Set LITELLM_SALT_KEY once and never change it: changing it makes every stored provider credential unreadable until re-entered.');
+ else if(sk!==undefined)add('warn','<code>LITELLM_SALT_KEY</code> is set. Make sure the customer keeps this exact value. It has no in-place rotation, and changing it makes stored credentials unreadable.');
+ if(!hasDbSvc){add('warn','No database found (no Postgres container and no <code>DATABASE_URL</code>). Virtual keys will fail with <code>No connected db.</code>, and only the master key works.');reply.push('You are running without a database, so virtual keys return "No connected db." Use the compose quickstart (gateway + Postgres) if you need keys, budgets or spend tracking.');}
+ else add('ok','A database is present, so virtual keys, budgets and spend tracking are available.');
+ if(/max_budget\s*:/.test(cfg)&&!hasDbSvc){add('bad','<code>max_budget</code> is set without a database. Per the docs, it keeps serving requests past the limit, with only a one-time startup warning.');reply.push('Your max_budget is not enforced without a database. Either add Postgres or set the spend limit at your provider.');}
+ else if(/max_budget\s*:/.test(cfg))add('ok','<code>max_budget</code> is set and a database is present, so it can be enforced.');
+ if(/:latest\b/.test(ps))add('warn','The image is <code>:latest</code>. Pin a release tag before production, as the quickstart recommends.');
+ $('out').innerHTML=R.join('');
+ $('reply').textContent=reply.length?'Hi,\n\nThanks for the details. Here is what I found in your setup:\n\n- '+reply.join('\n\n- ')+'\n\nLet me know what you see after that, and I will stay on it until it works.':'Hi,\n\nYour setup matches the quickstart defaults: loopback-only, both keys set, and a database present. Could you share the exact request and error message next?';
+}
+$('go').addEventListener('click',run);
+$('ex2').addEventListener('click',()=>{$('env').value='OPENAI_API_KEY=sk-REDACTED\nLITELLM_MASTER_KEY=sk-REDACTED';$('ps').value='CONTAINER ID   IMAGE                                      PORTS\n3f2c9a1b7d10   docker.litellm.ai/berriai/litellm:latest  127.0.0.1:4000->4000/tcp';$('cfg').value='model_list:\n  - model_name: gpt-6.1-sol\nlitellm_settings:\n  max_budget: 100';run();});
+run();
+</script>
+</body>
+</html>
