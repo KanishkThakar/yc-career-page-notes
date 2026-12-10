@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Three functional checkout observations on the public Sauce Demo test shop.">
+<title>Sauce Demo checkout QA | Kanishk Thakar</title>
+<style>
+body { max-width: 50rem; margin: 3rem auto; padding: 0 1.25rem; font: 17px/1.6 system-ui; background: #f8f6f1; color: #272723 }
+article { border-top: 1px solid #b2a89b; padding: .75rem 0 }
+a { color: #824120 }
+</style>
+<main>
+<header>
+<h1>Sauce Demo checkout QA</h1>
+<p>Prepared for the Daemon Ventures QA exercise. Tested the public practice store at <a href="https://www.saucedemo.com/">saucedemo.com</a> using its supplied demo accounts, fictional checkout details, and Playwright on desktop Chromium and an emulated Pixel 7. A physical phone run is pending. The problem and error accounts are deliberately supplied for testing faulty behavior.</p>
+</header>
+<article>
+<h2>1. Checkout cannot retain the last name</h2>
+<p><strong>Steps.</strong> Use <code>problem_user</code>, add the Backpack, open the cart, and open checkout. Type Jamie, Example and 12345 in the first name, last name and postal code fields. Click Continue.</p>
+<p><strong>Expected.</strong> All fields retain their own values and the overview opens.</p>
+<p><strong>Actual.</strong> First name shows “e”, last name is empty, and checkout reports “Last Name is required”. Severity: high, because correcting the field does not let the customer advance.</p>
+<p><a href="desktop-last-name.png">Desktop capture</a> · <a href="emulated-last-name.png">Emulated phone capture</a></p>
+</article>
+<article>
+<h2>2. Punctuation alone passes postal-code validation</h2>
+<p><strong>Steps.</strong> Use <code>standard_user</code>, add the Backpack and open checkout. Type Jamie, Example and <code>!!!</code>. Click Continue.</p>
+<p><strong>Expected.</strong> A postal code containing only punctuation produces an inline error.</p>
+<p><strong>Actual.</strong> The overview opens with no error. Severity: medium for a comparable real shop, where invalid delivery details can cause fulfillment work.</p>
+<p><a href="desktop-postal-characters.png">Desktop capture</a> · <a href="emulated-postal-characters.png">Emulated phone capture</a></p>
+</article>
+<article>
+<h2>3. Finish gives no confirmation or next step</h2>
+<p><strong>Steps.</strong> Use <code>error_user</code>, add the Backpack and open checkout. Type Jamie, Example and 12345, continue to overview, then click Finish.</p>
+<p><strong>Expected.</strong> The demo shows completed checkout or explains what must change.</p>
+<p><strong>Actual.</strong> It stays on the overview with no visible error or dialog. Severity: high. This is the first issue I would fix in a comparable live store because the customer cannot tell whether pressing Finish did anything.</p>
+<p><a href="desktop-finish.png">Desktop capture</a> · <a href="emulated-finish.png">Emulated phone capture</a></p>
+</article>
+</main>
+</html>
