@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Hyperbrowser onboarding measurement | Kanishk Thakar</title>
+<style>
+body{margin:0;background:#121721;color:#e9edf5;font:1rem/1.65 system-ui}
+main{width:min(48rem,100% - 2rem);margin:4rem auto}h1{font-size:clamp(2.5rem,7vw,4.6rem);line-height:1.04;letter-spacing:-.045em}
+a{color:#a8e8d2}.panel{background:#1b2230;border:1px solid #434d61;border-radius:12px;padding:1.25rem}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.55rem;border-bottom:1px solid #434d61}
+caption{text-align:left;font-weight:bold}footer{margin-top:2rem}
+</style>
+</head>
+<body>
+<main>
+<header><p>Independent growth engineering sample · Kanishk Thakar</p><h1>Measure the first completed session.</h1><p>A quickstart funnel that distinguishes setup, completion, and cleanup.</p></header>
+<section><h2>Where I would measure</h2><p>The public browser-session guide walks through starting a session, connecting a library, completing a task, and closing the session. A page view or a created session alone cannot tell you whether the developer completed the quickstart. Measure the four steps independently using a demo page your own team controls.</p><p><a href="https://www.hyperbrowser.ai/browser-sessions">Source: Hyperbrowser browser sessions guide</a></p></section>
+<section class="panel"><h2>Example funnel</h2>
+<table><caption>Synthetic counts for one cohort</caption><thead><tr><th scope="col">Milestone</th><th scope="col">Unique developers</th></tr></thead><tbody>
+<tr><td>Opened quickstart</td><td>100</td></tr><tr><td>Created session</td><td>65</td></tr><tr><td>Completed sample task</td><td>42</td></tr><tr><td>Stopped completed session</td><td>40</td></tr></tbody></table>
+<p>In this example, 42% complete the sample task. Of those developers, 40 of 42 close the session. These figures illustrate the calculation.</p></section>
+<section><h2>Experiment and checks</h2><p>Test a short completion checklist beside the quickstart against the existing layout. Use first task completion per enrolled developer as the primary metric. Track cleanup completion and second-day repeat completion as secondary measures.</p>
+<ul><li>Deduplicate retries using an internal event ID and count each developer once per milestone.</li><li>Keep URLs, page contents, API keys, and connection details out of the analytics payload.</li><li>With a synthetic failure after session creation, verify that the run records no task completion and that cleanup can still count independently.</li></ul></section>
+<footer>Scope covers the public guide and a synthetic measurement design.</footer>
+</main></body></html>
