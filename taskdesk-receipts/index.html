@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Taskdesk work sample | Agent completion receipts</title>
+<style>
+body{margin:0;background:#f1f4f9;color:#152740;font:1.05rem/1.6 system-ui}main{width:min(47rem,100% - 2rem);margin:3rem auto}h1{font-size:clamp(2.5rem,7vw,4.2rem);line-height:1.05;letter-spacing:-.04em}.panel{padding:1.25rem;background:white;border:1px solid #b8c7de;border-radius:12px}label{display:block;margin-bottom:.25rem}select{max-width:100%;font:inherit;padding:.3rem}dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.2rem}dt{font-weight:650}dd{margin:0}a{color:#214a98}section{margin:2rem 0}
+</style>
+</head>
+<body><main>
+<header><p>Independent work sample · Kanishk Thakar</p><h1>Show what an agent actually finished.</h1><p>A local prototype for a task receipt that distinguishes generated output, cancellation, and failure.</p></header>
+<section class="panel"><h2>Replay a synthetic task</h2>
+<label for="state">Outcome</label>
+<select id="state"><option value="done">Report generated and verified</option><option value="cancel">Task canceled before verification</option><option value="timeout">Runner disconnected</option></select>
+<dl aria-live="polite"><dt>Status</dt><dd id="status"></dd><dt>Output</dt><dd id="artifact"></dd><dt>Next step</dt><dd id="next"></dd></dl>
+<p>No real agent or server is connected to this demo.</p></section>
+<section><h2>What I would test</h2><ul>
+<li>A success receipt appears after the output exists and verification passes.</li>
+<li>Cancellation keeps any partial output visible and labels it as unverified.</li>
+<li>A disconnect leaves the outcome unknown until the runner reports back. A retry checks for an existing completion receipt first.</li>
+</ul>
+<p>The idea builds on Human Graph’s action-bound approvals, cancellation, and artifact receipts. <a href="https://taskdesk.dev/careers-student-software-engineer.html">Taskdesk role</a>.</p></section></main>
+<script>
+const data = {
+ done: ['Complete', 'report.md · verified', 'Open report'],
+ cancel: ['Canceled', 'report.md · partial, unverified', 'Review partial output'],
+ timeout: ['Outcome unknown', 'No completion receipt', 'Check runner before retrying']
+};
+const outcome = document.querySelector('#state');
+function showReceipt() {
+ const [status, artifact, next] = data[outcome.value];
+ document.querySelector('#status').textContent = status;
+ document.querySelector('#artifact').textContent = artifact;
+ document.querySelector('#next').textContent = next;
+}
+outcome.addEventListener('change', showReceipt);
+showReceipt();
+</script>
+</body></html>
