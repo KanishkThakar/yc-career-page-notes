@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>VoiceMonk research sample | Measuring barge-in cutoff</title>
+<style>
+body{margin:0;background:#f5f4fb;color:#25203a;font:1rem/1.6 system-ui}
+main{width:min(46rem,100% - 2rem);margin:3rem auto}h1{font-size:clamp(2.2rem,6vw,4.25rem);line-height:1.04;letter-spacing:-.045em}
+section{margin-top:2rem}fieldset{background:white;border:1px solid #ac9dc6;border-radius:12px;padding:1rem}
+label{display:block;padding:.35em}a{color:#5633a0}output{display:block;font-weight:650;margin:1rem 0}
+table{border-collapse:collapse;width:100%}caption{text-align:left;font-weight:650}
+th,td{padding:.5rem;text-align:left;border-bottom:1px solid #cabfda}
+</style>
+</head>
+<body><main>
+<header><p>Independent research sample · Kanishk Thakar</p><h1>Does the old turn stop when the user interrupts?</h1>
+<p>Two metrics capture different failures: how long the player takes to stop and how many frames from the canceled turn reach the player afterward.</p></header>
+<section aria-labelledby="fixture"><h2 id="fixture">Replay a synthetic interruption</h2>
+<fieldset><legend>Playback behavior</legend>
+<label><input type="radio" name="behavior" value="buffered" checked> Play a buffered frame after cancellation</label>
+<label><input type="radio" name="behavior" value="guarded"> Check the active turn before playback</label></fieldset>
+<output id="result" aria-live="polite"></output>
+<table><caption>Replay events</caption><thead><tr><th scope="col">Time</th><th scope="col">Event</th></tr></thead><tbody id="events"></tbody></table>
+<p>The times are synthetic. They illustrate the calculation and do not describe VoiceMonk’s implementation.</p></section>
+<section><h2>What I would verify in a reference implementation</h2>
+<ul><li>Use a monotonic clock at the player to measure from interruption detection to the last audible frame of the canceled turn.</li><li>Tag each buffered frame with its turn ID. Trigger interruption while an older frame is queued. Verify that the player rejects the old frame and still accepts new-turn audio.</li><li>Repeat the fixture with different buffer sizes and a code-switched utterance. Verify separately that confirmed conversation context survives interruption.</li></ul>
+<p><a href="https://wellfound.com/jobs/4760692-applied-research-engineer-research-intern">Source: VoiceMonk research internship posting</a></p></section>
+</main>
+<script>
+const common = [[90, 'Old turn begins playback'], [100, 'User interruption accepted']];
+const traces = {
+  buffered: [...common, [125, 'Old frame plays'], [145, 'Old frame ends'], [170, 'New turn begins playback']],
+  guarded: [...common, [110, 'Old frame ends'], [125, 'Queued old frame dropped'], [170, 'New turn begins playback']],
+};
+function render() {
+  const behavior = document.querySelector('input[name="behavior"]:checked').value;
+  const trace = traces[behavior];
+  const cutoff = trace.find(([, event]) => event === 'Old frame ends')[0] - 100;
+  const stale = trace.filter(([, event]) => event === 'Old frame plays').length;
+  document.querySelector('#result').textContent = 'Cutoff latency: ' + cutoff + ' ms. Stale frames played: ' + stale + '.';
+  document.querySelector('#events').replaceChildren(...trace.map(([time, event]) => {
+    const row = document.createElement('tr');
+    row.insertCell().textContent = time + ' ms';
+    row.insertCell().textContent = event;
+    return row;
+  }));
+}
+for (const option of document.querySelectorAll('input[name="behavior"]')) option.addEventListener('change', render);
+render();
+</script>
+</body></html>
