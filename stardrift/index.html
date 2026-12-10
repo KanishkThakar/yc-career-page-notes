@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An independent engineering work sample for Stardrift. Disconnect an itinerary stream, advance its worker, and recover the missing events.">
+<title>Resuming an itinerary stream · Kanishk Thakar</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:white;color:#302d30;font:16px/1.6 system-ui,sans-serif}
+header{border-bottom:1px solid #dedcda;padding:14px max(5vw,20px);font-size:.9rem}
+main{max-width:760px;margin:0 auto;padding:36px 20px 72px}h1,h2,.route{font-family:Georgia,serif;font-weight:500;line-height:1.13}
+h1{font-size:clamp(2.4rem,7vw,4rem);margin:.1em 0 .3em;letter-spacing:-.045em}h2{margin:30px 0 10px;font-size:1.65rem}
+p{margin:10px 0 16px}a{color:#185b86}code,.counts{font: .9em/1.5 ui-monospace,monospace}
+.panel{margin-top:22px;padding:clamp(14px,4vw,28px);background:#f8f7f5;border-top:3px solid #bf422c}.route{font-size:1.65rem;margin:0 0 8px}
+.counts{display:flex;flex-wrap:wrap;gap:8px 22px;border-block:1px solid #dcd9d7;padding:12px 0;margin:16px 0}
+ol{padding-left:1.8em}li{padding:3px 0}button{background:white;color:#302d30;border:1px solid #88817e;padding:9px 14px;font:inherit;cursor:pointer}button:disabled{opacity:.45;cursor:default}
+.buttons{display:flex;flex-wrap:wrap;gap:8px}button:first-child{background:#a43b29;color:white;border-color:#a43b29}button:focus-visible,a:focus-visible{outline:3px solid #236d98;outline-offset:3px}
+#notice{min-height:1.6em;color:#365463;margin:.8em 0 0}footer{border-top:1px solid #dedcda;margin-top:30px;padding-top:14px;font-size:.9rem}
+</style></head><body>
+<header>Independent work sample · Kanishk Thakar</header>
+<main><h1>Resuming an itinerary stream</h1>
+<p>Stardrift’s travel agent can still be researching a trip when a traveler switches tabs. Try the handoff below. Disconnect the traveler, advance the worker twice, then reconnect to see which events arrive.</p>
+<section class="panel" aria-label="Local simulation">
+<h2 class="route">A rail weekend in Kyoto</h2><p>Local simulation with six fixed events. Each worker step produces one event.</p>
+<div class="counts"><span>Worker <b id="produced">1/6</b></span><span>Traveler cursor <b id="cursor">1</b></span><span id="connection">Connected</span></div>
+<ol id="delivered"></ol><div class="buttons"><button id="step">Advance worker</button><button id="toggle">Disconnect traveler</button><button id="reset">Restart</button></div>
+<p id="notice" role="status"></p></section>
+<h2>What to check at the end of a trip</h2>
+<p>Disconnect before the last event and let the worker finish. Reconnecting should still deliver the final itinerary once. This demo keeps an ordered event log and a traveler cursor. The worker can finish independently, and reconnecting replays every event after that cursor. This is an illustrative local model of one delivery rule.</p>
+<h2>A copyable example for the engineering blog</h2>
+<p>In the article’s Step 4 <code>useChat</code> example, <code>initialMessages</code> is immediately followed by <code>resume: true</code> on the next line. The missing comma makes the pasted JavaScript object fail to parse. Add a comma after <code>initialMessages</code> and check the rendered snippet in a syntax test. This observation concerns the published example.</p>
+<footer>Based on Felipe Mautner’s <a href="https://stardrift.ai/blog/streaming-resumptions/">engineering article on resumable streams</a>. Prepared for the <a href="https://www.ycombinator.com/companies/stardrift/jobs/nC7cjhB-founding-software-engineer">Founding Software Engineer opening</a>. <a href="https://github.com/KanishkThakar">Author’s GitHub</a>.</footer></main>
+<script>
+const events = ['Trip request received','Station pair resolved','Rail options compared','Hotel shortlist ready','Transfer window checked','Itinerary assembled'];
+const el = id => document.getElementById(id);
+let produced = 1;
+let delivered = 1;
+let connected = true;
+function render(message) {
+  el('produced').textContent = produced + '/' + events.length;
+  el('cursor').textContent = delivered;
+  el('connection').textContent = connected ? 'Connected' : 'Disconnected';
+  el('step').disabled = produced === events.length;
+  el('toggle').textContent = connected ? 'Disconnect traveler' : 'Reconnect traveler';
+  el('delivered').replaceChildren(...events.slice(0, delivered).map(event => {
+    const item = document.createElement('li');
+    item.textContent = event;
+    return item;
+  }));
+  el('notice').textContent = message;
+}
+el('step').onclick = () => {
+  if (produced >= events.length) return;
+  produced++;
+  if (connected) delivered = produced;
+  render(connected ? 'Delivered event ' + delivered + '.' : (produced - delivered) + ' waiting for replay.');
+};
+el('toggle').onclick = () => {
+  connected = !connected;
+  const pending = produced - delivered;
+  if (connected) delivered = produced;
+  render(connected ? 'Replayed ' + pending + ' event(s).' : 'Traveler disconnected. The worker can continue.');
+};
+el('reset').onclick = () => {
+  produced = delivered = 1;
+  connected = true;
+  render('Trip restarted.');
+};
+render('Trip started.');
+</script></body></html>
