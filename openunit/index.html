@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>OpenUnit | Page outline and sitemap check (independent work sample)</title>
+<meta name="description" content="An independent work sample by Kanishk Thakar: the OpenUnit Software Engineer job page has no h1 and is missing from the sitemap, with a full passive audit, a Rails fix and an in-browser outline checker.">
+<style>
+:root{--teal:#063d3b;--teal-b:#115e59;--teal-2:#007c89;--mint:#e6f2f3;--mist:#f6faf9;--sand:#f2f1e7;--ink:#111827;--muted:#636e7b;--line:#e2e1d6;--orange:#ed521d;--ok:#1d6b4f;--bad:#b3261e}
+*{box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Graphik,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.serif{font-family:"Clearface Regular",Georgia,Cambria,"Times New Roman",serif}
+.top{background:var(--sand);border-bottom:1px solid var(--line)}
+.top div,main,footer{max-width:60rem;margin:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+.top div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;padding-block:.9rem;font-size:.85rem;color:var(--teal)}
+.top b{font-weight:600}
+main{padding-block:2.4rem 1rem}
+.byline{font-size:.85rem;color:var(--muted);margin:0}
+.tag{display:inline-block;background:var(--mint);color:var(--teal);font-weight:500;font-size:.78rem;padding:.2rem .6rem;border-radius:.25rem;margin-top:.8rem}
+h1{font-family:"Clearface Regular",Georgia,Cambria,serif;font-weight:400;color:var(--teal);font-size:clamp(2rem,5.6vw,3.2rem);line-height:1.12;letter-spacing:-.01em;margin:.7rem 0 1rem;max-width:24ch}
+h2{font-family:"Clearface Regular",Georgia,Cambria,serif;font-weight:400;color:var(--teal);font-size:clamp(1.45rem,3.2vw,2rem);line-height:1.2;margin:2.8rem 0 .7rem}
+h3{font-size:1rem;font-weight:600;margin:1.4rem 0 .4rem}
+p{max-width:68ch}a{color:var(--teal-2);text-underline-offset:3px;overflow-wrap:anywhere}
+.lede{font-size:1.08rem}
+.card{border:1px solid var(--line);border-radius:.5rem;padding:1.1rem;background:#fff}
+.soft{background:var(--mist)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.stat{font-family:"Clearface Regular",Georgia,serif;font-size:2rem;color:var(--teal);line-height:1}
+.stat small{font-family:inherit;font-size:1rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:.42rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:500}
+td.c{text-align:center;white-space:nowrap}
+.y{color:var(--ok);font-weight:600}.n{color:var(--bad);font-weight:600}
+.scroll{overflow-x:auto}
+pre{background:var(--mist);border:1px solid var(--line);border-radius:.5rem;padding:.9rem;overflow:auto;font-size:.8rem;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal}
+.btn{display:inline-block;border-radius:.25rem;font:500 .9rem/1.25rem inherit;padding:.5rem 1rem;cursor:pointer}
+.btn-primary{background:var(--teal);border:1px solid var(--teal-b);color:#fff;box-shadow:inset 0 2px 4px rgba(0,0,0,.05)}
+.btn-secondary{background:#fff;border:1px solid rgba(0,0,0,.15);border-bottom-color:rgba(0,0,0,.2);color:var(--ink)}
+button:focus-visible,textarea:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #7cc4cb;outline-offset:2px}
+label{font-size:.85rem;font-weight:500;display:block;margin:.6rem 0 .25rem}
+textarea{width:100%;min-height:10rem;font:12.5px/1.5 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:.25rem;padding:.6rem;background:var(--mist);color:var(--ink)}
+select{font:inherit;padding:.4rem;border:1px solid var(--line);border-radius:.25rem;background:#fff;max-width:100%}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.8rem 0}
+.outline{list-style:none;padding:0;margin:.4rem 0;font-size:.9rem}
+.outline li{padding:.15rem 0;border-left:2px solid var(--line);padding-left:.5rem}
+.outline .lvl{display:inline-block;min-width:2.1rem;font:600 .72rem/1 ui-monospace,Menlo,monospace;color:var(--teal-2)}
+.chk{list-style:none;padding:0;margin:.4rem 0}
+.chk li{padding:.3rem 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.pill{font-size:.72rem;font-weight:600;padding:.1rem .45rem;border-radius:.25rem;margin-right:.4rem;white-space:nowrap}
+.pill.ok{background:#e3f4ec;color:var(--ok)}.pill.bad{background:#fde8e6;color:var(--bad)}.pill.warn{background:#fff1e8;color:#9a3412}
+details{border:1px solid var(--line);border-radius:.5rem;padding:.2rem 1rem;margin-top:1rem;background:#fff}
+summary{cursor:pointer;font-weight:600;padding:.7rem 0;color:var(--teal)}
+.muted{color:var(--muted);font-size:.87rem}
+footer{border-top:1px solid var(--line);padding-block:1.4rem 2.2rem;font-size:.85rem;color:var(--muted);margin-top:3rem}
+@media(max-width:700px){.grid3{grid-template-columns:1fr}table{font-size:.82rem}}
+</style>
+<div class="top"><div><b>OpenUnit · page outline notes</b><span>Independent engineering work sample · not affiliated with OpenUnit</span></div></div>
+<main>
+<p class="byline">Kanishk Thakar · 11 December 2026 · for the Software Engineer (Remote) role</p>
+<span class="tag">Observed on openunit.com/jobs/software-engineer</span>
+<h1>The Software Engineer job page has no h1, and the sitemap doesn’t list it.</h1>
+<p class="lede">The job title “Software Engineer” is set in a styled <code>&lt;div class="font-serif text-5xl"&gt;</code>, so the page’s first real heading is an <code>&lt;h3&gt;</code> (“Qualifications”). The same pattern shows up across the site: <b>10 of 19</b> public pages I fetched have no <code>&lt;h1&gt;</code>, including <code>/jobs</code>, <code>/pricing</code> and the accessibility policy. Separately, <code>sitemap/pages.xml</code> lists 14 URLs but leaves out the homepage, <code>/pricing</code>, <code>/jobs</code> and both job posts, even though all of them return 200 with a self-canonical.</p>
+
+<div class="grid3">
+<div class="card soft"><div class="stat">10 <small>of 19</small></div><p class="muted" style="margin:.4rem 0 0">pages without an <code>&lt;h1&gt;</code></p></div>
+<div class="card soft"><div class="stat">5 <small>live pages</small></div><p class="muted" style="margin:.4rem 0 0">missing from the 14-URL sitemap</p></div>
+<div class="card soft"><div class="stat">19 <small>of 19</small></div><p class="muted" style="margin:.4rem 0 0">pages whose <code>twitter:*</code> tags have no <code>content</code></p></div>
+</div>
+
+<h2>Evidence you can check</h2>
+<p class="muted">Fetched 10–11 Dec 2026 with plain HTTP GET (no JavaScript), then checked a second time with <code>curl | grep -c '&lt;h1'</code>. Sitemap source: <a href="https://www.openunit.com/sitemap/pages.xml">https://www.openunit.com/sitemap/pages.xml</a> (via <a href="https://www.openunit.com/robots.txt">robots.txt</a>). None of the pages uses <code>role="heading"</code> as a substitute.</p>
+<div class="card scroll">
+<table>
+<thead><tr><th>Path</th><th class="c">Status</th><th class="c">&lt;h1&gt; count</th><th>First heading</th><th class="c">In sitemap</th></tr></thead>
+<tbody id="ev"></tbody>
+</table>
+</div>
+<p><b>Expected:</b> each page has one <code>&lt;h1&gt;</code> naming the page, and every indexable, self-canonical page appears in the sitemap. <b>Observed:</b> the job post’s title is a <code>&lt;div&gt;</code>, its breadcrumb’s current item links to <code>href="#"</code>, and the pages people use to find and evaluate OpenUnit (home, pricing, careers) are absent from the sitemap. <b>Impact:</b> screen-reader users who jump by heading (the “H” key in NVDA/JAWS, the rotor in VoiceOver) land on “Qualifications” and never hear the job title. Search engines can still find these pages through links, but the sitemap won’t tell them the pages exist or when they change.</p>
+
+<h2>The fix</h2>
+<p>Two small changes. The markup classes stay the same, so nothing changes visually.</p>
+<h3>1. Promote the visual title to a real heading (job show view, and the same move on other marketing pages)</h3>
+<pre><code>-  &lt;div class="font-serif text-5xl"&gt;
+-    &lt;%= @job.title %&gt;
+-  &lt;/div&gt;
++  &lt;h1 class="font-serif text-5xl font-normal"&gt;&lt;%= @job.title %&gt;&lt;/h1&gt;
+
+   &lt;!-- breadcrumb: mark the current page instead of linking to "#" --&gt;
+-  &lt;a class="font-medium text-sm text-teal-500" href="#"&gt;&lt;%= @job.title %&gt;&lt;/a&gt;
++  &lt;span class="font-medium text-sm text-teal-500" aria-current="page"&gt;&lt;%= @job.title %&gt;&lt;/span&gt;</code></pre>
+<p class="muted">On pages whose hero is currently an <code>&lt;h2 class="font-serif text-4xl …"&gt;</code> (about, enterprise, press, pricing, policies), changing that one tag to <code>&lt;h1&gt;</code> fixes it. If Tailwind’s preflight is on, the classes already reset the default h1 size and weight.</p>
+<h3>2. Generate the sitemap from routes and records instead of a hand list</h3>
+<pre><code># app/controllers/sitemaps_controller.rb
+class SitemapsController &lt; ApplicationController
+  STATIC = %w[/ /pricing /product /product/crm /product/customer-engagement
+              /product/management /product/payments /product/team-communications
+              /enterprise /about /press /glossary /jobs
+              /about/policies/accessibility /about/policies/privacy
+              /about/policies/security /about/policies/terms].freeze
+
+  def pages
+    @urls  = STATIC.map { |p| { loc: "https://www.openunit.com#{p}" } }
+    @urls += Job.published.map { |j| { loc: job_url(j), lastmod: j.updated_at.to_date.iso8601 } }
+    expires_in 1.hour, public: true
+    respond_to(&amp;:xml)
+  end
+end
+
+# test/integration/sitemap_test.rb: fails CI if a public page drops out
+test "sitemap covers every public marketing page" do
+  get "/sitemap/pages.xml"
+  locs = Nokogiri::XML(response.body).remove_namespaces!.xpath("//loc").map(&amp;:text)
+  %w[/ /pricing /jobs].each { |p| assert_includes locs, "https://www.openunit.com#{p}" }
+  Job.published.each { |j| assert_includes locs, job_url(j) }
+end</code></pre>
+<p class="muted">The controller and model names are my guesses, since I can only see the public site. The route list is the 14 current sitemap entries plus the 3 missing static pages. The <code>Job.published</code> line covers both job posts and any future ones.</p>
+
+<h2>Try it: outline and sitemap checker</h2>
+<p>This is what I’d add as a pre-deploy check. Paste any page’s HTML, and optionally the sitemap XML. It parses them in your browser with <code>DOMParser</code> (nothing is sent anywhere) and reports the heading outline, the <code>&lt;h1&gt;</code> count, skipped levels, malformed <code>twitter:*</code> tags, images without <code>alt</code>, and whether the page’s canonical appears in the sitemap. The preset is a short structural reconstruction of the job page, not a copy of OpenUnit’s HTML.</p>
+<div class="card">
+<div class="row"><label for="preset" style="margin:0">Preset</label>
+<select id="preset"><option value="before">Job page as observed (before)</option><option value="after">Job page with the fix (after)</option><option value="blank">Blank</option></select></div>
+<label for="html">Page HTML</label>
+<textarea id="html" spellcheck="false"></textarea>
+<label for="xml">Sitemap XML (optional)</label>
+<textarea id="xml" spellcheck="false" style="min-height:6rem"></textarea>
+<div class="row"><button class="btn btn-primary" id="run" type="button">Check page</button><button class="btn btn-secondary" id="fixsm" type="button">Add missing URLs to sitemap</button></div>
+<div id="out" aria-live="polite"></div>
+</div>
+
+<details>
+<summary>Full audit (19 pages, 72 links, headers)</summary>
+<p class="muted">Passive only: GET/HEAD requests at concurrency ≤4, no form submissions, no scanning. Scope: the 14 sitemap URLs plus 5 linked pages found by browsing (home, pricing, jobs, two job posts). Run 10–11 Dec 2026.</p>
+<h3>Routing and SEO</h3>
+<ul>
+<li><b>Status:</b> 19 of 19 pages return 200 with no redirect hops. <code>openunit.com</code> 301s to <code>www</code>. A made-up path returns a real 404.</li>
+<li><b>Canonicals and og:url:</b> 19 of 19 are self-referencing and match the final URL. <code>og:title</code> and <code>og:image</code> are present on 19 of 19.</li>
+<li><b>Sitemap coverage:</b> 14 of 19 live pages are listed. Missing: <code>/</code>, <code>/pricing</code>, <code>/jobs</code>, <code>/jobs/software-engineer</code>, <code>/jobs/senior-software-engineer</code>. The sitemap index is referenced from robots.txt.</li>
+<li><b>Titles:</b> <code>/</code> and <code>/product</code> share the same title and meta description. 3 titles run past 60 characters (press, product/management, pricing).</li>
+<li><b>Descriptions:</b> privacy and terms share a description. The about page’s description is 180 characters. Job-post descriptions are generated from body text, start with whitespace and are cut mid-word (“…core group at Ope...”).</li>
+<li><b>Twitter cards:</b> on 19 of 19 pages the value sits in <code>name=</code> with no <code>content=</code> (e.g. <code>&lt;meta name='OpenUnit | Software Engineer' property='twitter:title'&gt;</code>). Most crawlers fall back to Open Graph, so the practical impact is small, but the fix is a template one-liner. On the same template, <code>apple-mobile-web-app-status-bar-style</code> contains a viewport string.</li>
+<li><b>JSON-LD:</b> 2 blocks per page, and all 38 parse as valid JSON. No hreflang (single-language site), and no robots meta.</li>
+</ul>
+<h3>Links</h3>
+<ul>
+<li>72 unique link targets across the 19 pages. Excluding Cloudflare’s email-protection placeholders, 1 returned an error: an Unsplash photographer credit (<code>unsplash.com/@scottwebb</code>, 401 to non-browser clients, probably bot protection rather than a dead link). One government link (canada.ca, on the jobs page) timed out twice from my connection, so it is unverified rather than broken. The <code>/about#investors</code> anchor timed out once and loaded fine on retry.</li>
+<li>Every email address on the site, including the “Submit Application” button on both job posts, is rewritten by Cloudflare Email Obfuscation to <code>/cdn-cgi/l/email-protection#…</code>. With JavaScript, the decoder script (200) turns it back into a working <code>mailto:</code>. Without JavaScript, or for an assistive tool that reads the raw link, the button goes to a 404. The careers flow is the one place I’d turn obfuscation off, or show the address as text next to the button.</li>
+</ul>
+<h3>Accessibility basics</h3>
+<ul>
+<li><code>lang="en"</code> on 19 of 19.</li>
+<li>No <code>&lt;h1&gt;</code> on 10 of 19 pages (see the table). In the first pass, 9 of 18 pages skipped a heading level between consecutive headings. The senior job post timed out in that pass, and its h1 count was checked separately.</li>
+<li>17 of 46 <code>&lt;img&gt;</code> elements have no <code>alt</code> attribute, all on the five <code>/product/*</code> feature pages (payments 6 of 8, crm 4 of 6, customer-engagement 3 of 5, team-communications 3 of 5, management 1 of 3).</li>
+<li>No form inputs on the audited pages. On <code>/pricing</code>, the 4 dropdown toggle buttons don’t expose <code>aria-expanded</code>, and the icon-only toggle in the nav has no accessible name. The main menu button does have <code>aria-label="Menu"</code>.</li>
+<li>Contrast spot checks: brand teal <code>#063d3b</code> on white is about 12.1:1, and on the sand nav background about 10.7:1. Body grey <code>#686a6c</code> (<code>text-gray-700</code>, used for the job’s “Remote” label) is about 5.4:1, and <code>#637381</code> (<code>text-gray-600</code>, footer) about 4.9:1. All pass WCAG AA for normal text. The lightest grey, <code>#aaa9a4</code>, only appears as a focus-state color, not as resting text.</li>
+</ul>
+<h3>Performance basics</h3>
+<ul>
+<li>HTML weight 50–131 KB per page (largest: <code>/product/management</code>). Each page loads 2 stylesheets and 4 external scripts (core, analytics, gtag, email decoder).</li>
+<li>Scripts in <code>&lt;head&gt;</code> are <code>defer</code> or <code>async</code>, so none of them block rendering. Both stylesheets do block rendering, and the fonts stylesheet carries a <code>defer</code> attribute, which has no effect on <code>&lt;link&gt;</code>. The four woff fonts are preloaded.</li>
+</ul>
+<h3>Passive security hygiene</h3>
+<ul>
+<li>HTTPS with HSTS (<code>max-age=63072000; includeSubDomains</code>), <code>X-Frame-Options: SAMEORIGIN</code>, <code>Referrer-Policy: strict-origin-when-cross-origin</code> and <code>X-Content-Type-Options: nosniff</code> are all present.</li>
+<li>No <code>Content-Security-Policy</code> or <code>Permissions-Policy</code> header on the marketing pages. <code>/.well-known/security.txt</code> returns 404. No source maps are referenced from the HTML or the main CSS.</li>
+</ul>
+<h3>Functional check</h3>
+<p>I followed the careers path as an applicant: <code>/jobs</code>, then the Software Engineer post, then “Submit Application”. With JavaScript, the button resolves to the careers inbox shown on the page. Without it, it leads to a 404, as described under Links. Nothing was submitted.</p>
+</details>
+
+<h2>Why I fit this role</h2>
+<p>The posting asks for someone fluent in browser APIs, HTML and CSS who “fixes bugs” and “goes deep”. The demo above is a small example of how I work: it uses <code>DOMParser</code>, no dependencies, and turns an audit into a check that can run before deploys. In client work at Taiuo Tech I built FastAPI + Next.js + Expo workflows for US clients, including photo-quality gates and structured response validation that rejects bad input before it reaches the rest of the system. For an exam-timetable generator, I paired the OR-Tools CP-SAT solver with an independent validator, because I don’t trust output that nothing checks. I haven’t shipped Rails in production. My backend work is mainly Python and Node with PostgreSQL. I pick up stacks quickly and would start with your job-runner codebase. I can start immediately, work up to 40 hours a week, and overlap with North American hours from Mumbai.</p>
+</main>
+<footer>Independent work sample prepared by Kanishk Thakar (kanishkthakar@gmail.com). OpenUnit did not commission or review it. No OpenUnit logos or assets are used; colors and type are matched to the public site for readability.</footer>
+<script>
+const EV=[
+["/",200,1,"h1",false],["/pricing",200,0,"h2",false],["/jobs",200,0,"h5",false],
+["/jobs/software-engineer",200,0,"h3",false],["/jobs/senior-software-engineer",200,0,"h3",false],
+["/about",200,0,"h2",true],["/about/policies/accessibility",200,0,"h2",true],["/about/policies/privacy",200,1,"h1",true],
+["/about/policies/security",200,0,"h2",true],["/about/policies/terms",200,1,"h1",true],["/enterprise",200,0,"h2",true],
+["/glossary",200,1,"h1",true],["/press",200,0,"h2",true],["/product",200,1,"h1",true],["/product/crm",200,1,"h1",true],
+["/product/customer-engagement",200,1,"h1",true],["/product/management",200,0,"h2",true],["/product/payments",200,1,"h1",true],
+["/product/team-communications",200,1,"h1",true]];
+const tb=document.getElementById('ev');
+EV.forEach(([p,s,h,f,sm])=>{const tr=document.createElement('tr');tr.innerHTML=`<td><a href="https://www.openunit.com${p}">${p}</a></td><td class="c">${s}</td><td class="c ${h?'y':'n'}">${h}</td><td><code>&lt;${f}&gt;</code></td><td class="c ${sm?'y':'n'}">${sm?'yes':'no'}</td>`;tb.appendChild(tr)});
+const HEAD=`<!doctype html><html lang="en"><head><title>OpenUnit | Software Engineer</title>
+<link rel="canonical" href="https://www.openunit.com/jobs/software-engineer">
+<meta content="OpenUnit | Software Engineer" property="og:title">
+`;
+const BEFORE=HEAD+`<meta name="OpenUnit | Software Engineer" property="twitter:title">
+</head><body>
+<nav><a href="/jobs">All Jobs</a> <a href="#">Software Engineer</a></nav>
+<div class="font-serif text-5xl">Software Engineer</div>
+<div>Remote</div>
+<p>Platform engineering is a core group ...</p>
+<h3>Qualifications</h3><h3>About the job</h3><h3>About you</h3>
+<h3>How to apply</h3><a href="/cdn-cgi/l/email-protection#...">Submit Application</a>
+<h3>About OpenUnit</h3>
+</body></html>`;
+const AFTER=HEAD+`<meta property="twitter:title" content="OpenUnit | Software Engineer">
+</head><body>
+<nav><a href="/jobs">All Jobs</a> <span aria-current="page">Software Engineer</span></nav>
+<h1 class="font-serif text-5xl font-normal">Software Engineer</h1>
+<p>Remote</p>
+<p>Platform engineering is a core group ...</p>
+<h2>Qualifications</h2><h2>About the job</h2><h2>About you</h2>
+<h2>How to apply</h2><a href="mailto:careers-inbox@example.com">Submit Application</a>
+<h2>About OpenUnit</h2>
+</body></html>`;
+const SM=`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+`+EV.filter(e=>e[4]).map(e=>`<url><loc>https://www.openunit.com${e[0]}</loc></url>`).join('\n')+`
+</urlset>`;
+const $=id=>document.getElementById(id);
+function load(v){$('html').value=v==='before'?BEFORE:v==='after'?AFTER:'';$('xml').value=v==='blank'?'':SM;run()}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function li(kind,msg){return `<li><span class="pill ${kind}">${kind==='ok'?'pass':kind==='bad'?'fail':'warn'}</span>${msg}</li>`}
+function run(){
+  const src=$('html').value.trim(),out=$('out');
+  if(!src){out.innerHTML='<p class="muted">Paste a page’s HTML to check it.</p>';return}
+  const d=new DOMParser().parseFromString(src,'text/html');
+  const hs=[...d.querySelectorAll('h1,h2,h3,h4,h5,h6,[role=heading]')].map(h=>({l:h.getAttribute('aria-level')?+h.getAttribute('aria-level'):(/^H[1-6]$/.test(h.tagName)?+h.tagName[1]:2),t:h.textContent.trim().replace(/\s+/g,' ')}));
+  const r=[];const h1=hs.filter(h=>h.l===1).length;
+  r.push(h1===1?li('ok','Exactly one level-1 heading: “'+esc(hs.find(h=>h.l===1).t)+'”'):li('bad',h1===0?'No level-1 heading. The first heading is '+(hs[0]?'h'+hs[0].l+' “'+esc(hs[0].t)+'”':'missing'):h1+' level-1 headings (expected 1)'));
+  let skips=[];let prev=0;hs.forEach(h=>{if(h.l>prev+1)skips.push((prev?'h'+prev:'start')+' → h'+h.l);prev=h.l});
+  r.push(skips.length?li('warn','Skipped heading levels: '+esc(skips.join(', '))):li('ok','No skipped heading levels'));
+  const big=[...d.querySelectorAll('div,span,p')].filter(e=>/text-(4|5|6)xl/.test(e.className)&&e.children.length===0);
+  if(big.length)r.push(li('warn',big.length+' element(s) styled like a page title but not a heading: “'+esc(big[0].textContent.trim())+'”'));
+  const tw=[...d.querySelectorAll('meta[property^="twitter:"],meta[name^="twitter:"]')];
+  const badtw=tw.filter(m=>!m.hasAttribute('content'));
+  if(tw.length)r.push(badtw.length?li('bad',badtw.length+' of '+tw.length+' twitter:* tag(s) have no content attribute'):li('ok','twitter:* tags carry content'));
+  const imgs=[...d.querySelectorAll('img')],noalt=imgs.filter(i=>!i.hasAttribute('alt'));
+  if(imgs.length)r.push(noalt.length?li('bad',noalt.length+' of '+imgs.length+' images have no alt'):li('ok','All '+imgs.length+' images have alt'));
+  const hash=[...d.querySelectorAll('a[href="#"]')];if(hash.length)r.push(li('warn',hash.length+' link(s) go to "#" (e.g. “'+esc(hash[0].textContent.trim())+'”). For the current breadcrumb item, use aria-current="page" on a span'));
+  const cf=[...d.querySelectorAll('a[href*="/cdn-cgi/l/email-protection"]')];if(cf.length)r.push(li('warn',cf.length+' link(s) depend on JavaScript to become mailto: (Cloudflare email obfuscation). Without JS they 404'));
+  const can=d.querySelector('link[rel=canonical]');const xml=$('xml').value.trim();
+  if(can&&xml){const x=new DOMParser().parseFromString(xml,'application/xml');
+    if(x.querySelector('parsererror'))r.push(li('bad','Sitemap XML does not parse'));
+    else{const locs=[...x.getElementsByTagName('loc')].map(l=>l.textContent.trim());const ok=locs.includes(can.getAttribute('href'));
+      r.push(ok?li('ok','Canonical URL is in the sitemap ('+locs.length+' URLs)'):li('bad','Canonical '+esc(can.getAttribute('href'))+' is not among the sitemap’s '+locs.length+' URLs'))}}
+  const ol=hs.map(h=>`<li style="margin-left:${(h.l-1)*1.1}rem"><span class="lvl">h${h.l}</span>${esc(h.t)}</li>`).join('');
+  out.innerHTML='<h3>Results</h3><ul class="chk">'+r.join('')+'</ul><h3>Heading outline as a screen reader lists it</h3>'+(ol?'<ul class="outline">'+ol+'</ul>':'<p class="muted">No headings found.</p>');
+}
+$('fixsm').onclick=()=>{const miss=EV.filter(e=>!e[4]).map(e=>`<url><loc>https://www.openunit.com${e[0]}</loc></url>`);let x=$('xml').value.trim()||SM;const have=new Set([...x.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]));const add=miss.filter(u=>!have.has(u.match(/<loc>([^<]+)/)[1]));$('xml').value=x.replace('</urlset>',add.join('\n')+(add.length?'\n':'')+'</urlset>');run()};
+$('run').onclick=run;$('preset').onchange=e=>load(e.target.value);load('before');
+</script>
+</html>
