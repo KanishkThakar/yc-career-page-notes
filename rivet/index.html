@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rivet | The secure-code-execution quickstart does not run as written</title>
+<meta name="description" content="Independent work sample by Kanishk Thakar: following Rivet's docs quickstart end to end, with a full passive site audit and a quickstart preflight checker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#efefef;--card:#fff;--ink:#1b1916;--soft:#56524a;--faint:#77736b;--line:#dcdad5;--line2:#c9c6bf;--accent:#f9521f;--deep:#db3706;--link:#b02c04;--ok:#1f6f43;--ok-bg:#e3f2e8;--bad:#a3260b;--bad-bg:#fbe5dd;--warn:#7a5300;--warn-bg:#fbf0d4;--code:#0a0a0b;--codefg:#e9e7e2;--r:.5rem}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Manrope,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:62rem;margin:auto;padding-inline:clamp(1rem,4vw,2rem)}
+.notice{position:sticky;top:0;z-index:5;background:var(--ink);color:#efefef;font-size:.82rem}
+.notice .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;padding-block:.55rem}
+.notice b{color:#fff}
+.notice span{color:#d4d4d8}
+main{padding-block:2.5rem 3rem}
+.byline{font-size:.86rem;color:var(--soft);margin:0}
+.tag{display:inline-block;border:1px solid var(--line2);color:var(--soft);font-size:.75rem;font-weight:600;padding:.12rem .6rem;border-radius:99px;margin-top:.9rem;background:var(--card)}
+h1{font-size:clamp(1.9rem,5.2vw,3.1rem);line-height:1.08;letter-spacing:-.03em;font-weight:600;margin:.8rem 0 1rem;max-width:22ch;text-wrap:balance}
+h1 em{font-style:normal;color:var(--deep)}
+h2{font-size:clamp(1.35rem,3vw,1.8rem);letter-spacing:-.02em;font-weight:600;margin:3.2rem 0 .6rem;line-height:1.2}
+h3{font-size:1.04rem;font-weight:600;margin:1.5rem 0 .4rem}
+p,li{max-width:70ch;color:var(--soft)}
+p strong,li strong{color:var(--ink)}
+.lede{font-size:1.1rem;color:var(--ink)}
+a{color:var(--link);text-underline-offset:3px;overflow-wrap:anywhere}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.15rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.8rem;margin:1.5rem 0}
+.stat .n{font-size:1.8rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .l{font-size:.86rem;color:var(--soft)}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:.75rem;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:.87rem;min-width:36rem}
+th,td{text-align:left;padding:.5rem .65rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);font-weight:700;background:#f7f6f3}
+td{color:var(--soft)}td code{color:var(--ink)}
+pre{background:var(--code);color:var(--codefg);border-radius:var(--r);padding:.9rem 1rem;overflow:auto;font-size:.8rem;line-height:1.6;margin:.6rem 0}
+code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.9em;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal}
+.add{color:#7ee2a8}.del{color:#ff9b85}.cm{color:#9a968e}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;padding:.08rem .45rem;border-radius:4px;white-space:nowrap}
+.bad{background:var(--bad-bg);color:var(--bad)}.ok{background:var(--ok-bg);color:var(--ok)}.warn{background:var(--warn-bg);color:var(--warn)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.8rem}
+label{display:block;font-size:.8rem;font-weight:600;color:var(--ink);margin:.7rem 0 .25rem}
+textarea,select,input[type=text]{width:100%;font:13px/1.5 "JetBrains Mono",ui-monospace,Menlo,monospace;border:1px solid var(--line2);border-radius:var(--r);padding:.55rem .65rem;background:#fff;color:var(--ink)}
+textarea{min-height:9.5rem;resize:vertical}
+select{font-family:Manrope,system-ui,sans-serif;font-size:.92rem}
+.btns{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 .4rem}
+button{font:600 .9rem/1 Manrope,system-ui,sans-serif;border-radius:var(--r);padding:.65rem 1rem;cursor:pointer;border:1px solid var(--line2);background:var(--card);color:var(--ink)}
+button:hover{border-color:var(--ink)}
+button.primary{background:var(--deep);border-color:var(--deep);color:#fff}
+button.primary:hover{background:#b82e04}
+button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.results{list-style:none;padding:0;margin:.8rem 0}
+.results li{display:flex;gap:.6rem;align-items:flex-start;padding:.5rem 0;border-bottom:1px solid var(--line);max-width:none}
+.results li:last-child{border-bottom:0}
+.term{min-height:5rem;white-space:pre-wrap}
+details{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:.2rem 1.1rem;margin:1rem 0}
+summary{cursor:pointer;font-weight:600;padding:.8rem 0}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:.6rem}
+.kv{display:grid;grid-template-columns:minmax(7rem,max-content) 1fr;gap:.3rem 1rem;font-size:.9rem}
+.kv dt{color:var(--faint);font-weight:600}.kv dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line2);padding-block:1.5rem 2.5rem;font-size:.85rem;color:var(--soft)}
+@media (max-width:30rem){.kv{grid-template-columns:1fr}.kv dt{margin-top:.4rem}}
+</style>
+</head>
+<body>
+<div class="notice"><div class="wrap"><b>Independent engineering work sample · not affiliated with Rivet</b><span>Passive checks only · nothing submitted</span></div></div>
+<main class="wrap">
+<p class="byline">Kanishk Thakar · 10 December 2026 · for Software Engineer (Remote)</p>
+<span class="tag">Docs quickstart · TypeScript SDK · agentOS</span>
+<h1>The <em>secure code execution</em> quickstart does not run as written</h1>
+<p class="lede">I followed the docs quickstart on rivet.dev the way a new user would: empty folder, <code>npm init -y</code>, copy each step, run it. The "Secure code execution" tab, which the homepage links to directly, has three gaps. Its server file never starts the registry, so it exits silently. Its client points at port 8080 while the local engine listens on 6420, so it retries forever. And it has no "Run it" step. Two small edits make it print <code>[ 2, 4, 6 ]</code>.</p>
+
+<div class="stats">
+<div class="card stat"><div class="n">1 of 6</div><div class="l">quickstart tabs whose server file never calls <code>registry.start()</code></div></div>
+<div class="card stat"><div class="n">6 of 6</div><div class="l">client files use top-level await; none of the steps mention <code>"type": "module"</code></div></div>
+<div class="card stat"><div class="n">3 of 6</div><div class="l">clients omit the endpoint, which RivetKit 3.1.3 says becomes required in 3.2.0</div></div>
+<div class="card stat"><div class="n">553 / 553</div><div class="l">sitemap URLs return 200 with a self-canonical, one h1 and valid JSON-LD</div></div>
+</div>
+
+<h2>Evidence</h2>
+<dl class="kv card">
+<dt>Entry point</dt><dd><a href="https://rivet.dev/docs/?example=secure-code-execution#quickstart">rivet.dev/docs/?example=secure-code-execution#quickstart</a> (linked from the rivet.dev homepage)</dd>
+<dt>Same snippet</dt><dd><a href="https://rivet.dev/docs/actors/secure-code-execution/">rivet.dev/docs/actors/secure-code-execution/</a>, source in <a href="https://github.com/rivet-dev/rivet/tree/main/examples/docs/actors-secure-code-execution">examples/docs/actors-secure-code-execution</a></dd>
+<dt>Checked</dt><dd>10 Dec 2026, macOS arm64, Node 22.23.1, npm 10.9.8, rivetkit 3.1.3, @rivet-dev/agentos-core 0.4.9, tsx via npx</dd>
+<dt>Expected</dt><dd><code>npx tsx actor.ts</code> keeps serving; <code>npx tsx client.ts</code> prints <code>[ 2, 4, 6 ]</code> (the comment in the snippet)</dd>
+<dt>Observed</dt><dd><code>actor.ts</code> exits at once with no output. <code>client.ts</code> logs <code>failed to fetch metadata, retrying endpoint=http://localhost:8080/</code> on every attempt and never returns.</dd>
+<dt>After fix</dt><dd>Adding <code>registry.start();</code> and pointing the client at <code>http://localhost:6420</code> prints <code>[ 2, 4, 6 ]</code>. Banner: <code>RivetKit 3.1.3 (Engine - Serverful) · Endpoint: http://127.0.0.1:6420</code>.</dd>
+<dt>Impact</dt><dd>Running untrusted, model-written code is one of the five use cases on the homepage. Someone evaluating Rivet for an agent product runs the two files they were given, sees a silent exit and an endless retry loop, and has no "Run it" step to compare against.</dd>
+</dl>
+
+<h3>Every quickstart tab, side by side</h3>
+<div class="tbl"><table>
+<thead><tr><th>Tab</th><th>Server starts</th><th>Client endpoint</th><th>Run step</th><th>I ran it</th></tr></thead>
+<tbody>
+<tr><td>Simple actor</td><td><span class="pill ok">yes</span></td><td><code>localhost:6420</code></td><td><span class="pill ok">yes</span></td><td>Works once <code>"type": "module"</code> is set: <code>New count: 3</code>, <code>Count changed: 4</code></td></tr>
+<tr><td>Durable agents</td><td><span class="pill ok">yes</span></td><td><span class="pill warn">omitted</span></td><td>no</td><td>Not run (needs a model API key)</td></tr>
+<tr><td>Realtime &amp; multiplayer</td><td><span class="pill ok">yes</span></td><td><span class="pill warn">omitted</span></td><td>no</td><td>Works once ESM is set: <code>note added: ship it</code>, plus the 3.2.0 deprecation warning</td></tr>
+<tr><td>Workflows &amp; background jobs</td><td><span class="pill ok">yes</span></td><td><code>localhost:6420</code></td><td>no</td><td>Not run</td></tr>
+<tr><td>Agent databases</td><td><span class="pill ok">yes</span></td><td><span class="pill warn">omitted</span></td><td>no</td><td>Not run</td></tr>
+<tr><td>Secure code execution</td><td><span class="pill bad">no</span></td><td><span class="pill bad"><code>localhost:8080</code></span></td><td>no</td><td>Fails as described above; works after the fix</td></tr>
+</tbody></table></div>
+<p>A second, smaller issue affects all six tabs. In a fresh <code>npm init -y</code> project, which defaults to CommonJS, <code>npx tsx client.ts</code> fails before any network call with <code>Top-level await is currently not supported with the "cjs" output format</code>. The snippets pass in the repo because <code>examples/docs/package.json</code> declares <code>"type": "module"</code>, and a new user's project doesn't.</p>
+
+<h2>The fix</h2>
+<p>Two edits to the snippet source. The same port fix applies to <code>examples/docs/actors-overview/secure-code-execution/client.ts</code>.</p>
+<pre><code><span class="cm"># examples/docs/actors-secure-code-execution/actor.ts</span>
+ export const registry = setup({
+   use: { sandbox },
+ });
+<span class="add">+
++registry.start();</span>
+
+<span class="cm"># examples/docs/actors-secure-code-execution/client.ts</span>
+<span class="del">-const client = createClient&lt;typeof registry&gt;("http://localhost:8080");</span>
+<span class="add">+const client = createClient&lt;typeof registry&gt;("http://localhost:6420");</span></code></pre>
+<p>In the quickstart component, add one shared step before "Install" so every tab works in a new folder, and give every tab the "Run it" step that only "Simple actor" has now:</p>
+<pre><code><span class="cm"># Step 0 (all tabs)</span>
+npm init -y &amp;&amp; npm pkg set type=module
+
+<span class="cm"># Run it (secure code execution)</span>
+npx tsx actor.ts
+npx tsx client.ts</code></pre>
+<p>To stop this from coming back, CI can run each tab outside the workspace the way a reader would. Type-checking alone won't catch either bug, because a missing <code>start()</code> call and a wrong port are both valid TypeScript.</p>
+<pre><code><span class="cm"># scripts/smoke-quickstart.sh  (one tab per CI job)</span>
+set -euo pipefail
+TAB="$1"; SRC="examples/docs/$TAB"
+DIR="$(mktemp -d)"; cp "$SRC"/*.ts "$DIR"; cd "$DIR"
+npm init -y &gt;/dev/null &amp;&amp; npm pkg set type=module
+npm install rivetkit $(cat "$OLDPWD/$SRC/.deps" 2&gt;/dev/null) --no-audit --no-fund
+SERVER=$(grep -l 'setup(' *.ts | head -1)
+npx tsx "$SERVER" &amp; PID=$!
+for i in $(seq 60); do nc -z localhost 6420 &amp;&amp; break; sleep 1; done
+kill -0 $PID || { echo "server exited: missing registry.start()?"; exit 1; }
+CLIENT=$(grep -L 'setup(' *.ts | head -1)
+OUT=$(timeout 60 npx tsx "$CLIENT") || { echo "client failed or hung"; exit 1; }
+grep -qF "$(cat "$OLDPWD/$SRC/.expect")" &lt;&lt;&lt;"$OUT"   <span class="cm"># e.g. "[ 2, 4, 6 ]"</span>
+kill $PID</code></pre>
+<p>The <code>.deps</code> and <code>.expect</code> files are my suggestion. Each one is a single line next to the snippet and holds the extra packages and the expected output.</p>
+
+<h2>Try it: quickstart preflight</h2>
+<p>This checker reads a <code>package.json</code>, a server file and a client file, then reports what will happen when a new user runs them. It follows the behaviour I saw with rivetkit 3.1.3: the default local endpoint is 6420, a registry that is never started exits, and top-level await needs ESM. It parses text only. Nothing runs and nothing leaves the page.</p>
+<div class="card">
+<label for="preset">Load an example</label>
+<select id="preset">
+<option value="sx">Secure code execution, as published</option>
+<option value="sxfix">Secure code execution, with the fix</option>
+<option value="counter">Simple actor, in a fresh npm init -y project</option>
+<option value="rt">Realtime, ESM set, endpoint omitted</option>
+</select>
+<div class="grid2">
+<div><label for="pkg">package.json</label><textarea id="pkg" spellcheck="false"></textarea></div>
+<div><label for="srv">Server file</label><textarea id="srv" spellcheck="false"></textarea></div>
+</div>
+<label for="cli">Client file</label><textarea id="cli" spellcheck="false"></textarea>
+<label for="env">Environment (optional, e.g. <code>RIVET_ENDPOINT=http://localhost:6420</code>)</label>
+<input type="text" id="env" spellcheck="false" placeholder="RIVET_ENDPOINT=">
+<div class="btns"><button class="primary" id="run" type="button">Run preflight</button><button id="fix" type="button">Apply suggested fixes</button></div>
+<ul class="results" id="results" aria-live="polite"></ul>
+<label for="term">Predicted terminal output</label>
+<pre class="term" id="term" tabindex="0"><code id="termc"></code></pre>
+</div>
+
+<h2>Full audit</h2>
+<p>The quickstart problem is the only issue I would raise. The rest of the site is unusually clean. The numbers below are from passive requests made on 10 Dec 2026, at most 4 at a time. Raw CSVs are kept privately.</p>
+<details>
+<summary>Routing and SEO: 553 of 553 sitemap URLs</summary>
+<ul>
+<li><code>robots.txt</code> returns 200, allows everything except <code>/api/</code> and <code>/internal/</code>, and points to <code>sitemap-index.xml</code>, which lists 1 child sitemap with 553 URLs.</li>
+<li>553/553 return 200 directly (0 redirects, 0 errors after one retry for 3 timeouts and resets).</li>
+<li>Canonical present and equal to the final URL: 553/553. <code>og:url</code> equal to the final URL: 553/553. <code>og:title</code> and <code>og:image</code> present: 553/553.</li>
+<li>Titles present and unique: 553/553 (50 are over 60 characters). Meta descriptions present and unique: 553/553, all between 50 and 160 characters.</li>
+<li>Exactly one <code>h1</code>: 553/553. <code>lang="en"</code>: 553/553. No robots meta and no <code>hreflang</code> (the site is single-language, so none is needed).</li>
+<li>JSON-LD: every page has 1 to 3 blocks, and every block parses (468 pages have 2, 75 have 3, 10 have 1).</li>
+<li>A made-up path returns a real 404 with a branded page and <code>noindex, nofollow</code>. <code>http://</code> and <code>www.</code> both 301 to <code>https://rivet.dev/</code>.</li>
+</ul>
+</details>
+<details>
+<summary>Links on home, pricing, docs and careers: 166 of 166 resolve</summary>
+<ul>
+<li>166 unique link targets (140 internal, 26 external). All 166 end at 200.</li>
+<li>2 external links redirect: the Discord invite (<code>discord.gg</code> to <code>discord.com/invite</code>) and the LinkedIn company link, which lands on LinkedIn's login wall for signed-out visitors.</li>
+<li>Careers: the openings list is drawn client-side by the Work at a Startup embed (<code>&lt;waas-job-board company="rivet"&gt;</code>). The server HTML says "Current openings are published here" but has no job link, so visitors without JavaScript and non-JS crawlers see no roles. A <code>&lt;noscript&gt;</code> link to the YC jobs page would cover that.</li>
+</ul>
+</details>
+<details>
+<summary>Accessibility basics</summary>
+<ul>
+<li>3,508 <code>img</code> tags across the sitemap. 0 are missing <code>alt</code>. The 7 on /careers/ use an empty <code>alt</code>, which is correct for decorative art.</li>
+<li>Heading order: no skipped levels on home, docs or careers. /pricing/ jumps from <code>h1</code> to <code>h3</code> once.</li>
+<li>Form controls: the 12 radio inputs on /docs/ are wrapped in <code>label</code>s, so they have accessible names.</li>
+<li>Contrast spot checks: ink on paper 15.25:1, secondary ink on paper 6.76:1, white on <code>#DB3706</code> 4.6:1 (passes AA). White on the lighter accent <code>#F9521F</code> is 3.36:1, so it passes AA only for large text. Worth checking wherever it sits behind small labels.</li>
+</ul>
+</details>
+<details>
+<summary>Performance basics</summary>
+<ul>
+<li>Home HTML is 692,516 bytes uncompressed and 71,559 bytes over brotli. 525,312 bytes of that is inline SVG. Docs is 794,426 bytes uncompressed (192,335 inline SVG) and 58,805 bytes over brotli.</li>
+<li>No synchronous scripts in <code>&lt;head&gt;</code> on any of the 4 key pages. Scripts are modules or async, with 1 to 2 stylesheets and 7 to 9 preloads per page.</li>
+<li>Inline SVG can't be cached across pages the way an <code>&lt;img src&gt;</code> or a sprite can. Moving the largest homepage illustrations to cached files would cut repeat-visit HTML a lot. This is a suggestion, not a defect.</li>
+</ul>
+</details>
+<details>
+<summary>Passive security hygiene</summary>
+<ul>
+<li>Present on /, /docs/ and /careers/: <code>X-Content-Type-Options: nosniff</code> and <code>X-Frame-Options: SAMEORIGIN</code>. HTTP redirects to HTTPS.</li>
+<li>Not sent: <code>Strict-Transport-Security</code>, <code>Content-Security-Policy</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code>. The robots.txt comments mention a Caddyfile, so these could be one <code>header</code> block there.</li>
+<li><code>/.well-known/security.txt</code> returns 404. No <code>sourceMappingURL</code> references in the HTML of the 4 key pages.</li>
+<li>Method: response headers and the public files above only. No scanning, fuzzing or probing.</li>
+</ul>
+</details>
+<details>
+<summary>Functional test: the docs quickstart</summary>
+<ul>
+<li>6 tabs, 19 code blocks. I ran 3 tabs end to end in a fresh folder: Simple actor, Realtime, and Secure code execution. Durable agents needs a model key, so I didn't run it. Workflows and Agent databases I read but didn't run.</li>
+<li>Simple actor and Realtime both work once ESM is set. Secure code execution fails as described above and works after the two-line fix.</li>
+</ul>
+</details>
+
+<h2>Why I fit</h2>
+<p>Most of my recent work has been long-lived, stateful processes that have to come back cleanly after a restart. I built an on-device speech-to-speech pipeline that runs ASR, an LLM and TTS over WebSockets, with 24 kHz PCM streaming, interruption handling and session memory. That's the same shape of problem as an Actor holding a connection and its own state. For Human Graph voice agents I built approval gates and receipts around actions the agent takes. For US clients at Taiuo Tech I shipped FastAPI and Next.js workflows with structured response validation. TypeScript and Python are my main languages. Rust is the part of your stack I would be ramping up on. I also check my own work the way I checked this quickstart: from an empty folder, the way a new user would.</p>
+</main>
+<footer><div class="wrap">Independent work sample prepared by Kanishk Thakar. Rivet did not commission or review it. Rivet is a trademark of its owner; no logos or site assets are used here.</div></footer>
+<script>
+(function(){
+var P={
+ sx:{pkg:'{\n  "name": "my-app",\n  "version": "1.0.0",\n  "main": "index.js",\n  "dependencies": {\n    "@rivet-dev/agentos-core": "^0.4.9",\n    "rivetkit": "^3.1.3"\n  }\n}',
+  srv:'// actor.ts\nimport { actor, setup } from "rivetkit";\nimport { AgentOs } from "@rivet-dev/agentos-core";\n\nexport const sandbox = actor({\n  createVars: async () => ({ vm: await AgentOs.create() }),\n  actions: {\n    run: async (c, code: string) => { /* ... */ },\n  },\n});\n\nexport const registry = setup({\n  use: { sandbox },\n});',
+  cli:'// client.ts\nimport { createClient } from "rivetkit/client";\nimport type { registry } from "./actor";\n\nconst client = createClient<typeof registry>("http://localhost:8080");\nconst sandbox = client.sandbox.getOrCreate(["session-123"]);\nconst value = await sandbox.run("[1, 2, 3].map((n) => n * 2)");\nconsole.log(value); // [2, 4, 6]',env:''},
+ counter:{pkg:'{\n  "name": "my-app",\n  "version": "1.0.0",\n  "main": "index.js",\n  "dependencies": {\n    "rivetkit": "^3.1.3"\n  }\n}',
+  srv:'// index.ts\nimport { actor, setup } from "rivetkit";\n\nexport const counter = actor({ /* ... */ });\n\nexport const registry = setup({\n  use: { counter },\n});\n\nregistry.start();',
+  cli:'// client.ts\nimport { createClient } from "rivetkit/client";\nimport type { registry } from "./index";\n\nconst client = createClient<typeof registry>("http://localhost:6420");\nconst counter = client.counter.getOrCreate(["my-counter"]);\nconst count = await counter.increment(3);\nconsole.log("New count:", count);',env:''},
+ rt:{pkg:'{\n  "name": "my-app",\n  "type": "module",\n  "dependencies": {\n    "rivetkit": "^3.1.3"\n  }\n}',
+  srv:'// realtime.ts\nimport { actor, event, setup } from "rivetkit";\n\nexport const user = actor({ /* ... */ });\n\nexport const registry = setup({ use: { user } });\nregistry.start();',
+  cli:'// realtime-client.ts\nimport { createClient } from "rivetkit/client";\nimport type { registry } from "./realtime";\n\nconst client = createClient<typeof registry>();\nconst ada = client.user.getOrCreate(["ada"]).connect();\nada.on("noteAdded", (text: string) => console.log("note added:", text));\nawait ada.addNote("ship it");',env:''}
+};
+P.sxfix={pkg:P.sx.pkg.replace('"version": "1.0.0",','"version": "1.0.0",\n  "type": "module",'),srv:P.sx.srv+'\n\nregistry.start();',cli:P.sx.cli.replace('localhost:8080','localhost:6420'),env:''};
+var $=function(id){return document.getElementById(id)};
+function load(k){var p=P[k];$('pkg').value=p.pkg;$('srv').value=p.srv;$('cli').value=p.cli;$('env').value=p.env;run();}
+function strip(s){return s.replace(/\/\*[\s\S]*?\*\//g,'').replace(/(^|[^:])\/\/.*$/gm,'$1');}
+function analyze(){
+ var out=[],pkgTxt=$('pkg').value,srv=strip($('srv').value),cli=strip($('cli').value),env=$('env').value.trim();
+ var esm=false,pkgOk=true;
+ try{var pj=JSON.parse(pkgTxt);esm=pj.type==='module';}catch(e){pkgOk=false;out.push(['bad','package.json is not valid JSON: '+e.message]);}
+ var regName=(srv.match(/(?:const|let|var)\s+(\w+)\s*=\s*setup\s*\(/)||[])[1];
+ var started=false,port=6420;
+ if(!regName){out.push(['bad','No setup(...) registry found in the server file.']);}
+ else{
+  var sm=srv.match(new RegExp('\\b'+regName+'\\s*\\.\\s*start\\s*\\(([^)]*)\\)'));
+  started=!!sm;
+  if(sm){var pm=sm[1].match(/port\s*:\s*(\d+)/);if(pm)port=+pm[1];}
+  out.push(started?['ok','Server: '+regName+'.start() is called, so the engine serves on :'+port+'.']:['bad','Server: "'+regName+'" is defined but never started. The process exits right away with no output. Add '+regName+'.start();']);
+ }
+ var cm=cli.match(/createClient\s*(?:<[^>]*>)?\s*\(\s*(?:["'`]([^"'`]*)["'`])?\s*\)/),endpoint=null,src='';
+ var envM=env.match(/RIVET_ENDPOINT\s*=\s*(\S+)/);
+ if(!cm){out.push(['bad','Client: no createClient(...) call found.']);}
+ else if(cm[1]){endpoint=cm[1];src='argument';}
+ else if(envM){endpoint=envM[1];src='RIVET_ENDPOINT';}
+ else{endpoint='http://localhost:6420';src='default';out.push(['warn','Client: no endpoint was given, so it falls back to http://localhost:6420. RivetKit 3.1.3 warns that from 3.2.0 an explicit endpoint will be required.']);}
+ var cport=null;
+ if(endpoint){try{var u=new URL(endpoint);cport=u.port?+u.port:(u.protocol==='https:'?443:80);}catch(e){out.push(['bad','Client endpoint "'+endpoint+'" is not a valid URL.']);}}
+ if(cport!==null){
+  if(cport===port)out.push(['ok','Client endpoint '+endpoint+' ('+src+') matches the server port.']);
+  else out.push(['bad','Client endpoint '+endpoint+' ('+src+') does not match the server on :'+port+'. The client keeps retrying "failed to fetch metadata" and never returns.']);
+ }
+ var tla=/^(?:const|let|var)?[^\n]*?\bawait\b/m.test(cli.split('\n').filter(function(l){return /^\S/.test(l)}).join('\n'));
+ if(tla&&!esm&&pkgOk)out.push(['bad','Client uses top-level await, but package.json has no "type": "module". tsx then compiles to CommonJS and stops with: Top-level await is currently not supported with the "cjs" output format. Run: npm pkg set type=module']);
+ else if(tla)out.push(['ok','Top-level await in the client is fine because package.json sets "type": "module".']);
+ var predicted=[];
+ if(regName){predicted.push('$ npx tsx server.ts');predicted.push(started?'  RivetKit 3.1.3 (Engine - Serverful)\n  - Endpoint:     http://127.0.0.1:'+port+' (local native)':'(exits, no output)');}
+ predicted.push('$ npx tsx client.ts');
+ if(tla&&!esm&&pkgOk)predicted.push('ERROR: Top-level await is currently not supported with the "cjs" output format');
+ else if(src==='default'&&started&&cport===port)predicted.push('[rivetkit] No endpoint provided to client. Defaulting to http://localhost:6420. ...\n(your program output)');
+ else if(!started||cport!==port)predicted.push('level=warn msg="failed to fetch metadata, retrying" endpoint='+(endpoint||'?')+'/ attempt=2\nlevel=warn msg="failed to fetch metadata, retrying" endpoint='+(endpoint||'?')+'/ attempt=3\n...');
+ else predicted.push('(your program output)');
+ return {out:out,term:predicted.join('\n')};
+}
+function run(){
+ var r=analyze(),ul=$('results');ul.innerHTML='';
+ r.out.forEach(function(x){var li=document.createElement('li'),s=document.createElement('span'),t=document.createElement('span');s.className='pill '+x[0];s.textContent=x[0]==='ok'?'OK':x[0]==='warn'?'WARN':'FAIL';t.textContent=x[1];li.appendChild(s);li.appendChild(t);ul.appendChild(li);});
+ $('termc').textContent=r.term;
+}
+function fix(){
+ var pkg=$('pkg').value;try{var pj=JSON.parse(pkg);if(pj.type!=='module'){var o={};Object.keys(pj).forEach(function(k){o[k]=pj[k];if(k==='name')o.type='module';});o.type='module';$('pkg').value=JSON.stringify(o,null,2);}}catch(e){}
+ var srv=$('srv').value,rn=(strip(srv).match(/(?:const|let|var)\s+(\w+)\s*=\s*setup\s*\(/)||[])[1];
+ if(rn&&!new RegExp('\\b'+rn+'\\s*\\.\\s*start\\s*\\(').test(strip(srv)))$('srv').value=srv.replace(/\s*$/,'')+'\n\n'+rn+'.start();';
+ var c=$('cli').value;
+ c=c.replace(/(createClient\s*(?:<[^>]*>)?\s*\(\s*)(["'`])[^"'`]*\2(\s*\))/,'$1"http://localhost:6420"$3').replace(/(createClient\s*(?:<[^>]*>)?\s*\()\s*\)/,'$1"http://localhost:6420")');
+ $('cli').value=c;run();
+}
+$('preset').addEventListener('change',function(e){load(e.target.value)});
+$('run').addEventListener('click',run);$('fix').addEventListener('click',fix);
+load('sx');
+})();
+</script>
+</body>
+</html>
