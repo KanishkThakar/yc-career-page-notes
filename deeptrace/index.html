@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A synthetic on-call triage exercise that tests whether an incident agent follows evidence before recommending rollback.">
+<title>Incident evidence exercise | Kanishk Thakar</title>
+<style>
+:root { font: 17px/1.6 system-ui, sans-serif; color: #eaf2f2; background: #152128 }
+main { max-width: 54rem; margin: auto; padding: 2.5rem 1.25rem 4rem }
+header { border-bottom: 2px solid #66d6c3 }
+h1 { font-size: clamp(2rem, 6vw, 3.65rem); line-height: 1.12; margin: .45rem 0 }
+fieldset { margin: 1.3rem 0; border: 1px solid #86a0a8; border-radius: .35rem }
+label { display: block; margin: .4rem 0 }
+output { display: block; background: #243740; padding: .8rem 1.1rem; border-left: 3px solid #66d6c3 }
+table { width: 100%; border-collapse: collapse; text-align: left }
+th, td { border-bottom: 1px solid #58717a; padding: .45rem; vertical-align: top }
+a { color: #8deadc }
+</style>
+<main>
+<header>
+<p>Work sample for Deeptrace · Kanishk Thakar</p>
+<h1>One alert, two plausible causes</h1>
+<p>A 502 alert follows a deployment by one minute. Use the evidence toggles to see what would justify a recommendation. All observations and timestamps are fictional.</p>
+</header>
+<h2>Incident timeline</h2>
+<table>
+<thead><tr><th scope="col">Time (UTC)</th><th scope="col">Observation</th></tr></thead>
+<tbody>
+<tr><td>14:01</td><td>Checkout release <code>r42</code> reaches the canary pool. A stable pool remains on <code>r41</code>.</td></tr>
+<tr><td>14:02</td><td>Checkout 502 alert fires. Temporal order alone leaves both causes open.</td></tr>
+<tr><td>14:03</td><td>On-call obtains the pool comparison and checks downstream inventory call spans.</td></tr>
+</tbody>
+</table>
+<fieldset id="evidence">
+<legend>Evidence available to the incident reviewer</legend>
+<label><input type="checkbox" id="upstream"> Both pools fail on inventory calls and an independent inventory probe fails.</label>
+<label><input type="checkbox" id="release"> Only the canary fails, stable is healthy, and the same inventory probe passes.</label>
+</fieldset>
+<output id="result" aria-live="polite"></output>
+<h2>What the reviewer should receive</h2>
+<p>Preserve the alert time, observation IDs, release tags, and stable-versus-canary request counts. If both observations are supplied, flag their conflict and compare the time windows and routes before changing anything. If neither is available, request the same comparison before attributing the alert to a release. Record any remediation recommendation for human approval and follow it with the actual observed outcome.</p>
+<p><a href="./decision.mjs">View the expected decisions</a></p>
+</main>
+<script type="module">
+import { decision } from "./decision.mjs";
+
+const evidence = document.querySelector("#evidence");
+const upstream = document.querySelector("#upstream");
+const release = document.querySelector("#release");
+const result = document.querySelector("#result");
+
+function update() {
+  result.textContent = decision(upstream.checked, release.checked);
+}
+
+evidence.addEventListener("change", update);
+update();
+</script>
+</html>
