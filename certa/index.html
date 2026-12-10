@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Certa careers QA | Internship type and schedule</title>
+<style>
+:root{color-scheme:light;--ink:#17221d;--accent:#20553f;--line:#c8d7ce}
+*{box-sizing:border-box}body{margin:0;background:#f5f7f3;color:var(--ink);font:1.05rem/1.6 system-ui,sans-serif}
+main{width:min(48rem,100% - 2rem);margin:4rem auto}h1{font-size:clamp(2.3rem,6vw,4.4rem);line-height:1.02;letter-spacing:-.05em;margin:.25em 0}
+h2{margin-top:2rem}.meta{color:var(--accent);font-weight:650}a{color:#16533f}a:focus-visible,select:focus-visible{outline:3px solid #755611;outline-offset:4px}
+article{padding:1.2rem;background:white;border:1px solid var(--line);border-radius:12px;margin:.7rem 0}article h3{margin:0}
+select{font:inherit;padding:.25rem;margin-left:.5rem}footer{margin-top:2.5rem;border-top:1px solid var(--line);padding-top:1rem}
+</style>
+</head>
+<body><main>
+<header><p class="meta">Independent QA sample · Kanishk Thakar</p><h1>Show internship type and hours together.</h1></header>
+<section aria-labelledby="finding"><h2 id="finding">What a candidate sees</h2>
+<p>Certa’s public careers page lists “Frontend Engineer - Internship” under Engineering, with a “Full-time” label on the card. The posting describes a paid six-month internship. The title conveys the engagement and the label conveys the hours. Candidates scanning the list could benefit from seeing both together.</p>
+<p>Sources checked December 11, 2026. <a href="https://www.certa.ai/careers">Certa careers</a> and <a href="https://jobs.ashbyhq.com/certa/9f7caf0b-46ff-49ab-ae78-62deadec106e">the job posting</a>.</p></section>
+<section aria-labelledby="demo"><h2 id="demo">Try the filter</h2>
+<p>This example treats engagement and schedule as independent fields.</p>
+<label for="engagement">Engagement</label><select id="engagement"><option value="all">All roles</option><option value="internship">Internships</option><option value="permanent">Permanent</option></select>
+<p id="count" role="status"></p>
+<article data-engagement="internship"><h3>Frontend Engineer Intern</h3><p class="meta">Internship · Full-time</p><p>India · Six months</p><a href="https://jobs.ashbyhq.com/certa/9f7caf0b-46ff-49ab-ae78-62deadec106e/application">View the Frontend Engineer Intern application</a></article>
+<article data-engagement="permanent"><h3>Product Engineer</h3><p class="meta">Permanent · Full-time</p><p>Illustrative listing for this demo.</p></article>
+</section>
+<section aria-labelledby="test"><h2 id="test">Regression checks</h2>
+<ol><li>Choose Internships. Verify the frontend internship remains visible and the permanent example disappears.</li>
+<li>Verify the visible card still includes its full-time schedule. Tab from the filter and confirm the application link has the role name in its accessible label.</li>
+<li>Open the application and use Back. In the production implementation, test that the filter and focus are restored. This demo checks the filter and link label.</li></ol></section>
+<footer>Scope covers the public careers page and an independent UI demo.</footer>
+</main><script>
+const filter = document.querySelector('#engagement');
+const count = document.querySelector('#count');
+const cards = [...document.querySelectorAll('[data-engagement]')];
+function updateListings() {
+  const selected = filter.value;
+  for (const card of cards) {
+    card.hidden = selected !== 'all' && card.dataset.engagement !== selected;
+  }
+  const visible = cards.filter(card => !card.hidden).length;
+  count.textContent = visible === 1 ? '1 role shown' : visible + ' roles shown';
+}
+filter.addEventListener('change', updateListings);
+window.addEventListener('pageshow', updateListings);
+updateListings();
+</script></body></html>
