@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice review queue · Kanishk Thakar for Unsiloed AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f7;color:#1c1d20;font:17px/1.55 system-ui,sans-serif}main{max-width:940px;margin:auto;padding:3vw 5vw}header,footer{padding:1rem 0;border-block-end:1px solid #bbb}h1{margin:2rem 0 .3rem;font:normal clamp(3rem,8vw,6rem)/1 Georgia,serif;letter-spacing:-.06em}h2{font:normal 2rem Georgia,serif}section{margin:2rem 0}fieldset{background:white;border:1px solid #c8c7c1;padding:1rem}input{accent-color:#403e97;width:min(240px,60%);vertical-align:middle}table{width:100%;border-collapse:collapse;font-size:clamp(.8rem,2vw,1rem)}th,td{text-align:left;padding:.7em .3em;border-bottom:1px solid #ddd}th{background:#ecebe5}output{font-weight:650}a{color:#363487}button{padding:.45em .8em;color:inherit;background:white;border:1px solid #999;border-radius:4px}blockquote{margin:1rem 0;background:#efeee9;padding:1rem;font-family:ui-monospace,monospace}
+</style><main><header>Independent engineering work sample for Unsiloed AI · Kanishk Thakar</header>
+<h1>Invoice review queue</h1><p>Which extracted fields should reach a downstream system, and which deserve a second look? Unsiloed describes field-level confidence and source citations. This local prototype uses those signals to route three synthetic invoice fields.</p>
+<section><fieldset><legend>Minimum confidence for automatic acceptance</legend><label><input id="cutoff" type="range" min="0" max="100" value="90"> <span id="percent"></span></label></fieldset>
+<p><output id="summary" aria-live="polite"></output></p>
+<table><thead><tr><th>Field</th><th>Value</th><th>Score</th><th>Route</th><th>Source</th></tr></thead><tbody id="rows"></tbody></table>
+<blockquote id="citation" aria-live="polite">Select a source to inspect its synthetic invoice line.</blockquote>
+<p>Confidence values are illustrative. Comparing an extracted total with its source line can reveal a digit transposition even when the field has a plausible value.</p></section>
+<section><h2>Careers metadata check</h2><p>The homepage footer links to <code>/careers</code>. A direct HTTP GET of that path and the homepage returned the same HTML title and product-oriented meta description. A crawler or link unfurler reading that HTML gets no careers-specific description. Serve a distinct title and summary for the careers route, then compare the initial HTML for both URLs.</p><p><a href="https://www.unsiloed.ai/">Homepage</a> · <a href="https://www.unsiloed.ai/careers">Careers page</a> · <a href="https://www.ycombinator.com/companies/unsiloed-ai/jobs/cmlq27S-founding-software-engineer-backend-and-infrastructure">Backend and infrastructure role</a></p></section></main>
+<script>
+const fields = [
+  ['Invoice ID', 'R-1042', 99, 'Line 1 · Invoice R-1042'],
+  ['Due date', 'June 30', 93, 'Line 4 · Payment due June 30'],
+  ['Total', '$312.00', 78, 'Line 9 · Total due $321.00']
+];
+const cutoff = document.querySelector('#cutoff');
+function render() {
+  const threshold = Number(cutoff.value);
+  document.querySelector('#percent').textContent = threshold + '%';
+  const rows = document.querySelector('#rows');
+  rows.replaceChildren();
+  let reviewed = 0;
+  for (const [name, value, score, source] of fields) {
+    const review = score < threshold;
+    if (review) reviewed++;
+    const row = rows.insertRow();
+    for (const text of [name, value, score + '%', review ? 'Review' : 'Accept']) row.insertCell().textContent = text;
+    const button = document.createElement('button');
+    button.textContent = 'View';
+    button.setAttribute('aria-label', 'View source for ' + name);
+    button.onclick = () => document.querySelector('#citation').textContent = source;
+    row.insertCell().append(button);
+  }
+  document.querySelector('#summary').textContent = reviewed + ' queued for review · ' + (fields.length - reviewed) + ' accepted';
+}
+cutoff.addEventListener('input', render);
+render();
+</script></html>
