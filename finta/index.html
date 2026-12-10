@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Finta feed freshness | Kanishk Thakar</title><style>body{margin:0;background:#f8faf9;color:#152822;font:17px/1.6 system-ui}main{max-width:720px;margin:auto;padding:42px 22px}h1{font-size:clamp(32px,6vw,58px);line-height:1.08}section{border-top:1px solid #bccbc4}a{color:#1c5f49}</style></head><body><main>
+<p>Kanishk Thakar · Independent QA sample for Finta</p>
+<h1>Can a founder trust how current the dashboard is?</h1>
+<p>Finta brings accounting data from several systems into one view. Here is how I’d test the boundary between a transaction feed and the number a founder sees.</p>
+<section><h2>Three staging cases</h2><ol>
+<li>Return a successful sync with zero new transactions. The dashboard records the successful sync time and leaves balances unchanged.</li>
+<li>Simulate a delayed provider. Preserve the last confirmed balance and show when it was last updated.</li>
+<li>Replay an already-imported transaction after recovery. Verify the displayed balance and transaction count reflect it once.</li>
+</ol><p>These are proposed tests with fictional data. They do not assert a defect in Finta’s product.</p></section>
+<section><h2>Public careers navigation</h2><p>On December 11, 2026, I found the Founding Engineer listing on YC. The public Finta homepage had no visible Careers entry, and the direct /careers path did not return a careers page. A footer link to the active YC board would give people who start on Finta’s website a route to the current roles.</p>
+<p><a href="https://www.finta.com/">Finta homepage</a> · <a href="https://www.ycombinator.com/companies/finta/jobs">Current roles on YC</a></p></section>
+</main></body></html>
