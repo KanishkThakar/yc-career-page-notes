@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Three synthetic interview replay scenarios that separate word errors, turn boundaries and scoring readiness.">
+<title>Voice interview replay | Kanishk Thakar</title>
+<style>
+:root { font: 17px/1.6 system-ui, sans-serif; background: #f3f0f9; color: #242036 }
+main { margin: auto; max-width: 49rem; padding: 2rem 1.25rem 4rem }
+header { border-bottom: 3px solid #6445ac }
+h1 { font-size: clamp(2rem, 7vw, 3.6rem); line-height: 1.1; margin: .45rem 0 }
+article { padding: .75rem 1.2rem; margin: 1rem 0; background: white; border-radius: .55rem }
+h2 { margin-bottom: .3rem }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1rem }
+dd { margin: 0 }
+a { color: #4a2b8c }
+</style>
+<main>
+<header>
+<p>Work sample for TheInterviews · Kanishk Thakar</p>
+<h1>Voice interview replay checks</h1>
+<p>Check transcription, turn boundaries and scoring readiness independently. These fixtures use synthetic text and events.</p>
+</header>
+<section aria-label="Synthetic replay cases" id="cases"></section>
+<p>Word error rate is the minimum number of insertions, deletions and substitutions over the reference word count. A scoring request fails the readiness check while the turn is unfinished. The harness evaluates supplied fixture outputs.</p>
+<p><a href="./replay.mjs">View the fixtures and evaluator</a></p>
+<noscript><p>Enable JavaScript to view the fixture results or open the source above.</p></noscript>
+</main>
+<script type="module">
+import { fixtures, evaluate } from "./replay.mjs";
+
+const container = document.querySelector("#cases");
+const format = new Intl.NumberFormat("en", { style: "percent", maximumFractionDigits: 1 });
+
+for (const fixture of fixtures) {
+  const result = evaluate(fixture);
+  const card = document.createElement("article");
+  const heading = document.createElement("h2");
+  heading.textContent = fixture.name;
+  const scenario = document.createElement("p");
+  scenario.textContent = fixture.scenario;
+  const details = document.createElement("dl");
+  const entries = [
+    ["Reference", fixture.reference],
+    ["Observed", fixture.observed],
+    ["Word errors", format.format(result.wordErrorRate)],
+    ["Turn count", result.turnPass ? "Pass" : `Fail: expected ${fixture.expectedTurns}, observed ${fixture.observedTurns}`],
+    ["Scoring readiness", result.scoringPass ? "Pass" : "Fail: scoring requested before the turn was finalized"],
+  ];
+  for (const [label, value] of entries) {
+    const term = document.createElement("dt");
+    const definition = document.createElement("dd");
+    term.textContent = label;
+    definition.textContent = value;
+    details.append(term, definition);
+  }
+  card.append(heading, scenario, details);
+  container.append(card);
+}
+</script>
+</html>
