@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nexorlio careers · Link preview field notes</title><meta name="description" content="Independent work sample from Kanishk Thakar on the link-preview metadata of Nexorlio’s Junior Full-Stack Developer role.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fafaf7;color:#191e1c;font:17px/1.6 Inter,Arial,sans-serif}main{max-width:840px;margin:auto;padding:32px 20px 60px}header{font-weight:650;border-bottom:1px solid #bcc6bd;padding-bottom:18px}h1{font-size:clamp(39px,6vw,66px);line-height:1.05;letter-spacing:-.055em}h2{font-size:25px;line-height:1.2}section{margin-top:30px;padding-top:12px;border-top:1px solid #c5cbbf}a{color:#254f38}code{overflow-wrap:anywhere;background:#e9ece4;padding:2px}button{font:inherit;color:#153b2e;border:1px solid #627e6f;border-radius:6px;background:white;padding:8px 12px;margin:0 4px 4px 0;cursor:pointer}button[aria-pressed=true]{color:white;background:#213f34}output{display:block;background:#e5efdf;border-radius:8px;padding:16px;margin-top:9px}small{color:#4d5e53}
+</style></head><body><main><header>Nexorlio / Independent work sample by Kanishk Thakar</header><h1>A large-image preview without an image URL.</h1><p>The Junior Full-Stack Developer listing gives shared links a role-specific title and summary. Its HTML also requests a large-image card, but supplies no image metadata for a client to use.</p>
+<section><h2>What the server sends</h2><p>View the role’s page source and find <code>twitter:card</code>. Its value is <code>summary_large_image</code>. Search that same HTML for <code>twitter:image</code> and <code>og:image</code>: neither tag is present. The careers index and homepage return the same combination.</p><p>A preview client using these fields has no declared asset for the large image. Clients may find a fallback, and the actual appearance depends on the platform and its cache. The page title, description and canonical URL are present on the role page.</p>
+<a href="https://nexorlio.com/careers/junior-full-stack-developer">Junior Full-Stack Developer listing</a> · <a href="https://nexorlio.com/careers">Careers index</a> · <a href="https://nexorlio.com/">Homepage</a></section>
+<section><h2>Exercise the regression check</h2><p>These fixtures model the metadata returned by a server. The check accepts a complete HTTPS URL in either preview-image field. It does not fetch the image.</p><button data-state="missing" aria-pressed="true">Observed markup</button><button data-state="openGraph" aria-pressed="false">Open Graph fallback</button><button data-state="invalid" aria-pressed="false">Relative URL</button><output aria-live="polite" id="feedback"></output></section>
+<section><h2>A small change to the shared metadata</h2><p>Choose a branded image for the default card, set its absolute URL in the site-wide metadata, and preserve that default wherever a role overrides its title and summary. Keep this check on the rendered page so a route-level override that drops the image fails before release. Add an asset check for a successful response and an image content type.</p><small>Public HTML inspected December 10, 2026. All interactive examples run locally.</small></section></main>
+<script>
+const fixtures = {missing:{},openGraph:{"og:image":"https://example.org/careers.png"},invalid:{"twitter:image":"/careers.png"}};
+function isHttpsImage(value) {
+  try { return new URL(value).protocol === "https:"; } catch { return false; }
+}
+function choose(state) {
+  const fields = Object.values(fixtures[state]);
+  const valid = fields.some(isHttpsImage);
+  const message = valid ? "Pass · A complete HTTPS image URL is declared." : fields.length ? "Review · The image URL is relative." : "Review · No preview-image field is declared.";
+  document.querySelector("#feedback").textContent = message;
+  document.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed",String(button.dataset.state===state)));
+}
+document.querySelectorAll("button").forEach(button => button.addEventListener("click",()=>choose(button.dataset.state)));
+choose("missing");
+</script></body></html>
