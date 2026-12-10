@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Openbenchmarks | Which voice-latency verdicts survive excluded turns</title>
+<meta name="description" content="An independent work sample by Kanishk Thakar: a sensitivity check on excluded turns in Openbenchmarks' public voice-agent latency data, with an interactive recomputation.">
+<style>
+:root{--bg:#0b0d10;--panel:#12161b;--ink:#e8ecef;--muted:#8b96a3;--line:#232a32;--acc:#7ee2b8;--warn:#ffb86b;--bad:#ff7b7b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main,footer{max-width:60rem;margin:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+header{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding-block:1rem;border-bottom:1px solid var(--line);font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+header b{color:var(--ink)}
+main{padding-block:2.4rem}
+.k{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--acc);letter-spacing:.04em;text-transform:lowercase}
+h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.1;letter-spacing:-.025em;margin:.5rem 0 1rem;max-width:24ch;text-wrap:balance}
+h2{font-size:clamp(1.25rem,3vw,1.65rem);letter-spacing:-.015em;margin:.3rem 0 .7rem}
+section{border-top:1px solid var(--line);padding-top:1.6rem;margin-top:2.2rem}
+p{max-width:68ch}a{color:var(--acc);text-underline-offset:3px}
+.muted{color:var(--muted);font-size:.9rem}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:.45rem .55rem;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font:11px/1.3 ui-monospace,Menlo,monospace;text-transform:uppercase;color:var(--muted);letter-spacing:.05em}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.hl{color:var(--warn);font-weight:700}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem;overflow:auto;font-size:.82rem;line-height:1.55}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{background:transparent;color:var(--ink);border:0;border-right:1px solid var(--line);padding:.5rem .8rem;font:13px ui-monospace,Menlo,monospace;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--acc);color:#05140e}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+select,input[type=range]{accent-color:var(--acc)}
+select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.35rem .5rem;font:inherit}
+.row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin:.8rem 0}
+.verdict{font:600 1rem/1.45 inherit;padding:.75rem .9rem;border-radius:10px;border:1px solid var(--line);margin-top:.8rem}
+.ok{border-color:#2f6b55;background:#0f2019}.no{border-color:#6b4a2f;background:#21180f}
+.tag{font:11px ui-monospace,Menlo,monospace;padding:.1rem .4rem;border-radius:5px;border:1px solid var(--line);color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:1.4rem 2.2rem;font-size:.85rem;color:var(--muted)}
+</style>
+<header><span><b>openbenchmarks</b> / voice agent latency / sensitivity</span><span>independent work sample · not affiliated with Openbenchmarks</span></header>
+<main>
+<p class="k">kanishk thakar · 10 dec 2026 · for founding engineer (ai + backend), remote india</p>
+<h1>Vapi’s median lead holds up. Its p95 lead depends on 46 turns that were dropped.</h1>
+<p>The <a href="https://openbenchmarks.com/voice-agent-latency/vapi-vs-retell">Vapi vs Retell AI</a> page says Vapi “currently leads on both readings.” In the public <a href="https://github.com/openbenchmarks-labs/OB-Voice-Latency/blob/main/data/latest-voice.json">latest-voice.json</a>, Vapi’s run kept <b>345 of 391</b> turns. The other 46 (11.8%) were excluded, almost all for <code>vad_disagree</code>. Retell excluded 10 of 391 (2.6%), and the other three platforms 3 to 13. The head-to-head page shows the verdicts but not this exclusion gap.</p>
+<p>If an excluded turn would have been an ordinary turn, nothing changes. If excluded turns were the slow ones, the p95 claim can no longer be established. The median claim survives even that worst case.</p>
+
+<section>
+<p class="k">[00] evidence</p>
+<h2>What the public data says</h2>
+<div class="panel"><table>
+<thead><tr><th>Platform</th><th class="n">Turn attempts</th><th class="n">Usable</th><th class="n">Excluded</th><th class="n">p50 ms</th><th class="n">p95 ms</th><th>Exclusion reasons</th></tr></thead>
+<tbody id="ev"></tbody></table></div>
+<p class="muted">Source: <code>data/latest-voice.json</code> in openbenchmarks-labs/OB-Voice-Latency, runs <code>bench-*-20260731-152959</code>, fields <code>turn_attempts</code>, <code>turns_usable</code>, <code>discards</code>, <code>ttfab_onset_ms</code>. Read 10 Dec 2026. The live page currently shows slightly different figures (Vapi 1,558 / 2,008 ms, Retell 1,740 / 2,259 ms) and larger turn counts on the overview, consistent with pooling more than one run. This analysis uses the single published run, whose per-reason discard counts are public. The same file records <code>instrument.valid: false</code> with the note that recording-path overhead is unmeasured.</p>
+</section>
+
+<section>
+<p class="k">[01] demo</p>
+<h2>Recompute the verdict under an assumption about excluded turns</h2>
+<p>Pick two platforms and an assumption. “Missing at random” reproduces the published reading. “Excluded turns were slow” places every excluded turn above every usable one, which bounds how far each percentile could move. Percentiles between the published points (p50, p90, p95, p99) are linearly interpolated, so treat in-between values as estimates.</p>
+<div class="panel">
+<div class="row"><label>Platform A <select id="a"></select></label><label>Platform B <select id="b"></select></label></div>
+<div class="row"><span class="muted">Excluded turns were…</span>
+<span class="seg" role="group" aria-label="Assumption about excluded turns"><button type="button" data-m="mar" aria-pressed="true">missing at random</button><button type="button" data-m="slow" aria-pressed="false">slow (worst case)</button><button type="button" data-m="frac" aria-pressed="false">partly slow</button></span></div>
+<div class="row" id="fracRow" hidden><label for="frac" class="muted">Share of excluded turns that were slow: <b id="fracV">50%</b></label><input id="frac" type="range" min="0" max="100" value="50"></div>
+<div style="overflow:auto"><table><thead><tr><th>Reading</th><th class="n" id="ha">A</th><th class="n" id="hb">B</th><th>Verdict</th></tr></thead><tbody id="res"></tbody></table></div>
+<div id="verdict" class="verdict" aria-live="polite"></div>
+</div>
+</section>
+
+<section>
+<p class="k">[02] fix</p>
+<h2>Show exclusions beside every head-to-head, and gate tail verdicts on them</h2>
+<p>Put the usable/attempted ratio next to each platform’s numbers. Before declaring a p95 winner, run the worst-case bound below. If the verdict flips, publish “undetermined at current exclusion rates” instead of a winner. The tail-ratio row needs the same care: 1.29× vs 1.30× is a 0.01× gap, inside any reasonable noise band for 345 to 381 turns.</p>
+<pre><code>def worst_case_quantile(q, attempts, usable, pct):          # pct = {50:.., 90:.., 95:.., 99:..}
+    """Quantile q over ALL attempted turns if every excluded turn was slower than every usable one."""
+    q_usable = q * attempts / usable                        # where q lands inside the usable sample
+    if q_usable &gt; 1:
+        return None                                         # falls inside the excluded turns: unbounded
+    return interp(q_usable, pct)                            # piecewise-linear through published points
+
+def verdict(a, b, q):
+    lo_a, hi_a = pct_at(a, q), worst_case_quantile(q, **a)
+    lo_b, hi_b = pct_at(b, q), worst_case_quantile(q, **b)
+    if hi_a is not None and hi_a &lt; lo_b: return f"{a.name} faster under any exclusion"
+    if hi_b is not None and hi_b &lt; lo_a: return f"{b.name} faster under any exclusion"
+    return "undetermined at current exclusion rates"</code></pre>
+</section>
+
+<section>
+<p class="k">[03] second, smaller check</p>
+<h2>The mirrored TTS board says “refreshed daily” but was last synced 26 Nov</h2>
+<p>On 10 Dec 2026 the <a href="https://openbenchmarks.com/text-to-speech-benchmark-by-coval">TTS benchmark by Coval</a> and the <a href="https://openbenchmarks.com/speech-to-text-benchmark-by-coval">STT benchmark</a> both showed “pulled 2026-11-26 16:04 UTC” beside a “last 7d” window, while the <a href="https://openbenchmarks.com/text-to-speech-benchmark-by-coval/elevenlabs-vs-cartesia">ElevenLabs vs Cartesia</a> page says “refreshed daily”. That page lists 670 samples per model while the main table lists 664 for the same models, both stamped with the same sync time. A small “stale since” badge, shown once the pull is more than 48 hours old, would make this visible. Elsewhere, all 490 URLs in the sitemap returned 200 with self-referencing canonicals and unique titles.</p>
+</section>
+
+<section>
+<p class="k">[04] fit</p>
+<h2>Why I’d like to build this with you</h2>
+<p>Most of my recent work has been evaluation. I built an 11-model forecasting benchmark with chronological splits, train-only preprocessing and naive controls, so a model had to beat “do nothing” to count. In a plant-classification study I co-authored, 99.41% internal accuracy fell to 17.51% on 99 external images. That taught me to distrust any leaderboard that doesn’t show what it left out. On the voice side, I’ve built streaming Whisper/Qwen/Kokoro pipelines with turn detection and interruption handling, and evaluated Hindi speech adapters on held-out WER, CER and synthesis timing. Turn boundaries and VAD disagreement are problems I’ve debugged directly.</p>
+<p><a href="https://github.com/KanishkThakar/yc-career-page-notes/blob/main/openbenchmarks/index.html">Source of this page</a> · <a href="https://www.ycombinator.com/companies/openbenchmarks/jobs/ZCHAmPD-founding-engineer-ai-backend-remote-india">Role posting</a></p>
+</section>
+</main>
+<footer>Independent work sample prepared by <a href="https://github.com/KanishkThakar">Kanishk Thakar</a>. Openbenchmarks did not commission or review it. All figures come from the public repository and website, read on 10 Dec 2026.</footer>
+<script>
+const D={"telnyx":{"name":"Telnyx","attempts":392,"usable":379,"disc":{"vad_disagree":9,"no_response":4},"p":{"50":1302.0,"90":1724.4,"95":1838.6,"99":2163.8}},"bland":{"name":"Bland AI","attempts":392,"usable":389,"disc":{"no_response":1,"vad_disagree":2},"p":{"50":1528.0,"90":2009.6,"95":2272.8,"99":2859.7}},"elevenlabs":{"name":"ElevenLabs","attempts":392,"usable":389,"disc":{"vad_disagree":3},"p":{"50":1430.0,"90":1685.6,"95":1772.0,"99":2268.5}},"retell":{"name":"Retell AI","attempts":391,"usable":381,"disc":{"vad_disagree":9,"double_talk":1},"p":{"50":1738.0,"90":2096.0,"95":2224.0,"99":2763.6}},"vapi":{"name":"Vapi","attempts":391,"usable":345,"disc":{"vad_disagree":46,"no_response":1},"p":{"50":1562.0,"90":1853.6,"95":2014.4,"99":2677.1}}};
+const ms=v=>v==null?'unbounded':(typeof v==='string'?v:Math.round(v).toLocaleString('en-US')+' ms');
+ev.innerHTML=Object.values(D).map(v=>{const x=v.attempts-v.usable;return `<tr><td>${v.name}</td><td class="n">${v.attempts}</td><td class="n">${v.usable}</td><td class="n ${x>20?'hl':''}">${x} (${(x/v.attempts*100).toFixed(1)}%)</td><td class="n">${ms(v.p[50])}</td><td class="n">${ms(v.p[95])}</td><td>${Object.entries(v.disc).map(([k,n])=>k+' '+n).join(', ')}</td></tr>`}).join('');
+for(const s of [a,b]) s.innerHTML=Object.entries(D).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join('');
+a.value='vapi';b.value='retell';
+const KN=[[.5,'50'],[.9,'90'],[.95,'95'],[.99,'99']];
+function interp(q,p){if(q<.5)return {v:p[50],lt:true};if(q>.99)return {v:p[99],gt:true};
+  for(let i=0;i<KN.length-1;i++){const[q0,k0]=KN[i],[q1,k1]=KN[i+1];if(q>=q0&&q<=q1)return {v:p[k0]+(p[k1]-p[k0])*(q-q0)/(q1-q0)}}}
+let mode='mar';
+function quant(v,q){const x=v.attempts-v.usable;let slow=mode==='slow'?x:mode==='frac'?Math.round(x*frac.value/100):0;
+  if(!slow)return interp(q,v.p);
+  const N=v.usable+slow;const qu=q*N/v.usable;if(qu>1)return {v:null};return interp(qu,v.p);}
+const show=r=>r.v==null?'unbounded':(r.gt?'> ':r.lt?'≤ ':'')+ms(r.v);
+function draw(){const A=D[a.value],B=D[b.value];ha.textContent=A.name;hb.textContent=B.name;
+  const out=[];const rows=[['median (p50)',.5],['tail (p95)',.95]];let html='';
+  for(const [lab,q] of rows){const ra=quant(A,q),rb=quant(B,q),pa=interp(q,A.p).v,pb=interp(q,B.p).v;
+    // A wins robustly if A's estimate under the assumption < B's published (best case for B)
+    let v;
+    if(ra.v!=null&&rb.v!=null){v=ra.v<rb.v?A.name+' faster':rb.v<ra.v?B.name+' faster':'tie'; if(ra.gt||rb.gt) v+=' (beyond p99, estimate)';}
+    else if(ra.v==null&&rb.v==null)v='undetermined';
+    else v=(ra.v==null?B.name:A.name)+' faster only if the other’s excluded turns were fast; otherwise undetermined';
+    if(mode!=='mar'&&(ra.v==null||rb.v==null))v='undetermined: the percentile falls inside excluded turns';
+    const pubWinner=pa<pb?A.name:B.name;const flipped=!v.startsWith(pubWinner);
+    out.push({lab,v,pubWinner,flipped});
+    html+=`<tr><td>${lab}</td><td class="n">${show(ra)}</td><td class="n">${show(rb)}</td><td>${v}</td></tr>`;}
+  const ta=A.p[95]/A.p[50],tb=B.p[95]/B.p[50];
+  html+=`<tr><td>tail ratio (published)</td><td class="n">${ta.toFixed(2)}×</td><td class="n">${tb.toFixed(2)}×</td><td>${Math.abs(ta-tb)<.05?'within 0.05×, call it a tie':(ta<tb?A.name:B.name)+' steadier'}</td></tr>`;
+  res.innerHTML=html;
+  const bad=out.filter(o=>o.flipped);
+  verdict.className='verdict '+(bad.length?'no':'ok');
+  verdict.textContent=mode==='mar'?`As published: median → ${out[0].pubWinner}, p95 → ${out[1].pubWinner}. Switch the assumption to test how robust that is.`:
+   bad.length?`Not robust: ${bad.map(o=>o.lab+' (published: '+o.pubWinner+')').join(' and ')} cannot be called under this assumption.`:'Robust: both published verdicts hold under this assumption.';}
+document.querySelectorAll('[data-m]').forEach(btn=>btn.onclick=()=>{mode=btn.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===btn));fracRow.hidden=mode!=='frac';draw();});
+frac.oninput=()=>{fracV.textContent=frac.value+'%';draw();};a.onchange=b.onchange=draw;draw();
+</script>
+</html>
