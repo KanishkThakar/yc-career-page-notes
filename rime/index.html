@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rime | Six research posts published at two URLs each</title>
+<meta name="description" content="Independent work sample by Kanishk Thakar: six rime.ai research posts are served at both /resources/ and /labs/, each copy canonical to itself, plus a working real-time voice fleet and training goodput planner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+:root{--ink:#24211d;--ink2:#2e2a25;--paper:#f0e9dd;--paper2:#f8f3ea;--grey:#ddd6c9;--mute:#5f584e;--aqua:#2cc3e9;--pink:#ffa0ff;--yellow:#ffd46f;--green:#8be89a;--red:#b3261e;--r:1rem}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:62rem;margin:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+.notice{background:var(--ink);color:var(--paper);position:sticky;top:0;z-index:5}
+.notice .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1rem;padding-block:.55rem;font:400 .78rem/1.4 "IBM Plex Mono",ui-monospace,monospace}
+main{padding-block:2.5rem 3rem}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+.byline{font:400 .82rem/1.4 "IBM Plex Mono",ui-monospace,monospace;color:var(--mute);margin:0}
+.tag{display:inline-block;background:var(--pink);color:var(--ink);font:500 .75rem/1 "IBM Plex Mono",monospace;padding:.4rem .75rem;border-radius:100vw;margin-top:1rem}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.005em;line-height:.95}
+h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:.8rem 0 1.1rem;max-width:20ch}
+h1 em{font-style:normal;background:var(--aqua);padding:0 .15em;border-radius:.2em}
+h2{font-size:clamp(1.8rem,4.5vw,2.6rem);margin:3.2rem 0 .7rem}
+h3{font-size:1.05rem;font-weight:600;margin:1.5rem 0 .4rem}
+p{max-width:70ch}
+.lede{font-size:1.1rem}
+a{color:var(--ink);text-decoration-color:var(--aqua);text-decoration-thickness:2px;text-underline-offset:3px;overflow-wrap:anywhere}
+.card{background:var(--paper2);border:1px solid var(--grey);border-radius:var(--r);padding:1.2rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.8rem;margin:1.5rem 0}
+.stat .n{font:700 2.3rem/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.stat .l{font-size:.85rem;color:var(--mute);margin-top:.35rem}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--grey);border-radius:var(--r);background:var(--paper2)}
+table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:36rem}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--grey);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font:500 .7rem/1.3 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+pre{background:var(--ink);color:var(--paper);border-radius:var(--r);padding:1rem;overflow:auto;font:400 .78rem/1.6 "IBM Plex Mono",ui-monospace,monospace}
+code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.9em;overflow-wrap:anywhere}
+.pill{display:inline-block;font:500 .7rem/1 "IBM Plex Mono",monospace;padding:.3rem .5rem;border-radius:100vw;white-space:nowrap}
+.bad{background:#ffd9d6;color:var(--red)}.ok{background:var(--green)}.warn{background:var(--yellow)}
+details{border:1px solid var(--grey);border-radius:var(--r);background:var(--paper2);margin:1rem 0}
+summary{cursor:pointer;padding:1rem 1.2rem;font-weight:600}
+details>.inner{padding:0 1.2rem 1.2rem}
+ul{padding-left:1.2rem}li{margin:.3rem 0}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+button{font:500 .9rem/1 Inter,sans-serif;border-radius:100vw;padding:.75rem 1.2rem;cursor:pointer;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+button[aria-selected=true],button.primary{background:var(--ink);color:var(--paper)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.4rem 1rem}
+label{display:block;font:500 .76rem/1.3 "IBM Plex Mono",monospace;color:var(--mute);margin:.7rem 0 .3rem}
+input,select{width:100%;background:#fff;color:var(--ink);border:1px solid var(--grey);border-radius:.6rem;padding:.6rem .7rem;font:400 .9rem/1.3 "IBM Plex Mono",monospace}
+.result{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.7rem;margin-top:1.1rem}
+.result .card{padding:.9rem;background:#fff}
+.result .n{font:700 1.9rem/1 "Barlow Condensed",sans-serif}
+.result .l{font-size:.78rem;color:var(--mute);margin-top:.3rem}
+.bar{height:.6rem;border-radius:100vw;background:var(--grey);overflow:hidden;margin-top:.5rem}
+.bar i{display:block;height:100%;background:var(--aqua)}
+.note{font-size:.85rem;color:var(--mute)}
+[hidden]{display:none!important}
+footer{border-top:1px solid var(--grey);color:var(--mute);font-size:.85rem}
+footer .wrap{padding-block:1.5rem}
+</style>
+</head>
+<body>
+<div class="notice"><div class="wrap"><span>Independent engineering work sample · not affiliated with Rime</span><span>Passive checks only · 11 Dec 2026</span></div></div>
+<main class="wrap">
+<p class="byline">Kanishk Thakar · 11 December 2026 · for Member of Technical Staff, ML Infrastructure (Global, remote)</p>
+<span class="tag">Observation · rime.ai sitemap and URL drift</span>
+<h1>Six research posts live at <em>two URLs</em> each</h1>
+<p class="lede">Six Rime research articles are served at both <code>/resources/&lt;slug&gt;</code> and <code>/labs/&lt;slug&gt;</code>. Both copies return 200, both are in the sitemap, and each copy names itself as the canonical URL. The <code>/labs</code> index itself returns 404, and the sitemap also lists one article URL that returns 404.</p>
+
+<div class="stats">
+<div class="card stat"><div class="n">137</div><div class="l">URLs in www.rime.ai/sitemap.xml, all fetched</div></div>
+<div class="card stat"><div class="n">6 pairs</div><div class="l">articles at /resources/ and /labs/, both self-canonical (12 URLs)</div></div>
+<div class="card stat"><div class="n">1 / 137</div><div class="l">sitemap URL returns 404 (<code>/resources/coda-phonemes</code>)</div></div>
+<div class="card stat"><div class="n">404</div><div class="l">status of the <code>/labs</code> section index</div></div>
+</div>
+
+<h2>Evidence</h2>
+<p>Checked on 11 December 2026 with plain HTTP GETs (no JavaScript) from <a href="https://www.rime.ai/sitemap.xml">www.rime.ai/sitemap.xml</a>. I fetched every pair twice, a few minutes apart, with the same results. Anyone can repeat each row with <code>curl -s URL | grep canonical</code>.</p>
+<div class="tbl"><table>
+<thead><tr><th>Article</th><th>/resources/ copy</th><th>/labs/ copy</th><th>Canonical of each</th></tr></thead>
+<tbody>
+<tr><td>Prism keeps people on the phone</td><td><a href="https://www.rime.ai/resources/prism-keeps-people-on-the-phone">200</a></td><td><a href="https://www.rime.ai/labs/prism-keeps-people-on-the-phone">200</a></td><td><span class="pill warn">itself / itself</span></td></tr>
+<tr><td>Leaderboard rank vs real calls</td><td><a href="https://www.rime.ai/resources/leaderboard-rank-vs-real-calls">200</a></td><td><a href="https://www.rime.ai/labs/leaderboard-rank-vs-real-calls">200</a></td><td><span class="pill warn">itself / itself</span></td></tr>
+<tr><td>Voice agent cold call results</td><td><a href="https://www.rime.ai/resources/voice-agent-cold-call-results">200</a></td><td><a href="https://www.rime.ai/labs/voice-agent-cold-call-results">200</a></td><td><span class="pill warn">itself / itself</span></td></tr>
+<tr><td>Please hold for my agent</td><td><a href="https://www.rime.ai/resources/please-hold-for-my-agent-customer-satisfaction-in-the-ai-era">200</a></td><td><a href="https://www.rime.ai/labs/please-hold-for-my-agent-customer-satisfaction-in-the-ai-era">200</a></td><td><span class="pill warn">itself / itself</span></td></tr>
+<tr><td>Coda V2 pronunciation benchmark</td><td><a href="https://www.rime.ai/resources/coda-v2-pronunciation-benchmark">200</a></td><td><a href="https://www.rime.ai/labs/coda-v2-pronunciation-benchmark">200</a></td><td><span class="pill warn">itself / itself</span></td></tr>
+<tr><td>Behind Coda V2 pronunciation control</td><td><a href="https://www.rime.ai/resources/coda-v2-behind-pronunciation-control">200</a></td><td><a href="https://www.rime.ai/labs/coda-v2-behind-pronunciation-control">200</a></td><td><span class="pill warn">itself / itself</span></td></tr>
+<tr><td>Section index</td><td><a href="https://www.rime.ai/resources">/resources 200</a></td><td>/labs <span class="pill bad">404</span></td><td>n/a</td></tr>
+<tr><td>Sitemap entry</td><td>/resources/coda-phonemes <span class="pill bad">404</span></td><td>n/a</td><td>404 page canonical is <code>/404</code>; the live article is <a href="https://www.rime.ai/resources/coda-v2-phonemes">/resources/coda-v2-phonemes</a></td></tr>
+</tbody></table></div>
+<p class="note">The paired pages share the same meta description; only the title differs (the /labs/ copy adds “| Rime Labs”). The /resources index links to the /resources/ copies. Two more /labs/ pages (<code>alphattsbench</code>, <code>the-voice-duel-leaderboard</code>) exist only under /labs/ and are not duplicates.</p>
+
+<h3>Why it matters</h3>
+<ul>
+<li><strong>Search:</strong> with two self-canonical copies, search engines pick one on their own and split links between them. These are the posts that carry Rime’s benchmark claims, so the split lands on the pages that matter most.</li>
+<li><strong>Drift:</strong> the sitemap is generated from CMS collections. A collection that was copied (or a slug that was renamed, like <code>coda-phonemes</code>) keeps publishing URLs nobody meant to keep. This is the same drift problem as cloud resources created by hand: nothing fails loudly, it just accumulates.</li>
+</ul>
+
+<h2>Fix</h2>
+<p>Pick one home for research posts. If <code>/resources/</code> is the home (it has the working index), 301 the six duplicates, point the old phonemes slug at its replacement, and either give <code>/labs</code> an index or redirect it. In Webflow this is Site settings → Publishing → 301 redirects, which supports a wildcard capture:</p>
+<pre>/labs/(.*)                    -&gt;  /resources/%1     # only after alphattsbench and
+                                                   # the-voice-duel-leaderboard exist there
+/labs                         -&gt;  /resources
+/resources/coda-phonemes      -&gt;  /resources/coda-v2-phonemes</pre>
+<p>If the two labs-only posts stay under <code>/labs/</code>, use six exact rules instead of the wildcard. Then add a check to CI or a daily cron so the sitemap cannot drift again. This needs only the standard library:</p>
+<pre>#!/usr/bin/env python3
+# sitemap_drift.py: fail if any sitemap URL is not 200, is not self-canonical,
+# or shares its path tail with another sitemap URL (same article twice).
+import re, sys, urllib.request, collections, concurrent.futures as cf
+SM = sys.argv[1] if len(sys.argv) &gt; 1 else "https://www.rime.ai/sitemap.xml"
+get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "drift-check"}), timeout=20)
+urls = re.findall(r"&lt;loc&gt;\s*([^&lt;\s]+)", get(SM).read().decode())
+def check(u, tries=3):
+    try:
+        html = get(u).read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        return u, f"HTTP {e.code}"
+    except OSError as e:  # reset or timeout: retry, then report
+        return check(u, tries - 1) if tries &gt; 1 else (u, f"network: {e}")
+    m = re.search(r'&lt;link[^&gt;]*rel="canonical"[^&gt;]*href="([^"]+)"|&lt;link[^&gt;]*href="([^"]+)"[^&gt;]*rel="canonical"', html)
+    canon = (m.group(1) or m.group(2)) if m else None
+    return u, None if canon and canon.rstrip("/") == u.rstrip("/") else f"canonical={canon}"
+problems = []
+with cf.ThreadPoolExecutor(4) as ex:
+    problems += [f"{u}: {why}" for u, why in ex.map(check, urls) if why]
+tails = collections.defaultdict(list)
+for u in urls:
+    tails[u.rstrip("/").rsplit("/", 1)[-1]].append(u)
+problems += [f"duplicate article: {' , '.join(v)}" for v in tails.values() if len(v) &gt; 1]
+print("\n".join(problems) or f"ok: {len(urls)} URLs")
+sys.exit(1 if problems else 0)</pre>
+<p class="note">Run today, this prints 7 problems: the 404 and the six duplicate pairs.</p>
+
+<details>
+<summary>Full audit (passive, 11 Dec 2026)</summary>
+<div class="inner">
+<h3>Routing and SEO: 137 of 137 sitemap URLs</h3>
+<ul>
+<li>Status: 136 return 200, 1 returns 404. None redirect.</li>
+<li>Canonical: present on 137 of 137; differs from the page URL on 1 (the 404 page, canonical <code>/404</code>).</li>
+<li>Titles: present on 137; 33 are longer than 60 characters; no exact duplicates (the /labs/ copies add a suffix).</li>
+<li>Meta descriptions: missing on 3 (the 404 plus two articles: the Sinhala TTS post and the voice-to-voice translation tools post); 15 longer than 160 characters; 12 pages share a description (the six pairs).</li>
+<li>H1: exactly one on 136 of 137 (the 404 has none).</li>
+<li>Open Graph: og:title missing on 11, og:image missing on 22, og:url missing on 137 of 137.</li>
+<li>No pages are noindex. No hreflang (single-language site). JSON-LD on 7 pages, all 7 parse as valid JSON.</li>
+<li>robots.txt allows everything and lists two sitemaps (apex and www). <code>http://</code> 301s to <code>https://</code>. A made-up path returns a real 404.</li>
+</ul>
+<h3>Links: 5 key pages plus the docs quickstart</h3>
+<ul>
+<li>Home, /pricing, /company, /resources and /research/tts-benchmarks: 216 links, 51 unique. No real breakage. 6 returned 403, 429 or 999, all from third-party sites that block automated clients (LinkedIn, Oracle blog, two news sites); they open normally in a browser.</li>
+<li>Docs introduction and five-minute quickstart: 87 links, 50 unique. The 401s are the dashboard login (<code>app.rime.ai</code>) as expected; npm returned 403 to the script only.</li>
+</ul>
+<h3>Accessibility basics (homepage)</h3>
+<ul>
+<li><code>lang="en"</code> set. 40 images, 0 without an alt attribute. No form inputs. Headings run h1, h2, h3 with no skipped levels.</li>
+<li>Contrast spot check: body text #24211d on #f0e9dd is about 13.3:1 (passes AA and AAA).</li>
+</ul>
+<h3>Performance basics (homepage HTML)</h3>
+<ul>
+<li>HTML is 225 KB. 12 external scripts, 10 without async or defer, and 3 stylesheets. The largest sitemap page HTML is 330 KB.</li>
+</ul>
+<h3>Passive security hygiene</h3>
+<ul>
+<li>HSTS present (<code>max-age=31536000</code>), <code>X-Content-Type-Options: nosniff</code> present.</li>
+<li>Not sent on the homepage: Content-Security-Policy, X-Frame-Options or frame-ancestors, Referrer-Policy, Permissions-Policy.</li>
+<li><code>/.well-known/security.txt</code> returns 404, although a vulnerability disclosure policy page exists at <a href="https://www.rime.ai/vulnerability-disclosure-policy">/vulnerability-disclosure-policy</a>. A security.txt pointing to it would make it easier to find.</li>
+<li>No source maps referenced from the homepage HTML.</li>
+</ul>
+<h3>Functional check: pricing page</h3>
+<ul>
+<li>The plan cards and the comparison table agree on every per-minute rate I compared (Prism $0.080 Flex and $0.064 Scale, which is the stated 20% off).</li>
+<li>The Rime STT rows still say “Free until Nov 19” on 11 December. The text gives no year, so this may be intended, but it reads as an expired promotion.</li>
+</ul>
+</div>
+</details>
+
+<h2>Demo: real-time voice fleet and training goodput planner</h2>
+<p>The role covers two things: keeping real-time latency under load without paying for idle GPUs, and keeping long training runs efficient on preemptible capacity. This planner does the arithmetic for both. Every number is an input you can change; nothing here is Rime data.</p>
+<div class="tabs" role="tablist">
+<button role="tab" id="t1" aria-selected="true" aria-controls="p1">Serving fleet</button>
+<button role="tab" id="t2" aria-selected="false" aria-controls="p2">Training goodput</button>
+</div>
+
+<section id="p1" role="tabpanel" aria-labelledby="t1" class="card">
+<p class="note" style="margin-top:0">Calls arrive at random (Poisson). Each GPU holds a fixed number of concurrent streams within your latency budget. A call that finds every slot busy waits, which on a phone line is dead air. The Erlang C formula gives the chance of waiting for a given number of slots, and the planner finds the smallest fleet that meets your target.</p>
+<div class="grid">
+<div><label for="calls">Peak new calls per minute</label><input id="calls" type="number" min="1" value="300"></div>
+<div><label for="dur">Mean call length (minutes)</label><input id="dur" type="number" min="0.1" step="0.1" value="3.5"></div>
+<div><label for="slots">Concurrent streams per GPU at your p95 latency</label><input id="slots" type="number" min="1" value="24"></div>
+<div><label for="target">Max share of calls that wait for a slot (%)</label><input id="target" type="number" min="0.01" step="0.1" value="1"></div>
+<div><label for="price">GPU price per hour ($)</label><input id="price" type="number" min="0" step="0.01" value="2.49"></div>
+<div><label for="hold">Spare GPUs kept warm (no cold starts)</label><input id="hold" type="number" min="0" value="1"></div>
+</div>
+<div class="result" aria-live="polite">
+<div class="card"><div class="n" id="rGpus">-</div><div class="l">GPUs needed (incl. warm spares)</div></div>
+<div class="card"><div class="n" id="rLoad">-</div><div class="l">average concurrent calls (Erlangs)</div></div>
+<div class="card"><div class="n" id="rWait">-</div><div class="l">share of calls that wait</div></div>
+<div class="card"><div class="n" id="rUtil">-</div><div class="l">slot utilization</div><div class="bar"><i id="rBar" style="width:0"></i></div></div>
+<div class="card"><div class="n" id="rCost">-</div><div class="l">GPU cost per served call-minute</div></div>
+<div class="card"><div class="n" id="rIdle">-</div><div class="l">idle GPU-hours per peak hour</div></div>
+</div>
+<p class="note" id="rExplain"></p>
+</section>
+
+<section id="p2" role="tabpanel" aria-labelledby="t2" class="card" hidden>
+<p class="note" style="margin-top:0">GPU utilization says a kernel was running; MFU says how much of the GPU’s peak math was useful model work. Goodput then removes time lost to checkpoints, preemptions and restarts. The checkpoint interval uses the Young/Daly approximation, √(2 × checkpoint cost × mean time between interruptions).</p>
+<div class="grid">
+<div><label for="params">Model parameters (billions)</label><input id="params" type="number" min="0.01" step="0.1" value="1.5"></div>
+<div><label for="tps">Cluster throughput (tokens per second)</label><input id="tps" type="number" min="1" value="2400000"></div>
+<div><label for="ngpu">GPUs in the run</label><input id="ngpu" type="number" min="1" value="64"></div>
+<div><label for="peak">Peak dense BF16 TFLOPS per GPU</label><select id="peak"><option value="989">H100 SXM (989)</option><option value="312">A100 (312)</option><option value="2250">B200 (2250)</option><option value="181">L40S (181)</option></select></div>
+<div><label for="ckpt">Checkpoint write time (minutes)</label><input id="ckpt" type="number" min="0.1" step="0.1" value="3"></div>
+<div><label for="mtbi">Mean time between preemptions or failures (hours)</label><input id="mtbi" type="number" min="0.1" step="0.1" value="8"></div>
+<div><label for="restart">Restart time after an interruption (minutes)</label><input id="restart" type="number" min="0" step="1" value="10"></div>
+</div>
+<div class="result" aria-live="polite">
+<div class="card"><div class="n" id="gMfu">-</div><div class="l">MFU (6 × params × tokens/s ÷ peak)</div></div>
+<div class="card"><div class="n" id="gTau">-</div><div class="l">checkpoint every</div></div>
+<div class="card"><div class="n" id="gLost">-</div><div class="l">wall-clock lost to checkpoints, rework and restarts</div></div>
+<div class="card"><div class="n" id="gGood">-</div><div class="l">effective MFU after goodput loss</div><div class="bar"><i id="gBar" style="width:0"></i></div></div>
+</div>
+<p class="note" id="gExplain"></p>
+</section>
+
+<h2>Why I fit</h2>
+<p>I build real-time voice systems end to end. My on-device speech-to-speech project streams ASR, an LLM and TTS over WebSockets as 24 kHz PCM, with interruption handling and session memory, so I have worked inside the same latency budget your serving fleet protects. My Hindi voice LoRA lab measures WER, CER and timing for each adapter, which is the habit this role needs on the cost side: measure per run, then decide. I have not run a 100-node training job, and I would say so plainly. What I can bring is careful measurement, Python, Docker and FastAPI services, and the willingness to learn the fleet quickly. I can start now and work US hours.</p>
+</main>
+<footer><div class="wrap">Independent work sample prepared by Kanishk Thakar. Rime did not commission or review it. Contact: kanishkthakar@gmail.com</div></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+// tabs
+var tabs=[$("t1"),$("t2")],panels=[$("p1"),$("p2")];
+tabs.forEach(function(t,i){t.addEventListener("click",function(){tabs.forEach(function(x,j){x.setAttribute("aria-selected",i===j);panels[j].hidden=i!==j})})});
+// Erlang C probability of waiting, numerically stable via Erlang B recursion
+function erlangC(N,A){if(N<=A)return 1;var B=1;for(var k=1;k<=N;k++){B=A*B/(k+A*B)}return N*B/(N-A*(1-B))}
+function num(id){var v=parseFloat($(id).value);return isFinite(v)?v:0}
+function pct(x){return (x*100).toFixed(x<0.01?2:1)+"%"}
+function serve(){
+ var lam=num("calls"),h=num("dur"),s=Math.max(1,Math.round(num("slots"))),tgt=num("target")/100,price=num("price"),hold=Math.max(0,Math.round(num("hold")));
+ var A=lam*h; if(A<=0||tgt<=0){return}
+ var g=Math.max(1,Math.ceil(A/s)),pw=1,guard=0;
+ while(guard++<100000){var N=g*s;if(N>A){pw=erlangC(N,A);if(pw<=tgt)break}g++}
+ var total=g+hold,util=A/(total*s),costHr=total*price,cpm=costHr/(A*60),idle=total*(1-util);
+ $("rGpus").textContent=total;$("rLoad").textContent=A.toFixed(1);$("rWait").textContent=pct(pw);
+ $("rUtil").textContent=pct(util);$("rBar").style.width=Math.min(100,util*100)+"%";
+ $("rCost").textContent="$"+(cpm<0.01?cpm.toFixed(4):cpm.toFixed(3));$("rIdle").textContent=idle.toFixed(1);
+ var naive=Math.ceil(A/s),pn=naive*s>A?erlangC(naive*s,A):1;
+ $("rExplain").textContent="Sizing to the average alone ("+naive+" GPU"+(naive>1?"s":"")+") would make "+pct(pn)+" of calls wait. Meeting the "+pct(tgt)+" target takes "+g+" active GPUs plus "+hold+" warm spare"+(hold===1?"":"s")+", about $"+costHr.toFixed(2)+" per peak hour.";
+}
+function train(){
+ var P=num("params")*1e9,tps=num("tps"),n=Math.max(1,num("ngpu")),peak=num("peak")*1e12,C=num("ckpt")/60,M=num("mtbi"),R=num("restart")/60;
+ if(!(P>0&&tps>0&&peak>0&&M>0))return;
+ var mfu=6*P*tps/(n*peak),tau=Math.sqrt(2*C*M);
+ // waste per unit time: checkpoint overhead + expected rework (half an interval) and restart per interruption
+ var lost=Math.min(0.99,C/(tau+C)+(tau/2+R)/M);
+ $("gMfu").textContent=pct(mfu);$("gTau").textContent=tau<1?(tau*60).toFixed(0)+" min":tau.toFixed(2)+" h";
+ $("gLost").textContent=pct(lost);var eff=mfu*(1-lost);$("gGood").textContent=pct(eff);$("gBar").style.width=Math.min(100,eff*100)+"%";
+ $("gExplain").textContent=(mfu>1?"MFU above 100% means an input is wrong (check tokens/s or GPU count). ":"")+"With a "+(C*60).toFixed(1)+"-minute checkpoint and an interruption every "+M+" h, checkpointing every "+(tau*60).toFixed(0)+" minutes minimizes waste. Halving the checkpoint cost (async or sharded writes) would cut it to "+pct(Math.min(0.99,(C/2)/(Math.sqrt(C*M)+C/2)+(Math.sqrt(C*M)/2+R)/M))+".";
+}
+["calls","dur","slots","target","price","hold"].forEach(function(i){$(i).addEventListener("input",serve)});
+["params","tps","ngpu","peak","ckpt","mtbi","restart"].forEach(function(i){$(i).addEventListener("input",train)});
+serve();train();
+})();
+</script>
+</body>
+</html>
