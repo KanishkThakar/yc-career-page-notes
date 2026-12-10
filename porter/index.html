@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rollout headroom · Kanishk Thakar for Porter</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#181818;font:18px/1.55 system-ui,sans-serif}main{max-width:880px;margin:auto;padding:4vw}header{border-bottom:2px solid;padding:1rem 0}h1{font-size:clamp(3rem,9vw,6rem);letter-spacing:-.075em;line-height:.96;margin:2.5rem 0 1rem}h2{letter-spacing:-.04em}section{padding:1rem 0}fieldset{border:1px solid;padding:1rem;display:grid;gap:1rem}label{display:flex;justify-content:space-between;gap:1rem;align-items:center}input{width:5rem;font:inherit;padding:.25rem}output{display:block;background:#ffdc32;border:1px solid;padding:1rem;font-weight:650}a{color:inherit;text-underline-offset:3px}footer{border-top:1px solid;padding:1rem 0}legend{font-weight:bold}
+</style><main>
+<header>Independent engineering work sample · Kanishk Thakar</header>
+<h1>Rollout headroom</h1>
+<p>Porter helps teams run workloads on their own cloud infrastructure. During a deploy, the steady-state replica count tells only part of the story. How much CPU might a service request while old and new replicas overlap?</p>
+<form><fieldset><legend>Model a rolling update</legend>
+<label>Desired replicas <input id="replicas" type="number" min="1" max="100000" value="8" required></label>
+<label>Maximum surge (%) <input id="surge" type="number" min="0" max="100" value="25" required></label>
+<label>CPU request per pod (mCPU) <input id="cpu" type="number" min="1" max="1000000" value="500" required></label>
+<output id="result" aria-live="polite"></output></fieldset></form>
+<p>Example inputs are illustrative. The estimate adds surge replicas rounded up to the next whole pod. It assumes identical CPU requests and excludes terminating pods, system workloads and placement constraints. Actual capacity needs can exceed this estimate. <a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#max-surge">Kubernetes rolling update semantics</a></p>
+<section><h2>A small fix for career-page discovery</h2><p>Following Careers in the Porter homepage footer opens the YC jobs index. Typing the conventional <code>/careers</code> address on the same host returned HTTP 404, even though the index listed Full Stack Engineer. Someone who guesses the address has an extra recovery step.</p>
+<p>A redirect from that path to the footer destination would give both routes the same result. To verify the change, open the direct path in a fresh tab and compare the final destination with the footer link.</p>
+<p><a href="https://www.porter.run/">Porter homepage</a> · <a href="https://www.porter.run/careers">Direct careers path</a> · <a href="https://www.ycombinator.com/companies/porter/jobs">Careers destination</a></p></section>
+<footer>Prepared for the <a href="https://www.ycombinator.com/companies/porter/jobs/6QhplSz-full-stack-engineer">Full Stack Engineer role</a> by Kanishk Thakar.</footer>
+</main><script>
+const form = document.querySelector('form');
+function refresh() {
+  const replicas = document.querySelector('#replicas').valueAsNumber;
+  const surge = document.querySelector('#surge').valueAsNumber;
+  const cpu = document.querySelector('#cpu').valueAsNumber;
+  const extra = Math.ceil(replicas * surge / 100);
+  const peak = replicas + extra;
+  document.querySelector('#result').textContent = form.checkValidity()
+    ? peak + ' pods during overlap · ' + (peak * cpu / 1000) + ' CPU cores requested · ' + extra + ' surge pods'
+    : 'Enter a whole number within the allowed range for each field.';
+}
+form.addEventListener('input', refresh);
+refresh();
+</script></html>
