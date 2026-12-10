@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Speedy Labs | Leakage calculator and statement reconciliation</title>
+<meta name="description" content="An independent work sample by Kanishk Thakar: one observation about the Speedy Labs Rebate Leakage Calculator, a precise fix, and a working rebate-statement reconciliation demo.">
+<style>
+:root{--blue:#1a5cff;--blue-d:#0f3fbf;--ink:#0f172a;--muted:#5b6478;--line:#e3e8f2;--soft:#f4f7fd;--warn:#b4232a;--ok:#11734b}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main,footer{max-width:62rem;margin:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1rem;border-bottom:1px solid var(--line)}
+header b{font-weight:800;font-size:1.15rem}header span{font-size:.85rem;color:var(--muted)}
+main{padding-block:2.5rem}
+.byline{font-size:.85rem;color:var(--muted);margin:0}
+.tag{display:inline-block;background:#e8efff;color:var(--blue-d);font-weight:600;font-size:.78rem;padding:.2rem .6rem;border-radius:99px}
+h1{font-size:clamp(2rem,5.4vw,3.3rem);line-height:1.08;letter-spacing:-.03em;margin:.6rem 0 1rem;max-width:22ch;text-wrap:balance}
+h1 em{font-style:normal;color:var(--blue)}
+h2{font-size:clamp(1.35rem,3vw,1.8rem);letter-spacing:-.02em;margin:2.6rem 0 .6rem}
+p{max-width:68ch}a{color:var(--blue-d);text-underline-offset:3px}
+.card{border:1px solid var(--line);border-radius:14px;padding:1.2rem;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hi{background:#fff4e5}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:.9rem;overflow:auto;font-size:.82rem;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:.5rem .9rem;font:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+button.primary{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:.6rem 1rem;font:600 .95rem/1 inherit;cursor:pointer}
+button.ghost{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.55rem .9rem;font:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #9db8ff;outline-offset:2px}
+textarea{width:100%;min-height:11rem;font:13px/1.5 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:10px;padding:.7rem;background:var(--soft)}
+.big{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.muted{color:var(--muted);font-size:.88rem}
+.pill{font-size:.75rem;font-weight:700;padding:.1rem .45rem;border-radius:6px;white-space:nowrap}
+.pill.short{background:#fde8e8;color:var(--warn)}.pill.tier{background:#fff1d6;color:#8a5300}.pill.ok{background:#e3f6ec;color:var(--ok)}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.8rem 0}
+footer{border-top:1px solid var(--line);padding-block:1.4rem 2.2rem;font-size:.85rem;color:var(--muted)}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}table{font-size:.85rem}}
+</style>
+<header><b>Speedy Labs</b><span>Independent engineering work sample · not affiliated with Speedy Labs</span></header>
+<main>
+<p class="byline">Kanishk Thakar · prepared 10 December 2026 for the Forward Deployed Engineer role</p>
+<span class="tag">Observed on speedylabs.ai/rebate-leakage-calculator</span>
+<h1>Answering “No” to redistributors <em>doesn’t change the estimate.</em></h1>
+<p>I used the public <a href="https://www.speedylabs.ai/rebate-leakage-calculator">Rebate Leakage Calculator</a> as a distributor would: $250M purchases, 85% eligible, 3.0% pool, spreadsheets, 1 FTE. Then I switched <b>Volume through redistributors?</b> from Yes to No.</p>
+<p>The headline stayed at <b>$1.9M – $3.2M</b>. The “Redistributor (DOT) attribution” row became <i>n/a</i>, and its share was spread across the other three rows, each of which rose by 25%. A house with no DOT volume is told its buying-group short-pays are $837K – $1.4M instead of $669K – $1.1M. The question only moves money between rows.</p>
+
+<h2>Evidence you can check</h2>
+<p class="muted">Both columns come from the calculator’s own “Copy the math” export, captured 10 Dec 2026 in Chrome, with only the redistributor answer changed. All other defaults were left as loaded.</p>
+<div class="card" style="overflow:auto">
+<table>
+<thead><tr><th>Export line</th><th class="n">Redistributors: Yes</th><th class="n">Redistributors: No</th></tr></thead>
+<tbody>
+<tr><td>Rebate pool</td><td class="n">$6.4M</td><td class="n">$6.4M</td></tr>
+<tr><td>Capture gap</td><td class="n">30–50%</td><td class="n">30–50%</td></tr>
+<tr class="hi"><td><b>Estimated leakage</b></td><td class="n"><b>$1.9M – $3.2M</b></td><td class="n"><b>$1.9M – $3.2M</b></td></tr>
+<tr><td>Buying-group statement short-pays</td><td class="n">$669K – $1.1M</td><td class="n">$837K – $1.4M</td></tr>
+<tr><td>Missed tier thresholds</td><td class="n">$478K – $797K</td><td class="n">$598K – $996K</td></tr>
+<tr><td>Redistributor (DOT) attribution</td><td class="n">$383K – $638K</td><td class="n">— (row removed)</td></tr>
+<tr><td>Program structure: fixed vs growth</td><td class="n">$383K – $638K</td><td class="n">$478K – $797K</td></tr>
+</tbody></table></div>
+<p class="muted">The split implied by the export is 35 / 25 / 20 / 20. With “No”, the remaining 35 / 25 / 20 are rescaled to 100. For example, 669 ÷ 0.8 ≈ 837. The page already labels “Supplier programs you track” as <i>“Used to tailor the model we send, not in the math.”</i> The redistributor question carries no equivalent note.</p>
+<p class="muted">Second, smaller check: the purchase-volume field declares <code>max="20000"</code> ($20B). A typed value above that is marked invalid by the browser, but it still drives the result. Entering 1e6 shows rows such as “$2677.5M – $4462.5M”. Values ≤ 0 or blank are clamped to $1M, which works as intended. The site’s 20 sitemap URLs all return 200 with distinct titles and self-referencing canonicals, so routing and metadata held up.</p>
+
+<h2>The fix</h2>
+<p>Treat redistributor attribution as a mechanism that exists only when the distributor buys through one. When the answer is No, take the DOT share out of the total instead of reallocating it, and say so in the export. Clamp volume to the declared max as well.</p>
+<pre><code>const SPLIT = { shortPay: .35, tiers: .25, dot: .20, structure: .20 };
+
+function leakage({ volumeM, eligible, poolPct, gap: [lo, hi], redistributors }) {
+  const v = Math.min(Math.max(volumeM, 1), 20000);          // honour min/max
+  const pool = v * 1e6 * eligible * poolPct;
+  const parts = Object.entries(SPLIT)
+    .filter(([k]) => redistributors || k !== 'dot');       // drop, don't rescale
+  return {
+    rows: parts.map(([k, s]) => [k, pool * lo * s, pool * hi * s]),
+    total: parts.reduce((t, [, s]) => [t[0] + pool*lo*s, t[1] + pool*hi*s], [0, 0]),
+    note: redistributors ? '' : 'No redistributor volume: DOT attribution excluded (−20%).'
+  };
+}</code></pre>
+
+<h2>Try both versions</h2>
+<div class="card">
+<div class="row"><span>Volume through redistributors?</span>
+<span class="seg" role="group" aria-label="Volume through redistributors"><button type="button" data-dot="1" aria-pressed="true">Yes</button><button type="button" data-dot="0" aria-pressed="false">No</button></span></div>
+<div class="grid2">
+<div><div class="muted">Current behaviour (rescaled)</div><div class="big" id="curTotal" aria-live="polite"></div><table id="curRows"></table></div>
+<div><div class="muted">Proposed (DOT excluded)</div><div class="big" id="fixTotal" aria-live="polite"></div><table id="fixRows"></table><p class="muted" id="fixNote"></p></div>
+</div>
+<p class="muted">Inputs fixed to the evidence scenario: $250M, 85% eligible, 3.0% pool, spreadsheets (30–50% gap).</p>
+</div>
+
+<h2>Working demo: reconcile a buying-group statement</h2>
+<p>Short-pays are the largest row in the calculator. This is the forward-deployed version of that row: paste a statement export, apply each program’s tier terms, and list every line paid below terms plus programs that finished just short of the next tier. Everything runs in your browser and nothing is uploaded. The sample data is invented.</p>
+<div class="card">
+<label for="terms"><b>Program terms</b> <span class="muted">program, tier floor ($ purchases), rate %</span></label>
+<textarea id="terms" spellcheck="false">program,floor,rate
+SYSCO-PAPER,0,2.0
+SYSCO-PAPER,250000,3.0
+BRAND-DAIRY,0,1.5
+BRAND-DAIRY,400000,2.25
+CHEM-CLEAN,0,4.0</textarea>
+<label for="stmt"><b>Statement lines</b> <span class="muted">period, program, purchases, rebate paid</span></label>
+<textarea id="stmt" spellcheck="false">period,program,purchases,paid
+2026-Q1,SYSCO-PAPER,262400,7872
+2026-Q1,BRAND-DAIRY,391500,5872.50
+2026-Q1,CHEM-CLEAN,48210,1928.40
+2026-Q2,SYSCO-PAPER,238900,4778
+2026-Q2,BRAND-DAIRY,415800,6237
+2026-Q2,CHEM-CLEAN,51020,1530.60</textarea>
+<div class="row"><button class="primary" id="run" type="button">Reconcile</button><button class="ghost" id="dl" type="button">Download findings (.csv)</button><span class="muted">Near-miss window: <input id="win" type="number" value="5" min="0" max="50" style="width:4rem" aria-label="Near-miss window percent">% below the next floor</span></div>
+<div id="summary" class="row" aria-live="polite"></div>
+<div style="overflow:auto"><table id="out"></table></div>
+<p class="muted" id="errors" role="status"></p>
+</div>
+
+<h2>Why I’m a fit for this work</h2>
+<p>The role asks for Python data ingestion, validation and reconciliation against messy customer files, with correctness that a finance team will trust. The closest thing I have built is the NMIMS exam timetable generator. It ingests inconsistently laid-out spreadsheets through an LLM-assisted reading plan with redacted previews, then runs every generated schedule through an independent validator before export. At Taiuo I built FastAPI services with structured response validation that kept heuristic scores separate from validated metrics, the same discipline this calculator applies when it keeps analyst time apart from recovered dollars. I’m in Mumbai and can work full US-hours overlap.</p>
+<p><a href="https://github.com/KanishkThakar/yc-career-page-notes/blob/main/speedy-labs/index.html">Read the source of this page</a> · <a href="https://www.ycombinator.com/companies/speedy-labs/jobs/O9XWRyK-forward-deployed-engineer-remote-us-time-zones">Role posting</a></p>
+</main>
+<footer>Independent work sample prepared by <a href="https://github.com/KanishkThakar">Kanishk Thakar</a>. Speedy Labs did not commission or review it. Observations use only the public website as a normal visitor would.</footer>
+<script>
+const fmt=v=>v>=1e6?'$'+(v/1e6).toFixed(1)+'M':'$'+Math.round(v/1e3)+'K';
+const SPLIT=[['Statement short-pays',.35],['Missed tier thresholds',.25],['Redistributor (DOT) attribution',.20],['Fixed vs growth structure',.20]];
+const POOL=250e6*.85*.03,LO=.30,HI=.50;
+function calc(dot,mode){let parts=SPLIT.filter(([k])=>dot||!k.startsWith('Redis'));
+  let scale=1;if(mode==='cur'){const s=parts.reduce((a,[,x])=>a+x,0);scale=1/s;}
+  const rows=parts.map(([k,s])=>[k,POOL*LO*s*scale,POOL*HI*s*scale]);
+  const t=rows.reduce((a,r)=>[a[0]+r[1],a[1]+r[2]],[0,0]);return{rows,t};}
+function rowsHtml(rows){return rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${fmt(r[1])} – ${fmt(r[2])}</td></tr>`).join('');}
+function drawCalc(dot){const c=calc(dot,'cur'),f=calc(dot,'fix');
+  curTotal.textContent=fmt(c.t[0])+' – '+fmt(c.t[1]);curRows.innerHTML=rowsHtml(c.rows);
+  fixTotal.textContent=fmt(f.t[0])+' – '+fmt(f.t[1]);fixRows.innerHTML=rowsHtml(f.rows);
+  fixNote.textContent=dot?'':'No redistributor volume: DOT attribution excluded (−20% of the range).';}
+document.querySelectorAll('[data-dot]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-dot]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawCalc(b.dataset.dot==='1');});
+drawCalc(true);
+
+function parse(txt){const lines=txt.trim().split(/\r?\n/).filter(l=>l.trim());const head=lines.shift().split(',').map(s=>s.trim().toLowerCase());
+  return lines.map((l,i)=>{const c=l.split(',').map(s=>s.trim());const o={_line:i+2};head.forEach((h,j)=>o[h]=c[j]);return o;});}
+let findings=[];
+function reconcile(){const errs=[];const terms={};
+  for(const t of parse(document.getElementById('terms').value)){const f=+t.floor,r=+t.rate;
+    if(!t.program||isNaN(f)||isNaN(r)){errs.push(`Terms line ${t._line}: unreadable`);continue;}
+    (terms[t.program]??=[]).push({floor:f,rate:r/100});}
+  Object.values(terms).forEach(a=>a.sort((x,y)=>x.floor-y.floor));
+  const win=(+document.getElementById('win').value||0)/100;findings=[];let owed=0,paidT=0;
+  for(const s of parse(document.getElementById('stmt').value)){const p=+s.purchases,paid=+s.paid,tiers=terms[s.program];
+    if(!tiers){errs.push(`Statement line ${s._line}: no terms for ${s.program||'(blank)'}`);continue;}
+    if(isNaN(p)||isNaN(paid)){errs.push(`Statement line ${s._line}: non-numeric amount`);continue;}
+    const tier=[...tiers].reverse().find(t=>p>=t.floor)||tiers[0];const exp=Math.round(p*tier.rate*100)/100;
+    const next=tiers.find(t=>t.floor>p);const gap=Math.round((exp-paid)*100)/100;owed+=exp;paidT+=paid;
+    let flag='ok',why='Paid to terms';
+    if(gap>0.5){flag='short';why=`Paid ${(paid/p*100).toFixed(2)}% vs ${(tier.rate*100).toFixed(2)}% earned`;}
+    if(next&&p>=next.floor*(1-win)){const lift=Math.round(next.floor*next.rate-p*tier.rate);flag=flag==='short'?'short':'tier';why+=(flag==='tier'?'':'; ')+(flag==='tier'?'':'')+` · ${fmt(next.floor-p)} short of ${(next.rate*100).toFixed(2)}% tier`;}
+    findings.push({period:s.period,program:s.program,purchases:p,expected:exp,paid,gap:Math.max(gap,0),flag,why});}
+  const short=findings.filter(f=>f.flag==='short'),tier=findings.filter(f=>f.why.includes('short of'));
+  summary.innerHTML=`<span class="pill short">${short.length} short-paid</span><span class="pill tier">${tier.length} near a tier</span><span class="muted">Owed ${money(owed)} · paid ${money(paidT)} · recoverable ${money(short.reduce((a,f)=>a+f.gap,0))} across ${findings.length} lines</span>`;
+  out.innerHTML='<tr><th>Period</th><th>Program</th><th class="n">Purchases</th><th class="n">Earned</th><th class="n">Paid</th><th class="n">Gap</th><th>Finding</th></tr>'+findings.map(f=>`<tr><td>${esc(f.period)}</td><td>${esc(f.program)}</td><td class="n">${money(f.purchases)}</td><td class="n">${money(f.expected)}</td><td class="n">${money(f.paid)}</td><td class="n">${f.gap?money(f.gap):'—'}</td><td><span class="pill ${f.flag}">${f.flag==='short'?'Short-pay':f.flag==='tier'?'Near tier':'OK'}</span> ${esc(f.why)}</td></tr>`).join('');
+  errors.textContent=errs.length?errs.join(' · '):'All lines parsed.';}
+const money=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+run.onclick=reconcile;
+dl.onclick=()=>{if(!findings.length)reconcile();const rows=[['period','program','purchases','earned','paid','gap','finding'],...findings.map(f=>[f.period,f.program,f.purchases,f.expected,f.paid,f.gap,'"'+f.why.replace(/"/g,'""')+'"'])];
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'}));a.download='rebate-findings.csv';a.click();};
+reconcile();
+</script>
+</html>
