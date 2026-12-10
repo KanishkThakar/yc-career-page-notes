@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Scopic QA sample | Weather layer timestamps</title>
+<style>
+body{margin:0;background:#eff5fa;color:#182b3e;font:1.04rem/1.6 system-ui}main{width:min(46rem,100% - 2rem);margin:3rem auto}h1{font-size:clamp(2.5rem,6vw,4.25rem);line-height:1.05;letter-spacing:-.045em}section{margin:2rem 0}.panel{padding:1.3rem;background:white;border:1px solid #adc3d4;border-radius:12px}a{color:#234e8c}select{font:inherit;max-width:100%;margin-top:.5rem;padding:.25rem}output{display:block;margin-top:1rem;font-weight:650}
+</style>
+</head>
+<body><main>
+<header><p>Independent QA sample · Kanishk Thakar</p><h1>Check whether the map labels its data freshness.</h1><p>A synthetic weather-layer fixture and one observation from the public application page.</p></header>
+<section class="panel"><h2>Try a map refresh</h2>
+<p>The display time is 12:15 UTC. This example uses a 10-minute freshness threshold to test the UI.</p>
+<label for="weather-state">Radar response</label><br>
+<select id="weather-state"><option value="fresh">Observed at 12:10 UTC</option><option value="stale">Observed at 12:00 UTC</option><option value="missing">Timestamp unavailable</option></select>
+<output id="result" aria-live="polite"></output>
+<p>A usable map can retain the last valid layer while making its age explicit. With no timestamp, the interface needs an unknown state. The example threshold is a QA assumption; a real threshold would come from the feed contract.</p>
+</section>
+<section><h2>Acceptance checks</h2>
+<ol><li>Verify that an observation ten minutes old is current and an observation eleven minutes old is stale under this rule.</li><li>Change the viewer time zone and verify that the age stays the same. Display labels may use local time.</li><li>Simulate a late response after a layer switch. Verify that the older snapshot cannot overwrite the new layer’s timestamp.</li></ol></section>
+<section><h2>Public application observation</h2><p>Scopic’s Meteorology Software QA page shows “Full time” in its summary and describes the role as part-time in the body. The form then asks candidates which schedule they want. If this opening is part-time, align the card and posting data with the description, then verify the same schedule appears on both the listing and role page.</p>
+<p><a href="https://scopicsoftware.zohorecruit.com/jobs/Careers/741923000042941387">Source: Scopic role posting</a>, checked on December 11, 2026. The weather fixture uses synthetic data.</p></section>
+</main><script>
+const snapshots = {fresh: '12:10 UTC, 5 minutes old. Current.', stale: '12:00 UTC, 15 minutes old. Stale.', missing: 'Observation time unavailable. Freshness unknown.'};
+const field = document.querySelector('#weather-state');
+const result = document.querySelector('#result');
+function showSnapshot() { result.textContent = snapshots[field.value]; }
+field.addEventListener('change', showSnapshot);
+showSnapshot();
+</script></body></html>
