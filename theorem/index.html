@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Does the generated program satisfy the specification? | Kanishk Thakar</title><style>*{box-sizing:border-box}body{max-width:800px;margin:auto;padding:34px 22px 70px;background:#f7f6ef;color:#202720;font:17px/1.6 system-ui}header{border-bottom:1px solid #586c57;padding-bottom:12px}h1{font:clamp(40px,7vw,62px)/1.05 Georgia,serif;letter-spacing:-.045em}h2{margin-top:34px}pre{padding:18px;background:#203326;color:#f3f9ed;overflow:auto}a{color:#265c36}</style><header>Kanishk Thakar · Independent ML research engineering work sample for Theorem</header><main><h1>One green example can hide a wrong program.</h1><p>Suppose a model is asked to generate a function that returns the first occurrence of each integer in input order. Sorting a set is a tempting implementation. It even passes a simple example with duplicates.</p><pre><code>from itertools import product
+
+def candidate(values):
+    return sorted(set(values))
+
+def specification(values):
+    return list(dict.fromkeys(values))
+
+assert candidate([1, 1, 2]) == specification([1, 1, 2])
+counterexample = next(
+    values
+    for n in range(4)
+    for values in product(range(3), repeat=n)
+    if candidate(values) != specification(values)
+)
+assert counterexample == (1, 0)</code></pre><p>The counterexample is minimal by length over the chosen alphabet. The candidate returns [0, 1]; the specification returns [1, 0]. A model evaluator could attach the input, expected result, and observed result to its repair request. Passing this bounded search would establish only agreement over lengths zero through three and values zero through two.</p><h2>Public role-data observation</h2><p>On December 11, 2026, YC called the position ML Research Engineer and displayed $150K–250K plus equity. The employer’s careers page used ML Researcher and displayed $200K–500K plus equity. Both routes directed applicants to the employer’s careers flow. A shared role identifier and publication check for the approved range would help candidates compare the listings confidently. <a href="https://www.ycombinator.com/companies/theorem-2/jobs/CsReXnw-ml-research-engineer">YC role</a> · <a href="https://theorem.dev/careers/">Theorem careers</a></p></main></html>
