@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>TheInterviews application QA | Kanishk Thakar</title>
+<style>
+body{margin:0;background:#f3f6fb;color:#14223a;font:1.05rem/1.65 system-ui}main{width:min(46rem,100% - 2rem);margin:4rem auto}h1{font-size:clamp(2.3rem,6vw,4.3rem);line-height:1.08;letter-spacing:-.04em}section{margin:2rem 0}.card{background:white;border:1px solid #c5d1e2;border-radius:14px;padding:1.2rem}pre{overflow:auto;padding:1em;background:#17253c;color:#edf5ff;border-radius:10px}a{color:#234e8c}
+</style>
+</head>
+<body><main>
+<header><p>Independent QA sample · Kanishk Thakar</p><h1>Two checks for the internship application journey.</h1></header>
+<section class="card"><h2>Passed · Keyboard opens the résumé chooser</h2><p>In Chromium at 360 CSS pixels, the résumé control exposed a button name, took focus, and opened the native file chooser with Enter. The test stopped at the chooser. A regression version can assert that the event fires and that focus returns to the control after dismissal.</p>
+<pre><code>const upload = page.getByRole('button', { name: 'Resume *' });
+await upload.focus();
+const chooser = page.waitForEvent('filechooser');
+await upload.press('Enter');
+await chooser;</code></pre></section>
+<section class="card"><h2>Opportunity · Give the role a distinct link preview</h2><p>The role page and careers index use distinct Open Graph titles and the same working generic preview image. A role-specific image could help candidates distinguish links that are shared without visible preview text.</p><p>Check both routes. Verify that the careers index keeps its default image, the role page resolves its own image, both images return an image content type, and the role page’s canonical still points to the role.</p></section>
+<p>Public checks ran on December 11, 2026. <a href="https://www.theinterviews.ai/careers/">Careers index</a> · <a href="https://www.theinterviews.ai/careers/qa-automation-intern-playwright-india">QA internship</a></p>
+</main></body></html>
