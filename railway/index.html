@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Railway | The template deploy manifests that llms.txt advertises return 503</title>
+<meta name="description" content="Independent work sample by Kanishk Thakar: Railway's llms.txt points agents at template deploy manifests that answer 503, plus a full passive site audit and a last-known-good cache simulator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#13111C;--bg2:#181622;--band:#1C1A29;--raised:#252134;--hair:#2a2740;--edge:#312C45;--ink:#fff;--soft:#B3B3E6;--muted:#8888A0;--dim:#5E5C86;--accent:#A78BFE;--link:#C4B2FF;--ok:#22C55E;--okbg:#0f2a1b;--bad:#f87171;--badbg:#3a1518;--warn:#e2c26b;--warnbg:#3a2f12;--r:.5rem}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:62rem;margin:auto;padding-inline:clamp(1rem,4vw,2rem)}
+.notice{position:sticky;top:0;z-index:5;background:#08070c;border-bottom:1px solid var(--hair);font-size:.82rem}
+.notice .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;padding-block:.55rem}
+.notice span{color:var(--muted)}
+main{padding-block:2.5rem 3rem}
+.byline{font-size:.86rem;color:var(--muted);margin:0}
+.tag{display:inline-block;border:1px solid var(--edge);color:var(--soft);font-size:.75rem;font-weight:600;padding:.12rem .6rem;border-radius:99px;margin-top:.9rem;background:var(--bg2)}
+h1{font-size:clamp(1.9rem,5.2vw,3rem);line-height:1.1;letter-spacing:-.025em;font-weight:600;margin:.8rem 0 1rem;max-width:24ch;text-wrap:balance}
+h1 em{font-family:"IBM Plex Serif",Georgia,serif;font-style:italic;font-weight:400;color:var(--accent)}
+h2{font-size:clamp(1.35rem,3vw,1.75rem);letter-spacing:-.02em;font-weight:600;margin:3.2rem 0 .6rem;line-height:1.2}
+h3{font-size:1.02rem;font-weight:600;margin:1.5rem 0 .4rem}
+p,li{max-width:70ch;color:var(--soft)}
+p strong,li strong{color:var(--ink)}
+.lede{font-size:1.1rem;color:var(--ink)}
+a{color:var(--link);text-underline-offset:3px;overflow-wrap:anywhere}
+.card{background:var(--bg2);border:1px solid var(--hair);border-radius:.75rem;padding:1.15rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.8rem;margin:1.5rem 0}
+.stat .n{font-size:1.8rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .l{font-size:.86rem;color:var(--muted)}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--hair);border-radius:.75rem;background:var(--bg2)}
+table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:36rem}
+th,td{text-align:left;padding:.5rem .65rem;border-bottom:1px solid var(--hair);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;background:var(--band)}
+td{color:var(--soft)}td code{color:var(--ink)}
+pre{background:#08070c;border:1px solid var(--hair);color:#e4e2f5;border-radius:var(--r);padding:.9rem 1rem;overflow:auto;font-size:.8rem;line-height:1.6;margin:.6rem 0}
+code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal}
+.add{color:#86efac}.del{color:#fca5a5}.cm{color:#8888A0}
+.pill{display:inline-block;font-size:.72rem;font-weight:600;padding:.08rem .45rem;border-radius:4px;white-space:nowrap}
+.bad{background:var(--badbg);color:var(--bad)}.ok{background:var(--okbg);color:var(--ok)}.warn{background:var(--warnbg);color:var(--warn)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem}
+label{display:block;font-size:.8rem;font-weight:600;color:var(--ink);margin:.7rem 0 .25rem}
+input[type=range]{width:100%;accent-color:var(--accent)}
+output{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--accent)}
+.btns{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 .4rem}
+button{font:600 .9rem/1 Inter,system-ui,sans-serif;border-radius:var(--r);padding:.65rem 1rem;cursor:pointer;border:1px solid var(--edge);background:var(--raised);color:var(--ink)}
+button:hover{border-color:var(--accent)}
+button.primary{background:#7156aa;border-color:#7156aa}
+button.primary:hover{background:#5d487d}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.strip{display:flex;height:22px;border-radius:4px;overflow:hidden;border:1px solid var(--hair);margin:.3rem 0 .2rem}
+.strip i{flex:1 1 0;min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.78rem;color:var(--muted)}
+.legend b{display:inline-block;width:.7rem;height:.7rem;border-radius:2px;margin-right:.3rem;vertical-align:-1px}
+.c-f{background:#22C55E}.c-s{background:#A78BFE}.c-e{background:#f87171}
+details{border:1px solid var(--hair);border-radius:.75rem;background:var(--bg2);margin:.6rem 0}
+summary{cursor:pointer;padding:.8rem 1rem;font-weight:600;color:var(--ink)}
+details>div{padding:0 1rem 1rem}
+footer{border-top:1px solid var(--hair);padding-block:1.5rem 3rem;font-size:.85rem;color:var(--muted)}
+.mono{font-family:"JetBrains Mono",monospace;font-size:.82rem}
+@media (max-width:30rem){.stat .n{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<div class="notice"><div class="wrap"><strong>Independent engineering work sample · not affiliated with Railway</strong><span>Passive checks only, from public URLs</span></div></div>
+<main class="wrap">
+<p class="byline">Kanishk Thakar · 11 December 2026 · for Infrastructure Engineer (Platform, remote, global)</p>
+<span class="tag">Agent-facing endpoints · graceful degradation</span>
+<h1>The template manifests in <code>llms.txt</code> <em>answer 503</em></h1>
+<p class="lede">Railway's <a href="https://railway.com/llms.txt">llms.txt</a> tells coding agents that a machine-readable deploy manifest exists for every template. On every check I made, all three index endpoints it names, and every per-template <code>manifest.json</code> I tried, returned <strong>503 Service Unavailable</strong>. The HTML template pages behind them return 200.</p>
+
+<div class="stats">
+<div class="card stat"><div class="n">3 / 3</div><div class="l">manifest index URLs named in llms.txt return 503</div></div>
+<div class="card stat"><div class="n">27 / 27</div><div class="l">per-template <code>manifest.json</code> URLs tried return 503</div></div>
+<div class="card stat"><div class="n">423 / 425</div><div class="l">matching template HTML pages (sitemap sample) return 200</div></div>
+</div>
+
+<h2>Evidence</h2>
+<p>Line 25 of <code>https://railway.com/llms.txt</code> (fetched 10 Dec 2026 UTC) lists “Template deploy manifests” at <code>/deploy/llms.txt</code>, with inline inputs at <code>/deploy/llms-full.txt</code>, a JSON index at <code>/deploy/index.json</code> and per-template manifests at <code>/deploy/{template}/manifest.json</code>. Expected: 200 with a manifest. Observed:</p>
+<div class="tbl"><table>
+<thead><tr><th>URL</th><th>Status</th><th>Body</th><th>Headers</th></tr></thead>
+<tbody>
+<tr><td><code>/deploy/llms.txt</code></td><td><span class="pill bad">503</span></td><td><code>manifest index unavailable</code></td><td><code>retry-after: 30</code>, <code>cache-control: no-store</code></td></tr>
+<tr><td><code>/deploy/llms-full.txt</code></td><td><span class="pill bad">503</span></td><td><code>manifest index unavailable</code></td><td>same</td></tr>
+<tr><td><code>/deploy/index.json</code></td><td><span class="pill bad">503</span></td><td><code>{"error":"manifest index unavailable"}</code></td><td>same</td></tr>
+<tr><td><code>/deploy/fastapi/manifest.json</code></td><td><span class="pill bad">503</span></td><td><code>{"error":"manifest service unavailable"}</code></td><td>same</td></tr>
+<tr><td><code>/deploy/fastapi</code> (HTML page)</td><td><span class="pill ok">200</span></td><td>template page renders</td><td>—</td></tr>
+</tbody></table></div>
+<p><strong>Checked:</strong> the three index URLs at 20:05, 20:14 and 20:20 UTC on 10 Dec 2026 (11 Dec in India), 503 every time; per-template manifests for 27 templates (<code>fastapi</code>, <code>django</code> and 25 spread across the templates sitemap), 27 of 27 returned 503. Every request carried <code>x-railway-edge: sin1</code> because I am in Mumbai, so this is what agents routed through that edge see; I cannot tell from outside whether other regions differ.</p>
+<p><strong>Impact:</strong> the response does the polite thing (503 plus <code>Retry-After: 30</code>), but an agent that follows llms.txt and retries gets the same answer every time, then falls back to scraping HTML or gives up on the template. None of <code>agents.md</code>, <code>index.md</code> or <code>deploy.md</code> mention the manifests, so llms.txt is the only path that leads an agent here.</p>
+
+<h2>The fix</h2>
+<p>I can't see Railway's code, so this is a sketch of the shape, not a patch. Two parts: keep serving the last manifest that validated when the manifest service is down, and stop advertising an endpoint whose health check is failing.</p>
+<pre><code><span class="cm">// manifest route: serve last-known-good on upstream failure</span>
+async function manifestIndex(req: Request): Promise&lt;Response&gt; {
+  try {
+    const fresh = await manifestService.index({ timeoutMs: 1500 });
+    await kv.put("manifest:index", JSON.stringify({ at: Date.now(), body: fresh }));
+    return json(fresh, { "cache-control": "public, max-age=60, stale-if-error=86400" });
+  } catch (err) {
+<span class="del">-   return json({ error: "manifest index unavailable" }, 503, { "retry-after": "30" });</span>
+<span class="add">+   const lkg = await kv.get("manifest:index");</span>
+<span class="add">+   if (lkg) {</span>
+<span class="add">+     const { at, body } = JSON.parse(lkg);</span>
+<span class="add">+     metrics.increment("manifest.served_stale");</span>
+<span class="add">+     return json(body, { "age": String(Math.round((Date.now() - at) / 1000)),</span>
+<span class="add">+                         "x-manifest-stale": "true" });</span>
+<span class="add">+   }</span>
+<span class="add">+   metrics.increment("manifest.unavailable");</span>
+<span class="add">+   return json({ error: "manifest index unavailable" }, 503, { "retry-after": "30" });</span>
+  }
+}
+
+<span class="cm">// llms.txt generator: only advertise what is currently answering</span>
+<span class="add">+ const manifestsUp = await health.lastResult("manifest-index") === "pass";</span>
+<span class="add">+ if (manifestsUp) lines.push(TEMPLATE_MANIFEST_LINE);</span>
+
+<span class="cm"># synthetic check, every minute from each edge region</span>
+<span class="add">+ GET /deploy/index.json  expect 200 and valid JSON; page on 5 consecutive failures</span></code></pre>
+
+<h2>Try it: last-known-good cache vs. a hard 503</h2>
+<p>A small simulation of six hours of agent traffic (one request every 10 s) against a manifest service with background flakiness plus one longer outage. It compares today's behaviour (pass the 503 through) with serving the last-known-good copy for up to a maximum staleness. Same seeded random run for both, so the difference is only the policy.</p>
+<div class="card">
+<div class="grid2">
+<div><label for="flake">Background failure rate <output id="flakeO"></output></label><input id="flake" type="range" min="0" max="50" value="5"></div>
+<div><label for="outage">Long outage length <output id="outageO"></output></label><input id="outage" type="range" min="0" max="240" step="5" value="90"></div>
+<div><label for="stale">Maximum staleness served <output id="staleO"></output></label><input id="stale" type="range" min="0" max="1440" step="30" value="720"></div>
+</div>
+<div class="btns"><button class="primary" id="run" type="button">Run again with a new seed</button><button id="reset" type="button">Reset to defaults</button></div>
+<p class="mono" id="seedline"></p>
+<h3>Pass-through 503 (observed behaviour)</h3>
+<div class="strip" id="stripA" role="img"></div>
+<p class="mono" id="sumA"></p>
+<h3>Last-known-good with bounded staleness</h3>
+<div class="strip" id="stripB" role="img"></div>
+<p class="mono" id="sumB"></p>
+<div class="legend"><span><b class="c-f"></b>200 fresh</span><span><b class="c-s"></b>200 stale (with <code>age</code> header)</span><span><b class="c-e"></b>503</span></div>
+</div>
+
+<h2>Full audit</h2>
+<p>All checks passive: one ordinary request per URL, at most four at a time, on 10 Dec 2026 UTC (11 Dec in India) from Mumbai. Raw CSVs are kept privately.</p>
+
+<details><summary>Routing and SEO: 598 of 598 core sitemap URLs, plus a 1-in-20 sample of templates</summary><div>
+<p><code>robots.txt</code> names five sitemaps; <code>/sitemap.xml</code> is an index of five more. Together they list 9,112 URLs (9,097 unique; 15 template URLs appear in both <code>sitemap-0.xml</code> and the templates sitemap). <code>website-sitemap.xml</code> is listed in the index but is an empty <code>&lt;urlset&gt;</code> with 0 URLs.</p>
+<ul>
+<li><strong>Core URLs (home, product, changelog, guides, legal): 598.</strong> 597 return 200 with no redirects (4 timed out once on the first pass and returned 200 on recheck). <code>https://railway.com/legal</code> is in <code>sitemap-0.xml</code> but returns <span class="pill bad">404</span> on two checks; its child pages (<code>/legal/terms</code>, <code>/legal/privacy</code>, …) return 200.</li>
+<li>591 HTML pages: 591/591 have a title, a meta description, exactly one self-referencing canonical, og:title, og:image and a matching og:url; 0 carry a robots meta; JSON-LD parses on 591/591; no hreflang (single-language site).</li>
+<li><strong>Descriptions:</strong> 299 of 319 changelog pages share one description, “Updates and improvements to Railway” (35 characters). 108 pages have descriptions over 160 characters (99 of them guides).</li>
+<li><strong>Titles:</strong> 244 of 591 are over 60 characters (201 changelog, 42 guides). No duplicate titles.</li>
+<li><strong>Headings:</strong> 585 of 591 have exactly one h1. Four have none (<code>/abuse/dmca</code>, <code>/affiliate-program</code>, <code>/launch-week-02</code>, <code>/open-source-kickback</code>); <code>/features</code> has 7 and <code>/launch-week-01</code> has 8.</li>
+<li><strong>Templates sample:</strong> every 20th URL of the 8,514 in <code>templates-sitemap.xml</code> (425 URLs). After one retry of timeouts, 423 return 200 and 2 return <span class="pill bad">404</span> on two checks each: <code>/deploy/heavyweight-fastapi-mongodb---qra2wu</code> and <code>/deploy/open-saas---open-saas</code>. On the 423, canonicals are self-referencing, every page has one h1, and 68 titles run past 60 characters.</li>
+<li><code>http://railway.com/</code> → 301 → <code>https://railway.com/</code>; <code>railway.app</code> → 301 → <code>railway.com</code>. A made-up path returns a real 404.</li>
+</ul></div></details>
+
+<details><summary>Links on home, pricing, docs quickstart and careers: 104 of 104 resolve</summary><div>
+<p>104 unique link targets across <code>/</code>, <code>/pricing</code>, <code>/careers</code> and <code>docs.railway.com/quick-start</code>; all 104 return 200. Separately, 64 URLs named in <code>llms.txt</code>, <code>/.well-known/ai-catalog.json</code>, <code>/.well-known/api-catalog</code>, the MCP server card and <code>/openapi.json</code>: 56 return 200, the 3 manifest indexes return 503, and 5 are API or auth endpoints that answer a bare GET with 400, 401 or 404, which is expected for those.</p>
+</div></details>
+
+<details><summary>Accessibility basics</summary><div>
+<ul>
+<li><code>lang="en"</code> on 591 of 591 HTML pages.</li>
+<li>Images without an <code>alt</code> attribute in server-rendered HTML: 0 on all 591 pages (48 images on the homepage).</li>
+<li>Homepage heading order is h1 → h2 → h3 with no skipped levels.</li>
+<li>Contrast spot check: muted body text <code>rgb(136 136 160)</code> on <code>#13111C</code> is about 5.4:1, above the 4.5:1 AA threshold.</li>
+</ul></div></details>
+
+<details><summary>Performance basics (homepage HTML)</summary><div>
+<ul>
+<li>HTML document: about 200 KB.</li>
+<li>93 <code>modulepreload</code> hints, 1 external script, 13 inline scripts.</li>
+<li>6 render-blocking stylesheets in the head: the 469 KB <code>globals</code> CSS, one page CSS, and four separate Google Fonts stylesheets (Inter Tight, JetBrains Mono, Inter, IBM Plex Serif) that could be one request.</li>
+</ul></div></details>
+
+<details><summary>Passive security hygiene</summary><div>
+<ul>
+<li>HTTP redirects to HTTPS. Clickjacking protection is present: <code>frame-ancestors 'self'</code> plus <code>X-Frame-Options: SAMEORIGIN</code>.</li>
+<li>Not sent on <code>/</code>, <code>/pricing</code> or <code>/careers</code>: <code>Strict-Transport-Security</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code>, <code>X-Content-Type-Options</code>.</li>
+<li><code>/.well-known/security.txt</code> returns 404. The bug bounty page and a security contact are published in the site's JSON-LD.</li>
+<li>No source maps referenced from the homepage HTML.</li>
+</ul></div></details>
+
+<details><summary>Functional test: markdown for agents</summary><div>
+<p>Requesting a page with <code>Accept: text/markdown</code> returns a 307 to the same path with <code>.md</code> (for example <code>/pricing</code> → <code>/pricing.md</code>), and the response carries <code>Vary: Accept</code>, so HTML and markdown are cached separately. Across the 591 HTML pages in the core sitemaps, 586 redirect to a <code>.md</code> twin that returns 200 <code>text/markdown</code> (12 needed one retry after a timeout). The other 5 (<code>/abuse/dmca</code>, <code>/agents-week</code>, <code>/compute-week</code>, <code>/launch-week-02</code>, <code>/stats</code>) have no <code>.md</code> twin and fall back to serving HTML with 200, which is a sensible fallback. This part works; the manifests are the gap.</p>
+</div></details>
+
+<h2>Why I fit</h2>
+<p>I build services that have to keep answering when a dependency doesn't. My on-device speech-to-speech system streams 24 kHz PCM over WebSockets and has to handle interruption and session state without dropping the user. At Taiuo Tech I build FastAPI services for US clients with structured response validation, so a bad upstream answer gets caught before a client sees it. For an NMIMS exam timetable generator I wrote an independent validator next to the CP-SAT solver, because I don't trust a generator I can't check. I'm in Mumbai, can start immediately and can overlap with US hours.</p>
+</main>
+<footer><div class="wrap">Independent work sample prepared by Kanishk Thakar. Railway did not commission or review it. · <a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a></div></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var D={flake:5,outage:90,stale:720};var seed=20261211;
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function fmt(m){return m>=60?(m/60).toFixed(m%60?1:0)+' h':m+' min'}
+function sim(){
+var flake=+$('flake').value/100,outage=+$('outage').value,stale=+$('stale').value;
+$('flakeO').textContent=Math.round(flake*100)+'%';$('outageO').textContent=fmt(outage);$('staleO').textContent=fmt(stale);
+var N=2160,r=rng(seed),start=Math.floor(N*0.35),end=start+outage*6,up=[];
+for(var i=0;i<N;i++){up.push(!(i>=start&&i<end)&&r()>=flake)}
+var A=[],B=[],lastGood=-1;
+for(i=0;i<N;i++){var t=i*10;A.push(up[i]?'f':'e');
+ var ok=up[i];if(ok)lastGood=t;
+ if(ok){B.push('f')}else if(lastGood>=0&&(t-lastGood)<=stale*60){B.push('s')}else{B.push('e')}}
+draw('stripA',A);draw('stripB',B);
+$('sumA').textContent=sum(A);$('sumB').textContent=sum(B);
+$('seedline').textContent='seed '+seed+' · '+N+' requests · outage from hour '+(start*10/3600).toFixed(1);
+}
+function sum(a){var c={f:0,s:0,e:0};a.forEach(function(x){c[x]++});var n=a.length;function p(k){return(100*c[k]/n).toFixed(1)+'%'}
+return 'fresh '+c.f+' ('+p('f')+') · stale '+c.s+' ('+p('s')+') · 503 '+c.e+' ('+p('e')+')'}
+function draw(id,a){var el=$(id),B=120,h='',per=a.length/B,col={f:'#22C55E',s:'#A78BFE',e:'#f87171'};
+for(var b=0;b<B;b++){var c={f:0,s:0,e:0};for(var i=Math.floor(b*per);i<Math.floor((b+1)*per);i++)c[a[i]]++;var k=c.e?'e':(c.s?'s':'f');h+='<i style="background:'+col[k]+'"></i>'}
+el.innerHTML=h;el.setAttribute('aria-label',sum(a))}
+['flake','outage','stale'].forEach(function(k){$(k).addEventListener('input',sim)});
+$('run').addEventListener('click',function(){seed=(seed*48271+11)%2147483647;sim()});
+$('reset').addEventListener('click',function(){for(var k in D)$(k).value=D[k];seed=20261211;sim()});
+sim();
+})();
+</script>
+</body>
+</html>
