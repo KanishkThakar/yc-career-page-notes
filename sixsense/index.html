@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Independent SixSense recruiting contact QA and an image annotation test proposal.">
+<title>SixSense careers QA | Kanishk Thakar</title>
+<style>
+:root { font: 17px/1.6 system-ui, sans-serif; background: #edf4f5; color: #19383d }
+main { max-width: 47rem; margin: auto; padding: 3rem 1.25rem }
+h1 { font-size: clamp(2rem,7vw,4rem); line-height: 1.07 }
+article { margin: 1.4rem 0; padding: .35rem 1.1rem; background: white; border-left: 4px solid #32777c }
+a { color: #125864 }
+</style>
+<main>
+<header>
+<p>Independent careers QA · Kanishk Thakar</p>
+<h1>A one-character change in the hiring address</h1>
+</header>
+<article>
+<h2>Published careers contact</h2>
+<p>On December 11, 2026, the hiring section of <a href="https://www.sixsense.ai/about/">the employer’s About page</a> displayed <code>careers@sixense.ai</code> and used the same address in its mail link. The site and the demo address use <code>sixsense.ai</code>.</p>
+<p>My DNS lookup found no MX or A answer for <code>sixense.ai</code>. The company website domain returned a Google mail exchanger. I did not send a message or infer a replacement mailbox.</p>
+<p>Confirm the intended recruiting address with the hiring team, align the visible text and mail link, and include a public link check in the careers release checklist.</p>
+</article>
+<h2>Frontend test proposal</h2>
+<p>For an annotation tool, put a box over a known defect region in a fictional image. Record the box in image coordinates, then zoom, pan and resize the viewport. Map the rendered box back to image coordinates and confirm it still covers the same region. Repeat with an image edge and a narrow viewport, where transform and clipping errors are easier to miss.</p>
+</main>
+</html>
