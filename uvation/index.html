@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An independent technical writing sample for AI infrastructure teams, with a worked cluster handoff and acceptance checklist.">
+<title>GPU cluster handoff | Kanishk Thakar</title>
+<style>
+:root { color-scheme: light; font: 17px/1.65 system-ui, sans-serif; color: #17201c; background: #f5f4ec }
+body { margin: 0 }
+main { max-width: 52rem; margin: auto; padding: clamp(1.2rem, 6vw, 4rem) 1.2rem }
+header { border-bottom: 3px solid #24664e; padding-bottom: 1.25rem }
+h1, h2 { line-height: 1.15; letter-spacing: -.025em }
+h1 { font-size: clamp(2.1rem, 7vw, 4.3rem); margin: .4rem 0 }
+h2 { margin-top: 2.2rem }
+a { color: #185941 }
+section { scroll-margin-top: 1rem }
+li { margin-bottom: .65rem }
+aside { background: #e1ebdf; padding: .7rem 1.1rem; border-radius: .5rem }
+code { overflow-wrap: anywhere }
+</style>
+<main>
+<header>
+<p>Technical writing sample for Uvation · Kanishk Thakar</p>
+<h1>Handing a GPU cluster to its first workload team</h1>
+<p>A sign-off guide for platform engineers, facilities operators, and ML workload owners. The rack IDs, gates, and outcomes below are illustrative.</p>
+</header>
+<nav aria-label="Guide sections">
+<p><a href="#prerequisites">Prerequisites</a> · <a href="#checks">Acceptance checks</a> · <a href="#handoff">Worked handoff</a></p>
+</nav>
+<section id="prerequisites">
+<h2>Before you schedule the handoff</h2>
+<p>The deployment lead records the rack and node inventory, the approved workload, the people authorized to release the cluster, and the agreed limits for the pilot. Link the dated versions of the rack plan, network plan, and workload manifest. A changed version reopens the checks that depend on it.</p>
+</section>
+<section id="checks">
+<h2>Acceptance checks</h2>
+<ol>
+<li><strong>Facilities owner.</strong> Match the installed racks to the approved power and cooling plan. Attach the approved commissioning record. Hold the affected rack if the record is missing or a measured value exceeds the approved limit.</li>
+<li><strong>Platform owner.</strong> Compare the scheduler’s allocatable GPU counts with the node inventory, then submit the approved two-node smoke test. Save the job ID, allocated nodes, and expected versus observed results. Keep failures scoped to the affected pool until the owner identifies the cause.</li>
+<li><strong>Workload owner.</strong> Read the versioned test dataset through the workload’s normal storage path and validate its checksum. Run the known-answer workload with the approved image, record its output, and attach a reference to the image digest.</li>
+<li><strong>Operations owner.</strong> Demonstrate a clean stop and restart of the pilot job. Verify that the monitoring dashboard and the on-call team can identify the job and the affected nodes. Record who can pause subsequent rollout and where they document the decision.</li>
+</ol>
+</section>
+<section id="handoff">
+<h2>Worked handoff</h2>
+<aside><p><strong>Pilot blocked.</strong> The scheduler inventory matches the rack inventory, but test <code>pilot-041</code> timed out on the second node. The platform owner keeps the pool out of pilot service and attaches the job log and allocation record. After the fix, they rerun the same pinned test and verify that both nodes report completion. The workload owner can then start the known-answer run.</p></aside>
+<p>Source for the project context: <a href="https://uvation.com/project-genesis">Uvation’s Project Genesis overview</a>. This sample proposes a handoff procedure using fictional evidence.</p>
+</section>
+</main>
+</html>
