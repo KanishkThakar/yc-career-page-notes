@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Attendance to invoice · Kanishk Thakar for Command Tempo</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#fbf8f1;color:#25241e;font:17px/1.55 system-ui,sans-serif}main{max-width:820px;margin:auto;padding:4vw}header{border-bottom:1px solid #aba79d;padding:1rem 0}h1{font-size:clamp(3rem,8vw,5rem);line-height:1;letter-spacing:-.07em;margin:2rem 0 .5rem}fieldset{background:#fff;border:1px solid #a29e93;padding:1rem}select{font:inherit;max-width:100%;padding:.35rem}output{display:block;padding:.8rem;background:#e6edd6}a{color:#40532c}section{margin:2rem 0}</style>
+<main><header>Independent freelance engineering work sample · Kanishk Thakar</header><h1>Attendance to invoice</h1><p>Command Tempo’s freelance brief gives a tuition centre as an example. This local prototype turns attendance into invoice lines and shows what happens when a spreadsheet importer receives the same lesson twice.</p>
+<fieldset><legend>Example attendance import</legend><select id="scenario" aria-label="Attendance import"><option value="clean">Two completed lessons</option><option value="duplicate">Duplicate spreadsheet row</option><option value="conflict">Conflicting attendance</option></select><ul id="rows"></ul><output id="result" aria-live="polite"></output></fieldset>
+<p>Sample policy: each distinct attended lesson costs S$40. Identical rows count once. Conflicting statuses for the same lesson hold that lesson for review. No real student or payment data is used.</p>
+<section><h2>A bounded client deliverable</h2><p>For a fixed-fee build, one possible scope is importing a specified attendance format, flagging duplicate or conflicting rows and exporting draft invoice lines. An acceptance check is that importing the same file twice leaves every invoice total unchanged. Payment collection and accounting integrations would need their own scope. Command Tempo’s listing says each project fee is agreed before work starts.</p></section>
+<section><h2>Keep the application brief with the email</h2><p>The Freelance Developer section asks for a work link, a website improvement, a per-project rate, weekly availability and how the candidate found the role. Its “Email us” link sets the recipient and subject but leaves the body empty. On a phone, candidates composing the email must switch back to the page to recover those prompts.</p><p>Include the prompts as editable lines in the mail link’s body. Keep the current subject so incoming messages still identify the role. Open the link on desktop and mobile and verify the decoded subject and all five requested details. <a href="https://cmdtempo.dev/jobs">Freelance Developer listing</a> · <a href="https://cmdtempo.dev/">Command Tempo</a></p></section></main>
+<script>
+const fixtures={clean:[['L12','present'],['L13','present']],duplicate:[['L12','present'],['L13','present'],['L12','present']],conflict:[['L12','present'],['L12','absent'],['L13','present']]};
+const select=document.querySelector('#scenario');
+function render(){
+ const rows=fixtures[select.value],states=new Map(),list=document.querySelector('#rows');list.replaceChildren();
+ for(const [id,status] of rows){if(!states.has(id))states.set(id,new Set());states.get(id).add(status);const item=document.createElement('li');item.textContent=id+' · '+status;list.append(item);}
+ let billable=0,held=0;
+ for(const statuses of states.values()){if(statuses.size>1)held++;else if(statuses.has('present'))billable++;}
+ document.querySelector('#result').textContent='Draft total S$'+billable*40+' · '+billable+' billable lessons · '+held+' held for review';
+}
+select.addEventListener('change',render);render();
+</script></html>
