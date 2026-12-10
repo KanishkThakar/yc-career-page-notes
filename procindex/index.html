@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ProcIndex careers page and an invoice-posting retry demo | Kanishk Thakar</title>
+<meta name="description" content="Independent engineering work sample by Kanishk Thakar. Not affiliated with ProcIndex.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--font:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',SFMono-Regular,Consolas,monospace;--bg:#f6f5f4;--bg-subtle:#efeeec;--bg-muted:#e6e4e1;--text:#0f0f0f;--text-2:#4b4b4b;--text-3:#6b6b6b;--border:rgba(0,0,0,.12);--border-soft:rgba(0,0,0,.08);--accent:#3a3836;--coral:#c9412f;--teal:#2f7d5c;--teal-100:#e4f3ec;--amber:#8a5a00;--amber-100:#fbf1dc;--red-100:#fbe6e2;--radius:8px;--radius-lg:12px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--font);overflow-x:hidden}
+a{color:var(--text);text-decoration-color:rgba(0,0,0,.35);text-underline-offset:3px;overflow-wrap:anywhere}
+a:hover{text-decoration-color:var(--text)}
+.banner{background:var(--accent);color:#fff;font-size:13px;letter-spacing:.01em;text-align:center;padding:8px 16px;position:sticky;top:0;z-index:5}
+.wrap{width:100%;max-width:900px;margin:0 auto;padding:56px 20px 96px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin:0 0 16px}
+h1{font-size:clamp(32px,5vw,50px);font-weight:300;letter-spacing:-.03em;line-height:1.06;margin:0 0 18px;text-wrap:balance}
+h2{font-size:26px;font-weight:600;letter-spacing:-.01em;margin:64px 0 16px}
+h3{font-size:17px;font-weight:600;margin:28px 0 8px}
+.lead{font-size:18px;color:var(--text-2);max-width:640px;margin:0 0 12px}
+.byline{font-size:14px;color:var(--text-3);margin:0}
+p{margin:0 0 14px}
+.card{background:#fff;border:1px solid var(--border-soft);border-radius:var(--radius-lg);padding:24px;margin:20px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}.wrap{padding-top:36px}h2{margin-top:48px}}
+.tag{display:inline-block;font:500 12px/1 var(--mono);padding:5px 8px;border-radius:9999px;background:var(--bg-subtle);color:var(--text-2)}
+.ok{background:var(--teal-100);color:var(--teal)}.bad{background:var(--red-100);color:var(--coral)}.warn{background:var(--amber-100);color:var(--amber)}
+.ev{width:100%;border-collapse:collapse;font-size:14px}
+.ev th,.ev td{text-align:left;padding:9px 8px;border-top:1px solid var(--border-soft);vertical-align:top}
+.ev th{font-weight:500;color:var(--text-3);font-size:12px;text-transform:uppercase;letter-spacing:.05em;border-top:0}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+code,pre{font-family:var(--mono);font-size:13px}
+code{background:var(--bg-subtle);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:#1c1c1b;color:#efeeec;padding:18px;border-radius:var(--radius-lg);overflow-x:auto;line-height:1.55;margin:16px 0}
+pre code{background:none;padding:0;color:inherit}
+.c{color:#9a9792}
+details{background:#fff;border:1px solid var(--border-soft);border-radius:var(--radius-lg);margin:12px 0}
+summary{cursor:pointer;padding:16px 20px;font-weight:600;list-style-position:inside}
+details>div{padding:0 20px 20px}
+details ul{padding-left:20px;margin:6px 0 14px}details li{margin:4px 0}
+.btn{font:600 15px/1 var(--font);border:0;border-radius:10px;padding:12px 22px;cursor:pointer;background:var(--accent);color:#fff}
+.btn:hover{background:#0f0f0f}
+.btn2{background:transparent;color:var(--text);box-shadow:0 0 0 1px rgba(15,15,15,.22)}
+.btn2:hover{background:var(--bg-subtle)}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin-bottom:18px}
+@media(max-width:640px){.controls{grid-template-columns:1fr}}
+.controls label{font-size:14px;color:var(--text-2);display:block}
+.controls input[type=range]{width:100%;accent-color:#3a3836}
+.controls .row{display:flex;align-items:center;gap:8px;font-size:14px}
+output{font-family:var(--mono);font-size:13px;color:var(--text)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--bg);border-radius:var(--radius);padding:12px}
+.stat b{display:block;font-size:24px;font-weight:500;font-family:var(--mono)}
+.stat span{font-size:12px;color:var(--text-3)}
+.log{background:#1c1c1b;color:#e3e1de;font:12px/1.6 var(--mono);border-radius:var(--radius);padding:12px;max-height:260px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+@media(max-width:640px){.compare{grid-template-columns:1fr}}
+footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--border);font-size:13px;color:var(--text-3)}
+.muted{color:var(--text-3);font-size:14px}
+</style>
+</head>
+<body>
+<div class="banner" role="note">Independent engineering work sample · not affiliated with ProcIndex</div>
+<main class="wrap">
+<p class="kicker">Careers page check · retry-safe ERP posting</p>
+<h1>One of the two “Apply” buttons on the ProcIndex careers page leads to a removed posting</h1>
+<p class="lead">Plus a working demo of the part of the Software Engineer role I find most interesting: posting invoices to a flaky ERP with retries that never create a duplicate bill.</p>
+<p class="byline">Kanishk Thakar · 10 December 2026 · for Software Engineer (Remote, India)</p>
+
+<h2>The observation</h2>
+<p>The careers page says “Two open roles” and gives each one an “Apply on Work at a Startup” button. The engineering button works. The Founding Sales Development Representative button goes to a YC job URL that now returns <b>404 Page not found</b>, and YC’s own ProcIndex jobs list shows one role, not two. A candidate who picks the sales role reaches a dead end on the step that matters.</p>
+
+<div class="card">
+<h3 style="margin-top:0">Evidence you can check</h3>
+<div class="tbl"><table class="ev">
+<tr><th>What</th><th>URL</th><th>Observed (10 Dec 2026, UTC)</th></tr>
+<tr><td>Careers page</td><td><a href="https://procindex.com/careers">procindex.com/careers</a></td><td><span class="tag ok">200</span> “Two open roles”, two apply buttons</td></tr>
+<tr><td>Engineering apply link</td><td><a href="https://www.ycombinator.com/companies/procindex/jobs/n9LdkKd-software-engineer-2">…/jobs/n9LdkKd-software-engineer-2</a></td><td><span class="tag ok">200</span> 17:38:25</td></tr>
+<tr><td>Sales apply link</td><td><code>https://www.ycombinator.com/companies/procindex/jobs/Yc1rWKz-founding-sales-development-representative</code></td><td><span class="tag bad">404</span> “Page not found”, seen at two separate checks (latest 17:38:11)</td></tr>
+<tr><td>YC company jobs list</td><td><a href="https://www.ycombinator.com/companies/procindex/jobs">…/companies/procindex/jobs</a></td><td><span class="tag warn">1 role</span> Software engineer only</td></tr>
+</table></div>
+<p style="margin-top:14px"><b>Expected:</b> each apply button opens a live posting, or the card is removed or marked closed. <b>Observed:</b> 1 of 2 apply links is dead. <b>Impact:</b> sales candidates bounce with no fallback, and the page count (“Two open roles”) disagrees with the system of record. I don’t know whether the role was filled or moved; either way the page should follow the source.</p>
+</div>
+
+<h2>The fix</h2>
+<p>The careers page is a copy of data that lives in Work at a Startup, so it drifts the same way an ERP mirror drifts. A small build step that checks each apply URL keeps the copy honest. This sketch assumes the roles live in a data array in the Astro project; I haven’t seen the source.</p>
+<pre><code><span class="c">// scripts/check-apply-links.mjs  (run in CI before `astro build`)</span>
+import { roles } from '../src/data/careers.js';
+
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+const dead = [];
+for (const role of roles) {
+  <span class="c">// YC rate-limits; one request every 5 s is plenty for two roles</span>
+  const res = await fetch(role.applyUrl, { redirect: 'follow' });
+  if (res.status === 404 || res.status === 410) dead.push(`${role.title}: ${res.status}`);
+  else if (!res.ok) console.warn(`unverified (${res.status}): ${role.title}`); <span class="c">// 429 should not fail the build</span>
+  await sleep(5000);
+}
+if (dead.length) {
+  console.error('Closed postings still on /careers:\n' + dead.join('\n'));
+  process.exit(1);
+}
+
+<span class="c">// src/pages/careers.astro: derive the count instead of hard-coding "Two"</span>
+const open = roles.filter((r) =&gt; !r.closed);
+<span class="c">// &lt;p&gt;{open.length === 1 ? 'One open role' : `${open.length} open roles`}&lt;/p&gt;</span></code></pre>
+<p class="muted">A 429 is treated as “unverified” rather than “closed”, so YC rate limiting can’t remove a live role from the page.</p>
+
+<h2>Full audit</h2>
+<p>Everything below was passive: normal page loads, robots.txt, sitemap.xml and security.txt only, at most four requests at a time. The site is in very good shape, so most rows are passes.</p>
+
+<details>
+<summary>Routing and SEO: 93 of 93 sitemap URLs</summary>
+<div>
+<ul>
+<li><b>Status:</b> 93/93 return 200 with no redirects. <code>http://</code> and <code>www.</code> both 308 to <code>https://procindex.com/</code>.</li>
+<li><b>Canonical:</b> 93/93 present and equal to the sitemap URL. <code>og:url</code> matches on every page that has one.</li>
+<li><b>Titles and descriptions:</b> 0 duplicate titles, 0 duplicate descriptions, 93/93 descriptions between 50 and 160 characters. 1 title is over 60 characters (<code>/about</code>, 62).</li>
+<li><b>h1:</b> exactly one on 93/93 pages. Heading level skipped on 1 page (<code>/tools/rfq-template-generator</code>).</li>
+<li><b>Open Graph:</b> og:title, og:image and og:url present on 92/93. All 92 og:images return 200 as PNG. Missing on <code>/soc2-report</code>.</li>
+<li><b>Robots meta:</b> <code>/soc2-report</code> is <code>noindex,nofollow</code> but is listed in sitemap.xml. Either drop it from the sitemap or allow indexing. <code>/book-demo</code> has an empty robots meta.</li>
+<li><b>JSON-LD:</b> 90/93 pages have it; every block parses (96 blocks in total). <code>/soc2-report</code>, <code>/privacy</code> and <code>/terms</code> have none, which is normal.</li>
+<li><b>hreflang:</b> none on 93/93. The site is English-only, so none is needed.</li>
+<li><b>robots.txt:</b> allows everything and points to the sitemap. <b>404:</b> a made-up path returns a real 404 with a <code>noindex</code> “Page not found” page.</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>Links: 100 unique links on 9 key pages</summary>
+<div>
+<p>Pages: home, careers, tools, three-way match checker, AP ROI calculator, bank reconciliation, book demo, contact, blog.</p>
+<ul>
+<li>96 of 100 return 200.</li>
+<li><b>Broken:</b> 1, the sales apply link above (YC, 404).</li>
+<li><b>Bot-blocked, not broken:</b> Crunchbase (403, in the footer of all 9 pages) and G2 (403, contact page). Both refuse scripted requests and open fine in a browser.</li>
+<li>1 rate-limited (429) during the sweep, the engineering YC link, which returned 200 when checked again slowly.</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>Accessibility basics</summary>
+<div>
+<ul>
+<li><code>lang="en"</code> on 93/93 pages. 0 images without <code>alt</code> across the sitemap.</li>
+<li>124 of 124 form fields on the 9 key pages have a label (explicit <code>for=</code> or a wrapping <code>&lt;label&gt;</code>).</li>
+<li>Contrast spot checks against the <code>#f6f5f4</code> background: body text <code>#0f0f0f</code> 17.6:1, secondary <code>#4b4b4b</code> 8.0:1, tertiary <code>#6b6b6b</code> 4.9:1 (passes AA). White on the coral primary button <code>#e8604f</code> is 3.4:1, which passes only for large text; at 15&nbsp;px it is below AA 4.5:1. Darkening to about <code>#c9412f</code> reaches 4.6:1.</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>Performance basics</summary>
+<div>
+<ul>
+<li>HTML weight on the 9 key pages: 17.7 kB (careers) to 53.1 kB (home). 2 to 4 scripts and 2 to 4 stylesheets per page.</li>
+<li><code>/script.js</code> is included twice on 78 of 93 sitemap pages: once with <code>defer</code> and once without. The script already guards itself (<code>window.__procindexUi</code>), so nothing runs twice, but the copy without <code>defer</code> is parser-blocking. Removing it from the page templates that add it is a one-line change.</li>
+<li>Google Fonts CSS is render-blocking, with <code>display=swap</code> and preconnects in place.</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>Passive security hygiene</summary>
+<div>
+<ul>
+<li>HTTPS enforced (308 from http) and HSTS <code>max-age=63072000</code> on 93/93 pages.</li>
+<li>No Content-Security-Policy, X-Frame-Options / frame-ancestors, Referrer-Policy or Permissions-Policy header on 93/93 pages. On Vercel these can be added in <code>vercel.json</code> <code>headers</code>; a report-only CSP first would avoid breaking analytics.</li>
+<li>No <code>/.well-known/security.txt</code> (404). The site has a <code>/security</code> page, so a security.txt pointing to it would help researchers find the right contact.</li>
+<li>No source maps referenced by the HTML on the pages checked.</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>Functional test: three-way match checker, 14 cases</summary>
+<div>
+<p>I ran the checker’s matching logic (the published client module) headlessly against 14 cases a user could type in. 14 of 14 gave the answer an AP clerk would expect:</p>
+<ul>
+<li>Exact match → approve. Billed 10, received 8 → short-pay $10.00. Price $5.50 against a $5.00 PO → short-pay $5.00, or approve with a 10% price tolerance.</li>
+<li><code>EACH</code> / <code>ea</code> / <code>Ea.</code> normalised to one unit. <code>CS</code> on the PO against <code>EA</code> on the invoice → hold for a unit conversion.</li>
+<li>Earlier invoices are subtracted. 4-way mode bills against accepted units. An item not on the PO is held. Duplicate invoice lines are added together and flagged. Negative quantities are refused with a credit-memo hint.</li>
+</ul>
+<p>Two small behaviours to consider (not bugs): <code>ABC-100</code> on the PO and <code>ABC 100</code> on the invoice are treated as different items and the invoice is held, and a quantity typed as <code>5.</code> is rejected as “not a number”.</p>
+</div>
+</details>
+
+<h2>Working demo: post invoices to a flaky ERP without duplicates</h2>
+<p>The role mentions ERP integrations and agent workflows with guardrails, retries, logging and fallbacks. The failure that hurts most in AP is a timeout where the ERP <i>did</i> save the bill but the response never came back. A naive retry posts it again, and that becomes a duplicate payment. This simulation runs 40 invoices through extraction, validation and posting. Change the failure rates and compare the two runs.</p>
+
+<div class="card" id="demo">
+<div class="controls">
+<label>Extraction returns malformed fields: <output id="oBad">15%</output><input id="bad" type="range" min="0" max="60" value="15"></label>
+<label>ERP call fails (429 / 5xx): <output id="oFail">20%</output><input id="fail" type="range" min="0" max="70" value="20"></label>
+<label>Timeout after the ERP already saved: <output id="oGhost">10%</output><input id="ghost" type="range" min="0" max="50" value="10"></label>
+<label>Max attempts per invoice: <output id="oMax">4</output><input id="max" type="range" min="1" max="8" value="4"></label>
+<label>Random seed <input id="seed" type="number" value="7" min="1" max="9999" style="width:100px;font:14px var(--mono);padding:6px 8px;border:1px solid var(--border);border-radius:6px;margin-left:6px"></label>
+<div class="row"><button class="btn" id="run" type="button">Run both strategies</button></div>
+</div>
+<div class="compare">
+<div><h3 style="margin-top:0">Naive retry</h3><div class="stats" id="sA" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div></div>
+<div><h3 style="margin-top:0">Idempotency key + lookup before retry</h3><div class="stats" id="sB" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div></div>
+</div>
+<h3>Audit log (idempotent run)</h3>
+<div class="log" id="log" aria-live="polite"></div>
+</div>
+<p class="muted">How it works: each invoice gets a key from vendor ID + invoice number + amount. Malformed extractions are retried once, then routed to human review instead of posted. Before re-posting after a timeout, the safe worker asks the ERP whether that key already exists. Backoff is exponential with jitter (simulated time, so it runs instantly). Both runs use the same random draws for each invoice, so the only difference is the strategy.</p>
+
+<h2>Why I fit</h2>
+<p>Most of my recent work has been backend pipelines where a model’s output can’t be trusted on its own. At Taiuo Tech I built skin-analysis workflows across FastAPI, Next.js and Expo with photo-quality gates and structured response validation before anything reached the user. In NyayaLens I routed conflicting OCR readings to human review instead of guessing, and in Human Graph I added action-bound approvals, cancellation and receipts to voice agents. My NMIMS timetable generator reads messy spreadsheets with an LLM-assisted plan and checks every result with an independent validator. That guardrail-then-verify habit is what invoice matching and ERP posting need. I work in TypeScript and Python with PostgreSQL, and I can overlap US hours from Mumbai.</p>
+
+<footer>Independent work sample prepared by Kanishk Thakar. ProcIndex did not commission or review it. Contact: <a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a></footer>
+</main>
+<script>
+(function(){
+  function rng(seed){var s=Math.imul((seed>>>0)^0x9e3779b9,0x85ebca6b);s^=s>>>13;s=Math.imul(s,0xc2b2ae35);s^=s>>>16;s=(s>>>0)||1;var f=function(){s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296;};for(var k=0;k<8;k++)f();return f;}
+  var $=function(id){return document.getElementById(id);};
+  var vendors=['Apex Rebar','Delta Electric','Keystone Supply','Midwest Steel','Northside Lumber','Pacific Fasteners'];
+  function makeInvoices(r){var a=[];for(var i=0;i<40;i++){var v=vendors[Math.floor(r()*vendors.length)];a.push({vendor:v,vid:'V'+(100+vendors.indexOf(v)),num:'INV-'+(5000+i),cents:Math.round((200+r()*9800)*100)});}return a;}
+  function money(c){return '$'+(c/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function simulate(cfg,idem){
+    var r=rng(cfg.seed),inv=makeInvoices(r),erp={},posted=[],log=[],t=0,st={posted:0,dupes:0,review:0,dlq:0,calls:0};
+    inv.forEach(function(x,i){
+      var r=rng(cfg.seed*7919+i+1);
+      var key=x.vid+':'+x.num+':'+x.cents;
+      // extraction with one retry, then human review
+      var ok=false;for(var e=1;e<=2;e++){var bad=r()<cfg.bad;if(!bad){ok=true;break;}log.push(x.num+' extract #'+e+': schema check failed (total missing / not numeric)'+(e===1?', retrying':''));}
+      if(!ok){st.review++;log.push(x.num+' -> HUMAN REVIEW (not posted)');return;}
+      var done=false;
+      for(var a=1;a<=cfg.max;a++){
+        var u1=r(),u2=r(),jit=r();
+        if(a>1){var wait=Math.round(Math.min(30000,500*Math.pow(2,a-2))*(0.5+jit));t+=wait;}
+        if(idem&&a>1&&erp[key]){log.push(x.num+' attempt '+a+': lookup key '+key+' found bill '+erp[key]+', marking posted');done=true;st.calls++;break;}
+        st.calls++;
+        if(u1<cfg.fail){log.push(x.num+' attempt '+a+': ERP '+(u2<.5?'429 rate limited':'503 unavailable')+(a<cfg.max?', backing off':''));continue;}
+        var id='BILL-'+(10000+posted.length);
+        erp[key]=erp[key]||id;posted.push(id);
+        if(u2<cfg.ghost){log.push(x.num+' attempt '+a+': timeout after ERP saved '+id+' (client did not see it)');continue;}
+        log.push(x.num+' attempt '+a+': posted '+id+' '+money(x.cents)+(idem?' key='+key:''));done=true;break;
+      }
+      if(done)st.posted++;else{st.dlq++;log.push(x.num+' -> DEAD LETTER after '+cfg.max+' attempts'+(erp[key]?' (ERP has '+erp[key]+'; reconcile before re-run)':''));}
+    });
+    st.dupes=posted.length-Object.keys(erp).length;
+    return {st:st,log:log};
+  }
+  function tiles(el,s){el.innerHTML='';[['Invoices posted',s.posted],['Duplicate bills in ERP',s.dupes],['Human review',s.review],['Dead letter',s.dlq]].forEach(function(p){var d=document.createElement('div');d.className='stat';var b=document.createElement('b');b.textContent=p[1];if(p[0].indexOf('Duplicate')===0)b.style.color=p[1]?'#c9412f':'#2f7d5c';var sp=document.createElement('span');sp.textContent=p[0];d.appendChild(b);d.appendChild(sp);el.appendChild(d);});}
+  function cfg(){return{bad:+$('bad').value/100,fail:+$('fail').value/100,ghost:+$('ghost').value/100,max:+$('max').value,seed:Math.max(1,Math.min(9999,parseInt($('seed').value,10)||1))};}
+  function run(){var c=cfg(),A=simulate(c,false),B=simulate(c,true);tiles($('sA'),A.st);tiles($('sB'),B.st);$('log').textContent=B.log.join('\n');}
+  [['bad','oBad','%'],['fail','oFail','%'],['ghost','oGhost','%'],['max','oMax','']].forEach(function(p){$(p[0]).addEventListener('input',function(){$(p[1]).textContent=this.value+p[2];run();});});
+  $('seed').addEventListener('change',run);$('run').addEventListener('click',run);run();
+})();
+</script>
+</body>
+</html>
