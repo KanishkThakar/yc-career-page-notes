@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>StarTree docs: the Kafka JSON recipe points to a deleted docker-compose.yml | Kanishk Thakar</title>
+<meta name="description" content="Independent work sample by Kanishk Thakar for StarTree's Software Engineer, Data (India, Remote) role: the Ingest JSON files from Kafka recipe tells readers to run a docker-compose.yml that was deleted from pinot-recipes in March 2024, and 19 upstream links in the docs return 404. Includes a full passive audit and a Pinot realtime segment flush-threshold planner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Fira+Code:wght@400;500&amp;display=swap">
+<style>
+:root{--primary:#145c84;--dark:#002654;--cyan:#21c6dc;--cyan-soft:#e4f8fb;--bg:#ffffff;--soft:#f4f8fb;--line:#dbe5ee;--fg:#0b1b2e;--fg2:#3d4f63;--fg3:#647689;--red:#b42318;--red-soft:#fdeceb;--amber:#8a5300;--amber-soft:#fff4dc;--green:#0f7b4a;--green-soft:#e4f5ec;--r:10px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:62rem;margin:auto;padding-inline:clamp(1rem,4vw,2.25rem)}
+.notice{background:var(--dark);color:#fff;font-size:.82rem;position:sticky;top:0;z-index:5}
+.notice .wrap{display:flex;flex-wrap:wrap;gap:.25rem 1rem;justify-content:space-between;padding-block:.55rem}
+.notice span{color:#b9cde0}
+.hero{background:linear-gradient(135deg,var(--dark) 0%,var(--primary) 100%);color:#fff;padding-block:3rem 3.3rem}
+.byline{font-size:.88rem;color:#cfe0ee;margin:0}
+.chip{display:inline-block;background:rgba(33,198,220,.16);color:var(--cyan);font-size:.76rem;font-weight:600;padding:.2rem .7rem;border-radius:6px;margin-top:1rem}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif}
+h1{font-size:clamp(1.85rem,5vw,3rem);line-height:1.12;letter-spacing:-.02em;font-weight:700;margin:.8rem 0 1rem;max-width:24ch;text-wrap:balance}
+h1 em{font-style:normal;color:var(--cyan)}
+.lede{font-size:1.08rem;max-width:62ch;color:#e6f0f8;margin:0}
+main{padding-block:2.5rem 3rem}
+h2{font-size:clamp(1.35rem,3vw,1.75rem);font-weight:600;margin:3rem 0 .7rem;color:var(--dark)}
+h3{font-size:1.04rem;font-weight:600;margin:1.5rem 0 .4rem;color:var(--dark)}
+p{max-width:70ch;color:var(--fg2)}
+a{color:var(--primary);text-underline-offset:3px;overflow-wrap:anywhere}
+a:hover{color:var(--dark)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr));gap:.9rem;margin:1.6rem 0}
+.stat{background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem}
+.stat .n{font-family:Poppins,Inter,sans-serif;font-size:1.7rem;font-weight:600;color:var(--dark);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat .l{font-size:.85rem;color:var(--fg3)}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--r);margin:1rem 0}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:36rem}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--fg3);background:var(--soft);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+pre{background:#0b1b2e;color:#e3eef7;border-radius:var(--r);padding:1rem;overflow:auto;font:13px/1.55 "Fira Code",ui-monospace,Menlo,monospace}
+code{font-family:"Fira Code",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;overflow-wrap:anywhere}
+p code,li code,td code{background:var(--soft);padding:.05rem .3rem;border-radius:4px}
+.pill{display:inline-block;font-size:.72rem;font-weight:600;padding:.1rem .5rem;border-radius:6px;white-space:nowrap}
+.bad{background:var(--red-soft);color:var(--red)}.ok{background:var(--green-soft);color:var(--green)}.warn{background:var(--amber-soft);color:var(--amber)}.info{background:var(--cyan-soft);color:#0a6170}
+ul{padding-left:1.2rem;color:var(--fg2)}li{margin:.3rem 0}
+details{border:1px solid var(--line);border-radius:var(--r);margin:1rem 0}
+summary{cursor:pointer;padding:1rem 1.2rem;font-weight:600;color:var(--dark);font-family:Poppins,Inter,sans-serif}
+details>.inner{padding:0 1.2rem 1.2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.4rem 1rem}
+label{display:block;font-size:.82rem;font-weight:600;color:var(--fg2);margin:.5rem 0 .25rem}
+input{width:100%;border:1px solid var(--line);border-radius:8px;padding:.55rem .65rem;font:14px/1.4 "Fira Code",ui-monospace,monospace;color:var(--fg);background:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 .5rem}
+button{font:600 .86rem/1 Inter,sans-serif;border-radius:8px;padding:.65rem 1rem;cursor:pointer;border:1px solid var(--primary);background:#fff;color:var(--primary)}
+button:hover{background:var(--soft)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.panel{border:1px solid var(--line);border-radius:var(--r);padding:1.1rem 1.2rem;background:var(--soft)}
+.res{list-style:none;padding:0;margin:.8rem 0}
+.res li{display:flex;gap:.6rem;align-items:flex-start;border-bottom:1px solid var(--line);padding:.5rem 0}
+.res li .pill{flex:none;margin-top:.2rem}
+.muted{color:var(--fg3);font-size:.88rem}
+footer{border-top:1px solid var(--line);padding-block:1.5rem 2.5rem;color:var(--fg3);font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="notice"><div class="wrap"><b>Independent engineering work sample · not affiliated with StarTree</b><span>Passive checks only · checked 11 Dec 2026 (IST)</span></div></div>
+
+<header class="hero"><div class="wrap">
+<p class="byline">Kanishk Thakar · 11 December 2026 · for Software Engineer, Data (India, Remote)</p>
+<span class="chip">docs.startree.ai recipes · upstream links · Pinot flush planner</span>
+<h1>The "Ingest JSON files from Kafka" recipe starts with a <em>docker-compose.yml that no longer exists</em></h1>
+<p class="lede">The recipe says to <code style="background:rgba(255,255,255,.12);color:#fff">cd pinot-recipes/recipes/ingest-json-files-kafka</code> and run <code style="background:rgba(255,255,255,.12);color:#fff">docker-compose up</code>. That file was removed from the repo in March 2024. The recipe now runs with <code style="background:rgba(255,255,255,.12);color:#fff">make</code> and shared compose files, and the container names changed, so every later command on the page points at a container that doesn't exist. I found it while checking all 55,237 links in the docs.</p>
+</div></header>
+
+<main class="wrap">
+
+<div class="stats">
+ <div class="stat"><div class="n">723 / 723</div><div class="l">docs sitemap pages fetched; every one returns 200</div></div>
+ <div class="stat"><div class="n">0</div><div class="l">broken internal links among 35,761 docs-to-docs anchors</div></div>
+ <div class="stat"><div class="n">19</div><div class="l">upstream links that return 404 or 410, used on 18 docs pages</div></div>
+ <div class="stat"><div class="n">3</div><div class="l">recipes that link to a file missing from <code>pinot-recipes</code></div></div>
+</div>
+
+<h2>The observation</h2>
+<p>From the <a href="https://docs.startree.ai/recipes/ingest-json-files-kafka">recipe page</a> to the <a href="https://github.com/startreedata/pinot-recipes/tree/main/recipes/ingest-json-files-kafka">recipe folder</a> on GitHub:</p>
+<div class="tbl"><table>
+<thead><tr><th>Step</th><th>What the docs say</th><th>What the repo has today</th></tr></thead>
+<tbody>
+<tr><td>Start the cluster</td><td><code>docker-compose up</code>, linking to <code>recipes/ingest-json-files-kafka/docker-compose.yml</code></td><td><span class="pill bad">404</span> The file was removed in <code>380d0da</code> ("fixed recipe (#21)", 2024-03-08). The folder now has <code>Makefile</code>, <code>README.md</code>, <code>config/</code> and <code>data/</code>, and the Makefile runs <code>docker compose -f ../pinot-compose.yml -f ../kafka-compose.yml up -d</code></td></tr>
+<tr><td>Create the table</td><td><code>docker exec -it pinot-controller-json …</code></td><td><span class="pill warn">renamed</span> The shared compose names the container <code>pinot-controller</code></td></tr>
+<tr><td>Produce events</td><td><code>docker exec -i kafka-json kafka-console-producer.sh --bootstrap-server kafka-json:9092 …</code></td><td><span class="pill warn">renamed</span> <code>kafka-compose.yml</code> names the container <code>kafka</code></td></tr>
+</tbody></table></div>
+<p>Two other recipes have the same kind of gap. <a href="https://docs.startree.ai/recipes/real-time-offline-job">Managed offline flow</a> links to a <code>managed-offline-flow/docker-compose.yml</code> that was removed in <code>e96693d</code> ("removing compose file", 2024-04-02). <a href="https://docs.startree.ai/recipes/lookup-joins">Lookup joins</a> links to <code>data/orders.json</code>, but that folder now holds only <code>customers.csv</code>.</p>
+
+<h3>Evidence</h3>
+<ul>
+<li><strong>Checked:</strong> 10–11 Dec 2026. I crawled all 723 URLs in <a href="https://docs.startree.ai/sitemap.xml">docs.startree.ai/sitemap.xml</a>: 55,237 anchors, 1,330 unique targets, each requested at least once. Every 404 was requested a second time about 30 minutes later, with the same result. Folder contents and commit history come from the public GitHub API.</li>
+<li><strong>Expected:</strong> a reader can copy the recipe's commands in order and reach the query step.</li>
+<li><strong>Observed:</strong> the first command fails because there is no compose file in that folder. The next two commands name containers that the current setup doesn't create. The recipe README in the repo was updated in the same commit; the docs page wasn't.</li>
+<li><strong>Not tested:</strong> I didn't run Docker against your images. Everything above comes from the files and commits themselves.</li>
+</ul>
+<h3>The other 404s are mostly a moved Apache Pinot docs site</h3>
+<div class="tbl"><table>
+<thead><tr><th>Dead target</th><th class="n">URLs</th><th>Current location (checked 200)</th></tr></thead>
+<tbody>
+<tr><td><code>docs.pinot.apache.org/configuration-reference/{schema,table,cluster,job-specification}</code></td><td class="n">4</td><td><code>/reference/configuration-reference/…</code></td></tr>
+<tr><td><code>…/configuration-reference/functions/{jsonPathString,jsonpatharray,jsonpathlong}</code></td><td class="n">3</td><td><code>/functions/json/…</code></td></tr>
+<tr><td><code>…/configuration-reference/functions/percentiletdigest</code></td><td class="n">1</td><td><code>/functions/aggregation/percentiletdigest</code></td></tr>
+<tr><td><code>…/getting-started/advanced-pinot-setup</code></td><td class="n">1</td><td><code>/operate-pinot/deployment/advanced-pinot-setup</code></td></tr>
+<tr><td><code>…/running-pinot-locally</code> (2 paths), <code>…/supported-transformations</code>, <code>/v/release-0.11.0/…/pinot-input-formats</code></td><td class="n">4</td><td><code>/start-here/install/local</code>, <code>/functions/transformations</code>, <code>/build-with-pinot/ingestion/formats-filesystems/pinot-input-formats</code></td></tr>
+<tr><td><code>pinot-recipes</code> files (2 compose files, <code>orders.json</code>, a folder URL missing <code>/tree/main/recipes/</code>)</td><td class="n">4</td><td>see the table above</td></tr>
+<tr><td><code>downloads.apache.org/…/apache-pinot-0.9.3-bin.tar.gz</code></td><td class="n">1</td><td><code>archive.apache.org/dist/pinot/apache-pinot-0.9.3/…</code></td></tr>
+<tr><td><code>github.com/pinot-contrib/pinot-docs/…/cluster.md</code></td><td class="n">1</td><td><code>/reference/configuration-reference/cluster</code></td></tr>
+</tbody></table></div>
+<p class="muted">Not counted as broken: one link to a private <code>startree-pinot</code> pull request (a 404 is expected for the public), placeholder hosts such as <code>dp.your-environment.startree.cloud</code>, and <code>localhost:9000</code> links, which are the Pinot controller in tutorials. One finding does count: 12 ThirdEye template pages link to <code>http://localhost:3000/docs/startree-enterprise-edition/…</code>, which looks like a leftover link from a local docs preview.</p>
+
+<h2>The fix</h2>
+<p>Update the recipe so it matches the repo (the same edit applies to the offline-flow recipe):</p>
+<pre><code>git clone https://github.com/startreedata/pinot-recipes
+cd pinot-recipes/recipes/ingest-json-files-kafka
+make infra        # docker compose -f ../pinot-compose.yml -f ../kafka-compose.yml up -d
+
+docker exec -it pinot-controller bin/pinot-admin.sh AddTable \
+  -tableConfigFile /config/table.json -schemaFile /config/schema.json -exec
+
+docker exec -i kafka kafka-console-producer.sh \
+  --bootstrap-server kafka:9092 --topic events &lt; data/import1.jsonl</code></pre>
+<p class="muted">Before publishing, check the <code>/config</code> mount and the bootstrap address against <code>../pinot-compose.yml</code> and <code>../kafka-compose.yml</code>. I read the container names from those files, not from a running cluster.</p>
+<p>Then add a CI link check so the docs and the recipes repo can't drift apart again. It goes through the docs sitemap, checks every external target once and fails on 404/410:</p>
+<pre><code>import re, sys, html, urllib.request, urllib.error, urllib.parse
+from concurrent.futures import ThreadPoolExecutor
+SITEMAP = "https://docs.startree.ai/sitemap.xml"
+SKIP = re.compile(r"localhost|127\.0\.0\.1|your[-_]env|my-env|example\.com|\{|%7B")
+def get(u):
+    return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "docs-link-ci"}), timeout=30).read().decode("utf-8", "replace")
+def status(u):
+    for method in ("HEAD", "GET"):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(u, method=method, headers={"User-Agent": "docs-link-ci"}), timeout=30).status
+        except urllib.error.HTTPError as e:
+            if method == "GET" or e.code not in (403, 405): return e.code
+        except Exception: return 0
+pages = re.findall(r"&lt;loc&gt;([^&lt;]+)&lt;/loc&gt;", get(SITEMAP))[: int(sys.argv[1]) if len(sys.argv) &gt; 1 else None]
+links = {}
+with ThreadPoolExecutor(4) as ex:
+    for page, body in zip(pages, ex.map(get, pages)):
+        for href in re.findall(r'&lt;a\b[^&gt;]*?href="(https?://[^"#]+)', body):
+            href = html.unescape(href)
+            if urllib.parse.urlparse(href).netloc != "docs.startree.ai" and not SKIP.search(href):
+                links.setdefault(href, set()).add(page)
+with ThreadPoolExecutor(4) as ex:
+    dead = [(u, s) for u, s in zip(links, ex.map(status, links)) if s in (404, 410)]
+for u, s in dead:
+    print(s, u, "&lt;-", ", ".join(sorted(links[u])))
+print(f"{len(dead)} dead external links across {len(pages)} pages")
+sys.exit(1 if dead else 0)</code></pre>
+
+<details>
+<summary>Full audit (passive, with denominators)</summary>
+<div class="inner">
+<h3>docs.startree.ai: routing and SEO, 723 of 723 sitemap URLs</h3>
+<div class="tbl"><table><thead><tr><th>Check</th><th class="n">Result</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Status</td><td class="n">723 × 200</td><td>No redirects</td></tr>
+<tr><td>Self-referencing canonical</td><td class="n">723 / 723</td><td></td></tr>
+<tr><td>Missing meta description</td><td class="n">382</td><td>Mostly generated API-reference pages</td></tr>
+<tr><td>Duplicate titles</td><td class="n">35 pages</td><td>Pairs of API pages, e.g. two "Upload a segment"</td></tr>
+<tr><td>JSON-LD</td><td class="n">723 pages, 0 invalid</td><td>2 blocks per page</td></tr>
+<tr><td>og:image</td><td class="n">723 / 723</td><td></td></tr>
+<tr><td>robots.txt</td><td class="n">OK</td><td>Blocks only <code>/_next/</code> and <code>/cdn-cgi/</code>; sitemap declared</td></tr>
+</tbody></table></div>
+<h3>docs.startree.ai: links, all 723 pages</h3>
+<ul>
+<li>55,237 anchors, 1,330 unique targets. Internal docs links: 35,761 anchors, <strong>0 broken</strong>.</li>
+<li>External: 1,209 targets return 200; 26 return 404 and 1 returns 410 (all listed above, minus placeholders); 9 return 403, which is bot blocking (Medium, ResearchGate, Slack); 20 don't resolve (localhost, placeholder hosts, and two academic sites that timed out). 62 links back to startree.ai weren't requested, to respect its crawl delay.</li>
+</ul>
+<h3>startree.ai (WordPress): routing and SEO, 82 of 565 sitemap URLs</h3>
+<p class="muted">robots.txt sets <code>Crawl-delay: 10</code>, so I sent one request every 10 seconds and stopped at 82 URLs: all 24 template URLs and 58 of the 220 other non-blog pages. I didn't fetch any of the 321 blog posts.</p>
+<div class="tbl"><table><thead><tr><th>Check</th><th class="n">Result</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Sitemap entries that redirect</td><td class="n">26 / 82</td><td>All 24 <code>/resources/template/*</code> URLs (Bricks builder templates published in <code>bricks_template-sitemap.xml</code>) 301 to the homepage. Also <code>/security-compliance/</code> → docs and <code>/demo/</code> → <code>/p/demo/</code></td></tr>
+<tr><td>Missing meta description</td><td class="n">23 / 58</td><td>e.g. <code>/products/</code></td></tr>
+<tr><td>No og:image</td><td class="n">54 / 58</td><td>Shared links show no preview image</td></tr>
+<tr><td>Duplicate titles</td><td class="n">1 pair</td><td>"Database for customer-facing analytics at scale"</td></tr>
+<tr><td>JSON-LD</td><td class="n">58 / 58 valid</td><td>Yoast schema graph</td></tr>
+<tr><td>Made-up path</td><td class="n">404</td><td>Returns a real 404</td></tr>
+</tbody></table></div>
+<p class="muted">Fix for the templates: in Yoast, turn off <em>Show Templates in search results</em>, or add <code>add_filter('wpseo_sitemap_exclude_post_type', fn($x,$pt)=&gt;$pt==='bricks_template'?true:$x, 10, 2);</code></p>
+<h3>Accessibility basics</h3>
+<ul>
+<li>startree.ai home, pricing, careers, contact: <code>lang="en-US"</code> 4/4; 87 images, 0 missing <code>alt</code>. The homepage has 2 <code>h1</code>; heading-level skips: 2, 2, 2, 1.</li>
+<li>docs.startree.ai home, the segment-threshold recipe, API introduction: <code>lang="en"</code> 3/3. The docs home has 12 of 16 images without <code>alt</code>. The API introduction has 2 <code>h1</code>. 1 search input on each page has no label.</li>
+</ul>
+<h3>Performance basics (from the HTML)</h3>
+<ul>
+<li>startree.ai: 89–146 KB of HTML, with 8–11 render-blocking stylesheets/scripts in <code>&lt;head&gt;</code> on each of the 4 pages checked (13–16 CSS/JS files referenced).</li>
+<li>docs.startree.ai: 393–497 KB of HTML (45–48 KB compressed), 1 render-blocking stylesheet.</li>
+</ul>
+<h3>Passive security hygiene</h3>
+<ul>
+<li>startree.ai: HTTP→HTTPS and www→apex both 301. The homepage response has <strong>no</strong> HSTS, CSP, X-Frame-Options, Referrer-Policy or Permissions-Policy header. <code>/.well-known/security.txt</code> is 404, but there is a <a href="https://startree.ai/responsible-disclosure/">responsible-disclosure page</a>. Contact emails are hidden by Cloudflare email obfuscation.</li>
+<li>docs.startree.ai (Mintlify on Vercel): HSTS <code>max-age=63072000</code>, a CSP with <code>frame-ancestors</code> limited to Mintlify, <code>X-Frame-Options: DENY</code>, <code>nosniff</code>.</li>
+<li>No <code>sourceMappingURL</code> on the startree.ai homepage.</li>
+</ul>
+<h3>Functional check: the recipe as a reader would follow it</h3>
+<p>I followed the Kafka JSON recipe step by step against the repo, without running containers. The result is the headline finding above. The <a href="https://docs.startree.ai/recipes/configuring-segment-threshold">segment-threshold recipe</a> agrees with itself (rows = 0 switches to size mode), and the demo below is built on it.</p>
+</div>
+</details>
+
+<h2>Demo: Pinot realtime segment flush planner</h2>
+<p>The role is about the distributed systems behind Pinot ingestion. A question that comes up early on any realtime table is when consuming segments get committed. This planner applies the three stream configs described in StarTree's <a href="https://docs.startree.ai/recipes/configuring-segment-threshold">segment threshold recipe</a>: <code>threshold.rows</code> (row mode; <code>segment.size</code> is ignored when it's &gt; 0), <code>threshold.segment.size</code> (size mode when rows = 0, with a 10,000-row minimum and a 100,000-row first segment), and <code>threshold.time</code>, which can close a segment before the other threshold is reached. It is a first-order model. Real size mode adjusts the row target from the sizes of earlier segments, and bytes per row is your estimate.</p>
+<div class="panel" id="planner">
+ <div class="btns">
+  <button type="button" data-preset='{"eps":120000,"parts":16,"bpr":60,"rows":0,"timeH":6,"sizeMB":200}'>High-volume clickstream</button>
+  <button type="button" data-preset='{"eps":2000,"parts":8,"bpr":120,"rows":0,"timeH":6,"sizeMB":200}'>Low-volume table</button>
+  <button type="button" data-preset='{"eps":50000,"parts":12,"bpr":80,"rows":1000000,"timeH":6,"sizeMB":200}'>Rows set, size ignored</button>
+  <button type="button" data-preset='{"eps":5000,"parts":4,"bpr":600,"rows":0,"timeH":1,"sizeMB":5}'>Recipe's 5M example</button>
+ </div>
+ <div class="grid">
+  <div><label for="eps">Events / sec (whole topic)</label><input id="eps" type="number" min="1" value="120000"></div>
+  <div><label for="parts">Stream partitions</label><input id="parts" type="number" min="1" value="16"></div>
+  <div><label for="bpr">Bytes per row in a segment (estimate)</label><input id="bpr" type="number" min="1" value="60"></div>
+  <div><label for="rows">threshold.rows (0 = size mode)</label><input id="rows" type="number" min="0" value="0"></div>
+  <div><label for="sizeMB">threshold.segment.size (MB)</label><input id="sizeMB" type="number" min="0" value="200"></div>
+  <div><label for="timeH">threshold.time (hours)</label><input id="timeH" type="number" min="0.01" step="0.25" value="6"></div>
+  <div><label for="lo">Your segment size band: low (MB)</label><input id="lo" type="number" min="0" value="100"></div>
+  <div><label for="hi">Your segment size band: high (MB)</label><input id="hi" type="number" min="1" value="500"></div>
+ </div>
+ <div class="stats" id="kpis" aria-live="polite"></div>
+ <ul class="res" id="notes"></ul>
+ <p class="muted">Generated <code>streamConfigs</code> fragment:</p>
+ <pre id="cfg"></pre>
+</div>
+
+<h2>Why I fit this role</h2>
+<p>I like systems where a number has to be right at the boundary: when a segment commits, when a stream gets interrupted, when a solver's output passes an independent check. In my on-device speech-to-speech project I stream 24 kHz PCM audio over WebSockets, with interruption handling and session memory, so I think about producer rate against consumer buffers every day. My NMIMS exam-timetable generator uses OR-Tools CP-SAT with a separate validator that re-checks every constraint instead of trusting the solver. At Taiuo Tech I built FastAPI services for US clients, with structured validation on every response. Java isn't my main language yet (I write Python and TypeScript), but the post says it's a plus, not a requirement, and I'm comfortable using AI tools in my daily engineering work. I'm in Mumbai, can start immediately and can overlap with US hours.</p>
+
+</main>
+<footer><div class="wrap">Independent work sample prepared by Kanishk Thakar. StarTree did not commission or review it. All checks were passive GET/HEAD requests on public URLs. startree.ai got one request at a time with a 10-second delay, as its robots.txt asks; docs.startree.ai got at most 4 at a time. No forms, accounts or products were used. Contact: kanishkthakar@gmail.com</div></footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const fmt=n=>n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e4?Math.round(n/1e3)+'k':Math.round(n).toLocaleString('en-US');
+const dur=s=>s<120?s.toFixed(0)+' s':s<7200?(s/60).toFixed(1)+' min':(s/3600).toFixed(2)+' h';
+const mb=b=>b>=1e9?(b/1e9).toFixed(2)+' GB':(b/1e6).toFixed(1)+' MB';
+function plan(i){
+  const r=i.eps/i.parts, T=i.timeH*3600, W=[];
+  let target,why,first=null;
+  if(i.rows>0){
+    target=i.rows; why='rows';
+    if(i.sizeMB>0) W.push(['warn','<code>segment.size</code> is set but <code>threshold.rows</code> &gt; 0, so it is ignored.']);
+  }else{
+    target=i.sizeMB*1e6/i.bpr; why='size';
+    if(target<10000){W.push(['warn',`A ${i.sizeMB} MB target at ${i.bpr} B/row is ${fmt(target)} rows, below the 10,000-row minimum. Segments will hold at least 10,000 rows.`]);target=10000}
+    first=100000;
+  }
+  const tFill=target/r;
+  const timeWins=tFill>T;
+  const rowsSeg=timeWins?r*T:target, secs=timeWins?T:tFill;
+  const segBytes=rowsSeg*i.bpr, perDay=86400/secs*i.parts;
+  if(timeWins) W.push(['info',`The time threshold (${i.timeH} h) fires before the ${why} target. Each segment closes with about ${fmt(rowsSeg)} rows (${mb(segBytes)}).`]);
+  if(segBytes<i.lo*1e6) W.push(['warn',`Completed segments (~${mb(segBytes)}) are under your ${i.lo} MB lower band, which means more segments for the broker to route and the servers to open.`]);
+  if(segBytes>i.hi*1e6) W.push(['warn',`Completed segments (~${mb(segBytes)}) are over your ${i.hi} MB upper band, so the consuming segment holds a lot of data in memory before it commits.`]);
+  if(first) W.push(['info',`In size mode, the first segment of a new partition uses 100,000 rows, and later segments adjust toward the size target.`]);
+  if(!W.some(w=>w[0]==='warn')) W.push(['ok','Segments land inside your size band.']);
+  const cfg={"realtime.segment.flush.threshold.rows":String(i.rows),"realtime.segment.flush.threshold.time":i.timeH+"h"};
+  if(i.rows===0) cfg["realtime.segment.flush.threshold.segment.size"]=i.sizeMB+"M";
+  return {r,trigger:timeWins?'time':why,rowsSeg,secs,segBytes,perDay,perPartDay:86400/secs,W,cfg};
+}
+function read(){return{eps:+$('eps').value,parts:Math.max(1,+$('parts').value),bpr:Math.max(1,+$('bpr').value),rows:Math.max(0,Math.round(+$('rows').value)),timeH:Math.max(0.01,+$('timeH').value),sizeMB:Math.max(0,+$('sizeMB').value),lo:+$('lo').value,hi:+$('hi').value}}
+function render(){
+  const i=read(),p=plan(i);
+  $('kpis').innerHTML=[[fmt(p.r)+'/s','events per partition'],[p.trigger,'threshold that fires first'],[fmt(p.rowsSeg),'rows per completed segment'],[mb(p.segBytes),'estimated segment size'],[dur(p.secs),'segment open time'],[fmt(p.perDay),'segments per day (all partitions)']].map(([n,l])=>`<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+  $('notes').innerHTML=p.W.map(([k,m])=>`<li><span class="pill ${k}">${{warn:'Check',info:'Note',ok:'OK'}[k]}</span><span>${m}</span></li>`).join('');
+  $('cfg').textContent=JSON.stringify({streamConfigs:p.cfg},null,2);
+}
+document.querySelectorAll('#planner input').forEach(e=>e.addEventListener('input',render));
+document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{const v=JSON.parse(b.dataset.preset);for(const k in v)$(k).value=v[k];render()}));
+window.__plan=plan;render();
+})();
+
+</script>
+</body>
+</html>
