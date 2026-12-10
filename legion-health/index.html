@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An independent review of the public Legion Health careers path to the Product Engineer, Care Loop application.">
+<title>Legion Health careers path | Kanishk Thakar</title>
+<style>
+:root { font: 17px/1.65 system-ui, sans-serif; color: #282e31; background: #f5f4ee }
+main { max-width: 47rem; margin: auto; padding: 3rem 1.25rem }
+header { border-bottom: 2px solid #356d72 }
+h1 { font-size: clamp(2rem, 7vw, 4rem); line-height: 1.06 }
+article { margin: 1.5rem 0; border-left: .25rem solid #356d72; padding: .25rem 1rem; background: white }
+a { color: #185a64 }
+</style>
+<main>
+<header>
+<p>Public careers-page QA · Kanishk Thakar</p>
+<h1>Finding the Care Loop opening</h1>
+<p>I checked the public careers page in Chromium at 390px and 1280px. Both calls to action lead to the employer’s Ashby board. I used the public pages only.</p>
+</header>
+<article>
+<h2>One requisition has two public titles</h2>
+<p>The YC listing calls the role <strong>Software Engineer — Patient Products</strong>. The Ashby requisition linked from the employer’s board calls it <strong>Product Engineer, Care Loop</strong>. This can make a candidate who arrived from YC search for the wrong title.</p>
+<p>Align the public titles or add the previous title to the Ashby overview during the transition. A useful regression check is to start on the YC listing and verify that the company, title and requisition remain recognizable on the employer board.</p>
+<p><a href="https://www.ycombinator.com/companies/legion-health/jobs/1PA2w4w-software-engineer-patient-products-backed-by-y-combinator-5m-arr-23m-raised">YC listing</a> · <a href="https://jobs.ashbyhq.com/legionhealth/ffdd2b52-eb21-489e-b124-3c0804231424">Ashby requisition</a></p>
+</article>
+<h2>Checks that passed</h2>
+<ul>
+<li>The careers page declared a canonical URL matching the page and supplied a careers-specific description and social title.</li>
+<li>Neither viewport had horizontal overflow. Each had one visible main heading and both careers links were visible.</li>
+<li>The two main heading copies in the DOM were responsive variants. One was hidden at each tested width.</li>
+</ul>
+<p><a href="https://legionhealth.com/careers">Public careers page</a></p>
+</main>
+</html>
