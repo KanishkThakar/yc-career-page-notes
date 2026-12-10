@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bland AI · Voice evaluation work sample</title><meta name="description" content="A synthetic voice-agent evaluation from Kanishk Thakar comparing word error rate with preservation of a confirmation code."><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4f0;color:#222;font:17px/1.65 Arial,sans-serif}main{max-width:820px;margin:auto;padding:34px 20px 60px}header{border-bottom:1px solid #777;padding-bottom:16px}h1{font-size:clamp(39px,7vw,70px);line-height:1.05;letter-spacing:-.055em}h2{font-size:26px;line-height:1.18}section{border-top:1px solid #979790;margin:25px 0;padding-top:9px}label{display:block}select{font:inherit;max-width:100%;padding:8px}output{display:block;padding:16px;background:#fff;border-left:4px solid #3e5648}code{font-size:.95em}a{color:#29493f}
+</style></head><body><main><header>Bland AI / Independent work sample by Kanishk Thakar</header><h1>Which transcript would you trust with a confirmation code?</h1><p>Two speech-recognition outputs can have the same word error rate and imply different actions. This example pairs a transcript metric with a check on the value a voice agent might write to a record.</p>
+<section><h2>Compare two one-word errors</h2><p>Reference transcript: <strong>“your confirmation code is seven four two nine”</strong>. Each option below is a hand-written fixture. The page scores transcript text; it does not run or benchmark a speech model.</p><label for="variant">Candidate transcript</label><select id="variant"><option value="filler">Extra politeness word</option><option value="digit">One digit changed</option><option value="correct">Exact match</option></select><p id="transcript"></p><output id="score" aria-live="polite"></output></section>
+<section><h2>How the check works</h2><p>Tokenize the lowercase text on whitespace. Compute the minimum number of word insertions, deletions and substitutions, then divide by the eight reference words. Separately compare the spoken digit sequence after “code is” with the expected code, 7429.</p><p>An agent that sees 7425 should ask the speaker to repeat the code before recording it. A single extra “please” leaves all four digits intact. In an evaluation with real recordings, I would report code accuracy alongside aggregate word error rate and split results by noise level and language before comparing models.</p></section>
+<section><h2>Public hiring-page observation</h2><p>On December 10, 2026, Bland’s YC board listed an AI / ML Engineer opening. The company careers page instead presented two specific research roles covering audio and multimodal LLMs. It linked each to its own application. I could not establish whether either listing replaces the general YC opening. A link from the general role to the appropriate current application would let candidates resolve that question.</p><a href="https://www.ycombinator.com/companies/bland-ai/jobs/sKOsJDQ-ai-ml-engineer">YC engineering role</a> · <a href="https://www.bland.ai/careers">Bland careers</a> · <a href="https://jobs.ashbyhq.com/bland/2e815d0d-8e7a-43cc-8853-c1b029aeb499">Audio research opening</a></section></main>
+<script>
+const reference="your confirmation code is seven four two nine";
+const versions={filler:reference+" please",digit:"your confirmation code is seven four two five",correct:reference};
+const numerals={two:"2",four:"4",five:"5",seven:"7",nine:"9"};
+function editDistance(a,b){
+ let previous=Array.from({length:b.length+1},(_,i)=>i);
+ for(let i=1;i<=a.length;i++){
+  const row=[i];
+  for(let j=1;j<=b.length;j++)row.push(Math.min(previous[j]+1,row[j-1]+1,previous[j-1]+Number(a[i-1]!==b[j-1])));
+  previous=row;
+ }
+ return previous[b.length];
+}
+function update(){
+ const text=versions[document.querySelector("#variant").value];
+ const words=reference.split(" "), edits=editDistance(words,text.split(" "));
+ const tokens=text.split("code is ")[1].split(" ");
+ const digits=tokens.filter(word=>Object.hasOwn(numerals,word)).map(word=>numerals[word]).join("");
+ document.querySelector("#transcript").textContent="Candidate: “"+text+"”";
+ document.querySelector("#score").textContent="Word error rate: "+(100*edits/words.length)+"% ("+edits+"/"+words.length+"). Extracted code: "+digits+". "+(digits==="7429"?"Code matches.":"Code mismatch; request confirmation.");
+}
+document.querySelector("#variant").addEventListener("change",update);update();
+</script></body></html>
