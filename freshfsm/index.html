@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A candidate QA review of FreshFSM’s hiring page and a local regression check for stale job metadata."><title>FreshFSM careers QA · Kanishk Thakar</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f6f9f8;color:#18382f;font:17px/1.65 Inter,Arial,sans-serif}main{max-width:860px;margin:auto;padding:32px 20px 65px}header{border-bottom:1px solid #bed6cc;padding-bottom:16px;font-weight:650}h1{font-size:clamp(36px,6vw,67px);line-height:1.02;letter-spacing:-.045em;margin:44px 0 20px}h2{font-size:clamp(21px,4vw,30px);line-height:1.25}section{padding:clamp(18px,4vw,34px);margin-top:22px;background:#fff;border:1px solid #cadbd3;border-radius:14px}a{color:#096a4f}input{display:block;padding:10px;margin:7px 0 14px;font:inherit;border:1px solid #627b70;border-radius:6px}output{display:block;border-left:3px solid #188961;background:#e9f7ee;padding:14px}code{overflow-wrap:anywhere}footer{margin-top:25px;color:#486257}
+</style></head><body><main><header>FreshFSM · Independent QA work sample by Kanishk Thakar</header><h1>One opening, two closing signals.</h1><p>On December 10, 2026, a candidate could still navigate to QA from the open-roles list and open an application email. The page’s structured data recorded an August closing date.</p>
+<section><h2>The closing date and the application path disagree</h2><p>The careers index links to QA. The role page returns HTTP 200, describes full-time remote work and exposes an email application link. In the same page’s HTML, the <code>JobPosting</code> object sets <code>validThrough</code> to <strong>2026-08-04</strong>. A consumer using this field can treat the opportunity as expired while a candidate can still apply.</p><p>To reproduce, follow the QA link from the index and inspect <code>validThrough</code> in the role page source. Confirm the actual status with the hiring owner. If open, synchronize the advertised deadline with the hiring record. If closed, remove it from the open list and replace the application link with a closed notice.</p><a href="https://freshfsm.com/careers">Careers index</a> · <a href="https://freshfsm.com/careers/qa">QA listing</a></section>
+<section><h2>A regression check for the release</h2><p>This local fixture keeps the observed deadline and assumes the role appears in the open list. Move the review date across August 4 to exercise the boundary. The check compares calendar dates and treats the closing day as inclusive.</p><label for="review">Review date</label><input type="date" id="review" value="2026-12-10"><output id="result" aria-live="polite">Open-list entry has an expired deadline.</output></section>
+<section><h2>A shared role link can lose its title</h2><p>The same source sets <code>og:title</code> to a role-specific QA title, but <code>twitter:title</code> identifies the general field service management product. The Twitter description also describes scheduling and invoicing. A client that honors those tags receives a product pitch when someone shares a job.</p><p>Set the Twitter title and description from the same role record as the Open Graph fields. As a release check, fetch the role HTML and assert that both card titles identify the job. Actual rendered previews can depend on platform caching.</p></section><footer>Scope covers publicly served HTML and the visible navigation path. The date checker runs entirely in this browser.</footer></main>
+<script>
+const review = document.querySelector("#review");
+const result = document.querySelector("#result");
+function checkDeadline() {
+  if (!review.value) {
+    result.textContent = "Choose a review date to check the fixture.";
+    return;
+  }
+  result.textContent = review.value > "2026-08-04"
+    ? "Mismatch · Open-list entry has an expired deadline."
+    : "Consistent · The deadline has not passed for this open-list entry.";
+}
+review.addEventListener("input", checkDeadline);
+checkDeadline();
+</script></body></html>
