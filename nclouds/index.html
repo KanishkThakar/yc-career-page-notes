@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>First-response handoff · Kanishk Thakar for nClouds</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142638;background:#f5f8fa;font:17px/1.55 system-ui,sans-serif}main{max-width:820px;margin:auto;padding:4vw}header{border-bottom:1px solid #8ba1b0;padding:1em 0}h1{letter-spacing:-.06em;font-size:clamp(3rem,8vw,5rem);line-height:1;margin:2rem 0 .5rem}fieldset{padding:1rem;border:1px solid #9baebb;background:white}select{max-width:100%;font:inherit;padding:.4em}dt{font-weight:bold;margin-top:1rem}dd{margin:0}output{display:block;background:#dceef6;padding:1rem}a{color:#164a6e}section{margin:2rem 0}
+</style><main><header>Independent support engineering work sample for nClouds · Kanishk Thakar</header>
+<h1>First-response handoff</h1><p>A dashboard can go quiet because a service recovered or because its monitoring stopped. Compare three synthetic incidents and see what evidence belongs in the next shift’s ticket.</p>
+<fieldset><legend>Incident fixture</legend><select aria-label="Incident fixture" id="choice"><option value="active">Checkout errors rising</option><option value="unknown">Metrics stopped arriving</option><option value="resolved">Recovery confirmed</option></select>
+<dl><dt>Observed evidence</dt><dd id="evidence"></dd><dt>First response</dt><dd id="action"></dd><dt>Shift handoff</dt><dd><output id="handoff" aria-live="polite"></output></dd></dl></fieldset>
+<p>These examples use invented times, services and thresholds. No customer telemetry is connected.</p>
+<section><h2>A seniority mismatch on the application page</h2><p>The current openings directory lists Associate Cloud Support Engineer. Opening it shows a “Mid Level” label immediately under the title, while the role summary calls it a “junior-level position” supervised by a senior support engineer. An early-career applicant sees two different signals before reaching the qualifications.</p><p>Confirm the intended level with the hiring team and align the portal’s experience field with the description. Check the heading and summary again on the published page. The role-specific page title already names the company and position.</p><a href="https://nclouds.applytojob.com/apply/gkiIhERhyU">Employer’s role description</a> · <a href="https://nclouds.applytojob.com/apply/">Current openings</a></section></main>
+<script>
+const scenarios={
+ active:['10:03 UTC · HTTP 5xx rose from 0.2% to 4.8%; checkout probes failed in two regions.','Acknowledge the alert, record the user impact and notify the service owner using the escalation policy.','Open · checkout affected since 10:03 UTC. Incident owner to review recent changes and update the ticket at 10:15 UTC.'],
+ unknown:['12:11 UTC · the error-rate chart stopped reporting. An independent checkout probe still succeeds.','Record the missing interval and compare independent evidence before marking service health.','Investigating · checkout probe succeeds, but telemetry coverage is unknown. Monitoring owner to check the collector and confirm backfill.'],
+ resolved:['14:35 UTC · error rate stayed below the fixture threshold for 15 minutes. Both regional checkout probes passed.','Record the recovery window, probe results and any follow-up assigned by the service owner.','Recovered · two independent signals agree. Preserve the incident timeline and assign the recurrence review.']
+};
+const picker=document.querySelector('#choice');
+function render(){const values=scenarios[picker.value];['evidence','action','handoff'].forEach((key,index)=>document.getElementById(key).textContent=values[index]);}
+picker.addEventListener('change',render);
+render();
+</script></html>
