@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Matcha work sample | Remote eligibility before ranking</title>
+<style>
+body{margin:0;background:#f7f8ed;color:#213326;font:1.05rem/1.65 system-ui}main{width:min(47rem,100% - 2rem);margin:3rem auto}h1{font-size:clamp(2.5rem,7vw,4.4rem);line-height:1.04;letter-spacing:-.052em}section{margin:2rem 0}.panel{background:#fff;border:1px solid #b5c9b1;border-radius:14px;padding:1.2rem}label{display:block}select{font:inherit;max-width:100%;margin-top:.4rem;padding:.25rem}output{display:block;font-weight:650;margin-top:1rem}a{color:#265832}
+</style>
+</head>
+<body><main>
+<header><p>Independent full-stack work sample · Kanishk Thakar</p><h1>Check remote eligibility before ranking.</h1><p>For a candidate who requires remote work from India, a role can be eligible, ineligible, or still unknown.</p></header>
+<section class="panel"><h2>Compare three synthetic postings</h2>
+<label for="posting">Location evidence in the posting</label>
+<select id="posting"><option value="india">Remote from India</option><option value="us">Remote — United States only</option><option value="unknown">Fully remote; no hiring countries listed</option></select>
+<output id="outcome" aria-live="polite"></output>
+<p>The cases are fictional. This demo models a possible routing rule without calling Matcha or judging its live matching behavior.</p></section>
+<section><h2>Separate matching from uncertainty</h2><p>Store a location verdict with the quoted evidence and source date. Exclude ineligible jobs before ranking. For a strict India-remote preference, keep unknowns out of confirmed matches and carry them into a review queue.</p>
+<h2>Test the decision</h2><ol><li>Two postings have the same title and skills. Confirm that the India-eligible posting can rank and the US-only posting is excluded.</li><li>Remove the hiring-country detail. Confirm that the verdict becomes unknown rather than eligible.</li><li>Update the restriction upstream. Reevaluate the verdict and drop the old evidence from the next digest.</li></ol>
+<p>Measure false positives on hard preferences separately from ranking relevance. A recommendation can look relevant and still be impossible to apply to.</p>
+<p><a href="https://matcha.fm/about">Matcha product overview</a> · <a href="https://matcha.fm/apply/fse">Founding engineer posting</a></p></section>
+</main>
+<script>
+const outcomes = {
+  india: 'Eligible. Rank this role using the remaining preferences.',
+  us: 'Ineligible. Exclude it because the restriction conflicts with the candidate’s location.',
+  unknown: 'Unknown. Hold it for review until there is location evidence.'
+};
+const posting = document.querySelector('#posting');
+const outcome = document.querySelector('#outcome');
+function render() { outcome.textContent = outcomes[posting.value]; }
+posting.addEventListener('change', render);
+render();
+</script>
+</body></html>
