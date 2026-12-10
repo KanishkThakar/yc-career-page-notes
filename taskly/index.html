@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taskly internship application QA | Kanishk Thakar</title>
+<style>
+body { margin: 0; background: #f8fafc; color: #172033; font: 17px/1.65 system-ui; }
+main { max-width: 720px; margin: 5vw auto; padding: 0 22px 40px; }
+h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.1; }
+section { background: white; border: 1px solid #d5dee8; border-radius: 14px; margin: 20px 0; padding: 12px 22px; }
+a { color: #194899; }
+</style>
+<main>
+<p>Kanishk Thakar · Independent application QA</p>
+<h1>Make stipend expectations clear before submission</h1>
+<p>Taskly’s Software Development Intern posting says compensation is discussed in the first conversation. The application labels Expected pay as optional and presents it as annual pay.</p>
+<section>
+<h2>Observed during application</h2>
+<p>I tried leaving Expected pay empty. The application did not proceed. It accepted “Open to discussing the internship stipend” in the field and then showed the application receipt.</p>
+</section>
+<section>
+<h2>Suggested change</h2>
+<p>Let candidates leave the optional field empty. If the team needs a value, label it as required and offer “Open to discussing the stipend” alongside a compensation amount with an explicit currency and period.</p>
+<h2>Acceptance checks</h2>
+<ul>
+<li>Submit a valid staging application with the optional pay field blank and verify receipt.</li>
+<li>Choose the discussion option and verify the reviewer sees that choice without an amount.</li>
+<li>Enter a stipend and verify the currency and pay period appear in the candidate and reviewer views.</li>
+</ul>
+</section>
+<p><a href="https://tasklyanything.ai/careers/software-development-intern">Role listing</a> · <a href="https://tasklyanything.ai/careers/software-development-intern/apply">Application form</a></p>
+</main>
+</html>
