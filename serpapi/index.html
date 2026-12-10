@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Kanishk Thakar compares the visible SerpApi engineering role with its machine-readable description."><title>SerpApi job listing field notes · Kanishk Thakar</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7ff;color:#172b4d;font:17px/1.6 Inter,Arial,sans-serif}main{max-width:850px;margin:auto;padding:40px 20px 72px}header{border-bottom:1px solid #bac8df;padding-bottom:16px;color:#2851a2}h1{font-size:clamp(36px,6vw,63px);line-height:1.07;letter-spacing:-.045em}h2{font-size:26px;line-height:1.2}section{background:white;border:1px solid #cedbf0;border-radius:14px;padding:clamp(18px,4vw,35px);margin:22px 0}a{color:#124ea5}button{padding:10px 15px;margin:4px;border:1px solid #3273c4;border-radius:6px;background:white;color:#17498a;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#205fba;color:white}output{display:block;padding:15px;background:#f0f5ff;margin-top:12px;border-left:3px solid #2863ac}small{color:#445571}
+</style></head><body><main><header>Independent engineering work sample · Kanishk Thakar</header>
+<h1>What reaches the job index?</h1><p>SerpApi’s Junior Fullstack Engineer listing describes the API work in detail. A reader who gets only its structured description misses the technical responsibilities.</p>
+<section><h2>One listing, two descriptions</h2><p>The visible role text covers maintaining APIs, deploying on AWS and writing documentation. In the page source, the <code>JobPosting.description</code> field contains a company introduction about compensation, transparency and remote work. It omits the stack and duties.</p><p>A feed that consumes this field alone loses the information a junior engineer needs to judge fit. Search engines can also read the visible page. Search-result placement was outside this check.</p><p><a href="https://serpapi.com/careers/junior-fullstack-engineer">Read the employer’s listing</a>. To reproduce, open its page source, find <code>application/ld+json</code> and compare the description with the visible role summary.</p></section>
+<section><h2>Try a description check</h2><p>Switch between two local, paraphrased fixtures. The check looks for three named technologies and one concrete responsibility.</p><div id="options"><button data-source="current" aria-pressed="true">Company introduction</button><button data-source="proposed" aria-pressed="false">Role summary</button></div><p id="fixture"></p><output aria-live="polite" id="result"></output></section>
+<section><h2>A small Rails change</h2><p>Build the visible role summary and the structured description from the same role record. Add a rendering test that parses the JSON-LD, normalizes its HTML to text and checks that the role-specific responsibilities survive. Keep the company introduction as a separate paragraph.</p><small>Reviewed December 10, 2026 · Public careers page and local text fixtures</small></section>
+</main><script>
+const fixtures = {
+  current: "An engineering-led company offering high compensation, remote work and transparency.",
+  proposed: "Maintain APIs and their documentation using Ruby, Rails and MongoDB. Deploy and monitor services on Linux."
+};
+const terms = ["Ruby","Rails","MongoDB","maintain APIs"];
+function showFixture(key) {
+  const sample = fixtures[key];
+  const matched = terms.filter(term => sample.toLowerCase().includes(term.toLowerCase()));
+  document.querySelector("#fixture").textContent = sample;
+  document.querySelector("#result").textContent = matched.length + " of 4 signals present" + (matched.length ? " · " + matched.join(", ") : ".");
+  document.querySelectorAll("button[data-source]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.source === key)));
+}
+document.querySelectorAll("button[data-source]").forEach(button => button.addEventListener("click", () => showFixture(button.dataset.source)));
+showFixture("current");
+</script></body></html>
