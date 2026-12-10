@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trace review · Kanishk Thakar for Sim</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5fa;color:#19171e;font:17px/1.55 system-ui,sans-serif}main{max-width:830px;margin:auto;padding:5vw}header{padding-bottom:1em;border-bottom:1px solid #c5c2cc}h1{font-size:clamp(3rem,8vw,5rem);letter-spacing:-.07em;margin:1.5rem 0 .3rem;line-height:1}h2{margin-top:2rem}fieldset{background:white;border:1px solid #a29cae;padding:1rem}select{max-width:100%;padding:.4rem;font:inherit}output{display:block;background:#e9e4ff;padding:.8rem;font-weight:600}li{margin:.6em 0}a{color:#493589}
+</style><main><header>Independent work sample for Sim · Kanishk Thakar</header><h1>Trace review</h1><p>An operations team asks an agent to find delayed purchase orders and prepare a digest. The final answer alone can hide where a run failed. Inspect three synthetic traces and identify the first step that breaks its contract.</p>
+<fieldset><legend>Run fixture</legend><select aria-label="Run fixture" id="run"><option value="ok">Complete run</option><option value="stale">Stale retrieval</option><option value="timeout">Read timeout, recovered</option></select><ol id="trace"></ol><output id="evaluation" aria-live="polite"></output></fieldset>
+<p>The fixture expects a current snapshot, a successful read, and a grounded response. A retry counts as recovery only after a successful read. This walkthrough uses invented events and makes no calls to Sim.</p>
+<h2>Careers navigation and search metadata</h2><p>The careers page’s “See open roles” link opens Sim’s general Ashby board. The Agent Harness role is on that board, while the careers page itself describes engineering openings without linking to that role. A direct link beside the engineering description would save an applicant the second role lookup. The initial HTML already provides a careers-specific title and self-referencing canonical URL.</p>
+<p><a href="https://www.sim.ai/careers">Sim careers</a> · <a href="https://jobs.ashbyhq.com/sim/8bb8c0ec-babf-4923-ae78-7e35bee2cca6">Agent Harness role</a> · <a href="https://www.ycombinator.com/companies/sim/jobs/cv837ZC-software-engineer-agent-harness">YC listing</a></p></main>
+<script>
+const fixtures = {
+ ok: {events:['Retrieved current schema','Read 8 delayed orders','Draft cited all 8 records'],result:'Pass · all checkpoints satisfied.'},
+ stale: {events:['Retrieved previous schema','Read returned an empty list','Draft reported no delays'],result:'Fail at retrieval · an empty list from the previous schema cannot establish that there are no delays.'},
+ timeout: {events:['Retrieved current schema','Read timed out','Second read returned 8 delayed orders','Draft cited all 8 records'],result:'Recovered at execution · the second read supplied evidence before the draft was produced.'}
+};
+const picker=document.querySelector('#run');
+function show() {
+ const fixture=fixtures[picker.value],list=document.querySelector('#trace');
+ list.replaceChildren();
+ for(const event of fixture.events){const item=document.createElement('li');item.textContent=event;list.append(item);}
+ document.querySelector('#evaluation').textContent=fixture.result;
+}
+picker.addEventListener('change',show);
+show();
+</script></html>
