@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A reproducible synthetic fold that shows why chronological splits need to account for forward-looking labels.">
+<title>Time-series validation at the boundary | Kanishk Thakar</title>
+<style>
+:root { font: 17px/1.65 system-ui, sans-serif; color: #20303d; background: #f4f5f0 }
+main { max-width: 49rem; margin: auto; padding: 3rem 1.25rem }
+header { border-bottom: 2px solid #285f60 }
+h1 { font-size: clamp(2rem, 7vw, 4rem); line-height: 1.03 }
+label { display: block; margin-top: 1.3rem }
+output { display: block; margin: 1.25rem 0; border-left: 4px solid #285f60; padding: .5rem 1rem; background: white }
+a { color: #205d62 }
+</style>
+<main>
+<header>
+<p>Work sample for HFT Architecture · Kanishk Thakar</p>
+<h1>When a chronological split still leaks</h1>
+<p>Choose a synthetic label horizon. Training observations come before tick 8, but their labels may depend on information at or after tick 8.</p>
+</header>
+<label for="horizon">Label horizon in ticks</label>
+<select id="horizon">
+<option value="0">0</option>
+<option value="1">1</option>
+<option value="2" selected>2</option>
+<option value="3">3</option>
+</select>
+<output aria-live="polite" id="fold"></output>
+<h2>What the cutoff means</h2>
+<p>We can fit the model only on information available strictly before tick 8. At a horizon of two, the row at tick 6 has a label that uses tick 8. The rows at ticks 6 and 7 therefore leave the training fold, even though their feature timestamps precede the cutoff.</p>
+<p>This example assumes features depend only on data available at the observation tick. In a real experiment, check that assumption and fit transformations on the training fold. The fixture uses fictional observations and reports fold membership only.</p>
+<p><a href="./fold.mjs">View the fold logic</a></p>
+</main>
+<script type="module">
+import { splitFold } from "./fold.mjs";
+
+const observations = Array.from({ length: 12 }, (_, index) => index + 1);
+const selector = document.querySelector("#horizon");
+const output = document.querySelector("#fold");
+
+function render() {
+  const fold = splitFold(observations, 8, Number(selector.value));
+  for (const [name, timestamps] of Object.entries({
+    "Training ticks": fold.training,
+    "Removed from training": fold.purged,
+    "Validation ticks": fold.validation,
+  })) {
+    const line = document.createElement("p");
+    line.textContent = `${name}: ${timestamps.join(", ") || "none"}`;
+    output.append(line);
+  }
+}
+
+selector.addEventListener("change", () => {
+  output.replaceChildren();
+  render();
+});
+render();
+</script>
+</html>
