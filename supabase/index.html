@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Kanishk Thakar’s independent Supabase Developer Relations work sample: a careers-page copy fix and a reproducible Postgres tutorial.">
+<title>Supabase developer relations work sample · Kanishk Thakar</title>
+<style>
+:root{color-scheme:dark;--bg:#121212;--panel:#181818;--border:#383838;--ink:#f6f6f6;--dim:#b7bbb9;--green:#3ecf8e;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}header,main,footer{width:min(1020px,calc(100% - 44px));margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:21px 0;border-bottom:1px solid var(--border);gap:1rem}header a,footer a{color:var(--ink)}a{color:var(--green);text-underline-offset:4px}a:hover{color:white}a:focus-visible,summary:focus-visible{outline:2px solid var(--green);outline-offset:4px}header strong{font-size:1.05rem}header small{color:var(--dim)}h1,h2,h3{line-height:1.13;font-weight:540;letter-spacing:-.04em}h1{font-size:clamp(2.8rem,6.3vw,5.4rem);margin:0;max-width:14ch}h1 span{color:var(--green)}.intro{padding:clamp(48px,7vw,90px) 0 38px}.intro p{font-size:1.1rem;color:var(--dim);max-width:60ch}nav{display:flex;gap:1.4rem;flex-wrap:wrap}.section{border-top:1px solid var(--border);padding:42px 0}h2{font-size:clamp(1.9rem,3.7vw,3rem);margin:0 0 1rem}h3{font-size:1.25rem;margin:0 0 .8rem}p{max-width:72ch}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel,details{border:1px solid var(--border);border-radius:10px;background:var(--panel);padding:19px 23px}.panel p{margin:.4rem 0}.label{font:600 .75rem var(--mono);color:var(--dim);letter-spacing:.05em}.after{border-color:#315947}.after .label{color:var(--green)}.sql{margin:1rem 0}pre{margin:0;overflow:auto;font: .9rem/1.6 var(--mono);white-space:pre}code{font-family:var(--mono)}table{border-collapse:collapse;width:100%;max-width:500px}td,th{padding:6px 12px;border-bottom:1px solid var(--border);text-align:left}th{font:600 .86rem var(--mono);color:var(--green)}summary{cursor:pointer;color:var(--green)}details pre{margin-top:12px}footer{padding:22px 0 46px;border-top:1px solid var(--border);color:var(--dim)}@media(max-width:620px){.grid{grid-template-columns:1fr}header small{text-align:right}.panel,details{padding:15px}header,main,footer{width:calc(100% - 32px)}}
+</style>
+</head>
+<body><header><strong>Kanishk Thakar</strong><small>Independent work sample · 10 Dec 2026</small></header>
+<main><section class="intro"><h1>Developer relations <span>for Supabase</span></h1><p>A copy edit for the careers page and a short SQL lesson for developers building their first usage report.</p><nav aria-label="Contents"><a href="#careers">Careers-page review</a><a href="#query">SQL tutorial</a></nav></section>
+<section id="careers" class="section"><h2>Finish the product introduction</h2><p>Open the careers page and find the heading “What is Supabase.” The introductory paragraph ends after the word “edge.” A candidate meeting Supabase for the first time misses the name of the final product in the list. The same sentence ends there in the page’s HTML. <a href="https://supabase.com/careers">See the careers page</a>.</p>
+<div class="grid"><div class="panel"><span class="label">CURRENT ENDING</span><p>“…restful APIs, and edge”</p></div><div class="panel after"><span class="label">PROPOSED ENDING</span><p>“…REST APIs, and Edge Functions.”</p></div></div><p>After updating the copy, check the published paragraph at desktop and phone widths and follow its terminology against the <a href="https://supabase.com/docs/guides/functions">Edge Functions docs</a>.</p></section>
+<section id="query" class="section"><h2>Count successful runs, including zero</h2><p>Suppose your dashboard lists projects and their successful function runs. One project has a successful run and a failed run. Another has only a failure. A third has never run. All three should appear in the dashboard.</p>
+<div class="panel sql"><h3>The query</h3><pre><code id="query-text">SELECT p.name,
+       COUNT(r.id) AS successful_runs
+FROM demo_projects AS p
+LEFT JOIN demo_runs AS r
+  ON r.project_id = p.id
+ AND r.status = 'success'
+GROUP BY p.id, p.name
+ORDER BY p.id;</code></pre></div>
+<p>The join starts with each project and looks for matching successful runs. When it finds none, the project keeps a row with a null run ID. Counting that ID yields zero. Moving the status condition into <code>WHERE</code> would discard those rows after the join. Using <code>COUNT(*)</code> would count the placeholder row as one.</p>
+<h3>Result for the sample data</h3><table><thead><tr><th scope="col">name</th><th scope="col">successful_runs</th></tr></thead><tbody><tr><td>Image lab</td><td>1</td></tr><tr><td>Voice lab</td><td>0</td></tr><tr><td>New project</td><td>0</td></tr></tbody></table>
+<p>Run the fixture below followed by the query in the same SQL session. The temporary tables disappear when that session ends. For a quick test, change the failed run for project 2 to a success in the fixture and run it in a fresh session. Voice lab should then show one successful run.</p>
+<details><summary>Show the SQL fixture</summary><pre><code id="fixture">CREATE TEMP TABLE demo_projects (
+  id integer PRIMARY KEY,
+  name text NOT NULL
+);
+CREATE TEMP TABLE demo_runs (
+  id integer PRIMARY KEY,
+  project_id integer REFERENCES demo_projects(id),
+  status text NOT NULL
+);
+INSERT INTO demo_projects (id, name) VALUES
+  (1, 'Image lab'), (2, 'Voice lab'), (3, 'New project');
+INSERT INTO demo_runs (id, project_id, status) VALUES
+  (101, 1, 'success'), (102, 1, 'failed'), (103, 2, 'failed');</code></pre></details>
+</section></main><footer>Prepared by Kanishk Thakar for the <a href="https://jobs.ashbyhq.com/supabase/26f7817d-ca92-4094-a2b5-f22e07a218c4">Developer Relations Engineer opening</a>.</footer></body></html>
