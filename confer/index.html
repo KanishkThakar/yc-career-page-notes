@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Independent QA notes on the public Confer Solutions Junior AI Engineer application.">
+<title>Confer Solutions application QA | Kanishk Thakar</title>
+<style>
+:root { font: 17px/1.65 system-ui, sans-serif; background: #eef4f4; color: #183039 }
+main { max-width: 47rem; margin: auto; padding: 3rem 1.25rem }
+header { border-bottom: 2px solid #198181 }
+h1 { font-size: clamp(2rem, 7vw, 3.8rem); line-height: 1.1 }
+section { margin-top: 1.5rem; background: white; padding: .3rem 1.15rem; border-radius: .4rem }
+a { color: #136461 }
+</style>
+<main>
+<header>
+<p>Independent careers QA · Kanishk Thakar</p>
+<h1>Can candidates select a screening answer?</h1>
+<p>A signed-out Chromium check of Confer Solutions’ Junior AI Engineer application using no applicant data.</p>
+</header>
+<section>
+<h2>Observed in two fresh sessions</h2>
+<ol>
+<li>Open the public role and move to the first required screening question about directing separate coding agents.</li>
+<li>At desktop width, click Yes. In a separate 390px viewport session, use Space and Right Arrow to try selecting an answer.</li>
+<li>Check the displayed radio selection and its accessible state before moving on.</li>
+</ol>
+<p><strong>Expected.</strong> The selected radio is visible and its accessible checked state changes.</p>
+<p><strong>Observed.</strong> The desktop pointer selection left the control at <code>aria-checked="false"</code> after five seconds. Keyboard interaction did not change the state in the narrow viewport. The controls and question name were present in Chromium’s accessibility tree.</p>
+<p><strong>Scope.</strong> This observation concerns the first control in those sessions. I did not submit an application on the page during the check or establish the cause.</p>
+</section>
+<section>
+<h2>Regression check</h2>
+<p>Open the application in a fresh browser, wait for the form to be ready, select each answer by keyboard and pointer, and assert the selected answer remains when focus moves to the next question. Verify the selection is still correct on the client before adding a separate submission test in a test environment.</p>
+</section>
+<section>
+<h2>Search and layout</h2>
+<p>The canonical URL matched the vacancy, the public sitemap included it, and the page had one visible main heading at 390px and 1280px without horizontal overflow. The browser title repeated the company name.</p>
+<p><a href="https://confersolutions.ai/careers/junior-ai-engineer">Confer’s public vacancy</a></p>
+</section>
+</main>
+</html>
