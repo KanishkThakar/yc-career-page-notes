@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fraction | Compensation data QA sample</title>
+<meta name="description" content="An independent QA work sample with a local compensation reconciliation demo and reproducible findings from Fraction's public careers page.">
+<style>
+*{box-sizing:border-box}:root{--accent:#ff5100;--ink:#020817;--line:#d7dbe0}body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 system-ui,sans-serif}header,main,footer{max-width:56rem;margin:auto;padding-inline:clamp(1rem,5vw,3rem)}header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.3rem;border-bottom:1px solid var(--line)}header b{font-size:1.65rem;letter-spacing:-.07em}header b::before{content:"";display:inline-block;width:.7rem;height:.7rem;background:var(--accent);margin-right:.45rem}header span,footer,.byline{font-size:.87rem;color:#4c5764}main{padding-block:2.8rem}h1,h2{line-height:1.05;letter-spacing:-.055em;text-wrap:balance}h1{font-size:clamp(2.5rem,6vw,4.8rem);max-width:16ch;margin:.6rem 0 1.4rem}h2{font-size:clamp(1.65rem,4vw,2.45rem);margin:2rem 0 .8rem}a{color:#963100;text-underline-offset:3px}section{margin-block:2rem;border-top:1px solid var(--line)}.demo{background:#f5f6f8;border:1px solid var(--line);border-radius:12px;padding:1.2rem}.demo h2{margin-top:0}fieldset{border:0;padding:0;margin:1.3rem 0}legend{font-weight:650}label{display:inline-flex;gap:.3rem;margin:.35rem 1rem .35rem 0;align-items:center}input{accent-color:#bc3900}output{font-weight:700}.ledger{margin-top:1rem}.ledger p{display:grid;grid-template-columns:5rem 1fr;gap:.5rem;margin:0;padding:.55rem 0;border-top:1px solid var(--line)}.ledger code{font-size:.85rem}a:focus-visible,input:focus-visible{outline:3px solid #a53500;outline-offset:3px}footer{border-top:1px solid var(--line);padding-block:1rem 2rem}
+</style>
+<header><b>Fraction</b><span>Independent QA work sample</span></header><main>
+<p class="byline">Kanishk Thakar · 10 December 2026</p>
+<h1>Can a compensation batch survive a retry?</h1>
+<p>Fraction’s part-time QA Tester opening calls for compensation and producer data validation and idempotent tests. This small reconciliation exercise shows what happens when the same payout arrives twice or a producer ID fails to match.</p>
+<div class="demo"><h2>Run a sample batch</h2><p>Two fictional producers, P01 and P02, are registered. Each payout has its own transaction ID and a positive USD amount in cents. On replay, a transaction seen earlier in the batch should contribute zero additional dollars.</p>
+<fieldset><legend>Choose test data</legend><label><input type="radio" name="batch" value="clean" checked>Clean batch</label><label><input type="radio" name="batch" value="retry">Replayed transaction</label><label><input type="radio" name="batch" value="missing">Unknown producer</label></fieldset>
+<output aria-live="polite" id="result"></output><div class="ledger" id="ledger"></div>
+<noscript>Enable JavaScript to switch examples. The clean batch totals USD 170.00 from two records.</noscript></div>
+<section><h2>Public application form QA</h2><p>On the QA Tester page, nine application controls referenced description IDs that were absent from the rendered form page. For example, the monthly salary field had an <code>aria-describedby</code> value, but resolving that ID returned no element. The visible label still names the field. Assistive technology cannot retrieve contextual help from that missing target.</p>
+<p>To reproduce, inspect the salary input on the public form, copy its description ID, and search the document for the matching element. Bind the attribute only when help text is present. In the form-component test, assert that every token in each description attribute resolves to an element.</p>
+<p>The server-rendered role page also contained Organization, WebSite and BreadcrumbList JSON-LD. A role-specific JobPosting object was absent from those scripts. Adding accurate job metadata could help search engines interpret the part-time and remote details already visible to candidates. This observation does not measure search placement.</p>
+<p><a href="https://fraction.dev/careers/qa-tester">Inspect Fraction’s QA Tester listing</a></p></section>
+<section><h2>What I would test next</h2><p>At Taiuo I checked input quality before inference and validated structured responses before showing results to users. On a compensation pipeline I would apply the same discipline at ingestion and reconciliation. A retry test should preserve the accepted total; a missing producer should appear in an exception report with enough context for someone to correct it.</p>
+<p><a href="https://github.com/KanishkThakar/yc-career-page-notes/blob/main/fraction/index.html">View the test logic</a></p></section></main><footer>Prepared independently by <a href="https://github.com/KanishkThakar">Kanishk Thakar</a>. The simulation runs in your browser using fictional records.</footer>
+<script>
+const base = [{id:'TX-01',producer:'P01',cents:12500},{id:'TX-02',producer:'P02',cents:4500}];
+const batches = {clean:base,retry:[...base,base[0]],missing:[...base,{id:'TX-03',producer:'P09',cents:8000}]};
+const producers = new Set(['P01','P02']);
+const money = cents => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(cents/100);
+function runBatch() {
+  const records=batches[document.querySelector('input:checked').value];
+  const seen=new Set();
+  let total=0,held=0,duplicates=0;
+  const lines=records.map(record=>{
+    let reason;
+    if(seen.has(record.id)){duplicates++;reason='Replay ignored';}
+    else if(!producers.has(record.producer)){held++;reason='Held for producer lookup';}
+    else{seen.add(record.id);total+=record.cents;reason='Accepted';}
+    const row=document.createElement('p'),id=document.createElement('code'),detail=document.createElement('span');
+    id.textContent=record.id;detail.textContent=record.producer+' · '+money(record.cents)+' · '+reason;
+    row.append(id,detail);return row;
+  });
+  document.getElementById('ledger').replaceChildren(...lines);
+  document.getElementById('result').textContent=money(total)+' accepted · '+duplicates+' replayed · '+held+' held';
+}
+document.querySelectorAll('input').forEach(input=>input.addEventListener('change',runBatch));runBatch();
+</script></html>
