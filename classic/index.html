@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Auction-feed replay QA | Kanishk Thakar</title>
+<style>
+:root { background:#f5f1e7; color:#132d37; font:17px/1.6 system-ui,sans-serif }
+main { max-width:50rem; margin:auto; padding:2.5rem 1rem }
+h1 { font:700 clamp(2.5rem,7vw,4.5rem)/1.05 Georgia,serif }
+section { margin-block:1.5rem; padding:1rem 1.25rem; border-top:3px solid #28576a; background:#fffdf7 }
+button { font:inherit; margin:.2rem; padding:.4rem .7rem; background:#18485a; color:white; border:0; border-radius:.25rem }
+:focus-visible { outline:3px solid #8b380d; outline-offset:3px }
+a { color:#164d66 }
+output { display:block; margin-top:1rem; font-weight:650 }
+</style>
+</head>
+<body>
+<main>
+<header>
+<p>Independent QA work sample · Kanishk Thakar</p>
+<h1>Keep a sale closed when the feed replays.</h1>
+<p>A synthetic regression case for the auction and dealer ingestion work described in the <a href="https://news.ycombinator.com/item?id=50737149">CLASSIC.COM engineering hiring post</a>.</p>
+</header>
+<section aria-labelledby="case">
+<h2 id="case">Replay an older record</h2>
+<p>One venue listing starts open at $18,000. Record its sale at $21,500, then replay the earlier listing and send a newer correction. The fixture uses a venue-supplied revision for one listing.</p>
+<button type="button" id="sale">Record sale</button>
+<button type="button" id="replay">Replay old listing</button>
+<button type="button" id="correction">Send correction</button>
+<button type="button" id="reset">Reset</button>
+<output id="state" aria-live="polite"></output>
+</section>
+<section>
+<h2>Checks for a staging feed</h2>
+<ol>
+<li>Use the same venue and listing ID for the original record and replay. Confirm the replay creates no duplicate row and leaves the sold status and final price intact.</li>
+<li>Send a newer correction, then deliver it twice. Confirm the final value updates once and its source revision remains available for support.</li>
+<li>If the venue sends conflicting payloads with the same revision, retain the accepted value and flag the conflict for review. Test missing revisions separately against the venue’s timestamp guarantees.</li>
+</ol>
+<p>The events are fictional. The sample demonstrates expected merge behavior and makes no claims about production systems.</p>
+</section>
+</main>
+<script>
+const original = { revision: 1, status: 'Open', price: 18000 };
+const sale = { revision: 2, status: 'Sold', price: 21500 };
+const correction = { revision: 3, status: 'Sold', price: 21900 };
+const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+const state = document.querySelector('#state');
+let current = original;
+function show(message) {
+  state.textContent = `${message} One listing · ${current.status} · ${dollars.format(current.price)} · revision ${current.revision}.`;
+}
+function apply(event) {
+  if (event.revision < current.revision) {
+    show('Older event skipped.');
+  } else if (event.revision === current.revision) {
+    show('Repeated event skipped.');
+  } else {
+    current = event;
+    show('New revision accepted.');
+  }
+}
+document.querySelector('#sale').addEventListener('click', () => apply(sale));
+document.querySelector('#replay').addEventListener('click', () => apply(original));
+document.querySelector('#correction').addEventListener('click', () => apply(correction));
+document.querySelector('#reset').addEventListener('click', () => {
+  current = original;
+  show('Reset.');
+});
+show('Ready.');
+</script>
+</body>
+</html>
