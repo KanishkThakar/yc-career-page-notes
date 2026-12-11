@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Click “code” on Bybit’s TVL. GitHub says 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="68 CEX listings in api.llama.fi/protocols, $36.0B of tracked assets, link their TVL code to .registries/cex/index.js, a path that does not exist. The cause is one string replace in registries/index.js. The fix with a test, plus an in-browser adapter PR pre-review built from DefiLlama's own adapter guide. Job sample by Kanishk Thakar.">
+<meta property="og:title" content="Click “code” on Bybit’s TVL. GitHub says 404.">
+<meta property="og:description" content="One string replace turns ../cex/index.js into .registries/cex/index.js for 68 CEX listings. Fix with a test (before: fail 1, after: fail 0) and an adapter PR pre-review demo. Job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/defillama/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1c1f2e;--bg2:#161825;--card:#262938;--line:#34384c;--fg:#fff;--txt:#e1e1e1;--mut:#8c90b0;--mut2:#777b92;--blue:#0076ff;--blue2:#5aa2ff;--green:#4ba433;--green2:#7fd36a;--red:#ff5a4a;--amber:#ffb547;--r:10px;--rl:14px;--font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 var(--font)}
+a{color:var(--blue2)}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{border-bottom:1px solid var(--line);font-size:.82rem;color:var(--mut);padding:.6rem 0;background:var(--bg2)}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.2rem 0 2.6rem;background:radial-gradient(55rem 22rem at 15% 0,#22305a 0,var(--bg) 70%)}
+blockquote{margin:0 0 1.5rem;padding:.9rem 1.1rem;border:1px solid var(--line);border-left:3px solid var(--blue);background:var(--card);border-radius:var(--r);font:.83rem/1.6 var(--mono);color:var(--fg);overflow-wrap:anywhere}
+blockquote cite{display:block;font:normal .8rem var(--font);margin-top:.35rem;color:var(--mut)}
+h1,h2,h3{color:var(--fg);letter-spacing:-.015em}
+h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.1;margin:.2rem 0 1rem;font-weight:700}
+h2{font-size:clamp(1.4rem,3.4vw,1.9rem);line-height:1.2;margin:0 0 .8rem;font-weight:600}
+h3{font-size:1rem;margin:0 0 .4rem;font-weight:600}
+.lead{font-size:1.06rem;max-width:48rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-block;padding:.6rem 1.1rem;border-radius:var(--r);background:var(--blue);color:#fff;font:600 .92rem var(--font);text-decoration:none;border:1px solid var(--blue);cursor:pointer}
+.btn:hover{background:#1a86ff}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn.sm{padding:.4rem .8rem;font-size:.84rem}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+section{padding:2.8rem 0;border-top:1px solid var(--line)}
+.kicker{color:var(--blue2);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin:0 0 .5rem;font-family:var(--mono)}
+.strip{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:.8rem .9rem;font-family:var(--mono);font-size:.75rem;overflow-wrap:anywhere;color:var(--fg)}
+.ev b{color:var(--red)}.ev .n{color:var(--mut);display:block;font-family:var(--font);font-size:.74rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.87rem;margin-top:1rem}
+.tbl th,.tbl td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td{overflow-wrap:anywhere}.tbl th{background:var(--card);color:var(--fg);font-weight:600}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre{background:#11131d;color:#e6e6e6;border:1px solid var(--line);border-radius:var(--r);padding:1rem;overflow-x:auto;font:.76rem/1.55 var(--mono);margin:.8rem 0}
+code{font-family:var(--mono);font-size:.86em}p code,li code,td code{overflow-wrap:anywhere;background:var(--card);padding:0 .25em;border-radius:4px}
+.bad{color:var(--red)}.ok{color:var(--green2)}.warn{color:var(--amber)}
+details{border:1px solid var(--line);border-radius:var(--r);padding:.8rem 1rem;margin-top:1rem;background:var(--bg2)}
+summary{cursor:pointer;font-weight:600;color:var(--fg)}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.35rem 0;font-size:.9rem}
+.names{font-size:.82rem;color:var(--mut)}
+.cards{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));margin-top:1.2rem}
+.card{border:1px solid var(--line);border-radius:var(--rl);padding:1.1rem;background:var(--card)}
+.card p{margin:0;font-size:.93rem}
+.demo{border:1px solid var(--line);border-radius:var(--rl);padding:1.1rem;margin-top:1rem;background:var(--bg2)}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0}
+.two{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+label{font-size:.86rem;color:var(--fg);font-weight:500;display:block;margin-bottom:.25rem}
+textarea{width:100%;background:#11131d;color:#e6e6e6;border:1px solid var(--line);border-radius:var(--r);padding:.5rem .6rem;font:.74rem/1.5 var(--mono);resize:vertical}
+.verdict{font-weight:700;font-size:1.05rem;margin:.8rem 0 .3rem}
+.out{list-style:none;padding:0;margin:.4rem 0}
+.out li{border:1px solid var(--line);border-radius:var(--r);padding:.55rem .7rem;margin:.4rem 0;background:var(--card);font-size:.88rem}
+.tag{display:inline-block;font:600 .7rem var(--mono);padding:.05rem .4rem;border-radius:5px;margin-right:.4rem;vertical-align:1px}
+.t-block{background:#4a1f1f;color:#ffb3aa}.t-warn{background:#4a3a14;color:#ffd58a}.t-ok{background:#1f3d1a;color:#a8e69a}.t-info{background:#1c2d4d;color:#9cc4ff}
+.cite{color:var(--mut);font-size:.78rem;display:block;margin-top:.15rem}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mut);font-size:.85rem}
+@media (max-width:480px){body{font-size:15.5px}.wrap{padding:0 1rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with DefiLlama</span><span>Kanishk Thakar · 11 Dec 2026 · for Developer (open application)</span></div></div>
+
+<header class="hero"><div class="wrap">
+<blockquote>“Open source: All data must be reproducible, our methodology must be fully auditable for all of our data”<cite>DefiLlama careers README, “Why defillama is important”</cite></blockquote>
+<h1>Click “code” on Bybit’s TVL.<br>GitHub says 404.</h1>
+<p class="lead">68 exchange listings in <code>api.llama.fi/protocols</code>, Bybit, Robinhood, MEXC and Deribit among them, $36.0B of tracked assets in all, point their <code>tvlCodePath</code> at <code>.registries/cex/index.js</code>. That path has never existed: the code is at <code>cex/index.js</code>. The cause is one <code>String.replace</code> in <code>registries/index.js</code>. I wrote the one-line fix with a test, and for the job itself I built an adapter PR pre-review that runs the checks from your own adapter guide in the browser.</p>
+<div class="btns"><a class="btn" href="#demo">Try the PR pre-review</a><a class="btn ghost" href="#found">See the 68 links</a></div>
+</div></header>
+
+<main>
+<section id="evidence"><div class="wrap">
+<p class="kicker">Live evidence · checked 11 Dec 2026, 14:47 and 14:49 UTC</p>
+<div class="strip">
+<div class="ev"><span class="n">result 1 of 68 · Bybit · $12.45B</span>tvlCodePath → …/blob/main/<b>.registries</b>/cex/index.js<br>GET → <b>404</b></div>
+<div class="ev"><span class="n">result 2 of 68 · Robinhood · $9.71B</span>tvlCodePath → …/blob/main/<b>.registries</b>/cex/index.js<br>GET → <b>404</b></div>
+<div class="ev"><span class="n">result 3 of 68 · MEXC · $2.94B</span>tvlCodePath → …/blob/main/<b>.registries</b>/cex/index.js<br>GET → <b>404</b></div>
+<div class="ev"><span class="n">control · Binance CEX (own folder)</span>tvlCodePath → …/blob/main/projects/binance/index.js<br>GET → <span class="ok">200</span></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>7,505 code links. 68 go nowhere. All 68 are exchanges.</h2>
+<p>Every protocol in <code>https://api.llama.fi/protocols</code> carries a <code>tvlCodePath</code>: the GitHub link that lets anyone audit how its TVL is computed. I compared all 7,505 of them with the file tree of <code>DefiLlama-Adapters@main</code> (commit <code>7c7e052</code>). 7,437 resolve. 68 do not, and they all share one path: <code>.registries/cex/index.js</code>. Those are the CEX adapters that the June 2026 migration (#19742) moved into the <code>cex/</code> registry.</p>
+<p>The path comes from <code>registries/index.js</code>, which labels each registry file with <code>route.replace('./', 'registries/')</code>. That works for <code>'./aave.js'</code>. For the newest route, <code>'../cex/index.js'</code>, the first <code>./</code> is inside <code>..</code>, so the label becomes <code>.registries/cex/index.js</code>. The adapters run fine. Only the link to their methodology is wrong, for exactly the listings where people most often ask “where does this number come from?”</p>
+<div class="scroll"><table class="tbl">
+<tr><th>Checked 11 Dec 2026</th><th>CEX listings in the cex/ registry</th><th>Listings with their own projects/ folder</th></tr>
+<tr><td>Listings checked</td><td>68</td><td>3,484 projects/ + 3,952 registries/ + 1 folder</td></tr>
+<tr><td>tvlCodePath</td><td class="bad">…/blob/main/.registries/cex/index.js</td><td class="ok">…/blob/main/projects/&lt;name&gt;/index.js</td></tr>
+<tr><td>Path in repo tree</td><td class="bad">no (0 of 4,586 entries)</td><td class="ok">yes (7,437 of 7,437)</td></tr>
+<tr><td>GitHub status</td><td class="bad">404</td><td class="ok">200</td></tr>
+<tr><td>TVL behind the link</td><td>$36.0B</td><td>n/a</td></tr>
+<tr><td>Run 1 / run 2</td><td>broken 68 / broken 68</td><td>ok 7,437 / ok 7,437</td></tr>
+</table></div>
+<details><summary>All 68 listings (largest TVL first)</summary><p class="names" id="names"></p></details>
+<details><summary>Full audit: what else I checked (passive only)</summary>
+<ul>
+<li><b>API and repo:</b> 9,233 protocols in <code>/protocols</code>; 1,728 have no <code>tvlCodePath</code> (expected for listings without an adapter); 7,505 have one; 68 broken. Repo tree fetched in full (4,586 entries, not truncated).</li>
+<li><b>Same guide, one letter:</b> <code>skills/adapter-author/SKILL.md</code> sends liquidations data to <code>metadata@defilama.com</code> (one “l”). That domain has an A record and no MX record, so mail to it is not delivered to you. The row above it spells <code>defillama.com</code> correctly.</li>
+<li><b>defillama.com:</b> <code>robots.txt</code> returns 200 and says <code>Allow: /</code> with two sitemaps, but the home page, both sitemaps and <code>/protocol/bybit</code> return a 403 Cloudflare challenge to a non-browser client, so I could not crawl the sitemap URLs. I did not try to get past the challenge. <code>/.well-known/security.txt</code>: 404.</li>
+<li><b>Headers on the challenge response:</b> CSP, X-Frame-Options SAMEORIGIN, Referrer-Policy, Permissions-Policy and nosniff present.</li>
+<li><b>Docs:</b> <code>docs.llama.fi</code> 200, <code>api-docs.defillama.com</code> 200. <code>api.llama.fi/protocols</code> 200, 9.86 MB uncompressed, <code>Access-Control-Allow-Origin: *</code> (the live check below uses that).</li>
+<li><b>Careers README:</b> 2 of 2 links return 200.</li>
+</ul></details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Join the path; don’t replace the first “./”.</h2>
+<p><code>path.posix.join('registries', route)</code> gives <code>registries/aave.js</code> for every existing <code>./</code> route and <code>cex/index.js</code> for the CEX route. One line in <code>registries/index.js</code>, and it also fixes the file name printed in the duplicate-key warning.</p>
+<p>It leaves the adapters alone: no TVL code, keys or exports change, only <code>meta.moduleFilePath</code>. After the next build of <code>tvlModules.json</code>, the 68 links should point at <code>cex/index.js</code>, which returns 200.</p>
+<pre>// registries/index.js
++const path = require('path')
+ ...
+-    const routeFile = route.replace('./', 'registries/')
++    const routeFile = path.posix.join('registries', route)</pre>
+<p>Test: every route in <code>adapterRoutes</code>, mapped both ways, checked against the repo tree at <code>7c7e052</code>.</p>
+<pre>$ node fix.test.js adapters-tree.txt
+  before: ../cex/index.js -> .registries/cex/index.js (not in repo)
+before: pass 23, fail 1
+after: pass 24, fail 0</pre>
+<p>A one-line check after deploy. It should print <code>0</code>:</p>
+<pre>curl -s https://api.llama.fi/protocols | grep -o '"tvlCodePath":"[^"]*\.registries/' | wc -l</pre>
+<div class="row"><button class="btn sm" id="live">Run the check live in this browser</button><span id="liveout" class="names">Downloads /protocols (9.9 MB) and the repo tree from api.github.com. Nothing is sent anywhere.</span></div>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>Adapter PR pre-review</h2>
+<p>Your careers page says devs “list new protocols and review PRs”. This tool reads a PR the way your <code>adapter-author</code> guide, <code>validation-and-pr.md</code> and <code>pull_request_template.md</code> say a reviewer should: repository fit, fetch-only TVL, lockfile edits, packages not in <code>package.json</code>, <code>doublecounted</code> without a named overlap, borrowed assets in TVL, missing methodology, empty listing fields. It then prints the exact <code>node test.js</code> command for the adapter shape and a review comment.</p>
+<div class="demo">
+<div class="row"><button class="btn sm" data-s="bad">Load: risky new listing</button><button class="btn sm ghost" data-s="good">Load: clean ERC4626 listing</button><button class="btn sm ghost" data-s="fees">Load: fees adapter</button></div>
+<div class="two">
+<div><label for="files">Changed files (one per line)</label><textarea id="files" rows="5"></textarea></div>
+<div><label for="body">PR body</label><textarea id="body" rows="5"></textarea></div>
+</div>
+<label for="code" style="margin-top:.6rem">Adapter code</label><textarea id="code" rows="12"></textarea>
+<div class="row"><button class="btn" id="run">Review this PR</button></div>
+<div id="result" aria-live="polite"></div>
+</div>
+<p><b>How it works.</b> Plain JavaScript, in this page. It parses the file list for the adapter shape (folder, single file, or registry key) and for files the guide forbids, scans the code for on-chain calls (<code>api.call</code>, <code>multiCall</code>, <code>sumTokens2</code>, <code>getLogs</code>, <code>api.add</code>) against HTTP fetches, checks exports (<code>methodology</code>, <code>doublecounted</code>, <code>misrepresentedTokens</code>, <code>borrowed</code>), and checks the template fields in the PR body. Each finding quotes the line of your guide it comes from. It does not run the adapter; it tells you which <code>node test.js</code> to run and what to read in its output.</p>
+</div></section>
+
+<section id="fit"><div class="wrap">
+<p class="kicker">Developer · remote</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build data pipelines and the checks that keep them honest.</p>
+<div class="cards">
+<div class="card"><h3>“Methodology must be fully auditable”</h3><p>On LeafScope I reported 99.41% internal and 17.51% external accuracy side by side instead of the flattering number. This page does the same for code links: 7,437 that work, 68 that don’t, with the script.</p></div>
+<div class="card"><h3>“Strong initiative”</h3><p>Nobody asked for this check. I followed a link your README invites people to follow, found the break, and traced it to one line with a test.</p></div>
+<div class="card"><h3>“Talking to users directly … implementing features”</h3><p>At Taiuo Tech I build FastAPI + Next.js + Expo workflows for US clients, with structured response validation, and ship changes straight from their feedback.</p></div>
+<div class="card"><h3>“Speed of execution”</h3><p>My NMIMS exam timetable generator (OR-Tools CP-SAT) reads messy spreadsheets and has an independent validator, so a fast change can’t quietly break a schedule.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Async suits me. I can overlap with US/EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section id="cta"><div class="wrap">
+<h2>Want the 68 code links fixed this week?</h2>
+<p>I can open the one-line PR with the test, add the check to CI so a new registry route can’t break links again, and correct the <code>defilama.com</code> address in the guide.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/registries/index.js">registries/index.js on GitHub</a></p>
+</div></section>
+</main>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 11 Dec 2026. Not affiliated with DefiLlama. DefiLlama did not commission or review it.</div></footer>
+
+<script>
+const BROKEN=[["Bybit", "bybit", "bybit/index.js", 12445.7], ["Robinhood", "robinhood", "robinhood/index.js", 9705.9], ["MEXC", "mexc", "mexc-cex/index.js", 2943.5], ["Deribit", "deribit", "deribit/index.js", 2437.1], ["Crypto-com", "crypto-com", "crypto-com/index.js", 1510.2], ["Poloniex", "poloniex", "poloniex-cex/index.js", 1070.2], ["Bitkub", "bitkub", "bitkub-cex/index.js", 953.8], ["HashKey Exchange", "hashkey-exchange", "hashkey-exchange/index.js", 813.9], ["SwissBorg", "swissborg", "swissborg/index.js", 517.6], ["OSL Exchange", "osl-exchange", "osl/index.js", 442.8], ["BingX", "bingx", "bing-cex/index.js", 399.3], ["Bitvavo", "bitvavo", "bitvavo/index.js", 394.3], ["Indodax", "indodax", "indodax/index.js", 364.1], ["Bitunix", "bitunix", "bitunix-cex/index.js", 344.2], ["Korbit", "korbit", "korbit/index.js", 309.9], ["Phemex", "phemex", "phemex/index.js", 209.1], ["WEEX", "weex", "weex-cex/index.js", 174.3], ["CoinDCX", "coindcx", "coindcx/index.js", 108.5], ["Ourbit", "ourbit", "ourbit/index.js", 82.0], ["Pionex", "pionex", "pionex-cex/index.js", 74.2], ["VALR", "valr", "valr-cex/index.js", 70.9], ["BloFin", "blofin", "blofin-cex/index.js", 69.4], ["Biconomy.com", "biconomy.com", "biconomy-cex/index.js", 66.6], ["Toobit", "toobit", "toobit/index.js", 50.8], ["Gate US", "gate-us", "gate-us/index.js", 47.4], ["BYDFi", "bydfi", "bydfi/index.js", 42.3], ["Coinstore", "coinstore", "coinstore/index.js", 37.3], ["Zoomex", "zoomex", "zoomex-cex/index.js", 31.1], ["Coin8", "coin8", "coin8-cex/index.js", 30.6], ["Niza", "niza", "niza/index.js", 29.6], ["BigONE", "bigone", "bigone/index.js", 28.9], ["OrangeX", "orangex", "orangex-cex/index.js", 26.8], ["Byte Exchange", "byte-exchange", "bytedex-cex/index.js", 25.8], ["BitKan", "bitkan", "bitkan/index.js", 18.9], ["Hibt", "hibt", "hibt/index.js", 18.6], ["BitVenus", "bitvenus", "bitvenus/index.js", 12.3], ["Okcoin", "okcoin", "okcoin/index.js", 12.3], ["Hotcoin", "hotcoin", "hotcoin/index.js", 10.0], ["ProBit Global", "probit-global", "probit/index.js", 9.1], ["Nexo", "nexo", "nexo-cex/index.js", 8.1], ["Bitlo", "bitlo", "bitlo-cex/index.js", 6.2], ["LeveX", "levex", "levex/index.js", 4.7], ["HashKey Global", "hashkey-global", "hashkey/index.js", 4.5], ["LBank", "lbank", "lbank-exchange/index.js", 4.3], ["NBX", "nbx", "nbx/index.js", 4.2], ["BitMart", "bitmart", "bitmark/index.js", 3.6], ["Flipster", "flipster", "flipster/index.js", 3.2], ["P2PB2B", "p2pb2b", "p2pb2b/index.js", 3.2], ["Webot", "webot", "webot/index.js", 2.5], ["Tothemoon", "tothemoon", "tothemoon/index.js", 2.3], ["Coinsquare", "coinsquare", "coinsquare/index.js", 1.8], ["NonKYC", "nonkyc", "nonkyc/index.js", 1.1], ["CEX.IO", "cex.io", "cex-io/index.js", 1.1], ["WOO X", "woo-x", "woo-cex/index.js", 1.1], ["BTSE", "btse", "btse/index.js", 0.9], ["Latoken", "latoken", "latoken/index.js", 0.2], ["TradeOgre", "tradeogre", "TradeOgre/index.js", 0.0], ["Fastex", "fastex", "fastex/index.js", 0.0], ["CoinW", "coinw", "coinw/index.js", 0.0], ["Arkham Exchange", "arkham-exchange", "arkham-exchange/index.js", 0.0], ["Websea", "websea", "websea.js", 0.0], ["BiTomato", "bitomato", "bitomato/index.js", 0.0], ["GroveX", "grovex", "grovex/index.js", 0.0], ["Exmo", "exmo", "exmo/index.js", 0.0], ["Bake.io", "bake.io", "cake-defi/index.js", 0.0], ["21.co", "21.co", "21-co/index.js", 0.0], ["SCLiTE", "sclite", "sclite/index.js", 0.0], ["Bitmex", "bitmex", "bitmex/index.js", 0.0]];
+document.getElementById('names').textContent=BROKEN.map(b=>b[0]+' ($'+(b[3]>=1000?(b[3]/1000).toFixed(2)+'B':b[3].toFixed(1)+'M')+')').join(', ');
+
+/* live check */
+document.getElementById('live').onclick=async()=>{
+  const o=document.getElementById('liveout');o.textContent='Downloading…';
+  try{
+    const [ps,tree]=await Promise.all([fetch('https://api.llama.fi/protocols').then(r=>r.json()),fetch('https://api.github.com/repos/DefiLlama/DefiLlama-Adapters/git/trees/main?recursive=1').then(r=>r.json())]);
+    if(!tree.tree) throw new Error('GitHub API: '+(tree.message||'no tree'));
+    const files=new Set(tree.tree.map(t=>t.path)),pre='https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/';
+    let ok=0,bad=0;const paths={};
+    for(const p of ps){const u=p.tvlCodePath;if(!u)continue;const path=u.startsWith(pre)?u.slice(pre.length).split('#')[0]:u;if(files.has(path))ok++;else{bad++;paths[path]=(paths[path]||0)+1}}
+    o.innerHTML='<b>'+new Date().toISOString().slice(0,16).replace('T',' ')+' UTC</b>: '+(ok+bad)+' code links, <span class="ok">'+ok+' resolve</span>, <span class="'+(bad?'bad':'ok')+'">'+bad+' broken</span>'+Object.entries(paths).map(([p,n])=>' · '+n+' → '+p.replace(/</g,'&lt;')).join('');
+  }catch(e){o.textContent='Could not run: '+e.message}
+};
+
+/* PR pre-review */
+const S={
+bad:{files:`projects/llamafarm-vaults/index.js
+package.json
+pnpm-lock.yaml`,body:`New listing: LlamaFarm Vaults
+
+##### Name (to be shown on DefiLlama):
+LlamaFarm
+##### Twitter Link:
+
+##### Website Link:
+https://example.org
+##### Chain:
+Ethereum
+##### methodology (what is being counted as tvl, how is tvl being calculated):
+`,code:`const axios = require("axios");
+const dayjs = require("dayjs");
+
+async function tvl() {
+  const { data } = await axios.get("https://api.example.org/v1/tvl");
+  return { tether: data.totalUsd };
+}
+
+module.exports = {
+  doublecounted: true,
+  misrepresentedTokens: true,
+  ethereum: { tvl },
+};`},
+good:{files:`projects/llamafarm-vaults/index.js`,body:`##### Name (to be shown on DefiLlama):
+LlamaFarm Vaults
+##### Twitter Link:
+https://x.com/example
+##### Website Link:
+https://example.org
+##### Chain:
+Ethereum, Base
+##### Category (full list at https://defillama.com/categories):
+Yield
+##### methodology (what is being counted as tvl, how is tvl being calculated):
+Sum of totalAssets() of each ERC4626 vault, read on-chain. Vault list from the factory.
+Allow edits by maintainers: enabled`,code:`const VAULTS = {
+  ethereum: ["0x1111111111111111111111111111111111111111", "0x2222222222222222222222222222222222222222"],
+  base: ["0x3333333333333333333333333333333333333333"],
+};
+
+async function tvl(api) {
+  const vaults = VAULTS[api.chain];
+  const assets = await api.multiCall({ abi: "address:asset", calls: vaults });
+  const bals = await api.multiCall({ abi: "uint256:totalAssets", calls: vaults });
+  api.add(assets, bals);
+}
+
+module.exports = {
+  methodology: "Sum of totalAssets() of each ERC4626 vault, read on-chain.",
+  ethereum: { tvl },
+  base: { tvl },
+};`},
+fees:{files:`projects/llamaswap/fees.js`,body:`Adds daily fees and revenue for LlamaSwap`,code:`const adapter = {
+  version: 2,
+  adapter: { ethereum: { fetch: async (options) => {
+    const dailyFees = options.createBalances();
+    const dailyRevenue = options.createBalances();
+    return { dailyFees, dailyRevenue };
+  }}},
+};
+module.exports = adapter;`}};
+const $=id=>document.getElementById(id);
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const s=S[b.dataset.s];$('files').value=s.files;$('body').value=s.body;$('code').value=s.code;review()});
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function review(){
+  const files=$('files').value.split(/\n/).map(s=>s.trim()).filter(Boolean),code=$('code').value,body=$('body').value,F=[];
+  const add=(lvl,msg,cite)=>F.push({lvl,msg,cite});
+  const g='adapter-author/SKILL.md',v='validation-and-pr.md',t='pull_request_template.md';
+  // repo fit
+  if(/daily(Fees|Revenue|Volume)|\bfetch\s*:/.test(code)||/\b(fees|revenue|volume)\b/i.test(files.join(' ')+' '+body.split('\n')[0]))
+    {add('block','This is a volume/fees/revenue adapter. It belongs in DefiLlama/dimension-adapters, not here. Stopping the review.',g+': “Volume, fees, or revenue → DefiLlama/dimension-adapters”');return show(F,'');}
+  // lockfiles
+  const lock=files.filter(f=>/(^|\/)(package\.json|package-lock\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml)$/.test(f));
+  if(lock.length) add('block','Changes '+lock.join(', ')+'. CI rejects these for adapter PRs; ask the author to revert them.',v+': “.github/workflows/test.yml rejects these changes”');
+  // npm deps
+  const DEPS=["@coral-xyz/anchor","@defillama/sdk","@project-serum/anchor","@solana/web3.js","@supercharge/promise-pool","axios","bignumber.js","blakejs","bn.js","borsh","bs58","buffer-layout","curve25519-js","dotenv","eslint","ethers","graphql","graphql-request","hi-base32","js-sha512","limiter","miscreant","p-limit","ws"]; // package.json @ 7c7e052
+  const reqs=[...code.matchAll(/require\(\s*["']([^"'.][^"']*)["']\s*\)/g)].map(m=>m[1]).filter(r=>!DEPS.includes(r)&&!DEPS.some(d=>r.startsWith(d+'/'))&&!/^(fs|path|crypto|util|http|https|url)$/.test(r));
+  if(reqs.length) add('block','Requires '+reqs.join(', ')+', which is not in the repo\'s package.json. Use an existing helper instead of adding a dependency.',g+': “Do not add project-specific npm dependencies.”');
+  // fetch-only
+  const onchain=/api\.(call|multiCall|add|sumTokens|getLogs)|sumTokens2|getLogs\(|multiCall\(|sumTokensExport|\bcall\(\{/.test(code);
+  const http=/axios|fetchURL|\bfetch\(|https?:\/\/[^"'\s]*api|\bget\(\s*["'`]https?:/.test(code);
+  if(http&&!onchain) add('block','TVL comes from an HTTP response with no on-chain call. New listings must compute TVL from chain data (an API may only list pools/vaults).',g+': “Do not create fetch/API-only TVL adapters for new projects.”');
+  else if(http&&onchain) add('info','Uses an API and on-chain calls. Fine if the API only discovers addresses and the amounts come from chain reads.',g+': “API-assisted discovery is acceptable…”');
+  else if(onchain) add('ok','TVL is read on-chain.',g);
+  // flags
+  if(/doublecounted\s*:\s*true/.test(code)&&!/doublecount|overlap|also listed|counted in/i.test((code.replace(/doublecounted\s*:\s*true/,''))+body))
+    add('warn','doublecounted: true with no named protocol it overlaps with. Ask which listed protocol already counts these assets.',g+': “Bad: mark something doublecounted without naming the other listed protocol”');
+  if(/misrepresentedTokens\s*:\s*true|permitFailure\s*:\s*true/.test(code))
+    add('warn','Sets misrepresentedTokens or permitFailure. Ask why; these flags must not hide uncertainty.',g+': “Do not set doublecounted, misrepresentedTokens, or permitFailure to hide uncertainty.”');
+  if(/borrow/i.test(code)&&!/borrowed\s*:/.test(code))
+    add('warn','Reads borrow data but exports no borrowed bucket. Borrowed assets must not be in base TVL.',g+': “Do not count borrowed assets as base TVL”');
+  if(/return\s*\{\s*(tether|usd|usd-coin)\s*:/.test(code))
+    add('warn','Returns a USD figure as a token balance. Return token balances (api.add) so prices come from DefiLlama.',g+': “Bad: return a third-party API\'s total TVL number”');
+  if(!/methodology\s*:/.test(code)&&!/methodology[^\n]*\n\s*\S{10,}/i.test(body))
+    add('warn','No methodology, in the code or the PR body.',t+': “methodology (what is being counted as tvl…)”');
+  // template fields for new listings
+  const isNew=files.some(f=>/^projects\//.test(f))&&/Name \(to be shown/i.test(body);
+  if(isNew){
+    const fields=['Name (to be shown on DefiLlama)','Twitter Link','Website Link','Chain','Category','methodology'];
+    const empty=fields.filter(f=>{const i=body.indexOf(f);if(i<0)return true;const rest=body.slice(i).split('\n').slice(1);const nxt=(rest.find(l=>l.trim())||'');return /^#####/.test(nxt.trim())||!nxt.trim()});
+    if(empty.length) add('warn','Listing fields left empty: '+empty.join(', ')+'. Leave TODO rather than guess.',t+' / '+v+': “Do not invent missing facts.”');
+    else add('ok','Listing template fields filled.',t);
+  }
+  if(!/allow edits by maintainers/i.test(body)) add('info','Remind the author to enable “Allow edits by maintainers”.',t+': “Please enable Allow edits by maintainers”');
+  // test command
+  const adapter=files.find(f=>/^projects\/.+\.js$/.test(f)&&!/\/helper\//.test(f)), reg=files.find(f=>/^(registries|cex)\//.test(f));
+  let cmd=adapter?('node test.js '+adapter):reg?('node test.js <protocol-key added in '+reg+'>'):'';
+  if(cmd) add('info','Run: '+cmd+' — then check total TVL exists, chain keys are right, unknown-token and price warnings are explained, zero TVL has a reason.',v+': “Interpret test output … Do more than say it passed.”');
+  show(F,cmd);
+}
+function show(F,cmd){
+  const blocks=F.filter(f=>f.lvl==='block').length,warns=F.filter(f=>f.lvl==='warn').length;
+  const verdict=blocks?'<span class="bad">Request changes</span> · '+blocks+' blocking, '+warns+' to ask':warns?'<span class="warn">Comment</span> · '+warns+' to ask':'<span class="ok">Ready to test</span>';
+  const comment=(blocks||warns)?'Thanks for the PR! Before we can test it:\n'+F.filter(f=>f.lvl==='block'||f.lvl==='warn').map((f,i)=>(i+1)+'. '+f.msg).join('\n')+(cmd?'\n\nOnce updated, '+cmd+' should show the TVL per chain.':''):'Looks good, thanks! Running '+(cmd||'node test.js')+' now.';
+  $('result').innerHTML='<p class="verdict">'+verdict+'</p><ul class="out">'+F.map(f=>'<li><span class="tag t-'+f.lvl+'">'+f.lvl.toUpperCase()+'</span>'+esc(f.msg)+'<span class="cite">'+esc(f.cite)+'</span></li>').join('')+'</ul><label>Draft review comment</label><pre>'+esc(comment)+'</pre>';
+}
+$('run').onclick=review;
+S&&document.querySelector('[data-s="bad"]').click();
+</script>
+</body>
+</html>
