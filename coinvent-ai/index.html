@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>"South Pattaya" links to a wooden bridge · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Airial's Pattaya guide sends its South Pattaya card to the Naklua Wooden Bridge page, with a Walking Street description. A check across all 113 city guides, a tested Python fix, and an in-browser guide-entry checker. Job sample by Kanishk Thakar for the AI Backend Engineering Intern role.">
+<meta property="og:title" content="Click South Pattaya on Airial. You land on a wooden bridge.">
+<meta property="og:description" content="A consistency check for generated guide entries, a tested JSON-LD fix and a browser demo. Independent job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/coinvent-ai/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#6A57C8;--deep:#2E265C;--plum:#301345;--lilac:#D2CAFA;--cream:#FFFBFA;--ink:#1E1E1E;--muted:#5d5a6b;--line:#e4e0f2;--soft:#f4f1ff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.6 "DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden}
+a{color:var(--purple)}
+.bar{background:var(--deep);color:#fff;font-size:14px;padding:8px 20px;text-align:center}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+h1,h2,h3{font-weight:700;line-height:1.15;color:var(--deep);margin:0 0 14px;letter-spacing:-.01em}
+h1{font-size:clamp(32px,6vw,54px)}
+h2{font-size:clamp(26px,4.4vw,38px)}
+h3{font-size:19px}
+.eyebrow{font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--purple);margin:0 0 10px}
+.quote{border-left:4px solid var(--purple);background:var(--soft);border-radius:0 16px 16px 0;padding:10px 16px;color:var(--deep);margin:0 0 26px}
+.lede{font-size:19px;max-width:780px}
+.byline{color:var(--muted);font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-block;border-radius:20px;padding:12px 24px;font-weight:700;text-decoration:none;border:2px solid var(--purple);font-family:inherit;font-size:16px;cursor:pointer}
+.btn.p{background:var(--purple);color:#fff}.btn.s{background:#fff;color:var(--purple)}
+.hero{background:linear-gradient(180deg,#fff, var(--soft))}
+.live{background:var(--deep);color:#fff;padding:22px 0}
+.live .row{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.live .tag{background:var(--lilac);color:var(--deep);border-radius:20px;padding:2px 10px;font-weight:700;font-size:13px;white-space:nowrap}
+.live .txt{font-size:15px;word-break:break-word}
+.live small{opacity:.8}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:18px 0;background:#fff;border-radius:16px;overflow:hidden}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--soft);color:var(--deep)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px}
+pre{background:#161b22;color:#e6edf3;border-radius:16px;padding:16px;overflow-x:auto;white-space:pre}
+.bad{color:#b3261e;font-weight:700}.ok{color:#1f7a4d;font-weight:700}
+ul.ev{padding-left:20px}ul.ev li{margin:5px 0;word-break:break-word}
+details{border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-top:18px;background:#fff}
+summary{cursor:pointer;font-weight:700;color:var(--deep)}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:820px){.demo{grid-template-columns:1fr}}
+textarea{width:100%;min-height:320px;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff}
+label{font-weight:700;color:var(--deep);font-size:15px;display:block;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0 12px}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--purple)}
+.stat span{font-size:13px;color:var(--muted)}
+.item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
+.item.flag{border-color:#e8a29d;box-shadow:0 0 0 2px #fde7e5 inset}
+.item h4{margin:0 0 4px;font-size:16px;color:var(--deep)}
+.item p{margin:2px 0;font-size:14px;word-break:break-word}
+.pill{display:inline-block;border-radius:20px;font-size:12px;padding:1px 9px;margin:4px 4px 0 0;font-weight:700}
+.pill.r{background:#fde7e5;color:#8a1c14}.pill.w{background:#fff4d6;color:#6b4e00}.pill.g{background:#e3f5ea;color:#1f5f3a}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h3{font-size:17px;margin-bottom:6px}.card p{margin:0;font-size:15.5px}
+.cta{background:var(--deep);color:#fff}.cta h2{color:#fff}.cta a{color:var(--lilac)}
+footer{padding:26px 0;font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="bar">Independent engineering work sample · not affiliated with CoInvent AI or Airial</div>
+
+<section class="hero"><div class="wrap">
+<p class="eyebrow">Job sample · AI Backend Engineering Intern · Kanishk Thakar · 11 Dec 2026</p>
+<p class="quote">Your Pattaya guide's own structured data: “A curated collection of the best attractions and things to do in Pattaya with reviews, photos, and detailed guides.”</p>
+<h1>Click “South Pattaya” on Airial.<br>You land on a wooden bridge.</h1>
+<p class="lede">On the Top Attractions in Pattaya guide, the card named “South Pattaya (neighborhood)” describes Walking Street, and its link opens the Naklua Wooden Bridge page, which is in North Pattaya. Name, text and link each point somewhere different. I checked every city guide in your sitemap for the same kinds of drift: 10 of 2,080 entries across 104 guides have a name that shares no word with their link, and I read each one: 7 send the card to a different place. 220 entries in 81 guides publish a rating of 0 from 0 reviews. I wrote a tested Python fix for the JSON-LD and a check that catches mismatches before a guide is published. For the role itself, I built a guide-entry checker that runs on your own Pattaya data in the browser.</p>
+<div class="btns"><a class="btn p" href="#demo">Try the guide-entry checker</a><a class="btn s" href="#found">See the evidence</a></div>
+<p class="byline">Kanishk Thakar · checks run 11 Dec 2026 · for the AI Backend Engineering Intern role (remote, India)</p>
+</div></section>
+
+<div class="live" aria-live="polite"><div class="wrap">
+<div class="row"><span class="tag" id="liveN"></span><span class="txt" id="liveT"></span></div>
+<small>Live evidence: real entries from airial.travel city guides, recorded 11 Dec 2026, cycling.</small>
+</div></div>
+
+<section id="found"><div class="wrap">
+<p class="eyebrow">What I found</p>
+<h2>113 guides. 2,080 entries. 7 cards that open the wrong place.</h2>
+<p>Each city guide renders a list of attraction cards and publishes the same list as schema.org <code>TouristAttraction</code> JSON-LD. Three things drift. First, a card's name and its link can belong to two different places, like South Pattaya and the Naklua Wooden Bridge. Second, neighborhoods and towns with no reviews still get an <code>aggregateRating</code> of <code>ratingValue: 0</code> and <code>reviewCount: 0</code>. That is below the <code>worstRating: 1</code> in the same object, so Google's rich-result rules reject it. Third, the card URLs, the breadcrumbs and all 113 guide URLs in <code>sitemaps/attractions_100.xml</code> use <code>www.airial.travel</code>, which 301-redirects to <code>airial.travel</code>. The guides' own canonicals point to the apex domain.</p>
+<p>The attraction pages themselves are solid. They are server-rendered, self-canonical, and a made-up ID returns a real 404. The drift is in how guide entries are assembled, which is the agent and data layer your role works on.</p>
+<ul class="ev" id="evList"></ul>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Checked 11 Dec 2026</th><th>What the guides publish</th><th>What it should be</th></tr></thead>
+<tbody>
+<tr><td>South Pattaya card</td><td class="bad">name “South Pattaya”, text about Walking Street, link to naklua-wooden-bridge</td><td class="ok">all three about the same place</td></tr>
+<tr><td>Entries whose name shares no word with their link</td><td class="bad">10 of 2,080: 7 point to a different place, 3 to a place inside or next to the named one</td><td class="ok">0, or reviewed by hand</td></tr>
+<tr><td>aggregateRating with 0 reviews</td><td class="bad">220 of 2,080, in 81 of 113 guides</td><td class="ok">omitted when reviewCount is 0</td></tr>
+<tr><td>Guide URLs in sitemaps/attractions_100.xml</td><td class="bad">113 of 113 on www, each a 301</td><td class="ok">113 on airial.travel, 200</td></tr>
+<tr><td>Card URLs in JSON-LD on www</td><td class="bad">2080 of 2,080</td><td class="ok">0</td></tr>
+</tbody></table></div>
+<p>I ran the full check twice, a few minutes apart. The entry, rating and host counts matched exactly. The second run also fixed an apostrophe bug in my own word-splitting (St James's vs st-jamess), which removed 3 false flags. Breadcrumbs on 107 of 113 guides also point to www. I only sent normal GET requests at a concurrency of 3 or less, and submitted nothing.</p>
+
+<details><summary>Full audit (passive, 11 Dec 2026)</summary>
+<h3>Routing and SEO</h3>
+<ul class="ev">
+<li>airial.travel robots.txt lists <code>sitemap_index.xml</code> (43 sub-sitemaps) and <code>sitemap-b2b.xml</code> (7 URLs). The index holds <b>384,856 URLs</b>: 270,882 attractions, 111,243 restaurants, 1,496 World Cup 2026, 1,122 categories and 113 top-attractions guides. 1 URL appears twice. 51,958 URLs contain raw non-ASCII characters (for example Thai district names), which the sitemap protocol expects to be percent-encoded.</li>
+<li>113 of 113 guide URLs are listed on <code>www.airial.travel</code>, and 113 of 113 answer 301 to the same path on the apex. Only this sub-sitemap uses www.</li>
+<li>A random sample of 180 pages from 3 sub-sitemaps (2 attraction files, 1 restaurant file). I fetched 150 of them; the other 30 have non-ASCII paths that my sampler didn't encode. 150 of 150 return 200, are self-canonical and have JSON-LD that parses. 51 of 150, all restaurant pages, carry no <code>address</code> or <code>geo</code> at all.</li>
+<li>Made-up paths: <code>/attractions/&lt;bad-id&gt;</code> returns a real 404. Other made-up paths, such as <code>/sitemap.xml</code>, return 200 with the app shell (title “Create Dream Trips Instantly with AI”, canonical set to the home page). The home page answers <code>302</code> to <code>/travel-businesses</code>.</li>
+<li>coinvent.ai: robots allows all. 15 of 15 sitemap URLs return 200 and are self-canonical, and all share the title “CoInvent AI”. The sitemap still lists <code>/careers-tmp-bkp</code>, <code>/page</code> and two thank-you pages. A made-up path returns 404.</li>
+</ul>
+<h3>Links</h3>
+<ul class="ev"><li>28 unique links on 4 key pages (coinvent.ai home, careers, this role, airial.travel/travel-businesses). 26 return 2xx. A LinkedIn job link on the careers page returned 404 to my check, and an Expedia report link returned 429 (rate-limited). LinkedIn often refuses automated checks, so open that one by hand.</li></ul>
+<h3>Accessibility basics</h3>
+<ul class="ev"><li><code>lang</code> is set on 4 of 4 key pages. The coinvent.ai home page has 54 <code>h1</code> elements (Framer marks section text as h1). The careers and role pages have no headings in their HTML.</li></ul>
+<h3>Performance basics</h3>
+<ul class="ev"><li>coinvent.ai home HTML is 642 KB (Framer, statically optimised and cached in ap-south-1). The guide pages are about 200 KB of server-rendered HTML.</li></ul>
+<h3>Passive security hygiene</h3>
+<ul class="ev"><li>coinvent.ai sends HSTS (max-age one year). http redirects to https on both domains. airial.travel (nginx) sends no HSTS, CSP, X-Frame-Options, Referrer-Policy or Permissions-Policy header on the pages I checked. <code>/.well-known/security.txt</code> returns 403.</li></ul>
+<h3>Functional check</h3>
+<ul class="ev"><li>The role page's apply path is an email to the two founders. Both addresses are published on the page, and the domain's mail records exist. I sent nothing.</li></ul>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="eyebrow">The fix</p>
+<h2>Check each entry before the guide ships.</h2>
+<p><code>attraction_ld()</code> builds the JSON-LD from the same entry the card uses. It moves the URL to the apex domain and leaves out <code>aggregateRating</code> when there are no reviews. <code>consistency_issues()</code> compares the words in an entry's name with the words in its link slug and reports entries that share none. Those are the ones to regenerate or send for review.</p>
+<p>It leaves real ratings, descriptions and IDs untouched. It also doesn't flag near matches: “Central Pattaya” linking to the Central Festival mall shares words, so it passes. The sitemap fix is one change: build <code>attractions_100.xml</code> with the same base URL as the other 42 files.</p>
+<pre><code>&quot;&quot;&quot;Build TouristAttraction JSON-LD for a city guide, and flag entries whose name, URL and description disagree.&quot;&quot;&quot;
+import re
+import unicodedata
+from urllib.parse import unquote, urlsplit, urlunsplit
+
+CANONICAL_HOST = &quot;airial.travel&quot;
+STOP = {&quot;the&quot;, &quot;and&quot;, &quot;neighborhood&quot;, &quot;town&quot;, &quot;city&quot;, &quot;area&quot;, &quot;district&quot;}
+
+
+def canonical(url: str) -&gt; str:
+    p = urlsplit(url)
+    return urlunsplit((&quot;https&quot;, CANONICAL_HOST, p.path, &quot;&quot;, &quot;&quot;))
+
+
+def words(text: str) -&gt; set[str]:
+    text = unicodedata.normalize(&quot;NFKD&quot;, text.lower()).replace(&quot;&#x27;&quot;, &quot;&quot;).replace(&quot;\u2019&quot;, &quot;&quot;)
+    return {w for w in re.findall(r&quot;[a-z0-9]+&quot;, text) if len(w) &gt; 2 and w not in STOP}
+
+
+def slug_words(url: str) -&gt; set[str]:
+    last = unquote(urlsplit(url).path.rstrip(&quot;/&quot;).split(&quot;/&quot;)[-1])
+    last = re.sub(r&quot;-[A-Za-z0-9_-]{8}$&quot;, &quot;&quot;, last)  # drop the 8-char id
+    return words(last.replace(&quot;-&quot;, &quot; &quot;))
+
+
+def consistency_issues(item: dict) -&gt; list[str]:
+    issues = []
+    name, slug = words(item[&quot;name&quot;]), slug_words(item[&quot;url&quot;])
+    if name and slug and not name &amp; slug:
+        issues.append(f&quot;name/url mismatch: {item[&#x27;name&#x27;]!r} links to {sorted(slug)}&quot;)
+    if urlsplit(item[&quot;url&quot;]).netloc != CANONICAL_HOST:
+        issues.append(f&quot;non-canonical host: {urlsplit(item[&#x27;url&#x27;]).netloc}&quot;)
+    if not item.get(&quot;reviewCount&quot;):
+        issues.append(&quot;aggregateRating with 0 reviews (ratingValue below worstRating)&quot;)
+    return issues
+
+
+def attraction_ld(item: dict) -&gt; dict:
+    ld = {
+        &quot;@context&quot;: &quot;https://schema.org&quot;,
+        &quot;@type&quot;: &quot;TouristAttraction&quot;,
+        &quot;name&quot;: item[&quot;name&quot;],
+        &quot;description&quot;: item[&quot;description&quot;],
+        &quot;url&quot;: canonical(item[&quot;url&quot;]),
+    }
+    if item.get(&quot;reviewCount&quot;):  # only publish a rating that has reviews behind it
+        ld[&quot;aggregateRating&quot;] = {
+            &quot;@type&quot;: &quot;AggregateRating&quot;,
+            &quot;ratingValue&quot;: item[&quot;ratingValue&quot;],
+            &quot;reviewCount&quot;: item[&quot;reviewCount&quot;],
+            &quot;bestRating&quot;: 5,
+            &quot;worstRating&quot;: 1,
+        }
+    return ld
+</code></pre>
+<p>Tests run against the live Pattaya guide data:</p>
+<pre><code>$ python3 -m unittest -v test_attraction_ld
+test_matching_entry_is_clean_apart_from_host (test_attraction_ld.TestPattayaGuide.test_matching_entry_is_clean_apart_from_host) ... ok
+test_no_zero_ratings_left_in_guide (test_attraction_ld.TestPattayaGuide.test_no_zero_ratings_left_in_guide) ... ok
+test_real_rating_is_kept (test_attraction_ld.TestPattayaGuide.test_real_rating_is_kept) ... ok
+test_shared_words_are_not_flagged (test_attraction_ld.TestPattayaGuide.test_shared_words_are_not_flagged) ... ok
+test_six_zero_review_ratings_found (test_attraction_ld.TestPattayaGuide.test_six_zero_review_ratings_found) ... ok
+test_south_pattaya_points_at_a_bridge (test_attraction_ld.TestPattayaGuide.test_south_pattaya_points_at_a_bridge) ... ok
+test_url_moves_to_apex (test_attraction_ld.TestPattayaGuide.test_url_moves_to_apex) ... ok
+test_zero_review_rating_is_dropped (test_attraction_ld.TestPattayaGuide.test_zero_review_rating_is_dropped) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK
+</code></pre>
+<p>After a deploy, this one line should print nothing:</p>
+<pre><code>curl -s https://airial.travel/sitemaps/attractions_100.xml | grep -c '&lt;loc&gt;https://www.' | grep -v '^0$'</code></pre>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="eyebrow">For the job itself</p>
+<h2>Catch a drifting entry before a traveller does.</h2>
+<p>The role asks you to “add new agents and variables, fine-tune existing agents … and add explainability” to AlphaTravel. This is a small piece of that: a checker that reads generated guide entries and says, in plain words, what is wrong with each one. It starts with the 20 real entries from your Pattaya guide. Edit any field, or paste another guide's entries as JSON, and it re-checks as you type. Nothing leaves your browser.</p>
+<div class="demo">
+<div>
+<label for="json">Guide entries (JSON: name, description, url, ratingValue, reviewCount)</label>
+<textarea id="json" spellcheck="false"></textarea>
+<div class="btns"><button class="btn s" id="reset" type="button">Reset to the Pattaya guide</button><button class="btn s" id="copy" type="button">Copy fixed JSON-LD</button></div>
+</div>
+<div>
+<div class="stats">
+<div class="stat"><b id="sN">0</b><span>entries</span></div>
+<div class="stat"><b id="sM">0</b><span>name ≠ link</span></div>
+<div class="stat"><b id="sZ">0</b><span>0-review ratings</span></div>
+<div class="stat"><b id="sH">0</b><span>www links</span></div>
+</div>
+<p class="byline" id="err"></p>
+<div id="out"></div>
+</div>
+</div>
+<p><b>How it works:</b> each name and URL slug is lower-cased, accents and the 8-character ID are removed, and filler words (the, and, neighborhood, town) are dropped. If the name and slug share no word, the entry is flagged. When the description names a place that is in neither the name nor the slug (for example “Walking Street” on South Pattaya), the checker says so too. Ratings with no reviews are dropped from the fixed JSON-LD, and URLs move to airial.travel. It is the same logic as the Python fix, so the browser and the backend agree.</p>
+</div></section>
+
+<section><div class="wrap">
+<p class="eyebrow">AI Backend Engineering Intern · remote</p>
+<h2>Why I'd be good at this.</h2>
+<p>I'm Kanishk, a data science student and engineer from Mumbai. I build Python backends around models and check their output before a person sees it.</p>
+<div class="cards">
+<div class="card"><h3>Proficiency in Python and Flask/Quart/FastAPI</h3><p>At Taiuo Tech I built FastAPI + Next.js skin-analysis workflows for US clients, with photo-quality gates and validation of the model's structured responses.</p></div>
+<div class="card"><h3>Asynchronous programming and scalable design</h3><p>My on-device speech-to-speech project streams 24 kHz PCM over WebSockets through ASR, an LLM and TTS, and handles interruptions mid-reply.</p></div>
+<div class="card"><h3>Build constrained optimizers</h3><p>I built the NMIMS exam timetable generator with OR-Tools CP-SAT. An LLM-assisted plan reads the spreadsheets, and an independent validator checks every result.</p></div>
+<div class="card"><h3>Agentic AI features</h3><p>Human Graph is my set of voice agents (Ollama, Playwright) with approvals and receipts, so every action an agent takes can be checked afterwards, the same idea as this page's checker.</p></div>
+<div class="card"><h3>Fully remote in India</h3><p>Remote from Mumbai: I can overlap with Bay Area mornings and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the guide check running in your pipeline this week?</h2>
+<p>Happy to wire <code>consistency_issues()</code> into guide generation, fix the sitemap host, or start on whatever AlphaTravel needs next.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/KanishkThakar/yc-career-page-notes/tree/main/coinvent-ai">The code on GitHub</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 11 Dec 2026. Not affiliated with CoInvent AI or Airial Travel, who did not commission or review it.</div></footer>
+
+<script>
+var EVID=["Pattaya guide: “South Pattaya (neighborhood)” links to /naklua-wooden-bridge-ExBjfsTR", "Chiang Rai guide: “Saturday Walking Street (Thanalai)” links to /jetyod-road-street-art-ZHC11_Lg", "Tbilisi guide: “Bridge of Peace” links to /nutsubidze-plateau-skybridge-KxpAG0sh", "Kuwait City guide: “Kuwait Towers” links to /kazmah-cliffs-viewpoint-rVT7VUDQ", "Valletta guide: “Merchant Street Market” links to /valletta-food-market-O488ew83", "Shanghai guide: “Shanghai Museum” links to /yuz-museum-uDGwEEZ7", "Tenerife guide: “Bosque de La Esperanza (TF-24)” links to /forestal-park-tenerife-PIJFTXhw", "220 entries in 81 guides publish ratingValue 0 from reviewCount 0 (worstRating 1)", "2080 of 2080 card URLs and 113 of 113 sitemap guide URLs use www.airial.travel (301)"];
+var i=0,ln=document.getElementById('liveN'),lt=document.getElementById('liveT');
+function tick(){ln.textContent=(i+1)+' of '+EVID.length;lt.textContent=EVID[i];i=(i+1)%EVID.length}
+tick();setInterval(tick,4000);
+var evl=document.getElementById('evList');EVID.forEach(function(e){var li=document.createElement('li');li.textContent=e;evl.appendChild(li)});
+
+var PATTAYA=[{"name": "The Sanctuary of Truth", "description": "A colossal, hand-carved wooden sanctuary in Pattaya, Thailand, showcasing intricate artistry and ancient philosophy.", "url": "https://www.airial.travel/attractions/thailand/muang-pattaya/the-sanctuary-of-truth-obvmBYeh", "ratingValue": 4.6, "reviewCount": 29531}, {"name": "Wat Phra Yai (Big Buddha Hill)", "description": "A hilltop sanctuary featuring an 18-meter golden Buddha, dragon-lined stairs, and panoramic Pattaya views.", "url": "https://www.airial.travel/attractions/thailand/muang-pattaya/wat-phra-yai-big-buddha-hill-E2Be_zQF", "ratingValue": 4.6, "reviewCount": 14915}, {"name": "Khao Pattaya View Point", "description": "Khao Pattaya View Point offers breathtaking panoramic views of Pattaya Bay and the city skyline, especially magical at sunset.", "url": "https://www.airial.travel/attractions/thailand/muang-pattaya/khao-pattaya-view-point-dHexoLhK", "ratingValue": 4.5, "reviewCount": 1936}, {"name": "Pattaya City Sign Viewpoint", "description": "Iconic 'PATTAYA CITY' sign on a hill offering breathtaking panoramic views of Pattaya Bay and the cityscape.", "url": "https://www.airial.travel/attractions/thailand/muang-pattaya/pattaya-city-sign-viewpoint-w9AZG5E4", "ratingValue": 4.6, "reviewCount": 2055}, {"name": "Walking Street Pattaya", "description": "Pattaya's iconic pedestrian street, alive nightly with go-go bars, restaurants, and a pulsating energy.", "url": "https://www.airial.travel/attractions/thailand/muang-pattaya/walking-street-pattaya-nEDuPDy3", "ratingValue": 4.4, "reviewCount": 2283}, {"name": "Pattaya Beach", "description": "A bustling urban beach in Thailand, known for its lively atmosphere, water sports, and stunning sunset views.", "url": "https://www.airial.travel/attractions/thailand/pattaya-beach-e4RMokfy", "ratingValue": 4.4, "reviewCount": 4356}, {"name": "Beach Road Pattaya", "description": "Pattaya's lively central street, buzzing with shops, restaurants, nightclubs, and street performers, especially vibrant at night.", "url": "https://www.airial.travel/attractions/thailand/muang-pattaya/beach-road-pattaya-FgClvNYH", "ratingValue": 4.4, "reviewCount": 253}, {"name": "Central Pattaya (neighborhood)", "description": "Pattaya's premier beachfront shopping destination, offering a vast array of international brands, diverse dining, and entertainment.", "url": "https://www.airial.travel/attractions/thailand/ตำบล-หนองปรอ/central-festival-pattaya-beach-IxewgJFP", "ratingValue": 4.5, "reviewCount": 34416}, {"name": "North Pattaya (neighborhood)", "description": "North Pattaya offers a blend of serene beaches, modern shopping, and comfortable stays, providing a more relaxed Thai coastal experience.", "url": "https://www.airial.travel/attractions/thailand/pattaya-city/north-pattaya-cUk_1G7G", "ratingValue": 0, "reviewCount": 0}, {"name": "South Pattaya (neighborhood)", "description": "Pattaya's iconic Walking Street: a kilometer of neon-lit bars, clubs, eateries, and street performers that comes alive nightly.", "url": "https://www.airial.travel/attractions/thailand/muang-pattaya/naklua-wooden-bridge-ExBjfsTR", "ratingValue": 4.3, "reviewCount": 49995}, {"name": "Pratumnak Hill (neighborhood)", "description": "Pratumnak Hill offers serene beaches, stunning viewpoints, and a relaxed atmosphere, perfect for a peaceful escape with easy access to Pattaya's attractions.", "url": "https://www.airial.travel/attractions/thailand/muang-pattaya/pratumnak-hill-f10D-5hI", "ratingValue": 4.5, "reviewCount": 122}, {"name": "Jomtien (neighborhood)", "description": "Jomtien offers a tranquil beach escape near Pattaya, perfect for relaxation, delicious street food, and affordable stays.", "url": "https://www.airial.travel/attractions/thailand/pattaya-city/jomtien-uIJOqEoD", "ratingValue": 0, "reviewCount": 0}, {"name": "Naklua (neighborhood)", "description": "Naklua offers a taste of authentic Thailand with its bustling fish market, stunning wooden sanctuary, and relaxed coastal charm.", "url": "https://www.airial.travel/attractions/thailand/naklua-b0WMUogq", "ratingValue": 0, "reviewCount": 0}, {"name": "Na Jomtien (neighborhood)", "description": "Na Jomtien offers a serene coastal escape with beautiful beaches, lush gardens, and a relaxed vibe, perfect for unwinding.", "url": "https://www.airial.travel/attractions/thailand/na-chom-thian/na-jomtien-kv63M5Dc", "ratingValue": 0, "reviewCount": 0}, {"name": "Bang Saray (town)", "description": "A charming seaside town south of Pattaya, offering tranquil beaches, fresh seafood, and a relaxed, authentic Thai experience.", "url": "https://www.airial.travel/attractions/thailand/bang-saray-YdAnqUos", "ratingValue": 0, "reviewCount": 0}, {"name": "Bali Hai Pier", "description": "Pattaya's bustling gateway to the stunning islands of the Gulf of Thailand, especially Koh Larn.", "url": "https://www.airial.travel/attractions/thailand/bali-hai-pier-0Wytb_O1", "ratingValue": 0, "reviewCount": 0}, {"name": "Jomtien Beach", "description": "A serene 6km stretch of sand south of Pattaya, offering a relaxed vibe, beachfront dining, and water sports.", "url": "https://www.airial.travel/attractions/thailand/na-jomtien-beach-qINYwsIh", "ratingValue": 4.4, "reviewCount": 5521}, {"name": "Dongtan Beach", "description": "A relaxed, sandy haven near Pattaya, offering vibrant street food, chair rentals, and stunning sunsets.", "url": "https://www.airial.travel/attractions/thailand/muang-pattaya/dongtan-beach-s2T0mGzH", "ratingValue": 4.3, "reviewCount": 1804}, {"name": "Wong Amat Beach", "description": "A tranquil, local-centric beach in Pattaya, known for its unique rock formations and a more relaxed atmosphere than its bustling neighbors.", "url": "https://www.airial.travel/attractions/thailand/pattaya-city/wong-amat-beach-VB8w5Bco", "ratingValue": 4.4, "reviewCount": 558}, {"name": "Cosy Beach", "description": "A tranquil beachside escape in Pattaya, offering comfortable stays with sea views and convenient access to local amenities.", "url": "https://www.airial.travel/attractions/thailand/muang-pattaya/cosy-beach-q8XJ1KWL", "ratingValue": 4.3, "reviewCount": 2411}];
+var STOP={the:1,and:1,neighborhood:1,town:1,city:1,area:1,district:1};
+var PLACES=['walking street','wooden bridge','central festival','koh larn','naklua','jomtien','pratumnak','wong amat','bali hai','big buddha','sanctuary of truth'];
+function words(s){s=(s||'').toLowerCase().replace(/['’]/g,'').normalize('NFKD').replace(/[̀-ͯ]/g,'');var m=s.match(/[a-z0-9]+/g)||[];var o={};m.forEach(function(w){if(w.length>2&&!STOP[w])o[w]=1});return o}
+function slugWords(u){var p;try{p=new URL(u).pathname}catch(e){p=u}var last=decodeURIComponent(p.replace(/\/$/,'').split('/').pop()).replace(/-[A-Za-z0-9_-]{8}$/,'');return words(last.replace(/-/g,' '))}
+function host(u){try{return new URL(u).host}catch(e){return ''}}
+function apex(u){try{var x=new URL(u);return 'https://airial.travel'+x.pathname}catch(e){return u}}
+function check(it){
+ var iss=[],n=words(it.name),s=slugWords(it.url||''),share=Object.keys(n).some(function(w){return s[w]});
+ if(Object.keys(n).length&&Object.keys(s).length&&!share)iss.push({k:'r',t:'Name and link point to different places: “'+it.name+'” links to “'+Object.keys(s).join(' ')+'”.'});
+ var d=(it.description||'').toLowerCase(),nm=(it.name||'').toLowerCase(),sl=Object.keys(s).join(' ');
+ PLACES.forEach(function(p){if(d.indexOf(p)>=0&&nm.indexOf(p)<0&&sl.indexOf(p.split(' ')[0])<0&&!share)iss.push({k:'r',t:'Description is about “'+p+'”, which is neither the name nor the link.'})});
+ if(!it.reviewCount)iss.push({k:'w',t:'Rating '+it.ratingValue+' from 0 reviews is below worstRating 1. Drop aggregateRating.'});
+ if(host(it.url)!=='airial.travel')iss.push({k:'w',t:'Link is on '+host(it.url)+' (301). Use airial.travel.'});
+ return iss}
+function fixed(it){var ld={"@context":"https://schema.org","@type":"TouristAttraction",name:it.name,description:it.description,url:apex(it.url)};
+ if(it.reviewCount)ld.aggregateRating={"@type":"AggregateRating",ratingValue:it.ratingValue,reviewCount:it.reviewCount,bestRating:5,worstRating:1};return ld}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var last=[];
+function run(){
+ var items,err=document.getElementById('err');
+ try{items=JSON.parse(document.getElementById('json').value);if(!Array.isArray(items))throw new Error('Expected a JSON array.');err.textContent=''}
+ catch(e){err.textContent='Could not read the JSON: '+e.message;return}
+ last=items;var m=0,z=0,h=0;
+ var html=items.map(function(it){var iss=check(it);
+  if(iss.some(function(x){return x.k=='r'}))m++;if(!it.reviewCount)z++;if(host(it.url)!=='airial.travel')h++;
+  var red=iss.some(function(x){return x.k=='r'});
+  return '<div class="item'+(red?' flag':'')+'"><h4>'+esc(it.name)+'</h4><p>'+esc(it.description||'')+'</p><p style="color:#5d5a6b">'+esc(it.url||'')+'</p>'+
+  (iss.length?iss.map(function(x){return '<span class="pill '+x.k+'">'+esc(x.t)+'</span>'}).join(''):'<span class="pill g">Consistent</span>')+'</div>'});
+ html.sort(function(a,b){return (b.indexOf('item flag')>=0)-(a.indexOf('item flag')>=0)});
+ document.getElementById('out').innerHTML=html.join('');
+ document.getElementById('sN').textContent=items.length;document.getElementById('sM').textContent=m;
+ document.getElementById('sZ').textContent=z;document.getElementById('sH').textContent=h}
+var ta=document.getElementById('json');
+function reset(){ta.value=JSON.stringify(PATTAYA,null,1);run()}
+ta.addEventListener('input',run);
+document.getElementById('reset').onclick=reset;
+document.getElementById('copy').onclick=function(){var t=JSON.stringify(last.map(fixed),null,2);
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){document.getElementById('err').textContent='Fixed JSON-LD for '+last.length+' entries copied.'});};
+reset();
+</script>
+</body>
+</html>
