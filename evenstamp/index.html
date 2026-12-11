@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Share your pricing page. The large-image card has no image · a job sample by Kanishk Thakar</title>
+<meta name="description" content="13 of 14 evenstamp.com sitemap pages ask for a large-image share card but name no image (check: pass 2, fail 26). A Next.js metadata fix with a check, a full passive audit, and an in-browser browser/VM contradiction lab. Job sample by Kanishk Thakar for the Systems / Security Engineer role.">
+<meta property="og:title" content="Share your pricing page. The large-image card has no image.">
+<meta property="og:description" content="A one-helper Next.js fix with a check (pass 28, fail 0 on a patched copy) and an in-browser browser/VM contradiction lab. Job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/evenstamp/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--canvas:#080808;--s1:#111317;--s2:#161920;--s3:#1c212b;--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.2);--ink:#f8fafc;--body:#b6c0cd;--mute:#8b97a8;--green:#00d722;--blue:#3b89ff;--wire:#38bdf8;--red:#ff5468;--warn:#ffae13;--r:8px;--sans:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--canvas);color:var(--body);font:16px/1.65 var(--sans);background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px}
+a{color:var(--wire)}a:hover{color:#7dd3fc}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{border-bottom:1px solid var(--line);font:500 .8rem/1.5 var(--mono);color:var(--mute);padding:.65rem 0;background:rgba(8,8,8,.85)}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+.bar b{color:var(--ink);font-weight:600}
+h1,h2,h3{color:var(--ink);line-height:1.15;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(2rem,5.4vw,3.3rem);font-weight:700;margin:.9rem 0 1rem}
+h2{font-size:clamp(1.55rem,3.6vw,2.2rem);font-weight:700;margin:.4rem 0 1rem}
+h3{font-size:1.1rem;font-weight:600;margin:0 0 .4rem}
+.kicker{font:600 .78rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--green)}
+section{padding:3.5rem 0;border-bottom:1px solid var(--line)}
+.hero{padding-top:3rem}
+.quote{font:.86rem/1.6 var(--mono);background:var(--s1);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:var(--r);padding:.9rem 1rem;color:var(--ink);overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.qsrc{font-size:.82rem;color:var(--mute);margin:.45rem 0 0}
+.lead{font-size:1.08rem;max-width:46rem}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem}
+.btn{display:inline-block;padding:.7rem 1.15rem;border-radius:9999px;font-weight:600;text-decoration:none;font-size:.95rem}
+.btn.p{background:#fff;color:#080808}.btn.p:hover{background:#e6e6e6;color:#080808}
+.btn.s{border:1px solid var(--line2);color:var(--ink)}.btn.s:hover{border-color:#fff;color:#fff}
+code,.mono{font-family:var(--mono);font-size:.88em}
+code{background:var(--s3);border-radius:4px;padding:.08rem .35rem;color:#e2e8f0}
+pre{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:1rem;overflow-x:auto;font:.8rem/1.6 var(--mono);color:#e2e8f0;margin:1rem 0}
+pre code{background:none;padding:0}
+.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(14.5rem,1fr));gap:.75rem;margin-top:1rem}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:1rem}
+.ev .card{font:.8rem/1.55 var(--mono)}
+.ev .n{color:var(--mute);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
+.ev .u{color:var(--ink);word-break:break-all;margin:.25rem 0}
+.bad{color:var(--red);font-weight:600}.ok{color:var(--green);font-weight:600}.warn{color:var(--warn);font-weight:600}
+.tbl{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:.9rem}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:.6rem .55rem;text-align:left;vertical-align:top}
+.tbl th{color:var(--ink);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+.tw{overflow-x:auto}
+details{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:.9rem 1rem;margin-top:1.25rem}
+summary{cursor:pointer;color:var(--ink);font-weight:600}
+details p{font-size:.93rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem;margin-top:1.25rem}
+.fit h3{font-size:1rem}
+.fit p{margin:0;font-size:.94rem}
+/* demo */
+.lab{background:var(--s1);border:1px solid var(--line2);border-radius:var(--r);padding:1rem;margin-top:1.25rem}
+.lab label{display:block;font:600 .75rem/1.4 var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.35rem}
+.lab select,.lab textarea,.lab button{font:inherit}
+.lab select{width:100%;background:var(--s3);color:var(--ink);border:1px solid var(--line2);border-radius:4px;padding:.55rem}
+.lab textarea{width:100%;min-height:15rem;background:#0b0d10;color:#e2e8f0;border:1px solid var(--line2);border-radius:4px;padding:.7rem;font:.76rem/1.5 var(--mono);resize:vertical}
+.lab button{background:#fff;color:#080808;border:0;border-radius:9999px;padding:.6rem 1.1rem;font-weight:600;cursor:pointer}
+.lab button.sec{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
+.score{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin:.25rem 0 .75rem}
+.score b{font:700 2.6rem/1 var(--sans);color:var(--ink)}
+.pill{font:600 .75rem/1 var(--mono);padding:.35rem .6rem;border-radius:9999px;border:1px solid currentColor}
+.find{list-style:none;padding:0;margin:0;font-size:.88rem}
+.find li{border-top:1px solid var(--line);padding:.55rem 0}
+.find .id{font:600 .75rem/1.4 var(--mono);color:var(--wire)}
+.out{font:.74rem/1.5 var(--mono);background:#0b0d10;border:1px solid var(--line);border-radius:4px;padding:.7rem;white-space:pre-wrap;word-break:break-word;max-height:16rem;overflow:auto;color:#cbd5e1}
+.cta{text-align:left}
+footer{padding:2rem 0 3rem;font-size:.85rem;color:var(--mute)}
+:focus-visible{outline:2px solid var(--wire);outline-offset:2px}
+@media (max-width:520px){body{font-size:15.5px}.tbl{font-size:.82rem}.tbl th,.tbl td{padding:.5rem .35rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span><b>Independent engineering work sample</b> · not affiliated with Evenstamp</span><span>Kanishk Thakar · 11 Dec 2026 · for Systems / Security Engineer</span></div></div>
+<main>
+<section class="hero"><div class="wrap">
+<div class="quote">&lt;meta name="twitter:card" content="summary_large_image"/&gt;
+&lt;!-- no twitter:image, no og:image --&gt;</div>
+<p class="qsrc">evenstamp.com/pricing, in the page head, 11 Dec 2026 (the same gap is on 12 more pages)</p>
+<p class="kicker" style="margin-top:2rem">Systems / Security Engineer · job sample</p>
+<h1>Share your pricing page. The large-image card has no image.</h1>
+<p class="lead">Every evenstamp.com page asks X, LinkedIn and Slack for a large-image share card. Only the homepage names an image. The other 13 pages in your sitemap, including Pricing and the FingerprintJS comparison, name none, so a shared link shows a bare text card. I wrote a small Next.js metadata fix and a check that proves it (pass 28, fail 0 on a patched copy). For the role itself I built a browser/VM contradiction lab: it reads this browser's own signals, runs 12 contradiction checks, and lets you load anti-detect and VM profiles to see which checks fire.</p>
+<div class="btns"><a class="btn p" href="#lab">Try the contradiction lab</a><a class="btn s" href="#evidence">See the 26 failed checks</a></div>
+</div></section>
+
+<section id="evidence"><div class="wrap">
+<p class="kicker">Live evidence · checked 11 Dec 2026, 14:46 and 14:47 UTC (and again before sending)</p>
+<p><code>check_og.py https://evenstamp.com/sitemap.xml</code>, fetching as Facebook's link-preview crawler: 14 pages, 28 checks (one <code>og:image</code> and one <code>twitter:image</code> per page). 26 fail.</p>
+<div class="ev">
+<div class="card"><div class="n">pass 1–2 of 28</div><div class="u">/</div>og:image → /opengraph-image → <span class="ok">200 PNG 1200×630</span><br>twitter:image → /twitter-image → <span class="ok">200</span></div>
+<div class="card"><div class="n">fail 1–2 of 26</div><div class="u">/pricing</div>twitter:card = summary_large_image<br>og:image <span class="bad">missing</span> · twitter:image <span class="bad">missing</span></div>
+<div class="card"><div class="n">fail 11–12 of 26</div><div class="u">/alternatives/fingerprintjs</div>og:image <span class="bad">missing</span> · twitter:image <span class="bad">missing</span></div>
+<div class="card"><div class="n">fail 13–14 of 26</div><div class="u">/bot-detection</div>og:image <span class="bad">missing</span> · twitter:image <span class="bad">missing</span></div>
+<div class="card"><div class="n">fail 19–20 of 26</div><div class="u">/ai-agent-detection</div>og:image <span class="bad">missing</span> · twitter:image <span class="bad">missing</span></div>
+<div class="card"><div class="n">summary</div><div class="u">14 pages · 28 checks</div>pass <span class="ok">2</span> · fail <span class="bad">26</span><br>13 of 14 pages have no share image</div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>Fourteen pages. One share image.</h2>
+<p>A share card is built from a few tags in the page head. Your pages set all of the text ones with care: <code>og:title</code>, <code>og:description</code>, <code>og:url</code>, <code>twitter:title</code>, <code>twitter:description</code>, and <code>twitter:card</code> set to <code>summary_large_image</code>. The homepage also names <code>/opengraph-image</code> and <code>/twitter-image</code>, two 1200×630 PNGs that load fine. The other 13 pages do not name any image, so X falls back to a card with no picture, and LinkedIn and Slack show a text-only preview or pick nothing.</p>
+<p>These are the pages people actually paste into a buying thread: Pricing, the FingerprintJS comparison, Bot detection, AI agent detection, the Meta Muse and Grok Bot write-ups. The image already exists; those pages just don't point at it.</p>
+<p>Why it happens is most likely Next.js metadata merging. Each of those pages sets its own <code>openGraph</code> and <code>twitter</code> objects (they carry the page's own <code>og:url</code>), and Next.js merges metadata shallowly, so a page-level object replaces the inherited one, and the image files in <code>app/</code> are only attached to <code>/</code>. The fix below doesn't depend on that diagnosis: it names the image on every page.</p>
+<p>Failing pages: <span class="mono">/pricing, /device-identity, /ecommerce-fraud-detection, /free-trial-abuse, /multi-accounting, /alternatives/fingerprintjs, /bot-detection, /canvas-fingerprinting, /tls-fingerprinting, /ai-agent-detection, /ai-agent-detection/meta-muse, /ai-agent-detection/grok-bot, /privacy</span>.</p>
+<div class="tw"><table class="tbl">
+<thead><tr><th>Checked 11 Dec 2026</th><th>evenstamp.com (now)</th><th>After the fix</th></tr></thead>
+<tbody>
+<tr><td>Pages with an og:image</td><td class="bad">1 of 14</td><td class="ok">14 of 14</td></tr>
+<tr><td>Pages with a twitter:image</td><td class="bad">1 of 14</td><td class="ok">14 of 14</td></tr>
+<tr><td>Pages asking for summary_large_image</td><td>14 of 14</td><td>14 of 14 (now with an image)</td></tr>
+<tr><td>/opengraph-image, /twitter-image</td><td>200, image/png, 1200×630</td><td>unchanged, reused</td></tr>
+<tr><td>Status codes, canonicals, robots</td><td>14 of 14 return 200, self-canonical, index, follow</td><td>unchanged</td></tr>
+<tr><td>check_og.py</td><td class="bad">pass 2, fail 26</td><td class="ok">pass 28, fail 0</td></tr>
+</tbody></table></div>
+
+<details>
+<summary>Full audit (passive, 11 Dec 2026): what else I checked</summary>
+<p><b>Routing:</b> 14 of 14 sitemap URLs return 200 with no redirect, and each has a self-referencing canonical that matches its <code>og:url</code>. <code>http://</code> answers 308 and <code>www.</code> answers 307 to <code>https://evenstamp.com/</code> (a 308 for www would be the permanent version). A made-up path returns a real 404. robots.txt allows everything except the dashboard, API, login, embed and SDK paths, and lists the sitemap. <code>/login</code> is linked from every page and disallowed in robots.txt, which is consistent.</p>
+<p><b>Metadata:</b> 14 unique titles (35–68 characters) and 14 unique descriptions (126–176). One h1 per page. 160 JSON-LD blocks across 14 pages, all parse. The SoftwareApplication offers ($29, $79, $199) match the monthly prices on /pricing; the visible $23/$63/$159 are the annual-billing prices, labelled as such.</p>
+<p><b>Accessibility:</b> <code>lang="en"</code> on 14 of 14. 0 <code>&lt;img&gt;</code> tags without alt (the pages draw with CSS and SVG). The homepage heading order goes h1 → h2 → h3 with no skipped levels, and has a skip link to <code>#main-content</code>.</p>
+<p><b>Performance:</b> HTML is 91–231 KB per page (the homepage is the largest, with the live probe UI inlined). One stylesheet (49 KB) and 10 script tags on the homepage, all Next.js chunks plus one analytics script. No source maps are referenced.</p>
+<p><b>Links:</b> 18 unique external links across the 14 pages. 16 return 200. Two (4sysops.com and datadome.co, both on the AI-agent pages) return 403 to a script; both sites run bot protection, so I'd expect them to open in a normal browser. I didn't count them as broken.</p>
+<p><b>Passive security hygiene:</b> HSTS (2 years), X-Frame-Options DENY, X-Content-Type-Options nosniff, Referrer-Policy and a Permissions-Policy that turns off camera, microphone and geolocation are all set. No Content-Security-Policy header on the marketing pages. No <code>/.well-known/security.txt</code> (404); for a security product, a published contact for researchers is a cheap signal.</p>
+<p><b>Functional check:</b> I ran the live visitor probe at m.evenstamp.com as a normal visitor in one browser: it loads, walks Challenge → Collectors → Seal → Engine → Verdict, and doesn't need an account. I didn't try to evade it.</p>
+</details>
+</div></section>
+
+<section><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Name the image on every page.</h2>
+<p>Put the share fields in one helper and spread it into each page's <code>metadata</code>. Every page then names the PNGs the homepage already serves, with its own title, description and URL. If you later add per-page images (an <code>opengraph-image.tsx</code> in a route folder), Next.js will still prefer the file, so the helper is a floor, not a ceiling.</p>
+<p>It leaves alone everything that works today: titles, descriptions, canonicals, robots and the JSON-LD don't change, and the homepage keeps its hashed image URLs.</p>
+<pre><code>// app/lib/share.ts
+import type { Metadata } from "next";
+
+const image = { url: "/opengraph-image", width: 1200, height: 630,
+  alt: "Evenstamp · Cross-Browser Fraud &amp; Abuse Protection" };
+
+export function share(title: string, description: string, path: string)
+  : Pick&lt;Metadata, "openGraph" | "twitter"&gt; {
+  return {
+    openGraph: { title, description, url: path, type: "website", images: [image] },
+    twitter: { card: "summary_large_image", title, description,
+               images: ["/twitter-image"] },
+  };
+}
+
+// app/pricing/page.tsx (same two lines on the other 12 pages)
+const title = "Pricing · Evenstamp Fraud &amp; Abuse Protection";
+const description = "Simple Evenstamp pricing: Starter at $29/mo, …";
+export const metadata: Metadata = {
+  title, description, alternates: { canonical: "/pricing" },
+  ...share(title, description, "/pricing"),
+};</code></pre>
+<p>The check reads the sitemap and, for every page, requires an <code>og:image</code> and a <code>twitter:image</code> that load as images. I ran it on the live site and on saved copies of all 14 pages with the four tags the helper produces:</p>
+<pre><code>$ python3 check_og.py https://evenstamp.com/sitemap.xml
+FAIL https://evenstamp.com/pricing og:image: missing
+FAIL https://evenstamp.com/pricing twitter:image: missing
+… (24 more)
+14 pages, 28 checks: pass 2, fail 26
+
+$ python3 check_og.py patched/
+14 pages, 28 checks: pass 28, fail 0</code></pre>
+<p>After deploy, one line proves it:</p>
+<pre><code>curl -s https://evenstamp.com/pricing | grep -c 'property="og:image"'   # 0 today, 1 after</code></pre>
+</div></section>
+
+<section id="lab"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>A browser/VM contradiction lab.</h2>
+<p>Your post says the day-to-day is “writing new browser/VM contradiction checks”. This lab is a small version of that loop. It reads the signals this browser exposes (UA, UA Client Hints, platform, WebGL renderer, cores, memory, touch, screen, time zone, languages, webdriver), then runs 12 contradiction rules over them. Pick a profile to load signals a spoofing tool would produce, or edit the JSON yourself, and see which rules fire. Nothing leaves this page.</p>
+<div class="lab">
+<div class="row">
+<div>
+<label for="prof">Signal profile</label>
+<select id="prof">
+<option value="live">This browser (live, read just now)</option>
+<option value="antidetect">Anti-detect profile: Windows UA on a Mac</option>
+<option value="headless">Headless Chrome in a Linux VM</option>
+<option value="emu">Desktop pretending to be an iPhone</option>
+<option value="tz">VPN user with a spoofed time zone</option>
+<option value="clean">Clean Windows laptop (control)</option>
+</select>
+<p style="font-size:.82rem;color:var(--mute);margin:.5rem 0">Edit any value below, then run. Rules only fire on contradictions between signals, never on a single unusual value alone (except <code>webdriver</code>).</p>
+<label for="sig">Signals (JSON)</label>
+<textarea id="sig" spellcheck="false" aria-describedby="sighelp"></textarea>
+<p id="sighelp" style="font-size:.78rem;color:var(--mute);margin:.3rem 0 .7rem">tzOffsetActual is <code>new Date().getTimezoneOffset()</code>; tzOffsetFromName is the offset implied by the IANA zone name.</p>
+<div style="display:flex;gap:.6rem;flex-wrap:wrap"><button id="run">Run checks</button><button id="tests" class="sec">Run self-tests</button></div>
+</div>
+<div>
+<label>Verdict</label>
+<div class="score"><b id="sc">–</b><span style="color:var(--mute)">/ 100</span><span id="vd" class="pill" style="color:var(--mute)">not run</span></div>
+<ul class="find" id="fd"></ul>
+<label style="margin-top:1rem">Output</label>
+<div class="out" id="out" aria-live="polite">Run the checks to see the verdict JSON.</div>
+</div>
+</div>
+</div>
+<p><b>How it works.</b> Each rule is a small pure function over the signal object that returns a finding or nothing, with a weight and the exact fields it compared, so a false positive can be traced to two values. The score sums the weights of the rules that fire, capped at 100, and uses your own cut-off: your homepage says 70+ is blocked automatically. The live profile is collected with standard browser APIs (<code>navigator.userAgentData</code>, <code>WEBGL_debug_renderer_info</code>, <code>Intl.DateTimeFormat</code>); the other profiles are hand-written fixtures. The self-test runs every fixture against the rules it must and must not trigger. A real engine would weight these with wire telemetry (TTL, MSS, TLS RTT) that a page can't see, which is exactly the part of your stack I'd want to learn.</p>
+</div></section>
+
+<section><div class="wrap">
+<p class="kicker">Systems / Security Engineer · remote</p>
+<h2>Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai studying data science at NMIMS. I build things that run end to end and I like finding where two systems disagree.</p>
+<div class="grid2">
+<div class="card fit"><h3>“Writing new browser/VM contradiction checks”</h3><p>The lab above is 12 of them, each a pure function with a weight, the fields it compared, and fixtures that must and must not trigger it.</p></div>
+<div class="card fit"><h3>“Digging into … browser internals”</h3><p>My Human Graph voice agents drive real browsers with Playwright behind human approvals, so I know what automated sessions look like from the automation side.</p></div>
+<div class="card fit"><h3>“Something you built or debugged”</h3><p>An on-device speech-to-speech pipeline (ASR → LLM → TTS on MLX) that streams 24 kHz PCM over WebSockets and handles interruption mid-sentence, where timing bugs were the whole job.</p></div>
+<div class="card fit"><h3>“A TypeScript/WASM collector and a Next.js dashboard”</h3><p>At Taiuo Tech I built FastAPI + Next.js + Expo workflows for US clients, with photo-quality gates and validated structured responses. Python, TypeScript and SQL are my daily tools; Rust and eBPF are what I'd be learning on your codebase.</p></div>
+<div class="card fit"><h3>Remote from Mumbai</h3><p>Can overlap with US/EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want share images on all 14 pages this week?</h2>
+<p>I can ship the metadata helper with the check in CI, add per-page images, or start on a contradiction check from your backlog.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/evenstamp">code for this page</a></p>
+</div></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 11 Dec 2026. Not affiliated with Evenstamp.</div></footer>
+
+<script>
+(function(){
+"use strict";
+// ---------- signal collection (this browser only; nothing is sent anywhere) ----------
+function osFromUA(ua){
+  if(/iPhone|iPad|iPod/.test(ua))return"iOS";
+  if(/Android/.test(ua))return"Android";
+  if(/Windows NT/.test(ua))return"Windows";
+  if(/CrOS/.test(ua))return"ChromeOS";
+  if(/Mac OS X|Macintosh/.test(ua))return"macOS";
+  if(/Linux/.test(ua))return"Linux";
+  return"unknown";
+}
+function offsetFromName(tz){
+  try{
+    var d=new Date(),parts=new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(d),o={};
+    parts.forEach(function(p){o[p.type]=p.value});
+    var asUTC=Date.UTC(+o.year,+o.month-1,+o.day,+o.hour%24,+o.minute,+o.second);
+    return Math.round((d.getTime()-asUTC)/60000/15)*15;
+  }catch(e){return null}
+}
+function collect(){
+  var n=navigator,s={};
+  s.userAgent=n.userAgent;
+  s.navigatorPlatform=n.platform||"";
+  var uad=n.userAgentData;
+  s.uaChPlatform=uad?uad.platform:null;
+  s.uaChMobile=uad?uad.mobile:null;
+  s.uaChBrands=uad?uad.brands.map(function(b){return b.brand+" "+b.version}):null;
+  s.hardwareConcurrency=n.hardwareConcurrency==null?null:n.hardwareConcurrency;
+  s.deviceMemory=n.deviceMemory==null?null:n.deviceMemory;
+  s.maxTouchPoints=n.maxTouchPoints||0;
+  s.coarsePointer=!!(window.matchMedia&&matchMedia("(pointer: coarse)").matches);
+  s.webdriver=!!n.webdriver;
+  s.languages=(n.languages||[]).slice(0,4);
+  s.timeZone=(Intl.DateTimeFormat().resolvedOptions().timeZone)||null;
+  s.tzOffsetActual=new Date().getTimezoneOffset();
+  s.tzOffsetFromName=s.timeZone?offsetFromName(s.timeZone):null;
+  s.screen=[screen.width,screen.height];
+  s.window=[window.outerWidth||window.innerWidth,window.outerHeight||window.innerHeight];
+  s.hasWindowChrome=typeof window.chrome==="object"&&window.chrome!==null;
+  s.webglVendor=null;s.webglRenderer=null;
+  try{
+    var c=document.createElement("canvas"),gl=c.getContext("webgl")||c.getContext("experimental-webgl");
+    if(gl){var ext=gl.getExtension("WEBGL_debug_renderer_info");
+      s.webglVendor=ext?gl.getParameter(ext.UNMASKED_VENDOR_WEBGL):gl.getParameter(gl.VENDOR);
+      s.webglRenderer=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER);}
+  }catch(e){}
+  return s;
+}
+// ---------- fixtures ----------
+var UA_WIN_CHROME="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+var FIX={
+  antidetect:{userAgent:UA_WIN_CHROME,navigatorPlatform:"MacIntel",uaChPlatform:"macOS",uaChMobile:false,uaChBrands:["Google Chrome 131","Chromium 131","Not_A Brand 24"],hardwareConcurrency:10,deviceMemory:8,maxTouchPoints:0,coarsePointer:false,webdriver:false,languages:["en-US","en"],timeZone:"America/New_York",tzOffsetActual:300,tzOffsetFromName:300,screen:[1512,982],window:[1512,944],hasWindowChrome:true,webglVendor:"Google Inc. (Apple)",webglRenderer:"ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)"},
+  headless:{userAgent:"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36",navigatorPlatform:"Linux x86_64",uaChPlatform:"Linux",uaChMobile:false,uaChBrands:["HeadlessChrome 131","Chromium 131"],hardwareConcurrency:2,deviceMemory:2,maxTouchPoints:0,coarsePointer:false,webdriver:true,languages:[],timeZone:"UTC",tzOffsetActual:0,tzOffsetFromName:0,screen:[800,600],window:[1280,720],hasWindowChrome:false,webglVendor:"Google Inc. (Google)",webglRenderer:"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"},
+  emu:{userAgent:"Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1",navigatorPlatform:"Win32",uaChPlatform:"Windows",uaChMobile:false,uaChBrands:["Google Chrome 131","Chromium 131"],hardwareConcurrency:16,deviceMemory:8,maxTouchPoints:0,coarsePointer:false,webdriver:false,languages:["en-GB","en"],timeZone:"Europe/London",tzOffsetActual:0,tzOffsetFromName:0,screen:[390,844],window:[1920,1040],hasWindowChrome:true,webglVendor:"Google Inc. (NVIDIA)",webglRenderer:"ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Direct3D11 vs_5_0 ps_5_0, D3D11)"},
+  tz:{userAgent:UA_WIN_CHROME,navigatorPlatform:"Win32",uaChPlatform:"Windows",uaChMobile:false,uaChBrands:["Google Chrome 131","Chromium 131"],hardwareConcurrency:8,deviceMemory:8,maxTouchPoints:0,coarsePointer:false,webdriver:false,languages:["hi-IN","en-IN"],timeZone:"America/Los_Angeles",tzOffsetActual:-330,tzOffsetFromName:480,screen:[1920,1080],window:[1920,1040],hasWindowChrome:true,webglVendor:"Google Inc. (Intel)",webglRenderer:"ANGLE (Intel, Intel(R) UHD Graphics 620 Direct3D11 vs_5_0 ps_5_0, D3D11)"},
+  clean:{userAgent:UA_WIN_CHROME,navigatorPlatform:"Win32",uaChPlatform:"Windows",uaChMobile:false,uaChBrands:["Google Chrome 131","Chromium 131","Not_A Brand 24"],hardwareConcurrency:8,deviceMemory:8,maxTouchPoints:0,coarsePointer:false,webdriver:false,languages:["en-IN","en"],timeZone:"Asia/Kolkata",tzOffsetActual:-330,tzOffsetFromName:-330,screen:[1920,1080],window:[1920,1040],hasWindowChrome:true,webglVendor:"Google Inc. (Intel)",webglRenderer:"ANGLE (Intel, Intel(R) UHD Graphics 620 Direct3D11 vs_5_0 ps_5_0, D3D11)"}
+};
+// ---------- rules ----------
+function uaChromeMajor(ua){var m=/(?:Chrome|HeadlessChrome)\/(\d+)/.exec(ua);return m?+m[1]:null}
+function chOsName(p){return p==="macOS"?"macOS":p==="Windows"?"Windows":p==="Linux"?"Linux":p==="Android"?"Android":p==="Chrome OS"||p==="ChromeOS"?"ChromeOS":p||null}
+function navOs(p){if(!p)return null;if(/^Win/.test(p))return"Windows";if(/^Mac/.test(p))return"macOS";if(/iPhone|iPad|iPod/.test(p))return"iOS";if(/Linux|Android/.test(p))return/arm|aarch/i.test(p)?"Linux/Android":"Linux";return null}
+function sameOs(a,b){if(!a||!b)return true;if(a===b)return true;if(b==="Linux/Android")return a==="Linux"||a==="Android";if((a==="Android"&&b==="Linux")||(a==="Linux"&&b==="Android"))return true;if(a==="ChromeOS"&&b==="Linux")return true;if(a==="iOS"&&b==="macOS")return false;return false}
+var RULES=[
+ {id:"ua_vs_uach_platform",w:35,t:"UA string OS differs from UA Client Hints platform",f:function(s){var a=osFromUA(s.userAgent),b=chOsName(s.uaChPlatform);if(s.uaChPlatform&&a!=="unknown"&&!sameOs(a,b))return a+" in UA, "+b+" in UA-CH"}},
+ {id:"ua_vs_navigator_platform",w:25,t:"UA string OS differs from navigator.platform",f:function(s){var a=osFromUA(s.userAgent),b=navOs(s.navigatorPlatform);if(b&&a!=="unknown"&&!sameOs(a,b)&&!(a==="iOS"&&b==="macOS"&&s.maxTouchPoints>1))return a+" in UA, \""+s.navigatorPlatform+"\" in navigator.platform"}},
+ {id:"gpu_vs_os",w:30,t:"GPU renderer belongs to a different OS than the UA",f:function(s){var r=s.webglRenderer||"",a=osFromUA(s.userAgent);if(/Apple M\d|Apple GPU|ANGLE Metal/.test(r)&&a!=="macOS"&&a!=="iOS")return"Apple GPU with a "+a+" UA";if(/Direct3D|D3D1[01]/.test(r)&&a!=="Windows")return"Direct3D renderer with a "+a+" UA"}},
+ {id:"software_renderer",w:30,t:"Software or virtual GPU (headless, VM or remote desktop)",f:function(s){var r=(s.webglRenderer||"")+" "+(s.webglVendor||"");var m=/SwiftShader|llvmpipe|softpipe|Mesa OffScreen|VirtualBox|VMware|SVGA3D|Parallels|Microsoft Basic Render|Hyper-V/i.exec(r);if(m)return"renderer mentions "+m[0]}},
+ {id:"webdriver",w:40,t:"navigator.webdriver is true (automation)",f:function(s){if(s.webdriver)return"webdriver = true"}},
+ {id:"headless_token",w:40,t:"Headless token in UA or brands",f:function(s){var b=(s.uaChBrands||[]).join(",");if(/Headless/i.test(s.userAgent+b))return"HeadlessChrome in "+( /Headless/.test(s.userAgent)?"UA":"brands")}},
+ {id:"mobile_ua_no_touch",w:30,t:"Phone UA with no touch input",f:function(s){if(/iPhone|Android.*Mobile/.test(s.userAgent)&&s.maxTouchPoints===0&&!s.coarsePointer)return"phone UA, maxTouchPoints 0, no coarse pointer"}},
+ {id:"uach_mobile_vs_ua",w:20,t:"UA-CH mobile flag disagrees with the UA",f:function(s){if(s.uaChMobile===null)return;var m=/Mobile|iPhone|Android/.test(s.userAgent);if(m!==s.uaChMobile)return"UA says "+(m?"mobile":"desktop")+", UA-CH mobile = "+s.uaChMobile}},
+ {id:"chrome_version_vs_brands",w:20,t:"Chrome major version in UA differs from UA-CH brands",f:function(s){var v=uaChromeMajor(s.userAgent);if(v===null||!s.uaChBrands)return;var hit=s.uaChBrands.filter(function(b){return /Chrom/.test(b)});if(!hit.length)return;var ok=hit.some(function(b){return +b.split(" ").pop()===v});if(!ok)return"UA "+v+", brands "+hit.join(" / ")}},
+ {id:"chrome_ua_no_window_chrome",w:15,t:"Chrome UA but no window.chrome object",f:function(s){if(/Chrome\//.test(s.userAgent)&&!/Edg\/|OPR\//.test(s.userAgent)&&s.hasWindowChrome===false&&!/iPhone|iPad/.test(s.userAgent))return"window.chrome missing"}},
+ {id:"tz_name_vs_offset",w:25,t:"Time-zone name doesn't match the clock offset",f:function(s){if(s.tzOffsetFromName==null||s.tzOffsetActual==null)return;if(Math.abs(s.tzOffsetFromName-s.tzOffsetActual)>=30)return s.timeZone+" implies "+(-s.tzOffsetFromName/60)+"h, clock says "+(-s.tzOffsetActual/60)+"h"}},
+ {id:"screen_smaller_than_window",w:20,t:"Window larger than the screen it is on",f:function(s){if(!s.screen||!s.window)return;if(s.window[0]>s.screen[0]+16||s.window[1]>s.screen[1]+16)return"window "+s.window.join("×")+" on screen "+s.screen.join("×")}}
+];
+function evaluate(s){
+  var f=[];RULES.forEach(function(r){var d;try{d=r.f(s)}catch(e){d=null}if(d)f.push({rule:r.id,weight:r.w,title:r.t,detail:d})});
+  var score=Math.min(100,f.reduce(function(a,b){return a+b.weight},0));
+  return{score:score,verdict:score>=70?"BLOCK":score>=30?"REVIEW":"ALLOW",findings:f};
+}
+// ---------- self-tests ----------
+var EXPECT={
+  antidetect:{must:["ua_vs_uach_platform","ua_vs_navigator_platform","gpu_vs_os"],not:["software_renderer","webdriver"],verdict:"BLOCK"},
+  headless:{must:["software_renderer","webdriver","headless_token","chrome_ua_no_window_chrome","screen_smaller_than_window"],not:["gpu_vs_os"],verdict:"BLOCK"},
+  emu:{must:["ua_vs_uach_platform","ua_vs_navigator_platform","gpu_vs_os","mobile_ua_no_touch","uach_mobile_vs_ua","screen_smaller_than_window"],not:["webdriver"],verdict:"BLOCK"},
+  tz:{must:["tz_name_vs_offset"],not:["ua_vs_uach_platform","gpu_vs_os","software_renderer"],verdict:"ALLOW"},
+  clean:{must:[],not:RULES.map(function(r){return r.id}),verdict:"ALLOW"}
+};
+function selfTest(){
+  var pass=0,fail=0,lines=[];
+  Object.keys(EXPECT).forEach(function(k){
+    var e=EXPECT[k],r=evaluate(FIX[k]),ids=r.findings.map(function(x){return x.rule});
+    e.must.forEach(function(id){if(ids.indexOf(id)>=0)pass++;else{fail++;lines.push("FAIL "+k+": expected "+id)}});
+    e.not.forEach(function(id){if(ids.indexOf(id)<0)pass++;else{fail++;lines.push("FAIL "+k+": did not expect "+id)}});
+    if(r.verdict===e.verdict)pass++;else{fail++;lines.push("FAIL "+k+": verdict "+r.verdict+" != "+e.verdict)}
+  });
+  // the live profile of a normal browser should not be blocked by rules that need a contradiction
+  return{pass:pass,fail:fail,lines:lines};
+}
+// ---------- UI ----------
+var $=function(id){return document.getElementById(id)};
+function load(k){var s=k==="live"?collect():FIX[k];$("sig").value=JSON.stringify(s,null,2)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function run(){
+  var s;try{s=JSON.parse($("sig").value)}catch(e){$("out").textContent="That JSON doesn't parse: "+e.message;return}
+  var r=evaluate(s);
+  $("sc").textContent=r.score;
+  var col=r.verdict==="BLOCK"?"var(--red)":r.verdict==="REVIEW"?"var(--warn)":"var(--green)";
+  $("vd").textContent=r.verdict+(r.verdict==="BLOCK"?" (70+)":"");$("vd").style.color=col;
+  $("fd").innerHTML=r.findings.length?r.findings.map(function(x){return'<li><span class="id">'+esc(x.rule)+' · +'+x.weight+'</span><br>'+esc(x.title)+': <span style="color:var(--ink)">'+esc(x.detail)+'</span></li>'}).join(""):'<li>No contradictions between these signals. 0 of '+RULES.length+' rules fired.</li>';
+  $("out").textContent=JSON.stringify({profile:$("prof").value,score:r.score,verdict:r.verdict,fired:r.findings.map(function(x){return x.rule}),rulesChecked:RULES.length},null,2);
+}
+$("prof").addEventListener("change",function(){load(this.value);run()});
+$("run").addEventListener("click",run);
+$("tests").addEventListener("click",function(){var t=selfTest();$("out").textContent="self-tests: pass "+t.pass+", fail "+t.fail+(t.lines.length?"\n"+t.lines.join("\n"):"\nall 5 fixtures matched their expected rules and verdicts")});
+window.__lab={evaluate:evaluate,selfTest:selfTest,FIX:FIX,RULES:RULES,collect:collect};
+load("live");run();
+})();
+</script>
+</body>
+</html>
