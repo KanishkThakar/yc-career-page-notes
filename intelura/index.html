@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>intelura.com points Google at a redirect, on every page · a job sample by Kanishk Thakar</title>
+<meta name="description" content="intelura.com sends every visitor to www.intelura.com, but the sitemap, robots.txt and all 59 canonical tags name intelura.com. The fix, plus an in-browser timesheet-to-payroll calculator built from the Timmy HR shift-pay guide. Job sample by Kanishk Thakar for the Full-Stack Development Intern role.">
+<meta property="og:title" content="Your sitemap says intelura.com. Your server says www.">
+<meta property="og:description" content="59 of 59 sitemap URLs answer with a 301. The one-setting fix, and a timesheet-to-payroll calculator built from the Timmy HR shift-pay guide. Job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/intelura/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbf8f3;--sand:#f4eee5;--mist:#f1f4fb;--navy:#0b1640;--brand:#1d2f8f;--ink:#0f172a;--txt:#334155;--mut:#5b6475;--line:#e4e0d8;--red:#b42318;--ok:#17703a;--r:16px;--sans:"Figtree","Segoe UI",system-ui,sans-serif;--serif:"Newsreader",Georgia,"Times New Roman",serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--txt);font:17px/1.6 var(--sans)}
+a{color:var(--brand)}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{background:var(--navy);color:#dfe4f5;font-size:.84rem;padding:.6rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.4rem 0 2.6rem}
+blockquote{margin:0 0 1.6rem;padding:.9rem 1.1rem;border-left:4px solid var(--brand);background:#fff;border-radius:0 var(--r) var(--r) 0;font-family:var(--mono);font-size:.86rem;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:.8rem;margin-top:.4rem;color:var(--mut);white-space:normal}
+h1,h2{font-family:var(--serif);font-weight:400;color:var(--navy);letter-spacing:-.015em}
+h1{font-size:clamp(2rem,5.4vw,3.3rem);line-height:1.06;margin:.2rem 0 1.1rem}
+h2{font-size:clamp(1.55rem,3.6vw,2.25rem);line-height:1.15;margin:0 0 .9rem}
+h3{font-size:1.05rem;color:var(--ink);margin:0 0 .4rem}
+.lead{font-size:1.1rem;max-width:48rem}
+.kicker{color:var(--brand);font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;margin:0 0 .5rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
+.btn{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1.5rem;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;border:2px solid var(--navy);font:600 .95rem var(--sans);cursor:pointer}
+.btn:hover{background:var(--brand);border-color:var(--brand)}
+.btn.ghost{background:transparent;color:var(--navy)}
+.btn.ghost:hover{background:#fff}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #4f7cff;outline-offset:2px}
+section{padding:3rem 0;border-top:1px solid var(--line)}
+section.alt{background:var(--sand)}
+.strip{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}
+.ev{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem .9rem;font-family:var(--mono);font-size:.78rem;overflow-wrap:anywhere;color:var(--ink)}
+.ev b{color:var(--red)}.ev .n{color:var(--mut);display:block;font-family:var(--sans);font-size:.74rem;margin-bottom:.15rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:1rem;background:#fff;border-radius:12px;overflow:hidden}
+.tbl th,.tbl td{text-align:left;padding:.55rem .65rem;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--ink);background:var(--mist);font-weight:700}
+.tbl td{overflow-wrap:anywhere}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre{background:var(--ink);border-radius:12px;padding:1rem;overflow-x:auto;font:.78rem/1.55 var(--mono);color:#e2e8f0;margin:.8rem 0}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+.bad{color:var(--red)}.ok{color:var(--ok)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin-top:1.2rem}
+summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.35rem 0;font-size:.92rem}
+.cards{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));margin-top:1.2rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.15rem}
+.card p{margin:0;font-size:.95rem}
+.demo{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;margin-top:1rem}
+.row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:.5rem 0}
+label{font-size:.88rem;color:var(--ink)}
+input[type=text],input[type=number],input[type=time]{background:#fff;color:var(--ink);border:1px solid #cfd5e1;border-radius:8px;padding:.4rem .5rem;font:.85rem var(--mono);max-width:100%}
+input[type=number]{width:5.2rem}
+.days{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:.6rem}
+.days th,.days td{padding:.4rem .35rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.days th{background:var(--mist);color:var(--ink)}
+.days input[type=text]{width:100%;min-width:11rem}
+.pill{display:inline-block;padding:.1rem .55rem;border-radius:999px;font-size:.76rem;font-weight:600;white-space:nowrap}
+.p-present{background:#e7f5ec;color:#14532d}.p-absent{background:#fdecea;color:#8a1c12}.p-leave{background:#e8edfb;color:#1d2f8f}.p-rest{background:#f1efe9;color:#57534e}.p-hol{background:#fff4dc;color:#6b4a00}
+.msg{border-radius:8px;padding:.55rem .8rem;margin:.4rem 0;font-size:.88rem}
+.msg.w{background:#fff4dc;color:#6b4a00}.msg.g{background:#e7f5ec;color:#14532d}.msg.e{background:#fdecea;color:#8a1c12}
+.tot{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));margin-top:.8rem}
+.tot div{background:var(--mist);border-radius:12px;padding:.6rem .75rem;font-size:.82rem;color:var(--mut)}
+.tot b{display:block;font-size:1.15rem;color:var(--navy)}
+.small{font-size:.83rem;color:var(--mut)}
+.cta{background:var(--navy);color:#dfe4f5;border-radius:24px;padding:1.8rem}
+.cta h2{color:#fff}.cta a{color:#fff}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mut);font-size:.85rem}
+@media (max-width:480px){body{font-size:16px}header.hero{padding:2.3rem 0 1.9rem}.tbl{font-size:.8rem}.days{font-size:.78rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Intelura</span><span>Kanishk Thakar · 11 Dec 2026 · for Full-Stack Development Intern</span></div></div>
+<main>
+<header class="hero"><div class="wrap">
+<blockquote>Host: https://intelura.com
+Sitemap: https://intelura.com/sitemap.xml<cite>The last two lines of intelura.com/robots.txt, 11 Dec 2026</cite></blockquote>
+<p class="kicker">Full-Stack Development Intern · job sample</p>
+<h1>Your sitemap says intelura.com. Your server says www. Google gets a redirect on every page.</h1>
+<p class="lead">robots.txt, the sitemap, every canonical tag and the JSON-LD all say the site lives at <code>intelura.com</code>. But the server answers <code>intelura.com</code> with a 301 to <code>www.intelura.com</code>. I checked all 59 URLs in the sitemap: 59 of 59 redirect first, and 59 of 59 canonicals point at a URL that redirects. timmyspace.com, your other site, does it the consistent way. I wrote the fix and a check for it. For the role itself, I built a timesheet-to-payroll calculator that follows the rules in your Timmy HR shift-pay guide, with tests.</p>
+<div class="btns"><a class="btn" href="#demo">Try the timesheet calculator</a><a class="btn ghost" href="#evidence">See the 59 redirects</a></div>
+</div></header>
+
+<section id="evidence" class="alt" aria-labelledby="ev-h"><div class="wrap">
+<p class="kicker">Live evidence · checked 11 Dec 2026, 10:31 and 10:35 UTC</p>
+<h2 id="ev-h" style="font:400 1rem var(--sans);color:var(--mut)">curl on URLs taken from intelura.com/sitemap.xml. Each one answers 301, then 200 on www.</h2>
+<div class="strip">
+<div class="ev"><span class="n">URL 1 of 59</span>https://intelura.com → <b>301</b> → https://www.intelura.com/ (canonical: https://intelura.com)</div>
+<div class="ev"><span class="n">URL 3 of 59</span>/timmy → <b>301</b> → www…/timmy (canonical: https://intelura.com/timmy)</div>
+<div class="ev"><span class="n">URL 14 of 59</span>/company/careers → <b>301</b> → www…/company/careers</div>
+<div class="ev"><span class="n">URL 30 of 59</span>/timmy/hr/leave → <b>301</b> → www…/timmy/hr/leave</div>
+<div class="ev"><span class="n">URL 53 of 59</span>/resources/guides/shift-pay-multipliers → <b>301</b> → www…</div>
+<div class="ev"><span class="n">og:image on 50 of 59 pages</span>https://intelura.com/media/photos/team-planning.jpg → <b>301</b></div>
+<div class="ev"><span class="n">for comparison</span>https://www.timmyspace.com/ → 301 → https://timmyspace.com/ <span class="ok">(matches its own sitemap: 45 of 45 answer 200)</span></div>
+</div>
+</div></section>
+
+<section aria-labelledby="found-h"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2 id="found-h">59 sitemap URLs. 59 redirects. 0 direct answers.</h2>
+<p>A sitemap and a canonical tag are how a site tells search engines “this is the address of this page”. intelura.com gives that address as <code>https://intelura.com/…</code> everywhere. The server then says “not here, go to www”. So the address the site names and the address it serves are different on every page. Google usually works it out, but it has to guess which one you meant, every crawl reports “page with redirect”, and the canonical you set is not the one that ends up shown.</p>
+<p>It is the same mismatch in five places: the <code>Host</code> and <code>Sitemap</code> lines in robots.txt, all 59 <code>&lt;loc&gt;</code> entries, all 59 <code>rel="canonical"</code> tags, the Organization JSON-LD <code>url</code>, and the og:image on 50 pages. Nothing is broken for a visitor: every page loads after one hop. Your Timmy site already follows one rule (www goes to the bare domain, and the sitemap names the bare domain), so this is a one-site setting, not a design question.</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Checked 11 Dec 2026</th><th>intelura.com (now)</th><th>timmyspace.com (now)</th><th>What it should be</th></tr></thead>
+<tbody>
+<tr><td>Status of sitemap URLs</td><td class="bad">301 (59 of 59)</td><td class="ok">200 (45 of 45)</td><td class="ok">200, no hop</td></tr>
+<tr><td>Canonical points at</td><td class="bad">a URL that 301s (59 of 59)</td><td class="ok">itself (45 of 45)</td><td class="ok">the URL that answers 200</td></tr>
+<tr><td>robots.txt Host / Sitemap</td><td class="bad">intelura.com (redirects)</td><td class="ok">timmyspace.com</td><td class="ok">the served host</td></tr>
+<tr><td>Which host redirects</td><td>apex → www</td><td>www → apex</td><td>either, as long as every tag names the other one</td></tr>
+<tr><td>JSON-LD Organization url</td><td class="bad">https://intelura.com (301)</td><td>n/a</td><td class="ok">the served host</td></tr>
+<tr><td>check-host.sh result</td><td class="bad">pass 0, fail 59</td><td class="ok">pass 45, fail 0</td><td class="ok">fail 0</td></tr>
+</tbody></table></div>
+<details><summary>Full audit (passive, 11 Dec 2026): what else I checked</summary>
+<ul>
+<li><b>Routing:</b> robots.txt and sitemap read on both sites. intelura.com: 59 sitemap URLs, all <code>301 → 200</code> (chain length 1), no 404s, no chains longer than one hop. timmyspace.com: 45 sitemap URLs, all 200 directly. A made-up path returns a real 404 on both. pos.intelura.com has no robots.txt or sitemap (both 404); it is the app, so that may be on purpose.</li>
+<li><b>Metadata (59 intelura.com pages):</b> every page has a title, a meta description, exactly one h1, a canonical and <code>lang="en"</code>. No duplicate titles. 7 titles are over 60 characters (the homepage is 64, /timmy/ai is 72) and 13 descriptions are over 160, so search results will cut them. 9 of 59 pages have no og:image: all 9 are the blog posts and guides under /resources. No og:url on any page. JSON-LD parses on every page that has it.</li>
+<li><b>Links:</b> 77 of 77 unique internal and external links on the home, careers, contact and Timmy HR pages end on a 200. The careers page lists 6 roles; a seventh, “Mobile Application Developer Intern”, is live on your Dover board but not on the careers page.</li>
+<li><b>Accessibility:</b> 0 of 475 images across the 59 pages lack an alt attribute. All pages declare a language. Buttons and the careers “Apply now” links are real links with text.</li>
+<li><b>Performance:</b> average HTML is 135 KB per page (Next.js prerendered, <code>x-nextjs-cache: HIT</code>), the homepage HTML is 381 KB. Two stylesheets, fonts self-hosted with <code>font-display: swap</code>.</li>
+<li><b>Passive security hygiene (www.intelura.com):</b> https only, HSTS with preload, a CSP, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy</code> and <code>nosniff</code> are all set. No Permissions-Policy. <code>x-powered-by: Next.js</code> is sent and could be turned off with <code>poweredByHeader: false</code>. No security.txt. The site started answering 429 after about 120 quick requests, so I slowed down.</li>
+<li><b>Functional check:</b> the careers page's six “Apply now” buttons are mailto links to admin@intelura.com with the role in the subject, as the page says. I did not send anything.</li>
+</ul></details>
+</div></section>
+
+<section class="alt" aria-labelledby="fix-h"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2 id="fix-h">Pick one host and say it everywhere.</h2>
+<p>The quickest fix matches what timmyspace.com already does: serve the bare domain and send www to it. Then every tag you already publish is right, and no code changes. If you would rather keep www (the redirect lives in Cloudflare or Render), the other way is one constant in the Next.js app that every tag reads from.</p>
+<p>Either way, pages, links and the careers mailto buttons stay as they are. Only the address in the tags, or the direction of the one redirect, changes. I can't see your code, so file names below are the usual Next.js App Router ones, not a quote.</p>
+<pre><code>// lib/site.ts  (one place for the host)
+export const SITE_URL = "https://www.intelura.com";
+
+// app/layout.tsx
+ export const metadata: Metadata = {
++  metadataBase: new URL(SITE_URL),
++  alternates: { canonical: "./" },          // each page: its own path on SITE_URL
+   ...
+ };
+
+// app/sitemap.ts
+-  url: `https://intelura.com${path}`,
++  url: `${SITE_URL}${path}`,
+
+// app/robots.ts
+-  host: "https://intelura.com",
+-  sitemap: "https://intelura.com/sitemap.xml",
++  host: SITE_URL,
++  sitemap: `${SITE_URL}/sitemap.xml`,
+
+// JSON-LD and og:image: build from SITE_URL too
+-  url: "https://intelura.com",
++  url: SITE_URL,</code></pre>
+<p>The check reads the live sitemap, requests each URL without following redirects, and passes only on a 200 whose canonical is the same URL. Output today, and on timmyspace.com:</p>
+<pre><code>$ ./check-host.sh https://www.intelura.com
+FAIL 301 https://intelura.com (canonical: https://intelura.com)
+FAIL 301 https://intelura.com/rotopos (canonical: https://intelura.com/rotopos)
+… 57 more
+pass 0, fail 59
+
+$ ./check-host.sh https://timmyspace.com
+pass 45, fail 0</code></pre>
+<pre><code>#!/usr/bin/env bash
+# check-host.sh: every sitemap URL must answer 200 on its own (no redirect)
+# and its canonical must be the same URL. Exits non-zero on any failure.
+site="${1:-https://www.intelura.com}"; pass=0; fail=0
+sm=$(curl -sL "$site/sitemap.xml" | grep -o '&lt;loc&gt;[^&lt;]*' | sed 's/&lt;loc&gt;//')
+for u in $sm; do
+  code=$(curl -s -o /dev/null -w '%{http_code}' "$u")
+  canon=$(curl -sL "$u" | grep -o '&lt;link rel="canonical" href="[^"]*"' | sed 's/.*href="//;s/"$//')
+  if [ "$code" = "200" ] &amp;&amp; [ "${canon%/}" = "${u%/}" ]; then pass=$((pass+1))
+  else fail=$((fail+1)); echo "FAIL $code $u (canonical: ${canon:-none})"; fi
+  sleep 0.5
+done
+echo "pass $pass, fail $fail"; [ $fail -eq 0 ]</code></pre>
+<p>One-line proof after deploy: <code>curl -s -o /dev/null -w '%{http_code}\n' "$(curl -sL https://www.intelura.com/sitemap.xml | grep -o '&lt;loc&gt;[^&lt;]*' | head -1 | cut -c6-)"</code> should print <code>200</code>, not <code>301</code>.</p>
+</div></section>
+
+<section id="demo" aria-labelledby="demo-h"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2 id="demo-h">Timesheet to payroll: one week, your rules.</h2>
+<p>The role is “build real features in the Timmy codebase … fix bugs, write tests and ship small improvements”. So I took the rules in your guide <a href="https://www.intelura.com/resources/guides/shift-pay-multipliers">“Shift pay multipliers, explained”</a> and the leave post, and turned them into code you can poke at. Type check-in and check-out sessions for each day, mark leave, and see the register status, normal hours, overtime and pay the way the guide describes them. Nothing leaves the page.</p>
+<div class="demo">
+<div class="row">
+<label>Shift <input type="time" id="sStart" value="09:00"> to <input type="time" id="sEnd" value="17:00"></label>
+<label>Shift multiplier <input type="number" id="sMult" value="1" step="0.25" min="0"></label>
+<label>Hourly rate (£) <input type="number" id="rate" value="12.50" step="0.01" min="0"></label>
+</div>
+<div class="row">
+<label>Overtime <input type="number" id="mOt" value="1.5" step="0.25" min="0">×</label>
+<label>Rest day <input type="number" id="mRest" value="2" step="0.25" min="0">×</label>
+<label>Public holiday <input type="number" id="mHol" value="3" step="0.25" min="0">×</label>
+</div>
+<div class="scroll"><table class="days" aria-label="Week of 21 December 2026">
+<thead><tr><th>Day</th><th>Sessions (check-in-check-out, comma separated)</th><th>Rest day</th><th>Holiday</th><th>Approved leave</th></tr></thead>
+<tbody id="days"></tbody></table></div>
+<div class="row"><button class="btn" id="calc" type="button">Calculate the week</button><button class="btn ghost" id="tests" type="button">Run the tests</button><button class="btn ghost" id="reset" type="button">Reset example</button></div>
+<div id="flags" aria-live="polite"></div>
+<div class="scroll"><table class="tbl" id="res" aria-label="Result"></table></div>
+<div class="tot" id="tot"></div>
+<div id="testout" aria-live="polite"></div>
+</div>
+<p><b>How it works.</b> Each day's sessions are parsed into minutes; a check-out earlier than its check-in is read as crossing midnight and counted on the day it started, and a second check-in after a check-out starts a new session, as the guide says. With no session, the nightly rule applies: <span class="pill p-leave">On Leave</span> if leave was approved, otherwise <span class="pill p-absent">Absent</span> (on a rest day or public holiday with no work I show that day's type instead; the guide doesn't say). The normal day is the shift length, or 8 hours if no shift is set. Time beyond it is overtime, and every hour on a rest day or public holiday is overtime of that kind. Pay is normal hours × rate, plus overtime hours × rate × the multiplier for its kind × the shift multiplier (the guide's “1.5x, 2x and 3x to start”; which number goes with which kind is my reading). Open sessions, overlaps and work on a day of approved leave are flagged for payroll to correct with a reason, not silently fixed. The default week is 21 to 27 December 2026, with Christmas Day as a public holiday in England and Wales. It runs 12 tests in the page.</p>
+</div></section>
+
+<section class="alt" aria-labelledby="fit-h"><div class="wrap">
+<p class="kicker">Full-Stack Development Intern · remote</p>
+<h2 id="fit-h">Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai. I'm studying data science and I already build full-stack apps for clients in Next.js, TypeScript and Python.</p>
+<div class="cards">
+<div class="card"><h3>Studying computer science or a related field</h3><p>B.Tech in Data Science at NMIMS MPSTME (2025–2028), after a diploma in electronics and computer engineering at SBM Polytechnic (2022–2025).</p></div>
+<div class="card"><h3>Some experience with JavaScript or TypeScript and React</h3><p>At Taiuo Tech I build client projects for US clients with Next.js and Expo on the front and FastAPI behind them, including skin-analysis flows with photo-quality checks.</p></div>
+<div class="card"><h3>Basic understanding of databases and REST APIs</h3><p>I work with PostgreSQL and FastAPI, and validate every structured API response before the UI uses it. The calculator above treats check-ins the same way: bad input is flagged, not guessed.</p></div>
+<div class="card"><h3>Fix bugs, write tests and ship small improvements</h3><p>My exam-timetable generator for NMIMS solves with OR-Tools CP-SAT and then checks every timetable with an independent validator. This page is the same habit: a bug, a fix, and a check that says pass or fail.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with UK hours and can start immediately, full- or part-time.</p></div>
+</div>
+</div></section>
+
+<section aria-labelledby="cta-h"><div class="wrap"><div class="cta">
+<h2 id="cta-h">Want the host fix shipped this week?</h2>
+<p>I can make the one host change, add the sitemap check to CI so it can't drift back, and then pick up whatever small Timmy bug is next on your list.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/intelura">code for this page</a></p>
+</div></div></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 11 Dec 2026. Not affiliated with Intelura. Intelura did not commission or review it.</div></footer>
+<script>
+(function(){
+var DAYS=['Mon 21 Dec','Tue 22 Dec','Wed 23 Dec','Thu 24 Dec','Fri 25 Dec','Sat 26 Dec','Sun 27 Dec'];
+var EXAMPLE=[
+ {s:'09:00-13:00, 13:30-17:00',rest:false,hol:false,leave:false},
+ {s:'08:55-17:00, 17:30-19:45',rest:false,hol:false,leave:false},
+ {s:'',rest:false,hol:false,leave:true},
+ {s:'',rest:false,hol:false,leave:false},
+ {s:'10:00-14:00',rest:false,hol:true,leave:false},
+ {s:'22:00-02:30',rest:true,hol:false,leave:false},
+ {s:'09:00-',rest:true,hol:false,leave:false}
+];
+function toMin(t){var m=/^(\d{1,2}):(\d{2})$/.exec(t.trim());if(!m)return null;var h=+m[1],mi=+m[2];if(h>23||mi>59)return null;return h*60+mi;}
+// parse "09:00-13:00, 14:00-18:00" -> {sessions:[[a,b]], flags:[]}
+function parseSessions(str){
+ var out={sessions:[],flags:[]};if(!str||!str.trim())return out;
+ str.split(',').forEach(function(part){
+  part=part.trim();if(!part)return;
+  var bits=part.split('-');
+  if(bits.length!==2){out.flags.push('Could not read "'+part+'"');return;}
+  var a=toMin(bits[0]),b=bits[1].trim()===''?null:toMin(bits[1]);
+  if(a===null){out.flags.push('Could not read check-in in "'+part+'"');return;}
+  if(bits[1].trim()===''){out.flags.push('Open session from '+bits[0].trim()+': no check-out');return;}
+  if(b===null){out.flags.push('Could not read check-out in "'+part+'"');return;}
+  if(b<=a)b+=1440; // crosses midnight: counts on the day it started
+  out.sessions.push([a,b]);
+ });
+ out.sessions.sort(function(x,y){return x[0]-y[0]});
+ for(var i=1;i<out.sessions.length;i++){if(out.sessions[i][0]<out.sessions[i-1][1])out.flags.push('Sessions overlap; overlap counted once');}
+ return out;
+}
+function workedMinutes(sessions){ // union, so overlaps are not double counted
+ var tot=0,cur=null;sessions.forEach(function(s){if(!cur){cur=s.slice();return;}if(s[0]<=cur[1]){cur[1]=Math.max(cur[1],s[1]);}else{tot+=cur[1]-cur[0];cur=s.slice();}});if(cur)tot+=cur[1]-cur[0];return tot;
+}
+function normalDayMinutes(shiftStart,shiftEnd){
+ var a=toMin(shiftStart||''),b=toMin(shiftEnd||'');if(a===null||b===null||a===b)return 480;if(b<a)b+=1440;return b-a;
+}
+function dayResult(day,cfg){
+ var p=parseSessions(day.s),w=workedMinutes(p.sessions),flags=p.flags.slice();
+ var status,kind='work';
+ if(day.hol)kind='hol';else if(day.rest)kind='rest';
+ if(p.sessions.length===0&&!(p.flags.length&&/Open session/.test(p.flags.join())))
+  status=day.leave?'On Leave':(kind==='hol'?'Public holiday':kind==='rest'?'Rest day':'Absent');
+ else status='Present';
+ if(day.leave&&w>0)flags.push('Worked on a day of approved leave');
+ var nd=normalDayMinutes(cfg.shiftStart,cfg.shiftEnd),normal=0,ot=0;
+ if(kind==='work'){normal=Math.min(w,nd);ot=Math.max(0,w-nd);}else{ot=w;}
+ var mult=kind==='hol'?cfg.mHol:kind==='rest'?cfg.mRest:cfg.mOt;
+ var pay=cfg.rate*(normal/60)+cfg.rate*(ot/60)*mult*cfg.sMult;
+ return {status:status,kind:kind,worked:w,normal:normal,ot:ot,mult:mult,pay:Math.round(pay*100)/100,flags:flags};
+}
+function week(days,cfg){
+ var rows=days.map(function(d){return dayResult(d,cfg)});
+ var t={worked:0,normal:0,ot:{work:0,rest:0,hol:0},pay:0};
+ rows.forEach(function(r){t.worked+=r.worked;t.normal+=r.normal;t.ot[r.kind]+=r.ot;t.pay+=r.pay;});
+ t.pay=Math.round(t.pay*100)/100;return {rows:rows,totals:t};
+}
+window.timmyWeek={parseSessions:parseSessions,dayResult:dayResult,week:week};
+
+var $=function(id){return document.getElementById(id)};
+function hm(m){var h=Math.floor(m/60),mi=m%60;return h+'h'+(mi<10?'0':'')+mi;}
+function money(x){return '£'+x.toFixed(2);}
+function build(data){
+ var tb=$('days');tb.innerHTML='';
+ data.forEach(function(d,i){
+  var tr=document.createElement('tr');
+  tr.innerHTML='<th scope="row">'+DAYS[i]+'</th>'+
+   '<td><input type="text" id="s'+i+'" aria-label="Sessions on '+DAYS[i]+'" value="'+d.s+'" placeholder="none"></td>'+
+   '<td><input type="checkbox" id="r'+i+'" aria-label="'+DAYS[i]+' is a rest day"'+(d.rest?' checked':'')+'></td>'+
+   '<td><input type="checkbox" id="h'+i+'" aria-label="'+DAYS[i]+' is a public holiday"'+(d.hol?' checked':'')+'></td>'+
+   '<td><input type="checkbox" id="l'+i+'" aria-label="Approved leave on '+DAYS[i]+'"'+(d.leave?' checked':'')+'></td>';
+  tb.appendChild(tr);
+ });
+}
+function read(){
+ var days=DAYS.map(function(_,i){return {s:$('s'+i).value,rest:$('r'+i).checked,hol:$('h'+i).checked,leave:$('l'+i).checked}});
+ var cfg={shiftStart:$('sStart').value,shiftEnd:$('sEnd').value,sMult:+$('sMult').value||0,rate:+$('rate').value||0,mOt:+$('mOt').value||0,mRest:+$('mRest').value||0,mHol:+$('mHol').value||0};
+ return {days:days,cfg:cfg};
+}
+var PILL={'Present':'p-present','Absent':'p-absent','On Leave':'p-leave','Rest day':'p-rest','Public holiday':'p-hol'};
+var KIND={work:'overtime',rest:'rest day',hol:'public holiday'};
+function render(){
+ var x=read(),w=week(x.days,x.cfg),h='<thead><tr><th>Day</th><th>Status</th><th>Worked</th><th>Normal</th><th>Overtime</th><th>Pay</th></tr></thead><tbody>',f='';
+ w.rows.forEach(function(r,i){
+  h+='<tr><td>'+DAYS[i]+'</td><td><span class="pill '+PILL[r.status]+'">'+r.status+'</span></td><td>'+hm(r.worked)+'</td><td>'+hm(r.normal)+'</td><td>'+(r.ot?hm(r.ot)+' '+KIND[r.kind]+' at '+r.mult+'×'+(x.cfg.sMult!==1?' × '+x.cfg.sMult:''):'–')+'</td><td>'+money(r.pay)+'</td></tr>';
+  r.flags.forEach(function(m){f+='<div class="msg w">'+DAYS[i]+': '+m.replace(/</g,'&lt;')+'. Payroll should correct this with a reason.</div>';});
+ });
+ $('res').innerHTML=h+'</tbody>';
+ $('flags').innerHTML=f||'<div class="msg g">No sessions need correcting.</div>';
+ var t=w.totals;
+ $('tot').innerHTML='<div><b>'+hm(t.worked)+'</b>worked</div><div><b>'+hm(t.normal)+'</b>normal</div><div><b>'+hm(t.ot.work)+'</b>overtime</div><div><b>'+hm(t.ot.rest)+'</b>rest-day hours</div><div><b>'+hm(t.ot.hol)+'</b>holiday hours</div><div><b>'+money(t.pay)+'</b>gross for the week</div>';
+}
+var C={shiftStart:'09:00',shiftEnd:'17:00',sMult:1,rate:10,mOt:1.5,mRest:2,mHol:3};
+function cfg(o){var c={};for(var k in C)c[k]=C[k];for(var k2 in o)c[k2]=o[k2];return c;}
+var TESTS=[
+ ['no check-in, no leave → Absent',function(){return dayResult({s:''},C).status==='Absent'}],
+ ['no check-in, approved leave → On Leave',function(){return dayResult({s:'',leave:true},C).status==='On Leave'}],
+ ['two sessions same day add up (4h + 3h30 = 7h30)',function(){return dayResult({s:'09:00-13:00, 13:30-17:00'},C).worked===450}],
+ ['work up to the shift is normal, no overtime',function(){var r=dayResult({s:'09:00-17:00'},C);return r.normal===480&&r.ot===0}],
+ ['beyond the shift is overtime at 1.5×',function(){var r=dayResult({s:'09:00-19:00'},C);return r.ot===120&&r.pay===80+2*10*1.5}],
+ ['no shift set → normal day is 8 hours',function(){return dayResult({s:'08:00-18:00'},cfg({shiftStart:'',shiftEnd:''})).ot===120}],
+ ['every hour on a rest day is overtime at 2×',function(){var r=dayResult({s:'10:00-12:00',rest:true},C);return r.normal===0&&r.ot===120&&r.pay===40}],
+ ['every hour on a public holiday is overtime at 3×',function(){var r=dayResult({s:'10:00-11:00',hol:true},C);return r.ot===60&&r.pay===30}],
+ ['shift multiplier applies on top of the overtime multiplier',function(){return dayResult({s:'09:00-18:00'},cfg({sMult:1.25})).pay===80+10*1.5*1.25}],
+ ['check-out after midnight counts on the start day',function(){return dayResult({s:'22:00-02:30',rest:true},C).worked===270}],
+ ['open session is flagged, not counted',function(){var r=dayResult({s:'09:00-'},C);return r.worked===0&&r.flags.length===1&&r.status==='Present'}],
+ ['overlapping sessions are counted once and flagged',function(){var r=dayResult({s:'09:00-12:00, 11:00-13:00'},C);return r.worked===240&&r.flags.length===1}]
+];
+function runTests(){
+ var pass=0,fail=0,lines=[];
+ TESTS.forEach(function(t){var ok=false;try{ok=!!t[1]()}catch(e){ok=false}ok?pass++:fail++;lines.push((ok?'ok   ':'FAIL ')+t[0]);});
+ $('testout').innerHTML='<pre>'+lines.join('\n').replace(/</g,'&lt;')+'\npass '+pass+', fail '+fail+'</pre>';
+ return {pass:pass,fail:fail};
+}
+window.timmyWeek.runTests=runTests;
+$('calc').addEventListener('click',render);
+$('tests').addEventListener('click',runTests);
+$('reset').addEventListener('click',function(){build(EXAMPLE);render();$('testout').innerHTML='';});
+document.addEventListener('change',function(e){if(e.target.closest&&e.target.closest('.demo'))render();});
+build(EXAMPLE);render();
+})();
+</script>
+</body>
+</html>
