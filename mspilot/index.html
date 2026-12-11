@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MSPilot public-site QA | Kanishk Thakar</title>
+<meta name="description" content="An independent review of MSPilot’s public routes and search discovery metadata.">
+<style>
+:root{color-scheme:light; font-family:system-ui,sans-serif; color:#132c36; background:#f3f7f6}
+body{margin:0}main{max-width:46rem;margin:auto;padding:3rem 1.3rem 4rem}
+header{border-top:.4rem solid #006467;padding-top:1rem}
+h1{font-size:clamp(2rem,7vw,3.5rem);line-height:1.04;margin:.4em 0}
+section{border-top:1px solid #bdcfcd;margin-top:2rem;padding-top:.5rem}
+p,li{line-height:1.6}a{color:#005456}a:focus-visible{outline:3px solid #007a78;outline-offset:3px}
+code{overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}
+</style>
+</head>
+<body><main>
+<header><p>Independent work sample · Kanishk Thakar · December 11, 2026</p>
+<h1>MSPilot public-site QA</h1>
+<p>Routing and search discovery checks on the homepage and About page.</p></header>
+<section><h2>Routing passed</h2>
+<p>The apex hostname redirected once to <code>www.mspilot.io</code> for both <code>/</code> and <code>/about</code>. Each destination returned HTTP 200 and kept the requested path.</p>
+</section>
+<section><h2>Search metadata observations</h2>
+<ul>
+<li>Both routes returned distinct descriptions. Neither returned an HTML canonical tag in the responses inspected. The hostname redirects already consolidate the two hostnames for these routes.</li>
+<li><code>/robots.txt</code> returned HTTP 200 without a sitemap declaration. The conventional <code>/sitemap.xml</code> path returned HTTP 404. Other sitemap locations and actual index coverage remain unverified.</li>
+</ul>
+<details><summary>Suggested regression assertions</summary>
+<ol><li>Keep the one-hop redirect from the apex domain and preserve the path.</li><li>If canonical tags are added, use the final HTTPS URL for each route. Check that the About page does not canonicalize to the homepage.</li><li>If a sitemap is published, verify that its advertised URL returns XML and contains only preferred, successful URLs.</li></ol>
+</details></section>
+<section><h2>Public sources</h2><p><a href="https://www.mspilot.io/">Homepage</a> · <a href="https://www.mspilot.io/about">About</a> · <a href="https://www.mspilot.io/robots.txt">Robots file</a></p></section>
+</main></body>
+</html>
