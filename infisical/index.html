@@ -242,7 +242,7 @@ after  { ops: 12, liveWithoutId: 0, deprecated: 6 }
 <div class="wrap">
 <p class="eyebrow">For the job itself</p>
 <h2>Which endpoint should I call?</h2>
-<p class="lead" style="margin-top:16px">Your post says the team will "experiment with novel approaches for applying AI to secrets management". Agents pick tools from specs like this one. Type a task. The finder searches all 2,752 operations from your live spec, puts current routes first, and shows what a tool generator would call each one. Turn on the fix to see the legacy copies drop out.</p>
+<p class="lead" style="margin-top:16px">Your post says the team will "experiment with novel approaches for applying AI to secrets management". Agents pick tools from specs like this one. Type a task. The finder searches all 2,752 operations from your live spec, ranks the ones the spec presents as live above deprecated ones, the way a tool picker would, and shows what a generator would name each one. Turn on the fix to see the legacy copies drop out.</p>
 <div class="demo">
 <div class="ctl">
 <label for="q">Task</label>
