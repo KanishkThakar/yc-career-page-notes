@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Alder public-route QA and invoice review sample</title>
+<style>
+body{margin:0;background:#f7f4ea;color:#292b22;font:1rem/1.6 system-ui,sans-serif}
+main{max-width:44rem;margin:auto;padding:2.5rem 1.2rem}
+h1{font:clamp(2.4rem,7vw,4rem)/1.05 Georgia,serif;margin:.35em 0}
+section{border-top:1px solid #a9a493;padding-top:.65rem;margin-top:2rem}
+a{color:#285943}label{display:block}select{padding:.45em;font:inherit;max-width:100%}
+output{display:block;margin:1em 0;padding:.8em;background:#e9e5d6}a:focus-visible,select:focus-visible{outline:3px solid #285943}
+</style></head>
+<body><main>
+<header><p>Independent work sample · Kanishk Thakar</p><h1>From invoice signal to next action</h1><p>A public-route QA check and a synthetic accounts-receivable example for Alder.</p></header>
+<section><h2>Public routes and crawl discovery</h2>
+<p>On December 11, Alder’s robots file advertised two readable XML sitemaps. The main sitemap returned 58 unique URLs, including the company introduction, Ariba article and answers page. Each of those three pages returned HTTP 200. The docs sitemap returned 38 unique URLs. Search index coverage was outside this check.</p>
+<p><a href="https://meetalder.com/robots.txt">Robots file</a> · <a href="https://meetalder.com/sitemap.xml">Site sitemap</a> · <a href="https://meetalder.com/docs/sitemap.xml">Docs sitemap</a></p></section>
+<section><h2>Synthetic triage example</h2>
+<p>Alder’s public article explains that portal rejections can need a specific fix. The examples here use invented invoice states.</p>
+<label for="reason">What held up the invoice?</label>
+<select id="reason"><option value="missing">Missing purchase order</option><option value="stalled">Approval stalled</option><option value="unknown">Rejection reason unknown</option></select>
+<output for="reason" id="result" aria-live="polite"></output>
+<p><a href="https://meetalder.com/blog/ariba-invoice-submission">Alder’s Ariba workflow article</a></p></section>
+</main><script>
+const reason=document.querySelector("#reason");
+const result=document.querySelector("#result");
+const actions={
+  missing:"Record the portal’s missing-PO evidence and request the correct purchase order before any resubmission.",
+  stalled:"Record the approval state and identify the current approver. Hold outreach for review.",
+  unknown:"Ask for context and leave the external action paused until someone verifies the cause."
+};
+function update(){result.textContent=actions[reason.value]}
+reason.addEventListener("change",update);
+update();
+</script></body></html>
