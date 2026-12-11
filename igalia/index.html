@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>igalia.com has no robots.txt, only a 404 page served as 200 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Every missing URL on igalia.com, including /robots.txt, /sitemap.xml and /.well-known/security.txt, answers 200 with the 404 page. The nginx fix, plus an in-browser GStreamer caps checker for gst-launch pipelines. Job sample by Kanishk Thakar for the Multimedia Developer role.">
+<meta property="og:title" content="Ask igalia.com for robots.txt. You get the 404 page, with a 200.">
+<meta property="og:description" content="The one-line nginx fix, and a caps checker that finds where a gst-launch pipeline will fail to negotiate and which converter fixes it. Job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/igalia/">
+<style>
+:root{--bg:#fdfdfd;--card:#fff;--soft:#f2f8fc;--line:#e1e4e8;--fg:#222;--txt:#585858;--mut:#767676;--pri:#0067b1;--brand:#2b7fe0;--red:#c8101a;--ok:#1d7a3a;--cyan:#0ac9e2;--r:11px;--font:"Etelka",Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.6 var(--font)}
+a{color:var(--pri)}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{border-bottom:1px solid var(--line);font-size:.85rem;color:var(--mut);padding:.6rem 0;background:#fff}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.2rem 0 2.4rem;background:linear-gradient(180deg,#fff,var(--soft))}
+blockquote{margin:0 0 1.5rem;padding:.9rem 1.1rem;border-left:4px solid var(--brand);background:#fff;border-radius:0 var(--r) var(--r) 0;font-family:var(--mono);font-size:.88rem;color:#444;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+blockquote cite{display:block;font-family:var(--font);font-style:normal;font-size:.8rem;margin-top:.35rem;color:var(--mut)}
+h1,h2,h3{color:#111;font-weight:700}
+h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.12;margin:.2rem 0 1rem;letter-spacing:-.01em}
+h2{font-size:clamp(1.45rem,3.4vw,2rem);line-height:1.2;margin:0 0 .8rem}
+h3{font-size:1.08rem;margin:0 0 .4rem}
+.lead{font-size:1.1rem;max-width:48rem;color:#444}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-block;padding:.7rem 1.4rem;border-radius:999px;background:var(--pri);color:#fff;font-weight:700;text-decoration:none;border:2px solid var(--pri);font:700 .95rem var(--font);cursor:pointer}
+.btn.ghost{background:#fff;color:var(--pri)}
+.btn.sm{padding:.4rem .9rem;font-size:.85rem}
+.btn:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+section{padding:2.8rem 0;border-top:1px solid var(--line)}
+.kicker{color:var(--pri);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin:0 0 .5rem}
+.strip{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(14.5rem,1fr))}
+.ev{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:.8rem .9rem;font-family:var(--mono);font-size:.8rem;overflow-wrap:anywhere;color:#333}
+.ev b{color:var(--red)}.ev .n{color:var(--mut);display:block;font-family:var(--font);font-size:.75rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:1rem;background:#fff}
+.tbl th,.tbl td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:#333;font-weight:700;background:var(--soft)}.tbl td,p code,li code{overflow-wrap:anywhere}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre{background:#1f2328;border-radius:var(--r);padding:1rem;overflow-x:auto;font:.8rem/1.55 var(--mono);color:#e6edf3;margin:.8rem 0}
+code{font-family:var(--mono);font-size:.88em}
+.bad{color:var(--red)}.ok{color:var(--ok)}
+details{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:.8rem 1rem;margin-top:1rem}
+summary{cursor:pointer;font-weight:700;color:#222}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.3rem 0;font-size:.92rem}
+.cards{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));margin-top:1.2rem}
+.card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:var(--r);padding:1.1rem}
+.card p{margin:0;font-size:.95rem}
+.demo{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;margin-top:1rem}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0}
+label{font-size:.9rem;color:#333}
+select,textarea{background:#fff;color:#222;border:1px solid #c9ced4;border-radius:8px;padding:.45rem .55rem;font:.88rem var(--mono);max-width:100%}
+textarea{width:100%;min-height:5.2rem;resize:vertical}
+.small{font-size:.83rem;color:var(--mut)}
+.graph{display:flex;flex-direction:column;gap:0;margin-top:.8rem}
+.node{border:1px solid #c9ced4;border-radius:8px;padding:.45rem .7rem;font:.85rem var(--mono);background:var(--soft);color:#222;overflow-wrap:anywhere}
+.node .k{font-family:var(--font);font-size:.72rem;color:var(--mut);margin-left:.4rem}
+.link{margin:0 0 0 1.1rem;padding:.35rem 0 .35rem .9rem;border-left:3px solid #9fb8cf;font:.76rem/1.45 var(--mono);overflow-wrap:anywhere;color:#333}
+.link.fail{border-left-color:var(--red);color:var(--red)}
+.link.ok b{color:var(--ok)}
+.msg{border-radius:8px;padding:.6rem .8rem;margin:.5rem 0;font-size:.9rem}
+.msg.e{background:#fdecee;color:#8a0b12}.msg.w{background:#fff6e5;color:#6b4a00}.msg.g{background:#eaf6ee;color:#14532d}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mut);font-size:.85rem}
+.cta{background:var(--soft);border:1px solid #cfe2f1;border-radius:var(--r);padding:1.6rem}
+@media (max-width:480px){body{font-size:16px}header.hero{padding:2.2rem 0 1.8rem}.tbl{font-size:.8rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Igalia</span><span>Kanishk Thakar · 11 Dec 2026 · for Multimedia Developer</span></div></div>
+<main>
+<header class="hero"><div class="wrap">
+<blockquote>&lt;title&gt;404 | Igalia - Open Source Consulting and Development&lt;/title&gt;<cite>What igalia.com sends back, with status 200, when you ask for /robots.txt</cite></blockquote>
+<p class="kicker">Multimedia Developer · job sample</p>
+<h1>Ask igalia.com for robots.txt. You get the 404 page, with a 200.</h1>
+<p class="lead">I requested 8 URLs on www.igalia.com that do not exist as files, including <code>/robots.txt</code>, <code>/sitemap.xml</code> and <code>/.well-known/security.txt</code>. All 8 came back <code>200 OK</code> with the same 16,554-byte page titled “404 | Igalia”. So the site has no robots.txt, no sitemap and no security.txt, and no missing page ever says it is missing. The cause is most likely one fallback in the nginx config, and I wrote the fix and a check for it. For the role itself, I built a GStreamer caps checker: paste a <code>gst-launch-1.0</code> pipeline and it shows each link's caps, where negotiation fails, and which converter fixes it.</p>
+<div class="btns"><a class="btn" href="#demo">Try the caps checker</a><a class="btn ghost" href="#evidence">See the 8 responses</a></div>
+</div></header>
+
+<section id="evidence" aria-labelledby="ev-h"><div class="wrap">
+<p class="kicker">Live evidence · checked 11 Dec 2026, 10:04 and 10:08 UTC</p>
+<h2 id="ev-h" style="font-size:1rem;color:var(--mut);font-weight:400">curl on each path. Every one returns status 200 and the 404 page.</h2>
+<div class="strip">
+<div class="ev"><span class="n">response 1 of 8</span>/robots.txt → <b>200</b> text/html, 16,554 B, “404 | Igalia”</div>
+<div class="ev"><span class="n">response 2 of 8</span>/sitemap.xml → <b>200</b> text/html, 16,554 B</div>
+<div class="ev"><span class="n">response 3 of 8</span>/.well-known/security.txt → <b>200</b> text/html, 16,554 B</div>
+<div class="ev"><span class="n">response 4 of 8</span>/this-page-does-not-exist → <b>200</b> 16,554 B</div>
+<div class="ev"><span class="n">response 5 of 8</span>/jobs/no_such_position → <b>200</b> 16,554 B</div>
+<div class="ev"><span class="n">response 6 of 8</span>/blog/2099/01/01/no-such-post/ → <b>200</b> 16,554 B</div>
+<div class="ev"><span class="n">response 7 of 8</span>/about/old-page.html → <b>200</b> 16,554 B</div>
+<div class="ev"><span class="n">response 8 of 8</span>/coding-experience-2019 → <b>200</b> 16,554 B</div>
+</div>
+</div></section>
+
+<section aria-labelledby="found-h"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2 id="found-h">Eight missing URLs. Eight 200s. Zero 404s.</h2>
+<p>When a page is missing, the server should say so with status 404. igalia.com shows a good “404” page, but sends it with status 200. Crawlers read that as “this file exists”. A crawler that asks for <code>/robots.txt</code> gets an HTML page instead of rules, so the site effectively has no robots.txt. The same happens to <code>/sitemap.xml</code> (so no sitemap is submitted) and to <code>/.well-known/security.txt</code> (so a security researcher finds no contact). Search engines can also index the 404 page under any URL someone links to by mistake, and a link checker run against the site cannot find broken links, because every link “works”.</p>
+<p>The jobs section shows it well: <code>/jobs/nope-kt</code> is first rewritten with a 301 to <code>/jobs/nope_kt</code>, and that answers 200. A closed or mistyped job link never returns 404. The real pages are fine: I crawled 250 internal URLs from the homepage and all 249 public ones load the right page (the 250th, <code>/partners</code>, is a 401 login).</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Checked 11 Dec 2026</th><th>igalia.com (now)</th><th>What it should be</th></tr></thead>
+<tbody>
+<tr><td>Status for a missing path</td><td class="bad">200 (8 of 8)</td><td class="ok">404</td></tr>
+<tr><td>Body for a missing path</td><td>the 404 page, 16,554 B, canonical <code>https://www.igalia.com/404</code></td><td>the same page is fine; only the status changes</td></tr>
+<tr><td>/robots.txt</td><td class="bad">200 text/html (the 404 page)</td><td class="ok">200 text/plain with rules and a Sitemap: line</td></tr>
+<tr><td>/sitemap.xml</td><td class="bad">200 text/html (the 404 page)</td><td class="ok">200 XML (Jekyll can generate it)</td></tr>
+<tr><td>/.well-known/security.txt</td><td class="bad">200 text/html (the 404 page)</td><td class="ok">404, or a real security.txt</td></tr>
+<tr><td>Real pages (crawl from the homepage)</td><td class="ok">249 of 249 load the right page</td><td>unchanged</td></tr>
+</tbody></table></div>
+<details><summary>Full audit (passive, 11 Dec 2026): what else I checked</summary>
+<ul>
+<li><b>Routing:</b> no sitemap exists, so I crawled same-host links breadth-first from the homepage, 4 at a time, and stopped at 250 URLs (136 more were queued). 249 return 200 and 1 (<code>/partners</code>) returns 401. 16 of the 250 needed a redirect: every main-menu link (<code>/about</code>, <code>/jobs</code>, <code>/contact</code> and 13 more) is written without a trailing slash and costs a 301 before the page.</li>
+<li><b>Duplicates:</b> <code>/jobs/</code> and <code>/jobs/open/</code> serve the same “Working at Igalia” page with the same title; <code>/index</code> and <code>/index.html</code> also serve the homepage, and the homepage's canonical points at <code>https://www.igalia.com/index</code> rather than <code>/</code>.</li>
+<li><b>Metadata on the 249 pages:</b> every page has a canonical, a meta description, og:image and <code>lang="en"</code>. 246 have one h1 and 3 have two. No JSON-LD on any page. 3 titles are shared by two or more URLs (the trailing-slash pairs and the jobs pair above).</li>
+<li><b>Links:</b> 63 of 63 unique links on the home, jobs, Multimedia Developer and Coding Experience pages return 200. Because every missing path also returns 200, this count cannot catch a broken internal link; after the fix it can.</li>
+<li><b>Accessibility:</b> 29 of 3,370 &lt;img&gt; tags across the 249 pages have no alt attribute. The application form labels every field.</li>
+<li><b>Performance (homepage):</b> 50,982 B of HTML, 1 stylesheet, no render-blocking scripts in &lt;head&gt;, no source maps referenced.</li>
+<li><b>Passive security hygiene:</b> http → https with a 301; HSTS (1 year, includeSubdomains) and <code>X-Frame-Options: SAMEORIGIN</code> are set. No CSP, Referrer-Policy, Permissions-Policy or X-Content-Type-Options header on the homepage. No security.txt (see above).</li>
+<li><b>Functional check:</b> I opened the Multimedia Developer page as an applicant would: the form has 9 fields plus a “3 + 5” question and a privacy checkbox, and the page says remote work “from anywhere in the world is perfectly acceptable”. I did not submit it.</li>
+</ul></details>
+</div></section>
+
+<section aria-labelledby="fix-h"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2 id="fix-h">Let nginx say 404.</h2>
+<p>The response headers say nginx serves the Jekyll build (<code>server: nginx/1.22.1</code>, Jekyll 4.4.1 in feed.xml). Sending the 404 page with status 200 is what happens when the last item in <code>try_files</code> is a page instead of a status code. Ending it with <code>=404</code> and naming the page in <code>error_page</code> keeps the same page and fixes the status. I can't see the server config, so treat the first block as the likely shape, not a quote.</p>
+<p>It leaves the rest alone: real pages and the trailing-slash 301s keep working, and the “404 | Igalia” page looks the same. Two small files then give crawlers real answers: a <code>robots.txt</code> that points at a sitemap, and the <code>jekyll-sitemap</code> plugin to write <code>/sitemap.xml</code> on every build.</p>
+<pre><code># nginx: server block for www.igalia.com
+ location / {
+-    try_files $uri $uri/ $uri.html /404.html;
++    try_files $uri $uri/ $uri.html =404;
+ }
++error_page 404 /404.html;
+
+# robots.txt (new file at the site root)
++User-agent: *
++Disallow:
++Sitemap: https://www.igalia.com/sitemap.xml
+
+# _config.yml
+ plugins:
++  - jekyll-sitemap</code></pre>
+<p>The check below asks for 8 paths that should not exist and passes only on a 404. Its output today:</p>
+<pre><code>$ ./check-404.sh https://www.igalia.com
+FAIL 200 /robots.txt (16554 B)
+FAIL 200 /sitemap.xml (16554 B)
+FAIL 200 /.well-known/security.txt (16554 B)
+FAIL 200 /this-page-does-not-exist (16554 B)
+FAIL 200 /jobs/no_such_position (16554 B)
+FAIL 200 /blog/2099/01/01/no-such-post/ (16554 B)
+FAIL 200 /about/old-page.html (16554 B)
+FAIL 200 /coding-experience-2019 (16554 B)
+pass 0, fail 8</code></pre>
+<pre><code>#!/usr/bin/env bash
+# check-404.sh: exits non-zero if any path that should not exist answers anything but 404
+base="${1:-https://www.igalia.com}"; pass=0; fail=0
+for p in /robots.txt /sitemap.xml /.well-known/security.txt /this-page-does-not-exist \
+         /jobs/no_such_position /blog/2099/01/01/no-such-post/ /about/old-page.html /coding-experience-2019; do
+  read -r code size &lt;&lt;&lt;"$(curl -s -o /dev/null -w '%{http_code} %{size_download}' "$base$p")"
+  if [ "$code" = "404" ]; then pass=$((pass+1)); echo "ok   $code $p"
+  else fail=$((fail+1)); echo "FAIL $code $p ($size B)"; fi
+done
+echo "pass $pass, fail $fail"; [ $fail -eq 0 ]</code></pre>
+<p>Once robots.txt and the sitemap exist, drop those two paths from the list. One-line proof after deploy: <code>curl -s -o /dev/null -w '%{http_code}\n' https://www.igalia.com/this-page-does-not-exist</code> should print <code>404</code>.</p>
+</div></section>
+
+<section id="demo" aria-labelledby="demo-h"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2 id="demo-h">Caps checker: where will this pipeline stop negotiating?</h2>
+<p>The posting asks for “smooth and reliable media playback” and names GStreamer first. The error new GStreamer users hit most is <code>not-negotiated</code>: two linked elements share no caps. Paste a <code>gst-launch-1.0</code> pipeline, or pick an example. Nothing leaves the page.</p>
+<div class="demo">
+<div class="row"><label for="ex">Example</label><select id="ex">
+<option value="0">24 kHz voice (S16LE mono) → Opus → WebM</option>
+<option value="1">44.1 kHz capsfilter → opusenc</option>
+<option value="2">F32 audio → lamemp3enc</option>
+<option value="3">VP8 → mp4mux</option>
+<option value="4">RGBx video → vp8enc</option>
+<option value="5">raw video → webmmux</option>
+<option value="6">44.1 kHz stereo → Opus → RTP</option>
+</select></div>
+<label for="pipe" class="small">Pipeline (linear: one chain of elements joined by !)</label>
+<textarea id="pipe" spellcheck="false" aria-describedby="pipehelp"></textarea>
+<p id="pipehelp" class="small">Known elements: <span id="known"></span>.</p>
+<div class="row"><button class="btn" id="go" type="button">Check caps</button><button class="btn ghost" id="fix" type="button" disabled>Apply suggested fix</button></div>
+<div id="out" aria-live="polite"></div>
+<div class="graph" id="graph"></div>
+</div>
+<p><b>How it works.</b> Each element in the table carries the pad templates listed for it in the GStreamer plugin documentation: for example opusenc's sink takes <code>audio/x-raw, format=S16LE, rate={ 48000, 24000, 16000, 12000, 8000 }</code>, vp8enc takes only I420, and webmmux takes VP8, VP9, AV1, Vorbis and Opus. The checker splits the pipeline on <code>!</code>, reads inline caps such as <code>audio/x-raw,rate=44100</code> and <code>appsrc caps=…</code>, then walks the chain and intersects the caps each link could carry with what the next element accepts. Converters (audioconvert, audioresample, videoconvert, videoscale, videorate) free only the fields they can change. The first empty intersection is the link GStreamer would report as not-negotiated; the suggestion inserts the converter for that field, or swaps the encoder or muxer. A second pass carries downstream limits back upstream and fixates each link the way a source would, so you can see why <code>audiotestsrc ! opusenc</code> lands on 48 kHz. It is a model, not GStreamer: it ignores channel masks, layout, dynamic pads, tee branches and plugin versions.</p>
+</div></section>
+
+<section aria-labelledby="fit-h"><div class="wrap">
+<p class="kicker">Multimedia Developer · remote</p>
+<h2 id="fit-h">Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai. I build real-time audio pipelines in Python and TypeScript. I haven't contributed to GStreamer yet, and the posting says that is not essential; I'd start there.</p>
+<div class="cards">
+<div class="card"><h3>Smooth and reliable media playback</h3><p>I built an on-device speech-to-speech pipeline (ASR, LLM and TTS on MLX) that streams 24 kHz PCM over WebSockets and handles the user interrupting mid-sentence. The first example in the checker is that exact stream going into Opus.</p></div>
+<div class="card"><h3>Multimedia formats and protocols</h3><p>For a Hindi voice LoRA lab I evaluated output with WER, CER and timing, which meant getting sample rates, formats and alignment right before any number meant anything.</p></div>
+<div class="card"><h3>Iterate constructively during code reviews</h3><p>My NMIMS exam-timetable generator solves with OR-Tools CP-SAT and then checks every result with an independent validator. I like a second check that can say no, in review as in code.</p></div>
+<div class="card"><h3>Clear explanations of challenging technical ideas</h3><p>This page: a status-code bug found from the outside, explained in plain words, with a fix, a check you can rerun and the limits stated.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US/EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section aria-labelledby="cta-h"><div class="wrap"><div class="cta">
+<h2 id="cta-h">Want the 404 fix shipped this week?</h2>
+<p>I can write the nginx change, robots.txt and sitemap config with the check in CI, or pick up a GStreamer issue your multimedia team would like help with.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/igalia">code for this page</a></p>
+</div></div></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 11 Dec 2026. Not affiliated with Igalia. Igalia did not commission or review it.</div></footer>
+<script>
+(function(){
+// Simplified GStreamer caps negotiation for linear gst-launch pipelines.
+const MAXI=2147483647;
+const R=(a,b)=>({min:a,max:b});
+const AFMT_ALL=['S8','U8','S16LE','S16BE','U16LE','S24LE','S24_32LE','S32LE','U32LE','F32LE','F64LE'];
+const VFMT_ALL=['I420','YV12','YUY2','UYVY','AYUV','RGBx','BGRx','xRGB','xBGR','RGBA','BGRA','ARGB','ABGR','RGB','BGR','Y41B','Y42B','YVYU','Y444','NV12','NV21','GRAY8','GRAY16_LE'];
+const RAWA=(o={})=>({type:'audio/x-raw',fields:Object.assign({format:AFMT_ALL,rate:R(1,MAXI),channels:R(1,MAXI)},o)});
+const RAWV=(o={})=>({type:'video/x-raw',fields:Object.assign({format:VFMT_ALL,width:R(1,MAXI),height:R(1,MAXI),framerate:'any'},o)});
+const T=(type,fields={})=>({type,fields});
+const ANY='ANY';
+// kind: src (source), pass (passthrough), conv (frees fields), enc (changes type), sink
+const EL={
+ audiotestsrc:{kind:'src',src:[RAWA({format:['S16LE','S32LE','F32LE','F64LE']})],def:{format:'S16LE',rate:44100,channels:1},doc:'audiotestsrc'},
+ videotestsrc:{kind:'src',src:[RAWV()],def:{format:'I420',width:320,height:240},doc:'videotestsrc'},
+ appsrc:{kind:'src',src:ANY,doc:'appsrc'},
+ filesrc:{kind:'src',src:ANY,doc:'filesrc'},
+ wavparse:{kind:'enc',sink:[T('audio/x-wav')],src:ANY,doc:'wavparse'},
+ decodebin:{kind:'enc',sink:ANY,src:ANY,doc:'decodebin'},
+ queue:{kind:'pass',sink:ANY,doc:'queue'}, tee:{kind:'pass',sink:ANY,doc:'tee'},
+ capsfilter:{kind:'pass',sink:ANY,doc:'capsfilter'},
+ volume:{kind:'pass',sink:[RAWA({format:['F32LE','F64LE','S8','S16LE','S24LE','S32LE']})],doc:'volume'},
+ level:{kind:'pass',sink:[RAWA({format:['S8','S16LE','S32LE','F32LE','F64LE']})],doc:'level'},
+ audioconvert:{kind:'conv',sink:[RAWA()],frees:['format','channels'],doc:'audioconvert'},
+ audioresample:{kind:'conv',sink:[RAWA()],frees:['rate'],doc:'audioresample'},
+ videoconvert:{kind:'conv',sink:[RAWV()],frees:['format'],doc:'videoconvert'},
+ videoscale:{kind:'conv',sink:[RAWV()],frees:['width','height'],doc:'videoscale'},
+ videorate:{kind:'conv',sink:[RAWV()],frees:['framerate'],doc:'videorate'},
+ opusenc:{kind:'enc',sink:[RAWA({format:['S16LE'],rate:[48000,24000,16000,12000,8000],channels:R(1,255)})],src:[T('audio/x-opus')],doc:'opusenc'},
+ vorbisenc:{kind:'enc',sink:[RAWA({format:['F32LE'],rate:R(1,200000),channels:R(1,255)})],src:[T('audio/x-vorbis')],doc:'vorbisenc'},
+ lamemp3enc:{kind:'enc',sink:[RAWA({format:['S16LE'],rate:[8000,11025,12000,16000,22050,24000,32000,44100,48000],channels:R(1,2)})],src:[T('audio/mpeg',{mpegversion:1,layer:3})],doc:'lamemp3enc'},
+ flacenc:{kind:'enc',sink:[RAWA({format:['S8','S16LE','S24_32LE'],rate:R(1,655350),channels:R(1,8)})],src:[T('audio/x-flac')],doc:'flacenc'},
+ wavenc:{kind:'enc',sink:[RAWA({format:['S32LE','S24LE','S16LE','U8','F32LE','F64LE'],channels:R(1,65535)})],src:[T('audio/x-wav')],doc:'wavenc'},
+ opusdec:{kind:'enc',sink:[T('audio/x-opus')],src:[RAWA({format:['S16LE'],rate:[48000,24000,16000,12000,8000],channels:R(1,255)})],doc:'opusdec'},
+ vp8enc:{kind:'enc',sink:[RAWV({format:['I420']})],src:[T('video/x-vp8')],doc:'vp8enc'},
+ vp9enc:{kind:'enc',sink:[RAWV({format:['I420','YV12','Y42B','Y444']})],src:[T('video/x-vp9')],doc:'vp9enc'},
+ x264enc:{kind:'enc',sink:[RAWV({format:['Y444','Y42B','I420','YV12','NV12']})],src:[T('video/x-h264')],doc:'x264enc'},
+ h264parse:{kind:'pass',sink:[T('video/x-h264')],doc:'h264parse'},
+ rtpopuspay:{kind:'enc',sink:[T('audio/x-opus')],src:[T('application/x-rtp',{media:'audio','encoding-name':'OPUS','clock-rate':48000})],doc:'rtpopuspay'},
+ mp4mux:{kind:'enc',sink:[T('video/x-h264'),T('video/x-h265'),T('video/x-vp9'),T('audio/mpeg'),T('audio/x-opus'),T('audio/x-alac')],src:[T('video/quicktime')],doc:'mp4mux'},
+ webmmux:{kind:'enc',sink:[T('video/x-vp8'),T('video/x-vp9'),T('video/x-av1'),T('audio/x-vorbis'),T('audio/x-opus')],src:[T('video/webm')],doc:'webmmux'},
+ oggmux:{kind:'enc',sink:[T('audio/x-vorbis'),T('audio/x-opus'),T('audio/x-flac'),T('video/x-theora')],src:[T('application/ogg')],doc:'oggmux'},
+ matroskamux:{kind:'enc',sink:[T('video/x-h264'),T('video/x-vp8'),T('video/x-vp9'),T('video/x-av1'),T('audio/x-opus'),T('audio/x-vorbis'),T('audio/x-flac'),T('audio/mpeg'),RAWA()],src:[T('video/x-matroska')],doc:'matroskamux'},
+ filesink:{kind:'sink',sink:ANY,doc:'filesink'}, fakesink:{kind:'sink',sink:ANY,doc:'fakesink'}, udpsink:{kind:'sink',sink:ANY,doc:'udpsink'},
+ autoaudiosink:{kind:'sink',sink:[RAWA()],doc:'autoaudiosink'}, autovideosink:{kind:'sink',sink:[RAWV()],doc:'autovideosink'},
+};
+const FIXER={rate:'audioresample',format:null,channels:'audioconvert',width:'videoscale',height:'videoscale',framerate:'videorate'};
+function splitTop(s,sep){const out=[];let cur='',q=null;for(const c of s){if(q){cur+=c;if(c===q)q=null;continue}if(c==='"'||c==="'"){q=c;cur+=c;continue}if(c===sep){out.push(cur);cur='';continue}cur+=c}out.push(cur);return out.map(x=>x.trim())}
+function parseVal(v){v=v.trim().replace(/^\((?:int|string|fraction|boolean)\)\s*/,'');if(/^\{.*\}$/.test(v))return v.slice(1,-1).split(',').map(x=>parseVal(x));if(/^-?\d+$/.test(v))return parseInt(v,10);return v.replace(/^"|"$/g,'')}
+function parseCaps(s){s=s.trim().replace(/^["']|["']$/g,'');const parts=splitTop(s,',');const type=parts.shift();const fields={};for(const p of parts){const i=p.indexOf('=');if(i<0)continue;const k=p.slice(0,i).trim();let v=parseVal(p.slice(i+1));fields[k]=v}return {type,fields}}
+function parse(str){const segs=splitTop(str.replace(/^\s*gst-launch-1\.0\s+(-[ev]\s+)*/,'').replace(/\\\n/g,' '),'!').filter(Boolean);
+ return segs.map(seg=>{const toks=splitTop(seg,' ').filter(Boolean);const head=toks[0];
+  if(/^[a-z]+\/[\w.+-]+/.test(head)) return {name:'capsfilter',caps:parseCaps(seg),text:seg,props:{}};
+  const props={};for(const t of toks.slice(1)){const i=t.indexOf('=');if(i>0)props[t.slice(0,i)]=t.slice(i+1).replace(/^["']|["']$/g,'')}
+  const el={name:head,props,text:seg};if(props.caps)el.caps=parseCaps(props.caps);return el})}
+// set ops: value can be array (list), range {min,max}, scalar, 'any'
+function toSet(v){if(v===undefined||v==='any')return 'any';if(Array.isArray(v))return v.slice();if(typeof v==='object')return v;return [v]}
+function inter(a,b){a=toSet(a);b=toSet(b);if(a==='any')return b;if(b==='any')return a;
+ if(Array.isArray(a)&&Array.isArray(b)){const r=a.filter(x=>b.some(y=>String(y)===String(x)));return r}
+ if(Array.isArray(a))return a.filter(x=>typeof x==='number'&&x>=b.min&&x<=b.max);
+ if(Array.isArray(b))return b.filter(x=>typeof x==='number'&&x>=a.min&&x<=a.max);
+ const lo=Math.max(a.min,b.min),hi=Math.min(a.max,b.max);return lo<=hi?{min:lo,max:hi}:[]}
+function empty(s){return Array.isArray(s)&&s.length===0}
+function interCaps(c,tmpls){ // c: caps with set fields; tmpls: ANY or list
+ if(tmpls===ANY||c===ANY)return {ok:true,caps:c===ANY?(tmpls===ANY?ANY:tmpls[0]):c};
+ const sameType=tmpls.filter(t=>t.type===c.type);
+ if(!sameType.length)return {ok:false,why:'type',got:c.type,want:[...new Set(tmpls.map(t=>t.type))]};
+ let best=null;
+ for(const t of sameType){const f=Object.assign({},c.fields);let bad=null;
+  for(const k of Object.keys(t.fields)){const r=inter(f[k],t.fields[k]);if(empty(r)){bad={field:k,got:f[k],want:t.fields[k]};break}f[k]=r}
+  if(!bad)return {ok:true,caps:{type:c.type,fields:f}};best=best||bad}
+ return {ok:false,why:'field',...best}}
+function fmtSet(v){v=toSet(v);if(v==='any')return 'any';if(Array.isArray(v))return v.length===1?String(v[0]):'{ '+v.join(', ')+' }';return '['+v.min+', '+(v.max===MAXI?'MAX':v.max)+']'}
+function fmtCaps(c){if(c===ANY)return 'ANY';return c.type+Object.entries(c.fields).map(([k,v])=>', '+k+'='+fmtSet(v)).join('')}
+function pref(k,set,def){set=toSet(set);if(set==='any')return def!==undefined?def:'any';
+ if(Array.isArray(set)){if(def!==undefined&&set.some(x=>String(x)===String(def)))return def;if(k==='rate'&&set.includes(48000))return 48000;return set[0]}
+ if(def!==undefined&&def>=set.min&&def<=set.max)return def;return k==='rate'?Math.min(Math.max(48000,set.min),set.max):set.min}
+function negotiate(els){
+ const links=[];const errors=[];const warn=[];
+ els.forEach((e,i)=>{if(!EL[e.name])warn.push({i,msg:`“${e.name}” is not in this demo's element table, so it is treated as passing anything through.`})});
+ if(!els.length)return {links,errors,warn};
+ // forward pass
+ let cur=null;
+ for(let i=0;i<els.length;i++){const e=els[i];const spec=EL[e.name]||{kind:'pass',sink:ANY};
+  if(i===0){if(spec.kind!=='src'&&e.name!=='capsfilter'){warn.push({i,msg:`The first element should be a source; ${e.name} is not.`})}
+   cur=e.caps?toSetCaps(e.caps):(spec.src===ANY||!spec.src?ANY:clone(spec.src[0]));
+   if(e.name==='appsrc'&&!e.caps)warn.push({i,msg:'appsrc has no caps= property, so nothing downstream can be checked. Real pipelines should set it.'});
+   continue}
+  // link (i-1 -> i)
+  const want=e.name==='capsfilter'?[toSetCaps(e.caps)]:spec.sink;
+  const r=interCaps(cur,want);
+  links.push({from:i-1,to:i,caps:r.ok?r.caps:cur,ok:r.ok,why:r});
+  if(!r.ok){errors.push({at:i,...r});cur=ANY;continue}
+  cur=r.caps;
+  if(spec.kind==='conv'&&cur!==ANY){cur=clone(cur);for(const k of spec.frees)cur.fields[k]=spec.sink[0].fields[k]}
+  if(spec.kind==='enc')cur=spec.src===ANY?ANY:clone(spec.src[0]);
+  if(spec.kind==='sink'&&i<els.length-1)warn.push({i,msg:`${e.name} is a sink, so nothing after it gets data.`});
+ }
+ if(els.length>1){const last=EL[els[els.length-1].name];if(last&&last.kind!=='sink')warn.push({i:els.length-1,msg:'The pipeline does not end in a sink.'})}
+ // backward pass + fixation (only if no errors)
+ if(!errors.length){
+  for(let li=links.length-1;li>0;li--){const L=links[li],P=links[li-1];const mid=EL[els[L.from].name]||{kind:'pass'};
+   if(L.caps===ANY||P.caps===ANY)continue;
+   if(mid.kind==='pass'&&P.caps.type===L.caps.type){for(const k of Object.keys(L.caps.fields)){const r=inter(P.caps.fields[k],L.caps.fields[k]);if(!empty(r))P.caps.fields[k]=r}}
+   if(mid.kind==='conv'&&P.caps.type===L.caps.type){for(const k of Object.keys(L.caps.fields)){if(mid.frees.includes(k))continue;const r=inter(P.caps.fields[k],L.caps.fields[k]);if(!empty(r))P.caps.fields[k]=r}}
+  }
+  const def=Object.assign({},(EL[els[0].name]||{}).def||{});
+  for(const L of links){if(L.caps===ANY){L.fixed='ANY';continue}const f={};for(const [k,v] of Object.entries(L.caps.fields)){f[k]=pref(k,v,def[k]);}
+   L.fixed=L.caps.type+Object.entries(f).filter(([k,v])=>v!=='any').map(([k,v])=>', '+k+'='+v).join('');
+   for(const k of Object.keys(f)){if(f[k]!=='any')def[k]=f[k]}}
+ }
+ return {links,errors,warn}}
+function clone(c){return c===ANY?ANY:{type:c.type,fields:Object.assign({},c.fields)}}
+function toSetCaps(c){const f={};for(const [k,v] of Object.entries(c.fields))f[k]=toSet(v);return {type:c.type,fields:f}}
+function suggest(els,err){const prev=els[err.at-1],e=els[err.at];
+ if(err.why==='field'){let fixer=FIXER[err.field];if(err.field==='format')fixer=(err.want&&Array.isArray(err.want)&&err.want.some(x=>/^(I420|NV12|Y4|YV|RGB|BGR)/.test(x)))?'videoconvert':'audioconvert';
+  return {text:`insert ${fixer} between ${prev.name} and ${e.name}`,apply:()=>{const c=els.slice();c.splice(err.at,0,{name:fixer,props:{},text:fixer});return c}}}
+ if(err.why==='type'){const t=err.got;const want=err.want;
+  const enc=t==='audio/x-raw'?(want.includes('audio/x-opus')?'opusenc':want.includes('audio/mpeg')?'lamemp3enc':want.includes('audio/x-vorbis')?'vorbisenc':null)
+   :t==='video/x-raw'?(want.includes('video/x-vp8')?'vp8enc':want.includes('video/x-h264')?'x264enc':want.includes('video/x-vp9')?'vp9enc':null):null;
+  if(enc)return {text:`insert ${enc} (and its converter) before ${e.name}`,apply:()=>{const c=els.slice();const ins=[{name:enc,props:{},text:enc}];if(enc==='x264enc')ins.push({name:'h264parse',props:{},text:'h264parse'});ins.unshift({name:t==='audio/x-raw'?'audioconvert':'videoconvert',props:{},text:t==='audio/x-raw'?'audioconvert':'videoconvert'});if(enc==='opusenc')ins.splice(1,0,{name:'audioresample',props:{},text:'audioresample'});c.splice(err.at,0,...ins);return c}};
+  const MUX={'video/x-vp8':'webmmux','video/x-h264':'mp4mux','audio/x-opus':'oggmux','audio/x-vorbis':'oggmux','audio/x-flac':'oggmux'};
+  if(EL[e.name]&&/mux$/.test(e.name)&&MUX[t])return {text:`${e.name} does not take ${t}; use ${MUX[t]}`,apply:()=>{const c=els.slice();c[err.at]={name:MUX[t],props:{},text:MUX[t]};const ext={webmmux:'.webm',mp4mux:'.mp4',oggmux:'.ogg'}[MUX[t]];c.forEach((x,i)=>{if(x.name==='filesink'&&x.text)c[i]=Object.assign({},x,{text:x.text.replace(/\.(mp4|webm|ogg|mkv)\b/,ext)})});return c}};
+  if(t==='audio/x-opus'||t==='audio/x-vorbis')return {text:`decode first, or mux into oggmux`,apply:null};
+ }
+ return {text:'no automatic fix in this demo',apply:null}}
+function serialize(els){return els.map(e=>e.text).join(' ! ')}
+
+
+const EX=[
+"appsrc caps=audio/x-raw,format=S16LE,rate=24000,channels=1,layout=interleaved ! opusenc ! webmmux ! filesink location=voice.webm",
+"audiotestsrc ! audio/x-raw,rate=44100 ! opusenc ! oggmux ! filesink location=tone.ogg",
+"audiotestsrc ! audio/x-raw,format=F32LE,rate=48000 ! lamemp3enc ! filesink location=tone.mp3",
+"videotestsrc num-buffers=300 ! vp8enc ! mp4mux ! filesink location=clip.mp4",
+"videotestsrc ! video/x-raw,format=RGBx,width=640,height=360 ! vp8enc ! webmmux ! filesink location=clip.webm",
+"videotestsrc ! webmmux ! filesink location=clip.webm",
+"audiotestsrc ! audio/x-raw,rate=44100,channels=2 ! audioresample ! opusenc ! rtpopuspay ! udpsink host=127.0.0.1 port=5004"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('#known').textContent=Object.keys(EL).join(', ');
+let pending=null;
+function run(){const txt=$('#pipe').value.trim();const out=$('#out'),g=$('#graph');out.innerHTML='';g.innerHTML='';pending=null;$('#fix').disabled=true;
+ if(!txt){out.innerHTML='<div class="msg w">Paste a pipeline first.</div>';return}
+ const els=parse(txt);const r=negotiate(els);
+ if(!r.errors.length)out.innerHTML+='<div class="msg g">All '+r.links.length+' links negotiate. Fixated caps are shown on each link.</div>';
+ for(const e of r.errors){const s=suggest(els,e);const where=esc(els[e.at-1].name)+' → '+esc(els[e.at].name);
+  const why=e.why==='type'?`${esc(els[e.at].name)} does not accept <code>${esc(e.got)}</code>; it takes ${e.want.map(w=>'<code>'+esc(w)+'</code>').join(', ')}.`:`<code>${esc(e.field)}</code> is ${esc(fmtSet(e.got))} here, but ${esc(els[e.at].name)} needs ${esc(fmtSet(e.want))}.`;
+  out.innerHTML+=`<div class="msg e"><b>not-negotiated at ${where}.</b> ${why}<br>Suggested fix: ${esc(s.text)}.</div>`;
+  if(s.apply&&!pending)pending=s.apply}
+ for(const w of r.warn)out.innerHTML+='<div class="msg w">'+esc(w.msg)+'</div>';
+ if(pending)$('#fix').disabled=false;
+ els.forEach((e,i)=>{const kind=EL[e.name]?EL[e.name].kind:'unknown';const n=document.createElement('div');n.className='node';n.innerHTML=esc(e.text)+'<span class="k">'+({src:'source',pass:'pass-through',conv:'converter',enc:'encoder / muxer / payloader',sink:'sink',unknown:'not in table'})[kind]+'</span>';g.appendChild(n);
+  const L=r.links.find(l=>l.from===i);if(L){const d=document.createElement('div');const failed=!L.ok;d.className='link '+(failed?'fail':'ok');
+   d.innerHTML=failed?'✗ no common caps':(L.fixed?'<b>✓</b> '+esc(L.fixed):'<b>✓</b> '+esc(fmtCaps(L.caps)));g.appendChild(d)}})}
+$('#ex').addEventListener('change',()=>{$('#pipe').value=EX[+$('#ex').value];run()});
+$('#go').addEventListener('click',run);
+$('#fix').addEventListener('click',()=>{if(!pending)return;const n=pending();$('#pipe').value=serialize(n);run()});
+$('#pipe').value=EX[0];run();
+})();
+</script>
+</body>
+</html>
