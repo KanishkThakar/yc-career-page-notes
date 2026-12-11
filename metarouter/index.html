@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Click Documentation on the HubSpot integration. Get a 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="3 of 91 Documentation buttons on metarouter.io integration pages dead-end: HubSpot and Azure Blob return 404, Teads opens the docs editor login. The fix, a link check for CI, and an in-browser e-commerce event checker built from MetaRouter's own spec. Job sample by Kanishk Thakar for the Integration Engineer role.">
+<meta property="og:title" content="Click Documentation on the HubSpot integration page. You get a 404.">
+<meta property="og:description" content="The three-link fix, a check that runs over every integration page, and an event checker for MetaRouter's e-commerce spec. Job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/metarouter/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geom:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--soft:#f7f7fb;--soft2:#f5f9ff;--line:#ebecf4;--line2:#d7d8e5;--fg:#1c1134;--txt:#3a3b53;--mut:#6a6c81;--dark:#140f1e;--pri:#0b70e0;--pri5:#338cf1;--pri1:#e8f3ff;--red:#b4232a;--ok:#16794a;--warn:#8a5a00;--r:1rem;--head:Geom,"IBM Plex Sans",system-ui,sans-serif;--font:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.6 var(--font)}
+a{color:var(--pri)}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{background:var(--dark);color:#d7d8e5;font-size:.82rem;padding:.55rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.4rem 0 2.6rem;background:linear-gradient(180deg,var(--soft2),#fff)}
+blockquote{margin:0 0 1.6rem;padding:.9rem 1.1rem;border-left:4px solid var(--pri5);background:#fff;border-radius:0 var(--r) var(--r) 0;font-family:var(--mono);font-size:.88rem;color:var(--fg);box-shadow:0 1px 3px rgba(20,15,30,.07)}
+blockquote cite{display:block;font-family:var(--font);font-style:normal;font-size:.8rem;margin-top:.35rem;color:var(--mut)}
+h1,h2,h3{color:var(--fg);font-family:var(--head);font-weight:700}
+h1{font-size:clamp(1.95rem,5vw,3.2rem);line-height:1.08;margin:.2rem 0 1rem;letter-spacing:-1px}
+h2{font-size:clamp(1.45rem,3.4vw,2.1rem);line-height:1.15;margin:0 0 .8rem;letter-spacing:-.5px}
+h3{font-size:1.08rem;margin:0 0 .4rem}
+.lead{font-size:1.1rem;max-width:48rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-block;padding:.75rem 1.5rem;border-radius:2rem;background:var(--fg);color:#fff;text-decoration:none;border:2px solid var(--fg);font:500 .95rem var(--font);cursor:pointer}
+.btn:hover{background:#06010f}
+.btn.ghost{background:#fff;color:var(--fg);border-color:var(--line2)}
+.btn.ghost:hover{background:var(--soft)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--pri5);outline-offset:2px}
+section{padding:3rem 0;border-top:1px solid var(--line)}
+.kicker{color:var(--pri);font:600 .78rem var(--font);letter-spacing:.08em;text-transform:uppercase;margin:0 0 .5rem}
+.strip{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}
+.ev{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem .9rem;font-family:var(--mono);font-size:.8rem;overflow-wrap:anywhere;color:var(--fg)}
+.ev b{color:var(--red)}.ev i{color:var(--ok);font-style:normal;font-weight:700}.ev .n{color:var(--mut);display:block;font-family:var(--font);font-size:.75rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:1rem;background:#fff}
+.tbl th,.tbl td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--fg);font-weight:600;background:var(--soft)}.tbl td,p code,li code{overflow-wrap:anywhere}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre{background:var(--dark);border-radius:12px;padding:1rem;overflow-x:auto;font:.8rem/1.55 var(--mono);color:#ebecf4;margin:.8rem 0}
+code{font-family:var(--mono);font-size:.88em}
+.bad{color:var(--red)}.ok{color:var(--ok)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin-top:1rem}
+summary{cursor:pointer;font-weight:600;color:var(--fg)}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.3rem 0;font-size:.92rem}
+ol.list{padding-left:1.3rem;font-size:.92rem}ol.list li{margin:.25rem 0;overflow-wrap:anywhere}
+.cards{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));margin-top:1.2rem}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:1.2rem}
+.card p{margin:0;font-size:.95rem}
+.demo{background:#fff;border:1px solid var(--line2);border-radius:var(--r);padding:1.1rem;margin-top:1rem}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0}
+label{font-size:.9rem;color:var(--fg)}
+select,textarea{background:#fff;color:var(--fg);border:1px solid var(--line2);border-radius:8px;padding:.45rem .55rem;font:.85rem var(--mono);max-width:100%}
+textarea{width:100%;min-height:15rem;resize:vertical}
+.small{font-size:.83rem;color:var(--mut)}
+.msg{border-radius:8px;padding:.5rem .75rem;margin:.4rem 0;font-size:.88rem;overflow-wrap:anywhere}
+.msg.e{background:#fdecee;color:#7f1218}.msg.w{background:#fff6e5;color:#5c3d00}.msg.g{background:#eaf6ee;color:#0f4f30}.msg.i{background:var(--pri1);color:#0847b4}
+.grid2{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mut);font-size:.85rem}
+.cta{background:var(--dark);color:#d7d8e5;border-radius:var(--r);padding:1.8rem}
+.cta h2{color:#fff}.cta a{color:#a0c9f8}
+@media (max-width:480px){body{font-size:16px}header.hero{padding:2.2rem 0 1.8rem}.tbl{font-size:.8rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with MetaRouter</span><span>Kanishk Thakar · 11 Dec 2026 · for Integration Engineer</span></div></div>
+<main>
+<header class="hero"><div class="wrap">
+<blockquote>MetaRouter HubSpot Documentation — Get a step-by-step guide on how to setup this integration<cite>The Documentation card on metarouter.io/integrations/hubspot. Its button returns 404.</cite></blockquote>
+<p class="kicker">Integration Engineer · job sample</p>
+<h1>Click Documentation on the HubSpot integration page. You get a 404.</h1>
+<p class="lead">metarouter.io has 92 integration pages in its sitemap, and 91 of them have a Documentation button. I followed all 91. 88 open the setup guide. 3 do not: HubSpot and Azure Blob point at docs URLs that return 404, and Teads points at the docs editor, which sends a visitor to a login page. The guides exist under other URLs, so the fix is three link edits and two redirects. I wrote them, plus a check that runs over every integration page. For the role itself, I built an event checker: paste an <code>analytics.track()</code> call and it checks it against MetaRouter's own e-commerce spec and shows how it could map to a GA4 event.</p>
+<div class="btns"><a class="btn" href="#demo">Try the event checker</a><a class="btn ghost" href="#evidence">See the 3 broken buttons</a></div>
+</div></header>
+
+<section id="evidence" aria-labelledby="ev-h"><div class="wrap">
+<p class="kicker">Live evidence · checked 11 Dec 2026, 10:27 and 10:28 UTC</p>
+<h2 id="ev-h" style="font-size:1rem;color:var(--mut);font-weight:400;font-family:var(--font)">The Documentation button on each integration page, requested without following redirects.</h2>
+<div class="strip">
+<div class="ev"><span class="n">broken button 1 of 3 · /integrations/hubspot</span>docs.metarouter.io/docs/hubspot → <b>404</b></div>
+<div class="ev"><span class="n">broken button 2 of 3 · /integrations/azure-blob</span>docs.metarouter.io/docs/azure-blob → <b>404</b></div>
+<div class="ev"><span class="n">broken button 3 of 3 · /integrations/teads</span>docs.metarouter.io/update/docs/teads → <b>302</b> /login?redirect=…</div>
+<div class="ev"><span class="n">where the HubSpot guide is</span>/docs/hubspot-event → <i>200</i> “HubSpot”</div>
+<div class="ev"><span class="n">where the Azure Blob guide is</span>/docs/blob → <i>200</i> “Azure Blob”</div>
+<div class="ev"><span class="n">where the Teads guide is</span>/docs/teads → <i>200</i> “Teads Postback”</div>
+</div>
+</div></section>
+
+<section aria-labelledby="found-h"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2 id="found-h">91 Documentation buttons. 88 open the guide. 3 don't.</h2>
+<p>Each integration page on metarouter.io ends with a card that says “Get a step-by-step guide on how to setup this integration” and a Documentation button that opens docs.metarouter.io. For 88 integrations that works. For HubSpot and Azure Blob the button points at a slug the docs don't use (<code>/docs/hubspot</code>, <code>/docs/azure-blob</code>); the guides live at <code>/docs/hubspot-event</code> and <code>/docs/blob</code>, which is where the docs' own <code>llms.txt</code> index points. For Teads the button points at <code>/update/docs/teads</code>, the ReadMe editor path, so a visitor is sent to log in; the public page is <code>/docs/teads</code>.</p>
+<p>HubSpot is one of the integrations a buyer is most likely to check. Someone evaluating MetaRouter clicks the button, gets a 404, and has to search the docs to find out whether the integration is real. The one integration page without a button, VideoAmp, is listed in the sitemap but redirects to the integrations index.</p>
+<ol class="list">
+<li><code>https://www.metarouter.io/integrations/hubspot</code> → <code>https://docs.metarouter.io/docs/hubspot</code> → <span class="bad">404</span> (guide: <code>/docs/hubspot-event</code>, 200)</li>
+<li><code>https://www.metarouter.io/integrations/azure-blob</code> → <code>https://docs.metarouter.io/docs/azure-blob</code> → <span class="bad">404</span> (guide: <code>/docs/blob</code>, 200)</li>
+<li><code>https://www.metarouter.io/integrations/teads</code> → <code>https://docs.metarouter.io/update/docs/teads</code> → <span class="bad">302 to /login</span> (guide: <code>/docs/teads</code>, 200)</li>
+</ol>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Checked 11 Dec 2026</th><th>metarouter.io (now)</th><th>What it should be</th></tr></thead>
+<tbody>
+<tr><td>Documentation buttons that open a guide</td><td class="bad">88 of 91</td><td class="ok">91 of 91</td></tr>
+<tr><td>HubSpot button status</td><td class="bad">404 (/docs/hubspot)</td><td class="ok">200 (/docs/hubspot-event)</td></tr>
+<tr><td>Azure Blob button status</td><td class="bad">404 (/docs/azure-blob)</td><td class="ok">200 (/docs/blob)</td></tr>
+<tr><td>Teads button status</td><td class="bad">302 to the docs login (/update/docs/teads)</td><td class="ok">200 (/docs/teads)</td></tr>
+<tr><td>Integration URLs in the sitemap</td><td>92, one of which (/integrations/videoamp) 301s to /integrations</td><td>91 that answer 200 directly</td></tr>
+<tr><td>Integration pages with an &lt;h1&gt;</td><td>0 of 91 (the name is an &lt;h2&gt;)</td><td>91 of 91</td></tr>
+</tbody></table></div>
+<details><summary>Full audit (passive, 11 Dec 2026): what else I checked</summary>
+<ul>
+<li><b>Routing:</b> robots.txt is one line, <code>Sitemap: https://www.metarouter.io/sitemap.xml</code>. I fetched all 529 sitemap URLs, 4 at a time. 529 of 529 end in 200; 528 answer directly and 1 (<code>/integrations/videoamp</code>) needs a 301. A made-up path returns a real 404. <code>http://metarouter.io/</code> 301s to https.</li>
+<li><b>Canonicals and robots:</b> 529 of 529 have a canonical that matches the URL. None has a robots meta tag. <code>/home-2026</code> (title “Home 2026”) is in the sitemap and indexable next to the real homepage.</li>
+<li><b>Titles and descriptions:</b> every page has a title; 272 of 529 are longer than 60 characters. 19 have no meta description (16 of them are partner pages); 66 descriptions are longer than 160 characters (the /integrations index has 328); 18 pages share a description with another page.</li>
+<li><b>Headings:</b> 377 of 529 pages have no &lt;h1&gt;: 146 of 217 blog posts, all 91 integration pages, 62 of 73 event pages, 13 of 13 product updates. 19 pages have more than one.</li>
+<li><b>Social and structured data:</b> 85 of 529 have no og:image (all 21 partner pages, all 18 landing pages). JSON-LD parses on 529 of 529 (208 pages carry two blocks).</li>
+<li><b>Links:</b> I checked the 144 unique links on the home, careers, integrations and HubSpot pages. 138 return 200. Of the other 6, one is the HubSpot docs 404 above, 3 are font/CDN origins used for preconnect (not pages), and 2 (Drata trust center, G2) return 403 to a script but are fine in a browser.</li>
+<li><b>Accessibility:</b> <code>lang="en-US"</code> on all 529 pages. 89 of 4,955 &lt;img&gt; tags have no alt attribute. The contact form is injected by script, so I didn't count its labels from the HTML.</li>
+<li><b>Performance (homepage):</b> 149,825 B of HTML, 31 script tags (9 with src in &lt;head&gt;, 3 of those async/defer), 1 stylesheet, 19 images, no source maps referenced.</li>
+<li><b>Passive security hygiene:</b> served through Cloudflare. HSTS (1 year) and <code>X-Content-Type-Options: nosniff</code> are set. No CSP, X-Frame-Options, Referrer-Policy or Permissions-Policy on the homepage. No <code>/.well-known/security.txt</code> (404).</li>
+<li><b>Functional check:</b> I opened the Integration Engineer posting on the Deel job board and read the application form definition (resume, address, date available, desired pay, website). I did not submit it.</li>
+</ul></details>
+</div></section>
+
+<section aria-labelledby="fix-h"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2 id="fix-h">Point three buttons at the pages that exist.</h2>
+<p>The integration pages are Webflow CMS items, and the button reads a Documentation URL field. Changing that field on three items fixes the buttons. Adding two page redirects in the ReadMe dashboard also fixes any old link to those slugs elsewhere, in emails, partner pages or search results.</p>
+<p>It leaves everything else alone: the other 88 buttons, the page design and the docs content don't change. Removing <code>/integrations/videoamp</code> from the sitemap (or giving it a page) is a separate one-line cleanup.</p>
+<pre><code># Webflow CMS · Integrations collection · Documentation URL field
+ hubspot     https://docs.metarouter.io/docs/hubspot          → https://docs.metarouter.io/docs/hubspot-event
+ azure-blob  https://docs.metarouter.io/docs/azure-blob       → https://docs.metarouter.io/docs/blob
+ teads       https://docs.metarouter.io/update/docs/teads     → https://docs.metarouter.io/docs/teads
+
+# ReadMe · Project settings · Page redirects
+/docs/hubspot -&gt; /docs/hubspot-event
+/docs/azure-blob -&gt; /docs/blob</code></pre>
+<p>The check reads the sitemap, opens every integration page, and requests its Documentation link without following redirects. It fails on any 4xx/5xx and on a redirect to a login page. Today, then with the three corrected URLs swapped in:</p>
+<pre><code>$ python3 check_doc_buttons.py
+FAIL 404 https://docs.metarouter.io/docs/azure-blob  (from /integrations/azure-blob)
+FAIL 404 https://docs.metarouter.io/docs/hubspot  (from /integrations/hubspot)
+FAIL 302-&gt;login https://docs.metarouter.io/update/docs/teads  (from /integrations/teads)
+SKIP https://www.metarouter.io/integrations/videoamp: no Documentation button
+integration pages in sitemap: 92; with a Documentation button: 91
+pass 88, fail 3
+
+$ python3 check_doc_buttons.py --assume-fixed
+SKIP https://www.metarouter.io/integrations/videoamp: no Documentation button
+integration pages in sitemap: 92; with a Documentation button: 91
+pass 91, fail 0</code></pre>
+<pre><code># check_doc_buttons.py (core; full file linked below)
+BTN = re.compile(r'&lt;a href="([^"]+)"[^&gt;]*class="button is-secondary[^"]*"[^&gt;]*&gt;&lt;div&gt;Documentation&lt;/div&gt;')
+
+def status(url, hops=5):
+    for _ in range(hops):
+        try:
+            return opener.open(Request(url, headers=UA), timeout=30).status, url
+        except HTTPError as e:
+            if e.code in (301, 302, 303, 307, 308):
+                nxt = urljoin(url, e.headers["Location"])
+                if "/login" in nxt: return f"{e.code}-&gt;login", nxt
+                url = nxt; continue
+            return e.code, url
+
+pages = [u for u in re.findall(r"&lt;loc&gt;([^&lt;]+)&lt;/loc&gt;", get(SITE + "/sitemap.xml")) if "/integrations/" in u]
+# 4 at a time; exit 1 if any button fails, so a scheduled CI job turns red</code></pre>
+<p>One-line proof after deploy: <code>curl -s -o /dev/null -w '%{http_code}\n' "$(curl -s https://www.metarouter.io/integrations/hubspot | grep -o 'https://docs.metarouter.io/[^"]*' | grep -v '/$' | head -1)"</code> should print <code>200</code>.</p>
+</div></section>
+
+<section id="demo" aria-labelledby="demo-h"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2 id="demo-h">Event checker: will this track() call survive the trip?</h2>
+<p>The posting asks for someone who can debug client-side code in the browser and understand “the data flow from collection to destination”. Most integration bugs start in the event: a name the playbook doesn't expect, a price sent as a string, a revenue that doesn't add up. Paste an <code>analytics.track()</code> call or event JSON, or pick an example. Nothing leaves the page.</p>
+<div class="demo">
+<div class="row"><label for="ex">Example</label><select id="ex">
+<option value="0">order_completed, the example from the E-commerce Spec page</option>
+<option value="1">"Order Completed" in title case</option>
+<option value="2">product_added with price as a string</option>
+<option value="3">order_completed: revenue doesn't match the items</option>
+<option value="4">product_viewed, clean</option>
+</select></div>
+<label for="src" class="small">Event (an analytics.track call, or JSON with "event" and "properties")</label>
+<textarea id="src" spellcheck="false"></textarea>
+<div class="row"><button class="btn" id="go" type="button">Check event</button><span class="small" id="sum" aria-live="polite"></span></div>
+<div class="grid2">
+<div><h3>Findings</h3><div id="out" aria-live="polite"></div></div>
+<div><h3>A GA4 mapping it could feed</h3><p class="small" id="mapnote"></p><pre id="map" style="min-height:6rem"></pre></div>
+</div>
+</div>
+<p><b>How it works.</b> The checker carries all 27 events of MetaRouter's Analytics.js E-commerce Spec, with every property and its type, copied from the spec's tables. It reads the event without running it (a small parser for JavaScript object literals, so no <code>eval</code>), then checks: is the event name in the spec, and if not, does a snake_case version match; are known properties the right type, including each item in <code>products</code>; are URLs well-formed; is <code>currency</code> a three-letter code; do <code>revenue</code> and the item lines agree, and does <code>total</code> equal revenue + shipping + tax − discount. Properties outside the spec are listed as custom: they only reach a destination if the playbook maps them. The right column shows one way the event could map to a GA4 Measurement Protocol event; that mapping is my illustration, not MetaRouter's playbook. Running it on the spec's own <code>order_completed</code> example turns up one thing: an <code>image_url</code> written as <code>https:///www.example.com/…</code>, with three slashes.</p>
+</div></section>
+
+<section aria-labelledby="fit-h"><div class="wrap">
+<p class="kicker">Integration Engineer · remote</p>
+<h2 id="fit-h">Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai. I build TypeScript and Python services that take data from one system and hand it, checked, to another.</p>
+<div class="cards">
+<div class="card"><h3>Integrations with third-party APIs</h3><p>At Taiuo Tech I build client projects for US clients: FastAPI and Next.js services with structured response validation, so a bad payload is caught before it reaches the next system.</p></div>
+<div class="card"><h3>Production-ready TypeScript/JavaScript</h3><p>The event checker on this page is plain TypeScript-style JavaScript: a literal parser, 27 event schemas and the GA4 mapping, all running in the browser.</p></div>
+<div class="card"><h3>Hands-on mobile development</h3><p>The same Taiuo Tech work includes an Expo (React Native) app for a skin-analysis workflow, with a photo-quality gate before anything is uploaded. Native iOS and Android SDK work would be newer for me.</p></div>
+<div class="card"><h3>Automation &amp; quality mindset</h3><p>My NMIMS exam-timetable generator solves with OR-Tools CP-SAT and then checks every result with an independent validator. The doc-link check on this page works the same way: it can say no, and CI can act on it.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US/EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section aria-labelledby="cta-h"><div class="wrap"><div class="cta">
+<h2 id="cta-h">Want the three links fixed this week?</h2>
+<p>I can make the CMS and redirect changes with the check in CI, or take an integration ticket from your queue.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/metarouter">code for this page</a></p>
+</div></div></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 11 Dec 2026. Not affiliated with MetaRouter. MetaRouter did not commission or review it.</div></footer>
+<script>
+(function(){
+var SPEC={"products_searched":{"query":"String"},"product_list_viewed":{"list_id":"String","category":"String","products":"Array","products.{}.product_id":"String","products.{}.sku":"String","products.{}.category":"String","products.{}.name":"String","products.{}.brand":"String","products.{}.variant":"String","products.{}.price":"Number","products.{}.quantity":"Number","products.{}.coupon":"String","products.{}.position":"Number","products.{}.url":"String","products.{}.image_url":"String"},"product_list_filtered":{"list_id":"String","category":"String","filters":"Array","filters.{}.type":"String","filters.{}.value":"String","sorts":"Array","sorts.{}.type":"String","sorts.{}.value":"String","products":"Array","products.{}.product_id":"String","products.{}.sku":"String","products.{}.category":"String","products.{}.name":"String","products.{}.brand":"String","products.{}.variant":"String","products.{}.price":"Number","products.{}.quantity":"Number","products.{}.coupon":"String","products.{}.position":"Number","products.{}.url":"String","products.{}.image_url":"String"},"promotion_viewed":{"promotion_id":"String","creative":"String","name":"String","position":"String"},"promotion_clicked":{"promotion_id":"String","creative":"String","name":"String","position":"String"},"product_clicked":{"product_id":"String","sku":"String","category":"String","name":"String","brand":"String","variant":"String","price":"Number","quantity":"Number","coupon":"String","position":"Number","url":"String","image_url":"String"},"product_viewed":{"product_id":"String","sku":"String","category":"String","name":"String","brand":"String","variant":"String","price":"Number","quantity":"Number","coupon":"String","currency":"String","position":"Number","value":"Number","url":"String","image_url":"String"},"product_added":{"cart_id":"String","product_id":"String","sku":"String","category":"String","name":"String","brand":"String","variant":"String","price":"Number","quantity":"Number","coupon":"String","position":"Number","url":"String","image_url":"String"},"product_removed":{"cart_id":"String","product_id":"String","sku":"String","category":"String","name":"String","brand":"String","variant":"String","price":"Number","quantity":"Number","coupon":"String","position":"Number","url":"String","image_url":"String"},"cart_viewed":{"cart_id":"String","products":"Array","products.{}.product_id":"String","products.{}.sku":"String","products.{}.category":"String","products.{}.name":"String","products.{}.brand":"String","products.{}.variant":"String","products.{}.price":"Number","products.{}.quantity":"Number","products.{}.coupon":"String","products.{}.position":"Number","products.{}.url":"String","products.{}.image_url":"String"},"checkout_started":{"order_id":"String","affiliation":"String","value":"Number","revenue":"Number","shipping":"Number","tax":"Number","discount":"Number","coupon":"String","currency":"String","products":"Array","products.{}.product_id":"String","products.{}.sku":"String","products.{}.category":"String","products.{}.name":"String","products.{}.brand":"String","products.{}.variant":"String","products.{}.price":"Number","products.{}.quantity":"Number","products.{}.coupon":"String","products.{}.position":"Number","products.{}.url":"String","products.{}.image_url":"String"},"checkout_step_viewed":{"checkout_id":"String","step":"Number","shipping_method":"String","payment_method":"String"},"checkout_step_completed":{"checkout_id":"String","step":"Number","shipping_method":"String","payment_method":"String"},"payment_info_entered":{"checkout_id":"String","order_id":"String","step":"Number","shipping_method":"String","payment_method":"String","affiliation":"String","total":"Number","revenue":"Number","shipping":"Number","tax":"Number","discount":"Number","coupon":"String","currency":"String","products":"Array","products.{}.product_id":"String","products.{}.sku":"String","products.{}.category":"String","products.{}.name":"String","products.{}.brand":"String","products.{}.variant":"String","products.{}.price":"Number","products.{}.quantity":"Number","products.{}.coupon":"String","products.{}.position":"Number","products.{}.url":"String","products.{}.image_url":"String"},"order_completed":{"checkout_id":"String","order_id":"String","affiliation":"String","total":"Number","revenue":"Number","shipping":"Number","tax":"Number","discount":"Number","coupon":"String","currency":"String","products":"Array","products.{}.product_id":"String","products.{}.sku":"String","products.{}.category":"String","products.{}.name":"String","products.{}.brand":"String","products.{}.variant":"String","products.{}.price":"Number","products.{}.quantity":"Number","products.{}.coupon":"String","products.{}.position":"Number","products.{}.url":"String","products.{}.image_url":"String"},"order_refunded":{"order_id":"String"},"order_cancelled":{"order_id":"String","affiliation":"String","total":"Number","revenue":"Number","shipping":"Number","tax":"Number","discount":"Number","coupon":"String","currency":"String","products":"Array","products.{}.product_id":"String","products.{}.sku":"String","products.{}.category":"String","products.{}.name":"String","products.{}.brand":"String","products.{}.variant":"String","products.{}.price":"Number","products.{}.quantity":"Number","products.{}.coupon":"String","products.{}.position":"Number","products.{}.url":"String","products.{}.image_url":"String"},"coupon_entered":{"order_id":"String","cart_id":"String","coupon_id":"String"},"coupon_applied":{"order_id":"String","cart_id":"String","coupon_id":"String","coupon_name":"String","discount":"Number"},"coupon_denied":{"order_id":"String","cart_id":"String","coupon_id":"String","coupon_name":"String","reason":"String"},"coupon_removed":{"order_id":"String","cart_id":"String","coupon_id":"String","coupon_name":"String","discount":"Number"},"product_added_to_wishlist":{"wishlist_id":"String","wishlist_name":"String","product_id":"String","sku":"String","category":"String","name":"String","brand":"String","variant":"String","price":"Number","quantity":"Number","coupon":"String","position":"Number","url":"String","image_url":"String"},"product_removed_from_wishlist":{"wishlist_id":"String","wishlist_name":"String","product_id":"String","sku":"String","category":"String","name":"String","brand":"String","variant":"String","price":"Number","quantity":"Number","coupon":"String","position":"Number","url":"String","image_url":"String"},"wishlist_product_added_to_cart":{"wishlist_id":"String","wishlist_name":"String","cart_id":"String","product_id":"String","sku":"String","category":"String","name":"String","brand":"String","variant":"String","price":"Number","quantity":"Number","coupon":"String","position":"Number","url":"String","image_url":"String"},"product_shared":{"share_via":"String","share_message":"String","recipient":"String","product_id":"String","sku":"String","category":"String","name":"String","brand":"String","variant":"String","price":"Number","url":"String","image_url":"String"},"cart_shared":{"share_via":"String","share_message":"String","recipient":"String","cart_id":"String","products":"Array","products.{}.product_id":"String"},"product_reviewed":{"product_id":"String","review_id":"String","review_body":"String","rating":"String"}};
+var EX=[
+"analytics.track('order_completed', {\n  checkout_id: 'fksdjfsdjfisjf9sdfjsd9f',\n  order_id: '50314b8e9bcf000000000000',\n  affiliation: 'Google Store',\n  total: 27.5,\n  revenue: 25.0,\n  shipping: 3,\n  tax: 2,\n  discount: 2.5,\n  coupon: 'hasbros',\n  currency: 'USD',\n  products: [\n    {\n      product_id: '507f1f77bcf86cd799439011',\n      sku: '45790-32',\n      name: 'Monopoly: 3rd Edition',\n      price: 19,\n      quantity: 1,\n      category: 'Games',\n      url: 'https://www.example.com/product/path',\n      image_url: 'https:///www.example.com/product/path.jpg',\n    },\n    {\n      product_id: '505bd76785ebb509fc183733',\n      sku: '46493-32',\n      name: 'Uno Card Game',\n      price: 3,\n      quantity: 2,\n      category: 'Games',\n    },\n  ],\n})",
+"analytics.track('Order Completed', {\n  order_id: 'A-1042',\n  revenue: 40,\n  currency: 'usd',\n  products: [\n    { product_id: 'p1', name: 'Tee', price: 20, quantity: 2 }\n  ]\n})",
+"analytics.track('product_added', {\n  cart_id: 'c-77',\n  product_id: '507f1f77bcf86cd799439011',\n  sku: 'G-32',\n  name: 'Monopoly: 3rd Edition',\n  price: '18.99',\n  quantity: 1,\n  // custom field, not in the spec\n  loyalty_tier: 'gold'\n})",
+"{\n  \"event\": \"order_completed\",\n  \"properties\": {\n    \"order_id\": \"B-2203\",\n    \"total\": 61,\n    \"revenue\": 55,\n    \"shipping\": 4,\n    \"tax\": 3,\n    \"discount\": 0,\n    \"currency\": \"EUR\",\n    \"products\": [\n      { \"product_id\": \"x1\", \"name\": \"Mug\", \"price\": 12, \"quantity\": 2 },\n      { \"product_id\": \"x2\", \"name\": \"Plate\", \"price\": 25, \"quantity\": 1.5 }\n    ]\n  }\n}",
+"analytics.track('product_viewed', {\n  product_id: '507f1f77bcf86cd799439011',\n  sku: 'G-32',\n  category: 'Games',\n  name: 'Monopoly: 3rd Edition',\n  brand: 'Hasbro',\n  price: 18.99,\n  quantity: 1,\n  currency: 'USD',\n  url: 'https://www.example.com/product/path'\n})"
+];
+// Tiny parser for JS object literals / JSON (no eval).
+function parseLit(s){var i=0;
+ function ws(){for(;;){while(i<s.length&&/\s/.test(s[i]))i++;if(s.substr(i,2)==='//'){while(i<s.length&&s[i]!=='\n')i++;continue}if(s.substr(i,2)==='/*'){var j=s.indexOf('*/',i+2);i=j<0?s.length:j+2;continue}break}}
+ function err(m){throw new Error(m+' at character '+i)}
+ function str(){var q=s[i++],o='';while(i<s.length&&s[i]!==q){if(s[i]==='\\'){i++;var c=s[i++];o+=({n:'\n',t:'\t',r:'\r','b':'\b','f':'\f'})[c]||c}else o+=s[i++]}if(s[i]!==q)err('Unclosed string');i++;return o}
+ function val(){ws();var c=s[i];
+  if(c==='{'){i++;var o={};ws();while(s[i]!=='}'){ws();var k;if(s[i]==='"'||s[i]==="'")k=str();else{var m=/^[A-Za-z_$][\w$]*/.exec(s.slice(i));if(!m)err('Expected a key');k=m[0];i+=k.length}ws();if(s[i]!==':')err('Expected :');i++;o[k]=val();ws();if(s[i]===','){i++;ws();continue}if(s[i]!=='}')err('Expected , or }')}i++;return o}
+  if(c==='['){i++;var a=[];ws();while(s[i]!==']'){a.push(val());ws();if(s[i]===','){i++;ws();continue}if(s[i]!==']')err('Expected , or ]')}i++;return a}
+  if(c==='"'||c==="'")return str();
+  var m=/^-?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?/.exec(s.slice(i));if(m){i+=m[0].length;return Number(m[0])}
+  var w=/^(true|false|null|undefined)/.exec(s.slice(i));if(w){i+=w[0].length;return {true:true,false:false,null:null,undefined:undefined}[w[0]]}
+  err('Unexpected '+(c===undefined?'end of input':'"'+c+'"'))}
+ var v=val();ws();return {v:v,end:i}}
+function readEvent(src){src=src.trim();
+ var m=/^(?:window\.)?analytics\.track\s*\(\s*/.exec(src);
+ if(m){var rest=src.slice(m[0].length);var n=parseLit(rest);var name=n.v;var after=rest.slice(n.end).replace(/^\s*,\s*/,'');var props={};if(after&&after[0]!==')'){props=parseLit(after).v}return {event:name,properties:props}}
+ var o=parseLit(src).v;if(!o||typeof o!=='object')throw new Error('Expected an object');
+ if('event' in o)return {event:o.event,properties:o.properties||{}};
+ throw new Error('JSON needs an "event" and a "properties" field');}
+function typ(v){if(Array.isArray(v))return 'Array';if(v===null)return 'null';return {string:'String',number:'Number',boolean:'Boolean',object:'Object'}[typeof v]||typeof v}
+function okUrl(u){if(/^https?:\/\/\//i.test(u))return false;try{var x=new URL(u);return /^https?:$/.test(x.protocol)&&!!x.hostname}catch(e){return false}}
+function snake(n){return String(n).trim().replace(/([a-z])([A-Z])/g,'$1_$2').replace(/[\s\-]+/g,'_').toLowerCase()}
+function r2(n){return Math.round(n*100)/100}
+function check(ev){var F=[];function add(k,t){F.push([k,t])}
+ var name=ev.event,p=ev.properties||{};
+ if(typeof name!=='string'||!name){add('e','The event name must be a non-empty string.');return F}
+ var sp=SPEC[name];
+ if(!sp){var s2=snake(name);if(SPEC[s2]){add('e','“'+name+'” is not in the E-commerce Spec. The spec name is “'+s2+'”. A playbook keyed on the spec name won’t match this event.');sp=SPEC[s2];name=s2}else{add('w','“'+name+'” is not one of the 27 spec events. It still flows, but every destination needs a custom mapping for it.');return F}}
+ else add('g','“'+name+'” is a spec event.');
+ Object.keys(p).forEach(function(k){var v=p[k];
+  if(!(k in sp)){add('i','“'+k+'” is a custom property, not in the spec for '+name+'. It reaches a destination only if the playbook maps it.');return}
+  var want=sp[k],got=typ(v);
+  if(got!==want){if(want==='Number'&&got==='String'&&v!==''&&!isNaN(Number(v)))add('e','“'+k+'” should be a Number but is the string "'+v+'". Many destinations reject or zero it.');else add('e','“'+k+'” should be '+want+' but is '+got+'.')}
+ });
+ if(Array.isArray(p.products)){p.products.forEach(function(it,ix){if(!it||typeof it!=='object'){add('e','products['+ix+'] is not an object.');return}
+  Object.keys(it).forEach(function(k){var key='products.{}.'+k;if(!(key in sp)){add('i','products['+ix+'].'+k+' is a custom item property.');return}var want=sp[key],got=typ(it[k]);if(got!==want)add('e','products['+ix+'].'+k+' should be '+want+' but is '+got+(got==='String'?' ("'+it[k]+'")':'')+'.')});
+  if(typeof it.quantity==='number'&&!(it.quantity>0&&Math.floor(it.quantity)===it.quantity))add('w','products['+ix+'].quantity is '+it.quantity+'; expected a positive whole number.');
+  if(!it.product_id&&!it.sku)add('w','products['+ix+'] has neither product_id nor sku, so destinations can’t identify the item.');
+  ['url','image_url'].forEach(function(k){if(typeof it[k]==='string'&&!okUrl(it[k]))add('e','products['+ix+'].'+k+' is not a valid URL: '+it[k])});
+ })}
+ ['url','image_url'].forEach(function(k){if(typeof p[k]==='string'&&!okUrl(p[k]))add('e','“'+k+'” is not a valid URL: '+p[k])});
+ if(typeof p.currency==='string'&&!/^[A-Z]{3}$/.test(p.currency))add('w','currency “'+p.currency+'” is not an upper-case ISO 4217 code (e.g. USD).');
+ if(/^order_/.test(name)&&!p.order_id)add('e','order_id is missing; refunds and dedupe downstream depend on it.');
+ if((name==='order_completed'||name==='checkout_started')&&p.currency===undefined&&(p.revenue!==undefined||p.total!==undefined))add('w','No currency. GA4 and most ad platforms need one with a value.');
+ if(Array.isArray(p.products)&&typeof p.revenue==='number'){var sum=0,ok=true;p.products.forEach(function(it){if(typeof it.price==='number'&&typeof it.quantity==='number')sum+=it.price*it.quantity;else ok=false});
+  if(ok&&p.products.length){if(Math.abs(sum-p.revenue)>0.009)add('w','revenue is '+p.revenue+' but the items add up to '+r2(sum)+' (price × quantity).');else add('g','revenue '+p.revenue+' matches the items ('+r2(sum)+').')}}
+ if(typeof p.total==='number'&&typeof p.revenue==='number'){var exp=p.revenue+(p.shipping||0)+(p.tax||0)-(p.discount||0);if(Math.abs(exp-p.total)>0.009)add('w','total is '+p.total+' but revenue + shipping + tax − discount = '+r2(exp)+'.');else add('g','total '+p.total+' = revenue + shipping + tax − discount.')}
+ return F}
+var GA={order_completed:'purchase',product_added:'add_to_cart',product_removed:'remove_from_cart',product_viewed:'view_item',checkout_started:'begin_checkout',cart_viewed:'view_cart',order_refunded:'refund',payment_info_entered:'add_payment_info',product_list_viewed:'view_item_list',product_clicked:'select_item',products_searched:'search',promotion_viewed:'view_promotion',promotion_clicked:'select_promotion',product_added_to_wishlist:'add_to_wishlist'};
+function item(o){var x={};if(o.product_id||o.sku)x.item_id=String(o.product_id||o.sku);if(o.name)x.item_name=o.name;if(o.brand)x.item_brand=o.brand;if(o.category)x.item_category=o.category;if(o.variant)x.item_variant=o.variant;if(o.price!==undefined)x.price=Number(o.price);if(o.quantity!==undefined)x.quantity=Number(o.quantity);if(o.coupon)x.coupon=o.coupon;return x}
+function mapGA(ev){var n=SPEC[ev.event]?ev.event:snake(ev.event);var g=GA[n];if(!g)return null;var p=ev.properties||{},q={};
+ if(n==='products_searched'){q.search_term=p.query}else{
+ if(p.order_id)q.transaction_id=String(p.order_id);
+ if(p.currency)q.currency=String(p.currency).toUpperCase();
+ var val=p.total!==undefined?p.total:(p.revenue!==undefined?p.revenue:(p.value!==undefined?p.value:undefined));
+ if(val===undefined&&p.price!==undefined)val=Number(p.price)*(p.quantity!==undefined?Number(p.quantity):1);
+ if(val!==undefined)q.value=Number(val);
+ ['tax','shipping','coupon'].forEach(function(k){if(p[k]!==undefined)q[k]=p[k]});
+ q.items=Array.isArray(p.products)?p.products.map(item):(p.product_id||p.sku?[item(p)]:undefined);if(!q.items)delete q.items}
+ return {name:g,params:q}}
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function run(){var out=$('out'),ev;out.innerHTML='';
+ try{ev=readEvent($('src').value)}catch(e){out.innerHTML='<div class="msg e">Couldn’t read the event: '+esc(e.message)+'</div>';$('map').textContent='';$('sum').textContent='';return}
+ var F=check(ev),c={e:0,w:0,i:0,g:0};F.forEach(function(f){c[f[0]]++});
+ out.innerHTML=F.map(function(f){return '<div class="msg '+f[0]+'">'+({e:'Error: ',w:'Warning: ',i:'Note: ',g:'OK: '})[f[0]]+esc(f[1])+'</div>'}).join('');
+ $('sum').textContent=c.e+' error'+(c.e===1?'':'s')+', '+c.w+' warning'+(c.w===1?'':'s')+', '+c.i+' note'+(c.i===1?'':'s');
+ var m=mapGA(ev);if(m){$('mapnote').textContent='Measurement Protocol event “'+m.name+'”. Field names are GA4’s; the mapping is mine.';$('map').textContent=JSON.stringify({events:[m]},null,2)}else{$('mapnote').textContent='No GA4 recommended event for this one.';$('map').textContent=''}}
+$('ex').addEventListener('change',function(){$('src').value=EX[+this.value];run()});
+$('go').addEventListener('click',run);
+$('src').value=EX[0];run();
+window.__mr={parseLit:parseLit,readEvent:readEvent,check:check,mapGA:mapGA,EX:EX};
+})();
+</script>
+</body>
+</html>
