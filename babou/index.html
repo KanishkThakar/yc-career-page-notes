@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ask for Babou's OpenAPI spec. You get a plant store · a job sample by Kanishk Thakar</title>
+<meta name="description" content="docs.babou.ai/llms.txt points agents to an OpenAPI file that is Mintlify's Plant Store sample: 3 /plants operations on sandbox.mintlify.com, 0 of Babou's 12 documented endpoints. A spec generated from the API reference (check: pass 14, fail 0), plus an in-browser release-to-launch-video call planner. Job sample by Kanishk Thakar for Agent-Native Software Engineer.">
+<meta property="og:title" content="Ask for Babou's OpenAPI spec. You get a plant store.">
+<meta property="og:description" content="The spec llms.txt advertises describes /plants, not /projects. A generated spec with a check (live: pass 0, fail 17; fixed: pass 14, fail 0) and an agent call planner. Job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/babou/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--card:#070707;--fg:#fff;--txt:#d9dee1;--mut:#a4adb4;--line:#ffffff14;--line2:#ffffff26;--brand:#147699;--brandm:#14769926;--acc:#bcf0d9;--red:#ff8a80;--amber:#ecc08f;--rc:16px;--rk:8px;--body:Inter,system-ui,-apple-system,sans-serif;--disp:Outfit,system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 var(--body)}
+a{color:var(--acc)}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{border-bottom:1px solid var(--line);font-size:.82rem;color:var(--mut);padding:.6rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.4rem 0 2.8rem;background:radial-gradient(50rem 22rem at 15% 0,#0d2a33 0,#000 70%)}
+blockquote{margin:0 0 1.5rem;padding:.9rem 1.1rem;border:1px solid var(--line2);border-left:3px solid var(--brand);background:var(--card);border-radius:var(--rk);font:.84rem/1.6 var(--mono);color:var(--fg);overflow-wrap:anywhere}
+blockquote cite{display:block;font:normal .8rem var(--body);margin-top:.35rem;color:var(--mut)}
+h1,h2,h3{color:var(--fg);font-family:var(--disp);letter-spacing:-.01em}
+h1{font-size:clamp(1.95rem,5vw,3rem);line-height:1.1;margin:.2rem 0 1rem;font-weight:700}
+h2{font-size:clamp(1.45rem,3.4vw,2rem);line-height:1.2;margin:0 0 .8rem;font-weight:600}
+h3{font-size:1.05rem;margin:0 0 .4rem;font-weight:600}
+.lead{font-size:1.07rem;max-width:48rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-block;padding:.62rem 1.15rem;border-radius:var(--rk);background:var(--fg);color:#000;font:600 .94rem var(--body);text-decoration:none;border:1px solid var(--fg);cursor:pointer}
+.btn:hover{background:var(--acc);border-color:var(--acc)}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line2)}
+.btn.sm{padding:.4rem .8rem;font-size:.85rem}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+section{padding:2.8rem 0;border-top:1px solid var(--line)}
+.kicker{color:var(--acc);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin:0 0 .5rem;font-family:var(--mono)}
+.strip{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(14.5rem,1fr))}
+.ev{background:var(--card);border:1px solid var(--line2);border-radius:var(--rk);padding:.8rem .9rem;font-family:var(--mono);font-size:.76rem;overflow-wrap:anywhere;color:var(--fg)}
+.ev b{color:var(--red);font-weight:600}.ev .n{color:var(--mut);display:block;font-family:var(--body);font-size:.75rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:1rem}
+.tbl th,.tbl td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line2);vertical-align:top}
+.tbl td{overflow-wrap:anywhere}.tbl th{background:var(--card);color:var(--fg);font-weight:600}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre{background:var(--card);border:1px solid var(--line2);color:#e6e6e6;border-radius:var(--rk);padding:1rem;overflow-x:auto;font:.77rem/1.55 var(--mono);margin:.8rem 0}
+code{font-family:var(--mono);font-size:.86em}p code,li code,td code{overflow-wrap:anywhere;background:var(--brandm);padding:0 .25em;border-radius:4px;color:var(--fg)}
+.bad{color:var(--red)}.ok{color:var(--acc)}.warn{color:var(--amber)}
+details{border:1px solid var(--line2);border-radius:var(--rk);padding:.8rem 1rem;margin-top:1rem;background:var(--card)}
+summary{cursor:pointer;font-weight:600;color:var(--fg)}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.35rem 0;font-size:.92rem}
+.cards{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));margin-top:1.2rem}
+.card{border:1px solid var(--line2);border-radius:var(--rc);padding:1.1rem;background:var(--card)}
+.card p{margin:0;font-size:.94rem}
+.demo{border:1px solid var(--line2);border-radius:var(--rc);padding:1.1rem;margin-top:1rem;background:var(--card)}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0}
+.two{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+label{font-size:.88rem;color:var(--fg);font-weight:500}
+textarea,select,input[type=number]{background:#000;color:var(--fg);border:1px solid var(--line2);border-radius:var(--rk);padding:.5rem .6rem;font:.8rem/1.5 var(--mono)}
+textarea{width:100%;resize:vertical}
+.calls{list-style:none;padding:0;margin:.5rem 0 0;font:.76rem/1.5 var(--mono)}
+.calls li{border:1px solid var(--line);border-radius:var(--rk);padding:.5rem .6rem;margin:.4rem 0;overflow-wrap:anywhere}
+.calls li .m{font-weight:700;color:var(--acc)}
+.pill{display:inline-block;font:600 .7rem var(--mono);padding:.05rem .45rem;border-radius:99px;margin-left:.4rem}
+.pill.ok{background:#bcf0d922;color:var(--acc)}.pill.bad{background:#ff8a8022;color:var(--red)}
+.stat{font:600 .95rem var(--mono);color:var(--fg)}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mut);font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Babou</span><span>Kanishk Thakar · 11 Dec 2026 · for Agent-Native Software Engineer</span></div></div>
+
+<header class="hero"><div class="wrap">
+<blockquote>- [openapi](https://docs.babou.ai/api-reference/openapi.json)<cite>docs.babou.ai/llms.txt, under "## OpenAPI Specs", the index Babou's docs tell agents to read first</cite></blockquote>
+<h1>Ask for Babou's OpenAPI spec.<br>You get a plant store.</h1>
+<p class="lead">The OpenAPI file that Babou's llms.txt hands to agents is Mintlify's sample "OpenAPI Plant Store": three <code>/plants</code> operations on <code>sandbox.mintlify.com</code>, and none of the 12 endpoints the API reference documents. I wrote a generator that rebuilds the spec from Babou's own reference pages, with a check that fails 17 of 17 today and passes 14 of 14 on the generated file. For the job itself I built a planner that turns release notes into the API calls an agent would make, checked against that spec, in your browser.</p>
+<div class="btns"><a class="btn" href="#demo">Try the launch-video call planner</a><a class="btn ghost" href="#found">See the spec it serves</a></div>
+</div></header>
+
+<section aria-label="Live evidence"><div class="wrap">
+<p class="kicker">Live evidence · fetched 11 Dec 2026, 14:53 and 14:55 UTC</p>
+<div class="strip">
+<div class="ev"><span class="n">1 of 4 · GET /api-reference/openapi.json</span>HTTP/2 200 · application/json<br>last-modified: <b>Wed, 03 Dec 2025</b></div>
+<div class="ev"><span class="n">2 of 4 · info.title</span><b>"OpenAPI Plant Store"</b><br>"A sample API that uses a plant store as an example"</div>
+<div class="ev"><span class="n">3 of 4 · servers</span><b>http://sandbox.mintlify.com</b><br>docs say: https://api.babou.ai/api/v1</div>
+<div class="ev"><span class="n">4 of 4 · paths</span><b>GET /plants · POST /plants · DELETE /plants/{id}</b><br>documented endpoints present: <b>0 of 12</b></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>One spec link. Three plant routes. Zero Babou endpoints.</h2>
+<p>Babou's docs are written for agents. Every page starts with "Fetch the complete documentation index at: https://docs.babou.ai/llms.txt", and that index has one machine-readable API description: the <code>openapi</code> link. That file is the placeholder Mintlify ships with a new docs project. Its last-modified date is 3 December 2025, so it looks like it was never replaced when the real API reference was written.</p>
+<p>The prose reference is good: 12 endpoints under <code>https://api.babou.ai/api/v1</code>, with path, query and body fields and their limits. But an agent or SDK generator that does the sensible thing and loads the spec gets a pet-store-style API on a Mintlify sandbox host. It will either invent calls to <code>/plants</code> or fall back to guessing from prose. That is the opposite of what "the developer and agent surface for Babou" is for.</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Checked 11 Dec 2026</th><th>Spec linked from llms.txt (today)</th><th>What the API reference documents</th></tr></thead>
+<tbody>
+<tr><td>Status</td><td>200, application/json</td><td>12 reference pages, all 200</td></tr>
+<tr><td>Title</td><td class="bad">OpenAPI Plant Store</td><td>Babou API</td></tr>
+<tr><td>Server</td><td class="bad">http://sandbox.mintlify.com</td><td>https://api.babou.ai/api/v1</td></tr>
+<tr><td>Operations</td><td class="bad">3 (/plants)</td><td>12 (assets, projects, chapters, prompt, export)</td></tr>
+<tr><td>Auth</td><td>none declared for Babou</td><td>Bearer key, starts with <code>sk-bab-</code></td></tr>
+<tr><td>Check result</td><td class="bad">pass 0, fail 17</td><td class="ok">pass 14, fail 0 (generated spec)</td></tr>
+</tbody></table></div>
+<p style="margin-top:1rem">The 12 documented operations that are missing from the served spec: <code>POST /assets</code>, <code>GET /assets</code>, <code>GET /assets/{assetId}</code>, <code>POST /projects</code>, <code>GET /projects</code>, <code>GET /projects/{projectId}</code>, <code>POST /projects/{projectId}/chapters</code>, <code>GET /projects/{projectId}/chapters</code>, <code>GET /projects/{projectId}/chapters/{chapterId}</code>, <code>POST /projects/{projectId}/chapters/{chapterId}/prompt</code>, <code>POST /projects/{projectId}/export</code>, <code>GET /projects/{projectId}/export</code>.</p>
+<details><summary>Full audit: babou.ai and docs.babou.ai (passive, 11 Dec 2026)</summary>
+<ul>
+<li><b>Sitemap, babou.ai:</b> 156 of 156 URLs return 200 with no redirects, all <code>lang="en"</code>, one h1 each, description and og:image on 156 of 156, 0 duplicate titles, 1 duplicated description (2 pages), 0 invalid JSON-LD blocks on 54 pages that have JSON-LD. 153 of 156 are self-canonical; 3 blog posts have no canonical tag (<code>/blog/massive-animation-teams</code>, <code>/blog/ai-video-cant-animate-your-ui</code>, <code>/blog/why-we-left-framer</code>). The homepage declares <code>https://babou.ai</code> (no slash) while the sitemap lists <code>https://babou.ai/</code>, which is fine. 10 titles are over 60 characters and 45 descriptions over 160.</li>
+<li><b>Sitemap, docs.babou.ai:</b> 29 of 29 URLs return 200 and are self-canonical. llms.txt lists 29 pages and the spec link.</li>
+<li><b>robots.txt:</b> babou.ai allows all and has a <code>Host: https://babou.ai</code> line, a non-standard directive that Google ignores, and no <code>Sitemap:</code> line. docs.babou.ai names its sitemap.</li>
+<li><b>Links:</b> 379 internal and 127 external links across the 156 sitemap pages. 0 internal links break for a browser. The 30 billboard pages carry Cloudflare's email-protection href, which answers 404 without JavaScript; that is normal for that feature. External: 13 links answer 403 to a script (Ocean Outdoor, SNA Displays, Reddit, one venue blog) and 4 Tokyu OOH PDFs fail TLS verification from Python; these are third-party and likely fine in a browser. LinkedIn answers 999 to scripts as usual.</li>
+<li><b>Accessibility basics:</b> 390 images on 156 pages, 0 without alt. lang set on every page. One h1 per page.</li>
+<li><b>Performance basics:</b> homepage HTML 75.9 KB with 38 script tags and 3 stylesheets; median sitemap page 59.8 KB, largest 256 KB. No source maps referenced from the HTML.</li>
+<li><b>Passive security hygiene:</b> http redirects to https with a 301. docs.babou.ai sends HSTS, a CSP, X-Frame-Options DENY and nosniff. babou.ai sends none of HSTS, CSP, X-Frame-Options, Referrer-Policy or Permissions-Policy on the homepage, and has no /.well-known/security.txt. Unknown paths return a real 404 on both hosts.</li>
+<li><b>Docs examples:</b> the reference documents IDs as <code>prj_[A-Za-z0-9]{21}</code> and <code>cht_[A-Za-z0-9]{21}</code>, but the examples on 18 of 29 pages use <code>prj_abc123xyz</code> and <code>cht_def456uvw</code> (9 characters). A client that validates IDs with the documented pattern would reject the docs' own examples. The planner below shows this.</li>
+<li><b>Functional test:</b> I followed the API reference as an integrator would, rebuilding the request shapes for all 12 operations from the field lists, and checked them against the spec that llms.txt links. I made no API calls.</li>
+</ul></details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Generate openapi.json from the reference you already wrote.</h2>
+<p><code>build_spec.py</code> reads the 12 reference pages that llms.txt lists, takes the method and path from the API overview, and turns each <code>**field** `type` *required*</code> line into an OpenAPI 3.1 parameter or schema property. It keeps the documented limits: 1 to 30 characters for names, up to 5000 for prompt content, ID patterns, defaults such as <code>limit: 20</code>. The server is <code>https://api.babou.ai/api/v1</code> and auth is a bearer key. Only 200 is documented as the success code, so that is the only one it uses.</p>
+<p>It leaves the prose pages alone, and the spec path and llms.txt line stay the same, so nothing that links to them changes. Replace <code>api-reference/openapi.json</code> with the output, or point <code>docs.json</code> at it so Mintlify builds its playground from it. <code>check_spec.py</code> runs in CI and fails if a documented endpoint goes missing from the spec or the spec grows one the docs don't describe.</p>
+<pre><code># build_spec.py (core): one reference page per operation
+PAGES = {('post','/projects'): 'api-reference/projects/create.md',
+         ('post','/projects/{projectId}/chapters/{chapterId}/prompt'): 'api-reference/prompts/submit.md',
+         ...}                                    # 12 entries, from the overview
+FIELD = re.compile(r'^\*\*(.+?)\*\* `([^`]+)`( \*required\*)?(?: \(default: ([^)]+)\))?$')
+for (method, path), page in PAGES.items():
+    md = open(page).read()
+    op = {'operationId': camel(title(md)), 'summary': title(md), 'parameters': []}
+    for f in section(md, 'Path Parameters'):  op['parameters'].append(param(f, 'path'))
+    for f in section(md, 'Query Parameters'): op['parameters'].append(param(f, 'query'))
+    if body := section(md, 'Body'):           op['requestBody'] = json_body(body)  # minLength/maxLength/pattern from the text
+    op['responses'] = {'200': response(section(md, 'Response'))}
+    spec['paths'].setdefault(path, {})[method] = op
+spec['servers'] = [{'url': 'https://api.babou.ai/api/v1'}]</code></pre>
+<pre><code>$ python3 check_spec.py                       # the file llms.txt links today
+FAIL server is https://api.babou.ai/api/v1  (['http://sandbox.mintlify.com'])
+FAIL title names Babou  (OpenAPI Plant Store)
+FAIL POST /projects in spec
+...                                            (12 documented operations missing)
+FAIL GET /plants is documented  (in spec, not in docs)
+pass 0, fail 17
+
+$ python3 build_spec.py docs &gt; openapi.json &amp;&amp; python3 check_spec.py openapi.json
+PASS server is https://api.babou.ai/api/v1
+PASS title names Babou
+PASS POST /projects in spec
+...
+pass 14, fail 0</code></pre>
+<p>After deploy, one line proves it: <code>curl -s https://docs.babou.ai/api-reference/openapi.json | jq -r '.servers[0].url, (.paths|keys|length)'</code> should print <code>https://api.babou.ai/api/v1</code> and <code>8</code> (8 paths, 12 operations).</p>
+<div class="row"><button class="btn sm" id="dl" type="button">Download the generated openapi.json</button><span class="stat" id="dlinfo"></span></div>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>From release notes to API calls, checked before an agent sends them.</h2>
+<p>Babou "watches your deploys, designs, and docs" and turns a ship into a campaign. This planner does the API side of that the way an agent would: paste release notes, and it plans one project, one chapter per change, a prompt for each, and the export and status poll. Every request is checked against a spec before anything is "sent". Switch the spec to the one llms.txt serves today and watch every call become unknown. Nothing is uploaded and no request leaves your browser.</p>
+<div class="demo">
+<div class="two">
+<div>
+<label for="notes">Release notes (one change per line)</label>
+<textarea id="notes" rows="9">Pricing Page Refresh
+- New Team tier: shared brand catalog and seats for up to 10 people
+- Usage-based exports with live progress in the dashboard
+- Slack connector posts a preview when a launch video is ready
+- Faster renders for 9:16 social cuts</textarea>
+<div class="row">
+<label for="secs">Seconds per chapter</label><input type="number" id="secs" value="8" min="1" max="60" style="width:5rem">
+<label for="specsel">Validate against</label>
+<select id="specsel"><option value="fixed">generated spec (from the reference)</option><option value="live">spec llms.txt serves today</option></select>
+</div>
+<div class="row"><label><input type="checkbox" id="docids"> Use the docs' example IDs (prj_abc123xyz)</label></div>
+<div class="row"><button class="btn sm" id="run" type="button">Plan the calls</button><button class="btn sm ghost" id="tests" type="button">Run self-tests</button></div>
+<p class="stat" id="summary" aria-live="polite"></p>
+</div>
+<div>
+<label>Planned calls</label>
+<ol class="calls" id="calls"></ol>
+</div>
+</div>
+<label for="code">TypeScript for the same plan</label>
+<pre id="code" style="max-height:22rem"></pre>
+<p class="stat" id="testout" aria-live="polite"></p>
+</div>
+<p><b>How it works.</b> The generated spec is embedded in this page. The planner splits the notes into a project name (the first line) and one chapter per bullet. It trims names to the documented 30 characters at a word boundary and says so, keeps durations whole seconds, and writes each prompt from the bullet plus the project context. Each request is matched to a spec operation by method and path template, then checked for required fields, types, lengths and ID patterns. The live-spec option loads the three <code>/plants</code> operations from today's file, so you can see what an agent would be working with.</p>
+</div></section>
+
+<section id="fit"><div class="wrap">
+<p class="kicker">Agent-Native Software Engineer · remote</p>
+<h2>Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai. I build TypeScript and Python products with AI agents in the loop, and I check what they produce before it ships.</p>
+<div class="cards">
+<div class="card"><h3>Have shipped production code and owned it when it broke</h3><p>At Taiuo Tech I build client projects for US clients: FastAPI, Next.js and Expo skin-analysis workflows with photo-quality gates and validation of every structured model response.</p></div>
+<div class="card"><h3>Move fast with agents and don't ship slop</h3><p>My Human Graph voice agents (Ollama, Playwright) act only after an approval step and leave a receipt for each action. This page works the same way: the spec check fails 17 of 17 today and passes 14 of 14 on the fix.</p></div>
+<div class="card"><h3>TypeScript everywhere, Next.js, Node and Postgres</h3><p>TypeScript, Next.js, Node, PostgreSQL and FastAPI are my daily stack. The planner above is plain TypeScript-style JavaScript with no dependencies.</p></div>
+<div class="card"><h3>Heavy media work</h3><p>I built an on-device speech-to-speech pipeline (ASR, LLM and TTS on MLX) that streams 24 kHz PCM over WebSockets and handles interruption, and OCR pipelines with PaddleOCR and OpenCV.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>I can overlap with US/EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Want the real spec shipped this week?</h2>
+<p>I can replace the placeholder file, wire the check into CI, and fix the 18 pages whose example IDs don't match the documented format. <a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/babou">code for this page</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 11 Dec 2026. Not affiliated with Babou. Independent work sample prepared by Kanishk Thakar. Babou did not commission or review it.</div></footer>
+
+<script>
+const SPEC={"openapi":"3.1.0","info":{"title":"Babou API","version":"1.0.0","description":"Generated from the API reference pages at docs.babou.ai."},"servers":[{"url":"https://api.babou.ai/api/v1"}],"security":[{"bearerAuth":[]}],"components":{"securitySchemes":{"bearerAuth":{"type":"http","scheme":"bearer","description":"API key, starts with sk-bab-"}}},"paths":{"/assets":{"post":{"operationId":"uploadAsset","summary":"Upload Asset","description":"Upload a video, image, or audio file to use in your video projects","parameters":[],"responses":{"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object","properties":{"id":{"type":"string","description":"Unique identifier for the uploaded asset"},"name":{"type":"string","description":"Asset filename"},"url":{"type":["string","null"],"description":"S3 URL to access the asset (null until upload completes)"},"content_type":{"type":"string","description":"MIME type of the uploaded file"},"size":{"type":["integer","null"],"description":"File size in bytes"},"state":{"type":"string","description":"Upload state: `uploading`, `processing`, `ready`, or `error`"},"duration":{"type":["integer","null"],"description":"Duration in seconds (for video/audio files, null for images)"},"width":{"type":["integer","null"],"description":"Width in pixels (for image/video files)"},"height":{"type":["integer","null"],"description":"Height in pixels (for image/video files)"},"created_at":{"type":"string","description":"ISO 8601 timestamp of upload"}}}}}},"default":{"description":"Error, see https://docs.babou.ai/api-reference/errors"}},"requestBody":{"required":true,"content":{"application/octet-stream":{"schema":{"type":"string","format":"binary"}}}}},"get":{"operationId":"listAssets","summary":"List Assets","description":"Retrieve a paginated list of all your uploaded assets","parameters":[{"name":"limit","in":"query","required":false,"schema":{"type":"integer","description":"Number of assets to return per page (max: 100)","default":20}},{"name":"offset","in":"query","required":false,"schema":{"type":"integer","description":"Number of assets to skip for pagination","default":0}},{"name":"contentType","in":"query","required":false,"schema":{"type":"string","description":"Filter by MIME type (e.g., `image/png`, `video/mp4`)"}},{"name":"state","in":"query","required":false,"schema":{"type":"string","description":"Filter by state: `uploading`, `ready`, or `failed`"}}],"responses":{"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object","properties":{"assets":{"type":"array","description":"Array of asset objects"},"id":{"type":"string","description":"Unique identifier for the asset"},"url":{"type":"string","description":"Public URL to access the asset"},"content_type":{"type":"string","description":"MIME type of the file"},"size":{"type":"integer","description":"File size in bytes"},"state":{"type":"string","description":"Current state: `uploading`, `ready`, or `failed`"},"created_at":{"type":"string","description":"ISO 8601 timestamp"},"pagination":{"type":"object","description":"Pagination metadata"},"limit":{"type":"integer","description":"Items per page"},"offset":{"type":"integer","description":"Items skipped"},"total":{"type":"integer","description":"Total number of assets matching the filters"}}}}}},"default":{"description":"Error, see https://docs.babou.ai/api-reference/errors"}}}},"/assets/{assetId}":{"get":{"operationId":"getAsset","summary":"Get Asset","description":"Retrieve details about a specific asset by its ID","parameters":[{"name":"assetId","in":"path","required":true,"schema":{"type":"string","description":"The unique identifier of the asset (UUID format)"}}],"responses":{"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object","properties":{"id":{"type":"string","description":"Unique identifier for the asset"},"name":{"type":"string","description":"Asset filename"},"url":{"type":["string","null"],"description":"S3 URL to access the asset"},"content_type":{"type":"string","description":"MIME type of the file"},"size":{"type":["integer","null"],"description":"File size in bytes"},"state":{"type":"string","description":"Current state: `uploading`, `processing`, `ready`, or `error`"},"duration":{"type":["integer","null"],"description":"Duration in seconds (for video/audio files)"},"width":{"type":["integer","null"],"description":"Width in pixels (for image/video files)"},"height":{"type":["integer","null"],"description":"Height in pixels (for image/video files)"},"created_at":{"type":"string","description":"ISO 8601 timestamp of when the asset was uploaded"}}}}}},"default":{"description":"Error, see https://docs.babou.ai/api-reference/errors"}}}},"/projects":{"post":{"operationId":"createProject","summary":"Create Project","description":"Create a new project","parameters":[],"responses":{"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object","properties":{"id":{"type":"string","description":"Unique project identifier (format: `prj_[A-Za-z0-9]{21}`)","pattern":"^prj_[A-Za-z0-9]{21}$"},"name":{"type":"string","description":"Project name"},"description":{"type":["string","null"],"description":"Project description"},"settings":{"type":["object","null"],"description":"Project settings"},"active_export_id":{"type":["string","null"],"description":"ID of the currently active export, if any"},"created_at":{"type":"string","description":"ISO 8601 timestamp when the project was created"}}}}}},"default":{"description":"Error, see https://docs.babou.ai/api-reference/errors"}},"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["name"],"properties":{"name":{"type":"string","description":"Project name (1-30 characters)","minLength":1,"maxLength":30},"description":{"type":"string","description":"Optional project description (max 1000 characters)","maxLength":1000},"settings":{"type":"object","description":"Optional project settings (reserved for future use)"}}}}}}},"get":{"operationId":"listProjects","summary":"List Projects","description":"Retrieve a paginated list of all your video projects","parameters":[{"name":"limit","in":"query","required":false,"schema":{"type":"integer","description":"Number of projects to return (max: 100)","default":20}},{"name":"offset","in":"query","required":false,"schema":{"type":"integer","description":"Number of projects to skip for pagination","default":0}}],"responses":{"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object","properties":{"projects":{"type":"array","description":"Array of project objects"},"pagination":{"type":"object","description":"Pagination metadata with `limit`, `offset`, and `total`"}}}}}},"default":{"description":"Error, see https://docs.babou.ai/api-reference/errors"}}}},"/projects/{projectId}":{"get":{"operationId":"getProject","summary":"Get Project","description":"Retrieve details about a specific project","parameters":[{"name":"projectId","in":"path","required":true,"schema":{"type":"string","description":"The project ID (e.g., `prj_abc123xyz`)","pattern":"^prj_[A-Za-z0-9]{21}$"}}],"responses":{"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object","properties":{}}}}},"default":{"description":"Error, see https://docs.babou.ai/api-reference/errors"}}}},"/projects/{projectId}/chapters":{"post":{"operationId":"createChapter","summary":"Create Chapter","description":"Add a new chapter to a video project","parameters":[{"name":"projectId","in":"path","required":true,"schema":{"type":"string","description":"The project ID","pattern":"^prj_[A-Za-z0-9]{21}$"}}],"responses":{"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object","properties":{"id":{"type":"string","description":"Unique chapter identifier (format: `cht_[A-Za-z0-9]{21}`)","pattern":"^cht_[A-Za-z0-9]{21}$"},"project_id":{"type":"string","description":"Parent project ID"},"name":{"type":"string","description":"Chapter name"},"duration":{"type":"integer","description":"Duration in seconds"},"created_at":{"type":"string","description":"ISO 8601 timestamp when the chapter was created"}}}}}},"default":{"description":"Error, see https://docs.babou.ai/api-reference/errors"}},"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["name"],"properties":{"name":{"type":"string","description":"Chapter name (1-30 characters)","minLength":1,"maxLength":30},"duration":{"type":"integer","description":"Optional duration in seconds (must be positive integer)"}}}}}}},"get":{"operationId":"listChapters","summary":"List Chapters","description":"Get all chapters in a project","parameters":[{"name":"projectId","in":"path","required":true,"schema":{"type":"string","description":"The project ID","pattern":"^prj_[A-Za-z0-9]{21}$"}}],"responses":{"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object","properties":{"project_id":{"type":"string","description":"The project ID"},"chapters":{"type":"array","description":"Array of chapter objects"}}}}}},"default":{"description":"Error, see https://docs.babou.ai/api-reference/errors"}}}},"/projects/{projectId}/chapters/{chapterId}":{"get":{"operationId":"getChapter","summary":"Get Chapter","description":"Get detailed information about a specific chapter including all prompts","parameters":[{"name":"projectId","in":"path","required":true,"schema":{"type":"string","description":"The project ID","pattern":"^prj_[A-Za-z0-9]{21}$"}},{"name":"chapterId","in":"path","required":true,"schema":{"type":"string","description":"The chapter ID","pattern":"^cht_[A-Za-z0-9]{21}$"}}],"responses":{"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object","properties":{}}}}},"default":{"description":"Error, see https://docs.babou.ai/api-reference/errors"}}}},"/projects/{projectId}/chapters/{chapterId}/prompt":{"post":{"operationId":"submitPrompt","summary":"Submit Prompt","description":"Submit a text prompt to create video content for a chapter","parameters":[{"name":"projectId","in":"path","required":true,"schema":{"type":"string","description":"The project ID","pattern":"^prj_[A-Za-z0-9]{21}$"}},{"name":"chapterId","in":"path","required":true,"schema":{"type":"string","description":"The chapter ID","pattern":"^cht_[A-Za-z0-9]{21}$"}}],"responses":{"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object","properties":{"prompt_id":{"type":"string","description":"Unique identifier for the submitted prompt"},"status":{"type":"string","description":"Processing status: `processing`, `completed`, or `failed`"},"message":{"type":"string","description":"Human-readable status message"},"estimated_time":{"type":"string","description":"Estimated processing time (e.g., \"30-90 seconds\")"}}}}}},"default":{"description":"Error, see https://docs.babou.ai/api-reference/errors"}},"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["content"],"properties":{"content":{"type":"string","description":"The prompt text describing the video content you want to create (1-5000 characters)","minLength":1,"maxLength":5000},"force":{"type":"boolean","description":"Force processing even if another prompt is already being processed for this chapter","default":false}}}}}}}},"/projects/{projectId}/export":{"post":{"operationId":"startExport","summary":"Start Export","description":"Export a video project to a downloadable video file","parameters":[{"name":"projectId","in":"path","required":true,"schema":{"type":"string","description":"The project ID to export","pattern":"^prj_[A-Za-z0-9]{21}$"}}],"responses":{"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object","properties":{"status":{"type":"string","description":"Export status: `queued`, `processing`, `completed`, or `failed`"},"message":{"type":"string","description":"Human-readable status message"},"estimated_time":{"type":"string","description":"Estimated completion time (e.g., \"2-5 minutes\")"}}}}}},"default":{"description":"Error, see https://docs.babou.ai/api-reference/errors"}}},"get":{"operationId":"getExportStatus","summary":"Get Export Status","description":"Check the status of a video export and get the download URL when complete","parameters":[{"name":"projectId","in":"path","required":true,"schema":{"type":"string","description":"The project ID","pattern":"^prj_[A-Za-z0-9]{21}$"}}],"responses":{"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object","properties":{"status":{"type":"string","description":"Current export status: `queued`, `processing`, `completed`, or `failed`"},"download_url":{"type":["string","null"],"description":"URL to download the completed video (only present when `status` is `completed`, otherwise `null`)"},"error":{"type":"string","description":"Error message if export failed (only present when `status` is `failed`)"}}}}}},"default":{"description":"Error, see https://docs.babou.ai/api-reference/errors"}}}}}};
+const LIVE={"openapi":"3.0.0","info":{"title":"OpenAPI Plant Store"},"servers":[{"url":"http://sandbox.mintlify.com"}],"paths":{"/plants":{"get":{},"post":{}},"/plants/{id}":{"delete":{}}}};
+const $=id=>document.getElementById(id);
+function tmplMatch(t,p){const a=t.split('/'),b=p.split('/');if(a.length!==b.length)return null;const params={};for(let i=0;i<a.length;i++){if(/^\{.+\}$/.test(a[i]))params[a[i].slice(1,-1)]=b[i];else if(a[i]!==b[i])return null}return params}
+function typeOk(s,v){const ts=[].concat(s.type||[]);if(!ts.length)return true;return ts.some(t=>t==='null'?v===null:t==='integer'?Number.isInteger(v):t==='number'?typeof v==='number':t==='object'?typeof v==='object'&&v&&!Array.isArray(v):typeof v===t)}
+function checkVal(name,s,v,errs){if(!typeOk(s,v)){errs.push(`${name}: expected ${[].concat(s.type)}`);return}
+ if(typeof v==='string'){if(s.minLength!=null&&v.length<s.minLength)errs.push(`${name}: ${v.length} chars < ${s.minLength}`);if(s.maxLength!=null&&v.length>s.maxLength)errs.push(`${name}: ${v.length} chars > ${s.maxLength}`);if(s.pattern&&!new RegExp(s.pattern).test(v))errs.push(`${name}: "${v}" does not match ${s.pattern}`)}
+ if(typeof v==='number'&&name.endsWith('duration')&&v<=0)errs.push(`${name}: must be positive`)}
+function validate(spec,call){const path=call.path.split('?')[0];
+ for(const [t,ops] of Object.entries(spec.paths)){const params=tmplMatch(t,path);if(!params)continue;const op=ops[call.method.toLowerCase()];if(!op)continue;
+  const errs=[];for(const p of op.parameters||[]){if(p.in==='path')checkVal(p.name,p.schema||{},params[p.name],errs)}
+  const js=op.requestBody&&op.requestBody.content&&op.requestBody.content['application/json'];
+  if(js){const sc=js.schema;const body=call.body||{};for(const r of sc.required||[])if(!(r in body))errs.push(`body.${r}: required`);
+   for(const [k,v] of Object.entries(body)){const ps=sc.properties[k];if(!ps)errs.push(`body.${k}: not in spec`);else checkVal('body.'+k,ps,v,errs)}}
+  else if(call.body)errs.push('body sent but the operation takes none');
+  return {op:op.operationId||`${call.method} ${t}`,errs}}
+ return {op:null,errs:[`no ${call.method} operation matches ${path} on ${spec.servers[0].url}`]}}
+function trimName(s,max=30){s=s.trim();if(s.length<=max)return [s,false];let cut=s.slice(0,max+1);const i=cut.lastIndexOf(' ');cut=(i>12?cut.slice(0,i):s.slice(0,max)).replace(/[\s:,;-]+$/,'');return [cut,true]}
+function plan(text,secs,docIds){const lines=text.split('\n').map(l=>l.trim()).filter(Boolean);if(!lines.length)return {calls:[],notes:['Paste at least one line.']};
+ const title=lines[0].replace(/^[-*]\s*/,'');const items=lines.slice(1).map(l=>l.replace(/^[-*•]\s*/,'')).filter(Boolean);const notes=[];
+ const pid=docIds?'prj_abc123xyz':'prj_'+rid(21,'p');const [pname,pt]=trimName(title);if(pt)notes.push(`Project name trimmed to 30 chars: "${pname}"`);
+ const calls=[{method:'POST',path:'/projects',body:{name:pname,description:`Launch video for: ${title}`.slice(0,1000)},note:'create the project'}];
+ (items.length?items:[title]).forEach((it,i)=>{const cid=docIds?'cht_def456uvw':'cht_'+rid(21,'c'+i);const [cname,ct]=trimName(it);if(ct)notes.push(`Chapter ${i+1} name trimmed: "${cname}"`);
+  calls.push({method:'POST',path:`/projects/${pid}/chapters`,body:{name:cname,duration:Math.max(1,Math.round(secs))},note:`chapter ${i+1}`});
+  const content=`${secs}-second chapter ${i+1} of a launch video for "${title}". Show: ${it}. Use brand colors and type from the catalog; end on the product UI.`;
+  calls.push({method:'POST',path:`/projects/${pid}/chapters/${cid}/prompt`,body:{content:content.slice(0,5000)},note:`prompt for chapter ${i+1}`})});
+ calls.push({method:'POST',path:`/projects/${pid}/export`,note:'start the export'});
+ calls.push({method:'GET',path:`/projects/${pid}/export`,note:'poll until status is completed, then read download_url'});
+ return {calls,notes}}
+function rid(n,seed){let h=0;for(const c of seed+'babou')h=(h*31+c.charCodeAt(0))>>>0;const al='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';let s='';for(let i=0;i<n;i++){h=(h*1103515245+12345)>>>0;s+=al[h%62]}return s}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function render(){const spec=$('specsel').value==='live'?LIVE:SPEC;const {calls,notes}=plan($('notes').value,+$('secs').value||8,$('docids').checked);
+ let bad=0;$('calls').innerHTML=calls.map(c=>{const v=validate(spec,c);if(v.errs.length)bad++;return `<li><span class="m">${c.method}</span> ${esc(c.path)}<span class="pill ${v.errs.length?'bad':'ok'}">${v.errs.length?'blocked':'ok'}</span><br><span style="color:var(--mut)">${esc(c.note)}${v.op?' · '+esc(v.op):''}</span>${c.body?'<br>'+esc(JSON.stringify(c.body)):''}${v.errs.map(e=>'<br><span class="bad">✗ '+esc(e)+'</span>').join('')}</li>`}).join('');
+ $('summary').innerHTML=`${calls.length} calls · ${calls.length-bad} ok · <span class="${bad?'bad':'ok'}">${bad} blocked</span> · server ${esc(spec.servers[0].url)}${notes.length?'<br><span class="warn">'+notes.map(esc).join('<br>')+'</span>':''}`;
+ const base=spec.servers[0].url;$('code').textContent=`const BASE = '${base}';\nconst H = { Authorization: \`Bearer \${process.env.BABOU_API_KEY}\`, 'Content-Type': 'application/json' };\nasync function call(method: string, path: string, body?: unknown) {\n  const r = await fetch(BASE + path, { method, headers: H, body: body ? JSON.stringify(body) : undefined });\n  if (!r.ok) throw new Error(\`\${method} \${path}: \${r.status} \${(await r.json()).error ?? ''}\`);\n  return r.json();\n}\n\n`+
+ 'const project = await call(\'POST\', \'/projects\', '+JSON.stringify(calls[0].body)+');\n'+
+ calls.filter(c=>c.path.endsWith('/chapters')).map((c,i)=>{const p=calls.find((x,j)=>x.path.endsWith('/prompt')&&calls.indexOf(c)<j);return `const ch${i+1} = await call('POST', \`/projects/\${project.id}/chapters\`, ${JSON.stringify(c.body)});\nawait call('POST', \`/projects/\${project.id}/chapters/\${ch${i+1}.id}/prompt\`, ${JSON.stringify(p.body)});`}).join('\n')+
+ "\n\nawait call('POST', `/projects/${project.id}/export`);\nlet s; do { await new Promise(r => setTimeout(r, 5000)); s = await call('GET', `/projects/${project.id}/export`); } while (s.status === 'queued' || s.status === 'processing');\nif (s.status !== 'completed') throw new Error(s.error);\nconsole.log(s.download_url);";
+ return {calls,bad}}
+function selfTests(){const R=[];const t=(n,ok)=>R.push([n,!!ok]);
+ t('generated spec has 12 operations',Object.values(SPEC.paths).reduce((a,o)=>a+Object.keys(o).length,0)===12);
+ t('generated spec server is api.babou.ai/api/v1',SPEC.servers[0].url==='https://api.babou.ai/api/v1');
+ t('create project with a 30-char name passes',!validate(SPEC,{method:'POST',path:'/projects',body:{name:'x'.repeat(30)}}).errs.length);
+ t('create project with a 31-char name is blocked',validate(SPEC,{method:'POST',path:'/projects',body:{name:'x'.repeat(31)}}).errs.length===1);
+ t('create project without name is blocked',validate(SPEC,{method:'POST',path:'/projects',body:{}}).errs.some(e=>e.includes('required')));
+ t('prompt over 5000 chars is blocked',validate(SPEC,{method:'POST',path:'/projects/prj_'+'a'.repeat(21)+'/chapters/cht_'+'b'.repeat(21)+'/prompt',body:{content:'y'.repeat(5001)}}).errs.length===1);
+ t('docs example ID prj_abc123xyz fails the documented pattern',validate(SPEC,{method:'GET',path:'/projects/prj_abc123xyz'}).errs.length===1);
+ t('a 21-char project ID passes',!validate(SPEC,{method:'GET',path:'/projects/prj_'+'A1'.repeat(10)+'z'}).errs.length);
+ t('fractional duration is blocked',validate(SPEC,{method:'POST',path:'/projects/prj_'+'a'.repeat(21)+'/chapters',body:{name:'Intro',duration:2.5}}).errs.length===1);
+ t('every documented call is unknown to the live spec',plan('A\n- b',8,false).calls.every(c=>validate(LIVE,c).op===null));
+ t('default notes plan 11 calls, 0 blocked on the generated spec',(()=>{const p=plan($('notes').defaultValue,8,false);return p.calls.length===11&&p.calls.every(c=>!validate(SPEC,c).errs.length)})());
+ t('long bullet is trimmed to 30 chars at a word boundary',(()=>{const [n,tr]=trimName('Slack connector posts a preview when a launch video is ready');return tr&&n.length<=30&&!n.endsWith(' ')})());
+ const f=R.filter(r=>!r[1]);$('testout').innerHTML=`Self-tests: pass ${R.length-f.length}, fail ${f.length}`+f.map(r=>'<br><span class="bad">✗ '+esc(r[0])+'</span>').join('');return f.length}
+$('run').onclick=render;['notes','secs','specsel','docids'].forEach(i=>$(i).addEventListener('input',render));$('tests').onclick=selfTests;
+$('dl').onclick=()=>{const b=new Blob([JSON.stringify(SPEC,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='openapi.json';a.click();$('dlinfo').textContent=`${Object.keys(SPEC.paths).length} paths, 12 operations`};
+render();selfTests();
+</script>
+</body>
+</html>
