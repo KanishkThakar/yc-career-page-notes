@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Five open roles, zero links from botbuilt.com · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Benchmark (formerly BotBuilt) has 5 open roles on its Rippling board, 4 of them remote in India. None of the 37 pages on botbuilt.com links to them; the careers page shows only a résumé upload. The fix, plus an in-browser wall-framing layout and cut-list optimizer. Job sample by Kanishk Thakar for the Junior Software Engineer, Backend and Optimisation role.">
+<meta property="og:title" content="Open botbuilt.com/careers. You'll find a résumé box, not the five open roles.">
+<meta property="og:description" content="0 of 37 pages link to the job board. The fix, and a wall-framing layout and cut-list optimizer with a validator. Job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/botbuilt/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0045b5;--red:#bf0a30;--ink:#222;--txt:#333;--mut:#5f6368;--line:#dde1e7;--soft:#f3f6fb;--bg:#fff;--ok:#17703a;--r:10px;--head:"Nunito",system-ui,sans-serif;--sans:"Open Sans",system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:16.5px/1.65 var(--sans)}
+a{color:var(--blue)}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{background:#000;color:#e6e6e6;font-size:.83rem;padding:.6rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.2rem 0 2.6rem;background:linear-gradient(180deg,#fff,var(--soft))}
+blockquote{margin:0 0 1.6rem;padding:.9rem 1.1rem;border-left:5px solid var(--red);background:#fff;border-radius:0 var(--r) var(--r) 0;font-family:var(--mono);font-size:.86rem;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:.8rem;margin-top:.4rem;color:var(--mut)}
+h1,h2,h3{font-family:var(--head);color:#000;font-weight:800}
+h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.1;margin:.2rem 0 1rem}
+h2{font-size:clamp(1.45rem,3.4vw,2.05rem);line-height:1.2;margin:0 0 .8rem}
+h3{font-size:1.05rem;font-weight:700;margin:0 0 .4rem}
+.lead{font-size:1.08rem;max-width:48rem}
+.kicker{color:var(--red);font:800 .78rem var(--head);letter-spacing:.1em;text-transform:uppercase;margin:0 0 .5rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;min-height:2.7rem;padding:0 1.4rem;border-radius:5px;background:var(--blue);color:#fff;text-decoration:none;border:2px solid var(--blue);font:700 .95rem var(--head);cursor:pointer}
+.btn:hover{background:#00358c}
+.btn.ghost{background:#fff;color:var(--blue)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+section{padding:2.9rem 0;border-top:1px solid var(--line)}
+section.alt{background:var(--soft)}
+.strip{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}
+.ev{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:.8rem .9rem;font-family:var(--mono);font-size:.78rem;overflow-wrap:anywhere;color:var(--ink)}
+.ev b{color:var(--red)}.ev .n{color:var(--mut);display:block;font-family:var(--sans);font-size:.74rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:1rem;background:#fff}
+.tbl th,.tbl td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{background:var(--soft);color:#000}.tbl td{overflow-wrap:anywhere}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre{background:#1b1f24;border-radius:var(--r);padding:1rem;overflow-x:auto;font:.78rem/1.55 var(--mono);color:#e6edf3;margin:.8rem 0}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+.bad{color:var(--red)}.ok{color:var(--ok)}
+details{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:.8rem 1rem;margin-top:1.2rem}
+summary{cursor:pointer;font-weight:700;color:#000}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.35rem 0;font-size:.92rem}
+.cards{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));margin-top:1.2rem}
+.card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:var(--r);padding:1.1rem}
+.card p{margin:0;font-size:.95rem}
+.demo{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;margin-top:1rem}
+.row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:.5rem 0}
+label{font-size:.88rem;color:#000}
+input[type=number],textarea{background:#fff;color:#000;border:1px solid #c5ccd6;border-radius:5px;padding:.4rem .5rem;font:.85rem var(--mono);max-width:100%}
+input[type=number]{width:6rem}
+textarea{width:100%;min-height:5.5rem;resize:vertical}
+.msg{border-radius:6px;padding:.55rem .8rem;margin:.4rem 0;font-size:.88rem}
+.msg.e{background:#fdecee;color:#8a0b20}.msg.g{background:#e8f5ec;color:#14532d}.msg.w{background:#fff6e0;color:#6b4a00}
+svg{display:block;width:100%;height:auto;background:#fbfcfe;border:1px solid var(--line);border-radius:6px;margin-top:.6rem}
+.small{font-size:.83rem;color:var(--mut)}
+.cta{background:var(--blue);color:#fff;border-radius:var(--r);padding:1.7rem}
+.cta h2{color:#fff}.cta a{color:#fff}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mut);font-size:.85rem}
+@media (max-width:480px){body{font-size:15.5px}header.hero{padding:2.2rem 0 1.8rem}.tbl{font-size:.8rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Benchmark (BotBuilt)</span><span>Kanishk Thakar · 11 Dec 2026 · for Junior Software Engineer, Backend and Optimisation</span></div></div>
+<main>
+<header class="hero"><div class="wrap">
+<blockquote>Find out if BotBuilt is right for you.
+Resume upload (2mb limit):<cite>Everything botbuilt.com/careers offers an applicant, 11 Dec 2026</cite></blockquote>
+<p class="kicker">Junior Software Engineer · Backend and Optimisation · job sample</p>
+<h1>Open botbuilt.com/careers. You'll find a résumé box, not the five open roles.</h1>
+<p class="lead">Benchmark (formerly BotBuilt) has 5 roles open on its Rippling job board today, and 4 of them are remote in India. I checked all 37 pages in the botbuilt.com sitemap: 0 of them link to the board, and 0 of them use the name Benchmark. The careers page still says “Join us in North Carolina's beautiful Research Triangle” and offers a résumé upload. So someone who finds you through YC, the news posts or LinkedIn and clicks “Careers” never learns the roles exist. I wrote the fix and a check for it. For the role itself, I built a wall-framing layout and cut-list optimizer: openings in, studs, headers and cripples out, then the cheapest set of stock boards, checked by an independent validator.</p>
+<div class="btns"><a class="btn" href="#demo">Try the framing optimizer</a><a class="btn ghost" href="#evidence">See the 5 roles and 37 pages</a></div>
+</div></header>
+
+<section id="evidence" class="alt" aria-labelledby="ev-h"><div class="wrap">
+<p class="kicker">Live evidence · checked 11 Dec 2026, 11:39 and 12:18 UTC</p>
+<h2 id="ev-h" style="font:400 1rem var(--sans);color:var(--mut)">What the Rippling board lists, and what botbuilt.com shows.</h2>
+<div class="strip">
+<div class="ev"><span class="n">role 1 of 5 · Rippling</span>Junior Software Engineer - Backend and Optimisation · <b>Remote (India)</b></div>
+<div class="ev"><span class="n">role 2 of 5 · Rippling</span>Junior Lead ML Engineer - Computer Vision · <b>Remote (India)</b></div>
+<div class="ev"><span class="n">role 3 of 5 · Rippling</span>Senior Infrastructure Engineer - Platform and Scale · <b>Remote (India)</b></div>
+<div class="ev"><span class="n">role 4 of 5 · Rippling</span>UI/UX Designer · <b>Remote (India)</b></div>
+<div class="ev"><span class="n">role 5 of 5 · Rippling</span>Estimator · Remote (North Carolina, US)</div>
+<div class="ev"><span class="n">botbuilt.com/careers</span>0 roles listed · 1 résumé upload · “Join us in North Carolina's beautiful Research Triangle”</div>
+<div class="ev"><span class="n">botbuilt.com, all 37 sitemap pages</span><b>0</b> link to ats.rippling.com · <b>0</b> mention “Benchmark”</div>
+</div>
+</div></section>
+
+<section aria-labelledby="found-h"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2 id="found-h">Five open roles. 37 pages. Zero links to them.</h2>
+<p>The job board says “Benchmark (formerly BotBuilt, Y Combinator W21)”. The website still says BotBuilt everywhere, and its careers page is a résumé form that names no role, no location and no remote option. The board itself is fine: each posting has a full description and an application form. The problem is only the path to it. Nothing on botbuilt.com points there, so a candidate has to already know the Rippling URL, or find it through a job aggregator, which is how I found it.</p>
+<p>That matters most for the four India roles. Someone in Bengaluru or Mumbai who reads “Join us in North Carolina” on the careers page will reasonably assume the company hires only in the US, and leave.</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Checked 11 Dec 2026</th><th>botbuilt.com (now)</th><th>What it should be</th></tr></thead>
+<tbody>
+<tr><td>Open roles shown on /careers</td><td class="bad">0 (Rippling has 5)</td><td class="ok">5, each linking to its posting</td></tr>
+<tr><td>Pages linking to the job board</td><td class="bad">0 of 37</td><td class="ok">at least /careers and the menu</td></tr>
+<tr><td>Location shown on /careers</td><td class="bad">Research Triangle, NC only</td><td class="ok">“Remote (India)” and “Remote (North Carolina, US)” per role</td></tr>
+<tr><td>Company name on the site</td><td class="bad">BotBuilt (0 of 37 pages say Benchmark)</td><td class="ok">the name candidates will see on the board</td></tr>
+<tr><td>check-careers.sh</td><td class="bad">FAIL: 5 open roles, 0 of 37 pages lead to them</td><td class="ok">PASS</td></tr>
+</tbody></table></div>
+<details><summary>Full audit (passive, 11 Dec 2026): what else I checked</summary>
+<ul>
+<li><b>Routing:</b> robots.txt points at the WordPress sitemap index (4 sub-sitemaps: posts, pages, testimonials, categories). All 37 URLs answer 200 directly, with no redirects. A made-up path returns a real 404. www redirects to the bare domain. 34 of 37 pages have a self-canonical; /news/ and the 2 category pages have none.</li>
+<li><b>Metadata:</b> all 37 pages share the same title, “BotBuilt”, including the 23 news posts. 0 of 37 have a meta description. 0 of 37 have og:image, so links shared on LinkedIn or Slack show no picture. Each page has one h1 and <code>lang</code> is set. The 5 testimonial pages (for example /testimonial/686/) are in the sitemap as separate pages.</li>
+<li><b>Links:</b> 27 unique links on the home, careers, mission, takeoffs and news pages. 20 return 200. 1 is a real 404 (<code>nasa.gov/feature/r5/</code>), and 1 timed out (a US News page). The other 5 are LinkedIn (999), TechCrunch (403) and NASA JPL (403), which block scripted requests and are probably fine in a browser.</li>
+<li><b>Accessibility:</b> 74 of 139 images across the 37 pages have no alt attribute. The careers page uses h3 for its content headings straight after the h1, with no h2.</li>
+<li><b>Performance (homepage):</b> 72 KB of HTML, 17 stylesheets and 43 script tags, including jQuery UI loaded from code.jquery.com and the Vimeo player API.</li>
+<li><b>Passive security hygiene:</b> https with HSTS. No CSP, X-Frame-Options, Referrer-Policy, Permissions-Policy or X-Content-Type-Options header. No security.txt. WordPress's <code>xmlrpc.php</code> is advertised in the page head.</li>
+<li><b>Functional check:</b> I opened the Junior Software Engineer posting as an applicant would. The form asks for name, email, phone, city, résumé, cover letter, current CTC, expected CTC, notice period, and total and relevant years of experience. I did not submit it.</li>
+</ul></details>
+</div></section>
+
+<section class="alt" aria-labelledby="fix-h"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2 id="fix-h">Put the board on the careers page.</h2>
+<p>The smallest fix is one button on /careers, “See open roles at Benchmark”, linking to the Rippling board, and the same link in the menu. The better fix lists the roles on the page itself, so the locations show before anyone clicks. The Rippling board already embeds its job list as JSON in the page, so a short WordPress shortcode can read it, cache it for an hour, and fall back to the plain link if Rippling ever changes the format.</p>
+<p>It leaves the rest alone: the résumé upload can stay for people with no matching role, and Rippling stays the only place applications go. Renaming the site to Benchmark is a bigger job; this only stops candidates being lost on the way.</p>
+<pre><code>&lt;?php
+// functions.php (child theme): [benchmark_jobs] lists open roles from the Rippling board
+add_shortcode('benchmark_jobs', function () {
+  $board = 'https://ats.rippling.com/benchmark-construction-technology/jobs';
+  $fallback = '&lt;p&gt;&lt;a class="button" href="' . esc_url($board) . '"&gt;See open roles at Benchmark&lt;/a&gt;&lt;/p&gt;';
+  $jobs = get_transient('benchmark_jobs');
+  if ($jobs === false) {
+    $res = wp_remote_get($board, ['timeout' =&gt; 8]);
+    if (is_wp_error($res)) return $fallback;
+    if (!preg_match('#&lt;script id="__NEXT_DATA__"[^&gt;]*&gt;(.*?)&lt;/script&gt;#s', wp_remote_retrieve_body($res), $m)) return $fallback;
+    $data = json_decode($m[1], true);
+    $jobs = [];
+    foreach ($data['props']['pageProps']['dehydratedState']['queries'] ?? [] as $q) {
+      if (($q['queryKey'][2] ?? '') !== 'job-posts') continue;
+      foreach ($q['state']['data']['items'] ?? [] as $j) {
+        $jobs[] = ['name' =&gt; $j['name'], 'url' =&gt; $j['url'],
+                   'where' =&gt; implode(', ', array_column($j['locations'] ?? $j['workLocations'] ?? [], 'name'))];
+      }
+    }
+    set_transient('benchmark_jobs', $jobs, HOUR_IN_SECONDS);
+  }
+  if (!$jobs) return $fallback;
+  $out = '&lt;ul class="open-roles"&gt;';
+  foreach ($jobs as $j) {
+    $out .= '&lt;li&gt;&lt;a href="' . esc_url($j['url']) . '"&gt;' . esc_html($j['name']) . '&lt;/a&gt; · ' . esc_html($j['where']) . '&lt;/li&gt;';
+  }
+  return $out . '&lt;/ul&gt;' . $fallback;
+});</code></pre>
+<p>I don't have PHP here, so I tested the same JSON path in Python against the live board page: it finds 5 of 5 roles with their locations (<code>pass 5, fail 0</code> against the list above). The site-wide check, today:</p>
+<pre><code>$ ./check-careers.sh
+open roles on board: 5
+site pages checked: 37
+pages linking to the board: 0
+pages naming Benchmark: 0
+FAIL: 5 open roles, 0 of 37 pages lead to them</code></pre>
+<pre><code>#!/usr/bin/env bash
+# check-careers.sh: is every open role on the ATS reachable from the public site?
+site="${1:-https://botbuilt.com}"; board="${2:-https://ats.rippling.com/benchmark-construction-technology/jobs}"
+roles=$(curl -sL "$board" | grep -o 'benchmark-construction-technology/jobs/[0-9a-f-]\{36\}' | sort -u | wc -l | tr -d ' ')
+urls=$(for s in $(curl -sL "$site/wp-sitemap.xml" | grep -o '&lt;loc&gt;[^&lt;]*' | sed 's/&lt;loc&gt;//'); do curl -sL "$s" | grep -o '&lt;loc&gt;[^&lt;]*' | sed 's/&lt;loc&gt;//'; done)
+pages=0; linking=0; naming=0
+for u in $urls; do
+  pages=$((pages+1)); body=$(curl -sL "$u")
+  echo "$body" | grep -q 'ats.rippling.com' &amp;&amp; linking=$((linking+1))
+  echo "$body" | grep -qi 'benchmark' &amp;&amp; naming=$((naming+1))
+done
+echo "open roles on board: $roles"; echo "site pages checked: $pages"
+echo "pages linking to the board: $linking"; echo "pages naming Benchmark: $naming"
+if [ "$linking" -gt 0 ]; then echo PASS; else echo "FAIL: $roles open roles, 0 of $pages pages lead to them"; exit 1; fi</code></pre>
+<p>One-line proof after deploy: <code>curl -s https://botbuilt.com/careers/ | grep -c 'ats.rippling.com'</code> should print a number above 0.</p>
+</div></section>
+
+<section id="demo" aria-labelledby="demo-h"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2 id="demo-h">From a wall with openings to framing and a cut list.</h2>
+<p>The posting describes systems that “translate plan information into physically valid 3D building structures” and optimization with “constraint programming, linear programming, and mixed-integer programming”. This is a small, honest version of that for one wall: type the openings, and it lays out studs at 16 inches on centre with king and jack studs, headers, sills and cripples, checks the result with a separate validator, and then picks stock boards to cut it from with the least waste. Nothing leaves the page.</p>
+<div class="demo">
+<div class="row">
+<label>Wall length (in) <input type="number" id="wl" value="168" min="24" step="0.5"></label>
+<label>Stud spacing (in, on centre) <input type="number" id="oc" value="16" min="12" max="24" step="1"></label>
+<label>Saw kerf (in) <input type="number" id="kerf" value="0.125" min="0" step="0.0625"></label>
+</div>
+<label for="ops" class="small">Openings, one per line: <code>window x=30 w=36 head=82.5 sill=36</code> or <code>door x=110 w=38 head=82.5</code> (x = left edge of the rough opening, inches from the wall's left end)</label>
+<textarea id="ops" spellcheck="false">window x=30 w=36 head=82.5 sill=36
+door x=110 w=38 head=82.5</textarea>
+<div class="row"><button class="btn" id="go" type="button">Frame the wall</button><button class="btn ghost" id="bad" type="button">Try a bad wall</button><button class="btn ghost" id="tests" type="button">Run the tests</button></div>
+<div id="out" aria-live="polite"></div>
+<div id="pic"></div>
+<div class="scroll"><table class="tbl" id="cut" aria-label="Cut list"></table></div>
+<div id="testout" aria-live="polite"></div>
+</div>
+<p><b>How it works.</b> Layout marks go every 16 inches from the left end, plus an end stud. Each opening gets a jack stud under each end of its header and a full-height king stud beside each jack; any layout mark that lands inside the opening becomes a cripple above the header and, for a window, below the sill, so the 16-inch rhythm holds for sheathing. A door cuts the bottom plate. The validator is written separately and only reads the output: it checks that openings fit inside the wall and don't touch, that every opening has two kings and two jacks, that no full stud stands inside an opening, and that no gap between supports is wider than the spacing. Then the cut list: studs and kings are 92⅝-inch precuts, and everything else (plates, jacks, sills, cripples, headers as doubled 2×10s) is packed into 8 to 16 foot stock. First-fit decreasing gives a quick answer; a branch-and-bound search then finds the cheapest packing by total length bought, counting a saw kerf per cut, and the table shows both. On the example wall, first-fit buys 86 feet of 2×4 and the exact search buys 80. It is a model for one straight wall with standard 2×4 framing, not a structural design tool: no point loads, header sizing or plate splice rules.</p>
+</div></section>
+
+<section class="alt" aria-labelledby="fit-h"><div class="wrap">
+<p class="kicker">Junior Software Engineer, Backend and Optimisation · remote</p>
+<h2 id="fit-h">Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai. I write Python backends and I like problems where the answer has to be both optimal and checkably valid.</p>
+<div class="cards">
+<div class="card"><h3>Constraint programming and optimization models</h3><p>I built the NMIMS exam-timetable generator on OR-Tools CP-SAT, reading messy spreadsheets in with an LLM-assisted reading plan, and checking every timetable with an independent validator. The framing demo above has the same shape.</p></div>
+<div class="card"><h3>APIs and backend services using Python and FastAPI</h3><p>At Taiuo Tech I build FastAPI services for US clients, with structured response validation and photo-quality gates before anything reaches a model. NyayaLens, my OCR pipeline, is FastAPI with PaddleOCR and OpenCV.</p></div>
+<div class="card"><h3>Turning plan-derived data into structured representations</h3><p>NyayaLens turns scanned pages into structured data, which is the same first step as reading a construction plan: messy input, a strict schema, and checks that catch what the reader got wrong.</p></div>
+<div class="card"><h3>Debug model behaviour and investigate failures</h3><p>LeafScope scored 99.41% on its own test set and 17.51% on outside images. I report both numbers, because the gap was the real result.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US/EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section aria-labelledby="cta-h"><div class="wrap"><div class="cta">
+<h2 id="cta-h">Want the careers fix shipped this week?</h2>
+<p>I can add the shortcode and menu link, add the check to a weekly job so the page can't fall behind the board, and fix the titles and descriptions on the 37 pages while I'm there.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/botbuilt">code for this page</a></p>
+</div></div></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 11 Dec 2026. Not affiliated with Benchmark Construction Technology (BotBuilt). Benchmark did not commission or review it.</div></footer>
+<script>
+(function(){
+var T=1.5, STUD=92.625, PLATE_TOP=1.5+STUD, HDR=9.25, STOCK=[96,120,144,168,192];
+function parseOps(text){
+ var ops=[],errs=[];
+ text.split('\n').forEach(function(line,i){
+  line=line.trim();if(!line)return;
+  var m=/^(window|door)\b(.*)$/i.exec(line);
+  if(!m){errs.push('Line '+(i+1)+': start with "window" or "door"');return;}
+  var o={type:m[1].toLowerCase()},kv=m[2].match(/(\w+)\s*=\s*([\d.]+)/g)||[];
+  kv.forEach(function(p){var q=p.split('=');o[q[0].trim()]=parseFloat(q[1]);});
+  if(!(o.x>=0)||!(o.w>0)){errs.push('Line '+(i+1)+': needs x= and w=');return;}
+  if(!(o.head>0))o.head=82.5;
+  if(o.type==='window'&&!(o.sill>0))o.sill=36;
+  ops.push(o);
+ });
+ return {ops:ops,errs:errs};
+}
+// layout: returns members [{kind,x,len,y}] and pieces to cut
+function frame(L,oc,ops){
+ var m=[],marks=[];
+ for(var p=0;p<L-T;p+=oc)marks.push(p);
+ marks.push(L-T);
+ ops=ops.slice().sort(function(a,b){return a.x-b.x});
+ function inOpen(x){for(var i=0;i<ops.length;i++){var o=ops[i];if(x+T>o.x-2*T&&x<o.x+o.w+2*T)return o;}return null;}
+ marks.forEach(function(x){
+  var o=inOpen(x);
+  if(!o){m.push({kind:'stud',x:x,y:T,len:STUD});return;}
+  if(x>=o.x&&x+T<=o.x+o.w){ // inside the rough opening: cripples
+   var top=o.head+HDR;if(PLATE_TOP-top>0.5)m.push({kind:'cripple',x:x,y:top,len:PLATE_TOP-top});
+   if(o.type==='window'&&o.sill-2*T>0.5)m.push({kind:'cripple',x:x,y:T,len:o.sill-2*T});
+  }
+ });
+ ops.forEach(function(o){
+  m.push({kind:'king',x:o.x-2*T,y:T,len:STUD});m.push({kind:'king',x:o.x+o.w+T,y:T,len:STUD});
+  m.push({kind:'jack',x:o.x-T,y:T,len:o.head-T});m.push({kind:'jack',x:o.x+o.w,y:T,len:o.head-T});
+  m.push({kind:'header',x:o.x-T,y:o.head,len:o.w+2*T,h:HDR});
+  if(o.type==='window')m.push({kind:'sill',x:o.x,y:o.sill-T,len:o.w,h:T});
+ });
+ // plates
+ var bottom=[[0,L]];
+ ops.filter(function(o){return o.type==='door'}).forEach(function(o){
+  var nb=[];bottom.forEach(function(s){if(o.x<=s[0]||o.x+o.w>=s[1]&&o.x>=s[1]){nb.push(s);return;}if(o.x>s[0])nb.push([s[0],o.x]);if(o.x+o.w<s[1])nb.push([o.x+o.w,s[1]]);});bottom=nb;
+ });
+ return {members:m,bottom:bottom,ops:ops,marks:marks};
+}
+function split(len){var out=[],n=Math.ceil(len/192);for(var i=0;i<n;i++)out.push(+(len/n).toFixed(3));return out;}
+function pieces(f,L){
+ var two=[],ten=[],pre=0;
+ f.bottom.forEach(function(s){split(s[1]-s[0]).forEach(function(x){two.push({len:x,what:'bottom plate'})})});
+ for(var k=0;k<2;k++)split(L).forEach(function(x){two.push({len:x,what:'top plate'})});
+ f.members.forEach(function(mm){
+  if(mm.kind==='stud'||mm.kind==='king')pre++;
+  else if(mm.kind==='header'){ten.push({len:mm.len,what:'header'});ten.push({len:mm.len,what:'header'});}
+  else two.push({len:+mm.len.toFixed(3),what:mm.kind});
+ });
+ return {two:two,ten:ten,precut:pre};
+}
+// independent validator: reads only the output
+function validate(L,oc,ops,f){
+ var errs=[];
+ ops.forEach(function(o,i){
+  if(o.x-2*T<0||o.x+o.w+2*T>L)errs.push('Opening '+(i+1)+' leaves no room for its king and jack studs inside the wall');
+  if(o.type==='window'&&o.sill>=o.head)errs.push('Opening '+(i+1)+': sill is above the head');
+  ops.forEach(function(p,j){if(j>i&&o.x<p.x+p.w+4*T&&p.x<o.x+o.w+4*T)errs.push('Openings '+(i+1)+' and '+(j+1)+' overlap or share framing');});
+ });
+ if(errs.length)return errs;
+ ops.forEach(function(o,i){
+  var k=f.members.filter(function(m){return m.kind==='king'&&(m.x===o.x-2*T||m.x===o.x+o.w+T)}).length;
+  var jk=f.members.filter(function(m){return m.kind==='jack'&&(m.x===o.x-T||m.x===o.x+o.w)}).length;
+  if(k!==2)errs.push('Opening '+(i+1)+' has '+k+' king studs, needs 2');
+  if(jk!==2)errs.push('Opening '+(i+1)+' has '+jk+' jack studs, needs 2');
+  f.members.forEach(function(m){if(m.kind==='stud'&&m.x+T>o.x&&m.x<o.x+o.w)errs.push('Full stud at '+m.x+' in. stands inside opening '+(i+1));});
+ });
+ var xs=f.members.filter(function(m){return m.kind!=='header'&&m.kind!=='sill'}).map(function(m){return m.x}).sort(function(a,b){return a-b});
+ xs=xs.filter(function(x,i){return i===0||x!==xs[i-1]});
+ for(var i=1;i<xs.length;i++)if(xs[i]-xs[i-1]>oc+1e-6)errs.push('Gap of '+(xs[i]-xs[i-1]).toFixed(2)+' in. between supports at '+xs[i-1]+' and '+xs[i]);
+ if(xs[0]!==0||xs[xs.length-1]!==L-T)errs.push('Missing an end stud');
+ return errs;
+}
+function stockFor(used){for(var i=0;i<STOCK.length;i++)if(used<=STOCK[i]+1e-9)return STOCK[i];return Infinity;}
+function binUse(b,kerf){return b.reduce(function(s,x){return s+x},0)+kerf*Math.max(0,b.length-1);}
+function cost(bins,kerf){return bins.reduce(function(s,b){return s+stockFor(binUse(b,kerf))},0);}
+function ffd(items,kerf){
+ var it=items.slice().sort(function(a,b){return b-a}),bins=[];
+ it.forEach(function(x){var placed=false;for(var i=0;i<bins.length;i++){if(binUse(bins[i].concat([x]),kerf)<=192+1e-9){bins[i].push(x);placed=true;break;}}if(!placed)bins.push([x]);});
+ return bins;
+}
+function exact(items,kerf,limit){
+ var it=items.slice().sort(function(a,b){return b-a});
+ var best=ffd(items,kerf),bestC=cost(best,kerf),nodes=0,complete=true;
+ var total=it.reduce(function(s,x){return s+x},0);
+ function rec(i,bins,rem){
+  if(++nodes>limit){complete=false;return;}
+  var c=cost(bins,kerf);
+  // bound: committed cost can only grow; open space can absorb at most the rest
+  var free=bins.reduce(function(s,b){return s+(stockFor(binUse(b,kerf))-binUse(b,kerf))},0);
+  if(c+Math.max(0,rem-free)>=bestC-1e-9)return;
+  if(i===it.length){best=bins.map(function(b){return b.slice()});bestC=c;return;}
+  var x=it[i],seen={};
+  for(var k=0;k<bins.length;k++){
+   var key=binUse(bins[k],kerf).toFixed(3);if(seen[key])continue;seen[key]=1;
+   if(binUse(bins[k].concat([x]),kerf)<=192+1e-9){bins[k].push(x);rec(i+1,bins,rem-x);bins[k].pop();}
+  }
+  bins.push([x]);rec(i+1,bins,rem-x);bins.pop();
+ }
+ rec(0,[],total);
+ return {bins:best,cost:bestC,complete:complete,nodes:nodes};
+}
+window.framing={parseOps:parseOps,frame:frame,validate:validate,ffd:ffd,exact:exact,cost:cost,pieces:pieces};
+
+var $=function(id){return document.getElementById(id)};
+function ftin(x){var f=Math.floor(x/12),i=+(x-12*f).toFixed(2);return f+'′ '+i+'″';}
+function draw(L,f,ok){
+ var W=760,H=300,s=Math.min((W-20)/L,(H-20)/(PLATE_TOP+T)),ox=10,oy=H-10,svg='';
+ function r(x,y,w,h,fill,title){svg+='<rect x="'+(ox+x*s).toFixed(1)+'" y="'+(oy-(y+h)*s).toFixed(1)+'" width="'+Math.max(1,w*s).toFixed(1)+'" height="'+Math.max(1,h*s).toFixed(1)+'" fill="'+fill+'" stroke="#fff" stroke-width=".5"><title>'+title+'</title></rect>';}
+ f.bottom.forEach(function(b){r(b[0],0,b[1]-b[0],T,'#6b7280','bottom plate '+ftin(b[1]-b[0]))});
+ r(0,PLATE_TOP,L,T,'#6b7280','top plate');r(0,PLATE_TOP+T,L,T,'#9ca3af','top plate (double)');
+ var col={stud:'#0045b5',king:'#002a6e',jack:'#4f86d9',cripple:'#8fb0e8',header:'#bf0a30',sill:'#e07a8f'};
+ f.members.forEach(function(m){
+  if(m.kind==='header'||m.kind==='sill')r(m.x,m.y,m.len,m.h,col[m.kind],m.kind+' '+ftin(m.len));
+  else r(m.x,m.y,T,m.len,col[m.kind],m.kind+' at '+m.x+' in., '+ftin(m.len));
+ });
+ f.ops.forEach(function(o){var y0=o.type==='window'?o.sill:T;svg+='<rect x="'+(ox+o.x*s).toFixed(1)+'" y="'+(oy-o.head*s).toFixed(1)+'" width="'+(o.w*s).toFixed(1)+'" height="'+((o.head-y0)*s).toFixed(1)+'" fill="none" stroke="'+(ok?'#17703a':'#bf0a30')+'" stroke-dasharray="4 3"/>';});
+ $('pic').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Wall elevation with '+f.members.length+' framing members">'+svg+'</svg><p class="small">Blue: studs (dark: kings, light: jacks and cripples). Red: headers and sills. Grey: plates. Hover a member for its size.</p>';
+}
+function run(){
+ var L=+$('wl').value,oc=+$('oc').value,kerf=+$('kerf').value||0,p=parseOps($('ops').value);
+ if(p.errs.length){$('out').innerHTML=p.errs.map(function(e){return '<div class="msg e">'+e+'</div>'}).join('');$('pic').innerHTML='';$('cut').innerHTML='';return;}
+ var f=frame(L,oc,p.ops),errs=validate(L,oc,p.ops,f);
+ draw(L,f,!errs.length);
+ if(errs.length){$('out').innerHTML='<div class="msg e"><b>Validator: '+errs.length+' problem'+(errs.length>1?'s':'')+'.</b></div>'+errs.map(function(e){return '<div class="msg e">'+e+'</div>'}).join('');$('cut').innerHTML='';return;}
+ var pc=pieces(f,L),h='<thead><tr><th>Stock</th><th>Pieces</th><th>Quick (first-fit)</th><th>Optimal (branch and bound)</th></tr></thead><tbody>';
+ [['2×4',pc.two],['2×10 (headers)',pc.ten]].forEach(function(g){
+  if(!g[1].length)return;
+  var items=g[1].map(function(x){return x.len}),q=ffd(items,kerf),qc=cost(q,kerf),e=exact(items,kerf,200000);
+  var desc=e.bins.map(function(b){return ftin(stockFor(b.reduce(function(s,x){return s+x},0)+kerf*(b.length-1)))+': '+b.map(function(x){return x.toFixed(2)}).join(' + ')}).join('<br>');
+  var need=items.reduce(function(s,x){return s+x},0);
+  h+='<tr><td>'+g[0]+'</td><td>'+items.length+' pieces, '+ftin(need)+' of cuts</td><td>'+q.length+' boards, '+ftin(qc)+' bought, waste '+((qc-need)/qc*100).toFixed(1)+'%</td><td>'+e.bins.length+' boards, '+ftin(e.cost)+' bought, waste '+((e.cost-need)/e.cost*100).toFixed(1)+'%'+(e.complete?'':' (search limit hit; best found)')+'<br><span class="small">'+desc+'</span></td></tr>';
+ });
+ h+='<tr><td>2×4 precut studs</td><td colspan="3">'+pc.precut+' × 92⅝″ (studs and kings)</td></tr></tbody>';
+ $('cut').innerHTML=h;
+ $('out').innerHTML='<div class="msg g"><b>Validator: 0 problems.</b> '+f.members.length+' members, '+p.ops.length+' opening'+(p.ops.length===1?'':'s')+', no gap over '+oc+' in.</div>';
+}
+function rng(seed){return function(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};}
+var TESTS=[
+ ['8 ft wall, no openings: 7 studs at 16 in. OC plus the end stud',function(){var f=frame(96,16,[]);return f.members.filter(function(m){return m.kind==='stud'}).length===7&&validate(96,16,[],f).length===0}],
+ ['window gets 2 kings, 2 jacks, a header and a sill',function(){var o=parseOps('window x=30 w=36').ops,f=frame(120,16,o),k=function(n){return f.members.filter(function(m){return m.kind===n}).length};return k('king')===2&&k('jack')===2&&k('header')===1&&k('sill')===1}],
+ ['the 3 layout marks inside a 36 in. window become 3 cripples above and 3 below',function(){var f=frame(120,16,parseOps('window x=30 w=36').ops);return f.members.filter(function(m){return m.kind==='cripple'}).length===6}],
+ ['no full stud stands inside any opening',function(){var o=parseOps('window x=30 w=36\ndoor x=110 w=38').ops,f=frame(168,16,o);return validate(168,16,o,f).length===0}],
+ ['a door cuts the bottom plate into two pieces',function(){return frame(168,16,parseOps('door x=60 w=36').ops).bottom.length===2}],
+ ['overlapping openings are rejected',function(){var o=parseOps('window x=30 w=36\nwindow x=60 w=30').ops;return validate(168,16,o,frame(168,16,o)).length>0}],
+ ['opening hanging off the wall end is rejected',function(){var o=parseOps('door x=150 w=36').ops;return validate(168,16,o,frame(168,16,o)).length>0}],
+ ['validator catches a removed king stud',function(){var o=parseOps('window x=30 w=36').ops,f=frame(120,16,o);f.members=f.members.filter(function(m,i){return !(m.kind==='king'&&m.x===27)});return validate(120,16,o,f).some(function(e){return /king/.test(e)})}],
+ ['validator catches a 24 in. gap',function(){var f=frame(96,16,[]);f.members=f.members.filter(function(m){return m.x!==32});return validate(96,16,[],f).some(function(e){return /Gap/.test(e)})}],
+ ['optimal packing never costs more than first-fit (50 random cases)',function(){var r=rng(7);for(var t=0;t<50;t++){var n=4+Math.floor(r()*7),it=[];for(var i=0;i<n;i++)it.push(Math.round((12+r()*150)*8)/8);if(exact(it,0.125,200000).cost>cost(ffd(it,0.125),0.125)+1e-9)return false;}return true}],
+ ['on the example wall, the optimal 2×4 order (80 ft) beats first-fit (86 ft)',function(){var o=parseOps('window x=30 w=36 head=82.5 sill=36\ndoor x=110 w=38 head=82.5').ops,it=pieces(frame(168,16,o),168).two.map(function(x){return x.len});return cost(ffd(it,0.125),0.125)===1032&&exact(it,0.125,200000).cost===960}],
+ ['every packing holds every piece exactly once',function(){var it=[90,90,45,45,30,22.5,12],e=exact(it,0.125,200000),all=[].concat.apply([],e.bins).sort(function(a,b){return a-b});return JSON.stringify(all)===JSON.stringify(it.slice().sort(function(a,b){return a-b}))}]
+];
+function runTests(){var pass=0,fail=0,lines=[];TESTS.forEach(function(t){var ok=false;try{ok=!!t[1]()}catch(e){ok=false}ok?pass++:fail++;lines.push((ok?'ok   ':'FAIL ')+t[0]);});$('testout').innerHTML='<pre>'+lines.join('\n')+'\npass '+pass+', fail '+fail+'</pre>';return {pass:pass,fail:fail};}
+window.framing.runTests=runTests;
+$('go').addEventListener('click',run);
+$('tests').addEventListener('click',runTests);
+$('bad').addEventListener('click',function(){$('ops').value='window x=30 w=36 head=82.5 sill=36\nwindow x=60 w=30 head=82.5 sill=40\ndoor x=150 w=36 head=82.5';run();});
+run();
+})();
+</script>
+</body>
+</html>
