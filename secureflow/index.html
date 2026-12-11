@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Questionnaire evidence QA | Kanishk Thakar</title>
+<style>
+:root{font:17px/1.6 system-ui,sans-serif;background:#f1f4f8;color:#132743}
+main{max-width:48rem;margin:auto;padding:2rem 1rem 3rem}
+h1{font-size:clamp(2.3rem,7vw,4rem);line-height:1.07}
+section{margin-block:1.2rem;padding:1rem 1.2rem;background:white;border-top:3px solid #335d98}
+label,output{display:block}
+select{font:inherit;max-width:100%;margin:.4rem 0}
+output{font-weight:700}
+a{color:#244b80}
+:focus-visible{outline:3px solid #244b80;outline-offset:3px}
+</style>
+</head>
+<body><main>
+<header>
+<p>Independent QA work sample · Kanishk Thakar</p>
+<h1>Keep conflicting sources in review.</h1>
+<p><a href="https://secureflow.tech/careers/junior-software-engineer">SecureFlow’s engineering posting</a> describes a vendor questionnaire product. This fictional example checks whether a draft answer remains traceable when two documents give different retention periods.</p>
+</header>
+<section>
+<h2>How long are support tickets retained?</h2>
+<label for="scenario">Evidence available for the question</label>
+<select id="scenario">
+<option value="approved">One approved policy</option>
+<option value="conflict">Two conflicting policies</option>
+<option value="missing">No policy retrieved</option>
+</select>
+<ul id="sources"></ul>
+<output id="decision" aria-live="polite"></output>
+</section>
+<section>
+<h2>Release checks</h2>
+<ol>
+<li>With one approved source, keep the retention period and its source together in the draft and exported answer.</li>
+<li>With two approved sources that disagree, keep both passages visible and leave the answer pending until an authorized reviewer resolves the conflict.</li>
+<li>With no source, leave the answer blank and return it to the review queue.</li>
+</ol>
+<p>All policy text is fictional. The example models expected behavior and does not evaluate the live product.</p>
+</section>
+</main>
+<script>
+const evidence = {
+  approved: ['Policy A, section 4: Support tickets are retained for 90 days.'],
+  conflict: [
+    'Policy A, section 4: Support tickets are retained for 90 days.',
+    'Policy B, section 2: Support tickets are retained for 180 days.'
+  ],
+  missing: []
+};
+const decisions = {
+  approved: 'Draft: 90 days. Source: Policy A, section 4.',
+  conflict: 'Needs review. Two approved sources disagree. Answer left blank.',
+  missing: 'Needs evidence. No source retrieved. Answer left blank.'
+};
+const select = document.querySelector('#scenario');
+const sources = document.querySelector('#sources');
+const decision = document.querySelector('#decision');
+function render() {
+  sources.replaceChildren(...evidence[select.value].map((source) => {
+    const item = document.createElement('li');
+    item.textContent = source;
+    return item;
+  }));
+  decision.textContent = decisions[select.value];
+}
+select.addEventListener('change', render);
+render();
+</script>
+</body>
+</html>
