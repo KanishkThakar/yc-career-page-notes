@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Object tracking annotation QA | Kanishk Thakar</title>
+<style>
+:root{font:17px/1.55 system-ui,sans-serif;background:#f4f0f8;color:#211431}
+main{max-width:48rem;margin:auto;padding:2rem 1rem}
+h1{font-size:clamp(2.3rem,8vw,4rem);line-height:1.05}
+section{background:#fff;padding:1rem 1.2rem;margin-block:1rem;border-left:.25rem solid #694193}
+button{font:inherit;background:#593487;color:white;border:0;border-radius:.3rem;padding:.5rem .75rem;margin:.15rem}
+:focus-visible{outline:3px solid #261146;outline-offset:3px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;border-bottom:1px solid #cdc0da;padding:.35rem}
+output{display:block;margin-top:.8rem;font-weight:700}
+a{color:#4e2775}
+</style>
+</head>
+<body><main>
+<header><p>Independent QA work sample · Kanishk Thakar</p>
+<h1>Track the object through the crossing.</h1>
+<p>The <a href="https://jobs.lever.co/mindy/c3e438e2-0717-40d5-a168-53ed28673eee">Mindy Support project</a> describes multi-object tracking. This fictional two-object clip demonstrates why a sequence-level check can catch mistakes missed by individual frame checks.</p></header>
+<section aria-labelledby="fixture">
+<h2 id="fixture">Review the same clip two ways</h2>
+<p>Circle and square cross. Circle is briefly hidden. Their labels should follow the objects when they reappear on opposite sides.</p>
+<button type="button" id="consistent">Consistent IDs</button>
+<button type="button" id="swapped">Swapped IDs</button>
+<table>
+<caption>Recorded track IDs</caption>
+<thead><tr><th scope="col">Frame</th><th scope="col">Circle</th><th scope="col">Square</th></tr></thead>
+<tbody>
+<tr><th scope="row">Before</th><td>Track 17</td><td>Track 42</td></tr>
+<tr><th scope="row">Crossing</th><td>Hidden</td><td>Track 42</td></tr>
+<tr><th scope="row">After</th><td id="circle"></td><td id="square"></td></tr>
+</tbody>
+</table>
+<output id="result" aria-live="polite"></output>
+</section>
+<section>
+<h2>Review procedure</h2>
+<ol>
+<li>Start one frame before occlusion and continue until both objects are distinguishable again.</li>
+<li>Compare each object’s ID before and after the crossing. Count an ID switch even if every visible object has exactly one label.</li>
+<li>Record the first wrong frame and both affected track IDs. Use the project’s occlusion rules to decide whether a hidden object needs an explicit label or a gap.</li>
+</ol>
+<p>The clip and labels are synthetic. The reported result applies to this fixture.</p>
+</section>
+</main>
+<script>
+const circle = document.querySelector('#circle');
+const square = document.querySelector('#square');
+const result = document.querySelector('#result');
+function render(circleId, squareId) {
+  circle.textContent = `Track ${circleId}`;
+  square.textContent = `Track ${squareId}`;
+  const switches = Number(circleId !== 17) + Number(squareId !== 42);
+  result.textContent = `Visible-object count is correct in every frame. ID switches: ${switches}.`;
+}
+document.querySelector('#consistent').addEventListener('click', () => render(17, 42));
+document.querySelector('#swapped').addEventListener('click', () => render(42, 17));
+render(17, 42);
+</script>
+</body>
+</html>
