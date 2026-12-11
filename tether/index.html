@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Keet Desktop template: the ping example no longer fits the worker | Kanishk Thakar</title>
+<meta name="description" content="Independent work sample by Kanishk Thakar for the Tether Frontend Desktop Engineer (Keet Desktop) role: the hello-pear-electron guide's worker diff targets a handler that hello-pear-worker v1.2.0 replaced, with a fix, a CI check and an IPC simulator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap">
+<style>
+:root{--bg:#00020a;--bg2:#0b0e17;--card:#11141e;--card2:#171b27;--line:#ffffff1a;--line2:#ffffff2e;--text:#ced3dc;--muted:#a0a8b8;--white:#fff;--blue:#26d2e8;--green:#53ea98;--violet:#9887ff;--orange:#f2b414;--fucsia:#f47afa;--err:#f85059;--r:12px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:500 16px/1.6 Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:62rem;margin:auto;padding-inline:clamp(16px,4vw,24px)}
+.notice{background:#000;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.notice .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;padding-block:.5rem;font:400 12px/1.4 "Source Code Pro",ui-monospace,monospace;color:var(--muted)}
+.notice b{color:var(--white);font-weight:500}
+header.hero{background:radial-gradient(80% 120% at 20% 0%,#26d2e81f 0%,transparent 60%),var(--bg);border-bottom:1px solid var(--line)}
+header.hero .wrap{padding-block:2.6rem 2.2rem}
+.byline{font:400 13px/1.4 "Source Code Pro",ui-monospace,monospace;color:var(--muted);margin:0}
+h1,h2,h3{color:var(--white);letter-spacing:-.02em}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.1;font-weight:800;margin:.9rem 0 1.1rem;max-width:26ch}
+h1 em{font-style:normal;color:var(--blue)}
+h2{font-size:clamp(22px,3.2vw,30px);font-weight:800;margin:2.8rem 0 .6rem;line-height:1.2}
+h3{font-size:17px;font-weight:700;margin:1.5rem 0 .35rem}
+p{max-width:72ch}strong{color:var(--white);font-weight:600}
+.lede{font-size:18px}
+.muted{color:var(--muted);font-size:14px}
+a{color:var(--blue);text-underline-offset:3px;overflow-wrap:anywhere}
+main{padding-block:.5rem 3rem}
+code,kbd,pre{font-family:"Source Code Pro",ui-monospace,Menlo,monospace}
+:not(pre)>code{background:#ffffff12;border:1px solid var(--line);border-radius:6px;padding:.05em .35em;font-size:.88em;color:var(--white);overflow-wrap:anywhere}
+pre{background:#05070d;border:1px solid var(--line);border-radius:var(--r);padding:1rem;overflow:auto;font-size:13px;line-height:1.55;color:#e6e9ef;max-width:100%}
+.add{color:var(--green)}.del{color:var(--err)}.ctx{color:#8b93a3}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.7rem;margin:1.6rem 0 0}
+.stat .n{font:800 30px/1 Inter,sans-serif;color:var(--white);font-variant-numeric:tabular-nums}
+.stat .l{font-size:14px;color:var(--muted);margin-top:.45rem}
+.stat.hi{background:var(--blue);border-color:var(--blue)}.stat.hi .n{color:var(--bg)}.stat.hi .l{color:#0b2a30}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.7rem;margin:1rem 0}
+.cmp h4{margin:0 0 .4rem;font:500 12px/1.3 "Source Code Pro",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--blue)}
+.cmp .bad h4{color:var(--err)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--white);font-weight:600}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+.pill{display:inline-block;border-radius:50px;padding:.1rem .6rem;font:500 12px/1.6 "Source Code Pro",monospace;border:1px solid var(--line2)}
+.ok{color:var(--green);border-color:#53ea9855}.no{color:var(--err);border-color:#f8505955}.warn{color:var(--orange);border-color:#f2b41455}
+button,.btn{font:600 15px/1 Inter,sans-serif;letter-spacing:.3px;border-radius:50px;padding:12px 22px;border:1px solid transparent;cursor:pointer;background:var(--blue);color:var(--bg);min-height:44px}
+button.sec{background:transparent;color:var(--white);border-color:var(--line2)}
+button:hover{background:color-mix(in srgb,var(--blue) 85%,black)}button.sec:hover{background:#ffffff1a}
+button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+select,textarea{font:400 14px/1.5 "Source Code Pro",monospace;background:#05070d;color:var(--white);border:1px solid var(--line2);border-radius:10px;padding:.55rem .7rem;width:100%;max-width:100%}
+label{display:block;font-weight:600;color:var(--white);font-size:14px;margin:.8rem 0 .35rem}
+.sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.7rem;margin-top:1rem}
+.pane{background:var(--card2);border:1px solid var(--line);border-radius:var(--r);padding:.9rem;min-width:0}
+.pane h4{margin:0 0 .5rem;font:500 12px/1.3 "Source Code Pro",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.win{background:linear-gradient(135deg,#21c437 0%,#0e4f15 100%);border-radius:10px;padding:1rem;text-align:center;color:#fff;min-height:9rem}
+.win .v{font-size:28px;font-weight:800;margin:.2rem 0 .6rem}
+.win button{background:#fff;color:#0e4f15}
+.win p{margin:.6rem auto 0;font:500 13px/1.4 "Source Code Pro",monospace;min-height:1.4em}
+.log{font:400 12.5px/1.55 "Source Code Pro",monospace;background:#05070d;border:1px solid var(--line);border-radius:10px;padding:.6rem;height:12.5rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.log .r{color:var(--blue)}.log .w{color:var(--violet)}.log .m{color:#8b93a3}.log .e{color:var(--err)}.log .g{color:var(--green)}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.7rem}
+.verdict{margin-top:.8rem;padding:.7rem .9rem;border-radius:10px;border:1px solid var(--line2);font-size:14px}
+.verdict.bad{border-color:#f8505966;background:#f850590f}.verdict.good{border-color:#53ea9866;background:#53ea980f}
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:.2rem 1rem;margin:.7rem 0}
+summary{cursor:pointer;font-weight:700;color:var(--white);padding:.7rem 0;min-height:44px}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:.6rem}
+ul.tight{padding-left:1.1rem}ul.tight li{margin:.25rem 0}
+footer{border-top:1px solid var(--line);padding-block:1.6rem 2.4rem;color:var(--muted);font-size:14px}
+@media (max-width:480px){h1{font-size:28px}.stat .n{font-size:26px}button,.btn{padding:12px 16px}}
+</style>
+</head>
+<body>
+<div class="notice"><div class="wrap"><span><b>Independent engineering work sample</b> · not affiliated with Tether, Holepunch or Keet</span><span>checked 11 Dec 2026</span></div></div>
+
+<header class="hero"><div class="wrap">
+<p class="byline">Kanishk Thakar · 11 December 2026 · for the Frontend Desktop Engineer role (Keet Desktop, remote India)</p>
+<h1>The Electron template guide's ping example <em>no longer fits</em> the worker it tells you to edit</h1>
+<p class="lede">The guide <a href="https://docs.pears.com/p2p/getting-started/from-a-template/start-from-hello-pear-electron/">Start a desktop app from the hello-pear-electron template</a> calls the template "the same shape Keet and PearPass ship" and ends with a renderer-to-worker ping example. Two of its three diffs still match the template. The third, for <code>workers/main.js</code>, edits an <code>if (message === 'pear:applyUpdate') … else console.log(message)</code> handler that <code>hello-pear-worker</code> v1.2.0 replaced on 18 September 2026. Under the current handler, a ping comes back as <code>unknown-message {"type":"ping"}</code>, the renderer treats it as an updater event, and the pong line stays empty with no error shown.</p>
+<div class="stats">
+<div class="card stat hi"><div class="n">1 of 3</div><div class="l">diff blocks on the page no longer match the file they edit</div></div>
+<div class="card stat"><div class="n">2 of 8</div><div class="l">old-side lines of the worker diff no longer exist in <code>workers/main.js</code></div></div>
+<div class="card stat"><div class="n">2 pages</div><div class="l">in the same docs disagree: "Reshape into a production app" already documents <code>unknown-message</code></div></div>
+<div class="card stat"><div class="n">61 days</div><div class="l">between the worker change (18 Sep) and the guide's sitemap <code>lastmod</code> (18 Nov)</div></div>
+</div>
+</div></header>
+
+<main class="wrap">
+
+<h2>What I checked, and how</h2>
+<p>I followed the guide the way a new Keet Desktop or Pear developer would, against the template as it is on <code>main</code> today. For each <code>```diff</code> block I took the old side (context lines plus <code>-</code> lines), dropped blank lines, and checked whether it appears as one contiguous block in the current file. I checked it a second way by reading the file. I ran nothing against Tether or Holepunch infrastructure, and only read public files.</p>
+<div class="tbl"><table>
+<thead><tr><th>Guide step</th><th>File in <code>holepunchto/hello-pear-electron</code></th><th>Old side found?</th></tr></thead>
+<tbody>
+<tr><td>1. Add a button</td><td><a href="https://github.com/holepunchto/hello-pear-electron/blob/main/renderer/index.html">renderer/index.html</a></td><td><span class="pill ok">4 of 4 lines, contiguous</span></td></tr>
+<tr><td>2. Send and receive in the renderer</td><td><a href="https://github.com/holepunchto/hello-pear-electron/blob/main/renderer/app.js">renderer/app.js</a></td><td><span class="pill ok">9 of 9 lines, contiguous</span></td></tr>
+<tr><td>3. Handle it in the worker</td><td><a href="https://github.com/holepunchto/hello-pear-electron/blob/main/workers/main.js">workers/main.js</a> (header: <code>hello-pear-worker v1.2.0</code>)</td><td><span class="pill no">6 of 8 lines, not contiguous</span></td></tr>
+</tbody></table></div>
+<p class="muted">I also checked the nine <code>preload.js</code> line anchors in the guide's bridge table (for example <code>#L25-L29</code> for <code>onWorkerIPC</code>). All nine still point at the right methods. The problem is only in the worker step.</p>
+
+<div class="cmp">
+<div class="card bad"><h4>What the guide's step 3 edits</h4>
+<pre><span class="ctx"> pipe.on('data', async (data) =&gt; {
+   const message = data.toString()</span>
+<span class="ctx">   if (message === 'pear:applyUpdate') {</span>   <span class="del">← not in file</span>
+<span class="ctx">     await pear.ready()
+     await pear.updater.applyUpdate()
+     pipe.write('pear:updateApplied')</span>
+<span class="del">-  } else console.log(message)</span>        <span class="del">← not in file</span></pre></div>
+<div class="card"><h4>What workers/main.js contains now (lines 57–71)</h4>
+<pre>pipe.on('data', async (data) =&gt; {
+  const message = data.toString()
+  if (message !== 'pear:applyUpdate') {
+    pipe.write('unknown-message ' + message)
+    return
+  }
+  try {
+    await pear.ready()
+    await pear.updater.applyUpdate()
+    pipe.write('pear:updateApplied')
+  } catch (err) {
+    pipe.write('pear:updateFailed ' + err.message)
+  }
+})</pre></div>
+</div>
+
+<h3>Why it changed, and why the docs disagree with each other</h3>
+<p><code>hello-pear-worker</code> commit <a href="https://github.com/holepunchto/hello-pear-worker/commit/c0d3ed6">c0d3ed6</a>, "Catch update errors (#9)", added the <code>unknown-message</code> echo and the <code>pear:updateFailed</code> reply. It was released as 1.2.0 the same day (18 Sep 2026), and the Electron template inlines that version. The docs page <a href="https://docs.pears.com/p2p/getting-started/build-a-peer-to-peer-chat/reshape-into-a-production-app/">Reshape into a production app</a> already describes the new behaviour ("any message other than <code>pear:applyUpdate</code> is echoed back as <code>unknown-message</code>"). The Electron template guide was not updated, though its sitemap <code>lastmod</code> is 2026-11-18.</p>
+
+<h3>What a developer sees</h3>
+<ol class="tight">
+<li>Steps 1 and 2 apply cleanly, so the button appears and the renderer sends <code>{"type":"ping"}</code>.</li>
+<li>Step 3 cannot be applied as written, because its context lines are not in the file. If the shipped handler is left alone, or the new <code>try { JSON.parse … }</code> block is pasted after the early <code>return</code>, the ping never reaches it.</li>
+<li>The worker writes <code>unknown-message {"type":"ping"}</code>. In the renderer, <code>JSON.parse</code> throws and the catch passes the string to <code>onWorkerUpdaterEvent</code>, which ignores it. The <code>#pong</code> line stays empty and nothing reports an error. The only clue is a <code>worker ipc</code> line in the DevTools console.</li>
+</ol>
+<p>You can step through all of this in the simulator below.</p>
+
+<h2>The fix</h2>
+<h3>1. Docs: rewrite step 3 against the v1.2.0 handler</h3>
+<p>Handle the JSON message inside the existing non-update branch, before the echo, so the update path (including <code>pear:updateFailed</code>) stays unchanged:</p>
+<pre><span class="ctx"> pipe.on('data', async (data) =&gt; {
+   const message = data.toString()
+   if (message !== 'pear:applyUpdate') {</span>
+<span class="add">+    let msg = null
++    try { msg = JSON.parse(message) } catch {}
++    if (msg?.type === 'ping') {
++      pipe.write(JSON.stringify({ type: 'pong', time: new Date().toISOString() }))
++      return
++    }</span>
+<span class="ctx">     pipe.write('unknown-message ' + message)
+     return
+   }</span></pre>
+<p>The renderer diff in step 2 can stay as it is. One small addition helps: log <code>unknown-message</code> replies as warnings, so the next mismatch is visible instead of silent:</p>
+<pre><span class="ctx">   } catch {</span>
+<span class="add">+    if (message.startsWith('unknown-message ')) console.warn('worker did not handle:', message.slice(16))</span>
+<span class="ctx">     onWorkerUpdaterEvent(message) // 'updating' / 'updated'</span></pre>
+
+<h3>2. CI: check doc diffs against the template they target</h3>
+<p>The QVAC docs already pin package versions per docs line. The same idea fits here: a small test that reads each guide's <code>diff</code> blocks, maps each one to the file it names, and fails when the old side no longer matches the template at <code>main</code> (or at a pinned tag). This is the same check that produced the table above:</p>
+<pre>// scripts/check-doc-diffs.mjs  (node --test, zero deps)
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+
+const norm = (s) =&gt; s.split('\n').map((l) =&gt; l.trim()).filter(Boolean)
+export function oldSide (diff) {
+  return norm(diff.split('\n').filter((l) =&gt; !l.startsWith('+'))
+    .map((l) =&gt; (l[0] === ' ' || l[0] === '-') ? l.slice(1) : l).join('\n'))
+}
+export function contains (fileText, lines) {
+  const f = norm(fileText)
+  for (let i = 0; i + lines.length &lt;= f.length; i++) {
+    if (lines.every((l, j) =&gt; f[i + j] === l)) return true
+  }
+  return false
+}
+
+const GUIDE = 'docs/p2p/getting-started/from-a-template/start-from-hello-pear-electron.md'
+const RAW = 'https://raw.githubusercontent.com/holepunchto/hello-pear-electron/main/'
+const TARGETS = ['renderer/index.html', 'renderer/app.js', 'workers/main.js'] // in page order
+
+test('every diff in the Electron template guide still applies', async () =&gt; {
+  const md = await (await import('node:fs/promises')).readFile(GUIDE, 'utf8')
+  const diffs = [...md.matchAll(/```diff\n([\s\S]*?)```/g)].map((m) =&gt; m[1])
+  assert.equal(diffs.length, TARGETS.length)
+  for (const [i, file] of TARGETS.entries()) {
+    const src = await (await fetch(RAW + file)).text()
+    const want = oldSide(diffs[i])
+    const missing = want.filter((l) =&gt; !norm(src).includes(l))
+    assert.ok(contains(src, want), `${file}: ${missing.length} line(s) not in template: ${missing.join(' | ')}`)
+  }
+})</pre>
+<p class="muted">Run today, this fails on <code>workers/main.js</code> and names exactly the two missing lines. With the rewritten step 3 it passes.</p>
+
+<h2>Working demo: renderer ↔ main ↔ Bare worker, simulated</h2>
+<p>This models the template's three processes in the browser: the renderer calls <code>window.bridge</code>, the main process forwards bytes on <code>pear:worker:ipc:/workers/main.js</code>, and the worker answers over a FramedStream-style pipe. Messages are encoded with <code>TextEncoder</code> and decoded with <code>TextDecoder</code>, like the real bridge. The renderer always has the guide's step 1 and step 2 applied. Choose which worker handler runs, then press <strong>Ping worker</strong>.</p>
+<div class="card">
+<label for="wsel">Worker <code>pipe.on('data')</code> handler</label>
+<select id="wsel">
+<option value="docs">What the guide assumes (pre-1.2.0, with step 3 applied)</option>
+<option value="shipped" selected>Template today: hello-pear-worker v1.2.0, step 3 not applicable</option>
+<option value="appended">v1.2.0 with the step 3 block pasted after the early return</option>
+<option value="fixed">v1.2.0 with the rewritten step 3 (proposed fix)</option>
+</select>
+<label for="usel">If an update is requested, <code>pear.updater.applyUpdate()</code>…</label>
+<select id="usel"><option value="ok">resolves</option><option value="fail">throws "no update staged"</option></select>
+<div class="sim">
+<div class="pane"><h4>Renderer · renderer/index.html</h4>
+<div class="win" aria-live="polite"><div class="v" id="ver">v1.0.0</div>
+<button id="ping">Ping worker</button>
+<p id="pong"></p></div>
+<div class="row"><button class="sec" id="upd">Send pear:applyUpdate</button><button class="sec" id="reset">Reset</button></div>
+</div>
+<div class="pane"><h4>Message log (renderer console + worker pipe)</h4>
+<div class="log" id="log" role="log" aria-live="polite"></div>
+</div>
+</div>
+<div class="verdict" id="verdict" aria-live="polite">Press Ping worker.</div>
+<details><summary>Show the handler that is running</summary><pre id="code"></pre></details>
+</div>
+
+<h3>Second tool: does a doc diff still apply?</h3>
+<p>Paste any guide <code>diff</code> block and the current file. The checker reports which old-side lines are missing and whether the rest is contiguous. The fields start with the guide's step 3 and the current <code>workers/main.js</code>. <strong>Load live</strong> fetches the file from <code>raw.githubusercontent.com</code> (CORS is open there), so you can re-run this after the template changes.</p>
+<div class="card">
+<label for="dif">Diff block from the guide</label>
+<textarea id="dif" rows="11" spellcheck="false"></textarea>
+<label for="src">Current file</label>
+<textarea id="src" rows="11" spellcheck="false"></textarea>
+<div class="row"><button id="chk">Check diff</button><button class="sec" id="live">Load live workers/main.js</button><span class="muted" id="livest"></span></div>
+<div class="verdict" id="dres" aria-live="polite"></div>
+</div>
+
+<h2>Full audit</h2>
+<p>Passive checks only: GET and HEAD requests at no more than 4 at a time, plus the public GitHub API. No fuzzing, no injection, no authentication, and no paths guessed beyond robots.txt, sitemap.xml and security.txt. Raw CSVs are kept privately.</p>
+
+<details><summary>Routing and SEO: 1,292 sitemap URLs across keet.io, docs.pears.com and pears.com</summary>
+<div class="tbl"><table>
+<thead><tr><th>Check</th><th>keet.io (10)</th><th>docs.pears.com (249)</th><th>pears.com (1,033)</th></tr></thead>
+<tbody>
+<tr><td>Final status 200</td><td>10 / 10</td><td>249 / 249 (9 timed out on the first pass, all 200 on retry)</td><td>1,033 / 1,033</td></tr>
+<tr><td>Sitemap URL redirects</td><td><span class="pill warn">9 / 10</span> 301 to a trailing-slash URL</td><td>0</td><td>0</td></tr>
+<tr><td>rel=canonical present</td><td><span class="pill warn">0 / 10</span></td><td>240 / 240, all self-referencing</td><td>1,033 / 1,033 (<code>/changelog</code> canonicalises to <code>?month=2026-12</code>)</td></tr>
+<tr><td>og:url equals the page</td><td><span class="pill warn">1 / 10</span> (9 point to the homepage)</td><td>240 / 240</td><td>1,032 / 1,033</td></tr>
+<tr><td>Duplicate titles</td><td>4 pages in 2 pairs (OSS and standard privacy/terms)</td><td>0</td><td><span class="pill warn">755</span> changelog pages share a title. For example, 50 pages are titled "v0.1.0 | Pear" because the package name is left out.</td></tr>
+<tr><td>Duplicate meta descriptions</td><td>10 / 10 share one description</td><td>0</td><td>831</td></tr>
+<tr><td>Exactly one h1</td><td>9 / 10</td><td>235 / 240 (5 pages have two)</td><td>1,032 / 1,033</td></tr>
+<tr><td>og:image</td><td>10 / 10</td><td>240 / 240</td><td>25 / 1,033</td></tr>
+<tr><td>JSON-LD</td><td>none</td><td>240 pages, all parse</td><td>23 pages, all parse</td></tr>
+<tr><td>robots meta</td><td>index, follow</td><td>index, follow</td><td>not set</td></tr>
+<tr><td>Made-up path</td><td>301 to trailing slash, then 404</td><td>404</td><td>–</td></tr>
+</tbody></table></div>
+<p class="muted">On docs.pears.com, 9 of 249 URLs timed out on the first pass. All 9 returned 200 on a retry, so the per-page checks cover the 240 parsed on the first pass. robots.txt: keet.io allows all and lists the sitemap. docs.pears.com declares Content-Signals (search, ai-input and ai-train all set to yes) and lists the sitemap. The docs also serve <code>/llms.txt</code> and a 4.3 MB <code>/llms-full.txt</code>, which is where I found that the two pages disagree.</p>
+</details>
+
+<details><summary>Links: keet.io download journey and the template guide</summary>
+<ul class="tight">
+<li>Download page: HEAD requests to all 5 direct installers on <code>static.keet.io</code> (<code>Keet.dmg</code>, <code>Keet-Intel.dmg</code>, <code>Keet.msix</code>, <code>Keet-x64.tar.gz</code>, <code>Keet-arm64.tar.gz</code>) returned 200 with <code>application/octet-stream</code>. All five are 199–336 MB and were last modified on 3 Dec 2026. I downloaded none of them.</li>
+<li>Version parity across channels: Snap stable 4.27.1 (amd64 and arm64, released 3 Dec) and Flathub 4.27.1 match. Snap <em>beta</em> is still 4.14.0 (29 Apr 2026), so anyone tracking beta is 13 minor versions behind stable.</li>
+<li>Store links (App Store, Google Play, Flathub, Snapcraft, GitHub mobile releases), <code>support.keet.io</code>, <code>holepunch.to</code> and <code>pears.com</code> all resolve.</li>
+<li>Template guide: all 9 <code>preload.js#Lx-Ly</code> anchors point at the right methods. All GitHub file links in the "Map the template" table resolve (<code>renderer/</code>, <code>workers/main.js</code>, <code>electron/main.js</code>, <code>electron/preload.js</code>, <code>package.json</code>, <code>forge.config.js</code>, <code>build/</code>, <code>flatpak/</code>, <code>pear.json</code>). <code>npm start</code> really is <code>electron-forge start -- --no-updates</code>, as the guide says.</li>
+<li>Template guide: the step 3 diff is stale, as described above.</li>
+</ul>
+</details>
+
+<details><summary>Accessibility basics</summary>
+<ul class="tight">
+<li><code>lang="en"</code> is set on all 1,292 audited pages. Images missing an <code>alt</code> attribute: 0 of 51 on keet.io, 0 of 675 on the docs and 0 of 3,300 on pears.com.</li>
+<li>keet.io home heading order is h1 → h2 … → h3 with no skipped levels. The download page is h1 → h2 → h3 with no skips. There are no form inputs on either page.</li>
+<li>Contrast spot checks against the <code>#00020a</code> background: body text <code>#ced3dc</code> is about 14:1 and the button blue <code>#26d2e8</code> about 11:1. Both pass WCAG AA.</li>
+<li>Template renderer (<code>renderer/index.html</code>): <code>&lt;html&gt;</code> has no <code>lang</code> attribute. White 48 px text is about 2.3:1 on <code>#21c437</code>, the light end of the gradient. That is below the 3:1 AA minimum for large text, and it passes only toward the darker <code>#0e4f15</code> end. Apps built from the template inherit both issues.</li>
+</ul>
+</details>
+
+<details><summary>Performance basics</summary>
+<ul class="tight">
+<li>keet.io home: 58.9 KB of HTML, 11 external scripts (10 async or defer), 1 stylesheet, 15 images.</li>
+<li>docs.pears.com <code>/llms-full.txt</code> is 4.3 MB. That is fine for agents that stream it, but heavy for anyone who opens it in a browser tab.</li>
+</ul>
+</details>
+
+<details><summary>Passive security hygiene</summary>
+<ul class="tight">
+<li>HTTP → HTTPS: keet.io and docs.pears.com both 301 to https.</li>
+<li>keet.io, docs.pears.com and pears.com send none of these response headers on their HTML: <code>Strict-Transport-Security</code>, <code>Content-Security-Policy</code>, <code>X-Frame-Options</code>, <code>Referrer-Policy</code> or <code>Permissions-Policy</code>. The sites are static marketing and docs pages behind Cloudflare. HSTS and <code>frame-ancestors</code> are cheap to add at the edge.</li>
+<li><code>/.well-known/security.txt</code> returns 404 on keet.io, docs.pears.com, pears.com and holepunch.to.</li>
+<li>No source maps are referenced from the audited HTML.</li>
+</ul>
+</details>
+
+<details><summary>Functional test: the template guide, end to end</summary>
+<p>I checked all three diffs, the nine bridge anchors, the <code>npm start</code> script, the <code>upgrade</code> placeholder in <code>package.json</code> (<code>pear://&lt;YOUR_KEY_HERE&gt;</code>, matching step 3 of "Clone and run") and the worker's <code>updaterConfig</code> snippet. The snippet matches <code>workers/main.js</code> lines 17–29 exactly. Only the step 3 worker diff fails. I did not run <code>pear touch</code> or Electron, because that would create a live <code>pear://</code> key. The simulator above reproduces the message flow from the source instead.</p>
+</details>
+
+<h2>Why I fit this role</h2>
+<p>Most of my recent work is the boundary this bug sits on: a UI talking to a long-running worker over a byte stream. In my on-device speech-to-speech project the browser streams 24 kHz PCM over WebSockets to a local ASR → LLM → TTS loop, with interruption and session memory, so I've debugged exactly this kind of "message arrives, nothing happens" silence. At Taiuo Tech I build FastAPI + Next.js + Expo workflows for US clients, with structured response validation between the frontend and the model service. I write TypeScript and React day to day, and checks like the one above (validate the contract, fail loudly) are how I work. I'm in Mumbai, can start immediately and can overlap with European or US hours.</p>
+<p class="muted">Kanishk Thakar · <a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a></p>
+
+</main>
+<footer><div class="wrap">Independent work sample prepared by Kanishk Thakar. Tether, Holepunch and Keet did not commission or review it. Code excerpts are quoted from public repositories for evidence. Sources were checked on 11 Dec 2026: <a href="https://docs.pears.com/p2p/getting-started/from-a-template/start-from-hello-pear-electron/">guide</a>, <a href="https://github.com/holepunchto/hello-pear-electron">hello-pear-electron</a>, <a href="https://github.com/holepunchto/hello-pear-worker">hello-pear-worker</a>.</div></footer>
+
+<script>
+(function(){
+var enc=new TextEncoder(),dec=new TextDecoder('utf-8');
+var logEl=document.getElementById('log'),pong=document.getElementById('pong'),ver=document.getElementById('ver'),verdict=document.getElementById('verdict');
+var wsel=document.getElementById('wsel'),usel=document.getElementById('usel'),codeEl=document.getElementById('code');
+var CODE={
+docs:"pipe.on('data', async (data) => {\n  const message = data.toString()\n  if (message === 'pear:applyUpdate') {\n    await pear.ready()\n    await pear.updater.applyUpdate()\n    pipe.write('pear:updateApplied')\n    return\n  }\n  try {\n    const msg = JSON.parse(message)\n    if (msg.type === 'ping') {\n      pipe.write(JSON.stringify({ type: 'pong', time: new Date().toISOString() }))\n    }\n  } catch {\n    console.log(message)\n  }\n})",
+shipped:"pipe.on('data', async (data) => {\n  const message = data.toString()\n  if (message !== 'pear:applyUpdate') {\n    pipe.write('unknown-message ' + message)\n    return\n  }\n  try {\n    await pear.ready()\n    await pear.updater.applyUpdate()\n    pipe.write('pear:updateApplied')\n  } catch (err) {\n    pipe.write('pear:updateFailed ' + err.message)\n  }\n})",
+appended:"pipe.on('data', async (data) => {\n  const message = data.toString()\n  if (message !== 'pear:applyUpdate') {\n    pipe.write('unknown-message ' + message)\n    return                       // <- ping exits here\n  }\n  try {\n    await pear.ready()\n    await pear.updater.applyUpdate()\n    pipe.write('pear:updateApplied')\n  } catch (err) {\n    pipe.write('pear:updateFailed ' + err.message)\n  }\n  try {                          // step 3 block, unreachable for ping\n    const msg = JSON.parse(message)\n    if (msg.type === 'ping') pipe.write(JSON.stringify({ type: 'pong', time: new Date().toISOString() }))\n  } catch { console.log(message) }\n})",
+fixed:"pipe.on('data', async (data) => {\n  const message = data.toString()\n  if (message !== 'pear:applyUpdate') {\n    let msg = null\n    try { msg = JSON.parse(message) } catch {}\n    if (msg?.type === 'ping') {\n      pipe.write(JSON.stringify({ type: 'pong', time: new Date().toISOString() }))\n      return\n    }\n    pipe.write('unknown-message ' + message)\n    return\n  }\n  try {\n    await pear.ready()\n    await pear.updater.applyUpdate()\n    pipe.write('pear:updateApplied')\n  } catch (err) {\n    pipe.write('pear:updateFailed ' + err.message)\n  }\n})"};
+function line(cls,txt){var d=document.createElement('div');d.className=cls;d.textContent=txt;logEl.appendChild(d);logEl.scrollTop=logEl.scrollHeight}
+// worker side: returns array of byte replies
+function worker(bytes){
+  var message=dec.decode(bytes),mode=wsel.value,out=[],fail=usel.value==='fail';
+  function w(s){out.push(enc.encode(s))}
+  function pingReply(){w(JSON.stringify({type:'pong',time:new Date().toISOString()}))}
+  function apply(){ if(fail) w('pear:updateFailed no update staged'); else w('pear:updateApplied') }
+  if(mode==='docs'){
+    if(message==='pear:applyUpdate'){ if(fail){line('e','  worker: unhandled rejection: no update staged (no reply sent)');return out} w('pear:updateApplied');return out }
+    try{var m=JSON.parse(message);if(m.type==='ping')pingReply()}catch(e){line('m','  worker console.log: '+message)}
+    return out;
+  }
+  if(mode==='shipped'||mode==='appended'){
+    if(message!=='pear:applyUpdate'){w('unknown-message '+message);return out}
+    apply();return out;
+  }
+  if(message!=='pear:applyUpdate'){var p=null;try{p=JSON.parse(message)}catch(e){}
+    if(p&&p.type==='ping'){pingReply();return out}
+    w('unknown-message '+message);return out}
+  apply();return out;
+}
+// renderer side: guide's step 2 applied
+var gotPong=false,lastUnknown=null;
+function onWorkerIPC(bytes){
+  var message=dec.decode(bytes);
+  line('w','‹ worker ipc [ /workers/main.js ]: '+message);
+  var parsed;
+  try{parsed=JSON.parse(message)}catch(e){onWorkerUpdaterEvent(message);parsed=null}
+  if(parsed&&parsed.type==='pong'){pong.textContent='Worker time: '+parsed.time;gotPong=true}
+}
+function onWorkerUpdaterEvent(name){
+  if(name==='updating'){ver.textContent='UPDATING...';return}
+  if(name==='updated'){ver.textContent='Update ready!';return}
+  if(name.indexOf('unknown-message ')===0) lastUnknown=name;
+  line('m','  onWorkerUpdaterEvent("'+name+'") → no-op');
+}
+function writeWorkerIPC(str){
+  line('r','› writeWorkerIPC: '+str);
+  var bytes=enc.encode(str);
+  line('m','  main: pear:worker:writeIPC:/workers/main.js ('+bytes.length+' bytes) → FramedStream');
+  var replies=worker(bytes);
+  if(!replies.length) line('m','  (worker sent no reply)');
+  replies.forEach(function(b){ line('m','  main: forward '+b.length+' bytes on pear:worker:ipc:/workers/main.js'); onWorkerIPC(b) });
+}
+function judge(kind){
+  var m=wsel.value;
+  if(kind==='ping'){
+    if(gotPong){verdict.className='verdict good';verdict.textContent=(m==='fixed'?'Fixed handler: ':'Pre-1.2.0 handler: ')+'the pong reached the renderer and #pong shows the worker time.'}
+    else{verdict.className='verdict bad';verdict.textContent='Silent failure: the worker replied "'+(lastUnknown||'')+'", the renderer passed it to onWorkerUpdaterEvent, and #pong stays empty. No error is thrown or shown.'}
+  } else {
+    verdict.className='verdict '+(usel.value==='fail'&&m==='docs'?'bad':'good');
+    verdict.textContent=(m==='docs')?(usel.value==='fail'?'Pre-1.2.0 handler: a failed update throws inside the worker and the caller never gets a reply.':'Pre-1.2.0 handler: pear:updateApplied was sent.'):'v1.2.0 update path: '+(usel.value==='fail'?'pear:updateFailed was sent, so the caller is not left waiting.':'pear:updateApplied was sent.')+(m==='fixed'?' The fix leaves this path unchanged.':'');
+  }
+}
+function boot(){
+  logEl.textContent='';pong.textContent='';ver.textContent='v1.0.0';gotPong=false;lastUnknown=null;
+  codeEl.textContent=CODE[wsel.value];
+  line('r','› bridge.startWorker("/workers/main.js")');
+  onWorkerIPC(enc.encode('Hello from worker'));
+  writeWorkerIPC('Hello from renderer');
+  verdict.className='verdict';verdict.textContent='Booted, and the hello round-trip is done. Press Ping worker.';
+}
+document.getElementById('ping').onclick=function(){gotPong=false;lastUnknown=null;writeWorkerIPC(JSON.stringify({type:'ping'}));judge('ping')};
+document.getElementById('upd').onclick=function(){writeWorkerIPC('pear:applyUpdate');judge('upd')};
+document.getElementById('reset').onclick=boot;
+wsel.onchange=boot;usel.onchange=function(){codeEl.textContent=CODE[wsel.value]};
+boot();
+
+// diff checker
+var DIFF=" pipe.on('data', async (data) => {\n   const message = data.toString()\n   if (message === 'pear:applyUpdate') {\n     await pear.ready()\n     await pear.updater.applyUpdate()\n     pipe.write('pear:updateApplied')\n-  } else console.log(message)\n+    return\n+  }\n+\n+  try {\n+    const msg = JSON.parse(message)\n+    if (msg.type === 'ping') {\n+      pipe.write(JSON.stringify({ type: 'pong', time: new Date().toISOString() }))\n+    }\n+  } catch {\n+    console.log(message)\n+  }\n })";
+var SRC="goodbye(async () => {\n  await swarm.destroy()\n  await pear.close()\n  await store.close()\n})\n\npipe.on('data', async (data) => {\n  const message = data.toString()\n  if (message !== 'pear:applyUpdate') {\n    pipe.write('unknown-message ' + message)\n    return\n  }\n\n  try {\n    await pear.ready()\n    await pear.updater.applyUpdate()\n    pipe.write('pear:updateApplied')\n  } catch (err) {\n    pipe.write('pear:updateFailed ' + err.message)\n  }\n})\n\npipe.write('Hello from worker')";
+var dif=document.getElementById('dif'),src=document.getElementById('src'),dres=document.getElementById('dres');
+dif.value=DIFF;src.value=SRC;
+function norm(s){return s.split('\n').map(function(l){return l.trim()}).filter(Boolean)}
+function oldSide(d){return norm(d.split('\n').filter(function(l){return l.charAt(0)!=='+'}).map(function(l){var c=l.charAt(0);return (c===' '||c==='-')?l.slice(1):l}).join('\n'))}
+function contains(f,lines){for(var i=0;i+lines.length<=f.length;i++){var ok=true;for(var j=0;j<lines.length;j++){if(f[i+j]!==lines[j]){ok=false;break}}if(ok)return true}return false}
+function check(){
+  var want=oldSide(dif.value),f=norm(src.value);
+  if(!want.length){dres.className='verdict';dres.textContent='The diff has no context or removed lines to check.';return}
+  var missing=want.filter(function(l){return f.indexOf(l)<0});
+  var cont=contains(f,want);
+  dres.className='verdict '+(cont?'good':'bad');
+  dres.textContent='';
+  var h=document.createElement('div');h.textContent=cont?('Applies: all '+want.length+' old-side lines found as one block.'):('Does not apply: '+(want.length-missing.length)+' of '+want.length+' old-side lines found'+(missing.length?', '+missing.length+' missing:':', but not as one contiguous block.'));dres.appendChild(h);
+  missing.forEach(function(l){var c=document.createElement('code');c.textContent=l;var d=document.createElement('div');d.style.marginTop='.3rem';d.appendChild(c);dres.appendChild(d)});
+}
+document.getElementById('chk').onclick=check;
+document.getElementById('live').onclick=function(){
+  var st=document.getElementById('livest');st.textContent='Loading…';
+  fetch('https://raw.githubusercontent.com/holepunchto/hello-pear-electron/main/workers/main.js',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(function(t){src.value=t;st.textContent='Loaded '+t.length+' characters from main.';check()}).catch(function(e){st.textContent='Could not load ('+e.message+'). Using the snapshot from 11 Dec.'});
+};
+check();
+})();
+</script>
+</body>
+</html>
