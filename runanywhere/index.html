@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RunAnywhere SDK onboarding QA | Kanishk Thakar</title>
+<style>
+:root { font: 17px/1.65 system-ui,sans-serif; color: #162847; background: #edf5ff }
+main { max-width: 49rem; margin: auto; padding: 3rem 1.2rem }
+h1 { font-size: clamp(2.2rem,7vw,4.1rem); line-height: 1.08 }
+section { border-top: 2px solid #4173ad; margin-top: 2rem }
+a { color: #204c86; text-underline-offset: .17em }
+</style>
+</head>
+<body>
+<main>
+<p>Independent documentation QA · Kanishk Thakar · December 11, 2026</p>
+<h1>Where the on-device SDK links take developers</h1>
+<p>The <a href="https://runanywhere.ai/sdk">RunAnywhere SDK page</a> points developers to platform-specific guides. I followed seven public destinations and checked the final URL and page title. All responded with HTTP 200, including two whose destinations may surprise a developer.</p>
+<section>
+<h2>C++ entry opens the Wally repository</h2>
+<p>The C++ SDK card links to <a href="https://github.com/RunanywhereAI/RCLI">the former RCLI path</a>. GitHub redirects to <a href="https://github.com/RunanywhereAI/wally">Wally</a>, which introduces the CLI. Confirm whether the card is meant to introduce the CLI or help the developer start a C++ integration. If it is the latter, use the canonical integration or source entry in the <a href="https://github.com/RunanywhereAI/runanywhere-sdks">SDK repository</a>.</p>
+</section>
+<section>
+<h2>The SDK docs button opens a Wally introduction</h2>
+<p>The page’s general docs button leads to <a href="https://docs.runanywhere.ai/">Wally documentation</a>. The direct Swift, Kotlin, React Native and Flutter introduction links all opened their expected guides. Consider labeling the generic destination as Wally Docs and giving the SDK landing page its own getting-started link.</p>
+</section>
+<section>
+<h2>Make the next mobile guide reproducible</h2>
+<p>Record the exact model revision, device and OS, SDK and application versions, and whether assets were already downloaded. Report first-use download time, cold load and warm inference separately. After local assets are present, repeat offline and record the resulting UI state and any failure message. This is a proposed procedure; no inference timings were measured here.</p>
+</section>
+</main>
+</body>
+</html>
