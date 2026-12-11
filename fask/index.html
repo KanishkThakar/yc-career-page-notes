@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fask careers fallback | Independent QA sample</title>
+<style>
+body{margin:0;background:#f2f5ff;color:#192144;font:1rem/1.65 system-ui,sans-serif}
+main{max-width:44rem;padding:2.5rem 1.25rem 4rem;margin:auto}
+header{border-top:5px solid #4548ac}h1{font-size:clamp(2rem,8vw,3.4rem);line-height:1.1}
+section{border-top:1px solid #aeb7d7;margin-top:1.8rem;padding-top:.5rem}
+a{color:#333694}a:focus-visible{outline:3px solid #333694;outline-offset:4px}
+.direct{display:inline-block;border:1px solid #4548ac;border-radius:.5rem;padding:.5rem .8rem}
+</style>
+</head>
+<body><main>
+<header><p>Independent QA sample · Kanishk Thakar · December 11, 2026</p>
+<h1>Keep an application link available</h1>
+<p>A fallback for Fask’s embedded job board.</p></header>
+<section><h2>What I checked</h2>
+<p>Fask’s careers route returned HTTP 200, declared the apex URL as canonical, and appeared in the published sitemap. With JavaScript enabled, the embedded Dover board showed two roles when checked. With JavaScript disabled in Chromium, the parent page still contained the iframe and showed no standalone role link.</p></section>
+<section><h2>Try a standalone link</h2>
+<p>This ordinary anchor stays visible when scripts are disabled, and leads to the same employer-linked Dover posting.</p>
+<a class="direct" href="https://jobs.dover.com/Fask/6faafa51-8202-42c1-a791-e38ee6852c38?rs=76643084">Software Engineer Intern on Dover</a>
+<p>Dover may still need JavaScript to render the external form. The link provides a way to open it directly if the embed is blocked. Retire the link when the requisition closes.</p></section>
+<section><h2>Regression check</h2>
+<p>Render the careers page with and without JavaScript. Confirm the direct link remains keyboard reachable and resolves to the exact role currently listed in the embed.</p>
+<p><a href="https://fask.ai/careers/">Current careers page</a> · <a href="https://fask.ai/sitemap.xml">Published sitemap</a></p></section>
+</main></body></html>
