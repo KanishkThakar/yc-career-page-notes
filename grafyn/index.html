@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Independent QA sample for the Grafyn careers application handoff.">
+<title>Grafyn careers handoff | QA sample</title>
+<style>
+:root{font:1rem/1.6 system-ui,sans-serif;color:#eaf4f8;background:#101a24;accent-color:#7ed9cb}
+body{margin:0}main{max-width:44rem;margin:auto;padding:2rem 1.15rem 4rem}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;margin:.4em 0}
+section{border-top:1px solid #4b6574;margin-top:2rem;padding-top:.6rem}
+a,output{color:#9fe6dd}a:focus-visible,input:focus-visible{outline:3px solid #9fe6dd;outline-offset:4px}
+nav{display:flex;flex-wrap:wrap;gap:.65rem}nav a{display:inline-block;border:1px solid #638088;border-radius:.65rem;padding:.55rem .85rem}
+fieldset{border:1px solid #638088;border-radius:.65rem;margin:1rem 0}label{display:block;padding:.3rem .15rem}
+</style>
+</head>
+<body><main>
+<header><p>Independent QA sample · Kanishk Thakar</p><h1>Keep the role selected</h1><p>Grafyn’s careers page has 11 Apply links pointing to the same Google Form. The form asks applicants to choose a role again.</p></header>
+<section><h2>Try the application handoff</h2>
+<nav aria-label="Example openings"><a href="?role=genai#roles">GenAI Engineer</a><a href="?role=data#roles">Data Engineer</a></nav>
+<fieldset id="roles"><legend>Roles you want to apply for</legend>
+<label><input type="checkbox" value="genai"> GenAI Engineer</label>
+<label><input type="checkbox" value="data"> Data Engineer</label>
+</fieldset>
+<output id="summary" aria-live="polite"></output>
+<p>This local prototype does not collect applicant information or submit an application.</p></section>
+<section><h2>Regression checks</h2>
+<ul><li>The selected role is checked when the form opens.</li><li>The applicant can add another role or clear the first selection.</li><li>A missing or unknown role leaves the choices open.</li></ul>
+<p><a href="https://www.grafyn.ai/careers">Grafyn careers</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLSfVdpbZXfp_xSUjC6ljIl62qnT66D8QLEkgSgcCK9fQ0VVKrA/viewform">Current application form</a></p></section>
+</main><script>
+const role = new URLSearchParams(location.search).get('role');
+const choices = Array.from(document.querySelectorAll('#roles input'));
+const summary = document.querySelector('#summary');
+function updateSummary() {
+  const selected = choices.filter(choice => choice.checked).map(choice => choice.labels[0].textContent.trim());
+  summary.textContent = selected.length ? selected.join(', ') : 'No roles selected';
+}
+for (const choice of choices) {
+  choice.checked = choice.value === role;
+  choice.addEventListener('change', updateSummary);
+}
+updateSummary();
+</script></body></html>
