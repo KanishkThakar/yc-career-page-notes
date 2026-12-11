@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Referral handoff QA | Kanishk Thakar</title>
+<style>
+:root{font:17px/1.6 system-ui,sans-serif;color:#193b34;background:#edf6f1}
+main{max-width:48rem;margin:auto;padding:2rem 1rem 3rem}
+h1{font:700 clamp(2.4rem,8vw,4.4rem)/1.04 Georgia,serif}
+section{background:#fff;margin-block:1.4rem;padding:1rem 1.2rem;border-top:3px solid #37765b}
+button{font:inherit;background:#256048;color:white;border:0;border-radius:.35rem;margin:.2rem;padding:.45rem .7rem}
+:focus-visible{outline:3px solid #735311;outline-offset:3px}
+a{color:#245c46}
+output{display:block;margin-top:1rem;font-weight:bold}
+</style>
+</head>
+<body><main>
+<header>
+<p>Independent QA work sample · Kanishk Thakar</p>
+<h1>Confirm who owns the next step.</h1>
+<p><a href="https://www.careway.health/for-providers/">Careway describes referral coordination</a> as part of an advocate’s work. This synthetic fixture distinguishes delivery of a referral from acceptance by the receiving office.</p>
+</header>
+<section>
+<h2>Try a referral handoff</h2>
+<button type="button" id="send">Send referral</button>
+<button type="button" id="ack">Record office acceptance</button>
+<button type="button" id="replay">Replay delivery receipt</button>
+<button type="button" id="reset">Reset</button>
+<output id="status" aria-live="polite"></output>
+</section>
+<section>
+<h2>Acceptance checks for staging</h2>
+<ol>
+<li>After a transport receipt, show the referral as sent and keep follow-up assigned to the advocate.</li>
+<li>Only an explicit office acknowledgment marks it accepted. Record that acknowledgment as the evidence for the state.</li>
+<li>Retry the earlier receipt after acceptance. Confirm the status and evidence remain intact and the advocate receives no duplicate reminder.</li>
+</ol>
+<p>This uses fictional events. It does not interact with Careway or use patient data.</p>
+</section>
+</main>
+<script>
+const output = document.querySelector('#status');
+let state = 'draft';
+const messages = {
+  draft: 'Draft. Advocate to send.',
+  sent: 'Sent. Delivery receipt recorded. Advocate still owns follow-up.',
+  accepted: 'Accepted. Receiving office acknowledged. Next step: confirm scheduling.'
+};
+function show(message = '') {
+  output.textContent = [message, messages[state]].filter(Boolean).join(' ');
+}
+document.querySelector('#send').addEventListener('click', () => {
+  if (state === 'draft') state = 'sent';
+  show();
+});
+document.querySelector('#ack').addEventListener('click', () => {
+  if (state === 'draft') {
+    show('Send the referral before recording acceptance.');
+    return;
+  }
+  state = 'accepted';
+  show();
+});
+document.querySelector('#replay').addEventListener('click', () => {
+  show(state === 'draft' ? 'No original delivery receipt to replay.' : 'Duplicate delivery receipt ignored.');
+});
+document.querySelector('#reset').addEventListener('click', () => {
+  state = 'draft';
+  show();
+});
+show();
+</script>
+</body>
+</html>
