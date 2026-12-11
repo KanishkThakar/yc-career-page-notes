@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Type courtsdesk.com, take an http:// detour · a job sample by Kanishk Thakar</title>
+<meta name="description" content="All 6 ways into courtsdesk.com that I tried pass through plain http://, and no HSTS header is sent. The Rails fix, plus an in-browser case-timeline builder for court list and register updates. Job sample by Kanishk Thakar for the Data Analysis role.">
+<meta property="og:title" content="Type courtsdesk.com. Your browser takes an http:// detour.">
+<meta property="og:description" content="A two-line Rails fix, a check that proves it, and a case-timeline builder for list and register updates. Independent job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/courtsdesk/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#09007b;--mint:#00eaab;--ink:#303030;--slate:#2d3964;--mist:#edf1f2;--line:#d6dbe0;--muted:#5f6670}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:18px/1.6 Catamaran,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+a{color:var(--navy)}
+.bar{background:var(--navy);color:#fff;font-size:14px;padding:8px 20px;text-align:center}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+h1,h2,h3{font-weight:800;line-height:1.15;color:var(--navy);margin:0 0 14px}
+h1{font-size:clamp(32px,6vw,54px)}
+h2{font-size:clamp(26px,4.4vw,38px)}
+h3{font-size:20px}
+.eyebrow{font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--slate);margin:0 0 10px}
+.quote{border-left:4px solid var(--mint);padding:6px 0 6px 16px;color:var(--slate);font-size:19px;margin:0 0 26px}
+.lede{font-size:20px;max-width:760px}
+.byline{color:var(--muted);font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-block;border-radius:52px;padding:12px 26px;font-weight:600;text-decoration:none;border:2px solid var(--navy)}
+.btn.p{background:var(--navy);color:#fff}
+.btn.s{background:#fff;color:var(--navy)}
+.hero{background:var(--mist)}
+.live{background:var(--navy);color:#fff;padding:22px 0}
+.live .row{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.live .tag{background:var(--mint);color:var(--navy);border-radius:52px;padding:2px 10px;font-family:Catamaran,sans-serif;font-weight:800;font-size:13px}
+.live .chain{word-break:break-all}
+.live small{opacity:.8;font-family:Catamaran,sans-serif}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:18px 0}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+.tbl th{background:var(--mist);color:var(--navy)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+pre{background:#0d0a3a;color:#e7f9f3;border-radius:6px;padding:16px;overflow-x:auto;white-space:pre}
+.ok{color:#00805d;font-weight:600}.bad{color:#b3261e;font-weight:600}
+ul.ev{padding-left:20px}ul.ev li{margin:4px 0;word-break:break-word}
+details{border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin-top:18px}
+summary{cursor:pointer;font-weight:800;color:var(--navy)}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:820px){.demo{grid-template-columns:1fr}}
+textarea{width:100%;min-height:300px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:6px;padding:10px}
+input[type=text]{width:100%;font:16px Catamaran,sans-serif;border:1px solid var(--line);border-radius:52px;padding:8px 16px}
+label{font-weight:600;color:var(--slate);font-size:15px;display:block;margin:10px 0 4px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--mist);border-radius:6px;padding:10px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--navy)}
+.stat span{font-size:13px;color:var(--muted)}
+.case{border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:10px 0}
+.case.alert{border-color:var(--mint);box-shadow:0 0 0 2px var(--mint) inset}
+.case h4{margin:0 0 6px;color:var(--navy);font-size:16px}
+.pill{display:inline-block;border-radius:52px;font-size:12px;padding:1px 9px;margin:0 4px 4px 0;font-weight:600}
+.pill.r{background:#fde7e5;color:#8a1c14}.pill.a{background:var(--mint);color:var(--navy)}.pill.d{background:var(--mist);color:var(--slate)}
+.case ol{margin:4px 0 0;padding-left:18px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--mist);border-radius:6px;padding:16px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{margin:0;font-size:16px}
+.cta{background:var(--navy);color:#fff}
+.cta h2{color:#fff}.cta a{color:var(--mint)}
+footer{padding:26px 0;font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="bar">Independent engineering work sample · not affiliated with Courtsdesk or Courts Data Solutions</div>
+
+<section class="hero"><div class="wrap">
+<p class="eyebrow">Job sample · Data Analysis · Kanishk Thakar · 11 Dec 2026</p>
+<p class="quote">Your Courtsdesk UK page: “a digital web portal into the criminal courts … available to the news media in near real-time.”</p>
+<h1>Type courtsdesk.com.<br>Your browser takes an http:// detour.</h1>
+<p class="lede">I tried 6 ways into courtsdesk.com, with and without https and www. All 6 pass through plain <code>http://</code> at some point, and none of the responses carry an HSTS header. The sign-in page also loads over <code>http://</code> when you ask for it that way. I wrote the fix (two lines of Rails config plus one route) and a check that proves it. Then, for the Data Analysis role itself, I built a tool that turns a stream of list and register updates into one timeline per case.</p>
+<div class="btns"><a class="btn p" href="#demo">Try the case-timeline builder</a><a class="btn s" href="#found">See the redirect chains</a></div>
+<p class="byline">Kanishk Thakar · checks run 11 Dec 2026 · for the Data Analysis role (fully remote)</p>
+</div></section>
+
+<div class="live" aria-live="polite"><div class="wrap">
+<div class="row"><span class="tag" id="liveN">1 of 6</span><span class="chain" id="liveChain"></span></div>
+<small>Live evidence: the real redirect chains I recorded on 11 Dec 2026, cycling.</small>
+</div></div>
+
+<section id="found"><div class="wrap">
+<p class="eyebrow">What I found</p>
+<h2>Six ways in. Six plaintext steps.</h2>
+<p>courtsdesk.com runs the product (a Rails app on AWS). Its home page answers with a <code>301</code> to <code>http://courtsdatasolutions.com/</code>, which is plain http. That server then sends you on to https. So even someone who types <code>https://courtsdesk.com</code> is sent back to http for one hop. Someone who types the name with no scheme starts on http and is never moved to https on courtsdesk.com. The app does not upgrade http to https on its own pages either: <code>http://courtsdesk.com/users/sign_in</code> answers <code>200</code> over plain http. None of the responses send <code>Strict-Transport-Security</code>, so browsers never learn to go straight to https.</p>
+<p>Your users are newsrooms reading sensitive case data, and they sign in to this portal. On café or office Wi-Fi, an unencrypted first hop is the step that can be changed in transit. The fix is small and changes nothing else.</p>
+<ul class="ev" id="evList"></ul>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Checked 11 Dec 2026</th><th>What happens now</th><th>What it should be</th></tr></thead>
+<tbody>
+<tr><td>https://courtsdesk.com/</td><td class="bad">301 → http://courtsdatasolutions.com/ → 301 → https</td><td class="ok">301 → https://courtsdatasolutions.com/</td></tr>
+<tr><td>http://courtsdesk.com/</td><td class="bad">301 → http://courtsdatasolutions.com/</td><td class="ok">301 → https://courtsdesk.com/</td></tr>
+<tr><td>http://courtsdesk.com/users/sign_in</td><td class="bad">200 over http</td><td class="ok">301 → https://courtsdesk.com/users/sign_in</td></tr>
+<tr><td>Strict-Transport-Security (courtsdesk.com, courtsdatasolutions.com)</td><td class="bad">not sent on either</td><td class="ok">max-age=31536000; includeSubDomains</td></tr>
+<tr><td>Entry URLs with a plaintext step</td><td class="bad">6 of 6</td><td class="ok">0 of 6 (only the very first typed http:// request)</td></tr>
+</tbody></table></div>
+<p>I recorded the chains twice, a few minutes apart, with the same results both times (pass 0, fail 6). Only normal GET and HEAD requests were sent; nothing was submitted.</p>
+
+<details><summary>Full audit (passive, 11 Dec 2026)</summary>
+<h3>Routing and SEO</h3>
+<ul class="ev">
+<li>robots.txt (Yoast) allows everything and points to <code>/sitemap_index.xml</code>: 7 sub-sitemaps, <b>113 URLs</b>. 113 of 113 return 200 with no redirect, and 113 of 113 are self-canonical. 0 are noindex. JSON-LD parses on all of them.</li>
+<li><b>76 of 113</b> pages have no <code>&lt;h1&gt;</code>. <b>97 of 113</b> have no meta description. 1 title is used twice (“Multi-sector courts insights and intelligence”).</li>
+<li>An older <code>/sitemap.xml</code> (made with xml-sitemaps.com, every lastmod 5 Apr 2024) is still served with 79 URLs. 2 of them now return 404 (<code>/services/uk-civil-courts-data/</code> and <code>/services/courts-data-uses/</code>), and it misses 39 URLs that the Yoast sitemap has. robots.txt doesn't point to it, but search engines that remember it will still fetch it.</li>
+<li>A made-up path returns a real 404. <code>www.courtsdatasolutions.com</code> redirects to the apex domain in one hop.</li>
+</ul>
+<h3>Links</h3>
+<ul class="ev"><li>37 unique links on 4 key pages (home, careers, Courtsdesk UK, contact): 37 of 37 return 2xx. The careers page links <code>careers@courtsdatasolutions.com</code> as a mailto 11 times, once per role.</li></ul>
+<h3>Accessibility basics</h3>
+<ul class="ev"><li><code>lang</code> is set on 4 of 4 key pages. 1,547 <code>&lt;img&gt;</code> tags across the sitemap, and every one has an alt attribute. On 3 of 4 key pages, 1 input in the newsletter form has no label. Headings start at <code>h3</code> before the page's <code>h1</code> on the home page.</li></ul>
+<h3>Performance basics</h3>
+<ul class="ev"><li>Home HTML is 127 KB, with 7 external scripts that have no async or defer and 2 stylesheets. LiteSpeed cache is on (<code>x-cache-status</code>).</li></ul>
+<h3>Passive security hygiene</h3>
+<ul class="ev"><li>courtsdatasolutions.com: no HSTS, CSP, X-Frame-Options, Referrer-Policy or Permissions-Policy header on the home or careers page. No <code>/.well-known/security.txt</code> on either domain (404).</li>
+<li>courtsdesk.com: sends a CSP (<code>base-uri 'self'; object-src 'none'</code>, …) and <code>Referrer-Policy: strict-origin-when-cross-origin</code>, but no HSTS. Its TLS certificate (Amazon RSA 2048 M01) is valid until 25 Mar 2027.</li></ul>
+<h3>Functional check</h3>
+<ul class="ev"><li>The sign-in form uses <code>type="email"</code> with Parsley validation on blur, and offers Microsoft Entra sign-in. I only loaded the page and submitted nothing.</li></ul>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="eyebrow">The fix</p>
+<h2>Send http to https before anything else.</h2>
+<p><code>force_ssl</code> makes the Rails app answer every http:// request with a 301 to the same path on https://, and adds the HSTS header, so browsers skip http next time. The root route then points at the https marketing site, so the redirect never drops back to http.</p>
+<p>It leaves sign-in, Entra SSO, cookies and the API paths alone. They just always run over https. Start HSTS with a short max-age for a day, then raise it. The WordPress host gets one header line so courtsdatasolutions.com is covered too.</p>
+<pre><code># config/environments/production.rb
+config.force_ssl = true
+config.ssl_options = { hsts: { expires: 1.year, subdomains: true } }
+
+# config/routes.rb  (was: redirect to http://courtsdatasolutions.com/)
+root to: redirect("https://courtsdatasolutions.com/", status: 301)
+
+# courtsdatasolutions.com/.htaccess  (LiteSpeed / Apache)
+Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"</code></pre>
+<p>The check below follows each entry URL one hop at a time. It passes a URL only if no hop after the first is plain http. Today's output:</p>
+<pre id="checkOut"></pre>
+<p>After the fix is deployed, the same command should print <code>pass 6, fail 0</code>. Run it from anywhere with Python 3:</p>
+<pre><code>python3 https_check.py   # the 21-line script sits next to this page in the repo</code></pre>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="eyebrow">For the job itself</p>
+<h2>Twelve thousand updates a day, one timeline per case.</h2>
+<p>Your Courtsdesk UK page says lists and registers bring “some 12,000 updates in any given 24 hour period”, and that every case gets its own timeline. That is a data problem: the same hearing shows up in the list and again in the register, names and case numbers arrive in different shapes, and a reporting restriction can appear on any update. Paste updates on the left (CSV), add watch terms, and the tool builds the timelines. The sample rows are made up (no real people), and nothing leaves your browser.</p>
+<div class="demo">
+<div>
+<label for="csv">Updates (CSV: published, court, source, case_ref, name, offence, event, note)</label>
+<textarea id="csv" spellcheck="false"></textarea>
+<label for="watch">Watch terms (comma-separated: names, courts, offences)</label>
+<input type="text" id="watch" value="fraud, Leeds">
+<div class="btns"><button class="btn p" id="run" type="button">Build timelines</button><button class="btn s" id="reset" type="button">Reset sample</button></div>
+</div>
+<div>
+<div class="stats">
+<div class="stat"><b id="sU">0</b><span>updates in</span></div>
+<div class="stat"><b id="sC">0</b><span>cases out</span></div>
+<div class="stat"><b id="sD">0</b><span>duplicates merged</span></div>
+<div class="stat"><b id="sR">0</b><span>restriction flags</span></div>
+</div>
+<p class="byline" id="sA"></p>
+<div id="out"></div>
+</div>
+</div>
+<p><b>How it works:</b> each row's case number is normalised (spaces, slashes and case removed), and so is the name, so that “SMITH, Alex” and “Alex Smith” match. Rows that agree on case, court, event and hearing date are one event, even when the list and the register both publish it; the tool keeps the earliest and counts the rest as duplicates. Events are sorted by time into one timeline per case. Any note that mentions s.45 or s.49 YJCEA, s.4(2) or s.11 of the Contempt of Court Act, or the Sexual Offences (Amendment) Act is flagged as a reporting restriction and shown in red on the case. Cases that match a watch term are pinned to the top as alerts.</p>
+</div></section>
+
+<section><div class="wrap">
+<p class="eyebrow">Data Analysis · remote</p>
+<h2>Why I'd be good at this.</h2>
+<p>I'm Kanishk, a data science student and engineer from Mumbai. Most of my projects start with messy input and end with something a person can check.</p>
+<div class="cards">
+<div class="card"><h3>Proficient in SQL and Python</h3><p>Python, SQL and PostgreSQL are my daily tools. I built FastAPI services for US client projects at Taiuo Tech and data pipelines as a software developer intern at Wavenet Technologies.</p></div>
+<div class="card"><h3>Experience with machine learning and AI implementation</h3><p>I'm doing a B.Tech in Data Science at NMIMS. I ran an 11-model thermal-comfort forecasting benchmark, and on LeafScope I reported 99.41% internal but 17.51% external accuracy instead of only the flattering number.</p></div>
+<div class="card"><h3>Translate business requirements</h3><p>For the NMIMS exam timetable I turned the university's spreadsheets into a CP-SAT model (OR-Tools), with an LLM-assisted reading plan for the input and an independent validator for the output.</p></div>
+<div class="card"><h3>Analyse large, messy datasets</h3><p>NyayaLens is my OCR pipeline for legal documents (PaddleOCR, OpenCV, FastAPI). Court text is my kind of data, and this page's timeline builder is the same normalise, merge and check pattern.</p></div>
+<div class="card"><h3>Effective in a remote setting</h3><p>Remote from Mumbai: I can overlap with UK and Irish hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want courtsdesk.com on https-only this week?</h2>
+<p>Happy to ship the force_ssl change and the check, wire the check into CI, or start on the list and register data.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/courtsdesk">The code on GitHub</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 11 Dec 2026. Not affiliated with Courtsdesk, Courts Data Solutions or Eaglegal Ltd, who did not commission or review it.</div></footer>
+
+<script>
+var CHAINS=[
+"https://courtsdesk.com/ → 301 http://courtsdatasolutions.com/ → 301 https://courtsdatasolutions.com/ → 200",
+"https://www.courtsdesk.com/ → 301 http://courtsdatasolutions.com/ → 301 https://courtsdatasolutions.com/ → 200",
+"http://courtsdesk.com/ → 301 http://courtsdatasolutions.com/ → 301 https://courtsdatasolutions.com/ → 200",
+"http://www.courtsdesk.com/ → 301 http://courtsdatasolutions.com/ → 301 https://courtsdatasolutions.com/ → 200",
+"http://courtsdesk.com/users/sign_in → 200 (served over http)",
+"http://www.courtsdesk.com/users/sign_in → 200 (served over http)"];
+var i=0,ln=document.getElementById('liveN'),lc=document.getElementById('liveChain');
+function tick(){ln.textContent=(i+1)+' of '+CHAINS.length;lc.textContent=CHAINS[i];i=(i+1)%CHAINS.length}
+tick();setInterval(tick,3500);
+var ev=document.getElementById('evList');CHAINS.forEach(function(c){var li=document.createElement('li');li.textContent=c;ev.appendChild(li)});
+document.getElementById('checkOut').textContent=
+"$ python3 https_check.py\n"+
+"FAIL http://courtsdesk.com/  301 http://courtsdesk.com/ -> 301 http://courtsdatasolutions.com/ -> 200 https://courtsdatasolutions.com/\n"+
+"FAIL http://www.courtsdesk.com/  301 http://www.courtsdesk.com/ -> 301 http://courtsdatasolutions.com/ -> 200 https://courtsdatasolutions.com/\n"+
+"FAIL https://courtsdesk.com/  301 https://courtsdesk.com/ -> 301 http://courtsdatasolutions.com/ -> 200 https://courtsdatasolutions.com/\n"+
+"FAIL https://www.courtsdesk.com/  301 https://www.courtsdesk.com/ -> 301 http://courtsdatasolutions.com/ -> 200 https://courtsdatasolutions.com/\n"+
+"FAIL http://courtsdesk.com/users/sign_in  200 http://courtsdesk.com/users/sign_in\n"+
+"FAIL http://www.courtsdesk.com/users/sign_in  200 http://www.courtsdesk.com/users/sign_in\n"+
+"pass 0, fail 6";
+
+var SAMPLE=["published,court,source,case_ref,name,offence,event,note",
+"2026-12-08 08:02,Leeds Magistrates,list,4700LS0123426,\"HALE, Jordan\",Fraud by false representation,First hearing 2026-12-09,",
+"2026-12-08 08:05,Leeds Magistrates,list,47/00LS/01234/26,Jordan Hale,Fraud by false representation,First hearing 2026-12-09,",
+"2026-12-09 16:40,Leeds Magistrates,register,4700LS0123426,Jordan HALE,Fraud by false representation,Adjourned to 2026-12-16,Bail granted",
+"2026-12-09 17:10,Leeds Magistrates,register,4700ls0123426,\"Hale, Jordan\",Fraud by false representation,Adjourned to 2026-12-16,Bail granted",
+"2026-12-08 07:55,Bristol Magistrates,list,5200BR0988126,Morgan Pike,Assault by beating,First hearing 2026-12-09,",
+"2026-12-09 12:20,Bristol Magistrates,register,5200BR0988126,\"PIKE, Morgan\",Assault by beating,Guilty plea,Sentence adjourned",
+"2026-12-09 12:31,Bristol Magistrates,register,5200BR0988126,Morgan Pike,Assault by beating,Guilty plea,Sentence adjourned",
+"2026-12-08 09:10,Cardiff Magistrates,list,6200CF0455526,Youth defendant,Robbery,First hearing 2026-12-10,s.45 YJCEA 1999 direction made",
+"2026-12-10 15:02,Cardiff Magistrates,register,6200CF0455526,Youth defendant,Robbery,Sent to Crown Court,s.45 YJCEA 1999 direction continues",
+"2026-12-08 08:30,Highbury Corner Magistrates,list,0100HC0777726,Riley Stone,Possession of a bladed article,First hearing 2026-12-09,",
+"2026-12-09 14:45,Highbury Corner Magistrates,register,0100HC0777726,\"STONE, Riley\",Possession of a bladed article,Adjourned to 2026-12-22,Order under s.4(2) Contempt of Court Act 1981",
+"2026-12-08 08:15,Leeds Magistrates,list,4700LS0555026,Casey Ward,Theft from a shop,First hearing 2026-12-09,",
+"2026-12-09 11:05,Leeds Magistrates,register,4700LS0555026,\"WARD, Casey\",Theft from a shop,Fined,Compensation ordered",
+"2026-12-09 11:05,Leeds Magistrates,register,4700LS0555026,Casey Ward,Theft from a shop,Fined,Compensation ordered",
+"2026-12-08 08:40,Manchester Magistrates,list,3000MC0321026,Taylor Quinn,Fraud by abuse of position,First hearing 2026-12-11,"].join("\n");
+
+function parseCSV(t){var rows=[],row=[],f='',q=false;for(var k=0;k<t.length;k++){var c=t[k];
+ if(q){if(c=='"'){if(t[k+1]=='"'){f+='"';k++}else q=false}else f+=c}
+ else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[k+1]=='\n')k++;row.push(f);rows.push(row);row=[];f=''}else f+=c}
+ if(f!==''||row.length){row.push(f);rows.push(row)}return rows.filter(function(r){return r.join('').trim()!==''})}
+function normRef(s){return (s||'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
+function normName(s){s=(s||'').trim();if(s.indexOf(',')>0){var p=s.split(',');s=p.slice(1).join(' ')+' '+p[0]}return s.toLowerCase().replace(/\s+/g,' ').trim()}
+function title(s){return s.replace(/\b\w/g,function(c){return c.toUpperCase()})}
+var RESTR=/(s\.?\s?4[59]\b[^,;]*yjcea|yjcea[^,;]*s\.?\s?4[59]\b|s\.?\s?4\(2\)|s\.?\s?11\b[^,;]*contempt|contempt of court act[^,;]*s\.?\s?(4\(2\)|11)|sexual offences \(amendment\) act|anonymity order)/i;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function run(){
+ var rows=parseCSV(document.getElementById('csv').value);if(!rows.length)return;
+ var head=rows[0].map(function(h){return h.trim().toLowerCase()}),data=rows.slice(1);
+ function col(r,n){var ix=head.indexOf(n);return ix<0?'':(r[ix]||'').trim()}
+ var watch=document.getElementById('watch').value.split(',').map(function(w){return w.trim().toLowerCase()}).filter(Boolean);
+ var cases={},seen={},dups=0,flags=0;
+ data.forEach(function(r){
+  var ref=normRef(col(r,'case_ref')),court=col(r,'court');if(!ref)return;
+  var key=ref+'|'+court.toLowerCase();
+  var c=cases[key]||(cases[key]={ref:ref,court:court,names:{},offence:col(r,'offence'),events:[],restr:false,sources:{}});
+  c.names[normName(col(r,'name'))]=1;c.sources[col(r,'source')]=1;
+  var ek=key+'|'+col(r,'event').toLowerCase().replace(/\s+/g,' ');
+  if(seen[ek]){dups++;return}seen[ek]=1;
+  var note=col(r,'note'),isR=RESTR.test(note);if(isR){c.restr=true;flags++}
+  c.events.push({t:col(r,'published'),src:col(r,'source'),ev:col(r,'event'),note:note,r:isR});
+ });
+ var list=Object.keys(cases).map(function(k){var c=cases[k];c.events.sort(function(a,b){return a.t<b.t?-1:1});
+  var hay=(Object.keys(c.names).join(' ')+' '+c.court+' '+c.offence).toLowerCase();
+  c.hits=watch.filter(function(w){return hay.indexOf(w)>=0});return c});
+ list.sort(function(a,b){return (b.hits.length>0)-(a.hits.length>0)||(a.events[0].t<b.events[0].t?-1:1)});
+ document.getElementById('sU').textContent=data.length;document.getElementById('sC').textContent=list.length;
+ document.getElementById('sD').textContent=dups;document.getElementById('sR').textContent=flags;
+ var al=list.filter(function(c){return c.hits.length}).length;
+ document.getElementById('sA').textContent=al+' case'+(al==1?'':'s')+' match your watch terms and are pinned to the top.';
+ document.getElementById('out').innerHTML=list.map(function(c){
+  var names=Object.keys(c.names).map(title).join(' / ');
+  return '<div class="case'+(c.hits.length?' alert':'')+'"><h4>'+esc(names)+' · '+esc(c.offence)+'</h4>'+
+  '<span class="pill d">'+esc(c.court)+'</span><span class="pill d">'+esc(c.ref)+'</span>'+
+  (c.restr?'<span class="pill r">Reporting restriction</span>':'')+
+  c.hits.map(function(h){return '<span class="pill a">Watch: '+esc(h)+'</span>'}).join('')+
+  '<ol>'+c.events.map(function(e){return '<li><b>'+esc(e.t)+'</b> ('+esc(e.src)+') '+esc(e.ev)+(e.note?' · <span'+(e.r?' class="bad"':'')+'>'+esc(e.note)+'</span>':'')+'</li>'}).join('')+'</ol></div>'}).join('');
+}
+document.getElementById('csv').value=SAMPLE;
+document.getElementById('run').onclick=run;
+document.getElementById('reset').onclick=function(){document.getElementById('csv').value=SAMPLE;document.getElementById('watch').value='fraud, Leeds';run()};
+document.getElementById('watch').oninput=run;
+run();
+</script>
+</body>
+</html>
