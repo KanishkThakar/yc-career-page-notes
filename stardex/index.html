@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Stardex careers QA | Listing consistency</title>
+<style>
+body{margin:0;background:#f7f7ff;color:#252543;font:1rem/1.6 system-ui,sans-serif}
+main{max-width:45rem;padding:2.5rem 1.2rem;margin:auto}
+header{border-top:5px solid #6552ad}h1{font-size:clamp(2rem,7vw,3.4rem);line-height:1.12;margin:.4em 0}
+section{border-top:1px solid #bcb7dc;padding-top:.6rem;margin-top:1.6rem}
+a{color:#493590}a:focus-visible{outline:3px solid #493590;outline-offset:4px}
+dt{font-weight:700}dd{margin:0 0 .75rem}
+</style>
+</head>
+<body><main>
+<header><p>Independent QA sample · Kanishk Thakar · December 11, 2026</p><h1>One job description, two sets of labels</h1><p>A candidate routing check for Stardex’s remote full-stack opening.</p></header>
+<section><h2>Observed on the two public listings</h2>
+<dl>
+<dt>Stardex’s own board</dt><dd>Founding Engineer. Location is listed as Remote. The job body describes a remote full-stack engineer and gives a founder contact.</dd>
+<dt>YC jobs</dt><dd>Full Stack Engineer. India appears in the supported remote countries. The visa field says “US citizen/visa only.” The same full-stack description and founder contact appear in the body.</dd>
+</dl>
+<p>Both listings returned HTTP 200. Whether they share an internal requisition and whether the visa rule applies to engineers outside the US remain unconfirmed.</p>
+</section>
+<section><h2>Proposed publishing checks</h2>
+<ul><li>If the listings refer to one requisition, confirm which title applicants should use and link both listings to the same application record.</li><li>Document hiring countries and work-authorization requirements together, including whether the rules depend on the candidate’s work location.</li><li>Check that candidates arriving from each publishing channel get the same eligibility answer before submitting.</li></ul>
+<p><a href="https://jobs.stardex.com/job-postings/stardex-ai/founding-engineer-WBdqXQ">Stardex listing</a> · <a href="https://www.ycombinator.com/companies/stardex/jobs/4oOXnyY-full-stack-engineer">YC listing</a></p></section>
+</main></body></html>
