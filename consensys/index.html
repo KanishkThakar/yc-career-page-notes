@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your grad role is invisible to Google for Jobs · a job sample by Kanishk Thakar</title>
+<meta name="description" content="consensys.com tells Google its Europe roles are US-only and says nothing about the APAC DevOps Grad role. The fix with tests, a full passive audit, and an in-browser port of Besu's acceptance-test split. Job sample by Kanishk Thakar for the DevOps Grad role.">
+<meta property="og:title" content="Search Google Jobs for a DevOps grad role at Consensys. It isn't there.">
+<meta property="og:description" content="The fix, and a browser port of Besu's splitTestsByTime.sh to plan CI runners. Job sample by Kanishk Thakar.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/consensys/">
+<style>
+:root{--black:#121212;--black2:#1c1c1c;--black3:#292929;--g1:#f2f2f2;--g2:#e5e5e5;--g5:#6e6e6e;--g6:#4c4c4c;--green:#c1ff14;--green1:#e7ffa6;--blue:#0038ff;--red:#f2420c;--r:12px;--r2:6px;
+--sans:"Atyp Text",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--disp:"Atyp Display",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--black);font:17px/1.55 var(--sans)}
+a{color:var(--blue)}a:hover{text-decoration:none}
+.bar{background:var(--black);color:#fff;font-size:13px;padding:.55rem 1.2rem;display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.bar b{color:var(--green);font-weight:600}.bar nav a{color:#fff;margin-left:1rem;text-decoration:none;opacity:.85}.bar nav a:hover{opacity:1}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.2rem}
+section{padding:3.2rem 0;border-bottom:1px solid var(--g2)}
+.hero{background:var(--black2);color:#fff;border-bottom:0;padding:3.5rem 0 3rem}
+.quote{font-family:var(--mono);font-size:14px;color:var(--green);border-left:3px solid var(--green);padding:.2rem 0 .2rem .9rem;margin:0 0 1.6rem;max-width:44rem}
+.quote span{display:block;color:#b8b8b8;font-family:var(--sans);font-size:12px;margin-top:.3rem}
+h1{font:500 clamp(2.1rem,6vw,4rem)/1.03 var(--disp);letter-spacing:-.02em;margin:0 0 1.3rem;max-width:52rem}
+h1 em{font-style:normal;color:var(--green)}
+h2{font:500 clamp(1.7rem,4.2vw,2.7rem)/1.08 var(--disp);letter-spacing:-.015em;margin:.2rem 0 1rem}
+h3{font:600 1.08rem/1.3 var(--sans);margin:1.4rem 0 .4rem}
+.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--g5);margin:0}
+.hero .kicker{color:#a0a0a0}
+.lede{max-width:44rem;color:#e5e5e5;font-size:1.08rem}
+.btns{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.6rem}
+.btn{display:inline-block;padding:.8rem 1.2rem;border-radius:999px;font-weight:600;text-decoration:none;font-size:15px;border:1px solid transparent}
+.btn.p{background:var(--green);color:var(--black)}.btn.s{border-color:#fff;color:#fff}.btn.s.d{border-color:var(--black);color:var(--black)}
+.byline{font-size:13px;color:#a0a0a0;margin-top:1.4rem}
+.strip{background:var(--black);color:#fff;padding:1.1rem 0;border-bottom:0}
+.strip .row{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;font-family:var(--mono);font-size:13.5px}
+.strip .tag{background:var(--green);color:var(--black);border-radius:var(--r2);padding:.15rem .5rem;font-weight:700}
+.strip .tag.bad{background:var(--red);color:#fff}
+.strip .meta{color:#a0a0a0;font-family:var(--sans);font-size:12px;margin-top:.4rem}
+.card{background:var(--g1);border-radius:var(--r);padding:1.2rem 1.3rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin:1rem 0}
+.tbl th,.tbl td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--g2);vertical-align:top}
+.tbl th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--g5);font-weight:600}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bad{color:var(--red);font-weight:600}.ok{color:#1d7a00;font-weight:600}
+code,pre{font-family:var(--mono);font-size:13px}
+code{background:var(--g1);padding:.08rem .3rem;border-radius:4px;word-break:break-word}
+pre{background:var(--black);color:#e9e9e9;padding:1rem;border-radius:var(--r);overflow-x:auto;line-height:1.45;margin:.8rem 0}
+pre .c{color:#8f8f8f}pre .k{color:var(--green)}
+details{border:1px solid var(--g2);border-radius:var(--r);padding:.8rem 1.1rem;margin-top:1.5rem}
+summary{cursor:pointer;font-weight:600}
+ul.ev{padding-left:1.1rem}ul.ev li{margin:.25rem 0;word-break:break-word}
+.demo{background:var(--g1);border-radius:var(--r);padding:1.2rem}
+.controls{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center;margin-bottom:1rem}
+.controls label{font-size:14px;font-weight:600}
+input[type=range]{width:12rem;accent-color:var(--blue)}
+.drop{border:2px dashed #a0a0a0;border-radius:var(--r2);padding:.9rem;text-align:center;font-size:14px;background:#fff;cursor:pointer}
+.drop.on{border-color:var(--blue);background:#eef2ff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem;margin:1rem 0}
+.stat{background:#fff;border-radius:var(--r2);padding:.7rem .8rem}.stat b{display:block;font:500 1.5rem/1.1 var(--disp)}.stat span{font-size:12px;color:var(--g5)}
+.bars{display:grid;gap:4px;margin:.8rem 0}
+.brow{display:grid;grid-template-columns:3.2rem 1fr 4.4rem;gap:.5rem;align-items:center;font:12.5px var(--mono);cursor:pointer}
+.btrack{background:#fff;border-radius:3px;height:18px;position:relative;overflow:hidden}
+.bfill{background:var(--blue);height:100%}.brow.sel .bfill{background:var(--black)}.brow.max .bfill{background:var(--red)}
+.ideal{position:absolute;top:0;bottom:0;border-left:2px dashed var(--black)}
+.cmd{white-space:pre-wrap;word-break:break-all}
+.note{font-size:13.5px;color:var(--g6)}
+.cta{background:var(--green);border-bottom:0}
+.cta h2{margin-top:0}
+footer{background:var(--black);color:#b8b8b8;font-size:13px;padding:1.6rem 0}
+footer a{color:#fff}
+@media (max-width:600px){body{font-size:16px}.bar nav{display:none}section{padding:2.4rem 0}.brow{grid-template-columns:2.6rem 1fr 3.8rem}}
+</style>
+</head>
+<body>
+<div class="bar"><span><b>Independent work sample</b> · not affiliated with Consensys</span><nav><a href="#found">The finding</a><a href="#fix">The fix</a><a href="#demo">CI split planner</a><a href="mailto:kanishkthakar@gmail.com">Email Kanishk</a></nav></div>
+
+<section class="hero"><div class="wrap">
+<p class="quote">“Open roles at Consensys, live from its job board, with one page per role.”<span>consensys.com/llms.txt, the line describing /careers, read 11 Dec 2026</span></p>
+<h1>Search Google Jobs for a DevOps grad role at Consensys. <em>It isn't there.</em></h1>
+<p class="lede">Each role does get its own page. But the DevOps Grad page has no job markup, none of the four role pages is in your sitemap, and the three pages that do have markup tell Google the job is in the United States. Two of those three are listed as Remote - Europe. I wrote the fix and tested it against your live Ashby feed. Then I built something for the job itself: a browser port of Besu's <code style="background:#292929;color:#fff">splitTestsByTime.sh</code> that plans how acceptance tests spread across CI runners.</p>
+<div class="btns"><a class="btn p" href="#demo">Try the CI split planner</a><a class="btn s" href="#found">See the job markup</a></div>
+<p class="byline">Kanishk Thakar · 11 Dec 2026 · for the DevOps Grad role</p>
+</div></section>
+
+<section class="strip" aria-live="polite"><div class="wrap">
+<div class="row" id="ev"></div>
+<div class="meta" id="evm"></div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>Four roles. Three say “United States”. One says nothing.</h2>
+<p>Google for Jobs reads the <code>JobPosting</code> block on each role page. On consensys.com the block is missing from the only APAC role, the DevOps Grad page. On the other three it is there, and it declares <code>applicantLocationRequirements: United States of America</code>. That matches one of them. Head of Engineering and SOC Analyst are listed as Remote - Europe, on your careers page and in Ashby.</p>
+<p>The sitemap doesn't help. It lists five careers URLs: <code>/careers</code>, a recruitment-fraud notice, and three old pages (<code>/belonging</code>, <code>/culture</code>, <code>/locations</code>) that now redirect to <code>/careers</code>. None of the four role pages is in it. Ashby's hosted copy doesn't fill the gap either: its markup for the grad role has an empty address.</p>
+<ul class="ev">
+<li><a href="https://consensys.com/careers/devops-grad">consensys.com/careers/devops-grad</a>: 200, 100,806 bytes, 0 <code>application/ld+json</code> blocks.</li>
+<li><a href="https://consensys.com/careers/head-of-engineering">/careers/head-of-engineering</a>: page says “Remote - Europe”, markup says <code>Country: United States of America</code>.</li>
+<li><a href="https://consensys.com/careers/soc-analyst">/careers/soc-analyst</a>: page says “Remote - Europe”, markup says <code>Country: United States of America</code>.</li>
+<li><a href="https://consensys.com/careers/software-systems-architect">/careers/software-systems-architect</a>: Ashby lists Europe and United States, markup says only <code>United States of America</code>.</li>
+<li><a href="https://consensys.com/sitemap.xml">sitemap.xml</a> → 2 child sitemaps, 771 URLs, 0 of 4 role pages.</li>
+<li><a href="https://jobs.ashbyhq.com/consensys/8277b0f7-ead4-4d51-82a8-135c21d336ae">Ashby's grad page</a>: <code>jobLocation.address</code> is an empty <code>PostalAddress</code>.</li>
+</ul>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Checked 11 Dec 2026</th><th>What consensys.com sends</th><th>What it should send</th></tr></thead>
+<tbody>
+<tr><td>DevOps Grad: job markup</td><td class="bad">none</td><td>a <code>JobPosting</code>, like the other three roles</td></tr>
+<tr><td>Remote - Europe roles: applicant location</td><td class="bad">United States of America (2 of 2)</td><td>the European countries you hire in, or no country at all</td></tr>
+<tr><td>Role pages in sitemap.xml</td><td class="bad">0 of 4</td><td>4 of 4, rebuilt from the Ashby feed</td></tr>
+<tr><td>Careers URLs in the sitemap that redirect</td><td class="bad">3 of 5</td><td>0: list the final URLs only</td></tr>
+<tr><td>Role pages: status, canonical, title, h1</td><td class="ok">200, self-canonical, unique, one h1 (4 of 4)</td><td>no change</td></tr>
+</tbody></table></div>
+<p class="note">Why it matters for this role: a graduate who searches “DevOps graduate remote” in a job aggregator sees the three senior roles, tagged US, and never sees the grad role. I checked the markup twice, a few minutes apart and with two different clients, and got the same result both times.</p>
+
+<details><summary>Full audit (passive, 11 Dec 2026)</summary>
+<h3>Routing and SEO</h3>
+<p>robots.txt allows everything, sets <code>Content-Signal: ai-train=yes, search=yes, ai-input=yes</code> and points to one sitemap index. That index has 2 child sitemaps with 771 URLs. I fetched all 771, four at a time: 771 of 771 end in 200. 751 answer directly. 20 redirect once: 16 with a 308 (13 old <code>/contact</code> variants and 3 careers pages) and 4 with a 307 to the homepage (<code>/merge</code>, <code>/ethereum-upgrade</code>, <code>/ethereum-dencun-upgrade</code>, <code>/ethereum-pectra-upgrade</code>). All 771 have a canonical that matches the final URL. 0 are noindex, all 771 have a description and an og:image. 449 of 771 titles are longer than 60 characters. 50 of 771 pages don't have exactly one h1. The duplicate titles all belong to redirect targets: “Contact | Consensys” 14 times, the homepage title 5 times. A made-up path returns 404. http:// goes to https:// with a 308.</p>
+<h3>Links</h3>
+<p>I checked 122 links (42 unique) on 5 key pages: home, /careers, /careers/devops-grad, /contact and /besu. 120 return 200. The other 2 are external sites that block automated clients: a LinkedIn profile (999) and a swift.com article (403). Both are probably fine in a browser. No broken internal links.</p>
+<h3>Accessibility basics</h3>
+<p>5 of 5 pages set <code>lang="en"</code>. 0 of 53 images lack alt text. 13 form inputs on /contact and /besu all have labels. No heading levels are skipped. /contact has no h1, and the other 4 have exactly one. I did a contrast spot check: the green footer (#c1ff14) with #121212 text is about 16:1.</p>
+<h3>Performance basics</h3>
+<p>HTML size: home 340 KB, /careers 124 KB, /careers/devops-grad 101 KB. These pages are server-rendered SvelteKit with roughly 24 to 27 modulepreload hints each and no render-blocking scripts in the head. Much of the HTML is inlined CMS data.</p>
+<h3>Passive security hygiene</h3>
+<p>HSTS (one year, includeSubDomains, preload), a CSP with <code>frame-ancestors 'self'</code> and <code>object-src 'none'</code>, Referrer-Policy, Permissions-Policy and nosniff are all present. /.well-known/security.txt returns 200. The CSP still allows <code>'unsafe-inline'</code> and <code>'unsafe-eval'</code> for scripts, which is common with tag managers. I tested nothing actively.</p>
+<h3>Functional check</h3>
+<p>On /careers, the “See the 4 open roles” anchor, the 4 role links and each “Apply for this role” link work. Each Apply link opens the matching Ashby posting, and I didn't submit anything.</p>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Build the job markup and the sitemap from the same Ashby feed.</h2>
+<p>The site already reads Ashby to render each role page. This module gives every listed role a <code>JobPosting</code>, the grad role included, so a role with no remote flag and no address isn't skipped. Applicant countries come from the Ashby location itself, so “Remote - Europe” can't come out as the United States. Region names map to the countries you actually employ in. HR fills that list. Until then the field is left out, because no country is safer than the wrong one.</p>
+<p>The same feed gives the sitemap one URL per listed role. It doesn't touch page rendering, the Apply links or Ashby. The three old careers URLs keep their redirects. They just stop being listed.</p>
+<pre><span class="c">// jobposting.mjs</span>
+<span class="k">export const</span> REGION_COUNTRIES = { Europe: [], APAC: [], 'United States': ['United States of America'] };
+<span class="k">const</span> strip = (s) =&gt; String(s || '').replace(/^Remote\s*-\s*/i, '').trim();
+
+<span class="k">export function</span> applicantCountries(job) {
+  <span class="k">const</span> places = [job.location, ...(job.secondaryLocations || []).map((l) =&gt; l.location)].map(strip);
+  <span class="k">const</span> out = [];
+  <span class="k">for</span> (<span class="k">const</span> p <span class="k">of</span> places) <span class="k">for</span> (<span class="k">const</span> c <span class="k">of</span> REGION_COUNTRIES[p] ?? [p]) <span class="k">if</span> (c &amp;&amp; !out.includes(c)) out.push(c);
+  <span class="k">return</span> out;
+}
+
+<span class="k">export function</span> jobPosting(job, pageUrl) {
+  <span class="k">const</span> countries = applicantCountries(job);
+  <span class="k">const</span> remote = job.isRemote === <span class="k">true</span> || /^remote\b/i.test(job.location) || job.workplaceType === 'Remote';
+  <span class="k">const</span> ld = { '@context': 'https://schema.org', '@type': 'JobPosting', title: job.title,
+    description: job.descriptionHtml, datePosted: job.publishedAt, url: pageUrl, directApply: <span class="k">false</span>,
+    employmentType: job.employmentType === 'FullTime' ? 'FULL_TIME' : job.employmentType?.toUpperCase(),
+    hiringOrganization: { '@type': 'Organization', name: 'Consensys', sameAs: 'https://consensys.com' },
+    identifier: { '@type': 'PropertyValue', name: 'Ashby', value: job.id } };
+  <span class="k">if</span> (remote || !countries.length || REGION_COUNTRIES[strip(job.location)]) ld.jobLocationType = 'TELECOMMUTE';
+  <span class="k">if</span> (countries.length) ld.applicantLocationRequirements = countries.map((name) =&gt; ({ '@type': 'Country', name }));
+  <span class="k">return</span> ld; <span class="c">// never fall back to a default country</span>
+}
+
+<span class="k">export const</span> sitemapEntries = (jobs, slugOf) =&gt; jobs.filter((j) =&gt; j.isListed)
+  .map((j) =&gt; ({ loc: `https://consensys.com/careers/${slugOf(j)}`, lastmod: (j.updatedAt || j.publishedAt).slice(0, 10) }));</pre>
+<p>Tested against your live Ashby feed, saved 11 Dec 2026 (<code>node --test</code>):</p>
+<pre>✔ every listed role gets a JobPosting, including the APAC grad role
+✔ Europe-only roles never claim the United States
+✔ a role listed in Europe and the US keeps the US
+✔ once HR fills a region, its countries appear
+✔ remote roles are TELECOMMUTE
+✔ sitemap lists one URL per listed role
+<span class="k"># tests 6  # pass 6  # fail 0</span></pre>
+<p>After deploy, this line should print two non-zero counts: the grad page's JobPosting matches (the other role pages print 2 today, the grad page prints 0), then 4 role URLs in the sitemap (today 0):</p>
+<pre>curl -s https://consensys.com/careers/devops-grad | grep -o '"@type":"JobPosting"' | wc -l; curl -s https://consensys.com/sitemap_1.xml https://consensys.com/sitemap_2.xml | grep -oE '/careers/(devops-grad|head-of-engineering|soc-analyst|software-systems-architect)&lt;' | wc -l</pre>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>Fourteen runners. Which one finishes last?</h2>
+<p>The role is about making Java developers faster with GitHub Actions. Besu's acceptance suite already runs on 14 runners, and it is split by the time each test took on the last merged PR, using <code>.github/scripts/splitTestsByTime.sh</code>. This is a port of that greedy split for the browser. Drop the <code>TEST-*.xml</code> files from an <code>acceptance-node-*-test-results</code> artifact, or load the sample, then change the runner count and see where adding runners stops helping. Nothing is uploaded.</p>
+<div class="demo">
+<div class="controls">
+<label for="n">Runners: <span id="nv">14</span></label><input id="n" type="range" min="1" max="24" value="14">
+<button class="btn s d" id="sample" type="button">Load sample</button>
+</div>
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose JUnit XML files">Drop TEST-*.xml files here, or click to choose. Files stay on this device.<input id="file" type="file" accept=".xml" multiple hidden></div>
+<p class="note" id="src">Sample: the 64 <code>*AcceptanceTest</code> classes in besu-eth/besu main (11 Dec 2026), each given a made-up duration, so you can see how it works. Use your own reports for real numbers.</p>
+<div class="stats">
+<div class="stat"><b id="sWall">-</b><span>predicted wall-clock (slowest runner)</span></div>
+<div class="stat"><b id="sIdeal">-</b><span>perfect balance (total ÷ runners)</span></div>
+<div class="stat"><b id="sImb">-</b><span>time lost to imbalance</span></div>
+<div class="stat"><b id="sFloor">-</b><span>floor: longest single class</span></div>
+</div>
+<div class="bars" id="bars" role="list"></div>
+<p class="note">The dashed line is perfect balance and the red bar is the runner that finishes last. Click a bar to see the Gradle command that runner would get.</p>
+<pre class="cmd" id="cmd"></pre>
+<h3>What more runners would buy</h3>
+<div class="scroll"><table class="tbl" id="what"><thead><tr><th>Runners</th><th>Wall-clock</th><th>vs. now</th><th>Runner-minutes</th></tr></thead><tbody></tbody></table></div>
+<p class="note" id="skipped"></p>
+</div>
+<h3>How it works</h3>
+<p>Each report adds up its <code>testcase/@time</code> values under the first testcase's classname, as the script's <code>xmlstarlet</code> call does. Classes are sorted longest first, and each goes to the runner with the smallest total so far. Runner <i>i</i> starts at <i>i</i> ms, so ties go round-robin. Durations that are zero, longer than 900 s or not numbers are treated as unknown. Those classes, and any duplicate names, are placed round-robin after the timed ones, as in the script. The wall-clock can't drop below the longest single class. The table shows where adding runners stops helping.</p>
+</div></section>
+
+<section><div class="wrap">
+<p class="kicker">DevOps Grad · APAC, remote</p>
+<h2>Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai studying data science. I like build and test tooling that tells you exactly what went wrong.</p>
+<div class="grid">
+<div class="card"><h3>Implement and support CI/CD pipelines in GitHub Actions</h3><p>Before writing the split planner on this page, I read Besu's workflows and its split script line by line. This page ships through a GitHub Pages deploy.</p></div>
+<div class="card"><h3>Setup monitoring and tracking tools</h3><p>I measure before I tune. My Hindi voice LoRA lab reports WER, CER and timing on every run, and my on-device speech-to-speech pipeline streams 24 kHz PCM over WebSockets, so latency had to be tracked from the start.</p></div>
+<div class="card"><h3>Ability to debug, optimize code, and automate routine tasks</h3><p>I built an exam timetable generator for NMIMS with OR-Tools CP-SAT. It reads the spreadsheets itself, and an independent validator re-checks every timetable it produces.</p></div>
+<div class="card"><h3>Tertiary qualification in Computer Science or related discipline</h3><p>B.Tech in Data Science at NMIMS MPSTME (2025–2028), after a diploma in EEC at SBM Polytechnic. Day to day I work in Python, TypeScript, Docker and PostgreSQL.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>I can overlap with Australian, US or EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the grad role back in Google Jobs this week?</h2>
+<p>I can ship the job markup and sitemap fix, wire the split planner into the acceptance-tests job summary, or start on whatever slows your Java builds down most.</p>
+<p><a href="mailto:kanishkthakar@gmail.com" style="color:var(--black);font-weight:700">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/consensys" style="color:var(--black)">The code on GitHub</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 11 Dec 2026. Not affiliated with Consensys.</div></footer>
+
+<script>
+(function(){
+// live evidence strip: observed 11 Dec 2026
+var EV=[
+ ['/careers/devops-grad','APAC',null],
+ ['/careers/head-of-engineering','Remote - Europe','United States of America'],
+ ['/careers/soc-analyst','Remote - Europe','United States of America'],
+ ['/careers/software-systems-architect','Remote - Europe (+ US in Ashby)','United States of America']];
+var ev=document.getElementById('ev'),evm=document.getElementById('evm'),k=0;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function show(){var e=EV[k];ev.innerHTML='<span>GET consensys.com'+esc(e[0])+'</span><span>page says: '+esc(e[1])+'</span>'+(e[2]?'<span class="tag bad">JobPosting → '+esc(e[2])+'</span>':'<span class="tag bad">no JobPosting</span>');
+ evm.textContent='Live markup, checked 11 Dec 2026 · role '+(k+1)+' of '+EV.length;k=(k+1)%EV.length}
+show();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(show,3200);
+
+// sample: real class names from besu-eth/besu, made-up durations
+var NAMES='AbstractJsonRpcAuthenticationAcceptanceTest AccountLocalConfigPermissioningAcceptanceTest AccountLocalConfigPermissioningImportAcceptanceTest AdminAddPeerAcceptanceTest AllowlistPersistorAcceptanceTest AllowlistWithDnsPersistorAcceptanceTest BftAmsterdamRewardAcceptanceTest BftBlockRewardPaymentAcceptanceTest BftDiscardRpcAcceptanceTest BftProposalRpcAcceptanceTest BftProposeRpcAcceptanceTest BftSyncAcceptanceTest BftZeroValidatorsAcceptanceTest ClusterAcceptanceTest ClusterNoDiscoveryAcceptanceTest ClusterThreadNodeRunnerAcceptanceTest CodeDelegationTransactionAcceptanceTest CreateAccountAcceptanceTest DatabaseMigrationAcceptanceTest DebugGetModifiedAccountsAcceptanceTest DebugReplayBlockAcceptanceTest DebugSetHeadAcceptanceTest DeploySmartContractAcceptanceTest DeployTransactionAcceptanceTest EIP7708TransferLogAcceptanceTest EIP7778GasAccountingAcceptanceTest EIP7843SlotNumOpcodeAcceptanceTest EIP8024StackOpcodeAcceptanceTest EngineForkchoiceUpdatedV4TargetGasLimitAcceptanceTest EthEstimateGasAcceptanceTest EthEstimateGasZeroToleranceAcceptanceTest EthGetBlockByNumberAndHashShanghaiAcceptanceTest EthSendRawTransactionAcceptanceTest EventEmitterAcceptanceTest ExecutionEngineCancunBlockBuildingAcceptanceTest ExecutionEngineOsakaAcceptanceTest ExecutionEngineOsakaP2pDisabledAcceptanceTest ExecutionEngineParisAcceptanceTest ExecutionEnginePragueAcceptanceTest ExecutionEngineShanghaiAcceptanceTest ExecutionEngineSignedDivisionAcceptanceTest GossipTransactionAcceptanceTest Ibft2ToQbftMigrationAcceptanceTest JsonRpcHttpAuthenticationAcceptanceTest JsonRpcWebsocketAuthenticationAcceptanceTest JsonRpcWebsocketTlsAcceptanceTest MetricsAcceptanceTest MiningAcceptanceTest NetServicesAcceptanceTest NewPendingTransactionAcceptanceTest NodeLocalConfigPermissioningAcceptanceTest OpenTelemetryAcceptanceTest PrevRandaoContractAcceptanceTest PrevRandaoContractIbft2AcceptanceTest QbftBlockProductionLogAcceptanceTest QbftContractAcceptanceTest QbftTransactionGasLimitAcceptanceTest RevertReasonAcceptanceTest RpcApisTogglesAcceptanceTest SECP256R1AcceptanceTest SnapSyncForkRecoveryAcceptanceTest StaticNodesAcceptanceTest Web3JSupportAcceptanceTest Web3Sha3AcceptanceTest'.split(' ');
+function sample(){var s=7,out=[];function r(){s=(s*1103515245+12345)%2147483648;return s/2147483648}
+ NAMES.forEach(function(n,i){var t=20+Math.pow(r(),2.2)*560;if(i%17===3)t=0;out.push({cls:'org.hyperledger.besu.tests.acceptance.'+n,t:Math.round(t*1000)/1000})});
+ return out}
+
+var data=sample(),srcEl=document.getElementById('src'),srcTxt=srcEl.innerHTML;
+// faithful port of the greedy split in splitTestsByTime.sh
+function split(rows,N){var sums=[],groups=[],seen={},untimed=[];for(var i=0;i<N;i++){sums[i]=i;groups[i]=[]}
+ var timed=rows.filter(function(r){var ms=Math.floor(r.t*1000);return isFinite(ms)&&ms>0&&ms<=900000}).sort(function(a,b){return b.t-a.t});
+ timed.forEach(function(r){if(seen[r.cls])return;seen[r.cls]=1;var m=0;for(var i=1;i<N;i++)if(sums[i]<sums[m])m=i;groups[m].push(r);sums[m]+=Math.floor(r.t*1000)});
+ rows.forEach(function(r){if(!seen[r.cls]){seen[r.cls]=1;untimed.push(r)}});
+ untimed.forEach(function(r,j){groups[j%N].push(r)});
+ return{sums:sums.map(function(s,i){return s-i}),groups:groups,untimed:untimed.length}}
+function fmt(ms){var s=Math.round(ms/1000),m=Math.floor(s/60);return m+'m '+String(s%60).padStart(2,'0')+'s'}
+var sel=0;
+function render(){var N=+document.getElementById('n').value;document.getElementById('nv').textContent=N;if(sel>=N)sel=0;
+ var r=split(data,N),max=Math.max.apply(null,r.sums),tot=r.sums.reduce(function(a,b){return a+b},0),ideal=tot/N;
+ var floor=Math.max.apply(null,data.map(function(d){var ms=Math.floor(d.t*1000);return isFinite(ms)&&ms<=900000?ms:0}));
+ document.getElementById('sWall').textContent=fmt(max);document.getElementById('sIdeal').textContent=fmt(ideal);
+ document.getElementById('sImb').textContent=max?Math.round((max-ideal)/max*100)+'%':'-';document.getElementById('sFloor').textContent=fmt(floor);
+ var b=document.getElementById('bars');b.innerHTML='';var scale=Math.max(max,1);
+ r.sums.forEach(function(s,i){var row=document.createElement('div');row.className='brow'+(s===max?' max':'')+(i===sel?' sel':'');row.setAttribute('role','listitem');row.tabIndex=0;
+  row.innerHTML='<span>#'+i+'</span><span class="btrack"><span class="bfill" style="display:block;width:'+(s/scale*100)+'%"></span><span class="ideal" style="left:'+(ideal/scale*100)+'%"></span></span><span>'+fmt(s)+'</span>';
+  row.onclick=row.onkeydown=function(e){if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;sel=i;render()};b.appendChild(row)});
+ var g=r.groups[sel].map(function(x){return x.cls});
+ document.getElementById('cmd').textContent='# runner '+sel+' of '+N+' · '+g.length+' classes · predicted '+fmt(r.sums[sel])+'\n./gradlew :acceptanceTest:test'+(g.length?' --tests '+g.join(' --tests '):'');
+ var tb=document.querySelector('#what tbody');tb.innerHTML='';
+ [Math.max(1,N-4),N,N+2,N+4,N+8].filter(function(v,i,a){return v<=48&&a.indexOf(v)===i}).forEach(function(k){var q=split(data,k),w=Math.max.apply(null,q.sums);
+  var tr=document.createElement('tr');tr.innerHTML='<td>'+k+(k===N?' (now)':'')+'</td><td>'+fmt(w)+'</td><td>'+(k===N?'-':(w<max?'−':'+')+fmt(Math.abs(max-w)))+'</td><td>'+Math.round(w*k/60000)+'</td>';tb.appendChild(tr)});
+ document.getElementById('skipped').textContent=r.untimed+' of '+data.length+' classes had no usable time and were placed round-robin, as in the script.'}
+document.getElementById('n').oninput=render;
+document.getElementById('sample').onclick=function(){data=sample();srcEl.innerHTML=srcTxt;render()};
+var drop=document.getElementById('drop'),file=document.getElementById('file');
+drop.onclick=function(){file.click()};drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click()}};
+['dragenter','dragover'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.add('on')})});
+['dragleave','drop'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.remove('on')})});
+drop.addEventListener('drop',function(e){load(e.dataTransfer.files)});file.onchange=function(){load(file.files)};
+function load(files){var list=[].slice.call(files).filter(function(f){return /\.xml$/i.test(f.name)}),out=[],bad=0,left=list.length;if(!left)return;
+ list.forEach(function(f){var fr=new FileReader();fr.onload=function(){try{var x=new DOMParser().parseFromString(fr.result,'application/xml');var tc=x.getElementsByTagName('testcase');
+  if(!tc.length){bad++}else{var t=0;for(var i=0;i<tc.length;i++)t+=parseFloat(tc[i].getAttribute('time')||'0');out.push({cls:tc[0].getAttribute('classname')||f.name,t:t})}}catch(e){bad++}
+  if(--left===0){if(out.length){data=out;srcEl.textContent='Your reports: '+out.length+' classes from '+list.length+' files'+(bad?' ('+bad+' had no testcase and were skipped)':'')+'. Nothing left this page.';sel=0;render()}else{srcEl.textContent='None of those files had a <testcase>.'}}};fr.readAsText(f)})}
+render();
+})();
+</script>
+</body>
+</html>
