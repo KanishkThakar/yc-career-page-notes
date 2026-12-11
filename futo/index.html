@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Every missing page on immich.app answers 200 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Any URL on immich.app that does not exist, including /sitemap.xml, returns the homepage with HTTP 200. The one-line fix, plus a backup dry-run that hashes photos in the browser the way the Immich app does. Job sample by Kanishk Thakar for the Mobile Developer - Immich role.">
+<meta property="og:title" content="Ask immich.app for a page that isn't there. You get the homepage, with a 200.">
+<meta property="og:description" content="The fix, and an in-browser backup dry-run: SHA-1 checksums, the bulk-upload-check request, and a background queue that survives being killed. Job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/futo/">
+<style>
+:root{--bg:#0e0f12;--card:#17191f;--line:#2a2e38;--fg:#e8eaf0;--mut:#a3a9b8;--pri:#a9c1f7;--pri2:#4250af;--ok:#7fd8a4;--bad:#f2a0a0;--r:1rem;--font:"Google Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 var(--font)}
+a{color:var(--pri)}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{border-bottom:1px solid var(--line);font-size:.85rem;color:var(--mut);padding:.6rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.5rem 0 2.5rem}
+blockquote{margin:0 0 1.5rem;padding:.9rem 1.1rem;border-left:3px solid var(--pri);background:var(--card);border-radius:0 var(--r) var(--r) 0;font-family:var(--mono);font-size:.9rem;color:var(--mut)}
+blockquote cite{display:block;font-family:var(--font);font-style:normal;font-size:.8rem;margin-top:.35rem}
+h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.1;margin:.2rem 0 1rem;letter-spacing:-.02em}
+h2{font-size:clamp(1.45rem,3.4vw,2rem);line-height:1.2;margin:0 0 .8rem;letter-spacing:-.01em}
+h3{font-size:1.1rem;margin:0 0 .4rem}
+.lead{font-size:1.1rem;color:#cfd3de;max-width:48rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-block;padding:.7rem 1.3rem;border-radius:999px;background:var(--pri);color:#10131c;font-weight:600;text-decoration:none;border:0;font:600 .95rem var(--font);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--pri);border:1px solid var(--pri)}
+.btn:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+section{padding:2.8rem 0;border-top:1px solid var(--line)}
+.kicker{color:var(--pri);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin:0 0 .5rem}
+.strip{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(14.5rem,1fr))}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:.8rem .9rem;font-family:var(--mono);font-size:.8rem;overflow-wrap:anywhere}
+.ev b{color:var(--bad)}.ev .n{color:var(--mut);display:block;font-family:var(--font);font-size:.75rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:1rem}
+.tbl th,.tbl td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--mut);font-weight:600}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre{background:#0a0b0e;border:1px solid var(--line);border-radius:var(--r);padding:1rem;overflow-x:auto;font:.8rem/1.55 var(--mono);color:#d7dbe6;margin:.8rem 0}
+code{font-family:var(--mono);font-size:.88em}
+.bad{color:var(--bad)}.ok{color:var(--ok)}
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:.8rem 1rem;margin-top:1rem}
+summary{cursor:pointer;font-weight:600}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.3rem 0;font-size:.92rem}
+.cards{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));margin-top:1.2rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem}
+.card p{margin:0;color:#cfd3de;font-size:.95rem}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;margin-top:1rem}
+.row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin:.6rem 0}
+label{font-size:.9rem;color:#cfd3de}
+select,input[type=number]{background:#0a0b0e;color:var(--fg);border:1px solid var(--line);border-radius:.6rem;padding:.4rem .5rem;font:inherit;font-size:.9rem}
+input[type=file]{max-width:100%;font-size:.85rem;color:var(--mut)}
+.small{font-size:.83rem;color:var(--mut)}
+.qt{width:100%;border-collapse:collapse;font-size:.8rem}
+.qt td,.qt th{padding:.35rem .4rem;border-bottom:1px solid var(--line);text-align:left;font-family:var(--mono);overflow-wrap:anywhere}
+.pill{display:inline-block;padding:.05rem .5rem;border-radius:999px;font-size:.72rem;font-family:var(--font);font-weight:600}
+.p-acc{background:#1d3324;color:var(--ok)}.p-rej{background:#3a1f22;color:var(--bad)}.p-up{background:#1e2742;color:var(--pri)}.p-wait{background:#2a2e38;color:var(--mut)}
+#log{max-height:14rem;overflow:auto;font:.76rem/1.5 var(--mono);background:#0a0b0e;border:1px solid var(--line);border-radius:.6rem;padding:.6rem;margin-top:.6rem;white-space:pre-wrap}
+.bar2{height:.5rem;background:#0a0b0e;border-radius:999px;overflow:hidden;border:1px solid var(--line)}.bar2 i{display:block;height:100%;width:0;background:var(--pri);transition:width .2s}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mut);font-size:.85rem}
+.cta{background:linear-gradient(180deg,#171c2c,#13151b);border:1px solid #2e3858;border-radius:var(--r);padding:1.6rem}
+@media (max-width:480px){body{font-size:16px}header.hero{padding:2.2rem 0 1.8rem}.tbl{font-size:.8rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with FUTO or Immich</span><span>Kanishk Thakar · 11 Dec 2026 · for Mobile Developer - Immich</span></div></div>
+<main>
+<header class="hero"><div class="wrap">
+<blockquote>User-agent: *<br>Disallow:<cite>immich.app/robots.txt, first line: “# allow crawling everything by default”</cite></blockquote>
+<p class="kicker">Mobile Developer - Immich · job sample</p>
+<h1>Ask immich.app for a page that isn't there. You get the homepage, with a 200.</h1>
+<p class="lead">I requested 8 made-up URLs on immich.app, including <code>/sitemap.xml</code>. All 8 came back <code>200 OK</code> with the same 24,049-byte homepage, titled “Immich”, with no canonical tag. docs.immich.app and futo.tech send a proper 404 for the same kind of path. The cause is one adapter option in the site build, and I wrote the fix and a check for it. For the role itself, I built a backup dry-run: it hashes your photos in the browser the way the Immich app does, builds the real <code>bulk-upload-check</code> request, and runs an upload queue that survives being killed.</p>
+<div class="btns"><a class="btn" href="#demo">Try the backup dry-run</a><a class="btn ghost" href="#evidence">See the 8 responses</a></div>
+</div></header>
+
+<section id="evidence" aria-labelledby="ev-h"><div class="wrap">
+<p class="kicker">Live evidence · checked 11 Dec 2026, 09:32 UTC</p>
+<h2 id="ev-h" class="small" style="font-size:1rem;color:var(--mut);font-weight:400">curl -s -o /dev/null -w '%{http_code}' on each path. Every one returns the homepage.</h2>
+<div class="strip">
+<div class="ev"><span class="n">response 1 of 8</span>/sitemap.xml → <b>200</b> text/html, 24,049 B, &lt;title&gt;Immich</div>
+<div class="ev"><span class="n">response 2 of 8</span>/this-page-does-not-exist → <b>200</b> 24,049 B</div>
+<div class="ev"><span class="n">response 3 of 8</span>/download/android → <b>200</b> 24,049 B</div>
+<div class="ev"><span class="n">response 4 of 8</span>/blog/no-such-post → <b>200</b> 24,049 B</div>
+<div class="ev"><span class="n">response 5 of 8</span>/app/photos → <b>200</b> 24,049 B</div>
+<div class="ev"><span class="n">response 6 of 8</span>/old-page.html → <b>200</b> 24,049 B</div>
+<div class="ev"><span class="n">response 7 of 8</span>/.well-known/nope → <b>200</b> 24,049 B</div>
+<div class="ev"><span class="n">response 8 of 8</span>/docs-old/x → <b>200</b> 24,049 B</div>
+</div>
+</div></section>
+
+<section aria-labelledby="found-h"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2 id="found-h">Eight wrong URLs. Eight homepages. Zero 404s.</h2>
+<p>A missing page should say it is missing. On immich.app it does not: every unknown path returns the homepage with status 200. A crawler that asks for <code>/sitemap.xml</code> gets HTML instead of XML, so the site has no sitemap. Search engines treat these as “soft 404s” and can index the same homepage under any URL someone links to by mistake. A person who follows an old or mistyped link lands on the homepage with no hint that the page they wanted is gone.</p>
+<p>The cause is in <a href="https://github.com/immich-app/static-pages/blob/main/apps/root.immich.app/vite.config.ts">apps/root.immich.app/vite.config.ts</a>: the site is built with <code>adapter: adapter()</code> from <code>@sveltejs/adapter-static</code> with no fallback page, so the build has no top-level <code>404.html</code>. Cloudflare Pages (the <code>server: cloudflare</code> header) treats a project without a top-level 404.html as a single-page app and serves the root page for every unmatched path.</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Checked 11 Dec 2026</th><th>immich.app (now)</th><th>docs.immich.app / futo.tech (correct)</th></tr></thead>
+<tbody>
+<tr><td>Status for a made-up path</td><td class="bad">200 (8 of 8)</td><td class="ok">404 (7 of 7 on docs, 1 of 1 on futo.tech)</td></tr>
+<tr><td>Body for a made-up path</td><td class="bad">homepage, 24,049 B, title “Immich”</td><td class="ok">a “page not found” page</td></tr>
+<tr><td>/sitemap.xml</td><td class="bad">200 text/html (the homepage)</td><td class="ok">docs: 200 XML, 81 URLs</td></tr>
+<tr><td>robots.txt</td><td>200, allows everything, no Sitemap line</td><td>docs: 200</td></tr>
+<tr><td>Canonical tag on the soft-404 page</td><td class="bad">none</td><td>n/a</td></tr>
+<tr><td>Real pages (/, /download, /blog, /roadmap, /cursed-knowledge, /privacy-policy)</td><td class="ok">200, unaffected</td><td>n/a</td></tr>
+</tbody></table></div>
+<details><summary>Full audit (passive, 11 Dec 2026): what else I checked</summary>
+<ul>
+<li><b>docs.immich.app sitemap:</b> 81 of 81 URLs end in 200. All 81 are listed without a trailing slash and answer 308 to the slash version first; the docs root takes 2 hops (307 → 308). Canonicals match the final URL on 81 of 81. Titles: one duplicate (“Quick start | Immich”, the root and /overview/quick-start). 2 of 81 have no meta description; /blog has no h1 and /guides/external-library has 4. og:image present on 81 of 81. <code>lang="en"</code> on 81 of 81. 107 &lt;img&gt; tags without alt across the 81 pages.</li>
+<li><b>Links on all 81 docs pages:</b> 419 unique absolute links, 396 return 200. Not real breakages: 11 are 403 from bot protection (Cloudflare, npm, Weblate, Stack Overflow), 6 are example or localhost hosts, and the rest are redirects. One real dead target: <code>/cdn-cgi/l/email-protection</code> (404) on 3 pages, which is Cloudflare email obfuscation and only breaks with JavaScript off.</li>
+<li><b>immich.app home and download pages:</b> 31 unique links, 30 return 200 and 1 is a Weblate 403 (bot protection). The download page still links Docker Compose and Kubernetes through the old <code>immich.app/docs/…</code> path, which costs 2 extra hops (307 → 308) before the docs page.</li>
+<li><b>App store routes:</b> get.immich.app/android → Google Play, /ios → App Store, /fdroid → app.futo.org F-Droid repo: all 200.</li>
+<li><b>Accessibility:</b> <code>lang="en"</code> on immich.app; 0 images without alt in the homepage HTML.</li>
+<li><b>Performance (homepage):</b> 24 KB HTML plus 38 preloaded JS and CSS files totalling 736 KB (uncompressed bytes as downloaded); no source maps referenced.</li>
+<li><b>Passive security hygiene:</b> http → https with a 301. Response headers include <code>Referrer-Policy</code> and <code>X-Content-Type-Options</code>; no HSTS, CSP, frame-ancestors or Permissions-Policy header on the homepage. <code>/.well-known/security.txt</code> is present but its <code>Expires: 2026-05-01T23:59:00.000Z</code> passed 223 days before this check (RFC 9116 asks readers to treat an expired file as stale); the file was last edited on 15 Sep 2026 without moving that date.</li>
+<li><b>Functional check:</b> I followed the download page as a new user would: each install route resolved to its store or docs page.</li>
+</ul></details>
+</div></section>
+
+<section aria-labelledby="fix-h"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2 id="fix-h">Give the build a 404.html.</h2>
+<p>Passing <code>fallback: '404.html'</code> to adapter-static makes SvelteKit write a top-level 404.html. Cloudflare Pages then stops treating the site as a single-page app and serves that file with status 404 for any path that has no prerendered page. SvelteKit's client router starts on it and shows the site's normal error page, so people still see the Immich header and navigation.</p>
+<p>It leaves everything else alone: every prerendered page is still a real file, the <code>_redirects</code> rules (old <code>/docs/*</code> links, old blog slugs) run before the fallback, and the build still fails on broken internal links through the existing <code>handleHttpError</code>. Bumping the expired <code>Expires</code> line in security.txt is a one-line follow-up.</p>
+<pre><code>// apps/root.immich.app/vite.config.ts
+-      adapter: adapter(),
++      adapter: adapter({ fallback: '404.html' }),
+
+// apps/root.immich.app/static/.well-known/security.txt
+-Expires: 2026-05-01T23:59:00.000Z
++Expires: 2027-12-31T23:59:00.000Z</code></pre>
+<p>The check below asks for 8 paths that should not exist and passes only on a 404. Its output today, against both sites:</p>
+<pre><code>$ ./check-404.sh https://immich.app
+FAIL 200 /sitemap.xml
+FAIL 200 /this-page-does-not-exist
+FAIL 200 /download/android
+FAIL 200 /blog/no-such-post
+FAIL 200 /app/photos
+FAIL 200 /old-page.html
+FAIL 200 /.well-known/nope
+FAIL 200 /docs-old/x
+pass 0, fail 8
+
+$ ./check-404.sh https://docs.immich.app     # control: also behind Cloudflare, has a 404 page
+FAIL 200 /sitemap.xml        # expected: docs has a real sitemap
+ok   404 /this-page-does-not-exist
+...                          (6 more ok)
+pass 7, fail 1</code></pre>
+<pre><code>#!/usr/bin/env bash
+# check-404.sh: run after deploy; exits non-zero if any made-up path is not a 404
+base="$1"; pass=0; fail=0
+for p in /sitemap.xml /this-page-does-not-exist /download/android /blog/no-such-post \
+         /app/photos /old-page.html /.well-known/nope /docs-old/x; do
+  code=$(curl -s -o /dev/null -w '%{http_code}' "$base$p")
+  if [ "$code" = "404" ]; then pass=$((pass+1)); echo "ok   $code $p"
+  else fail=$((fail+1)); echo "FAIL $code $p"; fi
+done
+echo "pass $pass, fail $fail"; [ $fail -eq 0 ]</code></pre>
+<p>One-line proof after deploy: <code>curl -s -o /dev/null -w '%{http_code}\n' https://immich.app/this-page-does-not-exist</code> should print <code>404</code>. (If a real sitemap is added later, drop <code>/sitemap.xml</code> from the list.)</p>
+</div></section>
+
+<section id="demo" aria-labelledby="demo-h"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2 id="demo-h">Backup dry-run: hash, check, queue, get killed, resume.</h2>
+<p>The posting lists “background sync, upload pipelines” and “managing remote vs. local asset state”. This demo walks through that path with your own files. Nothing leaves the page.</p>
+<div class="demo">
+<div class="row"><input type="file" id="files" multiple accept="image/*,video/*" aria-label="Choose photos or videos"><button class="btn ghost" id="sample" type="button">Use a sample set</button></div>
+<div class="row"><label for="onserver">Pretend the server already has the first</label><input type="number" id="onserver" min="0" max="50" value="2" style="width:4.5rem"><label for="onserver">files</label></div>
+<div class="row"><button class="btn" id="hash" type="button">1 · Hash and check</button><span class="small" id="hstat">Pick files or use the sample set.</span></div>
+<div class="scroll"><table class="qt" id="tbl" aria-live="polite"><thead><tr><th>id (filename)</th><th>size</th><th>SHA-1</th><th>check</th><th>queue</th></tr></thead><tbody></tbody></table></div>
+<details><summary>Request and response bodies (POST /api/assets/bulk-upload-check)</summary><pre id="req">(run step 1)</pre><pre id="res">(run step 1)</pre></details>
+<h3 style="margin-top:1.2rem">2 · Upload queue under device rules</h3>
+<div class="row">
+<label for="net">Network</label><select id="net"><option value="wifi">Wi-Fi</option><option value="cell">Cellular</option><option value="none">Offline</option></select>
+<label><input type="checkbox" id="wifionly" checked> Wi-Fi only</label>
+<label><input type="checkbox" id="charging" checked> Charging</label>
+<label><input type="checkbox" id="needcharge"> Require charging</label>
+<label for="fail">Failure rate</label><select id="fail"><option value="0">0%</option><option value="0.2" selected>20%</option><option value="0.5">50%</option></select>
+</div>
+<div class="row"><button class="btn" id="run" type="button">Start background run</button><button class="btn ghost" id="kill" type="button">OS kills the app</button><button class="btn ghost" id="reset" type="button">Reset queue</button></div>
+<div class="bar2" aria-hidden="true"><i id="prog"></i></div>
+<div id="log" role="log" aria-live="polite">Queue idle.</div>
+</div>
+<p><b>How it works.</b> Step 1 reads each file with the File API and hashes it with <code>crypto.subtle.digest('SHA-1')</code>. Immich's own API takes SHA-1 checksums for exactly this check (the <code>checkBulkUpload</code> operation in <a href="https://github.com/immich-app/immich/blob/main/open-api/immich-openapi-specs.json">immich-openapi-specs.json</a>), and the request and response here use that schema's field names: <code>assets[].id</code>, <code>assets[].checksum</code>, <code>results[].action</code>, <code>reason</code>. The “server” is a local set: the first N files, plus anything already accepted in this batch, so an identical file picked twice is rejected as a duplicate. Step 2 runs only accepted assets through a queue that checks the device rules before each item, retries a failure with backoff (1 s, 2 s, 4 s, then gives up), and writes each finished id to a journal. “OS kills the app” drops the in-flight item without marking it done; the next run reads the journal and resumes, so nothing is uploaded twice. Files over 200 MB are skipped to keep the tab responsive.</p>
+</div></section>
+
+<section aria-labelledby="fit-h"><div class="wrap">
+<p class="kicker">Mobile Developer - Immich · remote</p>
+<h2 id="fit-h">Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai. I have shipped mobile and on-device work with React Native (Expo) and Python; I have not shipped a Flutter app yet, and I'm saying so up front.</p>
+<div class="cards">
+<div class="card"><h3>Background sync, upload pipelines</h3><p>At Taiuo Tech I built Expo + FastAPI skin-analysis workflows for US clients: photos captured on the phone, a photo-quality gate before upload, and structured validation of every response. The dry-run above is the same shape for Immich's backup.</p></div>
+<div class="card"><h3>Async programming and background processing</h3><p>I built an on-device speech-to-speech pipeline (ASR, LLM, TTS on MLX) that streams 24 kHz PCM over WebSockets and handles interruption mid-stream, plus session memory. Cancellation and resume without losing state is the hard part there too.</p></div>
+<div class="card"><h3>Remote vs. local asset state</h3><p>My exam-timetable generator ingests messy spreadsheets, solves with OR-Tools CP-SAT, and then checks the result with an independent validator. I like a second source of truth for anything a user will rely on.</p></div>
+<div class="card"><h3>Work autonomously, write clearly</h3><p>This page is an example: I found the issue from the public site, traced it to the line in your open-source repo, wrote the fix and the check, and kept every claim tied to a request you can rerun.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US/EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section aria-labelledby="cta-h"><div class="wrap"><div class="cta">
+<h2 id="cta-h">Want the 404 fix shipped this week?</h2>
+<p>I can open the PR on static-pages with the check in CI, or start on a mobile backup issue of your choice.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/futo">code for this page</a></p>
+</div></div></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 11 Dec 2026. Not affiliated with FUTO or Immich. FUTO did not commission or review it.</div></footer>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+let items=[];const journal=new Set();let running=false,killed=false,timer=null;
+const tbody=$('#tbl tbody');
+function fmt(n){return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB'}
+function hex(buf){return Array.from(new Uint8Array(buf),b=>b.toString(16).padStart(2,'0')).join('')}
+function render(){tbody.innerHTML='';for(const it of items){const tr=document.createElement('tr');
+const chk=it.action?`<span class="pill ${it.action==='accept'?'p-acc':'p-rej'}">${it.action}${it.reason?' · '+it.reason:''}</span>`:'';
+const q=journal.has(it.id)?'<span class="pill p-acc">uploaded</span>':it.state==='up'?'<span class="pill p-up">uploading</span>':it.action==='accept'?'<span class="pill p-wait">'+(it.state||'waiting')+'</span>':'';
+tr.innerHTML=`<td>${esc(it.id)}</td><td>${fmt(it.size)}</td><td>${it.sum?it.sum.slice(0,12)+'…':''}</td><td>${chk}</td><td>${q}</td>`;tbody.appendChild(tr)}
+const acc=items.filter(i=>i.action==='accept');$('#prog').style.width=acc.length?(100*acc.filter(i=>journal.has(i.id)).length/acc.length)+'%':'0'}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function log(m){const l=$('#log');l.textContent+=(l.textContent==='Queue idle.'?'':'\n')+new Date().toISOString().slice(11,19)+'  '+m;l.textContent=l.textContent.replace(/^Queue idle\.\n?/,'');l.scrollTop=l.scrollHeight}
+$('#files').addEventListener('change',e=>{items=[...e.target.files].map(f=>({id:f.name,size:f.size,file:f}));journal.clear();render();$('#hstat').textContent=items.length+' file(s) ready.'});
+$('#sample').addEventListener('click',()=>{const names=['IMG_0001.HEIC','IMG_0002.HEIC','IMG_0003.JPG','VID_0004.MOV','IMG_0005.JPG','IMG_0005 (1).JPG','PXL_0006.jpg','Screenshot_0007.png','IMG_0008.HEIC','VID_0009.mp4'];
+items=names.map((n,i)=>{const seed=n==='IMG_0005 (1).JPG'?4:i;const len=2000+seed*733;const a=new Uint8Array(len);let x=seed*2654435761>>>0;for(let k=0;k<len;k++){x=(x*1103515245+12345)>>>0;a[k]=x>>>24}return{id:n,size:len,file:new Blob([a])}});
+journal.clear();render();$('#hstat').textContent='10 sample files (IMG_0005 (1).JPG is a byte-identical copy of IMG_0005.JPG).'});
+$('#hash').addEventListener('click',async()=>{if(!items.length){$('#hstat').textContent='Pick files or use the sample set first.';return}
+$('#hstat').textContent='Hashing…';const n=Math.max(0,parseInt($('#onserver').value||'0',10));const server=new Map();
+for(const it of items){if(it.size>200*1048576){it.sum=null;it.action='reject';it.reason='over 200 MB, not sent';continue}
+it.sum=hex(await crypto.subtle.digest('SHA-1',await it.file.arrayBuffer()))}
+items.slice(0,n).forEach((it,i)=>{if(it.sum)server.set(it.sum,'00000000-0000-4000-8000-'+String(i).padStart(12,'0'))});
+const req={assets:items.filter(i=>i.sum).map(i=>({id:i.id,checksum:i.sum}))};const results=[];
+for(const it of items){if(!it.sum)continue
+if(server.has(it.sum)){it.action='reject';it.reason='duplicate';results.push({id:it.id,action:'reject',reason:'duplicate',assetId:server.get(it.sum),isTrashed:false})}
+else{it.action='accept';it.reason='';server.set(it.sum,'pending:'+it.id);results.push({id:it.id,action:'accept'})}it.state=''}
+$('#req').textContent='POST /api/assets/bulk-upload-check\n'+JSON.stringify(req,null,2);$('#res').textContent='200 OK\n'+JSON.stringify({results},null,2);
+const a=results.filter(r=>r.action==='accept').length;$('#hstat').textContent=`${items.length} checked: ${a} to upload, ${items.length-a} not uploaded.`;journal.clear();render()});
+function blocked(){const net=$('#net').value;if(net==='none')return 'waiting: offline';if($('#wifionly').checked&&net!=='wifi')return 'waiting: Wi-Fi only';if($('#needcharge').checked&&!$('#charging').checked)return 'waiting: not charging';return null}
+function sleep(ms){return new Promise(r=>{timer=setTimeout(r,ms)})}
+async function runQueue(){if(running)return;const todo=items.filter(i=>i.action==='accept'&&!journal.has(i.id));if(!items.some(i=>i.action)){log('Run step 1 first.');return}
+if(!todo.length){log('Nothing left: every accepted asset is in the journal.');return}
+running=true;killed=false;log(`Run started. Journal has ${journal.size}; ${todo.length} to go.`);
+for(const it of todo){if(killed)break;let b=blocked();while(b&&!killed){it.state=b;render();log(it.id+' '+b);await sleep(1500);b=blocked()}
+if(killed)break;let tries=0,done=false;while(!done&&tries<4&&!killed){it.state='up';render();await sleep(500+Math.min(it.size,5e6)/1e4);if(killed)break;
+if(Math.random()<parseFloat($('#fail').value)){tries++;if(tries>=4){it.state='failed, will retry next run';log(it.id+' failed 4 times, left for next run');break}
+const wait=Math.pow(2,tries-1);it.state='retry in '+wait+'s';render();log(it.id+' upload failed, retry '+tries+' in '+wait+'s');await sleep(wait*1000)}
+else{journal.add(it.id);it.state='';done=true;log(it.id+' uploaded, journal += id')}}render()}
+if(killed){items.forEach(i=>{if(i.state==='up')i.state='interrupted'});log('Process killed. In-flight upload dropped, not marked done. Journal kept: '+journal.size+' id(s).')}
+else log('Run finished. '+items.filter(i=>i.action==='accept'&&journal.has(i.id)).length+' of '+items.filter(i=>i.action==='accept').length+' accepted assets in journal.');
+running=false;render()}
+$('#run').addEventListener('click',runQueue);
+$('#kill').addEventListener('click',()=>{if(!running){log('Nothing running to kill.');return}killed=true;clearTimeout(timer);timer=null;running=false;items.forEach(i=>{if(i.state==='up'||/^(waiting|retry)/.test(i.state||''))i.state='interrupted'});log('Process killed. In-flight upload dropped, not marked done. Journal kept: '+journal.size+' id(s). Press Start to resume.');render()});
+$('#reset').addEventListener('click',()=>{killed=true;clearTimeout(timer);running=false;journal.clear();items.forEach(i=>i.state='');log('Journal cleared.');render()});
+})();
+</script>
+</body>
+</html>
