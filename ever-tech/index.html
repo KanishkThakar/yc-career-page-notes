@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Click “We are Hiring” on Gauzy. You land on a job scraper · a job sample by Kanishk Thakar</title>
+<meta name="description" content="20 ever-co READMEs, Gauzy included, send “We are Hiring” to github.com/ever-co/jobs, which is now the Ever Jobs aggregator, and the hiring repo's 3 role links return 404. The fix with a check, plus an agent PR review gate and daily-update writer. Job sample by Kanishk Thakar for Product Engineer Intern, AI Operator.">
+<meta property="og:title" content="Click “We are Hiring” on Gauzy. You land on a job scraper.">
+<meta property="og:description" content="A two-line fix with a check (pass 0, fail 23 today; pass 23, fail 0 patched), and an in-browser agent PR review gate that drafts the client's daily update. Job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/ever-tech/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#0b0b0f;--txt:#26262c;--mut:#5a5a64;--line:#e5e5e5;--card:#fff;--cardline:#e2e8f0;--soft:#f5f5f5;--btn:#151619;--link:#2563eb;--ink:#007a4f;--red:#b42318;--amber:#92400e;--r:.5rem;--rxl:.75rem;--font:Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:16.5px/1.65 var(--font)}
+a{color:var(--link)}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{border-bottom:1px solid var(--line);font-size:.83rem;color:var(--mut);padding:.6rem 0;background:var(--soft)}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.4rem 0 2.8rem;background:radial-gradient(60rem 20rem at 20% 0,#eefaf4 0,#fff 70%)}
+blockquote{margin:0 0 1.5rem;padding:.9rem 1.1rem;border:1px solid var(--cardline);border-left:3px solid var(--ink);background:#fff;border-radius:var(--r);font:.84rem/1.6 var(--mono);color:var(--fg);overflow-wrap:anywhere}
+blockquote cite{display:block;font:normal .8rem var(--font);margin-top:.35rem;color:var(--mut)}
+h1,h2,h3{color:var(--fg);letter-spacing:-.02em}
+h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.1;margin:.2rem 0 1rem;font-weight:700}
+h2{font-size:clamp(1.45rem,3.4vw,1.95rem);line-height:1.2;margin:0 0 .8rem;font-weight:600}
+h3{font-size:1.02rem;margin:0 0 .4rem;font-weight:600}
+.lead{font-size:1.08rem;max-width:48rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-block;padding:.62rem 1.15rem;border-radius:var(--r);background:var(--btn);color:#fff;font:500 .94rem var(--font);text-decoration:none;border:1px solid var(--btn);cursor:pointer}
+.btn:hover{background:#2a2b30}
+.btn.ghost{background:#fff;color:var(--fg);border-color:var(--line)}
+.btn.sm{padding:.42rem .8rem;font-size:.85rem}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+section{padding:2.8rem 0;border-top:1px solid var(--line)}
+.kicker{color:var(--ink);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin:0 0 .5rem;font-family:var(--mono)}
+.strip{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}
+.ev{background:var(--card);border:1px solid var(--cardline);border-radius:var(--r);padding:.8rem .9rem;font-family:var(--mono);font-size:.76rem;overflow-wrap:anywhere;color:var(--fg)}
+.ev b{color:var(--red)}.ev .n{color:var(--mut);display:block;font-family:var(--font);font-size:.75rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:1rem}
+.tbl th,.tbl td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td{overflow-wrap:anywhere}.tbl th{background:var(--soft);color:var(--fg);font-weight:600}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre{background:#0b0b0f;color:#e6e6e6;border-radius:var(--r);padding:1rem;overflow-x:auto;font:.77rem/1.55 var(--mono);margin:.8rem 0}
+code{font-family:var(--mono);font-size:.86em}p code,li code,td code{overflow-wrap:anywhere;background:var(--soft);padding:0 .25em;border-radius:4px}
+.bad{color:var(--red)}.ok{color:var(--ink)}
+details{border:1px solid var(--cardline);border-radius:var(--r);padding:.8rem 1rem;margin-top:1rem}
+summary{cursor:pointer;font-weight:600;color:var(--fg)}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.35rem 0;font-size:.92rem}
+.cards{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));margin-top:1.2rem}
+.card{border:1px solid var(--cardline);border-radius:var(--rxl);padding:1.1rem;background:var(--card)}
+.card p{margin:0;font-size:.94rem}
+.demo{border:1px solid var(--cardline);border-radius:var(--rxl);padding:1.1rem;margin-top:1rem;background:#fcfcfc}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0}
+.two{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+label{font-size:.88rem;color:var(--fg);font-weight:500}
+textarea{width:100%;background:#fff;color:#111;border:1px solid #d4d4d8;border-radius:var(--r);padding:.5rem .6rem;font:.76rem/1.5 var(--mono);resize:vertical}
+#brief{min-height:7.5rem}#diff{min-height:15rem}
+.small{font-size:.83rem;color:var(--mut)}
+.msg code,#stats{overflow-wrap:anywhere;word-break:break-word}
+.msg{border-radius:var(--r);padding:.5rem .75rem;margin:.35rem 0;font-size:.88rem;border:1px solid transparent}
+.msg.e{background:#fef3f2;color:#7a271a;border-color:#fecdca}.msg.w{background:#fffaeb;color:#7a2e0e;border-color:#fedf89}.msg.g{background:#ecfdf3;color:#05603a;border-color:#abefc6}.msg.i{background:#f5f5f5;color:#26262c}
+.verdict{font-size:1.15rem;font-weight:700;margin:.9rem 0 .2rem;color:var(--fg)}
+.pill{display:inline-block;font:500 .72rem var(--mono);padding:.05rem .45rem;border-radius:999px;border:1px solid var(--cardline);margin-right:.3rem}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mut);font-size:.85rem}
+.cta{background:#0b0b0f;color:#e6e6e6;border-radius:var(--rxl);padding:1.6rem}
+.cta h2{color:#fff}.cta a{color:#9db7ff}
+@media (max-width:480px){header.hero{padding:2.2rem 0 1.8rem}.tbl{font-size:.8rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Ever Technologies</span><span>Kanishk Thakar · 11 Dec 2026 · for Product Engineer Intern — AI Operator</span></div></div>
+<main>
+<header class="hero"><div class="wrap">
+<blockquote>[We are Hiring: remote TypeScript / NestJS / Angular developers](https://github.com/ever-co/jobs#available-positions)<cite>ever-co/gauzy README.md, “P.S” section (8,943 stars). The same link is in 19 more ever-co READMEs.</cite></blockquote>
+<p class="kicker">Product Engineer Intern — AI Operator · job sample</p>
+<h1>Click “We are Hiring” on Gauzy. You land on a job scraper.</h1>
+<p class="lead">Every ever-co README that says “We are Hiring” links to <code>github.com/ever-co/jobs#available-positions</code>. That repo is now Ever Jobs, the NestJS job-board aggregator, and it has no Available Positions section. The real list moved to <code>ever-co/hiring</code>, and there all 3 role links point back at <code>ever-co/jobs/blob/master/…</code>, which returns 404. A developer who reads Gauzy and wants to join can’t reach a role description from GitHub at all. I wrote the two-line fix and a check (pass 0, fail 23 today; pass 23, fail 0 with the fix applied). For the role itself I built an agent PR review gate: paste a brief and an agent’s diff, and it says approve, request changes or take over, then drafts the client’s daily update.</p>
+<div class="btns"><a class="btn" href="#demo">Try the PR review gate</a><a class="btn ghost" href="#evidence">See the 23 failed links</a></div>
+</div></header>
+
+<section id="evidence" aria-labelledby="ev-h"><div class="wrap">
+<p class="kicker">Live evidence · checked 11 Dec 2026, 12:34 and 12:36 UTC</p>
+<h2 id="ev-h" style="font-size:1rem;color:var(--mut);font-weight:400">check_hiring_links.py against the ever-co org on GitHub: 23 hiring links, 0 reach a role.</h2>
+<div class="strip">
+<div class="ev"><span class="n">fail 1 of 23</span>hiring/README → ever-co/jobs/blob/master/ProductEngineerIntern.md → <b>404</b></div>
+<div class="ev"><span class="n">fail 2 of 23</span>hiring/README → …/ProductEngineer.md → <b>404</b></div>
+<div class="ev"><span class="n">fail 3 of 23</span>hiring/README → …/SeniorProductEngineerContract.md → <b>404</b></div>
+<div class="ev"><span class="n">fail 4 of 23</span>ever-co/charts → ever-co/jobs#available-positions → <b>no such section</b></div>
+<div class="ev"><span class="n">fail 5 of 23</span>ever-co/demand (1,875★) → ever-co/jobs#available-positions → <b>no such section</b></div>
+<div class="ev"><span class="n">fail 7 of 23</span>ever-co/gauzy (8,943★) → ever-co/jobs#available-positions → <b>no such section</b></div>
+<div class="ev"><span class="n">fail 19 of 23</span>ever-co/jobs → its own #available-positions → <b>no such section</b></div>
+<div class="ev"><span class="n">fail 23 of 23</span>ever-co/works → ever-co/jobs#available-positions → <b>no such section</b></div>
+</div>
+</div></section>
+
+<section aria-labelledby="found-h"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2 id="found-h">20 READMEs. One old address. Three dead role pages.</h2>
+<p>It looks like a repo rename collided. <code>ever-co/jobs</code> used to be the hiring page, with an “Available Positions” heading that READMEs linked to by anchor. The hiring page now lives at <code>ever-co/hiring</code> (default branch <code>master</code>, last commit 8 Dec 2026), and the name <code>ever-co/jobs</code> now belongs to Ever Jobs (default branch <code>develop</code>). GitHub only redirects an old repo name while nothing else uses it, so every old link now opens the aggregator. Its README even links to itself as the hiring page.</p>
+<p>The hiring README has the same problem one level down: its three role links still say <code>github.com/ever-co/jobs/blob/master/</code>. There is no <code>master</code> in Ever Jobs, GitHub falls back to <code>develop</code>, and the files aren’t there, so each one is a 404. The role files exist; they sit right next to that README. ever.tech/join is fine: its three role pages return 200 and carry valid JobPosting data with India in the applicant countries.</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Checked 11 Dec 2026</th><th>GitHub (now)</th><th>After the fix</th></tr></thead>
+<tbody>
+<tr><td>“We are Hiring” link in 20 READMEs</td><td class="bad">ever-co/jobs#available-positions (Ever Jobs README, no such heading)</td><td class="ok">ever-co/hiring#available-positions (heading present)</td></tr>
+<tr><td>Role links in ever-co/hiring</td><td class="bad">3 of 3 return 404</td><td class="ok">3 of 3 return 200 (relative links)</td></tr>
+<tr><td>Ever Jobs README line 1537</td><td class="bad">links to itself as the hiring page</td><td class="ok">links to ever-co/hiring</td></tr>
+<tr><td>ever.tech/join and the 3 /jobs pages</td><td class="ok">200, JobPosting JSON-LD valid</td><td class="ok">unchanged</td></tr>
+<tr><td><code>check_hiring_links.py</code></td><td class="bad">pass 0, fail 23</td><td class="ok">pass 23, fail 0</td></tr>
+</tbody></table></div>
+<details><summary>Full audit of ever.tech (passive, 11 Dec 2026): what else I checked</summary>
+<ul>
+<li><b>Routing:</b> 806 of 806 sitemap URLs (62 pages × 13 locales) return 200 with no redirect, fetched 4 at a time (median 1.25 s). <code>http://</code> and <code>www.</code> 301 to <code>https://ever.tech</code>. Made-up paths (<code>/made-up-page-xyz</code>, <code>/jobs/made-up-role</code>) return a real 404. robots.txt allows all and lists one sitemap; its long comment about <code>/server-sitemap.xml</code> is accurate, and the 301 it describes is in place.</li>
+<li><b>Metadata:</b> 806 of 806 pages have one self-referencing canonical, a meta description (0 over 160 characters), a title (0 over 60), exactly one h1, an og:image (one shared file, 200) and a <code>lang</code> that matches the locale. 0 pages are noindex. 22 titles repeat across 196 pages: the legal pages (cookies, privacy, security, sub-processors, terms) and a few service pages keep their English title in every locale. JSON-LD on 533 pages, 0 parse errors.</li>
+<li><b>Job pages:</b> the 3 roles × 13 locales are all in the sitemap. Each English role page has JobPosting data with datePosted 2026-10-25, <code>jobLocationType: TELECOMMUTE</code> and a 233-country <code>applicantLocationRequirements</code> list (India included), plus a BreadcrumbList.</li>
+<li><b>Accessibility:</b> 0 of 49,939 &lt;img&gt; tags across the 806 pages lack an alt attribute.</li>
+<li><b>Performance:</b> pages are heavy for their content: median HTML 506 KB, largest 1.45 MB (<code>/ru</code>), with a median of 25 script tags per page (Next.js chunks). No source maps referenced.</li>
+<li><b>Passive security hygiene:</b> HSTS (180 days), a CSP limited to <code>base-uri</code>/<code>object-src</code>/<code>frame-ancestors</code>, X-Frame-Options, X-Content-Type-Options, Referrer-Policy and Permissions-Policy are set. <code>/.well-known/security.txt</code> is present with an expiry in 2027.</li>
+<li><b>Functional check:</b> I read the application form on the intern page without submitting it: name, contact, GitHub/portfolio (required), résumé upload, a message, a work-type choice and an 18+ confirmation. The “Talent Network” option is pre-selected and publishes a public profile if accepted; the page says so clearly.</li>
+</ul></details>
+</div></section>
+
+<section aria-labelledby="fix-h"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2 id="fix-h">Point “We are Hiring” at ever-co/hiring, and make its role links relative.</h2>
+<p>Two text changes. In the 20 READMEs, replace <code>github.com/ever-co/jobs#available-positions</code> with <code>github.com/ever-co/hiring#available-positions</code> (or with <code>ever.tech/join</code> if that should be the one front door). In the hiring README, link each role file by its own name, so the link can never depend on another repo’s branch again.</p>
+<p>Nothing else moves: no repo is renamed, Ever Jobs keeps its name, and the role files stay where they are. The script below makes the change in a local clone of each repo; one commit per repo, or one PR per repo if you’d rather review them.</p>
+<pre><code># fix-hiring-links.sh: run from a folder holding clones of the ever-co repos
+grep -rl --include='README.md' --include='readme.md' 'github.com/ever-co/jobs#available-positions' . |
+  xargs sed -i.bak 's#github.com/ever-co/jobs\#available-positions#github.com/ever-co/hiring\#available-positions#g'
+# in ever-co/hiring/README.md: absolute links into another repo -&gt; relative links
+sed -i.bak -E 's#\(https://github.com/ever-co/jobs/blob/master/([A-Za-z]+\.md)\)#(\1)#g' hiring/README.md
+find . -name '*.bak' -delete</code></pre>
+<p class="small">The check, run against GitHub today and then with the same two rewrites applied to each README in memory:</p>
+<pre><code>$ python3 check_hiring_links.py
+FAIL hiring/README -&gt; https://github.com/ever-co/jobs/blob/master/ProductEngineerIntern.md (404)
+FAIL hiring/README -&gt; https://github.com/ever-co/jobs/blob/master/ProductEngineer.md (404)
+FAIL ever-co/gauzy -&gt; github.com/ever-co/jobs#available-positions (no such heading there)
+… 20 more
+pass 0  fail 23
+
+$ python3 check_hiring_links.py --patched
+pass hiring/README -&gt; https://github.com/ever-co/hiring/blob/master/ProductEngineerIntern.md (200)
+pass ever-co/gauzy -&gt; github.com/ever-co/hiring#available-positions
+… 21 more
+pass 23  fail 0</code></pre>
+<details><summary>check_hiring_links.py (standard library + the gh CLI)</summary>
+<pre id="checksrc"><code>"""check_hiring_links.py [--patched]: does every "We are Hiring" link in the ever-co org reach the open positions?
+Needs the GitHub CLI (gh) for READMEs and code search; follows links with plain HTTP."""
+import base64, json, re, subprocess, sys, urllib.request
+PATCHED = "--patched" in sys.argv  # apply the two rewrites in memory, then check
+def fix(text, repo):
+    text = text.replace("https://github.com/ever-co/jobs#available-positions", "https://github.com/ever-co/hiring#available-positions")
+    if repo == "ever-co/hiring":
+        text = re.sub(r"https://github\.com/ever-co/jobs/blob/master/(\w+\.md)", r"https://github.com/ever-co/hiring/blob/master/\1", text)
+    return text
+def gh(*a): return json.loads(subprocess.run(["gh", "api", *a], capture_output=True, text=True).stdout or "null")
+def readme(repo):
+    d = gh(f"repos/{repo}/readme"); t = base64.b64decode(d["content"]).decode() if d and "content" in d else ""
+    return fix(t, repo) if PATCHED else t
+def http(url):
+    try:
+        r = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "link-check"}), timeout=20)
+        return r.status, r.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e: return e.code, ""
+passed = failed = 0
+def result(ok, label):
+    global passed, failed
+    passed += ok; failed += (not ok); print(("pass " if ok else "FAIL ") + label)
+# 1) the three role links in the hiring README must open the role description
+for url in re.findall(r"\((https://github\.com/ever-co/[^)]+\.md)\)", readme("ever-co/hiring")):
+    st, body = http(url); result(st == 200 and "How to apply" in body, f"hiring/README -&gt; {url} ({st})")
+# 2) every org README's "We are Hiring" link must land on a README with an "Available Positions" heading
+hits = gh("-X", "GET", "search/code", "-f", 'q=org:ever-co "#available-positions"', "-f", "per_page=100")
+for repo in sorted({i["repository"]["full_name"] for i in (hits or {}).get("items", [])}):
+    for url in sorted(set(re.findall(r"https://github\.com/(ever-co/[\w.-]+)#available-positions", readme(repo)))):
+        target = readme(url); ok = bool(re.search(r"^#+\s*available positions", target, re.I | re.M))
+        result(ok, f"{repo} -&gt; github.com/{url}#available-positions" + ("" if ok else " (no such heading there)"))
+print(f"pass {passed}  fail {failed}")</code></pre></details>
+<p><b>Proof after the commits land, one line:</b> <code>python3 check_hiring_links.py</code> should print <code>pass 23  fail 0</code>. (The patched run uses <code>ever-co/hiring/blob/master/…</code>, which is where the relative links resolve on GitHub.)</p>
+</div></section>
+
+<section id="demo" aria-labelledby="demo-h"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2 id="demo-h">Agent PR review gate: approve, push back, or take over.</h2>
+<p>Your posting describes the operator’s day: turn a ticket into a task an agent can run, “review every pull request and reply before the client sees it”, build yourself “the parts agents should not (architecture, security-sensitive code, data migrations)”, and write the client’s daily update. This gate does the first pass of that review. Paste the task brief (with a <code>scope:</code> line) and the agent’s diff, or load one of the two samples written against Gauzy’s real package layout. It reads the diff in your browser; nothing is sent anywhere.</p>
+<div class="demo">
+<div class="row">
+<button class="btn sm" id="s1" type="button">Sample: clean agent PR</button>
+<button class="btn sm" id="s2" type="button">Sample: risky agent PR</button>
+<button class="btn sm ghost" id="run" type="button">Review again</button>
+</div>
+<div class="two">
+<div><label for="brief">Task brief (one <code>scope:</code> line of globs)</label><textarea id="brief" spellcheck="false"></textarea></div>
+<div><label for="diff">Agent’s diff (unified, as from <code>git diff</code>)</label><textarea id="diff" spellcheck="false"></textarea></div>
+</div>
+<div class="verdict" id="verdict" aria-live="polite"></div>
+<div id="stats" class="small"></div>
+<div id="findings"></div>
+<div class="two" style="margin-top:.6rem">
+<div><label for="comment">Review comment for the agent</label><textarea id="comment" readonly style="min-height:10rem"></textarea></div>
+<div><label for="update">Client daily update (draft)</label><textarea id="update" readonly style="min-height:10rem"></textarea></div>
+</div>
+<p class="small" id="tests"></p>
+</div>
+<p><b>How it works.</b> The diff is split into files with added, removed, new and deleted lines. Each file is matched against the brief’s <code>scope:</code> globs (<code>*</code> within a folder, <code>**</code> across folders). Then nine rules run, each tied to a line in your posting: migrations and auth, guard, permission or crypto paths go to a human (take over); added lines that look like keys or tokens block the merge; deleted tests, removed <code>expect(</code> lines or a new <code>.only(</code> ask for changes; source files changed with no spec touched, a lockfile changed without <code>package.json</code>, and diffs over 400 changed lines get a warning; <code>console.log</code> and <code>debugger</code> are nits. The worst rule sets the verdict. The comment is written to the agent; the update is written to the client and says only what shipped, what is waiting and why. 8 self-tests run on page load.</p>
+</div></section>
+
+<section aria-labelledby="fit-h" style="background:#fafafa"><div class="wrap">
+<p class="kicker">Product Engineer Intern — AI Operator · remote</p>
+<h2 id="fit-h">Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai, studying Data Science at NMIMS and building client and personal projects alongside.</p>
+<div class="cards">
+<div class="card"><h3>Shipped something real — show us the repo</h3><p>At Taiuo Tech I build FastAPI + Next.js + Expo skin-analysis workflows for US clients, with local vision models, photo-quality gates and validated structured responses. This page and its check script are public too.</p></div>
+<div class="card"><h3>TypeScript or another typed language, Git, basic SQL, basic HTTP</h3><p>TypeScript, Python and SQL day to day, with React/Next.js, Node, FastAPI, PostgreSQL and Docker. The check above talks to GitHub’s API and plain HTTP; the gate is plain TypeScript-style JavaScript.</p></div>
+<div class="card"><h3>Used an AI coding agent for more than autocomplete</h3><p>My Human Graph project runs local voice agents (Ollama, Playwright) behind an approval step with a receipt for every action, because an agent that acts without review will eventually act wrongly. The PR gate is the same rule for code.</p></div>
+<div class="card"><h3>Written English good enough for a daily client update</h3><p>Every page in this series, this one included, is written for a busy reader: what broke, the count, the fix, the proof. The gate’s update box is the format I’d use for clients.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with EU and Israel hours, work 40 hours a week and start immediately.</p></div>
+</div>
+</div></section>
+
+<section aria-labelledby="cta-h"><div class="wrap"><div class="cta">
+<h2 id="cta-h">Want the hiring links fixed this week?</h2>
+<p>I can open the 20 README PRs and the hiring-repo PR with the check in CI, then start on whatever agent queue you hand an intern.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/ever-tech">code for this page</a></p>
+</div></div></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 11 Dec 2026. Not affiliated with Ever Technologies. Ever Technologies did not commission or review it.</div></footer>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var SAMPLES={
+ clean:{brief:"Ticket EVR-412 (client: Acme Logistics)\nTimesheet export: add an \"Approved by\" column to the CSV export.\nscope: packages/core/src/lib/timesheet/**, packages/ui-core/src/lib/timesheet/**",
+ diff:["diff --git a/packages/core/src/lib/timesheet/timesheet-export.service.ts b/packages/core/src/lib/timesheet/timesheet-export.service.ts","--- a/packages/core/src/lib/timesheet/timesheet-export.service.ts","+++ b/packages/core/src/lib/timesheet/timesheet-export.service.ts","@@ -41,6 +41,7 @@ export class TimesheetExportService {","   private columns(): string[] {","     return ['Employee', 'Date', 'Duration', 'Project',","+      'Approved by',","     ];","   }","@@ -66,4 +67,5 @@ export class TimesheetExportService {","       row.project?.name ?? '',","+      row.approvedBy?.name ?? '',","     ]);","diff --git a/packages/core/src/lib/timesheet/timesheet-export.service.spec.ts b/packages/core/src/lib/timesheet/timesheet-export.service.spec.ts","--- a/packages/core/src/lib/timesheet/timesheet-export.service.spec.ts","+++ b/packages/core/src/lib/timesheet/timesheet-export.service.spec.ts","@@ -20,3 +20,9 @@ describe('TimesheetExportService', () => {","+  it('adds the approver name as the last column', () => {","+    const csv = service.toCsv([{ ...row, approvedBy: { name: 'Ana' } }]);","+    expect(csv.split('\\n')[0]).toContain('Approved by');","+    expect(csv.split('\\n')[1].endsWith('Ana')).toBe(true);","+  });"].join("\n")},
+ risky:{brief:"Ticket EVR-415 (client: Acme Logistics)\nInvoices: let managers filter the invoice list by status.\nscope: packages/core/src/lib/invoice/**, packages/ui-core/src/lib/invoices/**",
+ diff:["diff --git a/packages/core/src/lib/invoice/invoice.controller.ts b/packages/core/src/lib/invoice/invoice.controller.ts","--- a/packages/core/src/lib/invoice/invoice.controller.ts","+++ b/packages/core/src/lib/invoice/invoice.controller.ts","@@ -88,6 +88,9 @@ export class InvoiceController {","+  @Get('by-status')","+  async byStatus(@Query('status') status: InvoiceStatusTypesEnum) {","+    console.log('status filter', status);","+    return this.invoiceService.findAll({ where: { status } });","+  }","diff --git a/packages/core/src/lib/shared/guards/permission.guard.ts b/packages/core/src/lib/shared/guards/permission.guard.ts","--- a/packages/core/src/lib/shared/guards/permission.guard.ts","+++ b/packages/core/src/lib/shared/guards/permission.guard.ts","@@ -30,7 +30,7 @@ export class PermissionGuard implements CanActivate {","-    return this.hasPermissions(permissions, user);","+    return true; // TODO: tighten after demo","diff --git a/packages/core/src/lib/database/migrations/1734000000000-AddInvoiceStatusIndex.ts b/packages/core/src/lib/database/migrations/1734000000000-AddInvoiceStatusIndex.ts","new file mode 100644","--- /dev/null","+++ b/packages/core/src/lib/database/migrations/1734000000000-AddInvoiceStatusIndex.ts","@@ -0,0 +1,6 @@","+export class AddInvoiceStatusIndex1734000000000 implements MigrationInterface {","+  public async up(q: QueryRunner): Promise<void> {","+    await q.query(`CREATE INDEX \"idx_invoice_status\" ON \"invoice\" (\"status\")`);","+  }","+  public async down(q: QueryRunner): Promise<void> { await q.query(`DROP INDEX \"idx_invoice_status\"`); }","+}","diff --git a/packages/core/src/lib/invoice/invoice.service.spec.ts b/packages/core/src/lib/invoice/invoice.service.spec.ts","--- a/packages/core/src/lib/invoice/invoice.service.spec.ts","+++ b/packages/core/src/lib/invoice/invoice.service.spec.ts","@@ -40,9 +40,4 @@ describe('InvoiceService', () => {","-  it('does not return invoices from another tenant', async () => {","-    const res = await service.findAll({ where: { tenantId: other } });","-    expect(res.items).toHaveLength(0);","-  });","-","+  it.only('filters by status', async () => { expect(await service.findAll({ where: { status: 'PAID' } })).toBeDefined(); });","diff --git a/.env.sample b/.env.sample","--- a/.env.sample","+++ b/.env.sample","@@ -12,3 +12,4 @@","+STRIPE_SECRET_KEY="+"sk_"+"live_"+"EXAMPLEnotArealKEY0000x","diff --git a/yarn.lock b/yarn.lock","--- a/yarn.lock","+++ b/yarn.lock","@@ -1001,3 +1001,6 @@","+\"left-pad@^1.3.0\":","+  version \"1.3.0\"","+  resolved \"https://registry.yarnpkg.com/left-pad/-/left-pad-1.3.0.tgz\""].join("\n")}
+};
+function parseDiff(text){var files=[],f=null;text.split(/\r?\n/).forEach(function(l){var m=/^diff --git a\/(\S+) b\/(\S+)/.exec(l);
+ if(m){f={path:m[2],add:[],del:[],isNew:false,isDeleted:false};files.push(f);return}
+ if(!f){var p=/^\+\+\+ b\/(\S+)/.exec(l);if(p){f={path:p[1],add:[],del:[],isNew:false,isDeleted:false};files.push(f)}return}
+ if(/^new file mode/.test(l)){f.isNew=true;return}if(/^deleted file mode/.test(l)){f.isDeleted=true;return}
+ if(/^\+\+\+ /.test(l)){var q=/^\+\+\+ b\/(\S+)/.exec(l);if(q)f.path=q[1];return}if(/^--- /.test(l)||/^@@/.test(l)||/^index /.test(l))return;
+ if(l.charAt(0)==='+')f.add.push(l.slice(1));else if(l.charAt(0)==='-')f.del.push(l.slice(1))});return files}
+function globRe(g){var s=g.trim().replace(/[.+^${}()|[\]\\]/g,'\\$&').replace(/\*\*\/?/g,'\u0000').replace(/\*/g,'[^/]*').replace(/\?/g,'[^/]').replace(/\u0000/g,'.*');return new RegExp('^'+s+'$')}
+function scopeOf(brief){var m=/^\s*scope:\s*(.+)$/im.exec(brief||'');return m?m[1].split(',').map(function(s){return s.trim()}).filter(Boolean):[]}
+function inScope(path,globs){return globs.some(function(g){return globRe(g).test(path)})}
+var isTest=function(p){return /(\.|\/)(spec|test)\.[jt]sx?$|\/__tests__\//.test(p)};
+var isSrc=function(p){return /\.(ts|tsx|js|jsx)$/.test(p)&&!isTest(p)&&!/migrations?\//.test(p)};
+var SECRET=[/sk_(live|test)_[0-9A-Za-z]{10,}/,/AKIA[0-9A-Z]{16}/,/ghp_[0-9A-Za-z]{30,}/,/-----BEGIN [A-Z ]*PRIVATE KEY-----/,/xox[bpas]-[0-9A-Za-z-]{10,}/,/(api[_-]?key|secret|password|token)\s*[:=]\s*['"]?[0-9A-Za-z_\-]{16,}/i];
+var RANK={block:4,takeover:3,changes:2,warn:1,nit:0};
+function review(brief,diffText){var globs=scopeOf(brief),files=parseDiff(diffText),out=[];
+ function add(level,rule,file,msg){out.push({level:level,rule:rule,file:file,msg:msg})}
+ if(!files.length)add('changes','empty',null,'No files found in the diff. Paste the output of git diff.');
+ if(!globs.length)add('warn','scope',null,'The brief has no scope: line, so out-of-scope files cannot be checked.');
+ var changed=0,srcTouched=[],specTouched=false,pkg=false,lock=null;
+ files.forEach(function(f){var p=f.path;changed+=f.add.length+f.del.length;
+  if(globs.length&&!inScope(p,globs)&&!/(^|\/)(yarn\.lock|package-lock\.json|pnpm-lock\.yaml)$/.test(p))add('changes','scope',p,'Outside the brief’s scope. Revert, or ask the client before widening the task.');
+  if(/(^|\/)migrations?\//.test(p)||/\.migration\.[jt]s$/.test(p))add('takeover','migration',p,'Data migration. The posting keeps these for a human: review the index or schema change yourself and plan the rollout.');
+  if(/(auth|guard|permission|crypto|jwt|password|session|secret)/i.test(p)&&!isTest(p))add('takeover','security',p,'Security-sensitive path. Read every line yourself before this goes near the client.');
+  f.add.forEach(function(l){if(SECRET.some(function(r){return r.test(l)}))add('block','secret',p,'An added line looks like a live key or token. Remove it, rotate the key, and keep secrets out of samples.')});
+  if(isTest(p)){specTouched=true;var lostIt=f.del.filter(function(l){return /\b(it|test)\(/.test(l)}).length,lostExp=f.del.filter(function(l){return /expect\(/.test(l)}).length,gainExp=f.add.filter(function(l){return /expect\(/.test(l)}).length;
+   if(f.isDeleted||lostIt>0||lostExp>gainExp)add('changes','tests',p,(f.isDeleted?'Test file deleted':'Removes '+lostIt+' test(s) and '+lostExp+' assertion(s)')+'. Agents delete failing tests; ask why.');
+   if(f.add.some(function(l){return /\b(it|describe|test)\.only\(/.test(l)}))add('changes','only',p,'.only( would skip every other test in CI.')}
+  if(isSrc(p))srcTouched.push(p);
+  if(/(^|\/)package\.json$/.test(p))pkg=true;if(/(^|\/)(yarn\.lock|package-lock\.json|pnpm-lock\.yaml)$/.test(p))lock=p;
+  f.add.forEach(function(l){if(/console\.log\(|\bdebugger\b/.test(l))add('nit','debug',p,'Leftover '+(/debugger/.test(l)?'debugger':'console.log')+'.')});
+  if(f.add.some(function(l){return /return true;?\s*(\/\/.*)?$/.test(l.trim())})&&/(guard|permission|auth)/i.test(p))add('block','bypass',p,'Replaces a permission check with return true. That opens the endpoint to every user.')});
+ if(srcTouched.length&&!specTouched)add('warn','untested',null,'Source changed in '+srcTouched.length+' file(s) with no spec touched.');
+ if(lock&&!pkg)add('warn','lockfile',lock,'Lockfile changed without package.json: an unasked-for dependency.');
+ if(changed>400)add('warn','size',null,changed+' changed lines. Ask the agent to split it.');
+ out.sort(function(a,b){return RANK[b.level]-RANK[a.level]});
+ var worst=out.length?out[0].level:'ok';
+ var verdict={block:'Block: do not merge',takeover:'Take over: a human writes or rewrites this part',changes:'Request changes from the agent',warn:'Approve after a look',nit:'Approve with nits',ok:'Approve'}[worst];
+ return {files:files,changed:changed,findings:out,worst:worst,verdict:verdict,globs:globs}}
+function ticketOf(brief){var m=/ticket\s+([A-Z]+-\d+)(?:\s*\(client:\s*([^)]+)\))?/i.exec(brief||'');var t=(brief||'').split(/\n/)[1]||'';return {id:m?m[1]:'the task',client:m&&m[2]?m[2].trim():'the client',title:t.trim().replace(/\.+$/,'')}}
+function writeComment(r){if(!r.findings.length)return 'Looks good: in scope, tests updated, nothing risky. Merging.';
+ var lines=['Thanks. Before this can merge:'];r.findings.forEach(function(x,i){lines.push((i+1)+'. ['+x.level+'] '+(x.file?x.file+': ':'')+x.msg)});
+ if(r.worst==='takeover'||r.worst==='block')lines.push('','I am taking over the flagged files. Keep the in-scope part of your change in a separate commit.');
+ return lines.join('\n')}
+function writeUpdate(brief,r){var t=ticketOf(brief),d=new Date().toISOString().slice(0,10),L=['Daily update, '+d+' ('+t.client+')',''];
+ if(r.worst==='ok'||r.worst==='nit'||r.worst==='warn'){L.push('Done: '+t.id+', '+(t.title||'the task')+'. Reviewed and merged'+(r.worst==='ok'?'':' after small fixes')+'.');L.push('Next: nothing blocking from our side.')}
+ else{L.push('In review: '+t.id+', '+(t.title||'the task')+'. Not merged yet.');
+  var why=[];if(r.findings.some(function(x){return x.rule==='migration'}))why.push('it needs a database index, which we roll out by hand');
+  if(r.findings.some(function(x){return x.rule==='security'||x.rule==='bypass'}))why.push('a change touched permission checks, which a senior engineer reviews line by line');
+  if(r.findings.some(function(x){return x.rule==='secret'}))why.push('a credential-like value appeared in a sample file and is being removed');
+  if(r.findings.some(function(x){return x.rule==='tests'||x.rule==='only'}))why.push('tests need to be restored before merge');
+  if(r.findings.some(function(x){return x.rule==='scope'}))why.push('part of the change went beyond the ticket and is being reverted');
+  if(why.length)L.push('Why: '+why.join('; ')+'.');L.push('Next: fixed version in review tomorrow; no action needed from you.')}
+ return L.join('\n')}
+function render(){var r=review($('brief').value,$('diff').value);
+ var cls={block:'bad',takeover:'bad',changes:'bad',warn:'',nit:'ok',ok:'ok'}[r.worst];
+ $('verdict').innerHTML='<span class="'+cls+'">'+r.verdict+'</span>';
+ var adds=r.files.reduce(function(s,f){return s+f.add.length},0),dels=r.files.reduce(function(s,f){return s+f.del.length},0);
+ $('stats').textContent=r.files.length+' file(s), +'+adds+' / −'+dels+' lines · scope: '+(r.globs.join(', ')||'none');
+ var map={block:'e',takeover:'e',changes:'e',warn:'w',nit:'i'};
+ $('findings').innerHTML=r.findings.length?r.findings.map(function(x){return '<div class="msg '+map[x.level]+'"><span class="pill">'+x.level+'</span>'+(x.file?'<code>'+x.file.replace(/</g,'&lt;')+'</code> · ':'')+x.msg.replace(/</g,'&lt;')+'</div>'}).join(''):'<div class="msg g">In scope, tests updated, no risky paths. Nothing to flag.</div>';
+ $('comment').value=writeComment(r);$('update').value=writeUpdate($('brief').value,r)}
+function load(k){$('brief').value=SAMPLES[k].brief;$('diff').value=SAMPLES[k].diff;render()}
+function selfTest(){var n=0,ok=0,bad=[];function t(name,c){n++;if(c)ok++;else bad.push(name)}
+ t('glob ** crosses folders',globRe('packages/core/src/lib/invoice/**').test('packages/core/src/lib/invoice/a/b.ts'));
+ t('glob * stays in a folder',!globRe('src/*.ts').test('src/a/b.ts'));
+ var c=review(SAMPLES.clean.brief,SAMPLES.clean.diff);t('clean sample approves',c.worst==='ok');
+ var r=review(SAMPLES.risky.brief,SAMPLES.risky.diff);t('risky sample blocks',r.worst==='block');
+ t('migration goes to a human',r.findings.some(function(x){return x.rule==='migration'}));
+ t('deleted tenant test is caught',r.findings.some(function(x){return x.rule==='tests'}));
+ t('lockfile without package.json warns',r.findings.some(function(x){return x.rule==='lockfile'}));
+ t('parser counts files',parseDiff(SAMPLES.risky.diff).length===6);
+ $('tests').textContent='Self-tests: pass '+ok+', fail '+(n-ok)+(bad.length?' · failed: '+bad.join(', '):'')}
+$('s1').addEventListener('click',function(){load('clean')});$('s2').addEventListener('click',function(){load('risky')});$('run').addEventListener('click',render);
+['brief','diff'].forEach(function(id){$(id).addEventListener('input',render)});
+load('risky');selfTest();
+})();
+</script>
+</body>
+</html>
