@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>llms.txt lists 20 accounts, the docs list 21 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="TensorPass's llms.txt account table leaves out the TensorPass plan that docs/providers lists. A tested drift check, plus a provider stream normalizer for the AI Engineer role. Job sample by Kanishk Thakar.">
+<meta property="og:title" content="Your llms.txt lists 20 accounts. Your docs list 21. The missing one is the plan you sell.">
+<meta property="og:description" content="The drift check with 7 passing tests, and a live stream normalizer for OpenAI, Anthropic and Gemini tool calls. Job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/tensorpass/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Reddit+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ground:#f6f7f9;--surface:#fff;--ink:#0b0d12;--ink-2:#2f333b;--muted:#5e636d;--hair:#e6e8ec;--fill:#eceef2;--stripe:#15161a;--cyan:#0ab9f7;--cyan-2:#7fddfb;--cyan-3:#cff4fc;--cyan-ink:#046b92;--halo:#e3f8fd;--green:#10b748;--red:#c4321f;--amber-soft:#fff3d6;--amber-ink:#8a5a00;--code-ink:#e9ebef;--code-muted:#9aa0ab;--code-string:#b8f0c9;--raise:0 1px 2px #0b0d120d,0 8px 24px -16px #0b0d122e;--lift:0 2px 4px #0b0d120a,0 24px 60px -28px #0b0d1247}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+a{color:var(--cyan-ink)}code,pre,.mono{font-family:"Reddit Mono",ui-monospace,"SF Mono",Menlo,monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.bar{background:var(--stripe);color:#c9ccd3;font-size:13px;padding:9px 0}.bar .wrap{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}.bar b{color:#fff;font-weight:600}
+.hero{background:radial-gradient(900px 380px at 88% -10%,var(--halo),transparent 65%),var(--ground);border-bottom:1px solid var(--hair)}
+.hero .wrap{display:grid;gap:36px;padding-top:56px;padding-bottom:64px}
+@media(min-width:960px){.hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center}}
+.quote{font-size:14px;color:var(--ink-2);border-left:3px solid var(--cyan);padding:2px 0 2px 12px;margin:0}
+h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.06;letter-spacing:-.028em;margin:18px 0;font-weight:700}
+h1 em{font-style:normal;color:var(--cyan-ink)}
+.lead{font-size:17.5px;color:var(--ink-2);max-width:610px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none;font-size:15px;border:1px solid transparent;cursor:pointer;font-family:inherit;line-height:1.2}
+.btn.p{background:var(--ink);color:#fff}.btn.p:hover{background:var(--cyan-ink)}
+.btn.s{background:var(--surface);color:var(--ink);border-color:var(--hair)}.btn.s:hover{border-color:var(--ink)}
+.byline{font-size:13px;color:var(--muted);margin-top:18px}
+.card{background:var(--surface);border:1px solid var(--hair);border-radius:24px;box-shadow:var(--lift);overflow:hidden;min-width:0}
+.card .top{display:flex;gap:6px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--hair);font-size:12px;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--hair)}
+.card .body{padding:20px}
+.big{font-size:20px;font-weight:600;letter-spacing:-.01em;word-break:break-word}
+.verd{display:grid;grid-template-columns:1fr auto;gap:8px 12px;margin-top:14px;font-size:14px}
+.pill{font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.pill.b{background:#fde7e2;color:#9b2716}.pill.a{background:#e2f7e9;color:#0b6b2c}.pill.n{background:var(--fill);color:var(--ink-2)}.pill.c{background:var(--cyan-3);color:var(--cyan-ink)}
+.card .foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--hair);padding:10px 20px;font-size:12.5px;color:var(--muted)}
+.live{display:inline-flex;align-items:center;gap:6px}.live i{width:7px;height:7px;border-radius:50%;background:var(--cyan);display:inline-block;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.25}}
+section{padding:72px 0;border-bottom:1px solid var(--hair)}
+section.w{background:var(--surface)}
+.kick{font-size:14px;font-weight:600;color:var(--cyan-ink);margin:0}
+h2{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.1;letter-spacing:-.022em;margin:10px 0 18px}
+h3{font-size:19px;margin:26px 0 8px}
+p{max-width:720px}
+.list{margin:0;padding-left:20px;max-width:780px}.list li{margin:4px 0}
+.tblw{overflow-x:auto;border:1px solid var(--hair);border-radius:14px;background:var(--surface);margin-top:18px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+.tbl th{background:var(--fill);font-weight:600;font-size:13px}.tbl tr:last-child td{border-bottom:0}
+pre{background:var(--stripe);color:var(--code-ink);padding:16px;border-radius:14px;overflow-x:auto;font-size:12.5px;line-height:1.55;margin:14px 0}
+pre .c{color:var(--code-muted)}pre .g{color:var(--code-string)}
+details{border:1px solid var(--hair);border-radius:14px;background:var(--surface);padding:14px 18px;margin-top:26px}
+summary{cursor:pointer;font-weight:600}
+details h4{margin:16px 0 6px;font-size:15px}details ul{margin:0;padding-left:20px;font-size:14.5px}
+.grid2{display:grid;gap:24px}@media(min-width:900px){.grid2{grid-template-columns:340px minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--hair);border-radius:16px;padding:18px;min-width:0;box-shadow:var(--raise)}
+label{font-size:13px;font-weight:600;color:var(--ink-2);display:block;margin:14px 0 5px}
+select,textarea,input[type=range]{width:100%;font:inherit;font-size:14px}
+select{padding:9px 10px;border:1px solid #7c818b;border-radius:12px;background:#fff;color:var(--ink)}
+textarea{font-family:"Reddit Mono",ui-monospace,monospace;font-size:12px;line-height:1.5;padding:10px;border:1px solid #7c818b;border-radius:12px;min-height:240px;resize:vertical;color:var(--ink);background:#fff}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.tile{background:var(--ground);border-radius:12px;padding:10px 12px}.tile b{display:block;font-size:20px;letter-spacing:-.02em;word-break:break-word}.tile span{font-size:12.5px;color:var(--ink-2)}
+.ev{border:1px solid var(--hair);border-radius:12px;max-height:340px;overflow:auto;font-size:13px}
+.ev div{padding:7px 10px;border-bottom:1px solid var(--hair);word-break:break-word}.ev div:last-child{border-bottom:0}
+.ev .k{font-family:"Reddit Mono",monospace;font-size:12px;font-weight:500;color:var(--cyan-ink);margin-right:6px}
+.out{background:var(--ground);border-radius:12px;padding:12px;margin-top:12px;font-size:14px;word-break:break-word}
+.err{color:var(--red);font-weight:600}
+.status{font-size:13px;color:var(--muted);margin:10px 0 0}
+.cards{display:grid;gap:16px;margin-top:24px}@media(min-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fit{background:var(--surface);border:1px solid var(--hair);border-radius:16px;padding:18px 20px;box-shadow:var(--raise)}
+.fit h3{margin:0 0 6px;font-size:16.5px}.fit p{margin:0;font-size:15px;color:var(--ink-2)}
+.cta{background:var(--stripe);color:#fff;border-bottom:0}.cta h2{color:#fff}.cta p{color:#c9ccd3}.cta a{color:var(--cyan-2)}
+footer{padding:28px 0;font-size:13px;color:var(--muted)}
+:focus-visible{outline:3px solid var(--cyan-ink);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span><b>Independent work sample</b> · not affiliated with TensorPass</span><span>Kanishk Thakar · 11 December 2026 · for AI Engineer</span></div></div>
+
+<header class="hero"><div class="wrap">
+<div>
+<p class="quote">Your AI Engineer post: “AI Wallet connects 14 AI accounts by sign in and 7 kinds of API key.”</p>
+<h1>Your llms.txt lists 20 accounts. Your docs list 21. <em>The missing one is the plan you sell.</em></h1>
+<p class="lead">The account table in tensorpass.app/llms.txt, the file your robots.txt invites 17 AI crawlers to read, has 13 sign ins and 7 API keys. docs/providers has 14 sign ins. The row that is missing is the TensorPass plan. I wrote a small check that compares the two tables and fails CI when they drift. Then I built something for the role itself: a stream normalizer that turns OpenAI, Anthropic and Gemini streams, tool calls included, into one event list.</p>
+<div class="btns"><a class="btn p" href="#demo">Try the stream normalizer</a><a class="btn s" href="#found">See the two tables</a></div>
+<p class="byline">Kanishk Thakar · checked 11 December 2026, 09:35 UTC, two separate fetches · for the AI Engineer role (Remote, anywhere)</p>
+</div>
+<div class="card" aria-live="polite">
+<div class="top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mono" style="margin-left:6px">docs/providers.md → llms.txt</span></div>
+<div class="body">
+<div class="mono" style="font-size:12.5px;color:var(--muted)" id="evIdx">row 1 of 21</div>
+<div class="big" id="evName">ChatGPT plan</div>
+<div class="verd"><span>In docs/providers “Supported accounts”</span><span class="pill a">yes</span><span>In llms.txt “Accounts the wallet supports”</span><span class="pill a" id="evLlms">yes</span><span>Paid from</span><span class="pill n" id="evPaid">Plan</span></div>
+</div>
+<div class="foot"><span class="live"><i></i>Live: the real rows from 11 Dec 2026, cycling</span><span>21 in docs · 20 in llms.txt</span></div>
+</div>
+</div></header>
+
+<section id="found" class="w"><div class="wrap">
+<p class="kick">What I found</p>
+<h2>Two tables. 21 rows and 20. One plan missing.</h2>
+<p>docs/providers lists every account AI Wallet supports: 14 you connect by signing in and 7 API keys. That matches the AI Engineer post. llms.txt has its own copy of the list, under “Accounts the wallet supports”. That copy stops at 20. It has every sign in except the TensorPass plan, the US$5 a month plan for visitors with no AI account. The plan does appear elsewhere in llms.txt, as a blog link and a docs link, but not in the table a model would read to answer “which accounts does AI Wallet support?”</p>
+<p>Your robots.txt names GPTBot, ClaudeBot, PerplexityBot and 14 other AI agents and allows them in. So llms.txt is a file you clearly want read. It is also the place where the plan matters most: someone asking an assistant how to use TensorPass without a ChatGPT or Claude account should hear about it.</p>
+<div class="tblw"><table class="tbl">
+<tr><th>Checked 11 Dec 2026</th><th>tensorpass.app/llms.txt</th><th>tensorpass.app/docs/providers.md</th></tr>
+<tr><td>HTTP status</td><td>200</td><td>200</td></tr>
+<tr><td>Table</td><td>“Accounts the wallet supports”</td><td>“Supported accounts”</td></tr>
+<tr><td>Sign-in rows</td><td><b>13</b></td><td><b>14</b></td></tr>
+<tr><td>API key rows</td><td>7</td><td>7</td></tr>
+<tr><td>TensorPass plan row</td><td><span class="pill b">missing</span></td><td><span class="pill a">present</span>, paid from “TensorPass plan”</td></tr>
+<tr><td>Agrees with the job post (14 + 7)</td><td>no</td><td>yes</td></tr>
+<tr><td>Also served as</td><td>llms-full.txt, same table, 20 rows</td><td>docs/providers (HTML), 21 rows</td></tr>
+</table></div>
+<h3>Every row, side by side</h3>
+<div class="tblw"><table class="tbl" id="rowsTbl"><tr><th>#</th><th>Account (docs)</th><th>Kind</th><th>In llms.txt</th></tr></table></div>
+<p class="status">Fetched twice, a few minutes apart; llms.txt changed in between (other lines), the table did not. Raw copies are kept privately with the audit CSVs.</p>
+
+<details><summary>Full audit (sitemap, links, accessibility, performance, headers)</summary>
+<h4>Routing and SEO: 195 of 195 sitemap URLs</h4>
+<ul>
+<li>195 of 195 return 200, 0 redirects. robots.txt declares the sitemap, disallows /api/ and blocks Bytespider and CCBot. A made-up path returns a real 404.</li>
+<li>Canonical: 194 of 195 point at themselves. The home page's canonical is <code>https://tensorpass.app</code> while the sitemap lists <code>https://tensorpass.app/</code>; same page, harmless.</li>
+<li>Titles: 0 missing, 0 duplicates, 87 over 60 characters. Descriptions: 0 missing, 0 duplicates, 112 over 160 characters.</li>
+<li>Exactly one h1 on 195 of 195. og:title on 195 of 195. <b>og:image missing on 21 of 195</b>: /help and all 20 /careers/&lt;role&gt; pages, so a shared job link shows no preview image.</li>
+<li>JSON-LD: 618 blocks, 0 fail to parse. noindex: 0 pages. lang set on 195 of 195.</li>
+</ul>
+<h4>Links</h4>
+<ul>
+<li>llms.txt + llms-full.txt: 342 unique URLs. 339 return 200, 1 is a 301 (the App Store link), 1 is a 405 (<code>/mcp</code>, a POST endpoint, expected), 1 is a 403 (npmjs.com blocks scripted requests).</li>
+<li>Home, /developers, /careers, /careers/ai-engineer, /docs/quickstart/react: 68 unique links. 65 return 200; 3 return 403 to a script (claude.ai, lovable.dev, npmjs.com) and open fine in a browser.</li>
+<li>Docs: 61 of 61 docs pages also serve their Markdown at <code>.md</code>. 19 of them contain code with 69 imports naming 153 symbols from <code>@tensorpass/*</code>; 153 of 153 are exported by version 0.1.20 on npm.</li>
+</ul>
+<h4>Accessibility basics (5 key pages)</h4>
+<ul>
+<li>lang set; 0 of 98 sitemap images lack alt; no skipped heading levels; one h1 per page.</li>
+<li>/developers contact form: all 9 visible fields are labelled (radios sit inside their labels); the 10th is a tabindex −1 honeypot.</li>
+<li>Contrast spot checks: ink #0b0d12 on #f6f7f9 is 18.1:1; muted #5e636d on white is 6.0:1; link blue #046b92 on white is 6.0:1. All pass AA.</li>
+</ul>
+<h4>Performance basics</h4>
+<ul>
+<li>Home HTML is 626 KB (the inline React Server Components payload), 17 script tags, 4 CSS files totalling 141 KB. No render-blocking scripts: the one classic script without async is a <code>noModule</code> fallback that modern browsers skip.</li>
+</ul>
+<h4>Passive security hygiene</h4>
+<ul>
+<li>HTTP redirects to HTTPS (301). HSTS one year with includeSubDomains; X-Frame-Options DENY; X-Content-Type-Options nosniff; Referrer-Policy strict-origin-when-cross-origin.</li>
+<li>No Content-Security-Policy or Permissions-Policy header on the home page. <code>/.well-known/security.txt</code> is present with a contact, policy link and expiry.</li>
+</ul>
+<h4>One feature tested as a user would</h4>
+<ul><li>The docs “Copy Markdown” route: 61 of 61 pages return Markdown, and the code samples in them import only names the published SDK exports.</li></ul>
+</details>
+</div></section>
+
+<section><div class="wrap">
+<p class="kick">The fix</p>
+<h2>Build the llms.txt table from the docs table, and test it.</h2>
+<p>The immediate fix is one row: <code>| TensorPass plan | TensorPass plan |</code> in the llms.txt table. The lasting fix is to stop keeping two lists. Generate the llms.txt rows from the same provider list that renders docs/providers, and add a check that fails when the two disagree.</p>
+<p>The check reads only the two public files. It ignores links and code formatting, and treats “Claude plan” and “Claude API key” as two separate accounts, as your docs do. It does not touch the order of rows or any other part of llms.txt.</p>
+<pre><span class="c">// accounts-drift.mjs: compare /llms.txt with /docs/providers.md</span>
+export function rows(md, heading) {
+  const start = md.indexOf(heading);
+  if (start &lt; 0) throw new Error(`heading not found: ${heading}`);
+  const out = []; let inTable = false;
+  for (const line of md.slice(start).split("\n").slice(1)) {
+    if (line.startsWith("|")) { inTable = true; out.push(line.split("|").slice(1, -1).map(c =&gt; c.trim())); }
+    else if (inTable) break;
+  }
+  return out.slice(2); <span class="c">// drop header and --- row</span>
+}
+const plain = s =&gt; s.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/`/g, "").trim();
+const kind = paid =&gt; (/api key/i.test(paid) ? "API key" : "Sign in");
+const name = s =&gt; plain(s).replace(/ (plan|API key)$/i, "");
+export const docsAccounts = md =&gt; rows(md, "## Supported accounts").map(r =&gt; `${name(r[0])} · ${kind(plain(r[2]))}`);
+export const llmsAccounts = t =&gt; rows(t, "## Accounts the wallet supports").map(r =&gt; `${name(r[0])} · ${kind(plain(r[1]))}`);
+export function drift(docsMd, llmsTxt) {
+  const d = docsAccounts(docsMd), l = llmsAccounts(llmsTxt);
+  return { docs: d.length, llms: l.length, missing: d.filter(x =&gt; !l.includes(x)), extra: l.filter(x =&gt; !d.includes(x)) };
+}</pre>
+<pre><span class="c">$ node --test accounts-drift.test.mjs</span>
+✔ reads four docs rows
+✔ reads three llms rows
+✔ plan and API key of one provider stay separate
+✔ flags the missing TensorPass plan
+✔ fixed table has no drift
+✔ an extra llms row is reported
+✔ stops at the end of the table
+<span class="g"># pass 7
+# fail 0</span>
+
+<span class="c">$ node accounts-drift.mjs https://tensorpass.app     # today</span>
+docs 21 accounts, llms.txt 20; missing ["TensorPass · Sign in"]; extra []   (exit 1)</pre>
+<p>After the deploy, this one line should print 1:</p>
+<pre>curl -s https://tensorpass.app/llms.txt | sed -n '/## Accounts the wallet supports/,/^- /p' | grep -c '^| TensorPass plan'</pre>
+</div></section>
+
+<section id="demo" class="w"><div class="wrap">
+<p class="kick">For the job itself</p>
+<h2>Three stream formats in. One event list out.</h2>
+<p>The post says you own the connectors and keep them working “as providers change their APIs”, and that the take-home is “one streaming call with a tool”. Each provider streams tool calls differently: OpenAI splits the arguments across <code>tool_calls</code> deltas, Anthropic sends <code>input_json_delta</code> pieces inside a content block, Gemini sends a whole <code>functionCall</code>. This parses all three into the same events, and proves the result does not depend on where the network cuts the bytes. It runs in your browser; nothing is sent anywhere.</p>
+<div class="grid2">
+<div class="panel">
+<label for="prov">Provider stream</label>
+<select id="prov"><option value="openai">OpenAI Chat Completions</option><option value="anthropic">Anthropic Messages</option><option value="gemini">Gemini streamGenerateContent (SSE)</option></select>
+<label for="chunk">Network chunk size: <span id="chunkV">7</span> bytes</label>
+<input type="range" id="chunk" min="1" max="64" value="7">
+<label for="raw">Raw stream (edit it; break it)</label>
+<textarea id="raw" spellcheck="false"></textarea>
+<div class="btns" style="margin-top:12px"><button class="btn p" id="run" type="button">Normalize</button><button class="btn s" id="tests" type="button">Run all checks</button></div>
+<p class="status" id="testOut">Checks: not run yet.</p>
+</div>
+<div class="panel">
+<div class="tiles">
+<div class="tile"><b id="tText">–</b><span>answer text</span></div>
+<div class="tile"><b id="tTool">–</b><span>tool call</span></div>
+<div class="tile"><b id="tStop">–</b><span>stop (normalized)</span></div>
+<div class="tile"><b id="tUse">–</b><span>tokens in / out</span></div>
+</div>
+<label>Unified events (what the site's tool loop would see)</label>
+<div class="ev" id="events" aria-live="polite"></div>
+<div class="out" id="same"></div>
+</div>
+</div>
+<p class="status"><b>How it works:</b> bytes go through one incremental SSE reader that buffers partial lines, so a JSON object split across two network chunks is joined before parsing. A small adapter per provider maps its events to <code>text</code>, <code>tool_start</code>, <code>tool_args</code>, <code>tool_end</code> and <code>done</code>; tool arguments are only parsed once the call ends. “Run all checks” feeds each sample through every chunk size from 1 to 64 bytes and asserts the same result as reading it whole. The sample streams are written by me from each provider's public streaming docs, not captured traffic.</p>
+</div></section>
+
+<section><div class="wrap">
+<p class="kick">AI Engineer · remote</p>
+<h2>Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai studying data science. I build things on language models and voice, and I like checks that can actually fail.</p>
+<div class="cards">
+<div class="fit"><h3>“You have built a product on language models in production, with tools and evaluation.”</h3><p>At Taiuo Tech I build client projects for US clients: FastAPI and Next.js skin-analysis workflows with local vision models, photo-quality gates and structured response validation. My Human Graph voice agents run on Ollama with Playwright tools, approvals and receipts.</p></div>
+<div class="fit"><h3>“You know … their streaming formats and their tool calls.”</h3><p>I built an on-device speech-to-speech pipeline (ASR, LLM, TTS on MLX) that streams 24 kHz PCM over WebSockets and handles interruption. The normalizer above handles split tool-call arguments for three providers.</p></div>
+<div class="fit"><h3>“You ship TypeScript with tests.”</h3><p>TypeScript, React and Next.js are part of my daily stack. The drift check on this page ships with 7 node:test tests, and the demo runs its own chunk-boundary checks in the browser.</p></div>
+<div class="fit"><h3>“Grow the test set of our guards.”</h3><p>I measure before I claim: my Hindi voice LoRA lab scores WER, CER and timing, and my exam timetable generator has an independent validator that rechecks every solution the CP-SAT solver returns.</p></div>
+<div class="fit"><h3>Remote from Mumbai</h3><p>Can overlap with US or EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the llms.txt table fixed this week?</h2>
+<p>Happy to add the missing row, wire the drift check into CI, or start on a connector test set for the next provider you add.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/tensorpass">the code on GitHub</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 11 December 2026. Not affiliated with TensorPass.</div></footer>
+
+<script>
+(function(){
+// ---------- live evidence (rows read from docs/providers.md and llms.txt on 11 Dec 2026) ----------
+var R=[["ChatGPT plan","Plan",1],["Grok","Plan",1],["Muse","Plan",1],["TensorPass plan","TensorPass plan",0],["GLM","Plan",1],["Gemini plan","Plan",1],["Claude plan","Plan",1],["Qwen","Plan",1],["MiniMax","Plan",1],["Kimi","Plan",1],["OpenRouter","Credits",1],["CodeBuddy","Plan",1],["MiMo","Plan",1],["Nous Portal","Credits",1],["DeepSeek API key","API key",1],["OpenAI API key","API key",1],["Gemini API key","API key",1],["Claude API key","API key",1],["Mistral API key","API key",1],["Perplexity API key","API key",1],["NVIDIA API key","API key",1]];
+var tb=document.getElementById('rowsTbl');
+R.forEach(function(r,i){var tr=document.createElement('tr');tr.innerHTML='<td>'+(i+1)+'</td><td>'+r[0]+'</td><td>'+(r[1]==='API key'?'API key':'Sign in')+'</td><td>'+(r[2]?'<span class="pill a">yes</span>':'<span class="pill b">missing</span>')+'</td>';tb.appendChild(tr);});
+var ix=3,el=function(id){return document.getElementById(id)};
+function show(){var r=R[ix];el('evIdx').textContent='row '+(ix+1)+' of 21';el('evName').textContent=r[0];el('evPaid').textContent=r[1];var l=el('evLlms');l.textContent=r[2]?'yes':'missing';l.className='pill '+(r[2]?'a':'b');}
+show();var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce)setInterval(function(){ix=(ix+1)%R.length;show();},2600);
+
+// ---------- sample streams ----------
+var S={
+openai:['data: {"id":"chatcmpl-1","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}',
+'data: {"id":"chatcmpl-1","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"content":"Let me search the "},"finish_reason":null}]}',
+'data: {"id":"chatcmpl-1","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"content":"catalogue."},"finish_reason":null}]}',
+'data: {"id":"chatcmpl-1","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"id":"call_7Qx","type":"function","function":{"name":"search_catalogue","arguments":""}}]},"finish_reason":null}]}',
+'data: {"id":"chatcmpl-1","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"{\\"query\\":\\"rain"}}]},"finish_reason":null}]}',
+'data: {"id":"chatcmpl-1","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":" jacket\\",\\"max\\":3}"}}]},"finish_reason":null}]}',
+'data: {"id":"chatcmpl-1","object":"chat.completion.chunk","choices":[{"index":0,"delta":{},"finish_reason":"tool_calls"}]}',
+'data: {"id":"chatcmpl-1","object":"chat.completion.chunk","choices":[],"usage":{"prompt_tokens":61,"completion_tokens":24}}',
+'data: [DONE]',''].join('\n\n'),
+anthropic:['event: message_start','data: {"type":"message_start","message":{"id":"msg_01","type":"message","role":"assistant","content":[],"usage":{"input_tokens":61,"output_tokens":1}}}','',
+'event: content_block_start','data: {"type":"content_block_start","index":0,"content_block":{"type":"text","text":""}}','',
+'event: ping','data: {"type":"ping"}','',
+'event: content_block_delta','data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"Let me search the "}}','',
+'event: content_block_delta','data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"catalogue."}}','',
+'event: content_block_stop','data: {"type":"content_block_stop","index":0}','',
+'event: content_block_start','data: {"type":"content_block_start","index":1,"content_block":{"type":"tool_use","id":"toolu_01","name":"search_catalogue","input":{}}}','',
+'event: content_block_delta','data: {"type":"content_block_delta","index":1,"delta":{"type":"input_json_delta","partial_json":"{\\"query\\":\\"rain"}}','',
+'event: content_block_delta','data: {"type":"content_block_delta","index":1,"delta":{"type":"input_json_delta","partial_json":" jacket\\",\\"max\\":3}"}}','',
+'event: content_block_stop','data: {"type":"content_block_stop","index":1}','',
+'event: message_delta','data: {"type":"message_delta","delta":{"stop_reason":"tool_use","stop_sequence":null},"usage":{"output_tokens":24}}','',
+'event: message_stop','data: {"type":"message_stop"}','',''].join('\n'),
+gemini:['data: {"candidates":[{"content":{"role":"model","parts":[{"text":"Let me search the "}]},"index":0}]}',
+'data: {"candidates":[{"content":{"role":"model","parts":[{"text":"catalogue."}]},"index":0}]}',
+'data: {"candidates":[{"content":{"role":"model","parts":[{"functionCall":{"name":"search_catalogue","args":{"query":"rain jacket","max":3}}}]},"finishReason":"STOP","index":0}],"usageMetadata":{"promptTokenCount":61,"candidatesTokenCount":24,"totalTokenCount":85}}',''].join('\r\n\r\n')
+};
+
+// ---------- incremental SSE reader ----------
+function SSE(onEvent){var buf='',ev='',data=[];return{push:function(chunk){buf+=chunk;var i;while((i=buf.search(/\r\n|\n|\r/))>=0){var nl=buf[i]==='\r'&&buf[i+1]==='\n'?2:1;if(buf[i]==='\r'&&i+1===buf.length)break;var line=buf.slice(0,i);buf=buf.slice(i+nl);
+if(line===''){if(data.length)onEvent(ev||'message',data.join('\n'));ev='';data=[];continue;}
+if(line[0]===':')continue;var c=line.indexOf(':'),f=c<0?line:line.slice(0,c),v=c<0?'':line.slice(c+1);if(v[0]===' ')v=v.slice(1);
+if(f==='event')ev=v;else if(f==='data')data.push(v);}},end:function(){if(buf){this.push('\n');}if(data.length)onEvent(ev||'message',data.join('\n'));data=[];}};}
+
+// ---------- provider adapters -> unified events ----------
+function adapter(p){var out=[],calls={},open={};
+function emit(e){out.push(e);}
+var stopMap={tool_calls:'tool',tool_use:'tool',stop:'end',end_turn:'end',STOP:'end',length:'max_tokens',max_tokens:'max_tokens',MAX_TOKENS:'max_tokens'};
+var st={stop:null,inT:null,outT:null};
+function handle(name,raw){if(raw==='[DONE]')return;var j=JSON.parse(raw);
+if(p==='openai'){if(j.usage){st.inT=j.usage.prompt_tokens;st.outT=j.usage.completion_tokens;}
+(j.choices||[]).forEach(function(ch){var d=ch.delta||{};if(d.content)emit({type:'text',text:d.content});
+(d.tool_calls||[]).forEach(function(tc){var k=tc.index;if(!calls[k]){calls[k]={id:tc.id,name:tc.function&&tc.function.name,args:''};emit({type:'tool_start',id:tc.id,name:calls[k].name});}
+if(tc.function&&tc.function.arguments){calls[k].args+=tc.function.arguments;emit({type:'tool_args',id:calls[k].id,piece:tc.function.arguments});}});
+if(ch.finish_reason){Object.keys(calls).forEach(function(k){if(!calls[k].done){calls[k].done=1;emit({type:'tool_end',id:calls[k].id,name:calls[k].name,args:JSON.parse(calls[k].args||'{}')});}});st.stop=ch.finish_reason;}});}
+else if(p==='anthropic'){var t=j.type;
+if(t==='message_start'){st.inT=j.message.usage.input_tokens;}
+else if(t==='content_block_start'&&j.content_block.type==='tool_use'){open[j.index]={id:j.content_block.id,name:j.content_block.name,args:''};emit({type:'tool_start',id:j.content_block.id,name:j.content_block.name});}
+else if(t==='content_block_delta'){if(j.delta.type==='text_delta')emit({type:'text',text:j.delta.text});else if(j.delta.type==='input_json_delta'){open[j.index].args+=j.delta.partial_json;emit({type:'tool_args',id:open[j.index].id,piece:j.delta.partial_json});}}
+else if(t==='content_block_stop'&&open[j.index]){var o=open[j.index];emit({type:'tool_end',id:o.id,name:o.name,args:JSON.parse(o.args||'{}')});delete open[j.index];}
+else if(t==='message_delta'){st.stop=j.delta.stop_reason;if(j.usage)st.outT=j.usage.output_tokens;}
+else if(t==='error'){throw new Error(j.error&&j.error.message||'provider error');}}
+else{(j.candidates||[]).forEach(function(c){((c.content||{}).parts||[]).forEach(function(pt,n){if(pt.text)emit({type:'text',text:pt.text});if(pt.functionCall){var id='gemini-call-'+(Object.keys(calls).length+1);calls[id]=1;emit({type:'tool_start',id:id,name:pt.functionCall.name});emit({type:'tool_end',id:id,name:pt.functionCall.name,args:pt.functionCall.args||{}});}});if(c.finishReason)st.stop=c.finishReason;});
+if(j.usageMetadata){st.inT=j.usageMetadata.promptTokenCount;st.outT=j.usageMetadata.candidatesTokenCount;}}}
+return{handle:handle,finish:function(){var anyTool=out.some(function(e){return e.type==='tool_end'});var s=stopMap[st.stop]||st.stop||'unknown';if(p==='gemini'&&anyTool&&s==='end')s='tool';emit({type:'done',stop:s,tokensIn:st.inT,tokensOut:st.outT});return out;}};}
+
+function run(p,text,size){var a=adapter(p),r=SSE(function(n,d){a.handle(n,d)});for(var i=0;i<text.length;i+=size)r.push(text.slice(i,i+size));r.end();return a.finish();}
+function summary(ev){var txt='',tools=[],done=null;ev.forEach(function(e){if(e.type==='text')txt+=e.text;if(e.type==='tool_end')tools.push(e.name+' '+JSON.stringify(e.args));if(e.type==='done')done=e;});return{text:txt,tools:tools,stop:done&&done.stop,use:done?(done.tokensIn+' / '+done.tokensOut):'–'};}
+
+var prov=el('prov'),raw=el('raw'),chunk=el('chunk');
+function load(){raw.value=S[prov.value];go();}
+function go(){var size=+chunk.value;el('chunkV').textContent=size;var box=el('events');box.innerHTML='';
+try{var ev=run(prov.value,raw.value,size),whole=run(prov.value,raw.value,raw.value.length||1);
+ev.forEach(function(e){var d=document.createElement('div');var k=document.createElement('span');k.className='k';k.textContent=e.type;d.appendChild(k);var c=Object.assign({},e);delete c.type;d.appendChild(document.createTextNode(JSON.stringify(c)));box.appendChild(d);});
+var s=summary(ev);el('tText').textContent=s.text?('“'+s.text+'”'):'none';el('tTool').textContent=s.tools.join('; ')||'none';el('tStop').textContent=s.stop;el('tUse').textContent=s.use;
+var same=JSON.stringify(ev)===JSON.stringify(whole);el('same').innerHTML=same?'Same '+ev.length+' events at '+size+'-byte chunks as reading the stream whole.':'<span class="err">Chunked result differs from the whole-stream result.</span>';}
+catch(e){el('same').innerHTML='<span class="err">Stream rejected: '+String(e.message).replace(/</g,'&lt;')+'</span> The connector should surface this as a failed answer, not a half answer.';['tText','tTool','tStop','tUse'].forEach(function(i){el(i).textContent='–'});}}
+prov.onchange=load;chunk.oninput=go;el('run').onclick=go;
+el('tests').onclick=function(){var pass=0,fail=0,expect={text:'Let me search the catalogue.',tools:['search_catalogue {"query":"rain jacket","max":3}'],stop:'tool',use:'61 / 24'};
+Object.keys(S).forEach(function(p){var whole=JSON.stringify(run(p,S[p],S[p].length));var s=summary(run(p,S[p],S[p].length));JSON.stringify(s)===JSON.stringify(expect)?pass++:fail++;
+for(var n=1;n<=64;n++){JSON.stringify(run(p,S[p],n))===whole?pass++:fail++;}});
+el('testOut').innerHTML='Checks: <b>pass '+pass+', fail '+fail+'</b> (3 providers × 64 chunk sizes, plus 3 same-answer checks across providers).';};
+load();
+})();
+</script>
+</body>
+</html>
