@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Share a Brightcomms page. The preview image is a 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="All 26 brightcomms.com pages that name a share image name one that returns 404, and three service pages declare a canonical URL that returns 404. The fix with a check, plus a Media Checklist preflight for Sitehub work orders. Job sample by Kanishk Thakar for Full-Stack Developer, Sitehub.">
+<meta property="og:title" content="Share a Brightcomms page. The preview image is a 404.">
+<meta property="og:description" content="A two-part fix with a check (pass 104, fail 0 on a patched copy), and an in-browser Media Checklist preflight for Sitehub work orders. Job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/brightcomms/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0D1B2A;--navy2:#16283b;--or:#FF6B00;--or7:#e65e00;--ortxt:#b54600;--bg:#F9FAFC;--soft:#F2F4F7;--line:#E0E0E0;--txt:#333333;--mut:#4A4A4A;--red:#b42318;--ok:#067647;--r:8px;--font:'Inter',ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--txt);font:16.5px/1.65 var(--font)}
+a{color:var(--ortxt)}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{background:var(--navy);color:#dbe2ea;font-size:.83rem;padding:.6rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.2rem 0 2.8rem;background:var(--navy);color:#e8edf2}
+header.hero h1{color:#fff}
+blockquote{margin:0 0 1.5rem;padding:.9rem 1.1rem;border-left:4px solid var(--or);background:var(--navy2);border-radius:0 var(--r) var(--r) 0;font:.82rem/1.55 var(--mono);color:#e8edf2;overflow-wrap:anywhere}
+blockquote cite{display:block;font:normal .8rem var(--font);margin-top:.35rem;color:#aab6c3}
+h1,h2,h3{color:var(--navy);letter-spacing:-.015em}
+h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.12;margin:.2rem 0 1rem;font-weight:800}
+h2{font-size:clamp(1.45rem,3.4vw,1.95rem);line-height:1.2;margin:0 0 .8rem;font-weight:700}
+h3{font-size:1.05rem;margin:0 0 .4rem;font-weight:700}
+.lead{font-size:1.08rem;max-width:48rem}
+header.hero code{background:var(--navy2);color:#ffd2b0;padding:0 .25em;border-radius:3px}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-block;padding:.7rem 1.25rem;border-radius:var(--r);background:var(--or);color:var(--navy);font:700 .95rem var(--font);text-decoration:none;border:1px solid var(--or);cursor:pointer}
+.btn:hover{background:var(--or7)}
+.btn.ghost{background:transparent;color:#fff;border-color:#5b6b7c}
+.btn.sm{padding:.45rem .85rem;font-size:.86rem}
+.btn.line{background:#fff;color:var(--navy);border-color:#c9cfd6}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+section{padding:2.8rem 0;border-top:1px solid var(--line)}
+section.tint{background:var(--bg)}
+.kicker{color:var(--ortxt);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin:0 0 .5rem}
+header.hero .kicker{color:var(--or)}
+.strip{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(14.5rem,1fr))}
+.ev{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:.8rem .9rem;font-family:var(--mono);font-size:.77rem;overflow-wrap:anywhere;color:#1f2937}
+.ev b{color:var(--red)}.ev .n{color:var(--mut);display:block;font-family:var(--font);font-size:.75rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:1rem}
+.tbl th,.tbl td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td{overflow-wrap:anywhere}.tbl th{background:var(--soft);color:var(--navy)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre{background:var(--navy);color:#e5e7eb;border-radius:var(--r);padding:1rem;overflow-x:auto;font:.78rem/1.55 var(--mono);margin:.8rem 0}
+code{font-family:var(--mono);font-size:.87em}p code,li code,td code{overflow-wrap:anywhere;background:var(--soft);padding:0 .2em;border-radius:3px}
+.bad{color:var(--red)}.ok{color:var(--ok)}
+details{border:1px solid var(--line);border-radius:var(--r);padding:.8rem 1rem;margin-top:1rem;background:#fff}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.35rem 0;font-size:.92rem}
+.cards{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));margin-top:1.2rem}
+.card{border:1px solid var(--line);border-radius:12px;padding:1.1rem;background:#fff;border-top:3px solid var(--or)}
+.card p{margin:0;font-size:.94rem}
+.demo{border:1px solid var(--line);border-radius:12px;padding:1.1rem;margin-top:1rem;background:#fff}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0}
+label{font-size:.9rem;color:#1f2937}
+select,input{background:#fff;color:#111;border:1px solid #c9cfd6;border-radius:6px;padding:.42rem .55rem;font:.86rem var(--font);max-width:100%}
+input[type=number]{width:8.2rem}
+input[type=file]{font-size:.8rem;max-width:100%}
+.slots{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));margin-top:.8rem}
+.slot{border:1px solid var(--line);border-radius:var(--r);padding:.7rem;background:var(--bg)}
+.slot h4{margin:0 0 .35rem;font-size:.9rem;color:var(--navy)}
+.slot canvas{display:block;width:100%;aspect-ratio:16/9;background:#dfe4ea;border-radius:6px;margin:.4rem 0}
+.slot ul{list-style:none;padding:0;margin:.3rem 0 0;font-size:.8rem}
+.slot li{margin:.15rem 0}
+.small{font-size:.83rem;color:var(--mut)}
+.msg{border-radius:6px;padding:.55rem .8rem;margin:.4rem 0;font-size:.9rem}
+.msg.e{background:#fef3f2;color:#7a271a}.msg.w{background:#fffaeb;color:#7a2e0e}.msg.g{background:#ecfdf3;color:#05603a}
+.verdict{font-size:1.15rem;font-weight:800;margin:.8rem 0 .2rem}
+.cols{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mut);font-size:.85rem}
+.cta{background:var(--navy);color:#e8edf2;border-radius:12px;padding:1.6rem}
+.cta h2{color:#fff}.cta a{color:#ffb27a}
+@media (max-width:480px){header.hero{padding:2.2rem 0 1.8rem}.tbl{font-size:.8rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Brightcomms</span><span>Kanishk Thakar · 11 Dec 2026 · for Full-Stack Developer – Sitehub</span></div></div>
+<main>
+<header class="hero"><div class="wrap">
+<blockquote>&lt;meta property="og:image" content="https://www.brightcomms.com/images/og/brightcomms-og-1200x630.jpg"&gt;<cite>brightcomms.com/sitehub.html, in the page head (the same line is on 23 more pages)</cite></blockquote>
+<p class="kicker">Full-Stack Developer – Sitehub · job sample</p>
+<h1>Share a Brightcomms page. The preview image is a 404.</h1>
+<p class="lead">When someone pastes a brightcomms.com link into LinkedIn, Slack or WhatsApp, the app fetches the image named in <code>og:image</code>. On 26 of the 28 pages in your sitemap that image returns 404, and the other 2 name none. Three operator service pages also tell search engines that their real address is a URL that returns 404. I wrote a small fix and a check that proves it (pass 104, fail 0 on a patched copy). For the Sitehub role itself I built a Media Checklist preflight: it checks work-order photos for blur, darkness, size and duplicates, and checks the geo check-in, before a technician submits.</p>
+<div class="btns"><a class="btn" href="#demo">Try the Media Checklist preflight</a><a class="btn ghost" href="#evidence">See the 58 failed checks</a></div>
+</div></header>
+
+<section id="evidence" class="tint" aria-labelledby="ev-h"><div class="wrap">
+<p class="kicker">Live evidence · checked 11 Dec 2026, 12:17, 12:20 and 12:22 UTC (numbering from the 12:22 run)</p>
+<h2 id="ev-h" style="font-size:1rem;color:var(--mut);font-weight:400">check_heads.py against https://brightcomms.com/sitemap.xml: 28 pages, 104 head links, 58 return 404.</h2>
+<div class="strip">
+<div class="ev"><span class="n">fail 1 of 58</span>/ twitter:image → /images/og-image.jpg → <b>404</b></div>
+<div class="ev"><span class="n">fail 2 of 58</span>/ og:image → /images/og-image.jpg → <b>404</b></div>
+<div class="ev"><span class="n">fail 5 of 58</span>/thecompany.html og:image → /images/og/brightcomms-og-1200x630.jpg → <b>404</b></div>
+<div class="ev"><span class="n">fail 15 of 58</span>/sitehub.html og:image → /images/og/brightcomms-og-1200x630.jpg → <b>404</b></div>
+<div class="ev"><span class="n">fail 25 of 58</span>/careers.html og:image → /images/og/brightcomms-og-1200x630.jpg → <b>404</b></div>
+<div class="ev"><span class="n">fail 39 of 58</span>/operator-ran-optimization-hash.html canonical → /operator-ran-optimization.html → <b>404</b></div>
+<div class="ev"><span class="n">fail 43 of 58</span>/operator-network-planning-hash.html canonical → /operator-network-planning.html → <b>404</b></div>
+<div class="ev"><span class="n">summary</span>og:image 26 · twitter:image 26 · canonical 3 · og:url 3 = <b>58 fail</b>, 46 pass</div>
+</div>
+</div></section>
+
+<section aria-labelledby="found-h"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2 id="found-h">28 pages. Two image paths. Both 404.</h2>
+<p>A share preview is built from a few tags in the page head: <code>og:title</code>, <code>og:description</code> and <code>og:image</code>. Your pages have all three, written with care. But the two image files they point to are not on the server: 24 pages name <code>/images/og/brightcomms-og-1200x630.jpg</code> and the homepage (at both <code>/</code> and <code>/index.html</code>) names <code>/images/og-image.jpg</code>. Both return 404 on www and on the bare domain. <code>/regulatory-agencies.html</code> and <code>/regulatory-agencies-solutions.html</code> have no share tags at all. So 0 of 28 pages can show a picture when a sales rep, a recruiter or a customer shares the link.</p>
+<p>The second problem is smaller but costs search traffic. Three operator service pages live at <code>…-hash.html</code> addresses, but their canonical tag and <code>og:url</code> name the address without <code>-hash</code>, which returns 404. A canonical tag tells Google “this is the real page”, so Google is told the real RAN Optimization, Network Planning and Network Measurements pages don’t exist. The fourth page in the set, <code>operator-field-operation-hash.html</code>, does it correctly: it names itself.</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Checked 11 Dec 2026</th><th>brightcomms.com (now)</th><th>After the fix</th></tr></thead>
+<tbody>
+<tr><td><code>/images/og/brightcomms-og-1200x630.jpg</code></td><td class="bad">404 (named by 24 pages)</td><td class="ok">200, 1200×630 JPEG</td></tr>
+<tr><td><code>/images/og-image.jpg</code></td><td class="bad">404 (named by the homepage, 2 URLs)</td><td class="ok">no longer named; homepage uses the file above</td></tr>
+<tr><td>Pages whose share image loads</td><td class="bad">0 of 28</td><td class="ok">26 of 28 (the 2 regulatory pages still need tags)</td></tr>
+<tr><td>Canonical of the 3 operator <code>-hash</code> pages</td><td class="bad">404</td><td class="ok">200, each page names itself</td></tr>
+<tr><td><code>robots.txt</code></td><td class="ok">Allow: / · Sitemap listed</td><td class="ok">unchanged</td></tr>
+<tr><td><code>check_heads.py</code></td><td class="bad">pass 46, fail 58</td><td class="ok">pass 104, fail 0</td></tr>
+</tbody></table></div>
+<details><summary>Full audit (passive, 11 Dec 2026): what else I checked</summary>
+<ul>
+<li><b>Routing:</b> 28 of 28 sitemap URLs return 200 with no redirect. <code>http://</code> and <code>www.</code> both 301 to <code>https://brightcomms.com/</code>. A made-up path returns a real 404. <code>robots.txt</code> allows everything except <code>/admin/</code> and lists the sitemap (on www, which 301s to the bare domain; harmless). Following every internal link from those 28 pages found 53 URLs; the only 404s were the three canonical targets above.</li>
+<li><b>Contact page newsletter:</b> the footer sign-up form on <code>/contact-left.html</code> sends people to <code>thank-you-newsletter.html</code> after Formspree, and that page returns 404. I did not submit the form; I checked the redirect target with a GET. The contact form’s own target, <code>contact-success.html</code>, returns 200. The same footer form on the other pages has no redirect.</li>
+<li><b>Metadata:</b> 26 of 28 pages have a meta description and a canonical; the two regulatory-agencies pages have neither. Two titles repeat: the homepage at <code>/</code> and <code>/index.html</code> (expected, one canonical), and “Network Planning | Brightcomms” on both <code>operator-network-planning-hash.html</code> and <code>operator-telecom-solutions.html</code>. JSON-LD on 25 of 28 pages. 4 pages have more than one h1 (5G capabilities 2, Sitehub 4, Xmart AI 2, Xmart Radio 3).</li>
+<li><b>Accessibility:</b> <code>lang="en"</code> on 28 of 28. 0 of 308 &lt;img&gt; tags across the 28 pages lack an alt attribute.</li>
+<li><b>Performance:</b> HTML is small: median 28.8 KB, largest 46.2 KB (operator-telecom-solutions). The homepage loads 73 images, 3 local stylesheets plus Google Fonts (Inter), and 1 local script. No source maps are referenced.</li>
+<li><b>Links:</b> 4 unique external links (LinkedIn, Zendesk help center, two Google Fonts URLs): all 200.</li>
+<li><b>Passive security hygiene:</b> HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy and Permissions-Policy are all set. Each response carries two CSP headers and two HSTS headers (one from the site config, one from the Plesk/nginx layer). Browsers apply both CSPs, so a script or style is allowed only if both lists allow it; today nothing on the pages needs jQuery or jsDelivr, so nothing breaks, but the stricter header wins if those CDNs are ever added. No <code>/.well-known/security.txt</code> (404).</li>
+</ul></details>
+</div></section>
+
+<section class="tint" aria-labelledby="fix-h"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2 id="fix-h">Put the image where the pages already look, and let three pages name themselves.</h2>
+<p>24 pages already agree on one path, so the smallest fix is to put a 1200×630 JPEG there and point the homepage at the same file. The three operator pages then get a canonical and <code>og:url</code> with <code>-hash</code> in it, matching the address they actually live at, the way <code>operator-field-operation-hash.html</code> already does.</p>
+<p>It leaves everything else alone: no file is renamed, no link changes, the sitemap stays as it is. If you would rather keep the shorter URLs, the alternative is a 301 from each short name to its <code>-hash</code> page; the check passes either way. While you are in there, add a <code>thank-you-newsletter.html</code> (or point that form at <code>contact-success.html</code>).</p>
+<pre><code>#!/bin/sh
+# fix_heads.sh: run in the site's web root.
+set -e
+test -f images/og/brightcomms-og-1200x630.jpg || { echo "add a 1200x630 JPEG at images/og/brightcomms-og-1200x630.jpg first"; exit 1; }
+sed -i.bak 's#/images/og-image\.jpg#/images/og/brightcomms-og-1200x630.jpg#g' index.html
+for p in operator-network-measurements-benchmarking operator-ran-optimization operator-network-planning; do
+  sed -i.bak "s#https://www.brightcomms.com/$p\.html#https://www.brightcomms.com/$p-hash.html#g" "$p-hash.html"
+done
+rm -f ./*.bak</code></pre>
+<p class="small">The check, run against today’s site and then against a local copy of the 28 pages with the fix applied and a 1200×630 image in place:</p>
+<pre><code>$ python3 check_heads.py https://brightcomms.com/sitemap.xml
+FAIL / og:image -&gt; https://www.brightcomms.com/images/og-image.jpg (404)
+FAIL /thecompany.html og:image -&gt; https://www.brightcomms.com/images/og/brightcomms-og-1200x630.jpg (404)
+FAIL /operator-ran-optimization-hash.html canonical -&gt; https://www.brightcomms.com/operator-ran-optimization.html (404)
+… 55 more
+pages 28  pass 46  fail 58
+
+$ python3 check_heads.py https://brightcomms.com/sitemap.xml ./patched-copy
+pages 28  pass 104  fail 0</code></pre>
+<details><summary>check_heads.py (standard library only, 37 lines)</summary>
+<pre><code>"""check_heads.py &lt;sitemap-url&gt; [local-folder]: every URL a page's &lt;head&gt; points at must return 200.
+Checks og:image, twitter:image, og:url and rel=canonical on every sitemap page."""
+import re, sys, html, os, urllib.request, urllib.parse
+def get(u):
+    if u.startswith("/"):  # local test against a folder copy of the site
+        f = u + ("index.html" if u.endswith("/") else "")
+        return (200, open(f, encoding="utf-8", errors="replace").read()) if os.path.isfile(f) else (404, "")
+    try:
+        r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "head-check"}), timeout=20)
+        return r.status, r.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        return e.code, ""
+def attrs(tag):
+    return {k.lower(): html.unescape(v) for k, v in re.findall(r'([\w:-]+)="([^"]*)"', tag)}
+sitemap = sys.argv[1]
+base = sys.argv[2] if len(sys.argv) &gt; 2 else None
+def local(u):
+    if not base: return u
+    p = urllib.parse.urlparse(u); return os.path.abspath(base).rstrip("/") + p.path
+_, sm = get(sitemap)
+pages = re.findall(r"&lt;loc&gt;([^&lt;]+)&lt;/loc&gt;", sm)
+cache, passed, failed = {}, 0, 0
+for page in pages:
+    st, body = get(local(page))
+    for tag in re.findall(r"&lt;(?:meta|link)\b[^&gt;]*&gt;", body, re.I):
+        a = attrs(tag)
+        key = a.get("property") or a.get("name") or a.get("rel")
+        if key not in ("og:image", "twitter:image", "og:url", "canonical"): continue
+        target = a.get("content") or a.get("href")
+        if target not in cache: cache[target] = get(local(target))[0]
+        if cache[target] == 200: passed += 1
+        else:
+            failed += 1
+            print(f"FAIL {urllib.parse.urlparse(page).path} {key} -&gt; {target} ({cache[target]})")
+print(f"pages {len(pages)}  pass {passed}  fail {failed}")
+sys.exit(1 if failed else 0)</code></pre></details>
+<p><b>Proof after deploy, one line:</b> <code>python3 check_heads.py https://brightcomms.com/sitemap.xml</code> should print <code>pages 28  pass 104  fail 0</code> and exit 0. Then paste any page into LinkedIn’s Post Inspector to refresh its cached preview.</p>
+</div></section>
+
+<section id="demo" aria-labelledby="demo-h"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2 id="demo-h">Media Checklist preflight: catch a bad photo before the truck leaves the site.</h2>
+<p>Your Sitehub page sells “evidence by design”: Media Checklist, geo-referenced check-in/out, signatures and job-type validations. The cheapest moment to catch a blurry cabinet photo is on the technician’s phone, not at supervisor approval. This preflight runs the checks a work order could run before Submit. Pick a job type, add a photo per checklist item (or load the sample set), and enter the check-in position. Everything runs in your browser; nothing is uploaded.</p>
+<div class="demo">
+<div class="row">
+<label for="job">Job type</label>
+<select id="job"></select>
+<label for="asset">Asset ID</label>
+<input id="asset" value="TWR-MX-0412" size="12">
+<button class="btn sm" id="sample" type="button">Load sample photos</button>
+<button class="btn sm line" id="clear" type="button">Clear</button>
+</div>
+<p class="small" id="rules"></p>
+<div class="slots" id="slots"></div>
+<div class="cols" style="margin-top:1rem">
+<div><h3>Geo check-in</h3>
+<div class="row"><label for="slat">Site lat</label><input id="slat" type="number" step="0.00001" value="19.43260"><label for="slon">lon</label><input id="slon" type="number" step="0.00001" value="-99.13320"></div>
+<div class="row"><label for="tlat">Tech lat</label><input id="tlat" type="number" step="0.00001" value="19.43301"><label for="tlon">lon</label><input id="tlon" type="number" step="0.00001" value="-99.13355"></div>
+</div>
+<div><h3>Sign-off</h3>
+<div class="row"><label for="sig">Technician signature (name)</label><input id="sig" value="" placeholder="type a name"></div>
+<p class="small">Job-type rule: a signature is required before Submit.</p>
+</div>
+</div>
+<div class="verdict" id="verdict" aria-live="polite"></div>
+<div id="issues"></div>
+<details><summary>Submission JSON (what would go to the submissions table)</summary><pre id="json"></pre></details>
+<p class="small" id="tests"></p>
+</div>
+<p><b>How it works.</b> Each photo is drawn to a canvas at 320 px wide and converted to grayscale. Darkness is the mean luminance (0–255) against the job type’s floor. Blur is the variance of a 3×3 Laplacian after the image is stretched to a fixed contrast, so a dark photo isn’t also called blurred: sharp edges give a high variance, a soft or shaken photo a low one. Size is the original pixel dimensions against the job type’s minimum. Duplicates use a 64-bit difference hash (9×8 grayscale, compare neighbours); two slots whose hashes differ in 4 bits or fewer are flagged as the same shot reused. Check-in is a haversine distance against the job type’s geofence radius. The thresholds sit in one rules table per job type, the way a job-type validation would, and the 6 self-tests below the result run on page load.</p>
+</div></section>
+
+<section class="tint" aria-labelledby="fit-h"><div class="wrap">
+<p class="kicker">Full-Stack Developer – Sitehub · remote</p>
+<h2 id="fit-h">Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. The job post names the role and nothing else, so the headings below come from your own Sitehub page.</p>
+<div class="cards">
+<div class="card"><h3>Smart forms with evidence</h3><p>At Taiuo Tech I built FastAPI + Next.js + Expo skin-analysis workflows for US clients, with photo-quality gates that reject a bad capture before analysis. The preflight above is the same idea pointed at a cabinet instead of a face.</p></div>
+<div class="card"><h3>Job-type rules and validations</h3><p>My NMIMS exam timetable generator solves with OR-Tools CP-SAT and then checks every result with a separate validator, because the solver and the rules should not be the same code. Taiuo’s pipelines also validated every structured response before saving it.</p></div>
+<div class="card"><h3>Field-to-cloud flow, with approvals</h3><p>Human Graph, my voice-agent project, runs tasks through an approval step and writes a receipt for each action, which is Sitehub’s Request → Execute → Approve → Close in miniature.</p></div>
+<div class="card"><h3>Documents as evidence</h3><p>NyayaLens is an OCR pipeline (PaddleOCR, OpenCV, FastAPI) that turns scanned legal documents into searchable text: the same plumbing as licenses and permits attached to an asset.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US hours and the Americas time zones your teams work in, and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section aria-labelledby="cta-h"><div class="wrap"><div class="cta">
+<h2 id="cta-h">Want working share previews this week?</h2>
+<p>I can ship the image and the three canonical fixes with the check in your deploy, add the missing tags to the two regulatory pages, and then start on Sitehub forms.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/brightcomms">code for this page</a></p>
+</div></div></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 11 Dec 2026. Not affiliated with Brightcomms. Brightcomms did not commission or review it.</div></footer>
+<script>
+(function(){
+"use strict";
+var JOBS={
+ tower:{name:"Tower sector audit",minW:1280,minH:720,luma:60,sharp:120,radius:150,
+  slots:["Antenna and azimuth","Cabinet, door open","Grounding bar","Site ID plate"]},
+ survey:{name:"New site survey",minW:1600,minH:900,luma:55,sharp:100,radius:300,
+  slots:["Access road","Roof or ground plot","Power meter","Panorama north"]},
+ hvac:{name:"Preventive maintenance, HVAC",minW:1024,minH:576,luma:65,sharp:140,radius:100,
+  slots:["Unit nameplate","Filter before","Filter after"]}
+};
+var $=function(id){return document.getElementById(id)};
+var state={};
+function haversine(a,b,c,d){var R=6371008.8,t=Math.PI/180,x=(c-a)*t,y=(d-b)*t,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*t)*Math.cos(c*t)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.min(1,Math.sqrt(h)))}
+function gray(ctx,w,h){var d=ctx.getImageData(0,0,w,h).data,g=new Float32Array(w*h);for(var i=0;i<w*h;i++)g[i]=0.299*d[4*i]+0.587*d[4*i+1]+0.114*d[4*i+2];return g}
+function meanLuma(g){var s=0;for(var i=0;i<g.length;i++)s+=g[i];return s/g.length}
+function lapVar(g,w,h){var mu=meanLuma(g),sd=0;for(var k=0;k<g.length;k++)sd+=(g[k]-mu)*(g[k]-mu);sd=Math.sqrt(sd/g.length)||1;var f=50/sd;var n=0,s=0,q=0;for(var y=1;y<h-1;y++)for(var x=1;x<w-1;x++){var i=y*w+x,v=(g[i-w]+g[i+w]+g[i-1]+g[i+1]-4*g[i])*f;s+=v;q+=v*v;n++}var m=s/n;return q/n-m*m}
+function dhash(img){var c=document.createElement('canvas');c.width=9;c.height=8;var x=c.getContext('2d');x.drawImage(img,0,0,9,8);var g=gray(x,9,8),bits=[];for(var y=0;y<8;y++)for(var i=0;i<8;i++)bits.push(g[y*9+i]>g[y*9+i+1]?1:0);return bits}
+function ham(a,b){var n=0;for(var i=0;i<64;i++)if(a[i]!==b[i])n++;return n}
+function analyse(img,ow,oh){var W=320,H=Math.max(1,Math.round(W*img.height/img.width));var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,W,H);var g=gray(x,W,H);return{w:ow,h:oh,luma:meanLuma(g),sharp:lapVar(g,W,H),hash:dhash(img)}}
+function sceneCanvas(seed,opt){ // synthetic "site photo": sky, mast, cabinet, cables
+ var c=document.createElement('canvas');c.width=opt.w||1600;c.height=opt.h||900;var x=c.getContext('2d'),W=c.width,H=c.height;
+ var r=seed;function rnd(){r=(r*16807)%2147483647;return r/2147483647}
+ var gy=.45+rnd()*.4,sky=x.createLinearGradient(0,0,0,H);sky.addColorStop(0,rnd()<.5?'#7fb3e6':'#c9d6e3');sky.addColorStop(1,'#eef3f8');x.fillStyle=sky;x.fillRect(0,0,W,H);
+ x.fillStyle=rnd()<.5?'#6b7d5a':'#8a7b66';x.fillRect(0,H*gy,W,H*(1-gy));
+ for(var b=0;b<6;b++){x.fillStyle=['#2f3a45','#9aa5b1','#d9534f','#f0ad4e','#5b6b7c','#e6e9ed'][Math.floor(rnd()*6)];x.fillRect(W*rnd()*.85,H*rnd()*.85,W*(.06+rnd()*.25),H*(.06+rnd()*.3))}
+ x.strokeStyle='#30363d';x.lineWidth=W*.006;var mx=W*(.3+rnd()*.4);x.beginPath();x.moveTo(mx-W*.05,H*.78);x.lineTo(mx,H*.08);x.lineTo(mx+W*.05,H*.78);x.stroke();
+ for(var k=0;k<9;k++){var yy=H*(.12+k*.07);x.beginPath();x.moveTo(mx-W*.004*(k+2),yy);x.lineTo(mx+W*.004*(k+2),yy+H*.07);x.stroke()}
+ x.fillStyle='#e9ecef';for(var a=0;a<3;a++)x.fillRect(mx-W*.07+a*W*.05,H*.1,W*.018,H*.1);
+ x.fillStyle='#c9ced4';x.fillRect(W*.06,H*.48,W*.18,H*.3);x.fillStyle='#FF6B00';x.fillRect(W*.06,H*.48,W*.18,H*.025);
+ x.strokeStyle='#111';x.lineWidth=2;for(var j=0;j<14;j++){x.beginPath();x.moveTo(W*.24,H*(.52+j*.015));x.bezierCurveTo(W*.4,H*(.6+rnd()*.1),mx-W*.1,H*(.5+rnd()*.1),mx,H*(.3+j*.02));x.stroke()}
+ x.fillStyle='#fff';x.font='bold '+Math.round(H*.035)+'px sans-serif';x.fillText('ID '+(1000+Math.floor(rnd()*8999)),W*.08,H*.62);
+ if(opt.blur){var t=document.createElement('canvas');t.width=W;t.height=H;var tx=t.getContext('2d');if('filter' in tx){tx.filter='blur('+opt.blur+'px)';tx.drawImage(c,0,0);tx.filter='none'}else{/* no canvas filter support: downscale-upscale blur */var s=document.createElement('canvas');s.width=Math.max(1,W/16|0);s.height=Math.max(1,H/16|0);s.getContext('2d').drawImage(c,0,0,s.width,s.height);tx.imageSmoothingEnabled=true;tx.drawImage(s,0,0,W,H)}c=t;x=tx}
+ if(opt.dark){x.fillStyle='rgba(0,0,0,'+opt.dark+')';x.fillRect(0,0,W,H)}
+ return c}
+function buildSlots(){var j=JOBS[$('job').value];$('rules').textContent='Rules for '+j.name+': photo at least '+j.minW+'×'+j.minH+' px, mean luminance ≥ '+j.luma+', sharpness (Laplacian variance) ≥ '+j.sharp+', no duplicate shots, check-in within '+j.radius+' m, signature required.';
+ var box=$('slots');box.innerHTML='';state={};
+ j.slots.forEach(function(name,i){var d=document.createElement('div');d.className='slot';var id='f'+i;
+  d.innerHTML='<h4>'+(i+1)+'. '+name+'</h4><input type="file" accept="image/*" id="'+id+'" aria-label="Photo for '+name+'"><canvas width="320" height="180" id="c'+i+'" role="img" aria-label="Preview: '+name+'"></canvas><ul id="r'+i+'"><li class="small">No photo yet.</li></ul>';
+  box.appendChild(d);
+  d.querySelector('input').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(!f)return;var url=URL.createObjectURL(f);var im=new Image();im.onload=function(){setPhoto(i,im,im.naturalWidth,im.naturalHeight,f.name);URL.revokeObjectURL(url)};im.onerror=function(){state[i]={error:'Could not read this file as an image.'};render()};im.src=url})});
+ render()}
+function setPhoto(i,img,w,h,label){var cv=$('c'+i);var x=cv.getContext('2d');x.clearRect(0,0,320,180);var s=Math.min(320/img.width,180/img.height);x.drawImage(img,(320-img.width*s)/2,(180-img.height*s)/2,img.width*s,img.height*s);
+ var a=analyse(img,w,h);a.label=label;state[i]=a;render()}
+function evaluate(){var j=JOBS[$('job').value],issues=[],slots=[];
+ j.slots.forEach(function(name,i){var a=state[i],res={item:name,photo:null,checks:{}};
+  if(!a){issues.push({k:'e',m:name+': photo missing.'});slots.push(res);return}
+  if(a.error){issues.push({k:'e',m:name+': '+a.error});slots.push(res);return}
+  res.photo=a.label;res.checks={width:a.w,height:a.h,meanLuma:+a.luma.toFixed(1),sharpness:+a.sharp.toFixed(1)};
+  if(a.w<j.minW||a.h<j.minH)issues.push({k:'e',m:name+': '+a.w+'×'+a.h+' px is below the '+j.minW+'×'+j.minH+' minimum.'});
+  if(a.luma<j.luma)issues.push({k:'e',m:name+': too dark (mean luminance '+a.luma.toFixed(0)+', need ≥ '+j.luma+'). Turn on a light or retake.'});
+  if(a.sharp<j.sharp)issues.push({k:'e',m:name+': looks blurred (sharpness '+a.sharp.toFixed(0)+', need ≥ '+j.sharp+'). Hold still and retake.'});
+  slots.push(res)});
+ for(var p=0;p<j.slots.length;p++)for(var q=p+1;q<j.slots.length;q++){var A=state[p],B=state[q];if(A&&B&&A.hash&&B.hash){var hd=ham(A.hash,B.hash);if(hd<=4)issues.push({k:'e',m:'“'+j.slots[q]+'” looks like the same shot as “'+j.slots[p]+'” (hash distance '+hd+' of 64).'})}}
+ var sl=+$('slat').value,so=+$('slon').value,tl=+$('tlat').value,to=+$('tlon').value,dist=null;
+ if([sl,so,tl,to].some(function(v){return !isFinite(v)})||Math.abs(sl)>90||Math.abs(tl)>90||Math.abs(so)>180||Math.abs(to)>180)issues.push({k:'e',m:'Check-in: enter valid coordinates.'});
+ else{dist=haversine(sl,so,tl,to);if(dist>j.radius)issues.push({k:'e',m:'Check-in: technician is '+Math.round(dist)+' m from the site, outside the '+j.radius+' m geofence.'})}
+ var sig=$('sig').value.trim();if(!sig)issues.push({k:'w',m:'Signature: required before Submit.'});
+ return{issues:issues,doc:{assetId:$('asset').value.trim(),jobType:j.name,checkIn:{distanceM:dist==null?null:Math.round(dist),geofenceM:j.radius,inside:dist!=null&&dist<=j.radius},mediaChecklist:slots,signature:sig||null,preflight:issues.length?'blocked':'ready',checkedAt:new Date().toISOString()}}}
+function render(){var j=JOBS[$('job').value];j.slots.forEach(function(name,i){var a=state[i],ul=$('r'+i);if(!ul)return;if(!a){ul.innerHTML='<li class="small">No photo yet.</li>';return}if(a.error){ul.innerHTML='<li class="bad">'+a.error+'</li>';return}
+  function li(ok,t){return '<li class="'+(ok?'ok':'bad')+'">'+(ok?'✓ ':'✗ ')+t+'</li>'}
+  ul.innerHTML=li(a.w>=j.minW&&a.h>=j.minH,a.w+'×'+a.h+' px')+li(a.luma>=j.luma,'luminance '+a.luma.toFixed(0))+li(a.sharp>=j.sharp,'sharpness '+a.sharp.toFixed(0))});
+ var r=evaluate(),errs=r.issues.filter(function(x){return x.k==='e'}).length;
+ $('verdict').innerHTML=r.issues.length?'<span class="bad">Blocked: '+r.issues.length+' issue'+(r.issues.length>1?'s':'')+' to fix before Submit</span>':'<span class="ok">Ready for supervisor approval</span>';
+ $('issues').innerHTML=r.issues.map(function(x){return '<div class="msg '+x.k+'">'+x.m.replace(/</g,'&lt;')+'</div>'}).join('');
+ $('json').textContent=JSON.stringify(r.doc,null,2);void errs}
+function loadSample(){var j=JOBS[$('job').value];var specs=[{seed:11},{seed:23,blur:9},{seed:37,dark:.82,w:960,h:540},{seed:11}];
+ j.slots.forEach(function(name,i){var sp=specs[i%specs.length];var c=sceneCanvas(sp.seed,sp);setPhoto(i,c,c.width,c.height,'sample-'+(i+1)+(sp.blur?'-blurred':sp.dark?'-dark':sp.seed===11&&i>0?'-duplicate':'')+'.jpg')});
+ $('sig').value='';render()}
+function selfTest(){var out=[],ok=0,n=0;function t(name,cond){n++;if(cond)ok++;else out.push('FAIL '+name)}
+ t('haversine Mumbai–Pune ≈ 120 km',Math.abs(haversine(19.076,72.8777,18.5204,73.8567)-120000)<5000);
+ t('haversine zero',haversine(10,10,10,10)<1e-6);
+ var a=sceneCanvas(5,{w:640,h:360}),b=sceneCanvas(5,{w:640,h:360}),c=sceneCanvas(5,{w:640,h:360,blur:9}),d=sceneCanvas(5,{w:640,h:360,dark:.85}),e=sceneCanvas(99,{w:640,h:360});
+ var A=analyse(a,640,360),B=analyse(b,640,360),C=analyse(c,640,360),D=analyse(d,640,360),E=analyse(e,640,360);
+ t('same scene hashes match',ham(A.hash,B.hash)===0);
+ t('blur lowers sharpness by 3x',C.sharp*3<A.sharp);
+ t('dark overlay lowers luminance below 40',D.luma<40&&A.luma>100);
+ t('different scene is not a duplicate',ham(A.hash,E.hash)>4);
+ $('tests').textContent='Self-tests: pass '+ok+', fail '+(n-ok)+(out.length?' · '+out.join(' · '):'')}
+var sel=$('job');Object.keys(JOBS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=JOBS[k].name;sel.appendChild(o)});
+sel.addEventListener('change',buildSlots);['slat','slon','tlat','tlon','sig','asset'].forEach(function(id){$(id).addEventListener('input',render)});
+$('sample').addEventListener('click',loadSample);$('clear').addEventListener('click',function(){$('sig').value='';buildSlots()});
+buildSlots();selfTest();
+})();
+</script>
+</body>
+</html>
