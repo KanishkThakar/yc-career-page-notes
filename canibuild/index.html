@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Search finds a "demo booked" page that books nothing · a job sample by Kanishk Thakar</title>
+<meta name="description" content="canibuild.com's sitemap submits 40 pages that are not meant for search, including four demo-booked pages that say 'Thank You! We've Saved Your Spot' to anyone. The Astro fix with tests, plus an in-browser ADU feasibility checker with structured rules and evals. Job sample by Kanishk Thakar for the AI-Native Product Engineer role.">
+<meta property="og:title" content="Search for Canibuild's demo page. It tells you your demo is booked.">
+<meta property="og:description" content="The sitemap and noindex fix, and an in-browser ADU feasibility checker: structured rules with sources, schema validation and an eval set. Job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/canibuild/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pri:#6b0bf5;--pri-soft:#f3eefe;--pri-line:#e2d6fd;--lime:#d7f205;--lime-fg:#09343a;--fg:#16151d;--mut:#5d5f6e;--line:#e6e3f2;--card:#fff;--bg:#fcfbff;--ok:#127a4a;--ok-bg:#e8f7ef;--bad:#b42318;--bad-bg:#fdecea;--r:.75rem;--display:"Poppins","Mona Sans",ui-sans-serif,system-ui,sans-serif;--sans:"Mona Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 var(--sans)}
+a{color:var(--pri)}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+.bar{border-bottom:1px solid var(--line);font-size:.83rem;color:var(--mut);padding:.6rem 0;background:#fff}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.015em}
+header.hero{padding:3.4rem 0 2.6rem;background:radial-gradient(60rem 30rem at 50% -10rem,#efe6fe,transparent)}
+blockquote{margin:0 0 1.4rem;padding:.9rem 1.1rem;border-left:3px solid var(--pri);background:#fff;border-radius:0 var(--r) var(--r) 0;font-size:.95rem;color:var(--mut);box-shadow:0 1px 3px #0000000a}
+blockquote cite{display:block;font-style:normal;font-size:.8rem;margin-top:.35rem}
+h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.1;margin:.2rem 0 1rem;font-weight:600}
+h2{font-size:clamp(1.45rem,3.4vw,2.05rem);line-height:1.2;margin:0 0 .8rem;font-weight:600}
+h3{font-size:1.08rem;margin:0 0 .4rem;font-weight:600}
+.lead{font-size:1.1rem;color:#33343f;max-width:50rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-block;padding:.72rem 1.35rem;border-radius:999px;background:var(--pri);color:#fff;text-decoration:none;border:0;font:600 .95rem var(--sans);cursor:pointer}
+.btn.ghost{background:#fff;color:var(--pri);border:1px solid var(--pri-line)}
+.btn.lime{background:var(--lime);color:var(--lime-fg)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+section{padding:2.8rem 0;border-top:1px solid var(--line)}
+.kicker{display:inline-block;color:var(--pri);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600;margin:0 0 .6rem;padding:.2rem .7rem;border:1px solid var(--pri-line);border-radius:999px;background:var(--pri-soft)}
+.strip{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}
+.ev{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:.8rem .9rem;font-family:var(--mono);font-size:.78rem;overflow-wrap:anywhere}
+.ev b{color:var(--bad)}.ev .n{color:var(--mut);display:block;font-family:var(--sans);font-size:.74rem;margin-bottom:.2rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:1rem;background:#fff}
+.tbl th,.tbl td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--mut);font-weight:600}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre{background:#14121c;border-radius:var(--r);padding:1rem;overflow-x:auto;font:.79rem/1.55 var(--mono);color:#e9e6f5;margin:.8rem 0}
+code{font-family:var(--mono);font-size:.88em}
+.bad{color:var(--bad)}.ok{color:var(--ok)}
+details{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:.8rem 1rem;margin-top:1rem}
+summary{cursor:pointer;font-weight:600}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.3rem 0;font-size:.92rem}
+.cards{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));margin-top:1.2rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;box-shadow:0 1px 3px #0000000a}
+.card p{margin:0;color:#33343f;font-size:.95rem}
+.demo{background:#fff;border:1px solid var(--line);border-radius:1rem;padding:1.1rem;margin-top:1rem;box-shadow:0 10px 40px -12px #6b0bf526}
+.grid2{display:grid;gap:1rem;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem .8rem}
+.fields label{font-size:.82rem;color:var(--mut);display:flex;flex-direction:column;gap:.15rem}
+input[type=number],select,textarea{background:#fff;color:var(--fg);border:1px solid var(--line);border-radius:.5rem;padding:.4rem .5rem;font:inherit;font-size:.9rem;width:100%}
+textarea{font-family:var(--mono);font-size:.74rem;min-height:15rem;line-height:1.45}
+svg{display:block;width:100%;height:auto;background:#fbfaff;border:1px solid var(--line);border-radius:.6rem;touch-action:none}
+.pill{display:inline-block;padding:.05rem .55rem;border-radius:999px;font-size:.74rem;font-weight:600}
+.p-ok{background:var(--ok-bg);color:var(--ok)}.p-bad{background:var(--bad-bg);color:var(--bad)}.p-mut{background:#eef0f4;color:var(--mut)}
+.rt{width:100%;border-collapse:collapse;font-size:.82rem}
+.rt td,.rt th{padding:.4rem .4rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.verdict{font:600 1.05rem var(--display);margin:.6rem 0}
+.small{font-size:.83rem;color:var(--mut)}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .8rem}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.35rem .9rem;font:600 .85rem var(--sans);cursor:pointer;color:var(--mut)}
+.tabs button[aria-selected=true]{background:var(--pri);color:#fff;border-color:var(--pri)}
+#evalout{font:.76rem/1.5 var(--mono);background:#14121c;color:#e9e6f5;border-radius:.6rem;padding:.7rem;white-space:pre-wrap;max-height:18rem;overflow:auto;margin-top:.6rem}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mut);font-size:.85rem}
+.cta{background:linear-gradient(135deg,#5a0ad0,#3d0a8f);color:#fff;border-radius:1rem;padding:1.6rem}
+.cta a{color:var(--lime)}
+@media (max-width:480px){body{font-size:16px}header.hero{padding:2.2rem 0 1.8rem}.tbl{font-size:.8rem}.fields{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Canibuild</span><span>Kanishk Thakar · 11 Dec 2026 · for AI-Native Product Engineer (Remote)</span></div></div>
+<main>
+<header class="hero"><div class="wrap">
+<blockquote>“Our customers and government partners rely on our answers, so accuracy matters.”<cite>Canibuild, AI-Native Product Engineer (Remote) job post</cite></blockquote>
+<span class="kicker">AI-Native Product Engineer · job sample</span>
+<h1>Search for Canibuild's demo page. It tells you your demo is booked.</h1>
+<p class="lead">canibuild.com/en-au/demo-booked/ shows up in web search. Anyone who opens it reads “Thank You! We've Saved Your Spot” and confirmation <code>#CB-2049-8137</code>, without booking anything. It is one of 40 pages in the sitemap that are not meant for search: booking confirmations, form steps and customer widget pages such as “Fresno Widget” and “LA County Widget”. None of them carries a noindex tag. I wrote the Astro fix and a test for it. For the role itself, I built an ADU feasibility checker that runs on structured rules with sources, validates rule JSON before it is used, and ships with an eval set.</p>
+<div class="btns"><a class="btn" href="#demo">Try the ADU feasibility checker</a><a class="btn ghost" href="#evidence">See the 4 confirmation pages</a></div>
+</div></header>
+
+<section id="evidence" aria-labelledby="ev-h"><div class="wrap">
+<span class="kicker">Live evidence · checked 11 Dec 2026, 10:10 UTC</span>
+<h2 id="ev-h" style="font-size:1rem;color:var(--mut);font-weight:400;font-family:var(--sans)">A plain GET on each page, no form submitted. All four are listed in sitemap-0.xml.</h2>
+<div class="strip">
+<div class="ev"><span class="n">web search result 1 of 1</span>canibuild.com/en-au/demo-booked/ · “← Back to Canibuild … We've Saved Your Spot”</div>
+<div class="ev"><span class="n">page 1 of 4</span>/en-us/demo-booked/ → <b>200</b> “Thank You! We've Saved Your Spot” · <b>#CB-2049-8137</b> · no noindex</div>
+<div class="ev"><span class="n">page 2 of 4</span>/en-au/demo-booked/ → <b>200</b> same text · <b>#CB-2049-8137</b> · no noindex</div>
+<div class="ev"><span class="n">page 3 of 4</span>/en-us/gov-demo-booked/ → <b>200</b> same text · <b>#CB-2049-8137</b> · no noindex</div>
+<div class="ev"><span class="n">page 4 of 4</span>/en-au/gov-demo-booked/ → <b>200</b> same text · <b>#CB-2049-8137</b> · no noindex</div>
+</div>
+</div></section>
+
+<section aria-labelledby="found-h"><div class="wrap">
+<span class="kicker">What I found</span>
+<h2 id="found-h">492 sitemap URLs. 40 aren't for search. 0 say noindex.</h2>
+<p>The sitemap at <code>/sitemap-index.xml</code> lists 492 URLs (248 en-US, 244 en-AU). Every one returns 200 with a self-canonical, hreflang pairs and og tags, which is good work. But 40 of them are pages a searcher should never land on. Each is in the sitemap, has a self-referencing canonical and no robots meta, so the site is asking search engines to index them, and at least one already is.</p>
+<p>The worst four are the demo confirmations. They are static pages: the confirmation number <code>#CB-2049-8137</code> is the same on all four and on every visit. A builder who finds one in search is told their 30-minute Zoom walkthrough is booked. They also share the booking form's title, “Best software for residential construction site estimating”, so search sees four more copies of that page.</p>
+<ul>
+<li><b>12 confirmation pages:</b> demo-booked and gov-demo-booked, book-a-demo/next-steps (“Thanks — we've received your request”), complete-booking and government-follow-up, each in en-us and en-au.</li>
+<li><b>6 form steps:</b> book-a-demo/your-info, government/your-info and book-a-demo-gov-intake, in both locales.</li>
+<li><b>22 widget and demo pages</b> with internal titles: “Fresno Widget”, “LA County Widget”, “Placer Widget”, “LC HL AU”, “Web Widget - extusa”, “USA Custom LC” and 16 more. None of the 22 has an h1.</li>
+</ul>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Checked 11 Dec 2026</th><th>The 40 pages now</th><th>What they should be</th></tr></thead>
+<tbody>
+<tr><td>HTTP status</td><td>200</td><td>200 (keep them working for the people who need them)</td></tr>
+<tr><td>In sitemap-0.xml</td><td class="bad">yes, 40 of 40</td><td class="ok">no</td></tr>
+<tr><td>robots meta</td><td class="bad">none, 40 of 40</td><td class="ok">noindex, follow</td></tr>
+<tr><td>Canonical</td><td>self, 40 of 40</td><td>self is fine once noindexed</td></tr>
+<tr><td>Confirmation text without booking</td><td class="bad">4 of 4 demo-booked pages, #CB-2049-8137</td><td class="ok">only reachable after a booking</td></tr>
+<tr><td>Seen in web search</td><td class="bad">/en-au/demo-booked/</td><td class="ok">absent</td></tr>
+</tbody></table></div>
+<details><summary>Full audit (passive, 11 Dec 2026): what else I checked</summary>
+<ul>
+<li><b>Sitemap:</b> robots.txt points to /sitemap-index.xml, which lists one child, sitemap-0.xml, with 492 URLs. 492 of 492 return 200 in one hop. Canonical matches the URL on 492 of 492. hreflang on 492 of 492 (380 pages with en-AU + en-US + x-default; 58 en-US only, 54 en-AU only), and every hreflang target is itself in the sitemap. og:title, og:image and og:url on 492 of 492. Meta description on 492 of 492. <code>lang</code> is en-US or en-AU to match the locale on 492 of 492. 28 pages have no h1: 26 of them are among the 40 pages above; the other two are /en-us/products/sales-platform/sales-platforms/ and /en-us/terms-conditions-california/. JSON-LD blocks parse on every page.</li>
+<li><b>Titles:</b> 172 titles repeat. Almost all are the intended en-US/en-AU pairs. The real duplicate is “Best software for residential construction site estimating | Site Feasibility Tools | Canibuild” on 8 URLs: book-a-demo, book-a-demo/your-info, demo-booked and gov-demo-booked in both locales.</li>
+<li><b>Old paths:</b> <code>/sitemap.xml</code> answers 302 to <code>/en-us/sitemap.xml</code>, which is a 404. Tools that guess the default sitemap path find nothing; robots.txt does name the right file, so crawlers that read it are fine. <code>/.well-known/security.txt</code> also redirects into <code>/en-us/</code> and ends in a 404.</li>
+<li><b>404 behaviour:</b> a made-up path under /en-us/ returns a real 404. A made-up path at the root gets a 302 to /en-us/ first, then the 404.</li>
+<li><b>Links:</b> 86 unique links on the en-us home, careers, pricing, help-center and government pages and the en-au home: 86 of 86 return 200.</li>
+<li><b>Accessibility:</b> homepage has <code>lang="en-US"</code>, one h1, 1 form input; 32 of 135 &lt;img&gt; tags in the HTML have no alt attribute. Across all 492 pages, 1,182 of 18,506 &lt;img&gt; tags have no alt.</li>
+<li><b>Performance (homepage):</b> 248 KB of HTML, 2 stylesheets, 1 external script in the head; no source maps referenced.</li>
+<li><b>Passive security hygiene:</b> http and www both 308 to https://canibuild.com/. HSTS is sent (max-age 2 years). No Content-Security-Policy, X-Frame-Options/frame-ancestors, Referrer-Policy or Permissions-Policy header on the homepage. No security.txt.</li>
+<li><b>Functional check:</b> I opened the book-a-demo flow pages as a visitor would, without submitting anything. The form pages work; the confirmation pages render the same confirmation on a cold visit.</li>
+</ul></details>
+</div></section>
+
+<section aria-labelledby="fix-h"><div class="wrap">
+<span class="kicker">The fix</span>
+<h2 id="fix-h">Take the 40 out of the sitemap and mark them noindex.</h2>
+<p>The site is Astro on Vercel, and the sitemap comes from <code>@astrojs/sitemap</code>. One shared list of patterns drives two things: the sitemap <code>filter</code> drops the pages, and the base layout adds <code>&lt;meta name="robots" content="noindex, follow"&gt;</code> to them, so copies already in an index fall out on the next crawl.</p>
+<p>It leaves the pages themselves alone. They still return 200, so booking redirects and customer embeds keep working. It does not touch the real landing pages that sit near them in the URL space: book-a-demo, showlot-in-action, the widget help article and the ShowLot case studies all stay in the sitemap. A better long-term fix for the confirmations is to show the confirmation only after a real booking, but that needs the booking flow, so I left it as a note.</p>
+<pre><code>// src/lib/not-for-search.mjs
+export const NOT_FOR_SEARCH = [
+  /\/(gov-)?demo-booked\/$/,
+  /\/book-a-demo\/(your-info|next-steps|complete-booking|government-follow-up)\/$/,
+  /\/government\/(your-info|book-a-demo\/next-steps)\/$/,
+  /\/book-a-demo-gov-intake\/$/,
+  /\/(web-widget-[^/]+|[a-z]+-widget|placer-showlot|showlot-(houses|pools|sheds|adus|grannyflats|hl)-(us|au))\/$/,
+  /\/(au-demo-widgets|usa-showlot-demos)\//,
+];
+export const isNotForSearch = (url) =>
+  NOT_FOR_SEARCH.some((re) =&gt; re.test(new URL(url, 'https://canibuild.com').pathname));
+
+// astro.config.mjs
+import sitemap from '@astrojs/sitemap';
+import { isNotForSearch } from './src/lib/not-for-search.mjs';
+export default defineConfig({
+  integrations: [sitemap({ filter: (page) =&gt; !isNotForSearch(page) })],
+});
+
+// src/layouts/Base.astro (in &lt;head&gt;)
+---
+import { isNotForSearch } from '../lib/not-for-search.mjs';
+const noindex = isNotForSearch(Astro.url.pathname);
+---
+{noindex &amp;&amp; &lt;meta name="robots" content="noindex, follow" /&gt;}</code></pre>
+<p class="small">Test, run against the live sitemap-0.xml (492 URLs) with Node 22: 12 pages that must drop, 10 that must stay, plus the totals.</p>
+<pre><code>$ node test.mjs
+pass 25, fail 0
+dropped: 40 kept: 452</code></pre>
+<p class="small">After deploy, this should print 0 and then <code>noindex, follow</code>:</p>
+<pre><code>curl -s https://canibuild.com/sitemap-0.xml | grep -c 'demo-booked\|-widget\|your-info'; curl -s https://canibuild.com/en-au/demo-booked/ | grep -o 'noindex, follow'</code></pre>
+</div></section>
+
+<section id="demo" aria-labelledby="demo-h"><div class="wrap">
+<span class="kicker">For the job itself</span>
+<h2 id="demo-h">An ADU feasibility check that shows its rules and proves them.</h2>
+<p>The role builds AI checks for PlanCheck and grows the permissibility engine: “turn zoning codes, plans and parcel data into structured, checkable rules … with evaluations that prove they work.” This is a small version of that loop. The rules are JSON with a source on every rule, the JSON is validated before the checker will use it, and an eval set decides whether a rule change is safe. Drag the ADU or type numbers. Everything runs in this page; nothing is uploaded.</p>
+<div class="demo">
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" aria-controls="t-check" id="b-check">1 · Check a site</button>
+<button role="tab" aria-selected="false" aria-controls="t-rules" id="b-rules">2 · Edit the rules</button>
+<button role="tab" aria-selected="false" aria-controls="t-eval" id="b-eval">3 · Run the evals</button>
+</div>
+<div id="t-check" role="tabpanel" aria-labelledby="b-check">
+<div class="grid2">
+<div>
+<svg id="plan" viewBox="0 0 400 400" role="img" aria-label="Site plan: lot, setback band and ADU footprint"></svg>
+<p class="small">Rear lot line is at the top. Dashed band = state side/rear setback. Drag the ADU to move it.</p>
+</div>
+<div>
+<div class="fields">
+<label>Lot width (ft)<input type="number" id="lw" value="50" min="20" max="200" step="1"></label>
+<label>Lot depth (ft)<input type="number" id="ld" value="120" min="40" max="300" step="1"></label>
+<label>ADU width (ft)<input type="number" id="aw" value="24" min="8" max="80" step="1"></label>
+<label>ADU depth (ft)<input type="number" id="ad" value="30" min="8" max="80" step="1"></label>
+<label>From left lot line (ft)<input type="number" id="ax" value="6" min="0" max="200" step="0.5"></label>
+<label>From rear lot line (ft)<input type="number" id="ay" value="5" min="0" max="300" step="0.5"></label>
+<label>Height (ft)<input type="number" id="ah" value="15" min="8" max="40" step="0.5"></label>
+<label>Primary dwelling<select id="pd"><option value="sfd">Single-family</option><option value="mf1">Multifamily, one story</option><option value="mfm">Multifamily, multistory</option></select></label>
+</div>
+<p class="verdict" id="verdict" aria-live="polite"></p>
+<div class="scroll"><table class="rt" id="results"><thead><tr><th>Rule</th><th>Value</th><th>Limit</th><th></th></tr></thead><tbody></tbody></table></div>
+</div>
+</div>
+</div>
+<div id="t-rules" role="tabpanel" aria-labelledby="b-rules" hidden>
+<p class="small">The rule set the checker uses. Change a number, delete a source or invent a metric, then press Validate. A rule set that fails the schema is never loaded, so a bad extraction cannot reach a customer.</p>
+<textarea id="rulesjson" spellcheck="false" aria-label="Rule set JSON"></textarea>
+<div class="btns" style="margin-top:.6rem"><button class="btn" id="validate">Validate and load</button><button class="btn ghost" id="reset">Reset to defaults</button></div>
+<p class="small" id="vout" aria-live="polite"></p>
+</div>
+<div id="t-eval" role="tabpanel" aria-labelledby="b-eval" hidden>
+<p class="small">12 hand-made cases with the expected verdict for every rule. Run them against the loaded rule set. Try changing the side setback to 5 in tab 2, then run again: the eval tells you which cases moved.</p>
+<button class="btn lime" id="runeval">Run 12 evals</button>
+<div id="evalout" aria-live="polite">Press “Run 12 evals”.</div>
+</div>
+</div>
+<h3 style="margin-top:1.4rem">How it works</h3>
+<p>The default rules encode California's statewide-exemption detached ADU as HCD's 2026 ADU Handbook and its ordinance review letters describe it: up to 800 sq ft, at least 4 ft from the side and rear lot lines (Gov. Code §66323), and a height limit of 16 ft on a lot with a single-family or one-story multifamily dwelling, 18 ft with a multistory multifamily dwelling (§66321). Each rule is a small object: a metric computed from the geometry, an operator, a limit, a unit and the source text. The checker computes the metrics from the plan, applies each rule and shows which ones decide the verdict. The schema check refuses unknown metrics, missing sources and impossible values. The eval runner compares every rule's result with the expected answer for each case and prints pass and fail counts. This is a demo of the method, not planning advice: local rules, transit-area heights and attached ADUs are left out on purpose.</p>
+</div></section>
+
+<section aria-labelledby="fit-h"><div class="wrap">
+<span class="kicker">AI-Native Product Engineer · remote</span>
+<h2 id="fit-h">Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai. I build AI features end to end and I like the part where you prove they are right.</p>
+<div class="cards">
+<div class="card"><h3>AI-native and curious</h3><p>I build with AI coding tools every day, this page included, and I check what they write: the fix above ships with a test run against your live sitemap, not a guess.</p></div>
+<div class="card"><h3>Production AI: structured outputs and evaluations</h3><p>At Taiuo Tech I built FastAPI + Next.js + Expo skin-analysis workflows for US clients with local vision models, photo-quality gates and structured response validation.</p></div>
+<div class="card"><h3>Rules extraction and checkable answers</h3><p>For the NMIMS exam timetable generator I used an LLM-assisted reading plan to ingest messy spreadsheets, solved with OR-Tools CP-SAT, and checked every schedule with an independent validator.</p></div>
+<div class="card"><h3>Document and plan parsing</h3><p>NyayaLens is my OCR pipeline for legal documents: PaddleOCR, OpenCV and FastAPI. On LeafScope I measured 99.41% internal but 17.51% external accuracy, which is why I build evals before I trust a number.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US/EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section aria-labelledby="cta-h"><div class="wrap">
+<div class="cta">
+<h2 id="cta-h" style="color:#fff">Want the 40 pages out of search this week?</h2>
+<p>I can open the PR for the sitemap filter and noindex, and move the confirmation behind a real booking. Or start on a PlanCheck rule set with evals.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/canibuild">Code for this page</a></p>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 11 Dec 2026. Not affiliated with Canibuild. Canibuild did not commission or review it.</div></footer>
+<script>
+(function(){
+var DEFAULT_RULES={jurisdiction:"California, statewide-exemption detached ADU (demo)",rules:[
+{id:"area",label:"Floor area",metric:"floor_area_sqft",op:"<=",value:800,unit:"sq ft",source:"Gov. Code §66323: detached ADU up to 800 sq ft (HCD ADU Handbook, 2026)"},
+{id:"side_l",label:"Left side setback",metric:"setback_left_ft",op:">=",value:4,unit:"ft",source:"Gov. Code §66323: at least 4 ft side and rear setbacks"},
+{id:"side_r",label:"Right side setback",metric:"setback_right_ft",op:">=",value:4,unit:"ft",source:"Gov. Code §66323: at least 4 ft side and rear setbacks"},
+{id:"rear",label:"Rear setback",metric:"setback_rear_ft",op:">=",value:4,unit:"ft",source:"Gov. Code §66323: at least 4 ft side and rear setbacks"},
+{id:"height",label:"Height",metric:"height_ft",op:"<=",value:{sfd:16,mf1:16,mfm:18},unit:"ft",source:"Gov. Code §66321: 16 ft (single-family or one-story multifamily), 18 ft (multistory multifamily)"},
+{id:"on_lot",label:"Footprint inside lot",metric:"inside_lot",op:"==",value:true,unit:"",source:"Geometry: the footprint must sit inside the parcel"}
+]};
+var METRICS={floor_area_sqft:"number",setback_left_ft:"number",setback_right_ft:"number",setback_rear_ft:"number",height_ft:"number",inside_lot:"boolean"};
+var OPS=["<=",">=","==","<",">"];
+var rules=JSON.parse(JSON.stringify(DEFAULT_RULES));
+var $=function(id){return document.getElementById(id)};
+var ids=["lw","ld","aw","ad","ax","ay","ah","pd"];
+function state(){return{lw:+$("lw").value,ld:+$("ld").value,aw:+$("aw").value,ad:+$("ad").value,ax:+$("ax").value,ay:+$("ay").value,ah:+$("ah").value,pd:$("pd").value}}
+function metrics(s){var r=+(s.lw-s.ax-s.aw).toFixed(2);return{floor_area_sqft:+(s.aw*s.ad).toFixed(1),setback_left_ft:+s.ax.toFixed(2),setback_right_ft:r,setback_rear_ft:+s.ay.toFixed(2),height_ft:s.ah,inside_lot:s.ax>=0&&s.ay>=0&&s.ax+s.aw<=s.lw&&s.ay+s.ad<=s.ld}}
+function limitOf(rule,s){return(rule.value!==null&&typeof rule.value==="object")?rule.value[s.pd]:rule.value}
+function cmp(a,op,b){switch(op){case"<=":return a<=b;case">=":return a>=b;case"==":return a===b;case"<":return a<b;case">":return a>b}return false}
+function evaluate(s,rs){var m=metrics(s);return rs.rules.map(function(r){var lim=limitOf(r,s),v=m[r.metric];return{rule:r,value:v,limit:lim,ok:cmp(v,r.op,lim)}})}
+function fmt(v,u){return typeof v==="boolean"?(v?"yes":"no"):(v+(u?" "+u:""))}
+function draw(s,res){
+var pad=20,W=360,H=360,sc=Math.min(W/s.lw,H/s.ld),ox=pad+(W-s.lw*sc)/2,oy=pad+(H-s.ld*sc)/2;
+var sb=4*sc,bad=res.some(function(x){return!x.ok});
+var h='';
+h+='<rect x="'+ox+'" y="'+oy+'" width="'+s.lw*sc+'" height="'+s.ld*sc+'" fill="#fff" stroke="#16151d" stroke-width="1.5"/>';
+h+='<path d="M'+(ox+sb)+' '+(oy+s.ld*sc)+' V'+(oy+sb)+' H'+(ox+s.lw*sc-sb)+' V'+(oy+s.ld*sc)+'" fill="none" stroke="#6b0bf5" stroke-dasharray="5 4" stroke-width="1.2"/>';
+h+='<text x="'+(ox+4)+'" y="'+(oy-6)+'" font-size="11" fill="#5d5f6e">rear lot line</text>';
+h+='<text x="'+(ox+4)+'" y="'+(oy+s.ld*sc+14)+'" font-size="11" fill="#5d5f6e">street</text>';
+h+='<rect id="adu" x="'+(ox+s.ax*sc)+'" y="'+(oy+s.ay*sc)+'" width="'+s.aw*sc+'" height="'+s.ad*sc+'" rx="3" fill="'+(bad?"#fdecea":"#e8f7ef")+'" stroke="'+(bad?"#b42318":"#127a4a")+'" stroke-width="2" style="cursor:grab"/>';
+h+='<text x="'+(ox+s.ax*sc+s.aw*sc/2)+'" y="'+(oy+s.ay*sc+s.ad*sc/2+4)+'" font-size="12" text-anchor="middle" fill="#16151d" pointer-events="none">ADU '+Math.round(s.aw*s.ad)+' sq ft</text>';
+$("plan").innerHTML=h;$("plan").dataset.sc=sc;$("plan").dataset.ox=ox;$("plan").dataset.oy=oy;}
+function render(){var s=state(),res=evaluate(s,rules);draw(s,res);
+var tb=$("results").tBodies[0];tb.innerHTML=res.map(function(x){return'<tr><td>'+x.rule.label+'<div class="small">'+x.rule.source+'</div></td><td>'+fmt(x.value,x.rule.unit)+'</td><td>'+x.rule.op+' '+fmt(x.limit,x.rule.unit)+'</td><td><span class="pill '+(x.ok?"p-ok":"p-bad")+'">'+(x.ok?"pass":"fail")+'</span></td></tr>'}).join("");
+var f=res.filter(function(x){return!x.ok});$("verdict").textContent=f.length?"Not feasible as drawn: "+f.map(function(x){return x.rule.label.toLowerCase()}).join(", ")+".":"Feasible under these "+res.length+" rules.";$("verdict").className="verdict "+(f.length?"bad":"ok")}
+ids.forEach(function(i){$(i).addEventListener("input",render)});
+var drag=null;
+$("plan").addEventListener("pointerdown",function(e){if(e.target.id!=="adu")return;var pt=toSvg(e),s=state();drag={dx:pt.x,dy:pt.y,ax:s.ax,ay:s.ay};e.target.setPointerCapture(e.pointerId)});
+$("plan").addEventListener("pointermove",function(e){if(!drag)return;var pt=toSvg(e),sc=+$("plan").dataset.sc,s=state();
+var nx=Math.max(0,Math.min(s.lw-s.aw,drag.ax+(pt.x-drag.dx)/sc)),ny=Math.max(0,Math.min(s.ld-s.ad,drag.ay+(pt.y-drag.dy)/sc));
+$("ax").value=(Math.round(nx*2)/2);$("ay").value=(Math.round(ny*2)/2);render()});
+["pointerup","pointercancel"].forEach(function(t){$("plan").addEventListener(t,function(){drag=null})});
+function toSvg(e){var r=$("plan").getBoundingClientRect();return{x:(e.clientX-r.left)*400/r.width,y:(e.clientY-r.top)*400/r.height}}
+// schema validation
+function validate(obj){var errs=[];if(!obj||typeof obj!=="object")return["Top level must be an object."];
+if(!Array.isArray(obj.rules)||!obj.rules.length)errs.push("rules must be a non-empty array.");else{var seen={};
+obj.rules.forEach(function(r,i){var p="rules["+i+"]"+(r&&r.id?" ("+r.id+")":"")+": ";
+if(!r||typeof r!=="object"){errs.push(p+"must be an object.");return}
+if(!r.id||typeof r.id!=="string")errs.push(p+"id is required.");else if(seen[r.id])errs.push(p+"duplicate id.");seen[r.id]=1;
+if(!(r.metric in METRICS))errs.push(p+"unknown metric \""+r.metric+"\". Allowed: "+Object.keys(METRICS).join(", ")+".");
+if(OPS.indexOf(r.op)<0)errs.push(p+"op must be one of "+OPS.join(" ")+".");
+if(!r.source||typeof r.source!=="string"||r.source.trim().length<8)errs.push(p+"every rule needs a source (code section or document).");
+var t=METRICS[r.metric],vals=(r.value!==null&&typeof r.value==="object")?Object.keys(r.value).map(function(k){return r.value[k]}):[r.value];
+if(r.value!==null&&typeof r.value==="object"&&!Array.isArray(r.value)){["sfd","mf1","mfm"].forEach(function(k){if(!(k in r.value))errs.push(p+"value by dwelling type must cover sfd, mf1 and mfm.")})}
+vals.forEach(function(v){if(t==="number"&&(typeof v!=="number"||!isFinite(v)||v<0||v>10000))errs.push(p+"value must be a number between 0 and 10000.");if(t==="boolean"&&typeof v!=="boolean")errs.push(p+"value must be true or false.")});
+})}
+return errs.filter(function(e,i,a){return a.indexOf(e)===i})}
+function setJson(){$("rulesjson").value=JSON.stringify(rules,null,2)}
+$("validate").addEventListener("click",function(){var o;try{o=JSON.parse($("rulesjson").value)}catch(e){$("vout").innerHTML='<span class="bad">Not valid JSON: '+e.message+'</span>';return}
+var errs=validate(o);if(errs.length){$("vout").innerHTML='<span class="bad">Rejected, '+errs.length+' problem'+(errs.length>1?"s":"")+'. The checker keeps the previous rule set.</span><br>'+errs.map(function(x){return"· "+x.replace(/</g,"&lt;")}).join("<br>");return}
+rules=o;$("vout").innerHTML='<span class="ok">Loaded '+o.rules.length+' rules. Tab 1 and the evals now use them.</span>';render()});
+$("reset").addEventListener("click",function(){rules=JSON.parse(JSON.stringify(DEFAULT_RULES));setJson();$("vout").textContent="Defaults restored.";render()});
+// evals: expected verdict per rule id
+var CASES=[
+{name:"Compliant 24x30 at 6 ft / 5 ft",s:{lw:50,ld:120,aw:24,ad:30,ax:6,ay:5,ah:15,pd:"sfd"},exp:{area:1,side_l:1,side_r:1,rear:1,height:1,on_lot:1}},
+{name:"Exactly 4 ft side and rear",s:{lw:50,ld:120,aw:20,ad:30,ax:4,ay:4,ah:16,pd:"sfd"},exp:{area:1,side_l:1,side_r:1,rear:1,height:1,on_lot:1}},
+{name:"3.5 ft from left line",s:{lw:50,ld:120,aw:20,ad:30,ax:3.5,ay:6,ah:14,pd:"sfd"},exp:{area:1,side_l:0,side_r:1,rear:1,height:1,on_lot:1}},
+{name:"Right side squeezed to 2 ft",s:{lw:40,ld:100,aw:28,ad:20,ax:10,ay:6,ah:14,pd:"sfd"},exp:{area:1,side_l:1,side_r:0,rear:1,height:1,on_lot:1}},
+{name:"On the rear line",s:{lw:50,ld:120,aw:20,ad:30,ax:6,ay:0,ah:14,pd:"sfd"},exp:{area:1,side_l:1,side_r:1,rear:0,height:1,on_lot:1}},
+{name:"801 sq ft (one over)",s:{lw:60,ld:120,aw:27,ad:29.666667,ax:6,ay:6,ah:14,pd:"sfd"},exp:{area:0,side_l:1,side_r:1,rear:1,height:1,on_lot:1}},
+{name:"800 sq ft exactly",s:{lw:60,ld:120,aw:25,ad:32,ax:6,ay:6,ah:14,pd:"sfd"},exp:{area:1,side_l:1,side_r:1,rear:1,height:1,on_lot:1}},
+{name:"17 ft on a single-family lot",s:{lw:50,ld:120,aw:20,ad:30,ax:6,ay:6,ah:17,pd:"sfd"},exp:{area:1,side_l:1,side_r:1,rear:1,height:0,on_lot:1}},
+{name:"17 ft next to multistory multifamily",s:{lw:50,ld:120,aw:20,ad:30,ax:6,ay:6,ah:17,pd:"mfm"},exp:{area:1,side_l:1,side_r:1,rear:1,height:1,on_lot:1}},
+{name:"18.5 ft next to multistory multifamily",s:{lw:50,ld:120,aw:20,ad:30,ax:6,ay:6,ah:18.5,pd:"mfm"},exp:{area:1,side_l:1,side_r:1,rear:1,height:0,on_lot:1}},
+{name:"Hangs past the right lot line",s:{lw:30,ld:100,aw:24,ad:20,ax:10,ay:6,ah:14,pd:"sfd"},exp:{area:1,side_l:1,side_r:0,rear:1,height:1,on_lot:0}},
+{name:"Big and badly placed",s:{lw:40,ld:80,aw:30,ad:30,ax:2,ay:1,ah:20,pd:"sfd"},exp:{area:0,side_l:0,side_r:1,rear:0,height:0,on_lot:1}}
+];
+$("runeval").addEventListener("click",function(){var pass=0,fail=0,lines=[],moved=[];
+CASES.forEach(function(c,i){var res=evaluate(c.s,rules),bad=[];res.forEach(function(x){if(!(x.rule.id in c.exp))return;var e=!!c.exp[x.rule.id];if(e===x.ok)pass++;else{fail++;bad.push(x.rule.id+" expected "+(e?"pass":"fail")+", got "+(x.ok?"pass":"fail"))}});
+lines.push((bad.length?"FAIL ":"ok   ")+String(i+1).padStart(2," ")+"  "+c.name+(bad.length?"\n       "+bad.join("\n       "):""));if(bad.length)moved.push(i+1)});
+lines.push("");lines.push("rule checks: pass "+pass+", fail "+fail+(fail?"  (cases "+moved.join(", ")+")":""));
+$("evalout").textContent=lines.join("\n")});
+// tabs
+var tabs=[["b-check","t-check"],["b-rules","t-rules"],["b-eval","t-eval"]];
+tabs.forEach(function(t){$(t[0]).addEventListener("click",function(){tabs.forEach(function(u){$(u[0]).setAttribute("aria-selected",u[0]===t[0]);$(u[1]).hidden=u[0]!==t[0]})})});
+setJson();render();
+})();
+</script>
+</body>
+</html>
