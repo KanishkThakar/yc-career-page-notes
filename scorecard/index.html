@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Agent evaluation comparison QA | Kanishk Thakar</title>
+<style>
+:root{font:17px/1.6 system-ui,sans-serif;background:#121b31;color:#eef3ff}
+main{max-width:50rem;margin:auto;padding:2.5rem 1rem}
+h1{font-size:clamp(2.3rem,7vw,4.2rem);line-height:1.05}
+section{background:#1c2946;padding:1rem 1.2rem;margin-block:1.2rem;border-top:3px solid #9ab8ff}
+a{color:#c0d3ff}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:.3rem;border-bottom:1px solid #8391a9}
+summary,input{cursor:pointer}
+:focus-visible{outline:3px solid #f9e295;outline-offset:3px}
+</style>
+</head>
+<body><main>
+<header>
+<p>Independent QA work sample · Kanishk Thakar</p>
+<h1>Same pass rate. Different failures.</h1>
+<p><a href="https://www.scorecard.io/careers/software-engineer">Scorecard’s engineering role</a> calls out simulation and evaluation pipelines. This synthetic comparison shows what an aggregate can miss.</p>
+</header>
+<section>
+<h2>Compare two runs</h2>
+<p><strong>Baseline 3/4 (75%) · Candidate 3/4 (75%)</strong></p>
+<label><input type="checkbox" id="changes"> Show changed cases only</label>
+<table>
+<caption>Results matched by case ID</caption>
+<thead><tr><th scope="col">Case</th><th scope="col">Baseline</th><th scope="col">Candidate</th></tr></thead>
+<tbody>
+<tr data-changed><th scope="row">Time zone</th><td>Pass</td><td>Fail</td></tr>
+<tr data-changed><th scope="row">Missing input</th><td>Fail</td><td>Pass</td></tr>
+<tr><th scope="row">Empty response</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Cancelled run</th><td>Pass</td><td>Pass</td></tr>
+</tbody>
+</table>
+<p id="shown" role="status">Showing 4 cases.</p>
+<details><summary>Inspect the time-zone regression</summary><p>Fictional trace TZ-102. Expected 09:00 Asia/Kolkata. The candidate returned 09:00 UTC, a shift of 5 hours 30 minutes. The missing-input case independently improved by requesting clarification.</p></details>
+</section>
+<section>
+<h2>Release checks</h2>
+<ul>
+<li>Match results by case ID even if the runs return in different orders.</li>
+<li>Show improvements and regressions independently. Keep the aggregate denominator unchanged when filtering the table.</li>
+<li>Let a reviewer open the trace and see the expected output, candidate output, and run context together.</li>
+</ul>
+<p>These cases are fictional and do not describe Scorecard’s production behavior.</p>
+</section>
+</main>
+<script>
+const filter = document.querySelector('#changes');
+const unchanged = document.querySelectorAll('tbody tr:not([data-changed])');
+const shown = document.querySelector('#shown');
+filter.addEventListener('change', () => {
+  for (const row of unchanged) row.hidden = filter.checked;
+  shown.textContent = filter.checked ? 'Showing 2 changed cases.' : 'Showing 4 cases.';
+});
+</script>
+</body>
+</html>
