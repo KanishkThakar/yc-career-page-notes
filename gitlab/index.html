@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI crawlers skip 14 of GitLab's robots rules · a job sample by Kanishk Thakar</title>
+<meta name="description" content="about.gitlab.com/robots.txt blocks /search/ for AI crawlers but not /de-de/search/ and 13 other localized paths. The fix with tests, plus a job-feed linter for the Enterprise Applications Developer role. Job sample by Kanishk Thakar.">
+<meta property="og:title" content="Your robots.txt keeps AI crawlers out of /search/. Not out of /de-de/search/.">
+<meta property="og:description" content="14 localized paths that every other crawler is blocked from. The fix, 5 passing tests, and a live job-feed linter. Job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/gitlab/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#18171d;--ink2:#28272d;--slate:#45424d;--muted:#74717a;--line:#e3e2e6;--bg:#faf9fd;--soft:#f2f1f5;--orange:#fc6d26;--red:#e24329;--amber:#fca326;--purple:#7759c2;--lav:#e3d6ff;--ok:#108548;--r:8px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Inter,"GitLab Sans",system-ui,sans-serif;overflow-x:hidden}
+a{color:var(--purple)}code,pre,.mono{font-family:"JetBrains Mono","GitLab Mono",ui-monospace,monospace}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.bar{background:var(--ink);color:#d1d0d3;font-size:13px;padding:9px 0}.bar .wrap{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.bar b{color:#fff;font-weight:600}
+.hero{background:radial-gradient(1200px 400px at 85% -10%,var(--lav),transparent 60%),var(--bg);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;gap:40px;padding-top:56px;padding-bottom:64px}
+@media(min-width:960px){.hero .wrap{grid-template-columns:1.15fr .85fr;align-items:center}}
+.quote{font-size:14px;color:var(--slate);border-left:3px solid var(--orange);padding:2px 0 2px 12px;margin:0}
+.quote code{font-size:12.5px;background:#fff;border:1px solid var(--line);padding:1px 5px;border-radius:4px}
+h1{font-size:clamp(2.1rem,5.2vw,3.6rem);line-height:1.05;letter-spacing:-.025em;margin:18px 0 18px;font-weight:700}
+h1 em{font-style:normal;color:var(--red)}
+.lead{font-size:17.5px;color:var(--slate);max-width:600px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-block;padding:12px 18px;border-radius:var(--r);font-weight:600;text-decoration:none;font-size:15px;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn.p{background:var(--ink);color:#fff}.btn.p:hover{background:var(--purple)}
+.btn.s{background:#fff;color:var(--ink);border-color:var(--line)}.btn.s:hover{border-color:var(--ink)}
+.byline{font-size:13px;color:var(--muted);margin-top:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 30px 80px -40px #18171d40;overflow:hidden;min-width:0}
+.card .top{display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.card .body{padding:18px}
+.path{font-size:15px;word-break:break-all}
+.verd{display:grid;grid-template-columns:1fr auto;gap:8px 12px;margin-top:14px;font-size:14px}
+.pill{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.pill.b{background:#fde7e2;color:#a02e1c}.pill.a{background:#e4f5ea;color:#0b5c32}.pill.n{background:var(--soft);color:var(--slate)}
+.card .foot{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:10px 18px;font-size:12.5px;color:var(--muted)}
+.live{display:inline-flex;align-items:center;gap:6px}.live i{width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.25}}
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--bg)}
+.kick{font-size:14px;font-weight:600;color:var(--purple);margin:0}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1;letter-spacing:-.02em;margin:10px 0 18px}
+h3{font-size:19px;margin:26px 0 8px}
+p{max-width:720px}
+.list{margin:0;padding-left:20px;max-width:760px}.list li{margin:4px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:18px}
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{background:var(--soft);font-weight:600;font-size:13px}
+.tbl tr:last-child td{border-bottom:0}
+pre{background:var(--ink);color:#e8e7eb;padding:16px;border-radius:var(--r);overflow-x:auto;font-size:12.5px;line-height:1.55;margin:14px 0}
+pre .c{color:#a2a1a6}pre .g{color:#7ee2a8}
+details{border:1px solid var(--line);border-radius:var(--r);background:#fff;padding:14px 16px;margin-top:26px}
+summary{cursor:pointer;font-weight:600}
+details h4{margin:16px 0 6px;font-size:15px}
+details ul{margin:0;padding-left:20px;font-size:14.5px}
+.grid2{display:grid;gap:24px}@media(min-width:900px){.grid2{grid-template-columns:330px 1fr}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--soft);border-radius:var(--r);padding:10px 12px}.tile b{display:block;font-size:22px;letter-spacing:-.02em}.tile span{font-size:12.5px;color:var(--slate)}
+label{font-size:13px;font-weight:600;color:var(--slate);display:block;margin:14px 0 5px}
+select,input[type=search]{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+.chk{display:flex;gap:8px;align-items:center;font-weight:500;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.chip{font-size:11.5px;padding:1px 7px;border-radius:999px;background:#fff1e8;color:#9a3a0a;border:1px solid #ffd3b8}
+.rows{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:var(--r)}
+.row{padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px}
+.row .t{font-weight:600;white-space:pre-wrap;word-break:break-word}.row .t mark{background:#ffd3b8;border-radius:2px}
+.row .m{font-size:12.5px;color:var(--muted)}
+.row .fx{font-size:12.5px;color:var(--ok)}
+.status{font-size:13px;color:var(--muted);margin:10px 0 0}
+.cards{display:grid;gap:16px;margin-top:24px}@media(min-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fit{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}.fit h3{margin:0 0 6px;font-size:17px}.fit p{margin:0;color:var(--slate);font-size:15px}
+.cta{background:var(--ink);color:#fff;border:0}.cta h2{color:#fff}.cta p{color:#d1d0d3}.cta a{color:var(--amber)}
+footer{padding:28px 0;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span><b>Independent engineering work sample</b> · not affiliated with GitLab</span><span>Kanishk Thakar · 11 Dec 2026 · for Enterprise Applications Developer, Enterprise AI</span></div></div>
+
+<header class="hero"><div class="wrap">
+ <div>
+  <p class="quote">Your robots.txt says it: <code># Partner papers are noindexed; AI crawlers still fetch and cite page copy, so block the folder.</code></p>
+  <h1>Your robots.txt keeps AI crawlers out of <span class="mono">/search/</span>. <em>Not out of <span class="mono">/de-de/search/</span>.</em></h1>
+  <p class="lead">about.gitlab.com gives 17 AI crawlers their own group. A crawler that matches a named group ignores the <span class="mono">*</span> group, and the named group only repeats 3 of the 17 site rules. That leaves 14 localized search and experiment paths open to the AI crawlers and closed to everyone else. I wrote the fix with tests. Then I built something for the role itself: a linter for GitLab's live job feed that finds title and location data a business system would trip on.</p>
+  <div class="btns"><a class="btn p" href="#job">Try the job-feed linter</a><a class="btn s" href="#found">See the robots.txt evidence</a></div>
+  <p class="byline">Checks run on 11 Dec 2026 (09:27–09:31 UTC). Passive reads only.</p>
+ </div>
+ <div class="card" aria-live="polite">
+  <div class="top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mono" style="margin-left:6px">about.gitlab.com/robots.txt</span></div>
+  <div class="body">
+   <div class="path mono" id="evPath">/de-de/search/</div>
+   <div class="verd">
+    <span>Googlebot (uses <span class="mono">*</span>)</span><span class="pill b">blocked</span>
+    <span>GPTBot, ClaudeBot, CCBot + 14 more</span><span class="pill a" id="evAi">allowed</span>
+    <span>HTTP status on 11 Dec</span><span class="pill n mono" id="evCode">200</span>
+    <span>Page meta robots</span><span class="pill n mono" id="evMeta">noindex, nofollow</span>
+   </div>
+  </div>
+  <div class="foot"><span class="live"><i></i>Live: the real results from 11 Dec 2026, cycling.</span><span id="evN">path 1 of 14</span></div>
+ </div>
+</div></header>
+
+<section id="found"><div class="wrap">
+ <p class="kick">What I found</p>
+ <h2>Seventeen crawlers. Seventeen rules. Three of them copied.</h2>
+ <p>The file has two groups. The <span class="mono">*</span> group disallows 17 paths: <span class="mono">/search/</span>, <span class="mono">/exp/</span>, <span class="mono">/api/</span>, and the search and exp folders for each of 7 locales. The AI group (GPTBot, ChatGPT-User, OAI-SearchBot, ClaudeBot, Claude-Web, anthropic-ai, Applebot-Extended, Bytespider, CCBot, cohere-ai, Diffbot, FacebookBot, Google-Extended, ImagesiftBot, PerplexityBot, omgili, omgilibot) adds <span class="mono">/resources/it-revolution/</span> and repeats only <span class="mono">/search/</span>, <span class="mono">/api/</span> and <span class="mono">/exp/</span>.</p>
+ <p>RFC 9309 (section 2.2.1) says a crawler obeys the one group that names it and ignores <span class="mono">*</span>. Groups are not merged. So for those 17 crawlers, the 14 localized rules don't exist. Six of the 14 paths return 200 today, and each of those six carries <span class="mono">noindex, nofollow</span>, which is exactly what your own comment says AI crawlers still read.</p>
+ <h3>The 14 paths, checked one by one</h3>
+ <ul class="list mono" style="font-size:13.5px">
+  <li>/de-de/search/ · HTTP 200 · noindex, nofollow · blocked for *, allowed for the 17 AI crawlers</li>
+  <li>/es/search/ · HTTP 200 · noindex, nofollow · blocked for *, allowed for the 17 AI crawlers</li>
+  <li>/fr-fr/search/ · HTTP 200 · noindex, nofollow · blocked for *, allowed for the 17 AI crawlers</li>
+  <li>/it-it/search/ · HTTP 200 · noindex, nofollow · blocked for *, allowed for the 17 AI crawlers</li>
+  <li>/ja-jp/search/ · HTTP 200 · noindex, nofollow · blocked for *, allowed for the 17 AI crawlers</li>
+  <li>/ko-kr/search/ · HTTP 404 · blocked for *, allowed for the 17 AI crawlers</li>
+  <li>/pt-br/search/ · HTTP 200 · noindex, nofollow · blocked for *, allowed for the 17 AI crawlers</li>
+  <li>/de-de/exp/ · HTTP 404 · blocked for *, allowed for the 17 AI crawlers</li>
+  <li>/es/exp/ · HTTP 404 · blocked for *, allowed for the 17 AI crawlers</li>
+  <li>/fr-fr/exp/ · HTTP 404 · blocked for *, allowed for the 17 AI crawlers</li>
+  <li>/it-it/exp/ · HTTP 404 · blocked for *, allowed for the 17 AI crawlers</li>
+  <li>/ja-jp/exp/ · HTTP 404 · blocked for *, allowed for the 17 AI crawlers</li>
+  <li>/ko-kr/exp/ · HTTP 404 · blocked for *, allowed for the 17 AI crawlers</li>
+  <li>/pt-br/exp/ · HTTP 404 · blocked for *, allowed for the 17 AI crawlers</li>
+ </ul>
+ <div class="tblw"><table class="tbl">
+  <tr><th>Checked 11 Dec 2026</th><th>Live robots.txt</th><th>With the fix</th></tr>
+  <tr><td>Rules in the <span class="mono">*</span> group</td><td>17</td><td>17</td></tr>
+  <tr><td>Of those, repeated for the AI group</td><td>3</td><td>17</td></tr>
+  <tr><td><span class="mono">/de-de/search/</span> for GPTBot</td><td>allowed (HTTP 200, page is noindex)</td><td>disallowed</td></tr>
+  <tr><td><span class="mono">/de-de/search/</span> for Googlebot</td><td>disallowed</td><td>disallowed</td></tr>
+  <tr><td><span class="mono">/resources/it-revolution/</span> for GPTBot / Googlebot</td><td>disallowed / allowed</td><td>disallowed / allowed (unchanged)</td></tr>
+  <tr><td>Paths <span class="mono">*</span> blocks but a named crawler can fetch</td><td>14 paths × 17 crawlers</td><td>0</td></tr>
+ </table></div>
+ <p style="font-size:14px;color:var(--muted)">Verified twice: once with Python's <span class="mono">urllib.robotparser</span>, once with the independent matcher in the fix below, against a fresh copy of the file. Both give the same 14 paths.</p>
+
+ <details>
+  <summary>Full audit of about.gitlab.com (passive, 11 Dec 2026)</summary>
+  <h4>Routing and SEO</h4>
+  <ul>
+   <li><span class="mono">sitemap.xml</span> and <span class="mono">sitemap_index.xml</span> are the same index, pointing at 2 child sitemaps with 6,275 URLs (2,917 pages, 3,358 blog posts).</li>
+   <li>Sampled 124 URLs (home, jobs, all-jobs, pricing and 120 random sitemap entries), at most 4 requests at a time: 124 of 124 returned 200 with no redirect, 124 of 124 are self-canonical, 124 of 124 have og:title, og:image and og:url, and 124 of 124 have valid JSON-LD.</li>
+   <li>Titles over 60 characters: 15 of 124. Descriptions over 160 characters: 6 of 124. Missing descriptions: 0. One duplicate title pair ("Software Supply Chain Security").</li>
+   <li>Pages without an h1: 1 of 124 (<span class="mono">/professional-services/skus/pt-resident-engr-cleared-12mo/</span>).</li>
+   <li>A made-up path returns a real 404. <span class="mono">http://</span> redirects to <span class="mono">https://</span> with a 301.</li>
+  </ul>
+  <h4>Links</h4>
+  <ul>
+   <li>167 unique links on home, jobs, all-jobs and pricing: 160 returned 200, 2 redirect (twitter.com, a trial page), 5 answered 403/406 to an automated client (sign-in, support, investor relations, partner directory). None returned 404.</li>
+   <li>The 19 talent-pool links on /jobs/all-jobs/ all return 200 and match 19 of the 22 forms on the gitlabcrm board.</li>
+  </ul>
+  <h4>Accessibility basics</h4>
+  <ul>
+   <li><span class="mono">lang</span> is set on 124 of 124 sampled pages and matches the locale folder.</li>
+   <li>Home heading order is h1 → h2 → h3 with no skipped levels.</li>
+   <li>880 of 1,433 <span class="mono">&lt;img&gt;</span> tags across the 124 pages have no alt attribute at all (91 pages affected; the ja-jp AI playbook contributors page has 42 of 42). On the home page it is 2 of 39.</li>
+  </ul>
+  <h4>Performance basics (home page HTML)</h4>
+  <ul><li>228 KB of HTML, 7 script tags (3 in the head without async or defer), 3 stylesheets, 84 preload hints, 39 images.</li></ul>
+  <h4>Passive security hygiene</h4>
+  <ul>
+   <li>HSTS is set (max-age 1 year). An enforced CSP is present. <span class="mono">frame-ancestors</span> is only in a report-only policy, and no X-Frame-Options, Referrer-Policy or Permissions-Policy header was seen on the home page.</li>
+   <li>No security.txt on about.gitlab.com (404); gitlab.com serves one (200). No source maps referenced from the home page HTML.</li>
+  </ul>
+  <h4>One real feature, used as a visitor would</h4>
+  <ul><li>/jobs/all-jobs/ loads openings from the public Greenhouse feed in the browser. The feed returned 232 openings; the linter below runs on it.</li></ul>
+ </details>
+</div></section>
+
+<section class="alt" id="fix"><div class="wrap">
+ <p class="kick">The fix</p>
+ <h2>Give every named group the site rules.</h2>
+ <p>Keep one list of site-wide disallows and build both groups from it, so the AI group always carries the same 17 rules plus its own folder. The robots module (nuxt-robots, per the file's header) accepts groups as config, so this is a config change, not a new endpoint.</p>
+ <p>It leaves everything else alone: Googlebot and other <span class="mono">*</span> crawlers see exactly the rules they see today, normal pages stay open, and <span class="mono">/resources/it-revolution/</span> stays blocked for AI crawlers only.</p>
+ <pre><code>// One list of site-wide rules. Every named crawler group inherits it.
+const LOCALES = [&#x27;&#x27;, &#x27;/de-de&#x27;, &#x27;/es&#x27;, &#x27;/fr-fr&#x27;, &#x27;/it-it&#x27;, &#x27;/ja-jp&#x27;, &#x27;/ko-kr&#x27;, &#x27;/pt-br&#x27;];
+export const SITE_DISALLOW = [
+  ...LOCALES.map((l) =&gt; `${l}/search/`),
+  &#x27;/api/&#x27;,
+  ...LOCALES.map((l) =&gt; `${l}/exp/`),
+];
+export const AI_BOTS = [&#x27;GPTBot&#x27;, &#x27;ChatGPT-User&#x27;, &#x27;OAI-SearchBot&#x27;, &#x27;ClaudeBot&#x27;, &#x27;Claude-Web&#x27;, &#x27;anthropic-ai&#x27;,
+  &#x27;Applebot-Extended&#x27;, &#x27;Bytespider&#x27;, &#x27;CCBot&#x27;, &#x27;cohere-ai&#x27;, &#x27;Diffbot&#x27;, &#x27;FacebookBot&#x27;, &#x27;Google-Extended&#x27;,
+  &#x27;ImagesiftBot&#x27;, &#x27;PerplexityBot&#x27;, &#x27;omgili&#x27;, &#x27;omgilibot&#x27;];
+export const groups = [
+  { userAgent: [&#x27;*&#x27;], disallow: SITE_DISALLOW },
+  // A crawler that matches this group ignores the * group (RFC 9309, 2.2.1), so repeat the site rules here.
+  { userAgent: AI_BOTS, disallow: [...SITE_DISALLOW, &#x27;/resources/it-revolution/&#x27;] },
+];
+export function render(gs) {
+  return gs.map((g) =&gt; [...g.userAgent.map((u) =&gt; `User-agent: ${u}`), ...g.disallow.map((d) =&gt; `Disallow: ${d}`)].join(&#x27;\n&#x27;)).join(&#x27;\n\n&#x27;) + &#x27;\n&#x27;;
+}</code></pre>
+ <pre><code><span class="c">$ node --test robots.test.mjs</span>
+<span class="g">ok 1 - live file: AI crawlers can reach localized search and exp pages that * cannot</span>
+<span class="g">ok 2 - fixed file: no path that * blocks is open to a named crawler</span>
+<span class="g">ok 3 - fixed file: every AI crawler is blocked from all 17 site paths</span>
+<span class="g">ok 4 - fixed file: the partner-paper folder stays AI-only</span>
+<span class="g">ok 5 - fixed file: normal pages stay open to everyone</span>
+# tests 5
+<span class="g"># pass 5</span>
+# fail 0</code></pre>
+ <pre><code><span class="c"># after deploy, this one line should print "0 path(s)":</span>
+$ curl -s https://about.gitlab.com/robots.txt | node check.mjs</code></pre>
+ <p style="font-size:14px">All files: <a href="fix/robots-groups.mjs">robots-groups.mjs</a> · <a href="fix/robots-match.mjs">robots-match.mjs</a> · <a href="fix/robots.test.mjs">robots.test.mjs</a> · <a href="fix/check.mjs">check.mjs</a> · <a href="fix/live-robots.txt">live-robots.txt (11 Dec copy)</a></p>
+</div></section>
+
+<section id="job"><div class="wrap">
+ <p class="kick">For the job itself</p>
+ <h2>Lint the job feed before it reaches another system.</h2>
+ <p>Enterprise Applications builds the internal tools that sit between systems like Greenhouse, Salesforce and Workday. Small text problems in one system become broken joins in the next. This runs on GitLab's own public job feed in your browser and lists every title and location that would not match a clean lookup, with the cleaned value. Nothing is uploaded.</p>
+ <div class="grid2" style="margin-top:22px">
+  <div class="panel">
+   <div class="tiles">
+    <div class="tile"><b id="tJobs">–</b><span>openings</span></div>
+    <div class="tile"><b id="tBad">–</b><span>with an issue</span></div>
+    <div class="tile"><b id="tTitle">–</b><span>title issues</span></div>
+    <div class="tile"><b id="tLoc">–</b><span>location issues</span></div>
+   </div>
+   <button class="btn s" id="liveBtn" type="button" style="width:100%;margin-top:14px">Load the live feed</button>
+   <p class="status" id="src">Showing the 11 Dec 2026 snapshot (232 openings).</p>
+   <label for="cty">Country</label><select id="cty"><option value="">All countries</option></select>
+   <label for="q">Search titles</label><input type="search" id="q" placeholder="e.g. engineer">
+   <label class="chk"><input type="checkbox" id="only" checked> Only rows with an issue</label>
+   <label for="chk">Check</label><select id="chk"><option value="">All checks</option></select>
+   <button class="btn p" id="csv" type="button" style="width:100%;margin-top:16px">Copy fixes as CSV</button>
+   <p class="status" id="csvMsg"></p>
+  </div>
+  <div class="panel">
+   <p class="status" id="cnt" style="margin:0 0 10px"></p>
+   <div class="rows" id="rows"></div>
+  </div>
+ </div>
+ <h3>How it works</h3>
+ <p>It reads <span class="mono">boards-api.greenhouse.io/v1/boards/gitlab/jobs</span>, the same public feed your jobs page reads, or a snapshot from 11 Dec if the live call fails. Each title is checked for leading or trailing whitespace and tabs, doubled spaces, a comma with no space after it, a hyphen spaced on one side only, and two words run together ("BackendEngineer"; names like GitLab and DevOps are allowed). Each location part is checked against the "Remote, Country" form and for country aliases ("US" next to "United States"). Highlighted characters show the problem; the green line is the cleaned value the CSV would write.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+ <p class="kick">Enterprise Applications Developer, Enterprise AI · remote</p>
+ <h2>Why I'd be good at this.</h2>
+ <p>I'm Kanishk, an engineer from Mumbai. I build small, complete applications end to end and check them against real data.</p>
+ <div class="cards">
+  <div class="fit"><h3>Solid full-stack engineering</h3><p>At Taiuo Tech I build client projects for US clients on FastAPI, Next.js and Expo, including skin-analysis workflows with photo-quality gates and structured response validation.</p></div>
+  <div class="fit"><h3>Project ownership</h3><p>I built the NMIMS exam timetable generator from spreadsheet ingestion to an OR-Tools CP-SAT solver, with an independent validator that checks every schedule it produces.</p></div>
+  <div class="fit"><h3>AI-native development</h3><p>That generator uses an LLM-assisted reading plan for messy spreadsheets, and the validator, not the model, decides what ships. This page's fix came with tests before it came with a claim.</p></div>
+  <div class="fit"><h3>Integration skills</h3><p>My Human Graph voice agents connect Ollama, Playwright and an approval step with receipts for each action, and the linter above reads a live third-party API in the browser.</p></div>
+  <div class="fit"><h3>Remote from Mumbai</h3><p>Can overlap with US/EU hours and can start immediately.</p></div>
+ </div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+ <h2>Want the robots.txt fix shipped this week?</h2>
+ <p>I can open the config change with its tests, add the check to CI, and turn the feed linter into a scheduled report.</p>
+ <p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="fix/robots-groups.mjs">the code</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 11 Dec 2026. Not affiliated with GitLab.</div></footer>
+
+<script>
+(function(){
+var EV=[["/de-de/search/", "200", "noindex, nofollow"], ["/es/search/", "200", "noindex, nofollow"], ["/fr-fr/search/", "200", "noindex, nofollow"], ["/it-it/search/", "200", "noindex, nofollow"], ["/ja-jp/search/", "200", "noindex, nofollow"], ["/ko-kr/search/", "404", "n/a (404)"], ["/pt-br/search/", "200", "noindex, nofollow"], ["/de-de/exp/", "404", "n/a (404)"], ["/es/exp/", "404", "n/a (404)"], ["/fr-fr/exp/", "404", "n/a (404)"], ["/it-it/exp/", "404", "n/a (404)"], ["/ja-jp/exp/", "404", "n/a (404)"], ["/ko-kr/exp/", "404", "n/a (404)"], ["/pt-br/exp/", "404", "n/a (404)"]];var i=0;
+function show(){var e=EV[i];document.getElementById('evPath').textContent=e[0];document.getElementById('evCode').textContent=e[1];document.getElementById('evMeta').textContent=e[2];document.getElementById('evN').textContent='path '+(i+1)+' of '+EV.length;i=(i+1)%EV.length}
+show();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(show,2600);
+
+var SNAP=[[8962191002,"Backend Engineer (Go), Primitives: Workflow Engine","Remote, United Kingdom","Architecture Engineering","2026-12-01"],[8704363002,"Backend Engineer (Python),AI Engineering: Agent Foundations","Remote, Canada; Remote, Poland; Remote, United Kingdom","AI Engineering","2026-11-10"],[8940898002,"Backend Engineer (Ruby), AI Engineering: AI Catalog ","Remote, United Kingdom","AI Engineering","2026-11-17"],[8922427002,"Backend Engineer, Source Code: Repository Services (Ruby) ","Remote, Canada","DevOps Engineering","2026-12-08"],[8912709002,"BackendEngineer, Source Code: Repository Services (Ruby)","Remote, United Kingdom","DevOps Engineering","2026-12-04"],[8935315002,"Backend Engineer, Trusted Agentic Development","Remote, Poland","Platforms Engineering","2026-12-03"],[8532272002,"Business Development Representative ","Remote, North America","Sales Development","2026-12-01"],[8532274002,"Business Development Representative ","Remote, Ireland; Remote, Spain; Remote, United Kingdom","Sales Development","2026-12-01"],[8959549002,"Business Development Representative, Australia\t","Remote, Australia","Sales Development","2026-11-25"],[8950909002,"Business Development Representative, Japan","Remote","Sales Development","2026-11-23"],[8932282002,"Business Development Representative, SLED - West","Remote, United States","Sales Development","2026-11-16"],[8782471002,"Candidate Experience Specialist, Contractor (AMER)","Remote, United States","Talent Acquisition","2026-11-19"],[8948002002,"Candidate Experience Specialist, Contractor (AUS)","Remote, Australia","Talent Acquisition","2026-11-19"],[8948050002,"Candidate Experience Specialist, Contractor (EMEA)","Remote Ireland; Remote, Poland; Remote, United Kingdom","Talent Acquisition","2026-11-30"],[8943636002,"Candidate Experience Specialist, Team Lead (APJ)","Bangalore, India","Talent Acquisition","2026-11-19"],[8921443002,"Commercial Account Executive, Belux","Remote, France; Remote, Netherlands","EMEA - Commercial","2026-11-17"],[8891673002,"Commercial Account Executive - Mid-Market, Canada","Remote, Canada","AMER - Commercial","2026-11-06"],[8891752002,"Commercial Account Executive - Mid-Market, East","Remote, United States","AMER - Commercial","2026-11-24"],[8962373002,"Commercial Account Executive, Named - East","Remote, United States","AMER - Commercial","2026-12-03"],[8592555002,"Commercial Account Executive, Named - West","Remote, United States","AMER - Commercial","2026-11-06"],[8887241002,"Commercial Account Executive - South Korea","Remote, South Korea","APAC - Commercial","2026-11-06"],[8872259002,"Corporate Development Director","Remote, United States","Corporate Affairs","2026-11-13"],[8920912002,"Customer Experience Enablement Lead","Remote, United States","Enablement","2026-11-06"],[8877426002,"Customer Success Architect","Remote, United States","Customer Success Architecture","2026-11-16"],[8926449002,"Customer Success Architect, Australia","Remote, Australia","Customer Success","2026-11-16"],[8937803002,"Customer Success Architect, France","Remote, France","Customer Success Architecture","2026-11-23"],[8880999002,"Customer Success Architect, Japan","Remote, Japan","Customer Success","2026-11-06"],[8931347002,"Customer Success Engineer","Remote, United States","Customer Success","2026-11-06"],[8968436002,"Customer Success Engineer, MEA","Remote, KSA","Customer Success","2026-12-08"],[8926445002,"Customer Success Engineer, Singapore","Remote, Singapore","Customer Success","2026-11-16"],[8931337002,"Customer Success LATAM","Remote, Brazil; Remote, Mexico","Customer Success","2026-12-03"],[8963786002,"Data Scientist, Enterprise Analytics","Remote, United Kingdom","Data","2026-12-01"],[8860273002,"Demo Architect, EMEA","Remote, Germany; Remote, Poland; Remote, United Kingdom","SA","2026-11-06"],[8883003002,"Director, Analytics Engineering ","Remote, Canada; Remote, United States","Data","2026-11-06"],[8976546002,"Director, Ecosystem Operations","Remote, United States","Field Operations","2026-12-08"],[8853843002,"Director of Engineering, Database Excellence","Remote, Canada; Remote, United States","Data Engineering","2026-12-01"],[8893054002,"Director of Product Management, Platforms ","Remote, United States","Platforms","2026-11-23"],[8842171002,"Director of Success Architects","Remote, Singapore","Customer Success","2026-11-23"],[8940610002,"Director, Professional Services Technical Architects","Remote, United States","Consulting Delivery","2026-11-16"],[8893938002,"Director, Regional Sales","Remote, Japan","JAPAN - Enterprise","2026-11-09"],[8921380002,"Engineering Manager, Architecture Engineering: Async","Remote, Poland; Remote, United Kingdom","Architecture Engineering","2026-12-02"],[8636648002," Engineering Manager, Dedicated Integrations","Remote, United Kingdom","Platforms Engineering","2026-12-01"],[8586632002,"Engineering Manager, Switchboard","Remote, United Kingdom","Platforms Engineering","2026-12-09"],[8640151002,"Enterprise Account Executive - Singapore ","Remote, Singapore","APAC - Enterprise","2026-11-06"],[8887322002,"Enterprise Account Executive - South Korea","Remote, South Korea","APAC - Enterprise","2026-11-06"],[8940982002,"Enterprise Applications Developer, Enterprise AI","Bangalore, India","Enterprise Applications","2026-12-01"],[8961167002,"Enterprise Applications Engineer, Zendesk","Remote, United States","Enterprise Applications","2026-12-10"],[8937764002,"Executive Assistant, Marketing","Remote, Canada; Remote, United States","Digital Marketing","2026-11-30"],[8928552002,"Executive Assistant, Office of the CFO","Remote, United States","Office of CFO","2026-11-30"],[8940703002,"Executive Assistant, Office of the CTO ","Remote, Canada; Remote, United States","Office of the CTO","2026-11-30"],[8948559002,"Executive Assistant, Product and Marketing","Remote, Canada; Remote, United States","Office of CPMO","2026-11-30"],[8884627002,"Field CTO ","Remote, Singapore","SA","2026-12-10"],[8698330002,"Fullstack Engineer (Typescript), AI Engineering: Duo Client SDK","Remote, Canada","AI Engineering","2026-12-09"],[8968064002,"Incident & Escalation Lead- Enterprise Customers   ","Remote, Australia","ASE","2026-12-06"],[8955478002,"Intermediate Backend Engineer","Remote, Poland","Engineering - Generalist","2026-12-10"],[8955470002,"Intermediate Backend Engineer","Remote, United Kingdom","Engineering - Generalist","2026-12-10"],[8973111002,"Intermediate Backend Engineer","Remote, Israel","Engineering - Generalist","2026-12-09"],[8952867002,"Intermediate Backend Engineer","Remote, Canada; Remote, United States","Engineering - Generalist","2026-12-08"],[8950620002,"Intermediate Backend Engineer, Abuse Engineering","Remote, Canada","Sec Engineering","2026-11-30"],[8773028002,"Intermediate Backend Engineer, Pipeline Authoring","Remote, Poland","DevOps Engineering","2026-12-04"],[8922249002,"Intermediate Fullstack Engineer, Subscription Lifecycle ","Remote, Canada; Remote, United States","Monetization Engineering","2026-12-01"],[8950027002,"Intermediate Security Engineer, Security Incident Response Team (SIRT)","Remote, United States","Security Operations","2026-11-23"],[8688078002,"Intermediate Software Engineer, Security Factory: Vulnerability Management ","Remote, Israel; Remote, United Kingdom","Sec Engineering","2026-12-10"],[8950794002,"Junior Talent Operations Specialist","Remote, United States","Talent Acquisition","2026-11-23"],[8931179002,"Lead, Community Growth Marketing Manager ","Remote, Canada; Remote, United States","Digital Marketing","2026-11-20"],[8891827002,"Lead Customer Advocacy Manager, APJ","Remote, Australia; Remote, Singapore","Digital Marketing","2026-11-20"],[8842630002,"Lead Legal Counsel, Corporate","Remote, United States","Legal","2026-11-06"],[8860093002,"Major Account Executive ","Remote, Germany","EMEA - Enterprise","2026-11-06"],[8897527002,"Major Account Executive, Financial Services - US East ","Remote, United States","AMER - Enterprise","2026-11-06"],[8860287002,"Major Account Executive, France","Remote, France","EMEA - Enterprise","2026-11-06"],[8860275002,"Major Account Executive Netherlands","Remote, Netherlands","EMEA - Enterprise","2026-11-25"],[8860271002,"Major Account Executive, UK Public Sector","Remote, United Kingdom","EMEA - Enterprise","2026-11-25"],[8861795002,"Manager, Assigned Support Engineering (EMEA)","Remote, United Kingdom","ASE","2026-12-01"],[8916753002,"Manager, Professional Services Engineers, EMEA","Remote Ireland; Remote, France; Remote, Germany; Remote, Spain; Remote, United Kingdom","Consulting Delivery","2026-11-23"],[8922862002,"Manager, Sales Recruiting (AMER)","Remote, United States","Talent Acquisition","2026-11-30"],[8963537002,"Manager, SMB Regional Sales","Remote Ireland; Remote, France; Remote, Germany; Remote, Spain; Remote, United Kingdom","Global Digital - EMEA","2026-12-07"],[8970783002,"Manager, Solutions Architects LATAM ","Remote, Brazil","SA","2026-12-09"],[8928325002,"Manager, SOX PMO - Business Process ","Remote, Canada; Remote, India; Remote, United States","Accounting","2026-11-30"],[8877510002,"Manager, Support Engineering (AMER)","Remote, Canada; Remote, United States","Customer Support","2026-12-01"],[8710061002,"Migration Engineer - GitLab Dedicated","Remote, United States","Dedicated Migrations","2026-11-06"],[8950024002,"New Business Account Executive - DoW","Remote, United States","PubSec - FED","2026-12-03"],[8949667002,"New Business Account Executive - Nordics","Remote, Netherlands; Remote, Sweden; Remote, United Kingdom","New Business - EMEA","2026-11-19"],[8936715002,"People Safety & Resilience Manager","Remote, United States","Engagement","2026-11-30"],[8861748002,"People Systems Engineer","Bangalore, India; Remote, Poland","People Technology","2026-11-06"],[8895468002,"Principal Engineer, Monetization Engineering ","Remote, Canada; Remote, United States","Monetization Engineering","2026-11-30"],[8924789002,"Principal Executive Recruiter, GTM","Remote, Canada; Remote, United States","Talent Acquisition","2026-11-30"],[8955887002,"Principal Executive Recruiter, R&D","Remote, United States","Talent Acquisition","2026-11-23"],[8859224002,"Principal Product Marketing Manager, Competitive","Remote, Canada; Remote, United States","Product Marketing","2026-11-20"],[8957104002,"Principal Revenue Strategist","Remote, Canada","Field Operations","2026-11-20"],[8935860002,"Principal Revenue Strategist ","Remote, United States","Field Operations","2026-11-20"],[8927630002,"Principal Security GRC Manager, Legal Assurance (USA)","Remote, United States","Security Assurance","2026-11-20"],[8642786002,"Principal Strategic Sourcing Lead - Technology","Remote, United States","Procurement","2026-11-09"],[8693068002,"Principal Technical Program Manager","Remote, Canada; Remote, United States","Office of the CTO","2026-11-30"],[8929468002,"Professional Services, Program Manager","Remote, United States","Consulting Delivery","2026-11-20"],[8957093002,"Professional Services, Program Manager","Remote, Canada","Consulting Delivery","2026-11-20"],[8967026002,"Professional Services Technical Architect","Remote, KSA","Consulting Delivery","2026-12-10"],[8961873002,"Professional Services Technical Architect, EMEA","Remote, France; Remote, Spain","Consulting Delivery","2026-12-10"],[8957054002,"Professional Services Technical Architect - West","Remote, Canada","Consulting Delivery","2026-11-20"],[8857335002,"Professional Services Technical Architect - West ","Remote, United States","Consulting Delivery","2026-11-20"],[8891730002,"Public Sector Account Executive, Canada - Local Governments","Remote, Canada","AMER - Commercial","2026-11-06"],[8814596002,"Public Sector Enablement Lead","Remote, United States","Enablement","2026-11-06"],[8876823002,"Public Sector Strategic Account Executive - Brazil","Remote, Brazil","AMER - Enterprise","2026-11-06"],[8737840002,"Public Sector Strategic Account Executive, DoW","Remote, United States","PubSec - FED","2026-11-20"],[8970804002,"Quality Assurance Engineer","Bangalore, India","Enterprise Applications","2026-12-09"],[8912969002,"Recruiter, GTM (EMEA)","Remote Ireland; Remote, Netherlands; Remote, United Kingdom","Talent Acquisition","2026-12-01"],[8912848002,"Recruiter, R&D (AMER)","Remote, Canada; Remote, United States","Talent Acquisition","2026-11-23"],[8956660002,"Recruiter, R&D (APJ)","Bangalore, India","Talent Acquisition","2026-11-24"],[8869167002,"Recruiter, R&D (EMEA)","Remote, Poland; Remote, United Kingdom","Talent Acquisition","2026-11-20"],[8869149002,"Recruiter,  Sales (AMER)","Remote, United States","Talent Acquisition","2026-12-10"],[8913412002,"Recruiter, Sales (APJ)","Remote, Australia; Remote, Singapore","Talent Acquisition","2026-12-01"],[8883078002,"Regional Director - Public Sector, UK/I","Remote, United Kingdom","EMEA - Enterprise","2026-11-06"],[8860219002,"Regional Sales Director","Remote, Germany","EMEA - Enterprise","2026-11-06"],[8977003002,"Regional Sales Director - California ","Remote, United States","AMER - Enterprise","2026-12-10"],[8892561002,"Regional Sales Director, Canada","Remote, Canada","AMER - Commercial","2026-11-09"],[8895702002,"Regional Sales Director, Financial Services - NYC ","Remote, United States","AMER - Enterprise","2026-11-06"],[8858174002,"Regional Sales Director, National Security Group","Remote, United States","PubSec - FED","2026-11-20"],[8945026002,"Renewals Manager - LATAM","Remote, Brazil","Renewals","2026-11-17"],[8929514002,"Renewals Manager, Public Sector","Remote, United States","Renewals - PubSec","2026-12-03"],[8945942002,"Revenue Technology Manager ","Remote, United States","Field Operations","2026-11-20"],[8530337002,"Sales Development Representative ","Remote, North America","Sales Development","2026-12-01"],[8966976002,"Senior Account Based Marketing Manager ","Remote, United Kingdom","Digital Marketing","2026-12-02"],[8860193002,"Senior Account Executive","Remote, Austria","EMEA - Commercial","2026-11-06"],[8860183002,"Senior Account Executive ","Remote, Switzerland","EMEA - Commercial","2026-11-06"],[8556658002,"Senior Applied AI Engineer, Enterprise AI","Remote, United States","Enterprise Applications","2026-11-23"],[8709925002,"Senior Assigned Support Engineer (AMER)","Remote, Canada; Remote, United States","Customer Support","2026-12-01"],[8918853002,"Senior Assigned Support Engineer-(Designated / Premier Support)","Bangalore, India","ASE","2026-11-06"],[8701290002,"Senior Assigned Support Engineer (EMEA)","Remote, United Kingdom","ASE","2026-11-06"],[8952874002,"Senior Backend Engineer","Remote, United States","Engineering - Generalist","2026-12-10"],[8955480002,"Senior Backend Engineer","Remote, Poland","Engineering - Generalist","2026-12-10"],[8955472002,"Senior Backend Engineer","Remote, United Kingdom","Engineering - Generalist","2026-12-10"],[8689243002,"Senior Backend Engineer, Core DevOps","Remote, United Kingdom","DevOps Engineering","2026-11-17"],[8687958002,"Senior Backend Engineer, Core DevOps: Artifact Central","Remote, United States","DevOps Engineering","2026-11-18"],[8974592002,"Senior Backend Engineer, GitLab Orbit","Remote, United Kingdom","Data Engineering","2026-12-10"],[8750842002,"Senior Backend Engineer, Platform Enablement","Remote, United States","Platforms Engineering","2026-12-01"],[8922013002,"Senior Data Scientist, Enterprise Analytics","Remote, Canada; Remote, United States","Data","2026-11-26"],[8838202002,"Senior Developer Advocate","Remote, Canada; Remote, United States","Developer Relations","2026-11-20"],[8979205002,"Senior Enablement Pricing Strategist","Remote, United States","Monetization & Analytics","2026-12-10"],[8937862002,"Senior Engagement Manager - Professional Services Sales,  EMEA","Remote Ireland; Remote, France; Remote, Germany; Remote, Spain; Remote, United Kingdom","Practice Management","2026-11-23"],[8725981002,"Senior Engagement Manager, PS Sales - DACH ","Remote, Austria; Remote, Germany","Practice Management","2026-11-15"],[8954207002,"Senior Executive Assistant, Office of the CRO (EST / CST)","Remote, United States","Field Operations","2026-11-23"],[8945959002,"Senior Global Process Owner Deal Desk","Remote, United States","Field Operations","2026-11-30"],[8855883002,"Senior IT Product Manager, Salesforce CRM ","Remote, United States","Enterprise Applications","2026-12-01"],[8927560002,"Senior Journey Architect","Remote, United States","Customer Success","2026-12-07"],[8948619002,"Senior Journey Architect ","Remote, United States","Customer Success","2026-12-03"],[8922062002,"Senior Manager, Data Science","Remote, Canada; Remote, United States","Data","2026-11-06"],[8940964002,"Senior Manager, Enterprise Application Development Engineering","Remote, United States","Enterprise Applications","2026-11-18"],[8974924002,"Senior Manager, Global Events","Remote, United Kingdom","Corporate Events","2026-12-07"],[8909192002,"Senior Manager, Total Rewards Operations","Remote, India","Total Rewards","2026-11-06"],[8863314002,"Senior Partner Solutions Manager, Strategic Partnerships","Remote, Canada; Remote, India; Remote, United States","Corporate Affairs","2026-12-07"],[8845483002,"Senior Product Manager, Billing Engine & Platforms Monetization","Remote, United Kingdom; Remote, United States","Monetization & Analytics","2026-12-10"],[8894806002,"Senior Product Manager, Switchboard","Remote, United States","Platforms","2026-11-23"],[8920764002,"Senior Professional Services Engineer - Charlotte, NC","Remote, United States","Consulting Delivery","2026-11-18"],[8859657002,"Senior Professional Services Engineer, Japan","Remote, Japan","Consulting Delivery","2026-11-06"],[8955422002,"Senior Professional Services Engineer - PubSec - Chantilly, VA ","Remote, United States","Consulting Delivery","2026-11-24"],[8838394002,"Senior Professional Services Engineer - PubSec - Reston, VA","Remote, United States","Consulting Delivery","2026-11-25"],[8622433002,"Senior Professional Services Project Manager (EMEA)","Remote, United Kingdom","Consulting Delivery","2026-11-06"],[8936091002,"Senior Professional Services Project Manager, Paris","Remote, France","Consulting Delivery","2026-12-03"],[8974092002,"Senior Program Manager, Enterprise Technology & AI","Remote, United States","Enterprise Applications","2026-12-07"],[8957653002,"Senior Recruiter, Product","Remote, United States","Talent Acquisition","2026-12-01"],[8945990002,"Senior Recruiter, Public Sector GTM","Remote, United States","Talent Acquisition","2026-11-18"],[8957660002,"Senior Recruiter, Security","Remote, United States","Talent Acquisition","2026-12-01"],[8738179002,"Senior Software Engineer, Security Factory: Code Security","Remote, Canada; Remote, United States","Sec Engineering","2026-12-01"],[8968272002,"Senior Solutions Architect","Remote, Germany","SA","2026-12-04"],[8783485002,"Senior Solutions Architect","Remote, South Korea","SA","2026-11-06"],[8880947002,"Senior Solutions Architect ","Remote, Singapore","SA","2026-11-06"],[8906915002,"Senior Solutions Architect - East Enterprise team","Remote, United States","SA","2026-11-06"],[8890389002,"Senior Solutions Architect - Japan","Remote, Japan","SA","2026-11-06"],[8829837002,"Senior Solutions Architect (Mumbai)","Remote, India","SA","2026-12-03"],[8970731002,"Senior Solutions Architect - NL","Remote, Netherlands","SA","2026-12-03"],[8970755002,"Senior Solutions Architect - PL","Remote, Poland","SA","2026-12-03"],[8627768002,"Senior Solutions Architect (Singapore) ","Remote, Singapore","SA","2026-11-06"],[8980159002,"Senior Solutions Architect (South Korea)","Remote","SA","2026-12-10"],[8970747002,"Senior Solutions Architect - SWE","Remote, Sweden","SA","2026-12-03"],[8826637002,"Senior Solutions Architect- Sydney ","Remote, Australia","SA","2026-11-06"],[8973239002,"Senior Staff SRE, Architecture Engineering: Hosted Runners","Remote, United Kingdom","Architecture Engineering","2026-12-04"],[8973240002,"Senior Staff SRE, Architecture Engineering: Hosted Runners","Remote, Canada","Architecture Engineering","2026-12-04"],[8932489002,"Senior Staff SRE, Architecture Engineering: Hosted Runners","Remote, United States","Architecture Engineering","2026-12-04"],[8742248002,"Senior Strategic Account Executive - California ","Remote, United States","AMER - Enterprise","2026-12-01"],[8692874002,"Senior Support Engineer","Bangalore, India","Customer Support","2026-11-06"],[8692880002,"Senior Support Engineer","Remote, South Korea","Customer Support","2026-11-25"],[8949468002,"Senior TA Operations Specialist","Remote, United States","Talent Acquisition","2026-11-23"],[8937275002,"Senior Threat Research Engineer, Security Factory: Threat Research","Remote, Israel; Remote, Poland; Remote, United Kingdom","Sec Engineering","2026-12-03"],[8973337002,"Site Reliability Engineer, Infrastructure Platforms (Intermediate to Staff)","Remote, Canada","Platforms Engineering","2026-12-04"],[8623389002,"Site Reliability Engineer, Infrastructure Platforms —(Intermediate to Staff)","Remote, US","Platforms Engineering","2026-12-04"],[8773546002,"Site Reliability Engineer, Infrastructure Platforms — UK (Intermediate to Senior Staff)","Remote","Platforms Engineering","2026-12-08"],[8962940002,"SMB Account Executive, Growth   ","Remote, Canada; Remote, United States","Global Digital - AMER","2026-12-04"],[8916232002,"Software Engineer, Delivery : Release","Bangalore, India","Platforms Engineering","2026-11-06"],[8943104002,"Solutions Architect","Remote","SA","2026-12-02"],[8940485002,"Solutions Architect - Federal","Remote, United States","Solutions Architecture - PubSec","2026-11-17"],[8972513002,"Solutions Architect - ISR","Remote, Israel","SA","2026-12-08"],[8972492002,"Solutions Architect - NL","Remote, Netherlands","SA","2026-12-08"],[8977518002,"Solutions Architect (Singapore)","Remote","SA","2026-12-09"],[8941364002,"Solutions Architect - SLED (East) ","Remote, United States","Solutions Architecture - PubSec","2026-11-18"],[8886626002,"Sr. Manager, Solutions Architect - SMB","Remote, United States","SA","2026-11-13"],[8944779002,"Sr. Manager, Support Engineering (Public Sector) ","Remote, United States","Customer Success - PubSec","2026-12-02"],[8646544002,"Staff Backend Engineer, Architecture Engineering: Nonlinear Productivity","Remote, Canada; Remote, United States","Architecture Engineering","2026-12-09"],[8689236002,"Staff Backend Engineer, Core DevOps: CI/CD Artifact Management (PST)","Remote, United States","DevOps Engineering","2026-11-20"],[8770702002,"Staff Backend Engineer, Database Automation (Go)","Remote, Canada; Remote, United States","Data Engineering","2026-11-20"],[8926105002,"Staff Backend Engineer, Performance Enablement","Remote, Poland","Platforms Engineering","2026-11-12"],[8965472002,"Staff Backend Engineer, SF Extensibility and Ecosystem","Remote, United Kingdom","AI Engineering","2026-12-09"],[8978340002,"Staff Backend Engineer, Trusted Agentic Development","Remote, Poland","Platforms Engineering","2026-12-10"],[8965449002,"Staff Backend Engineer, Unified Search and Query API","Remote, United States","Data Engineering","2026-12-09"],[8909618002,"Staff Product Manager, Agentic Planning","Remote, United States","Core DevOps","2026-11-23"],[8920177002,"Staff Regional Marketing Manager, West","Remote, Canada; Remote, United States","Regional Marketing","2026-11-20"],[8970034002,"Staff Security Engineer, IAM","Remote, Canada; Remote, United States","Corporate Security","2026-12-07"],[8693563002,"Staff Software Engineer, Security Factory: Static Analysis","Remote, Canada; Remote, Israel; Remote, United Kingdom; Remote, United States","Sec Engineering","2026-12-01"],[8632446002,"Staff Software Engineer, Security Foundations","Bangalore, India","Sec Engineering","2026-11-11"],[8930224002,"Staff Software Engineer, Security Platform: Authentication","Bangalore, India","Sec Engineering","2026-11-10"],[8860196002,"Staff Solutions Architect, AI Subject Matter Expert","Remote, France; Remote, Germany; Remote, Netherlands; Remote, Spain; Remote, United Kingdom","SA","2026-12-01"],[8922693002,"Staff Technical Writer ","Remote, Canada; Remote, Poland; Remote, United Kingdom; Remote, United States","Product Marketing","2026-12-01"],[8860106002,"Strategic Account Executive","Remote, Germany","EMEA - Enterprise","2026-11-06"],[8895523002,"Strategic Account Executive - AI, San Francisco   ","Remote, United States","AMER - Enterprise","2026-11-06"],[8877434002,"Strategic Account Executive - Brazil","Remote, Brazil","AMER - Enterprise","2026-11-06"],[8877428002,"Strategic Account Executive, Financial Services - Brazil","Remote, Brazil","AMER - Enterprise","2026-11-06"],[8897543002,"Strategic Account Executive, Financial Services - US Central   ","Remote, United States","AMER - Enterprise","2026-11-18"],[8897529002,"Strategic Account Executive, Financial Services - US East ","Remote, United States","AMER - Enterprise","2026-11-06"],[8965167002,"Strategic Account Executive, Financial Services - US West ","Remote, United States","AMER - Enterprise","2026-12-04"],[8887401002,"Strategic Account Executive - India ","Remote, India","APAC - Enterprise","2026-11-06"],[8637995002,"Strategic Account Executive - MENA","Remote, KSA; Remote, UAE","EMEA - Enterprise","2026-12-04"],[8950780002,"Strategic Account Executive, Mexico","Remote, Mexico","AMER - Enterprise","2026-12-02"],[8858197002,"Strategic Account Executive, Northeast","Remote, United States","AMER - Enterprise","2026-11-06"],[8895531002,"Strategic Account Executive -  San Francisco","Remote, United States","AMER - Enterprise","2026-11-19"],[8691382002,"Strategic Account Executive - San Francisco","Remote, United States","AMER - Enterprise","2026-11-06"],[8706202002,"Strategic Account Executive - Seattle ","Remote, United States","AMER - Enterprise","2026-11-06"],[8887399002,"Strategic Account Executive - Singapore","Remote, Singapore","APAC - Enterprise","2026-11-08"],[8976511002,"Strategic Account Executive - SoCal  ","Remote, United States","AMER - Enterprise","2026-12-10"],[8936142002,"Strategic Account Executive - Spain","Remote, Spain","EMEA - Enterprise","2026-11-11"],[8936156002,"Strategic Account Executive - Spain ","Remote, Spain","EMEA - Enterprise","2026-11-11"],[8940804002,"Strategic Enterprise Account Executive (Sydney or Melbourne)","Remote, Australia","APAC - Enterprise","2026-11-16"],[8859063002,"Support Engineer, U.S. Government Support (SHIFT)","Remote, United States","PubSec Customer Support","2026-12-01"],[8867649002,"Threat Research Engineer","Bangalore, India","Sec Engineering","2026-12-03"],[8891698002,"Threat Research Engineer, Security Factory: Threat Research","Remote, Israel; Remote, Poland; Remote, United Kingdom","Sec Engineering","2026-12-02"]];
+var OK_CAMEL=/^(GitLab|DevOps|DevSecOps|DevRel|PubSec|SoCal|SecOps|FinOps|MLOps|PostgreSQL|JavaScript|TypeScript|NetSuite|ModernLoop|LinkedIn|McKinsey)$/;
+var ALIAS={'US':'United States','USA':'United States','UK':'United Kingdom','KSA':'Saudi Arabia','UAE':'United Arab Emirates'};
+var jobs=[],CHECKS=['leading/trailing whitespace','doubled space','comma without space','one-sided hyphen','words run together','location: missing comma','location: no country','location: country alias'];
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function cleanTitle(t){var s=t.replace(/\s+/g,' ').trim().replace(/,(?=\S)/g,', ').replace(/(\w)- (\w)/g,'$1 - $2').replace(/(\w) -(\w)/g,'$1 - $2');
+ return s.replace(/\b([A-Z][a-z]+)([A-Z][a-z]+)\b/g,function(m,a,b){return OK_CAMEL.test(m)?m:a+' '+b})}
+function lint(j){var t=j.title,iss=[];
+ if(t!==t.trim())iss.push(CHECKS[0]);
+ if(/\S {2,}\S/.test(t))iss.push(CHECKS[1]);
+ if(/,\S/.test(t))iss.push(CHECKS[2]);
+ if(/\w- \w|\w -\w/.test(t))iss.push(CHECKS[3]);
+ var cm=(t.match(/\b[A-Z][a-z]+[A-Z][a-z]+\b/g)||[]).filter(function(w){return!OK_CAMEL.test(w)});if(cm.length)iss.push(CHECKS[4]);
+ var ti=iss.length,parts=j.loc.split(';').map(function(p){return p.trim()}),fixed=[],countries=[];
+ parts.forEach(function(p){var m=p.match(/^Remote,?\s*(.*)$/i),c=p;
+  if(m){if(!/^Remote,/i.test(p)&&m[1]){iss.push(CHECKS[5])}c=m[1];if(!c){iss.push(CHECKS[6])}}
+  else{c=p.split(',').pop().trim()}
+  if(ALIAS[c]){iss.push(CHECKS[7]);c=ALIAS[c]}
+  countries.push(c||'(none)');fixed.push(m?(c?'Remote, '+c:'Remote'):p)});
+ iss=iss.filter(function(x,k){return iss.indexOf(x)===k});
+ return{issues:iss,titleIssues:iss.slice(0,ti).length,countries:countries,cleanTitle:cleanTitle(t),cleanLoc:fixed.join('; ')}}
+function mark(t){var h=esc(t);h=h.replace(/^(\s+)|(\s+)$/g,function(m){return'<mark>'+m.replace(/\t/g,'⇥').replace(/ /g,'·')+'</mark>'});
+ h=h.replace(/(\S)( {2,})(?=\S)/g,function(m,a,b){return a+'<mark>'+b.replace(/ /g,'·')+'</mark>'});
+ h=h.replace(/,(?=\S)/g,'<mark>,</mark>');
+ h=h.replace(/\b([A-Z][a-z]+[A-Z][a-z]+)\b/g,function(m){return OK_CAMEL.test(m)?m:'<mark>'+m+'</mark>'});return h}
+function load(rows,label){jobs=rows.map(function(r){var j={id:r[0],title:r[1],loc:r[2],upd:r[4]||''};j.l=lint(j);return j});
+ document.getElementById('src').textContent=label;
+ var cs={};jobs.forEach(function(j){j.l.countries.forEach(function(c){cs[c]=(cs[c]||0)+1})});
+ var sel=document.getElementById('cty'),cur=sel.value;sel.innerHTML='<option value="">All countries</option>'+Object.keys(cs).sort().map(function(c){return'<option>'+esc(c)+'</option>'}).join('');sel.value=cur;
+ var ck=document.getElementById('chk'),cc=ck.value;ck.innerHTML='<option value="">All checks</option>'+CHECKS.map(function(c){var n=jobs.filter(function(j){return j.l.issues.indexOf(c)>=0}).length;return'<option value="'+c+'">'+c+' ('+n+')</option>'}).join('');ck.value=cc;
+ document.getElementById('tJobs').textContent=jobs.length;
+ document.getElementById('tBad').textContent=jobs.filter(function(j){return j.l.issues.length}).length;
+ document.getElementById('tTitle').textContent=jobs.filter(function(j){return j.l.titleIssues}).length;
+ document.getElementById('tLoc').textContent=jobs.filter(function(j){return j.l.issues.length>j.l.titleIssues}).length;
+ render()}
+function visible(){var c=document.getElementById('cty').value,q=document.getElementById('q').value.toLowerCase(),o=document.getElementById('only').checked,k=document.getElementById('chk').value;
+ return jobs.filter(function(j){return(!c||j.l.countries.indexOf(c)>=0)&&(!q||j.title.toLowerCase().indexOf(q)>=0)&&(!o||j.l.issues.length)&&(!k||j.l.issues.indexOf(k)>=0)})}
+function render(){var v=visible();document.getElementById('cnt').textContent=v.length+' of '+jobs.length+' openings shown';
+ document.getElementById('rows').innerHTML=v.slice(0,300).map(function(j){var ch=j.l.cleanTitle!==j.title||j.l.cleanLoc!==j.loc;
+  return'<div class="row"><div class="t">'+mark(j.title)+'</div><div class="m">'+esc(j.loc)+' · id '+j.id+'</div>'+(j.l.issues.length?'<div class="chips">'+j.l.issues.map(function(x){return'<span class="chip">'+x+'</span>'}).join('')+'</div>':'')+(ch?'<div class="fx">→ '+esc(j.l.cleanTitle)+' | '+esc(j.l.cleanLoc)+'</div>':'')+'</div>'}).join('')||'<div class="row">No openings match.</div>'}
+['cty','q','only','chk'].forEach(function(id){document.getElementById(id).addEventListener('input',render)});
+document.getElementById('liveBtn').addEventListener('click',function(){var b=this;b.disabled=true;b.textContent='Loading…';
+ fetch('https://boards-api.greenhouse.io/v1/boards/gitlab/jobs').then(function(r){return r.json()}).then(function(d){
+  load(d.jobs.map(function(j){return[j.id,j.title,j.location.name,'',(j.updated_at||'').slice(0,10)]}),'Live feed loaded '+new Date().toISOString().slice(0,16).replace('T',' ')+' UTC ('+d.jobs.length+' openings).');b.textContent='Reload the live feed';b.disabled=false})
+ .catch(function(){document.getElementById('src').textContent='Live feed unavailable here; still showing the 11 Dec snapshot.';b.textContent='Load the live feed';b.disabled=false})});
+document.getElementById('csv').addEventListener('click',function(){var v=visible().filter(function(j){return j.l.cleanTitle!==j.title||j.l.cleanLoc!==j.loc});
+ var q=function(s){return'"'+String(s).replace(/"/g,'""')+'"'};
+ var out='id,old_title,new_title,old_location,new_location\n'+v.map(function(j){return[j.id,q(j.title),q(j.l.cleanTitle),q(j.loc),q(j.l.cleanLoc)].join(',')}).join('\n');
+ var msg=document.getElementById('csvMsg');
+ (navigator.clipboard?navigator.clipboard.writeText(out):Promise.reject()).then(function(){msg.textContent='Copied '+v.length+' rows.'},function(){msg.textContent=v.length+' rows ready; clipboard blocked in this browser.'})});
+load(SNAP,'Showing the 11 Dec 2026 snapshot ('+SNAP.length+' openings).');
+})();
+</script>
+</body>
+</html>
