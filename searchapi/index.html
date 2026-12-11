@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ask searchapi.io for its sitemap. You get a 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="searchapi.io has no sitemap: /sitemap.xml returns 404 and robots.txt names none, so the research posts and 120+ docs pages are found only by following links. The Rails fix with a check, plus an in-browser benchmark claim checker. Job sample by Kanishk Thakar for the Technical Researcher / Writer role.">
+<meta property="og:title" content="Ask searchapi.io for its sitemap. You get a 404.">
+<meta property="og:description" content="A sitemap fix with a check, and a benchmark claim checker that says what N requests let you honestly claim. Job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/searchapi/">
+<style>
+:root{--bg:#fff;--soft:#f9fafb;--line:#e5e7eb;--fg:#111827;--txt:#374151;--mut:#6b7280;--pri:#4f46e5;--pri7:#4338ca;--pri50:#eef2ff;--red:#b91c1c;--ok:#047857;--r:.5rem;--font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:16.5px/1.65 var(--font)}
+a{color:var(--pri)}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{border-bottom:1px solid var(--line);font-size:.83rem;color:var(--mut);padding:.6rem 0;background:var(--soft)}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.2rem 0 2.6rem;background:linear-gradient(180deg,var(--pri50),#fff)}
+blockquote{margin:0 0 1.5rem;padding:.9rem 1.1rem;border-left:4px solid var(--pri);background:#fff;border-radius:0 var(--r) var(--r) 0;font-size:.95rem;color:#1f2937;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+blockquote cite{display:block;font-style:normal;font-size:.8rem;margin-top:.35rem;color:var(--mut)}
+h1,h2,h3{color:var(--fg);letter-spacing:-.015em}
+h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.12;margin:.2rem 0 1rem;font-weight:800}
+h2{font-size:clamp(1.45rem,3.4vw,1.95rem);line-height:1.2;margin:0 0 .8rem;font-weight:700}
+h3{font-size:1.05rem;margin:0 0 .4rem;font-weight:600}
+.lead{font-size:1.08rem;max-width:48rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-block;padding:.65rem 1.2rem;border-radius:var(--r);background:var(--pri);color:#fff;font:600 .95rem var(--font);text-decoration:none;border:1px solid var(--pri);cursor:pointer}
+.btn:hover{background:var(--pri7)}
+.btn.ghost{background:#fff;color:var(--pri);border-color:#c7d2fe}
+.btn:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+section{padding:2.8rem 0;border-top:1px solid var(--line)}
+.kicker{color:var(--pri);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin:0 0 .5rem}
+.strip{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(14.5rem,1fr))}
+.ev{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:.8rem .9rem;font-family:var(--mono);font-size:.78rem;overflow-wrap:anywhere;color:#1f2937}
+.ev b{color:var(--red)}.ev .n{color:var(--mut);display:block;font-family:var(--font);font-size:.75rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:1rem}
+.tbl th,.tbl td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td{overflow-wrap:anywhere}.tbl th{background:var(--soft);color:var(--fg)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre{background:#111827;color:#e5e7eb;border-radius:var(--r);padding:1rem;overflow-x:auto;font:.79rem/1.55 var(--mono);margin:.8rem 0}
+code{font-family:var(--mono);font-size:.87em}p code,li code{overflow-wrap:anywhere;background:var(--soft);padding:0 .2em;border-radius:3px}
+.bad{color:var(--red)}.ok{color:var(--ok)}
+details{border:1px solid var(--line);border-radius:var(--r);padding:.8rem 1rem;margin-top:1rem}
+summary{cursor:pointer;font-weight:600;color:var(--fg)}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.3rem 0;font-size:.92rem}
+.cards{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));margin-top:1.2rem}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card p{margin:0;font-size:.94rem}
+.demo{border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;margin-top:1rem;background:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0}
+label{font-size:.9rem;color:#1f2937}
+select,textarea,input{background:#fff;color:#111;border:1px solid #d1d5db;border-radius:.375rem;padding:.42rem .55rem;font:.86rem var(--font);max-width:100%}
+textarea{width:100%;min-height:9rem;resize:vertical;font-family:var(--mono);font-size:.8rem}
+input[type=number]{width:7rem}
+.small{font-size:.83rem;color:var(--mut)}
+.msg{border-radius:.375rem;padding:.55rem .8rem;margin:.4rem 0;font-size:.9rem}
+.msg.e{background:#fef2f2;color:#7f1d1d}.msg.w{background:#fffbeb;color:#78350f}.msg.g{background:#ecfdf5;color:#065f46}
+.big{font-size:1.4rem;font-weight:700;color:var(--fg)}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mut);font-size:.85rem}
+.cta{background:var(--pri50);border:1px solid #c7d2fe;border-radius:var(--r);padding:1.6rem}
+@media (max-width:480px){header.hero{padding:2.2rem 0 1.8rem}.tbl{font-size:.8rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with SearchApi</span><span>Kanishk Thakar · 11 Dec 2026 · for Technical Researcher / Writer</span></div></div>
+<main>
+<header class="hero"><div class="wrap">
+<blockquote>“Your work compounds. Evergreen, honest content wins search and trust for years, not days.”<cite>SearchApi, Technical Researcher / Writer job post</cite></blockquote>
+<p class="kicker">Technical Researcher / Writer · job sample</p>
+<h1>Ask searchapi.io for its sitemap. You get a 404.</h1>
+<p class="lead">For content to win search, a crawler has to be told it exists. searchapi.io doesn't tell it: <code>/sitemap.xml</code> returns 404 and <code>robots.txt</code> has no <code>Sitemap:</code> line. I ran a 7-point check and it failed 7 of 7, including all 3 research posts on the blog. Search engines can still find pages by following links, but new posts and the 120+ docs pages wait for that. I wrote the Rails fix and the check. For the role itself, I built a benchmark claim checker: paste request results and it says what the numbers let you honestly claim, with intervals.</p>
+<div class="btns"><a class="btn" href="#demo">Try the claim checker</a><a class="btn ghost" href="#evidence">See the 7 checks</a></div>
+</div></header>
+
+<section id="evidence" aria-labelledby="ev-h"><div class="wrap">
+<p class="kicker">Live evidence · checked 11 Dec 2026, 10:31 and 10:34 UTC</p>
+<h2 id="ev-h" style="font-size:1rem;color:var(--mut);font-weight:400">check-sitemap.sh against https://www.searchapi.io. Every check fails.</h2>
+<div class="strip">
+<div class="ev"><span class="n">check 1 of 7</span>robots.txt → <b>no Sitemap: line</b> (one rule: Disallow: /api/)</div>
+<div class="ev"><span class="n">check 2 of 7</span>/sitemap.xml → <b>404</b></div>
+<div class="ev"><span class="n">check 3 of 7</span>/blog/google-goto-redirects → <b>in no sitemap</b></div>
+<div class="ev"><span class="n">check 4 of 7</span>/blog/how-b2b-saas-gets-cited-in-ai → <b>in no sitemap</b></div>
+<div class="ev"><span class="n">check 5 of 7</span>/blog/private-verification-tokens → <b>in no sitemap</b></div>
+<div class="ev"><span class="n">check 6 of 7</span>/docs/google → <b>in no sitemap</b></div>
+<div class="ev"><span class="n">check 7 of 7</span>/pricing → <b>in no sitemap</b></div>
+</div>
+</div></section>
+
+<section aria-labelledby="found-h"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2 id="found-h">One robots.txt. Zero sitemaps. Three research posts nobody is told about.</h2>
+<p>A sitemap is the list a site hands to search engines: these are my pages, and this is when each last changed. searchapi.io has none at <code>/sitemap.xml</code>, <code>/sitemap.xml.gz</code>, <code>/sitemaps/sitemap.xml.gz</code> or <code>/sitemap_index.xml</code> (all 404), and robots.txt doesn't point to one anywhere else. Following links from the homepage, I fetched 300 pages and still had 463 more same-site links queued; that is the work a crawler has to do instead.</p>
+<p>It matters most for the content this role writes. The goto-redirects study (19 min read), the AI-citation study (6,321 answers) and the Private Verification Tokens post are reachable only through the /blog index. The pages themselves are well built: each has a self-canonical, a BlogPosting JSON-LD block and a published date. Only the list that announces them is missing.</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Checked 11 Dec 2026</th><th>searchapi.io (now)</th><th>After the fix</th></tr></thead>
+<tbody>
+<tr><td>/sitemap.xml</td><td class="bad">404</td><td class="ok">200, XML, every public page with lastmod</td></tr>
+<tr><td>robots.txt Sitemap: line</td><td class="bad">none</td><td class="ok">Sitemap: https://www.searchapi.io/sitemap.xml</td></tr>
+<tr><td>Research posts in a sitemap</td><td class="bad">0 of 3</td><td class="ok">3 of 3, with publish dates</td></tr>
+<tr><td>Docs and API pages in a sitemap</td><td class="bad">0</td><td class="ok">all, regenerated on deploy</td></tr>
+<tr><td>Pages a crawler must find by links</td><td class="bad">all (300 fetched, 463 more queued)</td><td class="ok">none</td></tr>
+<tr><td>check-sitemap.sh</td><td class="bad">pass 0, fail 7</td><td class="ok">pass 7, fail 0</td></tr>
+</tbody></table></div>
+<details><summary>Full audit (passive, 11 Dec 2026): what else I checked</summary>
+<ul>
+<li><b>Routing:</b> 300 same-site URLs fetched from the homepage, 4 at a time: 299 return 200 and 1 returns 401 (a docs example request with <code>api_key=YOUR_API_KEY</code>, as expected). 8 needed a redirect. A made-up path returns a real 404. http and the bare domain both 301 to https://www.</li>
+<li><b>Metadata on the 299 pages:</b> every page has a self-referencing canonical, a meta description, og:image and <code>lang="en"</code>; 0 titles over 60 characters, 4 descriptions over 160. 12 titles and 12 descriptions repeat, all on the 8 <code>/checkout?plan=…</code> pages and the sign-in pages. JSON-LD on 3 pages (the blog). 288 pages have one h1, 10 have none (sign-in, sign-up, checkout), and <code>/announcements</code> has 207, one per announcement.</li>
+<li><b>Page weight:</b> the homepage is 1.21 MB of HTML; the median page is 589 KB and <code>/bestbuy-search-api</code> is 3.95 MB, mostly inline example JSON. 4 scripts and 2 stylesheets on the homepage, none render-blocking in &lt;head&gt;, no source maps referenced.</li>
+<li><b>Links:</b> 84 unique external links across those pages; 79 return 200, 3 are 403 from bot protection (Rewardful, allaboutcookies.org), 1 is a timeout, and 1 is a real 404: <code>edpb.europa.eu/about-edpb/board/members_en</code>.</li>
+<li><b>Claims on the homepage:</b> the hero says “99.9% success rate”, the Performance section says “100% Success Rate · Guaranteed query completion”, and each plan lists a “99.9% SLA”. The public status page (status.searchapi.io) shows 7-day uptime of 100 for the API and the landing page and no incidents in 3 months. The claim checker below shows how many requests each kind of claim needs.</li>
+<li><b>Accessibility:</b> 151 of 2,639 &lt;img&gt; tags have no alt attribute.</li>
+<li><b>Passive security hygiene:</b> HSTS (2 years, includeSubDomains), X-Frame-Options, X-Content-Type-Options and Referrer-Policy are set; no CSP or Permissions-Policy on the homepage; no security.txt (404).</li>
+<li><b>Functional check:</b> I read the AI-citation study and re-added its tables: the 12 content-type counts sum to the stated 35,653 citations and the 5 engine rows to 39,017 mentions; the four listing rows sum to 251,394 against 251,568 stated (174 not shown, likely an unlisted owner type). The numbers hold up.</li>
+</ul></details>
+</div></section>
+
+<section aria-labelledby="fix-h"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2 id="fix-h">Generate a sitemap on deploy, and say where it is.</h2>
+<p>The site is Rails (its pages use Stimulus controllers, and the Frontend Engineer post asks for ViewComponent), so the <code>sitemap_generator</code> gem fits: a short config lists the homepage, pricing, every API page, every docs page and every blog post with its date, and a rake task writes <code>public/sitemap.xml.gz</code> on each deploy. One line in robots.txt then tells every crawler where it is.</p>
+<p>It changes nothing users see. Checkout, sign-in and <code>/api/</code> stay out of the sitemap, and the existing <code>Disallow: /api/</code> stays. The model and route names below are guesses at your app; the shape is the point.</p>
+<pre><code># Gemfile
++gem "sitemap_generator"
+
+# config/sitemap.rb
+SitemapGenerator::Sitemap.default_host = "https://www.searchapi.io"
+SitemapGenerator::Sitemap.compress = :all_but_first   # sitemap.xml plain, children gzipped
+SitemapGenerator::Sitemap.create do
+  add "/pricing",       changefreq: "weekly"
+  add "/blog",          changefreq: "weekly"
+  add "/announcements", changefreq: "weekly"
+  Engine.find_each   { |e| add "/#{e.slug}", lastmod: e.updated_at }      # 130+ API pages
+  DocPage.find_each  { |d| add "/docs/#{d.slug}", lastmod: d.updated_at } # 120+ docs pages
+  BlogPost.published.find_each do |p|
+    add "/blog/#{p.slug}", lastmod: p.updated_at, changefreq: "monthly"
+  end
+end
+
+# public/robots.txt
+ User-agent: *
+ Disallow: /api/
++Sitemap: https://www.searchapi.io/sitemap.xml
+
+# deploy step (after assets:precompile)
++bin/rails sitemap:refresh:no_ping</code></pre>
+<pre><code>$ ./check-sitemap.sh https://www.searchapi.io
+FAIL robots.txt has no Sitemap: line
+FAIL https://www.searchapi.io/sitemap.xml returns 404, not a sitemap
+FAIL not in a sitemap: /blog/google-goto-redirects
+FAIL not in a sitemap: /blog/how-b2b-saas-gets-cited-in-ai
+FAIL not in a sitemap: /blog/private-verification-tokens
+FAIL not in a sitemap: /docs/google
+FAIL not in a sitemap: /pricing
+pass 0, fail 7</code></pre>
+<pre><code>#!/usr/bin/env bash
+# check-sitemap.sh: can a crawler find the pages that should rank?
+base="${1:-https://www.searchapi.io}"; pass=0; fail=0
+ok(){ pass=$((pass+1)); echo "ok   $*"; }; no(){ fail=$((fail+1)); echo "FAIL $*"; }
+sm=$(curl -s "$base/robots.txt" | awk 'tolower($1)=="sitemap:"{print $2; exit}')
+[ -n "$sm" ] &amp;&amp; ok "robots.txt names a sitemap: $sm" || no "robots.txt has no Sitemap: line"
+sm="${sm:-$base/sitemap.xml}"; code=$(curl -s -o /tmp/sm -w '%{http_code}' "$sm")
+body=$( (gunzip -c /tmp/sm 2&gt;/dev/null || cat /tmp/sm) )
+[ "$code" = 200 ] &amp;&amp; grep -q '&lt;urlset\|&lt;sitemapindex' &lt;&lt;&lt;"$body" &amp;&amp; ok "$sm is XML" || no "$sm returns $code, not a sitemap"
+for p in /blog/google-goto-redirects /blog/how-b2b-saas-gets-cited-in-ai /blog/private-verification-tokens /docs/google /pricing; do
+  grep -q "&lt;loc&gt;$base$p&lt;/loc&gt;" &lt;&lt;&lt;"$body" &amp;&amp; ok "listed: $p" || no "not in a sitemap: $p"
+done
+echo "pass $pass, fail $fail"; [ $fail -eq 0 ]</code></pre>
+<p>If the sitemap ends up as an index of child files, point the last loop at the children too. One-line proof after deploy: <code>curl -s -o /dev/null -w '%{http_code}\n' https://www.searchapi.io/sitemap.xml</code> should print <code>200</code>.</p>
+</div></section>
+
+<section id="demo" aria-labelledby="demo-h"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2 id="demo-h">Claim checker: what do your numbers let you say?</h2>
+<p>The posting asks for “Best X API” comparisons “backed by real benchmarks” and the honesty to publish an unflattering result. The first question in any of those posts is how many requests you ran, and what that sample can support. Paste results, or generate a run, and set the claim you want to make. Nothing leaves the page.</p>
+<div class="demo">
+<div class="row"><label for="ex">Start from</label><select id="ex">
+<option value="a">One API, 500 requests over a week</option>
+<option value="b">Two APIs, 4,000 and 500 requests</option>
+<option value="c">Paste your own CSV</option>
+</select></div>
+<label for="csv" class="small">Results, one request per line: api,status,ms,date</label>
+<textarea id="csv" spellcheck="false"></textarea>
+<div class="row"><label for="rate">Success-rate claim (%)</label><input type="number" id="rate" value="99.9" step="0.01" min="50" max="100">
+<label for="lat">Average latency claim (ms)</label><input type="number" id="lat" value="2000" step="50" min="1">
+<button class="btn" id="go" type="button">Check claims</button></div>
+<div id="out" aria-live="polite"></div>
+<h3 style="margin-top:1.2rem">How many requests before you can say it?</h3>
+<div class="row"><label for="t2">Claim ≥</label><input type="number" id="t2" value="99.9" step="0.01" min="50" max="99.999"><label for="f2">% with</label><input type="number" id="f2" value="0" min="0" max="1000"><label for="f2">failures seen</label></div>
+<p class="big" id="need" aria-live="polite"></p>
+</div>
+<p><b>How it works.</b> Each line is one request. Success rate uses the Wilson score interval at 95%, which behaves at rates near 100% where the simple ±1.96·√(p(1−p)/n) formula breaks. A claim is “supported” only if the whole interval clears it, “contradicted” if the whole interval falls short, and otherwise the checker says how many requests you'd need. For latency it reports p50, p95 and p99 and a bootstrap 95% interval for the mean (1,500 resamples, seeded so the same data gives the same answer). A 100% claim gets its own rule: one failure contradicts it, and no number of successes proves it. With zero failures you need 3,838 requests before “≥ 99.9%” holds at 95% (the one-sided “rule of three”, 3 ÷ 0.001, gives a similar 3,000). The generated runs are synthetic, from a log-normal latency model with a set failure rate, so you can see the method work before using real data.</p>
+</div></section>
+
+<section aria-labelledby="fit-h"><div class="wrap">
+<p class="kicker">Technical Researcher / Writer · remote</p>
+<h2 id="fit-h">Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai. Most of my projects end in a benchmark, and the ones I'm proudest of are the ones where the number went down when I measured it properly.</p>
+<div class="cards">
+<div class="card"><h3>Publish unflattering truths</h3><p>My LeafScope plant-disease model scored 99.41% on its internal test set and 17.51% on external photos. I report both, because the second number is the one that matters.</p></div>
+<div class="card"><h3>Experience benchmarking APIs, tools, or models</h3><p>I compared 11 models for thermal-comfort forecasting, and evaluated Hindi voice LoRAs with WER, CER and timing. Each came with the code and data behind the numbers.</p></div>
+<div class="card"><h3>You build the rig, not just the prose</h3><p>This page: a check script you can rerun, the counts it printed, and a claim checker whose method is written under it. The AI-citation study's tables re-add correctly, and I said so.</p></div>
+<div class="card"><h3>Comfortable with APIs and tooling</h3><p>I build FastAPI and Next.js services and agent tooling (Playwright, Ollama, approval receipts), so calling an API and wiring up a fair test is normal work for me.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US/EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section aria-labelledby="cta-h"><div class="wrap"><div class="cta">
+<h2 id="cta-h">Want the sitemap shipped this week?</h2>
+<p>I can write the sitemap config and the deploy step with the check in CI, or start on a first benchmark post with its rig published alongside.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/searchapi">code for this page</a></p>
+</div></div></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 11 Dec 2026. Not affiliated with SearchApi. SearchApi did not commission or review it.</div></footer>
+<script>
+(function(){
+// Benchmark claim checker: what a run of N requests lets you honestly say.
+function wilson(k,n,z){z=z||1.959964;if(!n)return [0,1];const p=k/n,d=1+z*z/n,c=p+z*z/(2*n),m=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n));return [Math.max(0,(c-m)/d),Math.min(1,(c+m)/d)]}
+function needForClaim(target,failures){ // smallest n with Wilson lower bound >= target given f failures
+ let lo=1,hi=1e8;const ok=n=>n>failures&&wilson(n-failures,n)[0]>=target;if(!ok(hi))return Infinity;while(lo<hi){const mid=Math.floor((lo+hi)/2);if(ok(mid))hi=mid;else lo=mid+1}return lo}
+function quant(a,q){if(!a.length)return NaN;const s=a.slice().sort((x,y)=>x-y);const i=(s.length-1)*q,lo=Math.floor(i),hi=Math.ceil(i);return s[lo]+(s[hi]-s[lo])*(i-lo)}
+function bootMeanCI(a,iters,seed){if(a.length<2)return [NaN,NaN];let x=seed||12345;const rnd=()=>{x=(Math.imul(x,1103515245)+12345)>>>0;return x/4294967296};const ms=[];for(let t=0;t<(iters||2000);t++){let s=0;for(let i=0;i<a.length;i++)s+=a[Math.floor(rnd()*a.length)];ms.push(s/a.length)}ms.sort((p,q)=>p-q);return [ms[Math.floor(ms.length*.025)],ms[Math.floor(ms.length*.975)]]}
+function parseRuns(text){ // CSV: api,status,ms[,date]
+ const rows=[];const errs=[];text.split(/\n/).forEach((l,i)=>{l=l.trim();if(!l||/^#/.test(l)||/^api\s*,/i.test(l))return;const c=l.split(',').map(x=>x.trim());if(c.length<3){errs.push('line '+(i+1)+': need api,status,ms');return}
+  const ms=parseFloat(c[2]);const st=c[1].toLowerCase();const ok=/^(2\d\d|ok|success|true)$/.test(st);if(!(ms>=0)&&ok){errs.push('line '+(i+1)+': ms is not a number');return}rows.push({api:c[0],ok,status:c[1],ms:ms>=0?ms:null,date:c[3]||''})});return {rows,errs}}
+function summarize(rows){const by={};rows.forEach(r=>{(by[r.api]=by[r.api]||[]).push(r)});
+ return Object.entries(by).map(([api,rs])=>{const n=rs.length,k=rs.filter(r=>r.ok).length;const lat=rs.filter(r=>r.ok&&r.ms!=null).map(r=>r.ms);const [lo,hi]=wilson(k,n);
+  const days={};rs.forEach(r=>{if(r.date){const d=r.date.slice(0,10);(days[d]=days[d]||{n:0,k:0}).n++;if(r.ok)days[d].k++}});
+  return {api,n,k,rate:k/n,lo,hi,p50:quant(lat,.5),p95:quant(lat,.95),p99:quant(lat,.99),mean:lat.reduce((s,x)=>s+x,0)/(lat.length||1),meanCI:bootMeanCI(lat,1500,n),days}})}
+function verdicts(s,claimRate,claimMs){const out=[];
+ if(claimRate!=null){const pass=claimRate<1&&s.lo>=claimRate,fail=claimRate>=1?s.k<s.n:s.hi<claimRate;
+  out.push({kind:pass?'g':fail?'e':'w',msg:`${s.api}: ${s.k}/${s.n} succeeded (${(s.rate*100).toFixed(2)}%, 95% CI ${(s.lo*100).toFixed(2)}–${(s.hi*100).toFixed(2)}%). `+(claimRate>=1?(s.k<s.n?`Contradicts “100%”: ${s.n-s.k} request(s) failed.`:`No failures in ${s.n}, but no sample can prove 100%; the honest claim is “≥ ${(s.lo*100).toFixed(2)}% (95% CI)”.`):pass?`Supports “≥ ${(claimRate*100).toFixed(2)}%”.`:fail?`Contradicts “≥ ${(claimRate*100).toFixed(2)}%”.`:`Too few requests to say “≥ ${(claimRate*100).toFixed(2)}%”: you'd need about ${fmtN(needForClaim(claimRate,s.n-s.k))} requests with ${s.n-s.k} failure(s).`)})}
+ if(claimMs!=null&&isFinite(s.mean)&&!isFinite(s.meanCI[0])){out.push({kind:'w',msg:`${s.api}: only ${Math.round(s.n*s.rate)} latency sample(s); too few to say anything about the average.`})}
+ else if(claimMs!=null&&isFinite(s.mean)){const [a,b]=s.meanCI;const pass=b<=claimMs,fail=a>claimMs;
+  out.push({kind:pass?'g':fail?'e':'w',msg:`${s.api}: mean ${Math.round(s.mean)} ms (95% bootstrap CI ${Math.round(a)}–${Math.round(b)}), p50 ${Math.round(s.p50)}, p95 ${Math.round(s.p95)}, p99 ${Math.round(s.p99)} ms. `+(pass?`Supports “average under ${claimMs} ms”.`:fail?`Contradicts “average under ${claimMs} ms”.`:`Can't tell yet against ${claimMs} ms.`)})}
+ return out}
+function fmtN(n){return isFinite(n)?n.toLocaleString('en-US'):'more than 100,000,000'}
+function synth(spec,seed){let x=seed>>>0||7;const rnd=()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296};const lines=['api,status,ms,date'];
+ spec.forEach(sp=>{for(let i=0;i<sp.n;i++){const fail=rnd()<sp.fail;const u=Math.max(1e-9,rnd()),v=rnd();const z=Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);const ms=Math.round(Math.exp(Math.log(sp.median)+sp.sigma*z));const d=new Date(Date.UTC(2026,11,1+Math.floor(i*sp.days/sp.n)));lines.push(`${sp.api},${fail?(rnd()<.5?'500':'timeout'):'200'},${fail?'':ms},${d.toISOString().slice(0,10)}`)}});return lines.join('\n')}
+
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const RUNS={a:()=>synth([{api:'my-serp-api',n:500,fail:0.004,median:1400,sigma:0.35,days:7}],42),
+ b:()=>synth([{api:'api-a',n:4000,fail:0,median:950,sigma:0.3,days:7},{api:'api-b',n:500,fail:0.02,median:2300,sigma:0.5,days:7}],7),
+ c:()=>'api,status,ms,date\n# paste one request per line, for example:\nmy-api,200,812,2026-12-11\nmy-api,500,,2026-12-11'};
+function run(){const p=parseRuns($('#csv').value);const out=$('#out');out.innerHTML='';
+ p.errs.slice(0,5).forEach(e=>out.innerHTML+='<div class="msg w">'+esc(e)+'</div>');
+ if(!p.rows.length){out.innerHTML+='<div class="msg w">No rows yet.</div>';return}
+ const rate=parseFloat($('#rate').value)/100,lat=parseFloat($('#lat').value);
+ summarize(p.rows).forEach(s=>verdicts(s,isFinite(rate)?rate:null,isFinite(lat)?lat:null).forEach(v=>out.innerHTML+=`<div class="msg ${v.kind}">${esc(v.msg)}</div>`))}
+function need(){const t=parseFloat($('#t2').value)/100,f=Math.max(0,parseInt($('#f2').value||'0',10));const n=needForClaim(t,f);
+ $('#need').textContent=isFinite(n)?`${fmtN(n)} requests`:'not reachable';}
+$('#ex').addEventListener('change',()=>{$('#csv').value=RUNS[$('#ex').value]();run()});
+$('#go').addEventListener('click',run);['#t2','#f2'].forEach(id=>$(id).addEventListener('input',need));
+$('#csv').value=RUNS.a();run();need();
+})();
+</script>
+</body>
+</html>
