@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>debos docs call gpt_gap mandatory; CI builds without it · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The debos actions docs list six mandatory properties for image-partition. 10 of 10 working recipes in debos and debos-recipes leave out gpt_gap, and debos CI builds images without three of the six. The doc fix with a check, plus an in-browser debos recipe preflight with an A/B partition check. Job sample by Kanishk Thakar for the Embedded Linux Consultant Engineer role.">
+<meta property="og:title" content="Follow the debos docs and you'll add gpt_gap. Stock parted can't use it.">
+<meta property="og:description" content="A doc fix with a check that runs against every recipe, and a recipe preflight that lints actions and draws the partition layout, A/B slots included. Job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/collabora/">
+<style>
+:root{--bg:#fff;--soft:#f2f2f2;--line:#dddddd;--fg:#3c3c3e;--mut:#6b6b6d;--green:#40ba2f;--green2:#2e8f20;--purple:#5c2983;--red:#c0262d;--ok:#2e8f20;--r:8px;--font:Karla,Arial,Helvetica,sans-serif;--head:"Circular Bold",Karla,Arial,Helvetica,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 var(--font)}
+a{color:var(--purple)}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{background:var(--fg);color:#e9e9ea;font-size:.85rem;padding:.6rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.2rem 0 2.6rem;background:var(--soft)}
+blockquote{margin:0 0 1.5rem;padding:.9rem 1.1rem;border-left:4px solid var(--purple);background:#fff;border-radius:0 var(--r) var(--r) 0;font-family:var(--mono);font-size:.86rem;color:#333;white-space:pre-wrap}
+blockquote cite{display:block;font-family:var(--font);font-style:normal;font-size:.8rem;margin-top:.35rem;color:var(--mut);white-space:normal}
+h1,h2,h3{font-family:var(--head);color:#2a2a2c}
+h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.12;margin:.2rem 0 1rem}
+h2{font-size:clamp(1.45rem,3.4vw,2rem);line-height:1.2;margin:0 0 .8rem}
+h3{font-size:1.06rem;margin:0 0 .4rem}
+.lead{font-size:1.1rem;max-width:48rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-block;padding:.7rem 1.5rem;border-radius:300px;background:var(--green);color:#fff;font:700 .95rem var(--font);text-decoration:none;border:2px solid var(--green);cursor:pointer}
+.btn.ghost{background:#fff;color:var(--purple);border-color:var(--purple)}
+.btn:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+section{padding:2.8rem 0;border-top:1px solid var(--line)}
+.kicker{color:var(--purple);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin:0 0 .5rem}
+.strip{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(14.5rem,1fr))}
+.ev{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:.8rem .9rem;font-family:var(--mono);font-size:.78rem;overflow-wrap:anywhere}
+.ev b{color:var(--red)}.ev .n{color:var(--mut);display:block;font-family:var(--font);font-size:.75rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:1rem}
+.tbl th,.tbl td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td{overflow-wrap:anywhere}
+.tbl th{background:var(--soft)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre{background:#2a2a2c;color:#ececec;border-radius:var(--r);padding:1rem;overflow-x:auto;font:.8rem/1.55 var(--mono);margin:.8rem 0}
+code{font-family:var(--mono);font-size:.88em}p code,li code{overflow-wrap:anywhere}
+.bad{color:var(--red)}.ok{color:var(--ok)}
+details{border:1px solid var(--line);border-radius:var(--r);padding:.8rem 1rem;margin-top:1rem}
+summary{cursor:pointer;font-weight:700}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.3rem 0;font-size:.92rem}
+.cards{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));margin-top:1.2rem}
+.card{border:1px solid var(--line);border-top:4px solid var(--green);border-radius:var(--r);padding:1.1rem}
+.card p{margin:0;font-size:.95rem}
+.demo{border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;margin-top:1rem;background:#fafafa}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0}
+label{font-size:.9rem}
+select,textarea,input[type=text]{background:#fff;color:#222;border:1px solid #c9c9cb;border-radius:6px;padding:.45rem .55rem;font:.85rem var(--mono);max-width:100%}
+textarea{width:100%;min-height:16rem;resize:vertical;line-height:1.45}
+.small{font-size:.83rem;color:var(--mut)}
+.msg{border-radius:6px;padding:.5rem .75rem;margin:.35rem 0;font-size:.9rem}
+.msg.e{background:#fbeaea;color:#7d1419}.msg.w{background:#fff6dd;color:#5e4500}.msg.g{background:#eaf6e7;color:#1d5c14}
+.msg .ln{font-family:var(--mono);font-size:.78rem;opacity:.75;margin-right:.4rem}
+.disk{display:flex;height:2.6rem;border:1px solid #bbb;border-radius:6px;overflow:hidden;margin:.5rem 0 .2rem;background:repeating-linear-gradient(45deg,#f4f4f4,#f4f4f4 6px,#e8e8e8 6px,#e8e8e8 12px)}
+.disk span{display:flex;align-items:center;justify-content:center;font:.72rem var(--mono);color:#fff;overflow:hidden;white-space:nowrap;border-right:1px solid #fff;min-width:2px}
+.legend{font:.78rem var(--mono);color:#444;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mut);font-size:.85rem}
+.cta{background:var(--soft);border-left:6px solid var(--green);border-radius:var(--r);padding:1.6rem}
+@media (max-width:480px){body{font-size:16px}header.hero{padding:2.2rem 0 1.8rem}.tbl{font-size:.8rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Collabora</span><span>Kanishk Thakar · 11 Dec 2026 · for Embedded Linux Consultant Engineer</span></div></div>
+<main>
+<header class="hero"><div class="wrap">
+<blockquote>Mandatory properties:
+...
+- gpt_gap -- shifting GPT allow to use this gap for bootloaders ...
+Only works if parted supports an extra argument to mklabel ...<cite>debos actions documentation, ImagePartition Action (pkg.go.dev, v1.1.8), which the debos README links as the recipe syntax reference</cite></blockquote>
+<p class="kicker">Embedded Linux Consultant Engineer · job sample</p>
+<h1>Follow the debos docs and you'll add gpt_gap. Stock parted can't use it.</h1>
+<p class="lead">The posting names debos for system image creation, so I started from its docs. They list six mandatory properties for <code>image-partition</code>. I checked every image recipe in debos and debos-recipes that is meant to build: 10 of 10 leave out <code>gpt_gap</code>, and debos CI builds images without three of the six. The code agrees with the recipes, not the docs: <code>gpt_gap</code> is only checked when set, and then debos warns that it needs a special parted. I wrote the doc fix and a check that runs against every recipe. For the role itself, I built a recipe preflight: paste a debos recipe and it lints the actions, draws the partition layout and checks A/B slots.</p>
+<div class="btns"><a class="btn" href="#demo">Try the recipe preflight</a><a class="btn ghost" href="#evidence">See the 10 recipes</a></div>
+</div></header>
+
+<section id="evidence" aria-labelledby="ev-h"><div class="wrap">
+<p class="kicker">Live evidence · checked 11 Dec 2026, 10:20 and 10:23 UTC</p>
+<h2 id="ev-h" style="font-size:1rem;color:var(--mut);font-weight:400;font-family:var(--font)">Each image-partition recipe against the six “mandatory” properties. debos main @03a367fdb5f6, debos-recipes main @8abef24089de.</h2>
+<div class="strip">
+<div class="ev"><span class="n">recipe 1 of 10 · debos CI</span>tests/partitioning → missing <b>gpt_gap</b></div>
+<div class="ev"><span class="n">recipe 2 of 10 · debos CI</span>tests/msdos → missing <b>gpt_gap</b></div>
+<div class="ev"><span class="n">recipe 3 of 10 · debos CI</span>tests/gptnames → missing <b>gpt_gap</b></div>
+<div class="ev"><span class="n">recipe 4 of 10 · debos CI</span>tests/raw → missing <b>gpt_gap, partitions, mountpoints</b></div>
+<div class="ev"><span class="n">recipe 5 of 10 · debos tests</span>tests/partitioning-sector-size → missing <b>gpt_gap, mountpoints</b></div>
+<div class="ev"><span class="n">recipe 6 of 10 · debos-recipes</span>rpi64/debimage-rpi64 → missing <b>gpt_gap</b></div>
+<div class="ev"><span class="n">recipe 7 of 10 · debos-recipes</span>rpi3/debimage-rpi3 → missing <b>gpt_gap</b></div>
+<div class="ev"><span class="n">recipe 8 of 10 · debos-recipes</span>pine-a64-plus/debian → missing <b>gpt_gap</b></div>
+<div class="ev"><span class="n">recipe 9 of 10 · debos-recipes</span>lepotato/debimage-lepotato → missing <b>gpt_gap</b></div>
+<div class="ev"><span class="n">recipe 10 of 10 · debos-recipes</span>debian/armhf/image-wb → missing <b>gpt_gap</b></div>
+</div>
+</div></section>
+
+<section aria-labelledby="found-h"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2 id="found-h">Six mandatory properties. Ten working recipes. None use all six.</h2>
+<p>The ImagePartition section of the actions docs puts <code>gpt_gap</code>, <code>partitions</code> and <code>mountpoints</code> under “Mandatory properties”, next to imagename, imagesize and partitiontype. Someone writing their first image recipe from the docs will add <code>gpt_gap</code>. The same paragraph says it “only works if parted supports an extra argument to mklabel”, and the code logs “WARNING: special version of parted is needed for 'gpt_gap' option” when it is set. It also rejects <code>gpt_gap</code> on msdos tables, so it cannot be mandatory for msdos images like tests/msdos.</p>
+<p>The working recipes show the real rule. The debos CI matrix builds tests/partitioning, tests/msdos, tests/gptnames and tests/raw on every push (last run on main: success, 7 Dec 2026), and none set <code>gpt_gap</code>. tests/raw builds an msdos image with no partitions and no mountpoints. The 5 board recipes in debos-recipes leave out <code>gpt_gap</code> too. I left out the 4 tests/exit_test recipes, which are written to fail.</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Checked 11 Dec 2026</th><th>What the docs say</th><th>What debos does</th></tr></thead>
+<tbody>
+<tr><td>gpt_gap</td><td class="bad">mandatory</td><td class="ok">optional; only checked if set; needs a patched parted; gpt only</td></tr>
+<tr><td>partitions</td><td class="bad">mandatory, “at least one partition is needed”</td><td class="ok">optional; tests/raw builds with none</td></tr>
+<tr><td>mountpoints</td><td class="bad">mandatory</td><td class="ok">optional; 2 of 10 working recipes have none</td></tr>
+<tr><td>imagename, imagesize, partitiontype</td><td>mandatory</td><td>present in 10 of 10</td></tr>
+<tr><td>Working recipes that set all six</td><td>expected 10 of 10</td><td class="bad">0 of 10</td></tr>
+</tbody></table></div>
+<details><summary>Full audit (passive, 11 Dec 2026): debos docs and collabora.com</summary>
+<ul>
+<li><b>debos README:</b> 11 unique links; 10 return 200. The “Get in touch” section sends usage questions to <code>github.com/go-debos/debos/discussions</code>, which returns 404: Discussions is turned off on the repo (<code>has_discussions: false</code>). Issues and the Matrix room work.</li>
+<li><b>debos recipes with my preflight (below):</b> 25 of 26 recipe files in debos and debos-recipes (excluding the 4 written to fail and 3 CI config files) parse and pass with no errors. The 26th, tests/templating, uses YAML anchors, which the preflight does not read.</li>
+<li><b>collabora.com routing:</b> the sitemap lists 825 URLs; I fetched the first 600, 4 at a time. 599 return 200 with no redirect; 1 URL with a non-ASCII hyphen in its path could not be requested by my client (a tooling limit, not a site error). Made-up paths return a real 404. No robots.txt (404), which means “crawl everything”.</li>
+<li><b>Metadata on those 599 pages:</b> none has a canonical tag (0 of 599); og:url is set instead. 4 have no meta description, 33 share a description with another page, 83 descriptions are over 160 characters and 68 titles over 60. 549 have one h1, 46 have two, 3 have none, 1 has eight. og:image on 595. <code>lang="en"</code> on 596.</li>
+<li><b>Links:</b> 95 unique links on the home, careers, open-source and this job's Lever page; 93 return 200, 1 is Facebook's 400 for bots and 1 is a 403 from actionfraud.police.uk (bot protection; it opens in a browser).</li>
+<li><b>Accessibility:</b> 3,838 of 18,135 &lt;img&gt; tags across the 599 pages have no alt attribute; most are repeated logos and decorative images.</li>
+<li><b>Performance (homepage):</b> 36 KB of HTML, 5 stylesheets and 21 external scripts, 1 of them render-blocking in &lt;head&gt;; no source maps referenced.</li>
+<li><b>Passive security hygiene:</b> http → https with a 301; HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy and X-Content-Type-Options are set; CSP is sent in report-only mode. No security.txt (404).</li>
+<li><b>Functional check:</b> I followed the debos README's simple example as a new user would, and pasted it into the preflight below (it passes). I did not run debos itself; the claims above come from the docs, the code and CI.</li>
+</ul></details>
+</div></section>
+
+<section aria-labelledby="fix-h"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2 id="fix-h">Move gpt_gap, partitions and mountpoints to Optional.</h2>
+<p>The docs are generated from the comment at the top of <code>actions/image_partition_action.go</code>, so the fix is a comment change. It moves the “Optional properties:” heading up so that only imagename, imagesize and partitiontype stay mandatory, and says when partitions are needed.</p>
+<p>It changes no behaviour: Verify() already treats the three as optional. The check below reads the mandatory list straight from that comment and tests it against every recipe, so if the docs and the recipes drift again, it fails. The README's Discussions link is a one-line follow-up: point it at the Matrix room or turn Discussions on.</p>
+<pre><code>--- a/actions/image_partition_action.go
++++ b/actions/image_partition_action.go
+@@ -28,17 +28,18 @@
+ - partitiontype -- partition table type. Currently only 'gpt' and 'msdos'
+ partition tables are supported.
+ 
++Optional properties:
++
+ - gpt_gap -- shifting GPT allow to use this gap for bootloaders, for example if
+ U-Boot intersects with original GPT placement.
+ Only works if parted supports an extra argument to mklabel to specify the gpt offset.
+ 
+-- partitions -- list of partitions, at least one partition is needed.
++- partitions -- list of partitions. Needed for any filesystem; an image with
++only a partition table is valid (see tests/raw).
+ Partition properties are described below.
+ 
+ - mountpoints -- list of mount points for partitions.
+ Properties for mount points are described below.
+ 
+-Optional properties:
+-
+ - diskid -- disk unique identifier string. For 'gpt' partition table, 'diskid'</code></pre>
+<pre><code>$ ./check-mandatory.py actions/image_partition_action.go recipes/     # docs today
+docs list as mandatory: imagename, imagesize, partitiontype, gpt_gap, partitions, mountpoints
+FAIL tests/gptnames/test.yaml missing gpt_gap
+FAIL tests/raw/test.yaml missing gpt_gap, partitions, mountpoints
+...                                            (8 more)
+pass 0, fail 10
+
+$ ./check-mandatory.py image_partition_action.fixed.go recipes/       # after the fix
+docs list as mandatory: imagename, imagesize, partitiontype
+pass 10, fail 0</code></pre>
+<pre><code>#!/usr/bin/env python3
+# check-mandatory.py: fail if a working recipe omits a property the docs call mandatory
+import re, sys, glob
+doc = re.search(r'(?s)/\*(.*?)\*/', open(sys.argv[1]).read()).group(1)
+top = doc.split('# Yaml syntax for the partitions list')[0]
+mand = re.search(r'(?s)Mandatory properties:(.*?)Optional properties:', top).group(1)
+required = re.findall(r'^- ([\w-]+) --', mand, re.M)
+print('docs list as mandatory:', ', '.join(required))
+ok = bad = 0
+for f in sorted(glob.glob(sys.argv[2] + '/*.y*ml')):
+    if 'exit_test' in f: continue                  # written to fail on purpose
+    for block in re.split(r'\n\s*- action:', open(f).read())[1:]:
+        if not block.strip().startswith('image-partition'): continue
+        keys = set(re.findall(r'^\s{2,6}([\w-]+):', block, re.M))
+        missing = [k for k in required if k not in keys]
+        if missing: bad += 1; print('FAIL', f, 'missing', ', '.join(missing))
+        else: ok += 1; print('ok  ', f)
+print(f'pass {ok}, fail {bad}'); sys.exit(1 if bad else 0)</code></pre>
+<p>One-line proof after the docs rebuild: <code>curl -s https://pkg.go.dev/github.com/go-debos/debos/actions | grep -c 'Optional properties:'</code> goes up by one, and the ImagePartition “Mandatory properties” list has three entries.</p>
+</div></section>
+
+<section id="demo" aria-labelledby="demo-h"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2 id="demo-h">Recipe preflight: lint a debos recipe before the build.</h2>
+<p>The role is about system image creation (“debos, wic”), OTA and A/B boot. A debos build boots a fakemachine and runs for minutes before a typo in action 9 stops it. This checks the recipe in your browser first. Nothing is uploaded.</p>
+<div class="demo">
+<div class="row"><label for="ex">Example</label><select id="ex">
+<option value="0">debos README: simple example</option>
+<option value="1">A/B image for an arm64 board</option>
+<option value="2">A recipe with seven mistakes</option>
+</select></div>
+<div class="row"><label for="tv">Template variables (like <code>-t</code>)</label><input type="text" id="tv" placeholder="suite:bookworm image:my.img" style="flex:1;min-width:12rem"></div>
+<label for="rec" class="small">Recipe (YAML)</label>
+<textarea id="rec" spellcheck="false"></textarea>
+<div class="row"><button class="btn" id="go" type="button">Check recipe</button><span class="small" id="sum"></span></div>
+<div id="out" aria-live="polite"></div>
+<div id="lay"></div>
+</div>
+<p><b>How it works.</b> It first expands debos template lines such as <code>{{ $suite := or .suite "trixie" }}</code>, using the values you type in the <code>-t</code> box, and skips other template lines. A small YAML reader then turns the recipe into actions. Each action is checked against the properties listed for it in the debos actions docs (with image-partition's mandatory list corrected as above). The preflight also checks a few rules the code enforces: <code>command</code> or <code>script</code> but not both, no <code>chroot</code> before a root filesystem exists, <code>gpt_gap</code> only on gpt, filesystem label lengths (11 characters for vfat, 16 for ext4), unique partition names, and mountpoints that name a real partition. It turns start and end into bytes (MB = 1,000,000, MiB = 1,048,576, % of the image), draws the disk, flags overlaps and partitions past the end of the image, and pairs <code>*_a</code>/<code>*_b</code> partitions to check that the A and B slots are the same size and filesystem, which an A/B update needs. It reads a YAML subset (no anchors) and does not run anything; it can't know whether a package or mirror exists.</p>
+</div></section>
+
+<section aria-labelledby="fit-h"><div class="wrap">
+<p class="kicker">Embedded Linux Consultant Engineer · remote</p>
+<h2 id="fit-h">Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai with a diploma in electronics and a data science degree in progress. I have not shipped Yocto, U-Boot or kernel work for a customer yet, and the posting asks for it, so I'm saying so up front. Your note that you weigh “skills, contributions, and potential” is why I'm applying anyway.</p>
+<div class="cards">
+<div class="card"><h3>Troubleshooting in a Linux-based environment</h3><p>I run on-device speech-to-speech (ASR, LLM, TTS on MLX) with 24 kHz PCM streamed over WebSockets, and local vision models behind FastAPI services for US clients at Taiuo Tech. Most of that work is chasing failures on real machines.</p></div>
+<div class="card"><h3>System image creation tooling</h3><p>This page: I read debos's docs, code and CI side by side, found where they disagree, and wrote the fix with a check. The preflight above reads 25 of 26 real debos recipes without an error.</p></div>
+<div class="card"><h3>Modern CI tooling</h3><p>The check script is built to run in CI on every recipe, the same way my exam-timetable generator checks every OR-Tools CP-SAT result with an independent validator before anyone sees it.</p></div>
+<div class="card"><h3>Analyse client problems and design solutions</h3><p>At Taiuo Tech I took US clients' skin-analysis requirements to working FastAPI + Next.js + Expo workflows with photo-quality gates and validated responses.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US/EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section aria-labelledby="cta-h"><div class="wrap"><div class="cta">
+<h2 id="cta-h">Want the debos doc fix shipped this week?</h2>
+<p>I can open the merge request with the comment change and the check in CI, fix the README's Discussions link, or turn the preflight into a <code>debos --lint</code> idea for the maintainers to judge.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/collabora">code for this page</a></p>
+</div></div></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 11 Dec 2026. Not affiliated with Collabora or the debos project. Collabora did not commission or review it.</div></footer>
+<script>
+(function(){
+// debos recipe preflight: template vars, tiny YAML subset parser, action checks, partition layout.
+const ACTIONS={
+ 'apt':{req:['packages'],opt:['recommends','unauthenticated','update'],needsRoot:true},
+ 'debootstrap':{req:['suite'],opt:['check-gpg','mirror','variant','components','keyring-package','keyring-file','merged-usr','certificate','private-key'],makesRoot:true},
+ 'mmdebstrap':{req:['suite'],opt:['mirrors','variant','components','keyring-packages','keyring-files','merged-usr','include','dpkg-opts','apt-opts'],makesRoot:true},
+ 'pacstrap':{req:['config','mirror'],opt:['packages'],makesRoot:true},
+ 'pacman':{req:['packages'],opt:[],needsRoot:true},
+ 'download':{req:['url','name'],opt:['filename','unpack','compression','sha256sum']},
+ 'filesystem-deploy':{req:[],opt:['setup-fstab','setup-kernel-cmdline','append-kernel-cmdline'],needsImage:true},
+ 'image-partition':{req:['imagename','imagesize','partitiontype'],opt:['diskid','gpt_gap','partitions','mountpoints'],docsReq:['gpt_gap','partitions','mountpoints']},
+ 'install-deb':{req:[],opt:['packages','origin','recommends','unauthenticated','update'],needsRoot:true},
+ 'ostree-commit':{req:['repository','branch'],opt:['subject','collection-id','ref-binding','metadata'],needsRoot:true},
+ 'ostree-deploy':{req:['remote_repository','repository','os','branch'],opt:['setup-fstab','setup-kernel-cmdline','append-kernel-cmdline','tls-client-cert-path','tls-client-key-path','collection-id'],needsImage:true},
+ 'overlay':{req:['source'],opt:['origin','destination']},
+ 'pack':{req:['file'],opt:['compression','subdir'],needsRoot:true},
+ 'raw':{req:['source'],opt:['origin','offset','partition'],needsImage:true},
+ 'recipe':{req:['recipe'],opt:['variables']},
+ 'run':{req:[],opt:['chroot','postprocess','script','command','label']},
+ 'unpack':{req:['file'],opt:['origin','destdir','compression'],makesRoot:true},
+};
+const COMMON=['action','description'];
+const PART_REQ=['name','fs','start','end'];
+const PART_OPT=['partlabel','fslabel','features','extendedoptions','mkfsoptions','flags','fsck','fsuuid','parttype','partuuid','partattrs'];
+const LABELMAX={vfat:11,fat12:11,fat16:11,fat32:11,ext2:16,ext3:16,ext4:16,xfs:12,btrfs:255};
+function applyTemplates(src,over){const vars={};const notes=[];
+ const pf=(expr)=>{const m=expr.match(/^printf\s+"([^"]*)"\s*(.*)$/);if(!m)return null;const args=m[2].trim().split(/\s+/).filter(Boolean).map(a=>a.startsWith('$')?(vars[a.slice(1)]??''):a.replace(/^"|"$/g,''));let k=0;return m[1].replace(/%[sd]/g,()=>args[k++]??'')};
+ src=src.replace(/^---\s*$/m,'');
+ src=src.replace(/\{\{-?\s*\$(\w+)\s*:=\s*(?:or\s+)?\.(\w+)(?:\s+(?:"([^"]*)"|\(([^)]*)\)|([^\s}-]+)))?\s*-?\}\}[ \t]*/g,(m,name,key,q,paren,bare)=>{if(!(name in vars))vars[name]=(key in over)?over[key]:(q!==undefined?q:paren!==undefined?(pf(paren)??''):(bare??''));return ''});
+ src=src.replace(/\{\{-?\s*\$(\w+)\s*-?\}\}/g,(m,n)=>{if(n in vars)return vars[n];notes.push('template variable $'+n+' is never defined');return ''});
+ src=src.replace(/\{\{-?\s*sector\s+(\d+)\s*-?\}\}/g,(m,n)=>n+'s');
+ src=src.replace(/^[ \t]*\{\{[^}]*\}\}[ \t]*$/gm,m=>{notes.push('skipped: '+m.trim());return ''});
+ src=src.replace(/\{\{[^}]*\}\}/g,m=>{notes.push('left as text: '+m);return 'TEMPLATE'});
+ return {src,vars,notes}}
+function scalar(v){v=v.trim();if(/^".*"$|^'.*'$/.test(v))return v.slice(1,-1);if(/^\[.*\]$/.test(v))return v.slice(1,-1).split(',').map(x=>scalar(x)).filter(x=>x!=='');if(v==='true')return true;if(v==='false')return false;if(/^-?\d+$/.test(v))return parseInt(v,10);return v}
+function parseYAML(text){const lines=[];let open=null;text.split('\n').forEach((raw,i)=>{const s=raw.replace(/\s+#.*$/,'').replace(/^\s*#.*$/,'');if(!s.trim())return;if(open){open.t+=' '+s.trim();if(s.includes(']'))open=null;return}const L={ind:s.match(/^ */)[0].length,t:s.trim(),n:i+1};lines.push(L);if(/:\s*\[[^\]]*$/.test(L.t))open=L});
+ let i=0;
+ function block(ind){if(i>=lines.length)return null;if(lines[i].t.startsWith('- '))return list(lines[i].ind);return map(lines[i].ind)}
+ function map(ind,obj){obj=obj||{};obj.__line=obj.__line||(lines[i]?lines[i].n:0);while(i<lines.length&&lines[i].ind===ind&&!lines[i].t.startsWith('- ')){const L=lines[i];const m=L.t.match(/^([^:]+):\s*(.*)$/);if(!m)throw new Error('line '+L.n+': expected "key: value" (this checker reads a YAML subset: no anchors or flow maps)');i++;const k=m[1].trim();
+   if(m[2]===''||m[2]==='|'||m[2]==='>'){if(m[2]==='|'||m[2]==='>'){let buf=[];while(i<lines.length&&lines[i].ind>ind){buf.push(lines[i].t);i++}obj[k]=buf.join('\n')}else if(i<lines.length&&lines[i].ind>ind)obj[k]=block(lines[i].ind);else if(i<lines.length&&lines[i].ind===ind&&lines[i].t.startsWith('- '))obj[k]=list(ind);else obj[k]=null}
+   else obj[k]=scalar(m[2]);obj['__l_'+k]=L.n}
+  return obj}
+ function list(ind){const arr=[];while(i<lines.length&&lines[i].ind===ind&&lines[i].t.startsWith('- ')){const L=lines[i];const rest=L.t.slice(2);
+   if(/^[^:\s][^:]*:(\s|$)/.test(rest)&&!/^".*"$/.test(rest)){const sub=rest.length;lines[i]={ind:ind+2,t:rest,n:L.n};const o=map(ind+2,{__line:L.n});arr.push(o)}
+   else{i++;arr.push(scalar(rest))}}
+  return arr}
+ const root=map(0);if(i<lines.length)throw new Error('line '+lines[i].n+': unexpected indentation (this checker reads a YAML subset: no anchors or flow maps)');return root}
+function size(v,sector,imgBytes){if(v===undefined||v===null)return null;v=String(v).trim();let m;
+ if((m=v.match(/^(\d+(?:\.\d+)?)%$/)))return imgBytes!=null?imgBytes*parseFloat(m[1])/100:null;
+ if((m=v.match(/^(\d+)s$/)))return parseInt(m[1],10)*sector;
+ m=v.match(/^(\d+(?:\.\d+)?)\s*([kmgt]?i?b?)$/i);if(!m)return null;const n=parseFloat(m[1]);const u=m[2].toLowerCase();
+ const dec={'':1,b:1,k:1e3,kb:1e3,m:1e6,mb:1e6,g:1e9,gb:1e9,t:1e12,tb:1e12},bin={kib:1024,mib:1048576,gib:1073741824,tib:1099511627776};
+ if(u in bin)return n*bin[u];if(u in dec)return n*dec[u];return null}
+function human(b){if(b==null)return '?';const u=['B','KB','MB','GB','TB'];let i=0;while(b>=1000&&i<4){b/=1000;i++}return (Math.round(b*10)/10)+' '+u[i]}
+function lint(recipe){const out={err:[],warn:[],ok:[],layouts:[]};let y;
+ try{y=parseYAML(recipe)}catch(e){out.err.push({line:0,msg:'YAML: '+e.message});return out}
+ if(!y.architecture)out.warn.push({line:1,msg:'no top-level architecture: (debos needs one, e.g. arm64)'});
+ const sector=parseInt(y.sectorsize||512,10);
+ const acts=Array.isArray(y.actions)?y.actions:[];if(!acts.length){out.err.push({line:0,msg:'no actions: list'});return out}
+ let haveRoot=false,haveImage=false;
+ acts.forEach((a,idx)=>{const name=a.action;const L=a.__line;const tag=`#${idx+1} ${name||'?'}`;const spec=ACTIONS[name];
+  if(!spec){out.err.push({line:L,msg:`${tag}: unknown action “${name}”`});return}
+  const keys=Object.keys(a).filter(k=>!k.startsWith('__'));
+  for(const r of spec.req)if(!(r in a))out.err.push({line:L,msg:`${tag}: missing required property “${r}”`});
+  for(const k of keys)if(!COMMON.includes(k)&&!spec.req.includes(k)&&!spec.opt.includes(k))out.warn.push({line:a['__l_'+k]||L,msg:`${tag}: unknown property “${k}” (ignored or rejected by debos)`});
+  if(spec.docsReq){const miss=spec.docsReq.filter(k=>!(k in a));if(miss.length)out.ok.push({line:L,msg:`${tag}: no ${miss.join(', ')}. The actions docs list ${miss.length>1?'these':'it'} as mandatory, but debos CI builds images without ${miss.length>1?'them':'it'} (see above), so this is fine.`})}
+  if(name==='run'){if(('command' in a)===('script' in a))out.err.push({line:L,msg:`${tag}: set exactly one of command or script`});if(a.chroot===true&&a.postprocess===true)out.err.push({line:L,msg:`${tag}: chroot and postprocess are mutually exclusive`});if(a.chroot===true&&!haveRoot)out.err.push({line:L,msg:`${tag}: chroot: true before any action has built a root filesystem`})}
+  if(spec.needsRoot&&!haveRoot)out.err.push({line:L,msg:`${tag}: runs before any action has built a root filesystem (debootstrap, mmdebstrap, pacstrap or unpack)`});
+  if(spec.needsImage&&!haveImage)out.err.push({line:L,msg:`${tag}: needs an image, but no image-partition comes before it`});
+  if(spec.makesRoot)haveRoot=true;
+  if(name==='image-partition'){haveImage=true;imageChecks(a,tag,sector,out)}
+ });
+ const last=acts[acts.length-1];if(last&&!['pack','image-partition','filesystem-deploy','raw','run','ostree-commit','ostree-deploy'].includes(last.action))out.warn.push({line:last.__line,msg:'the recipe ends without pack, an image or a run step, so nothing is written out'});
+ if(!out.err.length)out.ok.unshift({line:0,msg:`${acts.length} actions checked, no blocking problems`});
+ return out}
+function imageChecks(a,tag,sector,out){const L=a.__line;const pt=String(a.partitiontype||'');
+ if(pt&&!['gpt','msdos'].includes(pt))out.err.push({line:L,msg:`${tag}: partitiontype must be gpt or msdos, not “${pt}”`});
+ if(a.gpt_gap!==undefined){if(pt!=='gpt')out.err.push({line:L,msg:`${tag}: gpt_gap only works with partitiontype: gpt`});else out.warn.push({line:a.__l_gpt_gap||L,msg:`${tag}: gpt_gap needs a parted build that accepts a GPT offset in mklabel; stock parted fails`})}
+ if(a.diskid!==undefined){const d=String(a.diskid);if(pt==='gpt'&&!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(d))out.err.push({line:L,msg:`${tag}: diskid must be a GUID for gpt`});if(pt==='msdos'&&!/^[0-9a-f]{8}$/i.test(d))out.err.push({line:L,msg:`${tag}: diskid must be 8 hex digits for msdos`})}
+ const img=size(a.imagesize,sector,null);if(a.imagesize!==undefined&&img==null)out.err.push({line:L,msg:`${tag}: cannot read imagesize “${a.imagesize}”`});
+ const parts=Array.isArray(a.partitions)?a.partitions:[];const names=new Set();const lay=[];
+ parts.forEach((p,k)=>{const pl=`${tag} partition “${p.name||k+1}”`;
+  for(const r of PART_REQ)if(!(r in p))out.err.push({line:p.__line,msg:`${pl}: missing ${r}`});
+  for(const key of Object.keys(p).filter(x=>!x.startsWith('__')))if(!PART_REQ.includes(key)&&!PART_OPT.includes(key))out.warn.push({line:p['__l_'+key]||p.__line,msg:`${pl}: unknown property “${key}”`});
+  if(p.name){if(names.has(p.name))out.err.push({line:p.__line,msg:`${pl}: duplicate name`});names.add(p.name)}
+  const lab=String(p.fslabel||p.name||'');const max=LABELMAX[p.fs];if(max&&lab.length>max)out.err.push({line:p.__line,msg:`${pl}: filesystem label “${lab}” is ${lab.length} characters; ${p.fs} allows ${max}`});
+  if(p.partlabel&&pt==='msdos')out.err.push({line:p.__line,msg:`${pl}: partlabel only works on gpt`});
+  const s=size(p.start,sector,img),e=size(p.end,sector,img);
+  if(p.start!==undefined&&s==null)out.err.push({line:p.__line,msg:`${pl}: cannot read start “${p.start}”`});
+  if(p.end!==undefined&&e==null)out.err.push({line:p.__line,msg:`${pl}: cannot read end “${p.end}”`});
+  if(s!=null&&e!=null){if(e<=s)out.err.push({line:p.__line,msg:`${pl}: end is not after start`});if(img!=null&&e>img)out.err.push({line:p.__line,msg:`${pl}: ends at ${human(e)}, past the ${human(img)} image`});lay.push({name:p.name,fs:p.fs,s,e,label:lab})}});
+ lay.sort((x,y)=>x.s-y.s);for(let k=1;k<lay.length;k++)if(lay[k].s<lay[k-1].e)out.err.push({line:L,msg:`${tag}: partitions “${lay[k-1].name}” and “${lay[k].name}” overlap`});
+ if(pt==='msdos'&&parts.length>4)out.warn.push({line:L,msg:`${tag}: ${parts.length} partitions on msdos: debos makes #4 an extended partition and shifts the numbers after it`});
+ (Array.isArray(a.mountpoints)?a.mountpoints:[]).forEach(m=>{if(!m.partition||!names.has(m.partition))out.err.push({line:m.__line,msg:`${tag} mountpoint ${m.mountpoint||'?'}: partition “${m.partition}” is not defined`})});
+ // A/B check
+ const ab={};lay.forEach(p=>{const m=String(p.name).match(/^(.*?)[_-]?(a|b)$/i);if(m&&m[1])(ab[m[1].toLowerCase()]=ab[m[1].toLowerCase()]||{})[m[2].toLowerCase()]=p});
+ const pairs=Object.entries(ab).filter(([k,v])=>v.a&&v.b);
+ for(const [k,v] of pairs){const da=v.a.e-v.a.s,db=v.b.e-v.b.s;if(Math.abs(da-db)>sector)out.err.push({line:L,msg:`${tag}: A/B pair “${v.a.name}”/“${v.b.name}” differ in size (${human(da)} vs ${human(db)}), so an update written for A will not fit B`});else if(v.a.fs!==v.b.fs)out.warn.push({line:L,msg:`${tag}: A/B pair “${v.a.name}”/“${v.b.name}” use different filesystems`});else out.ok.push({line:L,msg:`${tag}: A/B pair “${v.a.name}”/“${v.b.name}” match (${human(da)} each, ${v.a.fs})`})}
+ out.layouts.push({tag,img,parts:lay,ab:pairs.map(([k])=>k)})}
+
+
+const EX=["{{- $image := or .image \"debian.tgz\" -}}\n\narchitecture: arm64\n\nactions:\n  - action: debootstrap\n    suite: trixie\n    components:\n      - main\n      - non-free-firmware\n    mirror: https://deb.debian.org/debian\n    variant: minbase\n\n  - action: apt\n    packages:\n      - sudo\n      - openssh-server\n      - adduser\n      - systemd-sysv\n      - firmware-linux\n\n  - action: run\n    chroot: true\n    command: echo debian > /etc/hostname\n\n  - action: pack\n    file: {{ $image }}\n    compression: gz", "{{- $suite := or .suite \"trixie\" -}}\n{{- $image := or .image \"board-ab.img\" -}}\narchitecture: arm64\n\nactions:\n  - action: debootstrap\n    suite: {{ $suite }}\n    components: [ main ]\n    mirror: https://deb.debian.org/debian\n    variant: minbase\n\n  - action: apt\n    packages: [ systemd-sysv, u-boot-menu, linux-image-arm64 ]\n\n  - action: image-partition\n    imagename: {{ $image }}\n    imagesize: 6GB\n    partitiontype: gpt\n    partitions:\n      - name: boot\n        fs: vfat\n        start: 4MB\n        end: 260MB\n      - name: rootfs_a\n        fs: ext4\n        start: 260MB\n        end: 2500MB\n      - name: rootfs_b\n        fs: ext4\n        start: 2500MB\n        end: 4740MB\n      - name: data\n        fs: ext4\n        start: 4740MB\n        end: 100%\n    mountpoints:\n      - mountpoint: /\n        partition: rootfs_a\n      - mountpoint: /boot/firmware\n        partition: boot\n      - mountpoint: /var\n        partition: data\n\n  - action: filesystem-deploy\n    description: Deploy the rootfs into slot A", "architecture: arm64\n\nactions:\n  - action: apt\n    packages: [ openssh-server ]\n\n  - action: debootstrap\n    suite: trixie\n    mirror: https://deb.debian.org/debian\n\n  - action: run\n    chroot: true\n    command: echo board > /etc/hostname\n    script: scripts/setup.sh\n\n  - action: image-partition\n    imagename: board.img\n    imagesize: 4GB\n    partitiontype: msdos\n    gpt_gap: 32KB\n    partitions:\n      - name: firmware-boot\n        fs: vfat\n        start: 1MB\n        end: 128MB\n      - name: rootfs_a\n        fs: ext4\n        start: 128MB\n        end: 2000MB\n      - name: rootfs_b\n        fs: ext4\n        start: 2000MB\n        end: 3500MB\n      - name: data\n        fs: ext4\n        start: 3500MB\n        end: 4500MB\n    mountpoints:\n      - mountpoint: /\n        partition: rootfs\n"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const COLORS=['#5c2983','#40ba2f','#2e8f20','#7d4aa3','#3c3c3e','#8a5fb0','#6aa84f','#555'];
+function run(){const over={};$('#tv').value.trim().split(/\s+/).filter(Boolean).forEach(p=>{const i=p.indexOf(':');if(i>0)over[p.slice(0,i)]=p.slice(i+1)});
+ const t=applyTemplates($('#rec').value,over);const r=lint(t.src);const out=$('#out');out.innerHTML='';
+ const add=(cls,m)=>{out.innerHTML+=`<div class="msg ${cls}">${m.line?'<span class="ln">line '+m.line+'</span>':''}${esc(m.msg)}</div>`};
+ r.err.forEach(m=>add('e',m));r.warn.forEach(m=>add('w',m));r.ok.forEach(m=>add('g',m));
+ if(Object.keys(t.vars).length)out.innerHTML+='<div class="msg g">template: '+esc(Object.entries(t.vars).map(([k,v])=>k+'='+v).join(', '))+'</div>';
+ $('#sum').textContent=`${r.err.length} error(s), ${r.warn.length} warning(s)`;
+ const lay=$('#lay');lay.innerHTML='';
+ for(const L of r.layouts){if(!L.img||!L.parts.length)continue;let html='<h3 style="margin-top:1rem">'+esc(L.tag)+' · '+esc(human(L.img))+' image</h3><div class="disk" role="img" aria-label="partition layout">';let pos=0;
+  L.parts.forEach((p,k)=>{const s=Math.max(p.s,pos),e=Math.min(p.e,L.img);if(s>pos)html+=`<span style="width:${(s-pos)/L.img*100}%;background:transparent"></span>`;if(e>s){html+=`<span title="${esc(p.name)}" style="width:${(e-s)/L.img*100}%;background:${COLORS[k%COLORS.length]}">${esc(p.name)}</span>`;pos=e}});
+  html+='</div><div class="legend">'+L.parts.map(p=>esc(p.name)+' '+esc(p.fs)+' '+esc(human(p.s))+'–'+esc(human(p.e))+' ('+esc(human(p.e-p.s))+')').join(' · ')+'</div>';lay.innerHTML+=html}}
+$('#ex').addEventListener('change',()=>{$('#rec').value=EX[+$('#ex').value];run()});
+$('#go').addEventListener('click',run);
+$('#rec').value=EX[0];run();
+})();
+</script>
+</body>
+</html>
