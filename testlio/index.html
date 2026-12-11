@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Testlio freelance pay documentation QA | Kanishk Thakar</title>
+<style>
+:root { color: #173846; background: #eff9f9; font: 17px/1.6 system-ui,sans-serif }
+main { max-width: 48rem; margin: auto; padding: 3rem 1.2rem }
+h1 { font-size: clamp(2.3rem, 7vw, 4rem); line-height: 1.07; margin: .3em 0 }
+section { background: white; padding: .5rem 1.3rem 1.15rem; border-left: .25rem solid #087e80; margin-block: 1.5rem }
+a { color: #006569; text-underline-offset: .16em }
+a:focus-visible { outline: .18rem solid #173846; outline-offset: .2rem }
+</style>
+</head>
+<body>
+<main>
+<header>
+<p>Independent QA work sample · Kanishk Thakar</p>
+<h1>Which date applies to the tester rate?</h1>
+<p>A public documentation review of the pay lookup a Mumbai-based manual tester would make before registering.</p>
+</header>
+<section>
+<h2>Observed on December 11, 2026</h2>
+<ol>
+<li>Open the <a href="https://support.testlio.com/support/solutions/articles/39000006820">freelancer pay article</a> and read the August 24, 2026 update under the title.</li>
+<li>Follow the table of contents to the hourly rates. The table itself carries a November 7, 2024 update, and India appears under Tier 4 at $10 per hour for manual testing.</li>
+<li>Try to determine from those labels whether the 2026 edit reviewed the applicable rates. The page leaves that relationship unclear.</li>
+</ol>
+<p><strong>Impact:</strong> A candidate can find the published figure but cannot tell which date describes its effective period. The two labels alone do not establish that the listed rate is wrong.</p>
+</section>
+<section>
+<h2>Proposed fix and acceptance checks</h2>
+<ul>
+<li>Label the article revision and the effective date of the rate table separately. Keep the effective date next to the amount.</li>
+<li>Put the country, role, currency and hourly unit together in the reading order. At 320 CSS pixels, verify all four remain readable without horizontal scrolling.</li>
+<li>Activate the table-of-contents link from the keyboard and a fresh page load. Confirm both reach the same heading and that a screen reader announces the rate with its country or tier context.</li>
+<li>Retest after changing article copy alone and after changing a rate. Only the latter should change the effective date.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>
