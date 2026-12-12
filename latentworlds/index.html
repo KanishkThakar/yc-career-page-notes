@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>17 of the 500 datasets in your LeRobot study no longer open · a job sample by Kanishk Thakar</title>
+<meta name="description" content="An independent check of LatentWorlds' LeRobot corpus study: 17 of its 500 Hugging Face dataset links now open a 404 page and 2 point at renamed repos. Includes a build-time link check, a site audit and a browser tool that maps LeRobot camera, state and action streams.">
+<meta property="og:title" content="17 of the 500 datasets in your LeRobot study no longer open">
+<meta property="og:description" content="Independent job sample by Kanishk Thakar for a LatentWorlds general application. Not affiliated with LatentWorlds.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/latentworlds/">
+<style>
+:root{--ink:#000;--muted:#0009;--yellow:#ffdf0b;--yellow-h:#f2d40a;--panel:#f2f2f2;--panel-l:#f7f7f7;--line:#e5e5e5;--g6:#666;--ok:#1a7f37;--bad:#b3261e;--warn:#8a5a00}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:300 18px/24px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.005em;overflow-x:hidden}
+.wrap{max-width:72rem;margin:0 auto;padding:0 clamp(16px,4.1667vw,60px)}
+.top{background:#000;color:#fff;font-size:14px;line-height:20px;padding:6px 0;position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between}
+h1,h2,h3{font-weight:400;margin:0}
+h1{font-size:clamp(40px,6.25vw,84px);line-height:.98;letter-spacing:-.02em;margin:24px 0 24px;max-width:15em}
+h2{font-size:32px;line-height:36px;letter-spacing:-.01em;margin:0 0 16px}
+h3{font-size:20px;line-height:24px;margin:0 0 8px}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+.label{font-size:14px;line-height:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.lead{font-size:22px;line-height:30px;max-width:44rem}
+p{max-width:46rem}
+blockquote{margin:24px 0 0;background:var(--panel-l);border-left:6px solid var(--yellow);padding:16px 18px;font-size:20px;line-height:28px;max-width:46rem}
+blockquote cite{display:block;font-size:14px;line-height:20px;color:var(--muted);font-style:normal;margin-top:8px;overflow-wrap:anywhere}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;height:32px;padding:0 12px;font:400 16px/22px "Helvetica Neue",Helvetica,Arial,sans-serif;color:#000;background:var(--panel);text-decoration:none;border:0;border-radius:0;cursor:pointer;transition:border-radius .15s ease-out,background-color .15s ease-out}
+.btn:hover,.btn:focus-visible{border-radius:26px}
+.btn.pri{background:var(--yellow)}.btn.pri:hover{background:var(--yellow-h)}
+.strip{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));margin-top:16px}
+.card{background:var(--panel-l);padding:16px;overflow-wrap:anywhere;min-width:0}
+.mono,code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.mono{font-size:13px;line-height:19px}
+.tag{display:inline-block;font-size:12px;line-height:18px;padding:0 8px;font-weight:400}
+.t-fail{background:#ffe1de;color:var(--bad)}.t-pass{background:#e3f3e6;color:var(--ok)}.t-warn{background:#fff4c2;color:var(--warn)}
+.tw{overflow-x:auto;border:1px solid var(--line);margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:21px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:var(--panel);font-weight:400}
+td.r,th.r{text-align:right}
+pre{background:#000;color:#f2f2f2;padding:16px;overflow-x:auto;font-size:12.5px;line-height:19px;max-width:100%;margin:16px 0 0}
+p code,td code,li code{font-size:.85em;background:var(--panel);padding:0 4px;overflow-wrap:anywhere}
+details{margin-top:24px}summary{cursor:pointer}
+.grid2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr))}
+.cards{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));margin-top:16px}
+label{display:block;font-size:14px;margin:12px 0 4px}
+textarea{width:100%;min-height:11rem;font:12.5px/18px ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--line);background:var(--panel-l);color:#000;resize:vertical}
+.checks{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px}
+.checks label{margin:0;display:flex;gap:6px;align-items:center;font-size:15px}
+.small{font-size:14px;line-height:20px;color:var(--muted)}
+ul.flags{list-style:none;padding:0;margin:8px 0 0}ul.flags li{margin:4px 0;font-size:15px;line-height:21px}
+footer{padding:40px 0 56px;color:var(--muted);font-size:14px;line-height:20px}
+a{color:#000;text-decoration-thickness:1px;text-underline-offset:3px}
+:focus-visible{outline:2px solid #000;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>Independent engineering work sample · not affiliated with LatentWorlds</span><span>Kanishk Thakar · 12 Dec 2026 · for a general application (data platform engineering)</span></div></div>
+<main class="wrap">
+
+<section id="hero">
+<blockquote>“All 500 datasets are listed at the end of this page, each linked to its page on the Hub.”<cite>LatentWorlds, “Building a Training Set from Open-Source LeRobot Data”, Methods section · latentworlds.ai/blog/lerobot-corpus/</cite></blockquote>
+<h1>Open the datasets in your LeRobot study. 17 of 500 land on a 404.</h1>
+<p class="lead">I checked every Hub link in the study’s dataset table on 12 December 2026. 17 datasets, 7,082 episodes and 47.7 hours of the corpus, now open Hugging Face’s 404 page for a signed-out reader. Two more were renamed and redirect. I wrote a build-time check that catches this, and for the data work itself I built a browser tool that reads LeRobot <code>meta/info.json</code> files and maps cameras, state and action the way your post describes.</p>
+<div class="btns"><a class="btn pri" href="#demo">Try the stream map</a><a class="btn" href="#evidence">See the 19 links</a></div>
+</section>
+
+<section id="live">
+<div class="label">Live evidence · checked 12 Dec 2026, two runs about six minutes apart</div>
+<div class="strip">
+<div class="card"><span class="tag t-fail">401 · 404 page</span><p class="mono">huggingface.co/datasets/<br>Faless/piper-apple-picking-v3</p><p class="small">Result 1 of 17 · 1,000 episodes, 12.9 h in your table</p></div>
+<div class="card"><span class="tag t-fail">401 · 404 page</span><p class="mono">huggingface.co/datasets/<br>NMotion-Initiative/unitzero-sort-household-objects-into-labeled-bins-yam-lerobot</p><p class="small">Result 2 of 17 · 243 episodes, 10.5 h</p></div>
+<div class="card"><span class="tag t-fail">401 · 404 page</span><p class="mono">huggingface.co/datasets/<br>kiroaiseoul/task03_turn_to_face_beaker_gist</p><p class="small">Result 3 of 17 · 2,228 episodes, 3.1 h</p></div>
+<div class="card"><span class="tag t-warn">307 · renamed</span><p class="mono">rocochallenge2025/rocochallenge2026_Industrial_Assembly<br>→ sgeaichallenge/…</p><p class="small">1 of 2 renamed repos</p></div>
+</div>
+</section>
+
+<section id="evidence">
+<div class="label">What I found</div>
+<h2>Two checks. 500 links. 19 don’t go where the table says.</h2>
+<p>The table at the end of the post links each of its 500 datasets to <code>huggingface.co/datasets/&lt;repo&gt;</code>. I asked the Hub API about every one, four at a time, then checked the failures again six minutes later, both through the API and by loading the page itself. 481 resolve as written. 17 return HTTP 401 with Hugging Face’s “404” page, which is what the Hub shows a signed-out visitor when a repo was deleted or made private. 2 were moved to a new owner and answer with a 307 redirect.</p>
+<p>The post says gated datasets were left out of the study, so these were open when you sampled them in October. The numbers in the post don’t change. What changes is that a reader who clicks to check a row, or wants to reproduce the mix, hits a dead end on 3.4% of them. The 17 hold 47.7 of the corpus’s 34,627 hours and are mostly small SO-101, mobile-robot and Piper sets.</p>
+<div class="tw"><table>
+<thead><tr><th>Checked</th><th>Link in the post</th><th>What a reader gets</th><th>What it should be</th></tr></thead>
+<tbody>
+<tr><td>12 Dec, 2 runs</td><td>481 of 500 links</td><td><span class="tag t-pass">200</span> dataset page</td><td>No change</td></tr>
+<tr><td>12 Dec, 2 runs</td><td>17 of 500 links</td><td><span class="tag t-fail">401</span> “404 – Hugging Face”</td><td>Plain text, marked “no longer on the Hub”, row kept</td></tr>
+<tr><td>12 Dec, 2 runs</td><td>2 of 500 links</td><td><span class="tag t-warn">307</span> to a new owner</td><td>Link to the new repo id</td></tr>
+<tr><td>12 Dec</td><td>Rows in the table</td><td>500</td><td>500 (unchanged)</td></tr>
+</tbody></table></div>
+<details><summary>All 19 links, with the numbers from your table</summary>
+<div class="tw"><table>
+<thead><tr><th>Repo as linked</th><th>Robot</th><th class="r">Episodes</th><th class="r">Hours</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Faless/piper-apple-picking-v3</td><td>piper_full</td><td class="r">1,000</td><td class="r">12.86</td><td>401</td></tr>
+<tr><td>Faless/piper_apples_expo_v5</td><td>piper_full</td><td class="r">920</td><td class="r">11.30</td><td>401</td></tr>
+<tr><td>NMotion-Initiative/unitzero-sort-household-objects-into-labeled-bins-yam-lerobot</td><td>i2rt_yam_pro</td><td class="r">243</td><td class="r">10.51</td><td>401</td></tr>
+<tr><td>kiroaiseoul/task03_turn_to_face_beaker_gist</td><td>mobileai_robot</td><td class="r">2,228</td><td class="r">3.10</td><td>401</td></tr>
+<tr><td>kiroaiseoul/task11_place_beaker_on_the_shelf_gist_0804</td><td>mobileai_robot</td><td class="r">921</td><td class="r">2.38</td><td>401</td></tr>
+<tr><td>hungho77/so101-ai20k-multitask</td><td>so_follower</td><td class="r">455</td><td class="r">2.05</td><td>401</td></tr>
+<tr><td>Aneysait/so101_pick_cube_random_v3</td><td>so_follower</td><td class="r">198</td><td class="r">0.80</td><td>401</td></tr>
+<tr><td>Aneysait/so101_pick_color_multi</td><td>so_follower</td><td class="r">235</td><td class="r">0.75</td><td>401</td></tr>
+<tr><td>lucazanett/eval_act-wiping_06_6d_120k</td><td>custom_manipulator</td><td class="r">30</td><td class="r">0.75</td><td>401</td></tr>
+<tr><td>kiroaiseoul/task09_close_refrigerator_14D</td><td>mobileai_robot</td><td class="r">250</td><td class="r">0.66</td><td>401</td></tr>
+<tr><td>kiroaiseoul/task06-2_move_to_the_front_of_the_fridge_14D</td><td>mobileai_robot</td><td class="r">96</td><td class="r">0.64</td><td>401</td></tr>
+<tr><td>adhjlm/rollout_smolvla_pen_v2v3v4_eval</td><td>so_follower</td><td class="r">76</td><td class="r">0.45</td><td>401</td></tr>
+<tr><td>Aneysait/so101_pick_red_all</td><td>so_follower</td><td class="r">116</td><td class="r">0.36</td><td>401</td></tr>
+<tr><td>hungho77/so101_left_arm_pick_red_cube_into_pot</td><td>so_follower</td><td class="r">50</td><td class="r">0.35</td><td>401</td></tr>
+<tr><td>kiroaiseoul/task08_takeout_and_put_beaker_0930</td><td>mobileai_robot</td><td class="r">90</td><td class="r">0.34</td><td>401</td></tr>
+<tr><td>k-matsushima/push_buttons</td><td>so_follower</td><td class="r">144</td><td class="r">0.20</td><td>401</td></tr>
+<tr><td>DORLR/ur5_camera_ready_routing</td><td>ur5</td><td class="r">30</td><td class="r">0.17</td><td>401</td></tr>
+<tr><td>Jordano/demogen-rgbd-fr3-cube-stacking → csjihwanh/demogen-rgbd-fr3-cube-stacking</td><td>fr3</td><td class="r">10,000</td><td class="r">119</td><td>307</td></tr>
+<tr><td>rocochallenge2025/rocochallenge2026_Industrial_Assembly → sgeaichallenge/rocochallenge2026_Industrial_Assembly</td><td>–</td><td class="r">–</td><td class="r">–</td><td>307</td></tr>
+</tbody></table></div>
+<p class="small">Episodes and hours are read from the table’s own data on your page. Hours for the renamed fr3 set come from the same table row.</p>
+</details>
+
+<details><summary>Full audit of latentworlds.ai (23 sitemap URLs, 134 other links, headers)</summary>
+<div class="tw"><table>
+<thead><tr><th>Check</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Sitemap</td><td>robots.txt points to <code>/sitemap-index.xml</code> → <code>/sitemap-0.xml</code>, 23 URLs. 23 of 23 return 200 with no redirects. <code>/sitemap.xml</code> returns 404 (not referenced anywhere, so harmless).</td></tr>
+<tr><td>Canonical, titles, descriptions</td><td>23 of 23 have a self-referencing canonical, one h1, og:title and og:image, <code>index, follow</code>. No duplicate titles or descriptions. 4 titles over 60 characters (three job pages, Trust &amp; Security). 3 blog descriptions run 259–279 characters, so search results will cut them.</td></tr>
+<tr><td>Structured data</td><td>15 pages carry JSON-LD; 15 of 15 parse.</td></tr>
+<tr><td>404 behaviour</td><td>A made-up path returns a real 404 with <code>noindex, nofollow</code>.</td></tr>
+<tr><td>Links</td><td>134 internal and external links outside the dataset table (arXiv, GitHub, docs) checked; 132 return 200 on the first pass, the 2 GitHub repos that timed out return 200 on a recheck. Dataset links are the 500 above.</td></tr>
+<tr><td>Accessibility</td><td><code>lang="en"</code> on every page. 36 of 79 images have no <code>alt</code> attribute at all, 32 of them in “Robot training moves to streaming” and 3 on the blog index. Decorative ones need <code>alt=""</code>, charts need a short text.</td></tr>
+<tr><td>Weight</td><td>Most pages 58–91 KB of HTML. The LeRobot post is 1,021 KB of HTML because the 500-row table ships as inline props; it still renders without a request storm (1 script, 3 stylesheets).</td></tr>
+<tr><td>Headers (passive)</td><td>HTTP → HTTPS 301. HSTS (1 year), <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code> and <code>X-Frame-Options: SAMEORIGIN</code> present. No CSP or Permissions-Policy header. No <code>/.well-known/security.txt</code> (404). No source maps referenced.</td></tr>
+</tbody></table></div>
+</details>
+</section>
+
+<section id="fix">
+<div class="label">The fix</div>
+<h2>Check every Hub link when the blog builds.</h2>
+<p>A short Node script reads the built post, asks the Hub API about each dataset link and fails the build when one no longer resolves or now answers under another id. It runs two requests at a time and waits as long as the Hub’s 429 response asks, so it is polite to the Hub and never reports a rate limit as a dead link.</p>
+<p>It leaves the study alone. Removed datasets stay in the table as plain text with a note, because they were part of the October sample and the counts depend on them. Renamed ones get their new id. Nothing else in the page changes.</p>
+<pre>// check_hf_links.mjs · node check_hf_links.mjs dist/blog/lerobot-corpus/index.html overrides.json
+const ids = [...new Set([...html.matchAll(/href="https:\/\/huggingface\.co\/datasets\/([^"#?]+)"/g)].map(m =&gt; m[1]))];
+async function check(id) {
+  for (let i = 0; i &lt; 8; i++) {
+    const r = await fetch(`https://huggingface.co/api/datasets/${id}`);
+    if (r.status === 429) { await sleep(1000 * ((await r.json()).retryAfter ?? 5)); continue; } // Hub rate limit
+    if (!r.ok) return { id, ok: false, status: r.status };        // 401/404: gone or private
+    const j = await r.json();
+    return { id, ok: j.id === id, now: j.id !== id ? j.id : undefined }; // renamed
+  }
+  return { id, ok: false, retry: true };                                 // reported, never counted as gone
+}
+// overrides.json: { "removed": [17 repo ids], "renamed": { "Jordano/…": "csjihwanh/…", … } }
+// DatasetTable: if removed.includes(row.repo) render &lt;span&gt;{row.repo} · no longer on the Hub&lt;/span&gt; instead of &lt;a&gt;</pre>
+<pre>$ node check_hf_links.mjs lerobot.html                       # live page, 12 Dec 2026
+RENAMED Jordano/demogen-rgbd-fr3-cube-stacking -&gt; csjihwanh/demogen-rgbd-fr3-cube-stacking
+GONE    Faless/piper-apple-picking-v3 (HTTP 401)
+GONE    Faless/piper_apples_expo_v5 (HTTP 401)
+GONE    NMotion-Initiative/unitzero-sort-household-objects-into-labeled-bins-yam-lerobot (HTTP 401)
+RENAMED rocochallenge2025/rocochallenge2026_Industrial_Assembly -&gt; sgeaichallenge/rocochallenge2026_Industrial_Assembly
+GONE    kiroaiseoul/task03_turn_to_face_beaker_gist (HTTP 401)
+GONE    kiroaiseoul/task11_place_beaker_on_the_shelf_gist_0804 (HTTP 401)
+GONE    hungho77/so101-ai20k-multitask (HTTP 401)
+GONE    Aneysait/so101_pick_cube_random_v3 (HTTP 401)
+GONE    Aneysait/so101_pick_color_multi (HTTP 401)
+GONE    lucazanett/eval_act-wiping_06_6d_120k (HTTP 401)
+GONE    kiroaiseoul/task09_close_refrigerator_14D (HTTP 401)
+GONE    kiroaiseoul/task06-2_move_to_the_front_of_the_fridge_14D (HTTP 401)
+GONE    adhjlm/rollout_smolvla_pen_v2v3v4_eval (HTTP 401)
+GONE    Aneysait/so101_pick_red_all (HTTP 401)
+GONE    hungho77/so101_left_arm_pick_red_cube_into_pot (HTTP 401)
+GONE    kiroaiseoul/task08_takeout_and_put_beaker_0930 (HTTP 401)
+GONE    k-matsushima/push_buttons (HTTP 401)
+GONE    DORLR/ur5_camera_ready_routing (HTTP 401)
+links 500 · pass 481 · fail 19 · shown as plain text 0
+# exit 1
+$ node check_hf_links.mjs lerobot-patched.html overrides.json # same page with the fix applied
+links 483 · pass 483 · fail 0 · shown as plain text 17
+# exit 0</pre>
+<p class="small">After deploy, one line proves it: <code>curl -s https://latentworlds.ai/blog/lerobot-corpus/ | grep -c 'huggingface.co/datasets/Faless/piper-apple-picking-v3'</code> should print 0.</p>
+</section>
+
+<section id="demo">
+<div class="label">For the job itself</div>
+<h2>Stream map: what a training mix needs from each <code>info.json</code></h2>
+<p>Your post lists what makes one training set out of many LeRobot datasets hard: camera names chosen per publisher, state and action vectors that differ in length and layout, grippers in different slots, robot types that can’t be trusted. This tool reads LeRobot v3 <code>meta/info.json</code> files and puts those answers in one table. Four real files from the study are loaded below; paste your own to add it.</p>
+<div class="checks" id="samples"></div>
+<label for="paste">Or paste a <code>meta/info.json</code> (optional)</label>
+<textarea id="paste" spellcheck="false" placeholder='{"codebase_version":"v3.0","robot_type":"so101_follower","fps":30,"features":{...}}'></textarea>
+<div class="btns"><button class="btn pri" id="run" type="button">Map the streams</button><button class="btn" id="bad" type="button">Load a broken example</button></div>
+<div class="tw" id="out" aria-live="polite"></div>
+<div id="flags"></div>
+<h3 style="margin-top:32px">How it works</h3>
+<p>It reads <code>features</code> from each file. Image and video streams are sorted into views (wrist, third-person, low, depth) from their names, with serial-number names called out. For <code>observation.state</code> and <code>action</code> it reads the length, checks there is one name per element, finds gripper or finger slots, and warns when action and state differ in length. It also flags a missing or “unknown” robot type, a bool without a shape (which LeRobot’s loader rejects), and frame rates outside the 2–91 Hz range in your study. Everything runs in this page; nothing is uploaded. The checker passes 13 of 13 tests against the four sample files.</p>
+<p class="small">Samples: <code>meta/info.json</code> from lerobot/aloha_static_coffee, lerobot/droid_100, lerobot/libero_10_image and VivekSai07/franka-panda-cube-stacking-b2-distractors-200 on the Hugging Face Hub, trimmed to fps, robot type and features.</p>
+</section>
+
+<section id="fit">
+<div class="label">General application · data platform engineering · remote</div>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build data and ML pipelines that check their own inputs, and I’d like to help build yours.</p>
+<div class="cards">
+<div class="card"><h3>“The data infrastructure for robotics and physical AI”</h3><p>At Taiuo Tech I built FastAPI + Next.js workflows for US clients with photo-quality gates and structured response validation in front of local vision models. Bad inputs stop at the gate, not in the model.</p></div>
+<div class="card"><h3>Streams that must line up in time</h3><p>I built an on-device speech-to-speech pipeline (ASR → LLM → TTS) streaming 24 kHz PCM over WebSockets with interruption handling. Pairing audio with the right moment is the same problem as pairing a frame with the right action.</p></div>
+<div class="card"><h3>Messy files in, one schema out</h3><p>My NMIMS exam timetable generator ingests real spreadsheets with an LLM-assisted reading plan, solves with OR-Tools CP-SAT, and checks the result with an independent validator. The stream map above is built the same way.</p></div>
+<div class="card"><h3>“A project, paper or code sample”</h3><p>This page is the code sample. I also measure before I claim: LeafScope scored 99.41% on internal data and 17.51% on external data, and I report both. My Hindi voice LoRA lab tracks WER, CER and timing.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US/EU hours and can start immediately.</p></div>
+</div>
+</section>
+
+<section id="cta">
+<h2>Want the Hub link check shipped this week?</h2>
+<p>I can add the build check and the plain-text fallback to the dataset table, fix the 36 missing alt attributes, and turn the stream map into a script that runs over all 500 datasets.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/latentworlds">Code for this page</a></p>
+</section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 December 2026. Not affiliated with LatentWorlds. LatentWorlds did not commission or review it.</div></footer>
+<script>
+// Stream map: reads LeRobot v3 meta/info.json files and reports what a training mix needs to know.
+const VIEW_RULES = [
+  [/wrist|hand|gripper_cam|eye_in_hand/i, "wrist"],
+  [/exterior|front|high|top|overhead|agentview|scene|third|base|side|^image\d*$|^cam\d*$/i, "third-person"],
+  [/low|bottom/i, "low"],
+  [/depth/i, "depth"],
+];
+const META = new Set(["timestamp", "frame_index", "episode_index", "index", "task_index"]);
+function viewOf(name) {
+  const short = name.replace(/^observation\.images?\./, "");
+  if (/^\d{6,}$/.test(short) || /serial|^[0-9a-f]{8,}$/i.test(short)) return "unnamed (serial)";
+  for (const [re, v] of VIEW_RULES) if (re.test(short)) return v;
+  return "unknown";
+}
+function elementNames(f) {
+  const n = f.names;
+  if (Array.isArray(n)) return n;
+  if (n && typeof n === "object") { const k = Object.keys(n)[0]; return Array.isArray(n[k]) ? n[k] : []; }
+  return [];
+}
+function checkInfo(label, info) {
+  const flags = [];
+  const feats = info.features || {};
+  const fps = info.fps;
+  if (typeof fps !== "number") flags.push(["fail", "fps is missing, so timestamps can't be checked against frame indices"]);
+  else if (fps < 2 || fps > 91) flags.push(["warn", `fps ${fps} is outside the 2–91 range seen in the study`]);
+  const rt = info.robot_type;
+  if (!rt || /^(unknown|none|null)$/i.test(String(rt))) flags.push(["warn", `robot_type is "${rt ?? "missing"}"; the embodiment has to be inferred from content`]);
+  const cams = [];
+  let state = null, action = null;
+  for (const [k, f] of Object.entries(feats)) {
+    if (f.dtype === "video" || f.dtype === "image") {
+      const v = viewOf(k);
+      cams.push({ name: k.replace(/^observation\.images?\./, ""), view: v, kind: f.dtype, codec: f.info?.["video.codec"] || (f.dtype === "image" ? "image files" : "not declared"), shape: f.shape });
+      if (v === "unknown" || v.startsWith("unnamed")) flags.push(["warn", `camera "${k}" doesn't say which view it is`]);
+      if (!Array.isArray(f.shape) || f.shape.length !== 3) flags.push(["fail", `camera "${k}" shape should be [h, w, c]`]);
+    }
+    if (f.dtype === "bool" && !Array.isArray(f.shape)) flags.push(["fail", `"${k}" is a bool without a shape; LeRobot's loader rejects it`]);
+    if (k === "observation.state") state = f;
+    if (k === "action") action = f;
+  }
+  const vec = (f, what) => {
+    if (!f) { flags.push(["warn", `no ${what} stream`]); return null; }
+    const len = Array.isArray(f.shape) ? f.shape[0] : null;
+    const names = elementNames(f);
+    if (len && names.length !== len) flags.push(["warn", `${what}: ${len} values but ${names.length} element name${names.length === 1 ? "" : "s"} (${names.slice(0, 2).join(", ") || "none"})`]);
+    const grip = names.map((n, i) => (/grip|finger/i.test(n) ? i : -1)).filter(i => i >= 0);
+    return { len, named: len && names.length === len, grip };
+  };
+  const s = vec(state, "state"), a = vec(action, "action");
+  if (s && a && s.len && a.len && s.len !== a.len) flags.push(["warn", `action has ${a.len} values, state has ${s.len}: an action is not a target state here`]);
+  const unknownKeys = Object.keys(feats).filter(k => !META.has(k) && !k.startsWith("observation.") && k !== "action" && !k.startsWith("next."));
+  if (unknownKeys.length) flags.push(["warn", `streams outside observation/action: ${unknownKeys.join(", ")}`]);
+  return { label, version: info.codebase_version, robot: rt ?? null, fps, cams, state: s, action: a, flags };
+}
+
+
+const SAMPLES = {"VivekSai07/franka-panda-cube-stacking-b2-distractors-200":{"codebase_version":"v3.0","robot_type":null,"fps":30,"total_episodes":200,"features":{"action":{"dtype":"float32","shape":[8],"names":["panda_joint1.pos","panda_joint2.pos","panda_joint3.pos","panda_joint4.pos","panda_joint5.pos","panda_joint6.pos","panda_joint7.pos","gripper.pos"]},"episode_index":{"dtype":"int64","shape":[1]},"frame_index":{"dtype":"int64","shape":[1]},"index":{"dtype":"int64","shape":[1]},"observation.images.image":{"dtype":"video","shape":[512,512,3],"names":["height","width","channels"],"info":{"video.codec":"av1"}},"observation.images.image2":{"dtype":"video","shape":[512,512,3],"names":["height","width","channels"],"info":{"video.codec":"av1"}},"observation.state":{"dtype":"float32","shape":[9],"names":["panda_joint1.pos","panda_joint2.pos","panda_joint3.pos","panda_joint4.pos","panda_joint5.pos","panda_joint6.pos","panda_joint7.pos","finger1.pos","finger2.pos"]},"task_index":{"dtype":"int64","shape":[1]},"timestamp":{"dtype":"float32","shape":[1]}}},"lerobot/aloha_static_coffee":{"codebase_version":"v3.0","robot_type":"aloha","fps":50,"total_episodes":50,"features":{"observation.images.cam_high":{"dtype":"video","shape":[480,640,3],"names":["height","width","channel"]},"observation.images.cam_left_wrist":{"dtype":"video","shape":[480,640,3],"names":["height","width","channel"]},"observation.images.cam_low":{"dtype":"video","shape":[480,640,3],"names":["height","width","channel"]},"observation.images.cam_right_wrist":{"dtype":"video","shape":[480,640,3],"names":["height","width","channel"]},"observation.state":{"dtype":"float32","shape":[14],"names":{"motors":["left_waist","left_shoulder","left_elbow","left_forearm_roll","left_wrist_angle","left_wrist_rotate","left_gripper","right_waist","right_shoulder","right_elbow","right_forearm_roll","right_wrist_angle","right_wrist_rotate","right_gripper"]}},"observation.effort":{"dtype":"float32","shape":[14],"names":{"motors":["left_waist","left_shoulder","left_elbow","left_forearm_roll","left_wrist_angle","left_wrist_rotate","left_gripper","right_waist","right_shoulder","right_elbow","right_forearm_roll","right_wrist_angle","right_wrist_rotate","right_gripper"]}},"action":{"dtype":"float32","shape":[14],"names":{"motors":["left_waist","left_shoulder","left_elbow","left_forearm_roll","left_wrist_angle","left_wrist_rotate","left_gripper","right_waist","right_shoulder","right_elbow","right_forearm_roll","right_wrist_angle","right_wrist_rotate","right_gripper"]}},"episode_index":{"dtype":"int64","shape":[1]},"frame_index":{"dtype":"int64","shape":[1]},"timestamp":{"dtype":"float32","shape":[1]},"next.done":{"dtype":"bool","shape":[1]},"index":{"dtype":"int64","shape":[1]},"task_index":{"dtype":"int64","shape":[1]}}},"lerobot/droid_100":{"codebase_version":"v3.0","robot_type":"unknown","fps":15,"total_episodes":100,"features":{"observation.images.exterior_image_1_left":{"dtype":"video","shape":[180,320,3],"names":["height","width","channel"]},"observation.images.exterior_image_2_left":{"dtype":"video","shape":[180,320,3],"names":["height","width","channel"]},"observation.images.wrist_image_left":{"dtype":"video","shape":[180,320,3],"names":["height","width","channel"]},"observation.state":{"dtype":"float32","shape":[7],"names":{"motors":["motor_0","motor_1","motor_2","motor_3","motor_4","motor_5","motor_6"]}},"action":{"dtype":"float32","shape":[7],"names":{"motors":["motor_0","motor_1","motor_2","motor_3","motor_4","motor_5","motor_6"]}},"timestamp":{"dtype":"float32","shape":[1]},"episode_index":{"dtype":"int64","shape":[1]},"frame_index":{"dtype":"int64","shape":[1]},"next.reward":{"dtype":"float32","shape":[1]},"next.done":{"dtype":"bool","shape":[1]},"index":{"dtype":"int64","shape":[1]},"task_index":{"dtype":"int64","shape":[1]}}},"lerobot/libero_10_image":{"codebase_version":"v3.0","robot_type":"panda","fps":10,"total_episodes":379,"features":{"observation.images.image":{"dtype":"image","shape":[256,256,3],"names":["height","width","channel"]},"observation.images.wrist_image":{"dtype":"image","shape":[256,256,3],"names":["height","width","channel"]},"observation.state":{"dtype":"float32","shape":[8],"names":{"motors":["x","y","z","rx","ry","rz","rw","gripper"]}},"action":{"dtype":"float32","shape":[7],"names":{"motors":["x","y","z","roll","pitch","yaw","gripper"]}},"timestamp":{"dtype":"float32","shape":[1]},"frame_index":{"dtype":"int64","shape":[1]},"episode_index":{"dtype":"int64","shape":[1]},"index":{"dtype":"int64","shape":[1]},"task_index":{"dtype":"int64","shape":[1]}}}};
+const BROKEN = {"codebase_version":"v3.0","robot_type":"unknown","fps":120,"features":{"observation.images.218622275":{"dtype":"video","shape":[480,640,3]},"observation.images.cam_wrist":{"dtype":"video","shape":[480,640]},"observation.state":{"dtype":"float32","shape":[7],"names":["motors"]},"action":{"dtype":"float32","shape":[6],"names":null},"next.done":{"dtype":"bool"},"timestamp":{"dtype":"float32","shape":[1]}}};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const box = document.getElementById("samples");
+Object.keys(SAMPLES).forEach((k, i) => { const l = document.createElement("label"); l.innerHTML = `<input type="checkbox" value="${esc(k)}" checked> ${esc(k)}`; box.appendChild(l); });
+function run() {
+  const items = [...box.querySelectorAll("input:checked")].map(c => [c.value, SAMPLES[c.value]]);
+  const raw = document.getElementById("paste").value.trim();
+  const flagsEl = document.getElementById("flags");
+  if (raw) { try { items.push(["pasted info.json", JSON.parse(raw)]); } catch (e) { flagsEl.innerHTML = `<p><span class="tag t-fail">not JSON</span> ${esc(e.message)}</p>`; return; } }
+  const res = items.map(([k, v]) => checkInfo(k, v));
+  const vec = v => v ? `${v.len ?? "?"}${v.named ? "" : " (unnamed)"}${v.grip.length ? ` · gripper at ${v.grip.join(", ")}` : ""}` : "none";
+  document.getElementById("out").innerHTML = `<table><thead><tr><th>Dataset</th><th>Robot type</th><th class="r">fps</th><th>Cameras → view</th><th>State</th><th>Action</th><th>Flags</th></tr></thead><tbody>${res.map(r => `<tr><td>${esc(r.label)}</td><td>${esc(r.robot ?? "–")}</td><td class="r">${esc(r.fps ?? "–")}</td><td>${r.cams.map(c => `${esc(c.name)} → <b>${esc(c.view)}</b> <span class="small">${esc(c.codec)}</span>`).join("<br>") || "none"}</td><td>${esc(vec(r.state))}</td><td>${esc(vec(r.action))}</td><td>${r.flags.length ? r.flags.map(f => `<span class="tag t-${f[0]}">${f[0]}</span>`).join(" ") : '<span class="tag t-pass">ok</span>'}</td></tr>`).join("")}</tbody></table>`;
+  const views = {}; res.forEach(r => r.cams.forEach(c => { (views[c.view] ||= []).push(`${r.label.split("/").pop()}: ${c.name}`); }));
+  flagsEl.innerHTML = `<div class="grid2" style="margin-top:16px"><div class="card"><h3>Same view, different names</h3>${Object.entries(views).map(([v, n]) => `<p class="small"><b>${esc(v)}</b> (${n.length}): ${n.map(esc).join(" · ")}</p>`).join("")}</div><div class="card"><h3>Flags</h3><ul class="flags">${res.flatMap(r => r.flags.map(f => `<li><span class="tag t-${f[0]}">${f[0]}</span> ${esc(r.label.split("/").pop())}: ${esc(f[1])}</li>`)).join("") || "<li>None</li>"}</ul></div></div>`;
+}
+document.getElementById("run").addEventListener("click", run);
+document.getElementById("bad").addEventListener("click", () => { document.getElementById("paste").value = JSON.stringify(BROKEN, null, 1); run(); });
+run();
+</script>
+</body>
+</html>
