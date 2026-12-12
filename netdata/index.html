@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your careers FAQ tells search engines “We&amp;rsquo;re” · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The FAQPage JSON-LD on netdata.cloud/join-us/ carries HTML entities like &amp;rsquo; inside JSON strings, so crawlers read them literally. A check, a fix, a passive audit, and an in-browser Netdata health alert lab that validates and simulates alert entities.">
+<meta property="og:title" content="Netdata's careers FAQ tells search engines “We&amp;rsquo;re a distributed team”.">
+<meta property="og:description" content="A JSON-LD entity check and fix, plus an in-browser health alert lab built from the Netdata alert configuration reference. Job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/netdata/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#00ab44;--green2:#00d68f;--mint:#96d4a2;--bg:#020503;--s1:#0b110d;--s2:#111a15;--s3:#181f1e;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.2);--txt:#f4f7f5;--body:#b7c2bb;--mute:#86938b;--red:#ff4d5e;--warn:#ffc43d;--r:8px;--sans:"Geist","IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;--mono:"Geist Mono","IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.65 var(--sans)}
+a{color:var(--green2)}a:hover{color:#fff}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{border-bottom:1px solid var(--line);font:500 .78rem/1.5 var(--mono);color:var(--mute);padding:.6rem 0;background:#000}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}.bar b{color:var(--txt)}
+h1,h2,h3{color:var(--txt);line-height:1.12;letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(1.9rem,5.2vw,3.2rem);font-weight:700;margin:.9rem 0 1rem}
+h2{font-size:clamp(1.5rem,3.6vw,2.15rem);font-weight:700;margin:.4rem 0 1rem}
+h3{font-size:1.04rem;font-weight:600;margin:0 0 .4rem}
+.kicker{font:600 .74rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--green)}
+section{padding:3.4rem 0;border-bottom:1px solid var(--line)}
+.hero{background:radial-gradient(ellipse at 80% -20%,rgba(0,171,68,.28),transparent 60%),var(--bg)}
+.quote{font:.86rem/1.6 var(--mono);background:var(--s1);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:var(--r);padding:.9rem 1rem;color:var(--txt);white-space:pre-wrap;word-break:break-word}
+.qsrc{font-size:.82rem;color:var(--mute);margin:.45rem 0 0}
+.lead{font-size:1.08rem;max-width:46rem}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem}
+.btn{display:inline-block;padding:.65rem 1.15rem;border-radius:var(--r);font-weight:600;text-decoration:none;font-size:.95rem;border:1px solid transparent;cursor:pointer;font-family:var(--sans)}
+.btn.p{background:var(--green);color:#fff}.btn.p:hover{background:#00c14d;color:#fff}
+.btn.s{border-color:var(--line2);color:var(--txt);background:transparent}.btn.s:hover{border-color:var(--green)}
+code,.mono{font-family:var(--mono);font-size:.88em}
+code{background:var(--s3);border-radius:4px;padding:.08rem .35rem;color:#e3ebe6;overflow-wrap:anywhere}
+pre{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:1rem;overflow-x:auto;font:.78rem/1.6 var(--mono);color:#e3ebe6;margin:1rem 0}
+pre code{background:none;padding:0;overflow-wrap:normal}
+.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(14.5rem,1fr));gap:.75rem;margin-top:1rem}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:1rem}
+.ev .card{font:.78rem/1.55 var(--mono)}
+.ev .n{color:var(--mute);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em}
+.ev .u{color:var(--txt);word-break:break-word;margin:.25rem 0}
+.bad{color:var(--red);font-weight:600}.ok{color:var(--green2);font-weight:600}.warn{color:var(--warn);font-weight:600}
+.tw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:.9rem}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:.6rem .55rem;text-align:left;vertical-align:top}
+.tbl th{color:var(--txt);font-weight:600;font-size:.76rem;text-transform:uppercase;letter-spacing:.04em}
+details{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:.9rem 1rem;margin-top:1.25rem}
+summary{cursor:pointer;color:var(--txt);font-weight:600}
+details p{font-size:.92rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem;margin-top:1.25rem}
+.fit p{margin:0;font-size:.94rem}
+.lab{background:var(--s1);border:1px solid var(--line2);border-radius:12px;padding:1rem;margin-top:1.25rem}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.9rem}
+label{display:block;font-weight:600;color:var(--txt);font-size:.86rem;margin:.6rem 0 .25rem}
+textarea,input[type=text]{width:100%;font:.8rem/1.5 var(--mono);padding:.6rem .7rem;border:1px solid var(--line2);border-radius:var(--r);color:#e3ebe6;background:#000}
+textarea{min-height:13rem;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--green);outline-offset:1px}
+.hint{font-size:.8rem;color:var(--mute);margin:.25rem 0 0}
+.out{font:.8rem/1.55 var(--mono);background:#000;border:1px solid var(--line);border-radius:var(--r);padding:.75rem;margin-top:.75rem;white-space:pre-wrap;word-break:break-word;color:#e3ebe6}
+.strip{display:flex;gap:3px;flex-wrap:wrap;margin-top:.75rem}
+.strip span{display:inline-block;min-width:2.1rem;padding:.25rem .2rem;border-radius:4px;text-align:center;font:600 .7rem/1.2 var(--mono);color:#000}
+.st1{background:var(--green2)}.st2{background:var(--warn)}.st3{background:var(--red);color:#fff!important}.st0{background:#5b6660;color:#fff!important}
+.cta{background:radial-gradient(ellipse at 10% 120%,rgba(0,171,68,.25),transparent 60%),#000}
+footer{padding:2rem 0;font-size:.85rem;color:var(--mute)}
+@media (max-width:480px){.tbl{font-size:.8rem}.tbl th,.tbl td{padding:.45rem .35rem}pre{font-size:.72rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span><b>Independent engineering work sample</b> · not affiliated with Netdata</span><span>Kanishk Thakar · 12 Dec 2026 · open application, engineering</span></div></div>
+
+<section class="hero"><div class="wrap">
+<div class="kicker">netdata.cloud/join-us/ · FAQPage JSON-LD · checked 12 Dec 2026</div>
+<div class="quote" style="margin-top:1rem">"text":"Yes. We&rsquo;re a distributed team across multiple timezones. Remote isn&rsquo;t a pandemic policy ..."</div>
+<p class="qsrc">The answer to “Is Netdata really remote-first?” as it sits in the page’s JSON-LD, <a href="https://www.netdata.cloud/join-us/">netdata.cloud/join-us/</a></p>
+<h1>Your careers FAQ tells search engines<br>“We&amp;rsquo;re a distributed team.”</h1>
+<p class="lead">The FAQ on the Join Us page is published twice: as HTML for people and as <code>FAQPage</code> JSON-LD for search engines and AI crawlers. In the JSON-LD copy, the apostrophes are HTML entities. JSON doesn’t decode HTML, so anything that reads that data gets the literal text <code>We&amp;rsquo;re</code>: 13 times across 7 of the 11 answers on this page, and <span id="sitewide-hero">the same pattern on 230 of the 3,860 pages in your sitemap (1,131 entities, every one inside an FAQPage block)</span>. I wrote the fix and a check. For the engineering work itself, I built an in-browser lab for Netdata health alerts: paste an <code>alarm</code> or <code>template</code> entity, and it validates it against the alert configuration reference, then replays it over a value series to show every status change.</p>
+<div class="btns"><a class="btn p" href="#demo">Try the alert lab</a><a class="btn s" href="#found">See the evidence</a></div>
+</div></section>
+
+<section id="evidence"><div class="wrap">
+<div class="kicker">Live evidence · 12 Dec 2026, 03:24 and 03:55 UTC · same result both runs</div>
+<h2>What a crawler reads in the careers FAQ</h2>
+<p>Each card is one <code>acceptedAnswer.text</code> after <code>JSON.parse</code>, exactly as a search engine or LLM sees it.</p>
+<div class="ev" id="evgrid"></div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<div class="kicker">What I found</div>
+<h2>Eleven answers. Thirteen stray entities.</h2>
+<p>The HTML FAQ on the page renders fine, because a browser decodes <code>&amp;rsquo;</code> into ’. The JSON-LD block was filled from the same text, already HTML-escaped, then JSON-encoded on top: <code>&amp;</code> became <code>&</code>, and <code>JSON.parse</code> turns that back into a plain <code>&amp;rsquo;</code> string. Schema.org text fields are plain text, so the entity stays in the answer.</p>
+<p>That FAQ is the answer to “Can I work from anywhere?”, “How do I apply?” and “Is Netdata really remote-first?” for anyone who meets it as a rich result or through an AI search tool.</p>
+<div class="tw"><table class="tbl">
+<thead><tr><th>Checked 12 Dec 2026</th><th>Today</th><th>After the fix (patched copy)</th></tr></thead>
+<tbody>
+<tr><td>/join-us/ FAQPage answers</td><td>11</td><td>11</td></tr>
+<tr><td>Answers containing an HTML entity</td><td class="bad">7</td><td class="ok">0</td></tr>
+<tr><td>Entities in /join-us/ JSON-LD strings</td><td class="bad">13 (<code>&amp;rsquo;</code>, <code>&amp;lsquo;</code>)</td><td class="ok">0</td></tr>
+<tr><td>Sitemap pages with entities in JSON-LD</td><td class="bad" id="sw-pages">230 of 3,860 (1,131 entities)</td><td class="ok">0</td></tr>
+<tr><td><code>check_jsonld_entities.py</code> (all sitemap pages)</td><td class="bad" id="sw-check">pass 3,630, fail 230</td><td class="ok" id="sw-fixed">230 of 230 pass</td></tr>
+</tbody></table></div>
+
+<details><summary>Full audit (passive, 12 Dec 2026)</summary>
+<div id="audit"><p><b>Routing / SEO.</b> robots.txt allows everything (and <code>/llms.txt</code> explicitly) and names one sitemap with 3,860 URLs: 1,726 integrations, 562 tag pages, 550 guides, 297 Monitoring 101 pages, 219 blog posts and more. I fetched all 3,860 (concurrency 4): every one returns 200 with no redirect, has exactly one h1, a title (508 run past 60 characters; none duplicated) and an og:image, and its JSON-LD parses (3,860 blocks). On a random sample of 40, all are self-canonical, carry a meta description and <code>lang="en"</code>, and set no robots meta. <code>http://</code> and the apex domain 301 to <code>https://www.netdata.cloud/</code>; a made-up path returns a real 404.</p>
+<p><b>JSON-LD text.</b> 230 of 3,860 pages carry HTML entities inside JSON-LD strings, 1,131 in total: <code>&amp;rsquo;</code> on 229 pages, <code>&amp;lt;</code> on 38, <code>&amp;lsquo;</code> on 33, <code>&amp;amp;</code> on 12, and a few others. All 230 are FAQPage blocks: 71 resources pages, 61 solutions, 38 comparisons, 38 features, and /join-us/.</p>
+<p><b>Agent-facing files.</b> <code>/llms.txt</code> links 229 URLs: 228 return 200 (trust.netdata.cloud answers 403 to a script). <code>learn.netdata.cloud/llms.txt</code> links 388 documentation pages: 388 of 388 return 200, none redirect.</p>
+<p><b>Links.</b> 238 unique links on home, pricing, get-netdata, join-us and integrations: 233 return 200; the other 5 (Reddit, trust.netdata.cloud, Gartner, Capterra, G2) answer 403 to a script, which looks like bot protection rather than broken links.</p>
+<p><b>Accessibility basics.</b> Images without an alt attribute: 2 on home, 3 on pricing, 39 on get-netdata, 25 on join-us, 1 on integrations. Form controls on those pages are labelled.</p>
+<p><b>Performance basics.</b> Pages are 215–278 KB of HTML with 11–15 script tags, served from Netlify’s edge cache behind Cloudflare.</p>
+<p><b>Passive security hygiene.</b> HSTS (1 year) is set; the homepage sends no CSP, X-Frame-Options, Referrer-Policy or Permissions-Policy, and <code>/.well-known/security.txt</code> returns 404.</p>
+<p><b>Functional check.</b> The “See open roles” links in the header menu point back to <code>/join-us/</code>, which lists no roles; the FAQ says “Check specific role requirements for timezone preferences”. The working route is the <code>careers@netdata.cloud</code> mailto, which I used as the contact for this page.</p></div>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<div class="kicker">The fix</div>
+<h2>Decode before you encode.</h2>
+<p>The site is static HTML on Netlify, and the JSON-LD looks generated from front matter. Wherever the FAQ answers go into the structured-data template, unescape the HTML first and JSON-encode last. In Hugo that’s <code>{{ .answer | plainify | htmlUnescape | jsonify }}</code>; in any other generator it’s the same order: strip tags, decode entities, then serialize. The visible FAQ and every non-text field stay as they are.</p>
+<p>The check runs over every URL in <code>sitemap.xml</code>, parses each JSON-LD block, walks every string, and fails the page if any string still contains <code>&amp;name;</code> or <code>&amp;#NNN;</code>. Put it in the deploy pipeline after the build.</p>
+<pre><code>ENT = re.compile(r'&amp;(?:[a-zA-Z]{2,8}|#\d{2,5}|#x[0-9a-fA-F]{2,4});')
+for block in re.findall(r'&lt;script[^&gt;]*ld\+json[^&gt;]*&gt;(.*?)&lt;/script&gt;', html, re.S):
+    data = json.loads(block)
+    hits += [e for s in strings(data) for e in ENT.findall(s)]   # every string value, any depth
+if hits: print(f"FAIL {url}: {len(hits)} entities {sorted(set(hits))}")
+
+# the fix, applied to a saved page for the test: decode, then re-serialize
+fixed = json.dumps(unescape_strings(json.loads(block)), ensure_ascii=False)</code></pre>
+<pre><code id="runlog">$ python3 check_jsonld_entities.py https://www.netdata.cloud/join-us/      # 12 Dec 2026 03:24 and 03:55 UTC
+FAIL https://www.netdata.cloud/join-us/: 13 entities ['&amp;lsquo;', '&amp;rsquo;'] in ['BreadcrumbList', 'FAQPage']
+pages 1 | pass 0, fail 1 | entities 13
+
+$ python3 check_jsonld_entities.py saved-230-pages.txt          # every sitemap page that failed in the crawl
+pages 230 | pass 0, fail 230 | entities 1131
+
+$ python3 fix_jsonld_entities.py … &amp;&amp; python3 check_jsonld_entities.py patched-230-pages.txt
+pages 230 | pass 230, fail 0 | entities 0            # visible HTML byte-identical; only JSON-LD changed</code></pre>
+<p>One line proves it after deploy:</p>
+<pre><code>curl -s https://www.netdata.cloud/join-us/ | grep -c 'u0026rsquo;'    # today 1 (one minified block), after the fix 0</code></pre>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<div class="kicker">For the job itself</div>
+<h2>Netdata health alert lab</h2>
+<p>Health entities are where a lot of Netdata’s value lands for users, and they’re easy to get subtly wrong. This lab applies the rules from the <a href="https://learn.netdata.cloud/docs/alerts-&amp;-notifications/alert-configuration-reference">alert configuration reference</a> (the first line, required <code>on</code>, <code>every</code> when there’s no <code>lookup</code>, at least one of <code>lookup</code>/<code>calc</code>/<code>warn</code>/<code>crit</code>, the <code>lookup</code> grammar, <code>delay</code> syntax, unbraced variables with hyphens) and then evaluates <code>warn</code>/<code>crit</code> with a small port of the expression syntax (arithmetic, comparisons, <code>&amp;&amp;</code>/<code>||</code>/<code>AND</code>/<code>OR</code>/<code>NOT</code>, <code>? :</code>, <code>abs()</code>, <code>nan</code>, <code>$status</code> and the status constants). It runs in your browser.</p>
+<div class="lab">
+<div class="row">
+<div><label for="ent">Health entity</label><textarea id="ent" spellcheck="false"></textarea></div>
+<div><label for="ser">$this at each evaluation (one value per <code>every</code>; <code>nan</code> = failed lookup)</label><textarea id="ser" spellcheck="false" style="min-height:6rem"></textarea>
+<p class="hint">The lab doesn’t query a database: each number stands for the result of the <code>lookup</code>/<code>calc</code> at that evaluation.</p>
+<div class="btns" style="margin-top:.6rem"><button class="btn p" id="go">Validate and replay</button></div>
+<div class="btns" style="margin-top:.5rem"><button class="btn s" id="e1">Hysteresis (docs example)</button><button class="btn s" id="e2">Same, no hysteresis</button><button class="btn s" id="e3">Broken entity</button></div></div>
+</div>
+<div class="out" id="res" aria-live="polite"></div>
+<div class="strip" id="strip" aria-label="status per evaluation"></div>
+</div>
+<p style="margin-top:1rem"><b>How it works.</b> Lines are joined at a trailing <code>\</code>, split into <code>key: value</code>, and checked against the reference table. <code>warn</code> and <code>crit</code> are tokenized and parsed with operator precedence (ternary, logical, comparison, additive, multiplicative, unary), and a variable written as <code>$name-with-hyphen</code> fails to parse just as the reference warns. Each evaluation sets <code>$this</code>, keeps <code>$status</code> from the previous step, and goes CRITICAL if <code>crit</code> is true, otherwise WARNING if <code>warn</code> is true, otherwise CLEAR; a <code>nan</code> lookup is UNDEFINED. Every status change is a call to <code>exec</code>, which is what the notification count shows. With the reference’s CPU example and values swinging between 80 and 90, hysteresis gives one warning instead of one per swing. Self-tests: <span id="st">running…</span></p>
+</div></section>
+
+<section><div class="wrap">
+<div class="kicker">Engineering · open application · remote</div>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. Your FAQ asks for a résumé, a GitHub profile and why Netdata; this page is the long answer.</p>
+<div class="grid2 fit">
+<div class="card"><h3>“Skills-based evaluation, not years of experience.”</h3><p>Fair: judge the lab above and the check. I also built an on-device speech-to-speech pipeline (ASR, LLM, TTS on MLX) that streams 24 kHz PCM over WebSockets with interruption handling.</p></div>
+<div class="card"><h3>“ML/AI: … large language models, Model Context Protocol”</h3><p>I run local models behind APIs: Ollama-based voice agents with Playwright, approvals and receipts, and FastAPI services with local vision models and structured response validation at Taiuo Tech.</p></div>
+<div class="card"><h3>“TypeScript (UI)”</h3><p>TypeScript and React/Next.js are daily tools for me; the Taiuo client apps are Next.js and Expo on a FastAPI backend. C, Go and Rust are what I’d grow into on the agent and collectors.</p></div>
+<div class="card"><h3>Time series and forecasting</h3><p>I benchmarked 11 models for thermal-comfort forecasting, and my LeafScope project measured 99.41% internal vs 17.51% external accuracy, which taught me to distrust a single good number.</p></div>
+<div class="card"><h3>“We hire globally but need reasonable timezone overlap”</h3><p>Remote from Mumbai (IST): I can overlap with European or US hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the careers FAQ fixed this week?</h2>
+<p>I can ship the template change and the CI check, then work on alerting, ML and the UI.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/netdata">code for this page</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with Netdata. Netdata did not commission or review it.</div></footer>
+
+<script>
+(function(){
+var FAQ=[{"q": "Is Netdata really remote-first?", "a": "Yes. We&rsquo;re a distributed team across multiple timezones. Remote isn&rsquo;t a pandemic policy - it&rsquo;s our architectural DNA. We communicate asynchronously, work autonomously, and respect timezones. No mandatory office hours, no &lsquo;return to office&rsquo; risk."}, {"q": "What's the work-life balance like?", "a": "We care about results, not time. No micromanagement, no presenteeism. We implement deep work days and respect personal boundaries. That said, we&rsquo;re a 75-person team competing with giants - there will be challenging periods. We&rsquo;re honest about the pace and committed to sustainability."}, {"q": "How do you handle career growth in a small company?", "a": "We focus on skills over titles. At Netdata, you&rsquo;ll ship more, learn more, and own more than at larger companies. Growth comes through accelerated responsibility, community leadership (conference speaking, open source authority), and equity upside. We offer depth, impact, and ownership."}, {"q": "How stable is Netdata financially?", "a": "We&rsquo;re venture-funded with enterprise customers worldwide, including Fortune 500 companies. We have 1.5 million daily downloads and growing adoption. Startups carry risk - if you need absolute stability, join a public company. If you want impact, join us."}, {"q": "What's your approach to diversity and inclusion?", "a": "We&rsquo;re committed to building a diverse team. Our commitments include diverse interview panels, skills-based hiring, and zero tolerance for discrimination. Every hire changes our demographics, and we take that responsibility seriously."}, {"q": "Do you hire open source contributors?", "a": "Absolutely. We&rsquo;ve hired several contributors to work full-time. If you&rsquo;ve contributed to Netdata or other observability projects, mention it in your application. We value community engagement and public work. Your GitHub profile speaks louder than any resume."}, {"q": "What technologies will I work with?", "a": "Languages: C (performance-critical), Go (collectors), Rust (OTel plugin), TypeScript (UI). Infrastructure: Kubernetes, Docker, distributed systems, edge computing. ML/AI: k-means clustering, large language models, Model Context Protocol. Database: Custom time-series database with Gorilla compression. Kernel: eBPF, system calls, Linux capabilities, Windows ETW."}, {"q": "What's the interview process?", "a": "Transparent timeline with clear expectations. Initial screening call, technical assessment (take-home or live coding), team interviews, and final conversation with leadership. We provide feedback even for rejections. We value your time and aim for a 2-3 week process. Skills-based evaluation, not years of experience."}, {"q": "Can I work from anywhere?", "a": "Yes, with some practical constraints. We hire globally but need reasonable timezone overlap for collaboration. We handle equipment shipping, co-working reimbursement, and remote work stipends. Check specific role requirements for timezone preferences."}, {"q": "What makes Netdata different from competitors?", "a": "We&rsquo;re engineering-led (no sales pressure), remote-first (not hybrid), open source (80K+ stars), and small (75 people = more ownership). We solve hard technical problems (distributed systems, ML at edge, real-time processing) with sustainable pace. We explicitly reject toxic talent and build culture around respect, transparency, and results."}, {"q": "How do I apply?", "a": "Apply by emailing us at careers@netdata.cloud . Submit your resume, GitHub profile (if applicable), and cover letter explaining why Netdata. We review all applications and respond within 2 weeks."}];
+var g=document.getElementById('evgrid'),n=0;
+FAQ.forEach(function(q){var m=q.a.match(/&(?:[a-zA-Z]{2,8}|#\d{2,5});/g);if(!m)return;n++;var d=document.createElement('div');d.className='card';
+ var i=q.a.search(/&(?:[a-zA-Z]{2,8}|#\d{2,5});/),s=q.a.slice(Math.max(0,i-40),i+60);
+ d.innerHTML='<div class="n">answer with entities '+n+' of NCOUNT · '+m.length+' entit'+(m.length>1?'ies':'y')+'</div><div class="u"></div><div class="x"></div>';
+ d.querySelector('.u').textContent=q.q;var x=d.querySelector('.x');x.innerHTML='… '+s.replace(/[<>]/g,'').replace(/&([a-zA-Z]{2,8}|#\d{2,5});/g,function(e){return '<span class="bad">&amp;'+e.slice(1)+'</span>';})+' …';g.appendChild(d);});
+g.innerHTML=g.innerHTML.replace(/NCOUNT/g,n);
+
+// ---------- alert lab ----------
+var KEYS=['alarm','template','on','class','type','component','lookup','calc','every','green','red','warn','crit','to','exec','delay','repeat','options','host labels','chart labels','summary','info','units','os','hosts','families','plugin','module','charts','chart labels'];
+var METHODS=['average','avg','mean','min','max','sum','incremental-sum','incremental_sum','median','stddev','cv','ses','des','trimmed-mean','trimmed-median','percentile','countif','percentage-of-samples','percentage-of-time','number-of-flaps','number-of-times','extremes','first','last'];
+var DUR=/^-?\d+(\.\d+)?(s|m|h|d|w|mo|y)?$/;
+var CONST={REMOVED:-2,UNINITIALIZED:-1,UNDEFINED:0,CLEAR:1,WARNING:2,CRITICAL:3};
+function tokenize(s){var t=[],i=0;while(i<s.length){var c=s[i];if(/\s/.test(c)){i++;continue;}
+ if(c==='$'){if(s[i+1]==='{'){var j=s.indexOf('}',i);if(j<0)throw 'unclosed ${';t.push({k:'var',v:s.slice(i+2,j)});i=j+1;continue;}var m=s.slice(i+1).match(/^[A-Za-z0-9_.]+/);if(!m)throw 'bad variable at '+i;t.push({k:'var',v:m[0]});i+=1+m[0].length;continue;}
+ var num=s.slice(i).match(/^\d+(\.\d+)?([eE][-+]?\d+)?/);if(num){t.push({k:'num',v:parseFloat(num[0])});i+=num[0].length;continue;}
+ var w=s.slice(i).match(/^[A-Za-z_]+/);if(w){var u=w[0].toUpperCase();if(u==='AND'){t.push({k:'op',v:'&&'});}else if(u==='OR'){t.push({k:'op',v:'||'});}else if(u==='NOT'){t.push({k:'op',v:'!'});}else if(u==='NAN'){t.push({k:'num',v:NaN});}else if(u==='INF'){t.push({k:'num',v:Infinity});}else if(w[0]==='abs'){t.push({k:'fn',v:'abs'});}else throw 'unexpected word "'+w[0]+'" (a variable with a hyphen or space needs ${...})';i+=w[0].length;continue;}
+ var two=s.substr(i,2);if(['&&','||','<=','>=','==','!=','<>'].indexOf(two)>=0){t.push({k:'op',v:two==='<>'?'!=':two});i+=2;continue;}
+ if('+-*/<>!?:()'.indexOf(c)>=0){t.push({k:c==='('||c===')'?c:'op',v:c});i++;continue;}
+ throw 'unexpected character "'+c+'"';}return t;}
+function parse(s){var t=tokenize(s),p=0;function peek(){return t[p];}function eat(v){var x=t[p];if(!x||(v&&x.v!==v&&x.k!==v))throw 'expected '+v;p++;return x;}
+ function tern(){var c=or();if(peek()&&peek().v==='?'){eat('?');var a=tern();eat(':');var b=tern();return function(e){return c(e)?a(e):b(e);};}return c;}
+ function or(){var l=and();while(peek()&&peek().v==='||'){eat();var r=and(),L=l;l=function(e){return (L(e)||r(e))?1:0;};}return l;}
+ function and(){var l=cmp();while(peek()&&peek().v==='&&'){eat();var r=cmp(),L=l;l=function(e){return (L(e)&&r(e))?1:0;};}return l;}
+ function cmp(){var l=add();while(peek()&&['<','>','<=','>=','==','!='].indexOf(peek().v)>=0){var o=eat().v,r=add(),L=l;l=(function(o,L,r){return function(e){var a=L(e),b=r(e);if(o==='=='){return (a===b||(isNaN(a)&&isNaN(b)))?1:0;}if(o==='!='){return (isNaN(a)&&isNaN(b))?0:(a!==b?1:0);}return o==='<'?+(a<b):o==='>'?+(a>b):o==='<='?+(a<=b):+(a>=b);};})(o,L,r);}return l;}
+ function add(){var l=mul();while(peek()&&(peek().v==='+'||peek().v==='-')){var o=eat().v,r=mul(),L=l;l=(function(o,L,r){return function(e){return o==='+'?L(e)+r(e):L(e)-r(e);};})(o,L,r);}return l;}
+ function mul(){var l=un();while(peek()&&(peek().v==='*'||peek().v==='/')){var o=eat().v,r=un(),L=l;l=(function(o,L,r){return function(e){return o==='*'?L(e)*r(e):L(e)/r(e);};})(o,L,r);}return l;}
+ function un(){var x=peek();if(!x)throw 'unexpected end';if(x.v==='!'){eat();var a=un();return function(e){return a(e)?0:1;};}if(x.v==='-'){eat();var b=un();return function(e){return -b(e);};}if(x.v==='+'){eat();return un();}
+  if(x.k==='num'){eat();return function(){return x.v;};}if(x.k==='var'){eat();return function(e){var k=x.v;if(k in e)return e[k];if(k in CONST)return CONST[k];throw 'unknown variable $'+k;};}
+  if(x.k==='fn'){eat();eat('(');var f=tern();eat(')');return function(e){return Math.abs(f(e));};}
+  if(x.k==='('){eat('(');var y=tern();eat(')');return y;}throw 'unexpected "'+x.v+'"';}
+ var f=tern();if(p<t.length)throw 'unexpected "'+t[p].v+'"';return f;}
+function readEntity(src){var lines=src.replace(/\\\n\s*/g,'').split('\n').filter(function(l){return l.trim()&&!/^\s*#/.test(l);});var kv=[];lines.forEach(function(l){var m=l.match(/^\s*([a-z][a-z ]*[a-z])\s*:\s*(.*)$/);kv.push(m?[m[1],m[2].trim()]:[null,l.trim()]);});return kv;}
+function validate(src){var E=[],W=[],kv=readEntity(src),o={};
+ if(!kv.length){return {E:['empty entity'],W:W,o:o};}
+ if(kv[0][0]!=='alarm'&&kv[0][0]!=='template')E.push('the first line must be "alarm:" or "template:"');
+ kv.forEach(function(p,i){if(!p[0]){E.push('line '+(i+1)+' is not "key: value"');return;}if(KEYS.indexOf(p[0])<0)W.push('unknown line "'+p[0]+'"');if(p[0] in o&&p[0]!=='alarm'&&p[0]!=='template')W.push('"'+p[0]+'" appears twice; the later one wins');o[p[0]]=p[1];});
+ var name=o.alarm||o.template;if(name!==undefined&&!/^[A-Za-z0-9._]+$/.test(name))E.push('name "'+name+'" may only use letters, digits, "." and "_"');
+ if(!o.on)E.push('"on" is required');
+ if(!o.lookup&&!o.every)E.push('"every" is required when there is no "lookup"');
+ if(!o.lookup&&!o.calc&&!o.warn&&!o.crit)E.push('needs at least one of lookup, calc, warn, crit');
+ if(!o.warn&&!o.crit)W.push('no warn or crit: the alert will stay UNDEFINED forever');
+ if(o.lookup){var lt=o.lookup.split(/\s+/),meth=lt[0].replace(/\(.*$/,'');if(METHODS.indexOf(meth)<0)E.push('lookup method "'+meth+'" is not a grouping method');if(!lt[1]||!DUR.test(lt[1])||lt[1][0]!=='-')E.push('lookup needs a negative AFTER duration such as -1m (got "'+(lt[1]||'')+'")');var of=o.lookup.indexOf(' of ');if(of>=0&&/,\s/.test(o.lookup.slice(of)))W.push('lookup dimensions: write "user,system", not "user, system"');}
+ if(o.every&&!DUR.test(o.every))E.push('every "'+o.every+'" is not a duration');
+ if(o.delay&&!/^(\s*(up|down)\s+\d+[smhd]|\s*multiplier\s+[\d.]+|\s*max\s+\d+[smhd])+\s*$/.test(o.delay))E.push('delay must look like "up 10s down 15m multiplier 2 max 1h"');
+ ['calc','warn','crit'].forEach(function(k){if(o[k]){try{parse(o[k]);}catch(e){E.push(k+': '+e);}}});
+ return {E:E,W:W,o:o};}
+function replay(o,vals){var f={warn:o.warn?parse(o.warn):null,crit:o.crit?parse(o.crit):null,calc:o.calc?parse(o.calc):null};var st=-1,out=[],changes=0;
+ vals.forEach(function(v){var env={this:v,status:st,green:parseFloat(o.green),red:parseFloat(o.red)};if(f.calc&&!isNaN(v)){env.this=f.calc(env);}var ns;
+  if(isNaN(env.this))ns=0;else if(f.crit&&f.crit(env))ns=3;else if(f.warn&&f.warn(env))ns=2;else if(f.crit||f.warn)ns=1;else ns=0;
+  if(ns!==st)changes++;st=ns;out.push(ns);});
+ return {st:out,changes:changes};}
+var NAMES={0:'UNDEF',1:'CLEAR',2:'WARN',3:'CRIT'};
+var HYST='template: 10min_cpu_usage\n      on: system.cpu\n  lookup: average -10m unaligned of user,system,softirq,irq,guest\n   units: %\n   every: 1m\n    warn: $this > (($status >= $WARNING)  ? (75) : (85))\n    crit: $this > (($status == $CRITICAL) ? (85) : (95))\n   delay: down 15m multiplier 1.5 max 1h\n    info: average CPU utilization over the last 10 minutes';
+var PLAIN=HYST.replace('$this > (($status >= $WARNING)  ? (75) : (85))','$this > 85').replace('$this > (($status == $CRITICAL) ? (85) : (95))','$this > 95');
+var BROKEN=' on: k8s.cpu-usage\nalarm: pod cpu\n lookup: avg 10m of user, system\n    warn: $this > ${limit} && $k8s-cpu-limit > 0\n    crit: $this >> 95\n   delay: 10 minutes';
+var SERIES='60 70 86 84 88 80 90 83 87 81 89 74 70 96 92 88 86 84 70';
+var ent=document.getElementById('ent'),ser=document.getElementById('ser'),res=document.getElementById('res'),strip=document.getElementById('strip');
+function esc(s){return String(s).replace(/[&<>]/g,function(x){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[x];});}
+function run(){var v=validate(ent.value),h=(v.E.length?'<span class="bad">'+v.E.length+' error'+(v.E.length>1?'s':'')+'</span>\n'+v.E.map(function(e){return '✗ '+esc(e);}).join('\n'):'<span class="ok">Entity is valid.</span>')+(v.W.length?'\n<span class="warn">'+v.W.length+' warning'+(v.W.length>1?'s':'')+'</span>\n'+v.W.map(function(e){return '! '+esc(e);}).join('\n'):'');
+ strip.innerHTML='';
+ if(!v.E.length){var vals=ser.value.trim().split(/[\s,]+/).filter(Boolean).map(function(x){return /^nan$/i.test(x)?NaN:parseFloat(x);});var r=replay(v.o,vals),c={0:0,1:0,2:0,3:0};r.st.forEach(function(s,i){c[s]++;var sp=document.createElement('span');sp.className='st'+s;sp.title='step '+(i+1)+': $this='+vals[i]+' → '+NAMES[s];sp.textContent=isNaN(vals[i])?'nan':vals[i];strip.appendChild(sp);});
+  h+='\n\nReplayed '+vals.length+' evaluations: CLEAR '+c[1]+', WARNING '+c[2]+', CRITICAL '+c[3]+', UNDEFINED '+c[0]+'.\nStatus changes (exec calls): '+r.changes+'.';}
+ res.innerHTML=h;}
+function load(e){ent.value=e;ser.value=SERIES;run();}
+document.getElementById('go').onclick=run;document.getElementById('e1').onclick=function(){load(HYST);};document.getElementById('e2').onclick=function(){load(PLAIN);};document.getElementById('e3').onclick=function(){load(BROKEN);};
+load(HYST);
+// self-tests
+function ev(x,e){return parse(x)(e||{});}
+var swing=[80,90,82,88,81,89,83,87];
+var T=[[ev('1+2*3')===7,'precedence'],[ev('(1+2)*3')===9,'parens'],[ev('$this > 5',{this:6})===1,'compare'],[ev('$status >= $WARNING',{status:2})===1,'constants'],
+[ev('($status == $CRITICAL) ? (85) : (95)',{status:3})===85,'ternary'],[ev('abs(-4)')===4,'abs'],[ev('1 AND 0')===0&&ev('1 OR 0')===1&&ev('NOT 0')===1,'word logic'],
+[ev('$this != nan',{this:NaN})===0,'nan compare'],[ev('${a b} + 1',{'a b':1})===2,'braced var'],
+[(function(){try{parse('$k8s-cpu-limit > 0');return false;}catch(e){return true;}})(),'hyphen var fails'],
+[validate(HYST).E.length===0,'docs example valid'],[validate(BROKEN).E.length>=6,'broken entity errors'],
+[validate('alarm: x\non: a.b\nlookup: average -1m\n').W.some(function(w){return /UNDEFINED/.test(w);}),'no warn/crit warning'],
+[validate('alarm: x\non: a.b\nwarn: 1\n').E.some(function(e){return /every/.test(e);}),'every required'],
+[replay(validate(HYST).o,swing).changes===2,'hysteresis: one warning'],[replay(validate(PLAIN).o,swing).changes>=7,'no hysteresis flaps'],
+[replay(validate(HYST).o,[NaN]).st[0]===0,'nan is UNDEFINED'],[replay(validate(HYST).o,[96]).st[0]===3,'crit wins']];
+var pass=T.filter(function(t){return t[0];}).length;document.getElementById('st').textContent='pass '+pass+', fail '+(T.length-pass)+(pass<T.length?' ('+T.filter(function(t){return !t[0];}).map(function(t){return t[1];}).join(', ')+')':'');
+})();
+</script>
+</body>
+</html>
