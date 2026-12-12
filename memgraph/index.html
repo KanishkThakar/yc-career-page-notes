@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Five MAGE usage examples call the wrong procedure · a job sample by Kanishk Thakar</title>
+<meta name="description" content="5 of 341 procedure sections in Memgraph's algorithm docs show a Usage query that calls a different name; two would error if pasted (check: pass 336, fail 5). A docs patch (pass 340, fail 0 on the documentation source), a passive audit, and an in-browser MAGE runner that reproduces the docs' PageRank, betweenness and degree examples.">
+<meta property="og:title" content="Five MAGE usage examples call the wrong procedure.">
+<meta property="og:description" content="A docs patch with a check, and an in-browser MAGE runner that reproduces the docs' own example outputs. Job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/memgraph/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--black:#231f20;--orange:#fb6e00;--purple:#8c0082;--purple2:#b800aa;--red:#dd2222;--yellow:#ffc500;--grad:linear-gradient(117deg,#ffc500,#dd2222 50.5%,#8c0082);--body:#4b5563;--mute:#6b7280;--line:#e5e7eb;--soft:#f9fafb;--green:#0f8a4a;--r:5px;--sans:"Inter",ui-sans-serif,system-ui,sans-serif;--mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--body);font:16px/1.65 var(--sans)}
+a{color:var(--purple)}a:hover{color:var(--red)}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{background:var(--black);color:#c9c5c6;font:500 .78rem/1.5 var(--mono);padding:.6rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}.bar b{color:#fff}
+h1,h2,h3{color:var(--black);line-height:1.12;letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(1.9rem,5.2vw,3.2rem);font-weight:800;margin:.9rem 0 1rem}
+h2{font-size:clamp(1.5rem,3.6vw,2.15rem);font-weight:800;margin:.4rem 0 1rem}
+h3{font-size:1.04rem;font-weight:700;margin:0 0 .4rem}
+.kicker{font:500 .76rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--purple)}
+section{padding:3.4rem 0;border-bottom:1px solid var(--line)}
+.hero{position:relative}.hero:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--grad)}
+.quote{font:.86rem/1.6 var(--mono);background:var(--soft);border:1px solid var(--line);border-left:3px solid var(--orange);border-radius:var(--r);padding:.9rem 1rem;color:var(--black);white-space:pre-wrap;word-break:break-word}
+.qsrc{font-size:.82rem;color:var(--mute);margin:.45rem 0 0}
+.lead{font-size:1.08rem;max-width:46rem}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem}
+.btn{display:inline-block;padding:.65rem 1.15rem;border-radius:var(--r);font-weight:600;text-decoration:none;font-size:.95rem;border:1px solid transparent;cursor:pointer;font-family:var(--sans)}
+.btn.p{background:var(--black);color:#fff}.btn.p:hover{background:var(--purple);color:#fff}
+.btn.s{border-color:var(--black);color:var(--black);background:#fff}.btn.s:hover{border-color:var(--purple);color:var(--purple)}
+code,.mono{font-family:var(--mono);font-size:.88em}
+code{background:#f3f0f3;border-radius:4px;padding:.08rem .35rem;color:var(--black);overflow-wrap:anywhere}
+pre{background:var(--black);border-radius:var(--r);padding:1rem;overflow-x:auto;font:.78rem/1.6 var(--mono);color:#f1eef0;margin:1rem 0}
+pre code{background:none;padding:0;color:inherit;overflow-wrap:normal}
+.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(14.5rem,1fr));gap:.75rem;margin-top:1rem}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:1rem}
+.ev .card{font:.78rem/1.55 var(--mono);background:#fff}
+.ev .n{color:var(--mute);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em}
+.ev .u{color:var(--black);word-break:break-word;margin:.25rem 0;font-weight:500}
+.bad{color:var(--red);font-weight:600}.ok{color:var(--green);font-weight:600}.warn{color:var(--orange);font-weight:600}
+.tw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:.9rem}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:.6rem .55rem;text-align:left;vertical-align:top}
+.tbl th{color:var(--black);font-weight:700;font-size:.76rem;text-transform:uppercase;letter-spacing:.04em;background:var(--soft)}
+details{background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:.9rem 1rem;margin-top:1.25rem}
+summary{cursor:pointer;color:var(--black);font-weight:700}
+details p{font-size:.92rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem;margin-top:1.25rem}
+.fit p{margin:0;font-size:.94rem}
+.lab{background:#fff;border:1px solid var(--line);border-radius:10px;padding:1rem;margin-top:1.25rem;box-shadow:0 8px 28px rgba(35,31,32,.07)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.9rem}
+label{display:block;font-weight:600;color:var(--black);font-size:.86rem;margin:.6rem 0 .25rem}
+textarea,select{width:100%;font:.8rem/1.5 var(--mono);padding:.55rem .65rem;border:1px solid #d1d5db;border-radius:var(--r);color:var(--black);background:#fff}
+textarea{min-height:12rem;resize:vertical}
+textarea:focus,select:focus{outline:2px solid var(--purple);outline-offset:1px}
+.hint{font-size:.8rem;color:var(--mute);margin:.25rem 0 0}
+.out{font:.78rem/1.5 var(--mono);background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:.75rem;margin-top:.75rem;white-space:pre;overflow-x:auto;color:var(--black)}
+.out.wrapit{white-space:pre-wrap;word-break:break-word}
+.cta{background:var(--black);color:#ddd8da;border:0}.cta h2{color:#fff}.cta a{color:var(--yellow)}
+footer{padding:2rem 0;font-size:.85rem;color:var(--mute)}
+@media (max-width:480px){.tbl{font-size:.8rem}.tbl th,.tbl td{padding:.45rem .35rem}pre{font-size:.72rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span><b>Independent engineering work sample</b> · not affiliated with Memgraph</span><span>Kanishk Thakar · 12 Dec 2026 · open application, engineering</span></div></div>
+
+<section class="hero"><div class="wrap">
+<div class="kicker">memgraph.com/docs/llms.txt · checked 12 Dec 2026</div>
+<div class="quote" style="margin-top:1rem">“Search these docs over MCP … Prefer it over what you remember about Memgraph.”</div>
+<p class="qsrc">Memgraph’s own guidance to coding agents, <a href="https://memgraph.com/llms.txt">memgraph.com/llms.txt</a></p>
+<h1>Five MAGE usage examples<br>call the wrong procedure.</h1>
+<p class="lead">You tell agents to trust the docs over their memory, which is right, so the examples have to run. Across the 74 algorithm pages, 341 procedure sections have a Usage query. Five of them use a name the section isn’t about. Two would error if pasted (<code>graph_analyzer.analyze</code> with two arguments, and <code>nxalg.voronoi_cells</code> yielding <code>weiner_index</code>). One quietly runs on the whole graph, and two headings name procedures the code registers differently. I wrote the docs patch and a check for it. For the engineering work itself, I built an in-browser MAGE runner. It reproduces the betweenness and degree examples from your docs exactly and PageRank to within 0.000002, and checks <code>CALL</code> names against the documented modules.</p>
+<div class="btns"><a class="btn p" href="#demo">Try the MAGE runner</a><a class="btn s" href="#found">See the evidence</a></div>
+</div></section>
+
+<section id="evidence"><div class="wrap">
+<div class="kicker">Live evidence · 12 Dec 2026, 03:34 and 03:36 UTC · same result both runs</div>
+<h2>The five sections</h2>
+<p>From <code>python3 check_usage.py</code> over the served Markdown of every page under <code>/docs/advanced-algorithms/available-algorithms/</code> (74 pages, listed in your docs <code>llms.txt</code>).</p>
+<div class="ev">
+<div class="card"><div class="n">failure 1 of 5 · nxalg</div><div class="u">### wiener_index()</div><div>Usage: <span class="bad">CALL nxalg.voronoi_cells() YIELD weiner_index</span></div><div>registered: <span class="ok">wiener_index(weight) → wiener_index</span></div></div>
+<div class="card"><div class="n">failure 2 of 5 · graph_analyzer</div><div class="u">### analyze_subgraph()</div><div>Usage: <span class="bad">graph_analyzer.analyze(nodes_subset, edges_subset)</span></div><div><code>analyze</code> takes one argument: <span class="ok">analyses: List[str]</span></div></div>
+<div class="card"><div class="n">failure 3 of 5 · degree_centrality</div><div class="u">### get_subgraph()</div><div>Usage: <span class="bad">MATCH (n:Person) CALL degree_centrality.get()</span></div><div>runs on the whole graph; the MATCH is ignored</div></div>
+<div class="card"><div class="n">failure 4 of 5 · refactor</div><div class="u">### mergeNodes()</div><div>Usage calls <span class="ok">refactor.merge_nodes</span></div><div>the module registers <span class="ok">"merge_nodes"</span>; the APOC table links <span class="bad">refactor.mergeNodes()</span></div></div>
+<div class="card"><div class="n">failure 5 of 5 · text</div><div class="u">### regReplace()</div><div>Usage calls <span class="ok">text.regreplace</span></div><div>the module registers <span class="ok">"regreplace"</span>; the APOC table links <span class="bad">text.regReplace()</span></div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<div class="kicker">What I found</div>
+<h2>341 Usage queries. 336 call their own procedure.</h2>
+<p>Each algorithm page has one section per procedure (<code>### `name()`</code>) with Input, Output and a Usage query. I checked that the Usage query calls the procedure its section documents, and then checked the five that don’t against the module source in <a href="https://github.com/memgraph/memgraph">memgraph/memgraph</a>: <code>query_modules/nxalg.py</code> and <code>graph_analyzer.py</code>, and the procedure-name constants in <code>src/mage/cpp/refactor_module</code>, <code>text_module</code> and <code>degree_centrality_module</code>.</p>
+<p>The rest of the algorithm docs hold up well. I recomputed the PageRank, betweenness and degree examples independently: betweenness and degree match the published tables exactly, PageRank to within 0.000002 (the runner below does it in your browser). The 400 docs pages, the 13 nested <code>llms.txt</code> files and the 400 <code>.md</code> twins line up one to one.</p>
+<div class="tw"><table class="tbl">
+<thead><tr><th>Checked 12 Dec 2026</th><th>Docs today</th><th>Patched source</th></tr></thead>
+<tbody>
+<tr><td>Algorithm pages</td><td>74</td><td>74</td></tr>
+<tr><td>Sections whose Usage calls another name</td><td class="bad">5</td><td class="ok">0</td></tr>
+<tr><td>Usage queries that error as written</td><td class="bad">2 (wiener_index, analyze_subgraph)</td><td class="ok">0</td></tr>
+<tr><td>Headings that differ from the registered name</td><td class="bad">2 (mergeNodes, regReplace)</td><td class="ok">0</td></tr>
+<tr><td>APOC mapping table links to those names</td><td class="bad">2</td><td class="ok">0</td></tr>
+<tr><td><code>check_usage.py</code></td><td class="bad">pass 336, fail 5 (served .md)</td><td class="ok">pass 340, fail 0 (memgraph/documentation .mdx, bc5caf7 + patch)</td></tr>
+</tbody></table></div>
+
+<details><summary>Full audit (passive, 12 Dec 2026)</summary>
+<p><b>Routing / SEO.</b> robots.txt allows everything except 30 download and thank-you paths and lists four sitemaps: 1,528 entries, 1,057 unique (471 blog posts appear in both <code>sitemap.xml</code> and <code>sitemap-blog.xml</code>). None of the 1,057 is blocked by robots.txt. I fetched all of them (concurrency 4): 1,057 answer 200; <code>/benchgraph/</code> and <code>/webinars</code> 308 to <code>/benchgraph</code> and <code>/on-demand</code>. 1,048 are self-canonical; 7 have no canonical (the <code>/academy</code> pages and <code>/benchgraph/</code>); <code>/white-paper/energy-management-systems</code> declares <code>/energy-management-system</code>. 6 pages have no meta description, 21 have no og:image, 30 share a title with another page (docs section indexes such as “Data migration”), and 2 sitemap pages are <code>noindex, nofollow</code> (<code>/benchmark</code>, <code>/events</code>). 1,046 pages have one h1, 7 have none (5 academy pages, <code>/benchgraph/</code>, one MemGQL reference page) and 4 have two. 1,121 JSON-LD blocks, all parse. A made-up path returns 404; <code>http://</code> 308s to https.</p>
+<p><b>Links.</b> 472 unique links on home, careers, pricing, docs home and the PageRank page: 471 return 200; Stack Overflow answers 403 to a script. All 60 links in <code>/llms.txt</code> and all 138 in <code>/docs/llms.txt</code> return 200, and every docs link is served as Markdown.</p>
+<p><b>Accessibility basics.</b> Every docs page (400 of 400) is served as <code>&lt;html&gt;</code> with no <code>lang</code>; the marketing pages have <code>lang="en"</code>. One image on the PageRank page has no alt attribute; the others checked do.</p>
+<p><b>Performance basics.</b> Home is 238 KB of HTML with 16 script tags; a docs page is about 325 KB with 11.</p>
+<p><b>Passive security hygiene.</b> HSTS (2 years; docs add <code>includeSubDomains; preload</code>), <code>X-Frame-Options: DENY</code> and <code>nosniff</code> are set. No CSP, Referrer-Policy or Permissions-Policy headers on the homepage; <code>/.well-known/security.txt</code> returns 404.</p>
+<p><b>Functional check.</b> The careers page says “Take a look at the jobs below”, but the Open positions list is empty today; the only route is the Open Applications mailto (<code>careers@memgraph.com</code>, subject “Open Application”), which works.</p>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<div class="kicker">The fix</div>
+<h2>Call the procedure the section documents.</h2>
+<p>Five small edits in <code>pages/advanced-algorithms/available-algorithms/</code> of memgraph/documentation, plus the two APOC-table links that point at the renamed headings. Nothing else on the pages changes; the APOC “equivalent to” notes keep the APOC spelling.</p>
+<pre><code>--- nxalg.mdx
+-CALL nxalg.voronoi_cells()
+-YIELD weiner_index
++CALL nxalg.wiener_index()
++YIELD wiener_index
+ RETURN wiener_index;
+--- graph_analyzer.mdx
+-CALL graph_analyzer.analyze(nodes_subset, edges_subset) YIELD name, value
++CALL graph_analyzer.analyze_subgraph(nodes_subset, edges_subset) YIELD name, value
+--- degree_centrality.mdx
+-MATCH (n:Person)
+-CALL degree_centrality.get()
++MATCH (n:Person)-[r]->(m:Person)
++WITH collect(DISTINCT n) + collect(DISTINCT m) AS nodes, collect(r) AS relationships
++CALL degree_centrality.get_subgraph(nodes, relationships)
+ YIELD node, degree;
+--- refactor.mdx / text.mdx
+-### `mergeNodes()`          -### `regReplace()`
++### `merge_nodes()`         +### `regreplace()`
+--- available-algorithms.mdx (APOC mapping table)
+-[refactor.mergeNodes()](…/refactor#mergenodes)   +[refactor.merge_nodes()](…/refactor#merge_nodes)
+-[text.regReplace()](…/text#regreplace)           +[text.regreplace()](…/text#regreplace)</code></pre>
+<p><code>check_usage.py</code> splits each page into <code>### `name()`</code> sections, reads the Usage block (Markdown or the MDX <code>&lt;h4&gt;</code> form), and fails a section whose Usage calls no procedure named like the section. It runs on the served <code>.md</code> files or straight on the MDX source, so it can sit in the docs CI.</p>
+<pre><code>$ python3 check_usage.py served-md/            # live, 12 Dec 2026 03:36 UTC
+FAIL degree_centrality.md: section get_subgraph() — Usage calls ['degree_centrality.get']
+FAIL graph_analyzer.md: section analyze_subgraph() — Usage calls ['graph_analyzer.analyze']
+FAIL nxalg.md: section wiener_index() — Usage calls ['nxalg.voronoi_cells']
+FAIL refactor.md: section mergeNodes() — Usage calls ['refactor.merge_nodes']
+FAIL text.md: section regReplace() — Usage calls ['text.regreplace']
+pages 74 | sections with a Usage call 341 | pass 336, fail 5
+
+$ python3 check_usage.py patched-src/          # memgraph/documentation bc5caf7 + the patch
+pages 74 | sections with a Usage call 340 | pass 340, fail 0</code></pre>
+<p>One line proves it after deploy:</p>
+<pre><code>curl -s https://memgraph.com/docs/advanced-algorithms/available-algorithms/nxalg.md | grep -c 'weiner_index'   # today 1, after the fix 0</code></pre>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<div class="kicker">For the job itself</div>
+<h2>MAGE runner and CALL checker</h2>
+<p>Paste the <code>MERGE … CREATE (a)-[:REL]-&gt;(b)</code> statements a docs example uses, pick an algorithm, and the runner builds the graph and returns the same table Memgraph prints, using the defaults from the docs (PageRank: damping 0.85, stop_epsilon 1e-5, max_iterations 100; betweenness: directed and normalized; degree: in, out or undirected, divided by n − 1). The CALL checker below it checks a query against the procedures documented on the 73 module pages, using the registered names for the two renamed ones.</p>
+<div class="lab">
+<div class="row">
+<div><label for="cy">Cypher: MERGE/CREATE statements</label><textarea id="cy" spellcheck="false"></textarea></div>
+<div><label for="alg">Algorithm</label><select id="alg"><option value="pr">CALL pagerank.get()</option><option value="bc">CALL betweenness_centrality.get(TRUE, TRUE)</option><option value="bcu">CALL betweenness_centrality.get(FALSE, TRUE)</option><option value="din">CALL degree_centrality.get("in")</option><option value="dout">CALL degree_centrality.get("out")</option><option value="dun">CALL degree_centrality.get()</option></select>
+<label for="ex">Load a docs example</label><select id="ex"><option value="pr">PageRank example (8 nodes)</option><option value="bc">Betweenness example (12 nodes)</option><option value="dg">Degree centrality example (11 nodes)</option></select>
+<div class="btns" style="margin-top:.8rem"><button class="btn p" id="run">Run</button></div>
+<p class="hint" id="cmp"></p></div>
+</div>
+<div class="out" id="tbl" aria-live="polite"></div>
+</div>
+<div class="lab">
+<h3>CALL checker</h3>
+<label for="q">Query</label>
+<textarea id="q" spellcheck="false" style="min-height:6rem"></textarea>
+<div class="btns" style="margin-top:.8rem"><button class="btn p" id="qgo">Check</button></div>
+<div class="out wrapit" id="qres" aria-live="polite"></div>
+</div>
+<p style="margin-top:1rem"><b>How it works.</b> The parser reads <code>MERGE (a:Label {id: N})</code> / <code>CREATE (a)-[:TYPE]-&gt;(b)</code> statements into a directed multigraph keyed by <code>id</code>. PageRank is power iteration with dangling-node mass spread evenly and the L1 stop rule; betweenness is Brandes’ algorithm with the normalization from the docs (1/((n−1)(n−2)) directed, 2/((n−1)(n−2)) undirected); degree counts in, out or both and divides by n − 1. Rows come out in insertion order like Memgraph’s. The checker finds every <code>module.proc(</code> in the query and looks it up in a table built from the section headings of the served docs (the two renamed procedures under their registered names), suggesting the closest documented name when there’s no match. Self-tests: <span id="st">running…</span></p>
+</div></section>
+
+<section><div class="wrap">
+<div class="kicker">Engineering · open application · remote</div>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. There’s no posted role today, so here is what I’d bring to the Open Application.</p>
+<div class="grid2 fit">
+<div class="card"><h3>Graph algorithms, checked independently</h3><p>The runner reproduces your docs’ example tables with its own implementations. That’s how I work: my NMIMS exam timetable generator pairs an OR-Tools CP-SAT solver with an independent validator.</p></div>
+<div class="card"><h3>GraphRAG and AI context</h3><p>I build LLM systems that run locally: Ollama-based voice agents with approvals and receipts, and an on-device speech-to-speech pipeline (ASR, LLM and TTS on MLX) streaming 24 kHz PCM over WebSockets.</p></div>
+<div class="card"><h3>Python query modules and APIs</h3><p>Python, TypeScript, SQL and FastAPI daily: skin-analysis workflows for US clients at Taiuo Tech, with structured response validation, and OCR pipelines with PaddleOCR and OpenCV. C++ is what I’d grow into on MAGE.</p></div>
+<div class="card"><h3>Docs that agents can trust</h3><p>Your llms.txt tells agents to prefer the docs. This page’s check keeps the Usage queries runnable, and I’d gladly own that kind of guard.</p></div>
+<div class="card"><h3>Remote, “distributed worldwide”</h3><p>From Mumbai (IST) I overlap comfortably with European hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the five Usage queries fixed this week?</h2>
+<p>I can open the docs PR with the check in CI, then work on MAGE, query modules or GraphRAG tooling.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/memgraph">code for this page</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with Memgraph. Memgraph did not commission or review it.</div></footer>
+
+<script>
+(function(){
+var REG={"algo":["all_simple_paths","astar","cover"],"betweenness_centrality":["get"],"betweenness_centrality_online":["get","set","update"],"biconnected_components":["get"],"bipartite_matching":["max"],"bridges":["get"],"collections":["avg","contains","contains_all","contains_sorted","disjunction","duplicates","flatten","frequencies_as_map","index_of","intersection","max","min","pairs","partition","remove_all","sort","split","subtract","sum","sum_longs","to_set","union","union_all"],"community_detection":["get","get_subgraph"],"community_detection_online":["get","reset","set","update"],"convert":["from_json_list","from_json_map","str2object","to_json","to_map"],"convert_c":["to_tree"],"create":["node","nodes","relationship","remove_labels","remove_properties","remove_rel_properties","set_properties","set_property","set_rel_properties","set_rel_property"],"cross_database":["arrow_flight","bolt","duckdb","mysql","neo4j","oracle_db","postgresql","s3","servicenow","sql_server"],"csv_utils":["create_csv_file","delete_csv_file"],"cycles":["get"],"date":["add","convert_format","format","parse"],"degree_centrality":["get","get_subgraph"],"distance_calculator":["multiple","single"],"do":["case","when"],"elasticsearch_synchronization":["connect","create_index","index","index_db","reindex","scan","search"],"embeddings":["model_info","node_sentence","text"],"export":["json_all","json_data","json_graph"],"export_util":["csv_graph","csv_query","cypher_all","graphml","json","json_graph"],"gnn":["pyg_export","pyg_import","tf_export","tf_import"],"gnn_link_prediction":["get_training_results","load_model","predict","recommend","reset_parameters","set_model_parameters","train"],"gnn_node_classification":["get_training_data","load_model","predict","reset","save_model","set_model_parameters","train"],"graph_analyzer":["analyze","analyze_subgraph","help"],"graph_coloring":["color_graph"],"graph_util":["ancestors","chain_nodes","connect_nodes","descendants","topological_sort"],"igraphalg":["all_shortest_path_lengths","community_leiden","get_all_simple_paths","get_shortest_path","maxflow","mincut","pagerank","shortest_path_length","spanning_tree","topological_sort"],"import_util":["cypher","graphml","json"],"json_util":["from_json_list","load_from_str","load_from_url","to_json"],"katz_centrality":["get"],"katz_centrality_online":["get","set","update"],"kmeans_clustering":["get_clusters","set_clusters"],"knn":["get"],"label":["exists"],"leiden_community_detection":["get","get_subgraph"],"llm":["complete"],"llm_util":[],"map":["flatten","from_lists","from_nodes","from_pairs","from_values","get","merge","merge_list","remove_key","remove_keys","set_key"],"math":["round"],"max_flow":["get_flow","get_paths"],"merge":["node","relationship"],"meta":["reset","stats_offline","stats_online","update"],"meta_util":["schema"],"mgps":["await_indexes","validate_predicate","version"],"migrate":[],"neighbors":["at_hop","by_hop"],"node":["degree_in","degree_out","relationship_exists","relationship_types","relationships_exist"],"node2vec":["get_embeddings","help","set_embeddings"],"node2vec_online":["get","help","reset","set_streamwalk_updater","set_word2vec_learner","update"],"node_similarity":["cosine","cosine_pairwise","jaccard","jaccard_pairwise","overlap","overlap_pairwise"],"nodes":["delete","link","relationship_types","relationships_exist"],"nxalg":["all_shortest_paths","all_simple_paths","ancestors","betweenness_centrality","bfs_edges","bfs_predecessors","bfs_successors","bfs_tree","biconnected_components","bridges","center","chain_decomposition","check_planarity","clustering","communicability","core_number","degree_assortativity_coefficient","descendants","dfs_postorder_nodes","dfs_predecessors","dfs_preorder_nodes","dfs_successors","dfs_tree","diameter","dominance_frontiers","dominating_set","edge_bfs","edge_dfs","find_cliques","find_cycle","flow_hierarchy","global_efficiency","greedy_color","has_eulerian_path","has_path","immediate_dominators","is_arborescence","is_at_free","is_bipartite","is_branching","is_chordal","is_distance_regular","is_edge_cover","is_eulerian","is_forest","is_isolate","is_isomorphic","is_semieulerian","is_simple_path","is_strongly_regular","is_tournament","is_tree","isolates","jaccard_coefficient","k_clique_communities","k_components","k_edge_components","local_efficiency","lowest_common_ancestor","maximal_matching","minimum_spanning_tree","multi_source_dijkstra_path","multi_source_dijkstra_path_length","node_boundary","node_connectivity","non_randomness","pagerank","reciprocity","shortest_path","shortest_path_length","simple_cycles","strongly_connected_components","topological_sort","triadic_census","voronoi_cells","wiener_index"],"pagerank":["get"],"pagerank_online":["get","set","update"],"path":["combine","create","elements","expand","expand_config","slice","subgraph_all","subgraph_nodes"],"periodic":["delete","iterate"],"refactor":["categorize","clone_nodes","clone_subgraph","clone_subgraph_from_paths","collapse_node","delete_and_reconnect","extract_node","from","invert","merge_nodes","normalize_as_boolean","rename_label","rename_node_property","rename_type","rename_type_property","to"],"search":["node","node_all"],"set_cover":["cp_solve","greedy"],"set_property":["copyPropertyNode2Node","copyPropertyNode2Rel","copyPropertyRel2Node","copyPropertyRel2Rel"],"temporal":["format"],"text":["compare_cleaned","distance","format","indexOf","join","regexGroups","regreplace","replace"],"tgn":["get","get_results","predict_link_score","reset","set_eval","set_params","train_and_eval","update"],"tsp":["solve"],"union_find":["connected"],"util_module":["md5"],"uuid_generator":["get"],"vrp":["route"],"weakly_connected_components":["get"],"xml_module":["load","parse"]};
+var EX={
+pr:{cy:'MERGE (a:Node {id: 1}) MERGE (b:Node {id: 0}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 2}) MERGE (b:Node {id: 0}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 3}) MERGE (b:Node {id: 0}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 4}) MERGE (b:Node {id: 0}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 5}) MERGE (b:Node {id: 0}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 6}) MERGE (b:Node {id: 0}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 0}) MERGE (b:Node {id: 7}) CREATE (a)-[:RELATION]->(b);',alg:'pr',want:{1:0.0546896,0:0.333607,2:0.0546896,3:0.0546896,4:0.0546896,5:0.0546896,6:0.0546896,7:0.338255}},
+bc:{cy:'MERGE (a:Node {id: 0}) MERGE (b:Node {id: 1}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 1}) MERGE (b:Node {id: 2}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 3}) MERGE (b:Node {id: 1}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 4}) MERGE (b:Node {id: 5}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 5}) MERGE (b:Node {id: 6}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 7}) MERGE (b:Node {id: 5}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 8}) MERGE (b:Node {id: 9}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 9}) MERGE (b:Node {id: 10}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 11}) MERGE (b:Node {id: 9}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 1}) MERGE (b:Node {id: 5}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 5}) MERGE (b:Node {id: 9}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 2}) MERGE (b:Node {id: 4}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 6}) MERGE (b:Node {id: 11}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 3}) MERGE (b:Node {id: 8}) CREATE (a)-[:RELATION]->(b);',alg:'bc',want:{0:0,1:0.109091,2:0.0272727,3:0,4:0.0454545,5:0.2,6:0.0636364,7:0,8:0.0181818,9:0.0909091,10:0,11:0.0181818}},
+dg:{cy:'MERGE (a:Node {id: 1}) MERGE (b:Node {id: 0}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 1}) MERGE (b:Node {id: 10}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 2}) MERGE (b:Node {id: 1}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 2}) MERGE (b:Node {id: 10}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 2}) MERGE (b:Node {id: 8}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 3}) MERGE (b:Node {id: 10}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 4}) MERGE (b:Node {id: 2}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 4}) MERGE (b:Node {id: 10}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 5}) MERGE (b:Node {id: 2}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 5}) MERGE (b:Node {id: 10}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 6}) MERGE (b:Node {id: 2}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 7}) MERGE (b:Node {id: 2}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 8}) MERGE (b:Node {id: 2}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 8}) MERGE (b:Node {id: 10}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 9}) MERGE (b:Node {id: 10}) CREATE (a)-[:RELATION]->(b);\nMERGE (a:Node {id: 10}) MERGE (b:Node {id: 9}) CREATE (a)-[:RELATION]->(b);',alg:'din',want:{1:0.1,0:0.1,10:0.7,2:0.5,8:0.1,3:0,4:0,5:0,6:0,7:0,9:0.1}}};
+function parseCy(s){var nodes=[],edges=[],seen={};s.split(';').forEach(function(st){if(!st.trim())return;var vars={};
+ st.replace(/(?:MERGE|CREATE)\s*\((\w+)\s*:\s*(\w+)\s*\{\s*id\s*:\s*(-?\d+)\s*\}\s*\)/gi,function(_,v,l,id){id=+id;vars[v]=id;if(!(id in seen)){seen[id]=1;nodes.push(id);}return '';});
+ var re=/\((\w+)\)\s*(<?)-\s*\[\s*\w*\s*:?\s*(\w*)[^\]]*\]\s*-(>?)\s*\((\w+)\)/g,m;while((m=re.exec(st))){var a=vars[m[1]],b=vars[m[5]];if(a===undefined||b===undefined)continue;if(m[2]==='<')edges.push([b,a]);else edges.push([a,b]);}});
+ return {nodes:nodes,edges:edges};}
+function pagerank(G,d,eps,maxIt){d=d||0.85;eps=eps||1e-5;maxIt=maxIt||100;var n=G.nodes.length,out={},r={};G.nodes.forEach(function(v){out[v]=[];r[v]=1/n;});G.edges.forEach(function(e){out[e[0]].push(e[1]);});
+ for(var it=0;it<maxIt;it++){var dang=0;G.nodes.forEach(function(v){if(!out[v].length)dang+=r[v];});var nr={};G.nodes.forEach(function(v){nr[v]=(1-d)/n+d*dang/n;});
+  G.nodes.forEach(function(v){out[v].forEach(function(w){nr[w]+=d*r[v]/out[v].length;});});var diff=0;G.nodes.forEach(function(v){diff+=Math.abs(nr[v]-r[v]);});r=nr;if(diff<eps)break;}return r;}
+function betweenness(G,directed,norm){var adj={},C={};G.nodes.forEach(function(v){adj[v]=[];C[v]=0;});G.edges.forEach(function(e){adj[e[0]].push(e[1]);if(!directed)adj[e[1]].push(e[0]);});
+ G.nodes.forEach(function(s){var S=[],P={},sig={},d={},Q=[s];G.nodes.forEach(function(v){P[v]=[];sig[v]=0;d[v]=-1;});sig[s]=1;d[s]=0;
+  while(Q.length){var v=Q.shift();S.push(v);adj[v].forEach(function(w){if(d[w]<0){d[w]=d[v]+1;Q.push(w);}if(d[w]===d[v]+1){sig[w]+=sig[v];P[w].push(v);}});}
+  var dl={};G.nodes.forEach(function(v){dl[v]=0;});while(S.length){var w=S.pop();P[w].forEach(function(v){dl[v]+=sig[v]/sig[w]*(1+dl[w]);});if(w!==s)C[w]+=dl[w];}});
+ var n=G.nodes.length;G.nodes.forEach(function(v){if(!directed)C[v]/=2;if(norm&&n>2)C[v]*=(directed?1:2)/((n-1)*(n-2));});return C;}
+function degree(G,type){var D={};G.nodes.forEach(function(v){D[v]=0;});G.edges.forEach(function(e){if(type!=='in')D[e[0]]++;if(type!=='out')D[e[1]]++;});var n=G.nodes.length;G.nodes.forEach(function(v){D[v]=n>1?D[v]/(n-1):0;});return D;}
+function fmt(x){if(x===0)return '0';return String(+x.toPrecision(6));}
+function runAlg(G,alg){if(alg==='pr')return {col:'rank',v:pagerank(G)};if(alg==='bc')return {col:'betweenness_centrality',v:betweenness(G,true,true)};if(alg==='bcu')return {col:'betweenness_centrality',v:betweenness(G,false,true)};return {col:'degree',v:degree(G,{din:'in',dout:'out',dun:'undirected'}[alg])};}
+function table(G,res){var rows=G.nodes.map(function(v){return ['(:Node {id: '+v+'})',fmt(res.v[v])];});var w1=Math.max(16,4+Math.max.apply(null,rows.map(function(r){return r[0].length;}))),w2=Math.max(16,res.col.length+2);
+ function pad(s,w){while(s.length<w)s+=' ';return s;}var line='+'+Array(w1+2).join('-')+'+'+Array(w2+2).join('-')+'+';
+ return [line,'| '+pad('node',w1)+'| '+pad(res.col,w2)+'|',line].concat(rows.map(function(r){return '| '+pad(r[0],w1)+'| '+pad(r[1],w2)+'|';})).concat([line]).join('\n');}
+var cy=document.getElementById('cy'),alg=document.getElementById('alg'),ex=document.getElementById('ex'),tbl=document.getElementById('tbl'),cmp=document.getElementById('cmp');
+function compare(G,res,want){var worst=0,k=0;Object.keys(want).forEach(function(id){k++;var got=res.v[+id];var d=Math.abs(got-want[id]);if(d>worst)worst=d;});return {k:k,worst:worst};}
+var cur=null;
+function run(){var G=parseCy(cy.value);if(!G.nodes.length){tbl.textContent='No nodes found. Use MERGE (a:Label {id: N}) statements.';cmp.textContent='';return;}var res=runAlg(G,alg.value);tbl.textContent=table(G,res)+'\n'+G.nodes.length+' nodes, '+G.edges.length+' relationships';
+ if(cur&&EX[cur].alg===alg.value&&cy.value===EX[cur].cy){var c=compare(G,res,EX[cur].want);cmp.innerHTML=(c.worst<5e-6?'<span class="ok">Matches the docs table</span>':'<span class="bad">Differs from the docs table</span>')+': '+c.k+' of '+c.k+' rows, largest difference '+c.worst.toExponential(1)+' (docs print 6 significant digits; PageRank differs in the 6th digit because the stopping point of the iteration differs slightly).';}else cmp.textContent='';}
+function loadEx(k){cur=k;cy.value=EX[k].cy;alg.value=EX[k].alg;run();}
+document.getElementById('run').onclick=run;ex.onchange=function(){loadEx(ex.value);};cy.oninput=function(){};
+loadEx('pr');
+// CALL checker
+var ALL=[];Object.keys(REG).forEach(function(m){REG[m].forEach(function(p){ALL.push(m+'.'+p);});});
+function lev(a,b){a=a.toLowerCase();b=b.toLowerCase();var d=[];for(var i=0;i<=a.length;i++){d[i]=[i];}for(var j=1;j<=b.length;j++)d[0][j]=j;for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length];}
+function checkQ(q){var out=[],re=/\b([a-z_][\w]*)\.([A-Za-z_]\w*)\s*\(/g,m,p=0,f=0,seen={};while((m=re.exec(q))){var name=m[1]+'.'+m[2];if(seen[name])continue;seen[name]=1;if(!(m[1] in REG)){continue;}
+ if(REG[m[1]].indexOf(m[2])>=0){p++;out.push('✓ '+name+' is documented');}else{f++;var best=REG[m[1]].map(function(x){return [lev(x,m[2]),x];}).sort(function(a,b){return a[0]-b[0];})[0];out.push('✗ '+name+' is not a documented procedure of '+m[1]+(best?' (closest: '+m[1]+'.'+best[1]+')':''));}}
+ return {lines:out,p:p,f:f};}
+var Q0='MATCH (n)-[e]-(m)\nWITH COLLECT(n) AS nodes_subset, COLLECT(e) AS edges_subset\nCALL graph_analyzer.analyze_subgraph(nodes_subset, edges_subset) YIELD name, value\nRETURN name, value;\n\nMATCH (n1:Person), (n2:Person)\nCALL refactor.mergeNodes([n1, n2], {properties: "combine"}) YIELD node\nRETURN node;';
+var qel=document.getElementById('q');qel.value=Q0;
+function qrun(){var r=checkQ(qel.value);document.getElementById('qres').textContent=(r.lines.length?r.lines.join('\n'):'no module.procedure( calls for documented modules found')+'\npass '+r.p+', fail '+r.f;}
+document.getElementById('qgo').onclick=qrun;qrun();
+// self-tests
+function close(k){var G=parseCy(EX[k].cy),res=runAlg(G,EX[k].alg);return compare(G,res,EX[k].want).worst<5e-6;}
+var T=[[close('pr'),'pagerank docs table'],[close('bc'),'betweenness docs table'],[close('dg'),'degree in docs table'],
+[parseCy(EX.bc.cy).nodes.length===12&&parseCy(EX.bc.cy).edges.length===14,'parser counts'],
+[(function(){var G=parseCy('MERGE (a:N {id: 1}) MERGE (b:N {id: 2}) CREATE (a)<-[:R]-(b);');return G.edges[0][0]===2&&G.edges[0][1]===1;})(),'reverse arrow'],
+[(function(){var G=parseCy(EX.pr.cy),r=pagerank(G),s=0;G.nodes.forEach(function(v){s+=r[v];});return Math.abs(s-1)<1e-9;})(),'pagerank sums to 1'],
+[(function(){var G=parseCy(EX.dg.cy),d=degree(G,'undirected');return Math.abs(d[10]-0.8)<1e-12;})(),'undirected degree'],
+[checkQ('CALL nxalg.voronoi_cells() YIELD weiner_index').f===0&&checkQ('CALL nxalg.wienerindex()').f===1,'nxalg names'],
+[/merge_nodes/.test(checkQ('CALL refactor.mergeNodes([n])').lines[0]),'suggests merge_nodes'],
+[checkQ('CALL text.regreplace("a","b","c")').p===1,'regreplace documented'],
+[checkQ(Q0).p===1&&checkQ(Q0).f===1,'sample query'],[ALL.length>=300,'registry size']];
+var pass=T.filter(function(t){return t[0];}).length;document.getElementById('st').textContent='pass '+pass+', fail '+(T.length-pass)+(pass<T.length?' ('+T.filter(function(t){return !t[0];}).map(function(t){return t[1];}).join(', ')+')':'');
+})();
+</script>
+</body>
+</html>
