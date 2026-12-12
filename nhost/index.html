@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The OAuth sign-in guide links two API pages that 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="docs.nhost.io's OAuth provider sign-in guide links GET /v1/signin/provider/{provider} and its callback to reference URLs that return 404 (check: 524 of 526 internal links pass). A two-line docs fix tested on the nhost/nhost source, a passive audit, and an in-browser PKCE sign-in planner built from the Auth OpenAPI spec.">
+<meta property="og:title" content="Nhost's OAuth sign-in guide links two API reference pages that 404.">
+<meta property="og:description" content="A two-line fix with a docs link check (526 of 526 on the patched source) and an in-browser PKCE sign-in planner. Job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/nhost/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080808;--s1:#101010;--s2:#171717;--line:#262626;--line2:#3a3a3a;--txt:#f5f5f5;--body:#a3a3a3;--mute:#8a8a8a;--brand:#0066ff;--brand2:#2563eb;--dark:#00398e;--sky:#8cc1f2;--red:#ff5c6c;--green:#34d399;--warn:#fbbf24;--r:8px;--sans:"Inter",ui-sans-serif,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.65 var(--sans)}
+a{color:var(--sky)}a:hover{color:#fff}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{border-bottom:1px solid var(--line);font:500 .78rem/1.5 var(--mono);color:var(--mute);padding:.6rem 0;background:#000}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}.bar b{color:var(--txt)}
+h1,h2,h3{color:var(--txt);line-height:1.12;letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(1.9rem,5.2vw,3.2rem);font-weight:700;margin:.9rem 0 1rem}
+h2{font-size:clamp(1.5rem,3.6vw,2.15rem);font-weight:700;margin:.4rem 0 1rem}
+h3{font-size:1.04rem;font-weight:600;margin:0 0 .4rem}
+.kicker{font:600 .74rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--sky)}
+section{padding:3.4rem 0;border-bottom:1px solid var(--line)}
+.hero{background:radial-gradient(ellipse at 75% -20%,rgba(0,102,255,.35),transparent 60%),var(--bg)}
+.quote{font:.86rem/1.6 var(--mono);background:var(--s1);border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:var(--r);padding:.9rem 1rem;color:var(--txt);white-space:pre-wrap;word-break:break-word}
+.qsrc{font-size:.82rem;color:var(--mute);margin:.45rem 0 0}
+.lead{font-size:1.08rem;max-width:46rem}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem}
+.btn{display:inline-block;padding:.65rem 1.2rem;border-radius:var(--r);font-weight:600;text-decoration:none;font-size:.95rem;border:1px solid transparent;cursor:pointer;font-family:var(--sans)}
+.btn.p{background:var(--brand);color:#fff}.btn.p:hover{background:var(--brand2);color:#fff}
+.btn.s{border-color:var(--line2);color:var(--txt);background:var(--bg)}.btn.s:hover{border-color:#fff}
+code,.mono{font-family:var(--mono);font-size:.88em}
+code{background:var(--s2);border-radius:4px;padding:.08rem .35rem;color:#e5e5e5;overflow-wrap:anywhere}
+pre{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:1rem;overflow-x:auto;font:.78rem/1.6 var(--mono);color:#e5e5e5;margin:1rem 0}
+pre code{background:none;padding:0;overflow-wrap:normal}
+.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(14.5rem,1fr));gap:.75rem;margin-top:1rem}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:1rem}
+.ev .card{font:.78rem/1.55 var(--mono)}
+.ev .n{color:var(--mute);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em}
+.ev .u{color:var(--txt);word-break:break-word;margin:.25rem 0}
+.bad{color:var(--red);font-weight:600}.ok{color:var(--green);font-weight:600}.warn{color:var(--warn);font-weight:600}
+.tw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:.9rem}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:.6rem .55rem;text-align:left;vertical-align:top}
+.tbl th{color:var(--txt);font-weight:600;font-size:.76rem;text-transform:uppercase;letter-spacing:.04em}
+details{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:.9rem 1rem;margin-top:1.25rem}
+summary{cursor:pointer;color:var(--txt);font-weight:600}
+details p{font-size:.92rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem;margin-top:1.25rem}
+.fit p{margin:0;font-size:.94rem}
+.lab{background:var(--s1);border:1px solid var(--line2);border-radius:12px;padding:1rem;margin-top:1.25rem}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.6rem .9rem}
+label{display:block;font-weight:600;color:var(--txt);font-size:.84rem;margin:.55rem 0 .25rem}
+input[type=text],select,textarea{width:100%;font:.8rem/1.5 var(--mono);padding:.55rem .65rem;border:1px solid var(--line2);border-radius:var(--r);color:#e5e5e5;background:#000}
+textarea{min-height:4.5rem;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);outline-offset:1px}
+.hint{font-size:.8rem;color:var(--mute);margin:.25rem 0 0}
+.out{font:.78rem/1.55 var(--mono);background:#000;border:1px solid var(--line);border-radius:var(--r);padding:.75rem;margin-top:.75rem;white-space:pre-wrap;word-break:break-all;color:#e5e5e5}
+.cta{background:radial-gradient(ellipse at 10% 120%,rgba(0,102,255,.3),transparent 60%),#000}
+footer{padding:2rem 0;font-size:.85rem;color:var(--mute)}
+@media (max-width:480px){.tbl{font-size:.8rem}.tbl th,.tbl td{padding:.45rem .35rem}pre{font-size:.72rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span><b>Independent engineering work sample</b> · not affiliated with Nhost</span><span>Kanishk Thakar · 12 Dec 2026 · open application, engineering</span></div></div>
+
+<section class="hero"><div class="wrap">
+<div class="kicker">docs.nhost.io/products/auth/providers/sign-in-provider · checked 12 Dec 2026</div>
+<div class="quote" style="margin-top:1rem">“The Auth and Storage REST APIs have machine-readable OpenAPI specs; see the optional links below rather than inferring endpoints from prose.”</div>
+<p class="qsrc">Nhost’s note to readers and agents, <a href="https://docs.nhost.io/llms.txt">docs.nhost.io/llms.txt</a></p>
+<h1>Follow the API links in the OAuth sign-in guide.<br>Both answer 404.</h1>
+<p class="lead">At the end of “Sign In with OAuth Providers”, the guide points to the API reference for <code>GET /v1/signin/provider/{provider}</code> and its <code>/callback</code>. Both links go to <code>/reference/auth/get-signin-provider-%7Bprovider%7D</code>, but the reference generator publishes those pages at <code>…-provider-provider</code>. They are the only 2 of 526 internal links in the docs source that miss. I wrote the two-line fix and a link check for the docs build. For the engineering work itself, I built an in-browser PKCE sign-in planner from your Auth OpenAPI spec. It generates the verifier and S256 challenge, builds the provider URL, validates every parameter against the spec, and prepares the <code>/token/exchange</code> call.</p>
+<div class="btns"><a class="btn p" href="#demo">Try the PKCE planner</a><a class="btn s" href="#found">See the evidence</a></div>
+</div></section>
+
+<section id="evidence"><div class="wrap">
+<div class="kicker">Live evidence · 12 Dec 2026, 03:42 and 03:43 UTC · same result both runs</div>
+<h2>The two links, and where the pages really are</h2>
+<div class="ev">
+<div class="card"><div class="n">broken link 1 of 2</div><div class="u">GET /v1/signin/provider/{provider}</div><div>/reference/auth/get-signin-provider-%7Bprovider%7D → <span class="bad">404</span></div><div>published at …/get-signin-provider-provider → <span class="ok">200</span> “Sign in with an OAuth2 provider”</div></div>
+<div class="card"><div class="n">broken link 2 of 2</div><div class="u">GET /v1/signin/provider/{provider}/callback</div><div>…/get-signin-provider-%7Bprovider%7D-callback → <span class="bad">404</span></div><div>published at …/get-signin-provider-provider-callback → <span class="ok">200</span> “OAuth2 provider callback endpoint”</div></div>
+<div class="card"><div class="n">the other 524</div><div class="u">internal links in 219 source files</div><div>all point at one of the 317 pages in the docs sitemap</div><div class="ok">pass</div></div>
+<div class="card"><div class="n">also: nhost.io sitemap</div><div class="u">/careers/senior-software-engineer-backend-operations</div><div>listed in sitemap-0.xml → <span class="bad">404</span></div><div>1 of 187 sitemap URLs; the careers page shows 0 open roles</div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<div class="kicker">What I found</div>
+<h2>526 internal links. Two point at a page name the generator never makes.</h2>
+<p>In the source, <code>products/auth/providers/sign-in-provider.mdx</code> lines 169–170 link to <code>/reference/auth/get-signin-provider-{provider}</code>. The API reference pages are generated from <code>auth.json</code>, and the generator turns <code>{provider}</code> into <code>provider</code>: the sitemap lists <code>get-signin-provider-provider</code>, <code>…-provider-callback</code>, <code>…-provider-callback-tokens</code> and the POST callback. The browser encodes the braces and lands on the docs 404.</p>
+<p>This is the guide for the OAuth and PKCE flow, and these two links are where a developer goes to see the exact query parameters. The same link text is copied into <code>llms-full.txt</code>, so agents following your own advice to use the spec hit the same dead end.</p>
+<div class="tw"><table class="tbl">
+<thead><tr><th>Checked 12 Dec 2026</th><th>Docs today</th><th>Patched source</th></tr></thead>
+<tbody>
+<tr><td>Docs source files (nhost/nhost 5addbf4)</td><td>219</td><td>219</td></tr>
+<tr><td>Published pages (docs sitemap)</td><td>317</td><td>317</td></tr>
+<tr><td>Internal links to a page that doesn’t exist</td><td class="bad">2 (both in sign-in-provider.mdx)</td><td class="ok">0</td></tr>
+<tr><td>Same links in llms-full.txt (1,388 relative links)</td><td class="bad">2 → 404</td><td class="ok">0 after rebuild</td></tr>
+<tr><td><code>check_doc_links.py</code></td><td class="bad">pass 524, fail 2</td><td class="ok">pass 526, fail 0</td></tr>
+</tbody></table></div>
+
+<details><summary>Full audit (passive, 12 Dec 2026)</summary>
+<p><b>Routing / SEO.</b> nhost.io: robots.txt allows everything and names a sitemap index with one child, 187 URLs. 186 return 200 and are self-canonical with title, description, og:image and <code>index,follow</code>; <code>/careers/senior-software-engineer-backend-operations</code> is listed but returns 404. 174 pages have one h1; 13 have two to seven. docs.nhost.io (Astro Starlight): 317 sitemap URLs, all 200 and self-canonical; 106 have no meta description and 15 share a title (“Overview | Nhost Documentation” and similar section indexes); 37 have more than one h1. <code>http://</code> 308s to https; made-up paths return real 404s on both hosts. <code>nhost.io/llms.txt</code> returns 404 (the docs host has one).</p>
+<p><b>Agent-facing files.</b> <code>docs.nhost.io/llms.txt</code> and everything it links (llms-small.txt, llms-full.txt, the Auth and Storage OpenAPI specs in JSON and YAML, two Cloud GraphQL schemas) return 200. Both OpenAPI specs: 68 + 13 operations, every one with a unique operationId, 111 <code>$ref</code>s that all resolve, no unused schemas. In llms-full.txt, 248 of 453 relative link targets are not pages: 246 are images (expected for a text export) and 2 are the links above.</p>
+<p><b>Accessibility basics.</b> <code>lang="en"</code> on all 503 pages that returned 200. Heading structure is the main gap: 50 pages across both hosts have more than one h1.</p>
+<p><b>Performance basics.</b> nhost.io’s homepage is about 129 KB of prerendered HTML from Vercel’s cache.</p>
+<p><b>Passive security hygiene.</b> nhost.io sends HSTS (2 years) and <code>X-Frame-Options: SAMEORIGIN</code>; no CSP, Referrer-Policy or Permissions-Policy, and <code>/.well-known/security.txt</code> returns 404.</p>
+<p><b>Functional check.</b> The careers page’s “See open roles” leads to “0 open roles”; the working route is the <code>careers@nhost.io</code> mailto, which I used as the contact for this page.</p>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<div class="kicker">The fix</div>
+<h2>Link to the slug the generator publishes.</h2>
+<p>Two lines in <code>docs/src/content/docs/products/auth/providers/sign-in-provider.mdx</code>. The link text keeps the readable <code>{provider}</code>; only the target changes.</p>
+<pre><code>-- [GET /v1/signin/provider/{ '{provider}' }](/reference/auth/get-signin-provider-{provider}) in the API reference
+-- [GET /v1/signin/provider/{ '{provider}' }/callback](/reference/auth/get-signin-provider-{provider}-callback) in the API reference
++- [GET /v1/signin/provider/{ '{provider}' }](/reference/auth/get-signin-provider-provider) in the API reference
++- [GET /v1/signin/provider/{ '{provider}' }/callback](/reference/auth/get-signin-provider-provider-callback) in the API reference</code></pre>
+<p><code>check_doc_links.py</code> reads every <code>.md</code>/<code>.mdx</code> under the docs content folder, collects each <code>](/path)</code> link (anchors and query strings stripped, images and files skipped) and fails any path that isn’t in the published sitemap. Run in CI against the freshly built sitemap, it catches renamed pages and generator slugs before deploy.</p>
+<pre><code>$ python3 check_doc_links.py docs/src/content/docs https://docs.nhost.io/sitemap-0.xml   # 12 Dec 2026 03:43 UTC
+FAIL products/auth/providers/sign-in-provider.mdx:169 links /reference/auth/get-signin-provider-{provider} (not a published page)
+FAIL products/auth/providers/sign-in-provider.mdx:170 links /reference/auth/get-signin-provider-{provider}-callback (not a published page)
+source files 219 | published pages 317 | internal links pass 524, fail 2
+
+$ python3 check_doc_links.py patched/docs/src/content/docs docs-sitemap-0.xml
+source files 219 | published pages 317 | internal links pass 526, fail 0</code></pre>
+<p>One line proves it after deploy:</p>
+<pre><code>curl -s https://docs.nhost.io/products/auth/providers/sign-in-provider | grep -c '%7Bprovider%7D'   # today 2, after the fix 0</code></pre>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<div class="kicker">For the job itself</div>
+<h2>PKCE sign-in planner</h2>
+<p>Everything here comes from <a href="https://docs.nhost.io/openapi/auth.json">auth.json</a> and the PKCE guide: the 16 providers in the <code>SignInProvider</code> enum, each query parameter’s constraints (<code>locale</code> 2–3 characters, <code>displayName</code> at most 32 and the Unicode pattern, <code>redirectTo</code> a URI, <code>codeChallenge</code> exactly 43 base64url characters), and the <code>TokenExchangeRequest</code> body (<code>code</code>, <code>codeVerifier</code> 43–128 characters). The verifier is random and the challenge is SHA-256 via WebCrypto. Nothing leaves the page.</p>
+<div class="lab">
+<div class="row">
+<div><label for="sub">subdomain</label><input type="text" id="sub" value="myproject"></div>
+<div><label for="reg">region</label><input type="text" id="reg" value="eu-central-1"></div>
+<div><label for="prov">provider</label><select id="prov"></select></div>
+<div><label for="red">redirectTo</label><input type="text" id="red" value="https://my-app.com/verify"></div>
+<div><label for="roles">allowedRoles (comma-separated)</label><input type="text" id="roles" value="user,me"></div>
+<div><label for="drole">defaultRole</label><input type="text" id="drole" value="user"></div>
+<div><label for="loc">locale</label><input type="text" id="loc" value="en"></div>
+<div><label for="dn">displayName</label><input type="text" id="dn" value="John Smith"></div>
+</div>
+<div class="btns" style="margin-top:.9rem"><button class="btn p" id="go">Generate verifier and URL</button><button class="btn s" id="bad">Load bad inputs</button></div>
+<div class="out" id="res" aria-live="polite"></div>
+<label for="back">After the provider redirects back: paste the redirect URL</label>
+<textarea id="back" spellcheck="false"></textarea>
+<div class="btns" style="margin-top:.6rem"><button class="btn p" id="ex">Prepare token exchange</button></div>
+<div class="out" id="exres" aria-live="polite"></div>
+</div>
+<p style="margin-top:1rem"><b>How it works.</b> The verifier is 64 random bytes encoded as base64url (86 characters, inside the 43–128 range). The challenge is <code>base64url(SHA-256(verifier))</code> without padding, which is always 43 characters and matches the spec’s <code>^[A-Za-z0-9_-]{43}$</code>. Arrays use the spec’s <code>form</code>, non-exploded style (<code>allowedRoles=user,me</code>). The redirect step reads <code>code</code> from the URL, builds the <code>POST https://{subdomain}.auth.{region}.nhost.run/v1/token/exchange</code> body, and re-derives the challenge from the stored verifier to confirm the server would accept the pair. The self-tests include the RFC 7636 Appendix B vector. Self-tests: <span id="st">running…</span></p>
+</div></section>
+
+<section><div class="wrap">
+<div class="kicker">Engineering · open application · remote</div>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. Your careers page asks what I’d do and what I’ve built, so here it is.</p>
+<div class="grid2 fit">
+<div class="card"><h3>What I’d do</h3><p>Keep the docs, the generated API reference and the agent-facing files consistent (this page’s link check is the first piece), and build on the AI toolkit and the Backend MCP Server, where my LLM work fits.</p></div>
+<div class="card"><h3>What I’ve built: backends</h3><p>FastAPI + Next.js + Expo skin-analysis workflows for US clients at Taiuo Tech, with photo-quality gates and structured response validation; PostgreSQL, Docker, TypeScript and Python are daily tools.</p></div>
+<div class="card"><h3>What I’ve built: AI and agents</h3><p>An on-device speech-to-speech pipeline (ASR, LLM and TTS on MLX) streaming 24 kHz PCM over WebSockets, and Ollama-based voice agents with Playwright, approvals and receipts for every action.</p></div>
+<div class="card"><h3>“For developers, by developers”</h3><p>The planner above is the tool I wanted while reading the PKCE guide: spec-checked inputs, a verifier that persists, and a token exchange I can verify before I send it.</p></div>
+<div class="card"><h3>“Remote, global, async”</h3><p>From Mumbai (IST) I can overlap with European or US hours, write async, and start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the two links and the link check shipped this week?</h2>
+<p>I can open the PR in nhost/nhost with the check wired into the docs build.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/nhost">code for this page</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with Nhost. Nhost did not commission or review it.</div></footer>
+
+<script>
+(function(){
+var PROVIDERS=["apple","github","google","linkedin","discord","spotify","twitch","gitlab","bitbucket","workos","azuread","entraid","strava","facebook","windowslive","twitter"];
+var sel=document.getElementById('prov');PROVIDERS.forEach(function(p){var o=document.createElement('option');o.value=o.textContent=p;sel.appendChild(o);});sel.value='github';
+function b64u(bytes){var s='';bytes.forEach(function(b){s+=String.fromCharCode(b);});return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function challenge(v){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)).then(function(h){return b64u(new Uint8Array(h));});}
+function newVerifier(){var a=new Uint8Array(64);crypto.getRandomValues(a);return b64u(a);}
+var DN=/^[\p{L}\p{N}\p{S} ,.'-]+$/u;
+function validate(p){var E=[];
+ if(!/^[a-z0-9-]+$/.test(p.sub))E.push('subdomain: lowercase letters, digits and dashes');
+ if(!/^[a-z0-9-]+$/.test(p.reg))E.push('region: e.g. eu-central-1');
+ if(PROVIDERS.indexOf(p.prov)<0)E.push('provider "'+p.prov+'" is not in the SignInProvider enum');
+ if(p.red){try{var u=new URL(p.red);if(!/^https?:$/.test(u.protocol))E.push('redirectTo should be an http(s) URI');}catch(e){E.push('redirectTo is not a URI');}}
+ if(p.loc&&(p.loc.length<2||p.loc.length>3))E.push('locale must be 2 or 3 characters');
+ if(p.dn&&(p.dn.length>32||!DN.test(p.dn)))E.push('displayName must match the spec pattern and be at most 32 characters');
+ if(p.drole&&p.roles.length&&p.roles.indexOf(p.drole)<0)E.push('defaultRole "'+p.drole+'" is not in allowedRoles');
+ if(p.cc&&!/^[A-Za-z0-9_-]{43}$/.test(p.cc))E.push('codeChallenge must be 43 base64url characters');
+ return E;}
+function buildUrl(p){var q=[];function add(k,v){if(v!==''&&v!=null)q.push(k+'='+encodeURIComponent(v).replace(/%2C/g,','));}
+ if(p.roles.length)add('allowedRoles',p.roles.join(','));add('defaultRole',p.drole);add('displayName',p.dn);add('locale',p.loc);add('redirectTo',p.red);add('codeChallenge',p.cc);
+ return 'https://'+p.sub+'.auth.'+p.reg+'.nhost.run/v1/signin/provider/'+p.prov+(q.length?'?'+q.join('&'):'');}
+function val(id){return document.getElementById(id).value.trim();}
+var state={verifier:null,challenge:null};
+function esc(s){return String(s).replace(/[&<>]/g,function(x){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[x];});}
+function go(){var v=newVerifier();challenge(v).then(function(c){state.verifier=v;state.challenge=c;var p={sub:val('sub'),reg:val('reg'),prov:sel.value,red:val('red'),roles:val('roles').split(',').map(function(s){return s.trim();}).filter(Boolean),drole:val('drole'),loc:val('loc'),dn:val('dn'),cc:c};
+ var E=validate(p),res=document.getElementById('res');
+ res.innerHTML=(E.length?'<span class="bad">'+E.length+' problem'+(E.length>1?'s':'')+'</span>\n'+E.map(function(e){return '✗ '+esc(e);}).join('\n')+'\n\n':'<span class="ok">All parameters match auth.json.</span>\n\n')+
+ 'codeVerifier ('+v.length+' chars, keep it, e.g. localStorage "nhost_pkce_verifier"):\n'+v+'\n\ncodeChallenge (S256, '+c.length+' chars):\n'+c+'\n\nSend the user to:\n'+esc(buildUrl(p));
+ document.getElementById('back').value=(p.red||'https://my-app.com/verify')+'?code=EXAMPLE-AUTH-CODE&state=';});}
+function exch(){var t=val('back'),out=document.getElementById('exres'),code;try{code=new URL(t).searchParams.get('code');}catch(e){out.innerHTML='<span class="bad">Not a URL.</span>';return;}
+ if(!code){out.innerHTML='<span class="bad">No code in the redirect.</span> Without codeChallenge the callback carries a refresh token instead of a code.';return;}
+ if(!state.verifier){out.innerHTML='<span class="bad">No stored verifier.</span> The flow must start in the same browser.';return;}
+ var body={code:code,codeVerifier:state.verifier};challenge(state.verifier).then(function(c){
+ out.innerHTML='POST https://'+esc(val('sub'))+'.auth.'+esc(val('reg'))+'.nhost.run/v1/token/exchange\nContent-Type: application/json\n\n'+esc(JSON.stringify(body,null,2))+'\n\nSHA256(codeVerifier) = '+c+(c===state.challenge?'  <span class="ok">matches the challenge sent</span>':'  <span class="bad">does not match</span>')+'\nThe code is single-use and expires after 5 minutes (PKCE guide).';});}
+document.getElementById('go').onclick=go;document.getElementById('ex').onclick=exch;
+document.getElementById('bad').onclick=function(){document.getElementById('red').value='my-app/verify';document.getElementById('loc').value='english';document.getElementById('dn').value='John <Smith> the Third of Somewhere Far';document.getElementById('drole').value='admin';go();};
+go();
+// self-tests
+var T=[];
+challenge('dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk').then(function(c){T.push([c==='E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM','RFC 7636 vector']);
+ var v=newVerifier();T.push([v.length>=43&&v.length<=128&&/^[A-Za-z0-9_-]+$/.test(v),'verifier length/charset']);
+ return challenge(v);}).then(function(c){T.push([/^[A-Za-z0-9_-]{43}$/.test(c),'challenge matches spec pattern']);
+ var good={sub:'myproject',reg:'eu-central-1',prov:'github',red:'https://my-app.com/verify',roles:['user','me'],drole:'user',loc:'en',dn:'John Smith',cc:c};
+ T.push([validate(good).length===0,'good inputs pass']);
+ T.push([validate({sub:'x',reg:'y',prov:'myspace',red:'nope',roles:['user'],drole:'admin',loc:'english',dn:'a{b}',cc:'short'}).length===6,'six bad inputs']);
+ T.push([PROVIDERS.length===16,'16 providers']);
+ T.push([buildUrl(good).indexOf('allowedRoles=user,me')>0&&buildUrl(good).indexOf('/v1/signin/provider/github?')>0,'url form style']);
+ T.push([validate(Object.assign({},good,{dn:'José Ñúñez'})).length===0,'unicode displayName ok']);
+ var pass=T.filter(function(t){return t[0];}).length;document.getElementById('st').textContent='pass '+pass+', fail '+(T.length-pass)+(pass<T.length?' ('+T.filter(function(t){return !t[0];}).map(function(t){return t[1];}).join(', ')+')':'');});
+})();
+</script>
+</body>
+</html>
