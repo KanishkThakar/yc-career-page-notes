@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>pipecat-kalpa can’t ask for the 8 kHz your docs suggest for phone calls · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The Kalpa API streams at 7 sample rates (8–48 kHz) and the docs suggest 8 kHz for telephony. Both pipecat-kalpa services pin 24 kHz, never send sample_rate, and raise a bare TypeError if you pass one. A 12-test fix, a passive docs audit, and an in-browser chunk_length_schedule planner.">
+<meta property="og:title" content="pipecat-kalpa can’t ask for the 8 kHz your docs suggest for phone calls.">
+<meta property="og:description" content="2 of 2 Pipecat services pin 24 kHz and raise TypeError on sample_rate. Fix with tests, and a chunk-schedule planner for the DevRel / FDE role.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/kalpa-labs/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&family=Space+Mono&family=Anek+Devanagari:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--bg2:#f7f7f7;--ink:#07080b;--txt:#2a2b30;--mut:#5f6168;--line:#ebebeb;--line2:#dddddd;--dark:#050609;--dark2:#0b0c0f;--ember:#c13b2a;--ok:#1f8f52;--chip:#f1f1f1;--r:14px;--font:Inter,"Anek Devanagari",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--display:"Space Grotesk","Anek Devanagari",ui-sans-serif,system-ui,sans-serif;--mono:"Space Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:15.5px/1.6 var(--font);overflow-x:hidden}
+a{color:var(--ink);text-underline-offset:3px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{background:var(--dark2);color:#b9bbc2;font:12px/1.5 var(--mono);padding:.6rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{background:var(--dark);color:#fff;padding:3.2rem 0 3rem}
+header.hero h1{color:#fff}header.hero .lead{color:#c9cbd1}header.hero code{background:rgba(255,255,255,.08);padding:.05rem .3rem;border-radius:6px}
+blockquote{margin:0 0 1.6rem;padding:.9rem 1.1rem;border-left:3px solid var(--ember);background:rgba(255,255,255,.05);border-radius:10px;font:13px/1.65 var(--mono);color:#fff;overflow-wrap:anywhere}
+blockquote cite{display:block;font:normal 12px var(--font);margin-top:.45rem;color:#9a9ca4}
+h1,h2,h3{color:var(--ink);font-family:var(--display);letter-spacing:-.03em}
+h1{font-size:clamp(1.9rem,5.4vw,3.2rem);line-height:1.04;margin:.2rem 0 1rem;font-weight:500}
+h2{font-size:clamp(1.45rem,3.6vw,2.2rem);line-height:1.08;margin:0 0 .8rem;font-weight:500}
+h3{font-size:1.06rem;margin:0 0 .35rem;font-weight:600;letter-spacing:-.015em}
+.lead{font-size:1.06rem;max-width:48rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-block;padding:.7rem 1.25rem;border-radius:999px;background:#f3f3f1;color:var(--ink);font:500 .93rem var(--font);text-decoration:none;border:1px solid #f3f3f1;cursor:pointer}
+.btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.ghost{background:#fff;border-color:var(--line2)}
+.btn.sm{padding:.42rem .85rem;font-size:.84rem}
+:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+section{padding:2.8rem 0;border-top:1px solid var(--line)}
+.kicker{font:12px/1.4 var(--mono);color:var(--ember);letter-spacing:.06em;text-transform:uppercase;margin:0 0 .6rem}
+.strip{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem;background:#fff;min-width:0}
+.card .n{font:11px/1.4 var(--mono);color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+code,.mono{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+.shot{font:12px/1.6 var(--mono);background:var(--bg2);border-radius:10px;padding:.7rem;overflow-wrap:anywhere;margin:.5rem 0;color:var(--ink)}
+.bad{color:var(--ember);font-weight:700}.good{color:var(--ok);font-weight:700}
+pre{background:var(--dark2);color:#e9eaee;border-radius:var(--r);padding:1rem;overflow-x:auto;font:12px/1.6 var(--mono);max-width:100%}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:34rem}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mut);background:var(--bg2)}
+details{border:1px solid var(--line);border-radius:var(--r);padding:.75rem 1rem;margin:.8rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.3rem 0}
+.demo{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;margin-top:1rem}
+.row{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr))}
+label{font:600 .8rem var(--font);color:var(--ink);display:block;margin:.7rem 0 .25rem}
+textarea,input,select{width:100%;padding:.6rem;border:1px solid var(--line2);border-radius:10px;font:.92rem var(--font);background:#fff;color:var(--ink)}
+textarea{min-height:7rem;resize:vertical}
+.out{margin-top:1rem;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.85rem;font-size:.92rem;overflow-wrap:anywhere}
+.part{border-left:3px solid var(--ink);padding:.35rem .7rem;margin:.5rem 0;background:var(--bg2);border-radius:0 8px 8px 0}
+.part.flush{border-color:var(--mut)}.part.word,.part.clause{border-color:var(--ember)}
+.part .m{font:11px var(--mono);color:var(--mut)}
+.live{font:13px/1.6 var(--mono);background:#fff;border:1px dashed var(--line2);border-radius:10px;padding:.6rem;min-height:3rem;margin-top:.6rem;overflow-wrap:anywhere}
+.live .sent{color:var(--mut)}
+.grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.cta{background:var(--dark);color:#c9cbd1;border-radius:var(--r);padding:1.6rem}.cta h2{color:#fff}.cta a{color:#fff}
+footer{padding:2rem 0 3rem;color:var(--mut);font-size:.82rem;border-top:1px solid var(--line)}
+.small{font-size:.86rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Kalpa Labs</span><span>Kanishk Thakar · 12 Dec 2026 · for Founding DevRel / FDE</span></div></div>
+
+<header class="hero"><div class="wrap">
+<blockquote>Set `sample_rate` to receive audio at the rate your pipeline runs at — for example 8 kHz for telephony or 48 kHz for WebRTC<cite>— docs.kalpalabs.ai/text-to-speech, “Sample rate”, read 12 Dec 2026</cite></blockquote>
+<h1>Follow your docs in Pipecat, pass <code>sample_rate=8000</code> for a phone line, and the agent dies on startup.</h1>
+<p class="lead">The API streams at 7 rates, 8 kHz to 48 kHz. Both services in <code>pipecat-kalpa</code> pin 24 kHz, and 0 of 2 send <code>sample_rate</code> to the API. They also pass your <code>**kwargs</code> straight through, so <code>KalpaTTSService(sample_rate=8000)</code> fails with Python’s <code>TypeError: … got multiple values for keyword argument 'sample_rate'</code>. The plugin’s README says “Do not pass sample_rate”. The API docs say to set it. I wrote a small fix: accept any rate the API accepts, forward it, and give a clear error otherwise (12 tests pass). For the DevRel and FDE work itself, I built a planner for <code>chunk_length_schedule</code> that shows where an LLM reply starts speaking, in English and Hindi.</p>
+<div class="btns"><a class="btn" href="#demo">Try the chunk planner</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div></header>
+
+<section><div class="wrap">
+<p class="kicker">Live evidence · 12 Dec 2026, 18:50 and 18:58 IST (two reads, same lines) · pipecat-kalpa @ d92645b (v0.1.3)</p>
+<div class="strip">
+<div class="card"><div class="n">Service 1 of 2 · KalpaTTSService (WebSocket)</div><div class="shot">tts.py:183  **kwargs,<br>tts.py:201  sample_rate=_SAMPLE_RATE,  # 24000<br>tts.py:211  **kwargs,<br>tts.py:341  initializeConnection: no <span class="bad">sample_rate</span></div></div>
+<div class="card"><div class="n">Service 2 of 2 · KalpaHttpTTSService</div><div class="shot">tts.py:775  sample_rate=_SAMPLE_RATE,<br>tts.py:779  **kwargs,<br>tts.py:854  json={"text": piece, "model": …}  <span class="bad">no sample_rate</span></div></div>
+<div class="card"><div class="n">What a user sees (same call shape, stubbed base class)</div><div class="shot">KalpaTTSService(api_key=…, sample_rate=8000)<br><span class="bad">TypeError: __init__() got multiple values for keyword argument 'sample_rate'</span></div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>Seven rates in the API. One in the plugin. Zero sent.</h2>
+<p>Your API reference lists <code>8000, 16000, 22050, 24000, 32000, 44100, 48000</code> for both streaming endpoints, and the Text-to-speech page tells people to pick the rate their pipeline runs at, naming 8 kHz for telephony. In <code>pipecat-kalpa</code>, both services hard-code 24 kHz in <code>super().__init__</code>, then pass <code>**kwargs</code> along. A Pipecat user who writes <code>sample_rate=8000</code> (Pipecat’s base TTS service takes it as an ordinary argument, and your API docs suggest it for phone calls) gets a Python <code>TypeError</code> that never mentions Kalpa. If they leave it out, they get 24 kHz and Pipecat resamples. That works, but it is not what the API docs describe.</p>
+<p>The README and the docs page for Pipecat do say the services take no <code>sample_rate</code>, so this is a documented limit, not a hidden bug. The gap is that the API page and the integration page give opposite advice, and the failure doesn’t explain itself. For a voice-agent audience on phone lines (your Bolna page, Indian telephony), 8 kHz is the first knob people reach for.</p>
+<div class="tbl"><table>
+<thead><tr><th>Checked 12 Dec 2026</th><th>pipecat-kalpa 0.1.3 today</th><th>What the API supports</th></tr></thead>
+<tbody>
+<tr><td>Sample rates</td><td>24000 only (2 of 2 services)</td><td>7 rates, 8000–48000</td></tr>
+<tr><td><code>sample_rate</code> sent to the API</td><td><span class="bad">0 of 2</span> services (initializeConnection, HTTP body)</td><td>Accepted in both, echoed back in sessionCreated / responseCreated</td></tr>
+<tr><td>Passing <code>sample_rate=8000</code></td><td><span class="bad">TypeError</span>, no mention of Kalpa</td><td>An 8 kHz stream, or a clear message</td></tr>
+<tr><td>Docs advice</td><td>README: “Do not pass sample_rate”</td><td>Text-to-speech: “Set sample_rate … 8 kHz for telephony”</td></tr>
+<tr><td>LiveKit plugin (for comparison)</td><td>Also 24 kHz, no <code>**kwargs</code>, so a clear “unexpected keyword” error</td><td>Same API</td></tr>
+</tbody></table></div>
+<details><summary>Full audit (passive, 12 Dec 2026)</summary>
+<ul>
+<li><b>Docs content vs contracts:</b> 13 of 13 pages in <code>llms.txt</code> serve both <code>.md</code> and HTML with 200. Every limit I compared matches <code>openapi.json</code> / <code>asyncapi.json</code>: text 1–8,000 characters, the 7 sample rates, temperature 0–1.5, <code>audio_quality</code> low/medium/high, <code>chunk_length_schedule</code> items 50–2,000 with at most 10 entries. The docs are careful; the sample-rate advice is the one place two pages disagree.</li>
+<li><b>Links:</b> 15 of 15 outbound links in the docs return 200 (GitHub, PyPI, LiveKit, Pipecat, Bolna). The 3 install commands resolve on PyPI: <code>pipecat-kalpa</code> 0.1.3, <code>livekit-plugins-kalpa</code> 1.9.2, and the <code>livekit-agents[kalpa]</code> extra exists from 1.8.11, as the docs say.</li>
+<li><b>Routing/SEO, kalpalabs.ai:</b> 6 of 6 sitemap URLs return 200, all self-canonical, with og:image, a description and exactly one h1. A made-up path returns 404; http redirects to https with a 301.</li>
+<li><b>Routing/SEO, docs.kalpalabs.ai:</b> no <code>/sitemap.xml</code> and no <code>/robots.txt</code> (both 404). 0 of 14 pages have a canonical or og:image, and <code>/</code> and <code>/index</code> serve the same page. <code>llms.txt</code> is excellent for agents; a sitemap would do the same job for search.</li>
+<li><b>Accessibility:</b> <code>lang="en"</code> on every page; 0 of 31 images on the main site lack alt.</li>
+<li><b>Performance:</b> home page HTML 80 KB, 2 render-blocking scripts in the head.</li>
+<li><b>Security headers (passive):</b> kalpalabs.ai and docs.kalpalabs.ai send no HSTS, CSP, X-Frame-Options, Referrer-Policy or Permissions-Policy. No security.txt. The contact address is Cloudflare-obfuscated in the HTML but plain in the JSON-LD and page data.</li>
+</ul></details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Take <code>sample_rate</code> out of kwargs and send it to the API.</h2>
+<p>Pop <code>sample_rate</code> before calling the base class. If it is one of the 7 rates the API accepts, use it for the Pipecat frames and send it in <code>initializeConnection</code> and in the HTTP body. Then a phone pipeline gets 8 kHz straight from Kalpa, with no resampling step. Anything else raises a <code>ValueError</code> that names the valid rates and says what happens if you leave it out.</p>
+<p>It leaves the default alone: no <code>sample_rate</code> still means 24 kHz, so every existing pipeline behaves the same. Other kwargs pass through untouched. The README line changes from “Do not pass sample_rate” to the list of rates.</p>
+<pre><code>&quot;&quot;&quot;Proposed change for pipecat-kalpa (src/pipecat_kalpa/tts.py @ d92645b).
+
+Today both services call ``super().__init__(sample_rate=_SAMPLE_RATE, ..., **kwargs)``.
+A caller who passes ``sample_rate=8000`` (the rate the Kalpa API docs suggest for
+telephony) gets a bare ``TypeError: ... got multiple values for keyword argument
+&#x27;sample_rate&#x27;`` from Python, not a message from the plugin.
+
+The change: take ``sample_rate`` out of kwargs, accept any rate the API accepts,
+send it to the API, and give a clear error for anything else.
+&quot;&quot;&quot;
+
+_SAMPLE_RATE = 24000
+# The rates POST /v1/tts/{voice_id}/stream and the streaming WebSocket accept
+# (openapi.json / asyncapi.json, VoiceTtsStreamRequest.sample_rate.enum).
+_SUPPORTED_RATES = (8000, 16000, 22050, 24000, 32000, 44100, 48000)
+
+
+def _pick_sample_rate(kwargs: dict) -&gt; int:
+    &quot;&quot;&quot;Remove ``sample_rate`` from kwargs and return the rate to request.&quot;&quot;&quot;
+    rate = kwargs.pop(&quot;sample_rate&quot;, None)
+    if rate is None:
+        return _SAMPLE_RATE
+    if rate not in _SUPPORTED_RATES:
+        raise ValueError(
+            f&quot;Kalpa can stream sample_rate {&#x27;, &#x27;.join(map(str, _SUPPORTED_RATES))}; got {rate!r}. &quot;
+            &quot;Leave it out to get 24000 and let the output transport resample.&quot;
+        )
+    return rate
+
+
+# --- in KalpaTTSService.__init__ and KalpaHttpTTSService.__init__ ---
+#     rate = _pick_sample_rate(kwargs)
+#     super().__init__(sample_rate=rate, ..., **kwargs)
+#     self._rate = rate
+#
+# --- initializeConnection (WebSocket) ---
+#     {&quot;type&quot;: &quot;initializeConnection&quot;, &quot;api_key&quot;: ..., &quot;model&quot;: ...,
+#      &quot;sample_rate&quot;: self._rate, &quot;generation_config&quot;: {}}
+#
+# --- HTTP stream body ---
+#     json={&quot;text&quot;: piece, &quot;model&quot;: self._settings.model, &quot;sample_rate&quot;: self._rate}
+
+</code></pre>
+<pre><code>$ python3 -I test_fix.py
+today: __init__() got multiple values for keyword argument 'sample_rate'
+pass 12, fail 0</code></pre>
+<p class="small">One line to prove it after release (prints 8000 instead of a TypeError):</p>
+<pre><code>python -c "from pipecat_kalpa import KalpaTTSService as K; print(K(api_key='x', sample_rate=8000).sample_rate)"</code></pre>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>Where does an LLM reply start speaking?</h2>
+<p>Your streaming WebSocket starts rendering before the flush once buffered text crosses the next <code>chunk_length_schedule</code> threshold (default <code>[50, 80, 120, 150]</code>) and ends at a complete sentence; run-on text is cut at a clause or word gap at twice the threshold. That is the question every voice-agent developer asks on day one: “why did my first audio come late?” This planner streams a reply in token-sized pieces and shows each part that would start rendering, why it was cut, and how many characters had arrived.</p>
+<div class="demo">
+<div class="row">
+<div><label for="ex">Example reply</label><select id="ex"><option value="en">Support reply (English)</option><option value="hi">ऑर्डर अपडेट (Hindi)</option><option value="run">Run-on, no punctuation</option></select></div>
+<div><label for="sch">chunk_length_schedule</label><input id="sch" value="50, 80, 120, 150"></div>
+<div><label for="tok">Characters per streamed piece</label><input id="tok" type="number" min="1" max="40" value="4"></div>
+</div>
+<label for="txt">Reply text (edit it)</label>
+<textarea id="txt"></textarea>
+<div class="btns"><button class="btn dark sm" id="play" type="button">Stream it</button><button class="btn ghost sm" id="now" type="button">Show all parts</button></div>
+<div class="live" id="live" aria-live="polite"></div>
+<div class="out" id="out" aria-live="polite"></div>
+</div>
+<p class="small"><b>How it works.</b> The page splits the text into pieces, feeds them into a buffer, and applies the schedule as the docs describe it: the k-th part uses the k-th threshold (the last one repeats). A part is cut at the last sentence end at or past the threshold. If there is none and the buffer reaches twice the threshold, it is cut at a clause mark, or failing that a space. Whatever is left goes out on the flush. I treat the Devanagari danda (।) as a sentence end. That is my reading, and it is worth confirming against the server, because Hindi replies depend on it. It runs entirely in your browser. The same logic passes 10 checks in Node (10 pass, 0 fail).</p>
+</div></section>
+
+<section><div class="wrap">
+<p class="kicker">Founding DevRel / FDE</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build voice and LLM systems and I read the protocol before I write the demo, as on this page.</p>
+<div class="grid">
+<div class="card"><h3>“You’ve built and shipped real things, and can show us.”</h3><p>I built an on-device speech-to-speech pipeline (MLX ASR, LLM and TTS) over WebSockets with 24 kHz PCM streaming, interruption and session memory. That is the same shape as your streaming socket and barge-in.</p></div>
+<div class="card"><h3>“Get customers and partners live: understand their stack”</h3><p>At Taiuo Tech I build FastAPI + Next.js + Expo workflows for US clients, with structured response validation between the model and the app.</p></div>
+<div class="card"><h3>“Turn new research into things people can try”</h3><p>My Hindi voice LoRA lab measures WER, CER and timing for each run. The chunk planner above turns one paragraph of your docs into something you can click.</p></div>
+<div class="card"><h3>“You work agent-first.”</h3><p>Human Graph is a set of voice agents I built on Ollama and Playwright, with approvals and receipts for every action.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="cta">
+<h2 style="margin-top:0">Want the sample-rate fix shipped this week?</h2>
+<p>I can open it as a PR with tests, update the README and the Pipecat docs page, and write the “first audio” guide that the chunk planner is a sketch of.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/kalpa-labs">the code for this page</a></p>
+</div>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with Kalpa Labs. Independent work sample prepared by Kanishk Thakar. Kalpa Labs did not commission or review it.</div></footer>
+
+<script>
+// My reading of Kalpa's generation_config.chunk_length_schedule (docs.kalpalabs.ai/text-to-speech):
+// "once buffered text crosses the next chunk_length_schedule threshold ... and ends at a complete
+// sentence, that part starts rendering ... text with no sentence boundary is cut at a clause or word
+// gap once it runs twice the threshold". The k-th part uses schedule[k] (the last value repeats).
+const SENT = /[.!?।॥](["'”’)\]]*)\s/g;   // sentence end followed by whitespace (। = Devanagari danda)
+const CLAUSE = /[,;:—–](\s)/g;
+function lastMatchEnd(re, s, minLen) {
+  re.lastIndex = 0; let m, best = -1;
+  while ((m = re.exec(s))) { const end = m.index + m[0].length; if (end >= minLen) best = end; }
+  return best;
+}
+function lastGap(s, maxLen) {
+  const i = s.lastIndexOf(' ', maxLen);
+  return i > 0 ? i + 1 : -1;
+}
+// Feed text in arriving pieces; returns the parts that would start rendering, and when.
+function plan(pieces, schedule = [50, 80, 120, 150]) {
+  const parts = []; let buf = '', received = 0;
+  const thr = () => schedule[Math.min(parts.length, schedule.length - 1)];
+  for (const p of pieces) {
+    buf += p; received += p.length;
+    for (;;) {
+      const t = thr();
+      if (buf.length < t) break;
+      // sentence boundary at or beyond the threshold, checked on text + a trailing space so a
+      // sentence that ends exactly at the buffer end counts once the next char arrives
+      let cut = lastMatchEnd(SENT, buf, t), why = 'sentence';
+      if (cut < 0 && buf.length >= 2 * t) {
+        cut = lastMatchEnd(CLAUSE, buf.slice(0, 2 * t), Math.floor(t / 2)); why = 'clause';
+        if (cut < 0) { cut = lastGap(buf, 2 * t); why = 'word'; }
+      }
+      if (cut < 0) break;
+      parts.push({ text: buf.slice(0, cut).trim(), threshold: t, why, atChar: received });
+      buf = buf.slice(cut);
+    }
+  }
+  if (buf.trim()) parts.push({ text: buf.trim(), threshold: null, why: 'flush', atChar: received });
+  return parts;
+}
+function tokens(text, size = 4) { const out = []; for (let i = 0; i < text.length; i += size) out.push(text.slice(i, i + size)); return out; }
+
+
+(function(){
+const EX={
+ en:'Thanks for holding. I can see your ticket, so let us fix this together. Your order shipped on Monday and should arrive by Thursday. If it does not, reply here and I will send a replacement right away.',
+ hi:'नमस्ते, कल्पा में आपका स्वागत है। आपका ऑर्डर सोमवार को भेजा गया था और गुरुवार तक पहुँच जाएगा। अगर नहीं पहुँचा, तो यहीं जवाब दीजिए और मैं तुरंत नया भेज दूँगा।',
+ run:'so the thing is we have a lot of options here and you could pick the blue one or the red one or maybe the green one depending on what you like best and what fits your budget this month'
+};
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])}
+function sched(){const v=$('sch').value.split(/[ ,]+/).map(Number).filter(n=>n>0);return v.length?v:[50,80,120,150]}
+function render(parts,total){
+  if(!parts.length){$('out').innerHTML='Nothing to say: an empty flush gets responseCreated and a completed responseDone with no audio.';return}
+  const first=parts[0];
+  let h=`<b>First audio after ${first.atChar} of ${total} characters</b> (${Math.round(100*first.atChar/total)}% of the reply)${first.why==='flush'?', on the flush, because no part crossed the first threshold before the reply ended':''}.`;
+  h+=parts.map((p,i)=>`<div class="part ${p.why}"><div class="m">part ${i+1} · ${p.why==='flush'?'on flush':'cut at a '+p.why+' boundary, threshold '+p.threshold} · ${p.text.length} chars · started after ${p.atChar} received</div>${esc(p.text)}</div>`).join('');
+  $('out').innerHTML=h;
+}
+function all(){const t=$('txt').value;render(plan(tokens(t,Math.max(1,+$('tok').value||4)),sched()),t.length);$('live').textContent=''}
+let timer=null;
+function play(){
+  clearInterval(timer);const t=$('txt').value,pcs=tokens(t,Math.max(1,+$('tok').value||4)),s=sched();let i=0;$('out').innerHTML='';
+  timer=setInterval(()=>{i++;const got=pcs.slice(0,i);const parts=plan(got,s);const done=i>=pcs.length;
+    const shown=done?parts:parts.filter(p=>p.why!=='flush');
+    const recv=got.join('');let c=0;shown.forEach(p=>{const k=recv.indexOf(p.text,c);if(k>=0)c=k+p.text.length});
+    $('live').innerHTML=`<span class="sent">${esc(recv.slice(0,c))}</span>${esc(recv.slice(c))}▍`;
+    if(shown.length)render(shown,t.length);
+    if(done){clearInterval(timer);render(parts,t.length)}
+  },60);
+}
+$('ex').onchange=()=>{$('txt').value=EX[$('ex').value];all()};
+$('play').onclick=play;$('now').onclick=all;['sch','tok','txt'].forEach(id=>$(id).addEventListener('input',all));
+$('txt').value=EX.en;all();
+})();
+</script>
+</body>
+</html>
