@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The recitation tutorial's starter code joins 0 of 3 ayahs · a job sample by Kanishk Thakar</title>
+<meta name="description" content="An independent check of the QUL recitation tutorial: its starter snippet reads column names the Data Model page doesn't list and calls .map on JSON objects. Includes a fix with tests, a docs audit and an in-browser recitation sync preflight.">
+<meta property="og:title" content="The recitation tutorial's starter code joins 0 of 3 ayahs">
+<meta property="og:description" content="Independent job sample by Kanishk Thakar for the Tarteel Developer Advocate role. Not affiliated with Tarteel.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/tarteel/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:oklch(97% .002 155);--fg:oklch(20% .012 160);--muted:oklch(52% .008 160);--card:#fff;--border:oklch(91.5% .003 155);--surface:oklch(96% .002 155);--audio:oklch(55% .15 300);--audio-l:oklch(94% .04 300);--script:oklch(57% .17 350);--ok:oklch(52% .13 155);--bad:oklch(55% .19 25);--r:.75rem}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+.wrap{max-width:66rem;margin:0 auto;padding:0 1.1rem}
+.top{border-bottom:1px solid var(--border);background:var(--card);font-size:.84rem;padding:.55rem 0;position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;color:var(--muted)}
+h1,h2,h3{line-height:1.15;letter-spacing:-.015em}
+h1{font-size:clamp(1.9rem,5vw,3.1rem);margin:.7rem 0 1rem;font-weight:700}
+h2{font-size:clamp(1.5rem,3.4vw,2.2rem);margin:0 0 .8rem}
+h3{font-size:1.08rem;margin:.1rem 0 .4rem}
+section{padding:3rem 0;border-bottom:1px solid var(--border)}
+.kicker{font:600 .76rem JetBrains Mono,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--audio)}
+.lead{font-size:1.1rem;max-width:46rem;color:oklch(32% .01 160)}
+blockquote{margin:1.3rem 0 0;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--audio);border-radius:var(--r);padding:1rem 1.1rem;font:500 .88rem/1.55 JetBrains Mono,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+blockquote cite{display:block;font:400 .8rem Inter,sans-serif;color:var(--muted);margin-top:.5rem;white-space:normal}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.3rem}
+.btn{display:inline-block;padding:.65rem 1.15rem;border-radius:999px;font:600 .95rem Inter,sans-serif;text-decoration:none;border:1px solid var(--fg);cursor:pointer}
+.btn.pri{background:var(--fg);color:var(--bg)}.btn.sec{background:var(--card);color:var(--fg);border-color:var(--border)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem}
+.strip{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(14.5rem,1fr))}
+.mono{font:13px/1.5 JetBrains Mono,monospace;overflow-wrap:anywhere}
+.tag{display:inline-block;font:600 .7rem JetBrains Mono,monospace;padding:.12rem .5rem;border-radius:999px}
+.fail{background:oklch(94% .04 25);color:var(--bad)}.pass{background:oklch(94% .04 155);color:var(--ok)}.note{background:var(--audio-l);color:var(--audio)}
+.tw{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r);background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:.55rem .7rem;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:var(--surface);font-weight:600}
+pre{background:oklch(18.5% .006 160);color:oklch(95% .004 150);padding:1rem;border-radius:var(--r);overflow-x:auto;font:12.5px/1.55 JetBrains Mono,monospace;max-width:100%}
+p code,td code,li code{font:.86em JetBrains Mono,monospace;background:var(--surface);padding:.05rem .3rem;border-radius:.3rem;overflow-wrap:anywhere}
+details{margin-top:1.2rem}summary{cursor:pointer;font-weight:600}
+.grid2{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr))}
+textarea{width:100%;min-height:12rem;border:1px solid var(--border);border-radius:var(--r);padding:.7rem;font:12.5px/1.5 JetBrains Mono,monospace;background:var(--card);color:var(--fg);resize:vertical}
+label{font-weight:600;font-size:.92rem;display:block;margin-bottom:.3rem}
+.row{display:flex;justify-content:space-between;gap:.6rem;padding:.3rem 0;border-bottom:1px dashed var(--border);font-size:.9rem}
+.ayahs{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.ayah{padding:.35rem .7rem;border:1px solid var(--border);border-radius:999px;font:500 .85rem JetBrains Mono,monospace;background:var(--card)}
+.ayah.on{background:var(--audio);color:#fff;border-color:var(--audio)}
+.ayah.miss{border-style:dashed;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--audio)}
+select{font:inherit;padding:.35rem .5rem;border-radius:.5rem;border:1px solid var(--border);background:var(--card);color:var(--fg)}
+.small{font-size:.85rem;color:var(--muted)}
+footer{padding:2.2rem 0 3rem;color:var(--muted);font-size:.88rem}
+a{color:oklch(45% .13 245)}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>Independent engineering work sample · not affiliated with Tarteel</span><span>Kanishk Thakar · 12 Dec 2026 · for Developer Advocate</span></div></div>
+<main class="wrap">
+
+<section id="hero">
+<blockquote>// Convert mixed source fields into one stable key format (e.g., "2:255").
+const normalizeAyahKey = (row) => {
+  if (row.ayah_key) return row.ayah_key;
+  return `${row.surah}:${row.ayah}`;
+};<cite>The "starter integration snippet" in Tutorial 1: Recitation End-to-End, qul.tarteel.ai/docs/tutorial-recitation-end-to-end, read on 12 Dec 2026.</cite></blockquote>
+<h1>Copy the recitation tutorial's starter code into your app. It joins <span style="color:var(--audio)">0 of 3</span> ayahs.</h1>
+<p class="lead">The snippet looks for <code>ayah_key</code> or <code>surah</code>/<code>ayah</code>. QUL's own Data Model page says ayah recitation exports use <code>surah_number</code>/<code>ayah_number</code>, and that JSON exports are objects keyed by ayah key. With those shapes, the snippet files every ayah under <code>"undefined:undefined"</code>, or throws on <code>.map</code>. I wrote a fix that keeps the tutorial's structure, plus a check. For the role itself I built a recitation sync preflight that a developer can paste their download into before writing a player.</p>
+<div class="btns"><a class="btn pri" href="#demo">Try the sync preflight</a><a class="btn sec" href="#found">See the snippet run</a></div>
+</section>
+
+<section id="evidence">
+<div class="kicker">Live evidence · 12 Dec 2026 · the tutorial snippet, verbatim, in Node</div>
+<h2>Four documented input shapes. Four failures.</h2>
+<div class="strip">
+<div class="card mono"><span class="tag fail">fail 1 of 4</span><br>recitation SQLite rows + script SQLite rows<br>→ index keys <b>["undefined:undefined"]</b>, joined <b>0 of 3</b></div>
+<div class="card mono"><span class="tag fail">fail 2 of 4</span><br>recitation JSON object + script SQLite rows<br>→ <b>TypeError: recitationRows.reduce is not a function</b></div>
+<div class="card mono"><span class="tag fail">fail 3 of 4</span><br>recitation SQLite rows + script JSON object<br>→ <b>TypeError: scriptRows.map is not a function</b></div>
+<div class="card mono"><span class="tag fail">fail 4 of 4</span><br>recitation JSON object + script JSON object<br>→ <b>TypeError: recitationRows.reduce is not a function</b></div>
+</div>
+</section>
+
+<section id="found">
+<div class="kicker">What I found</div>
+<h2>One snippet. Two shape assumptions. Zero joined ayahs.</h2>
+<p>Tutorial 1 tells developers to "Normalize to a consistent key" and "Join recitation rows with Quran text rows using the same ayah key", then gives a starter snippet. The snippet makes two assumptions that QUL's own Data Model page contradicts:</p>
+<ul>
+<li><b>Column names.</b> The Data Model table lists <code>surah_number</code> / <code>ayah_number</code> for ayah recitation, <code>sura</code> / <code>ayah</code> for translations, and <code>verse_key</code> as the key column for Quran script. <code>normalizeAyahKey</code> only reads <code>ayah_key</code> or <code>surah</code> / <code>ayah</code>, so a recitation row becomes <code>"undefined:undefined"</code> and each row overwrites the one before.</li>
+<li><b>Container type.</b> The Data Model and Downloading pages say "Most ayah-level JSON exports are objects keyed by" the ayah key. The snippet calls <code>.reduce</code> and <code>.map</code>, which only exist on arrays. The Quran Script tutorial on the same site already handles this with <code>Object.values(rows)</code>.</li>
+</ul>
+<p>A developer who follows the tutorial gets a player with no highlighting and no error that says why, which is the exact failure section 7 of the tutorial warns about ("Mixing key formats without normalization").</p>
+<div class="tw"><table>
+<tr><th>Checked 12 Dec 2026</th><th>Tutorial snippet now</th><th>After the fix</th></tr>
+<tr><td>Recitation SQLite rows (<code>surah_number</code>, <code>ayah_number</code>)</td><td>keyed as <code>undefined:undefined</code></td><td><code>1:1</code>, <code>1:2</code>, <code>1:3</code></td></tr>
+<tr><td>Recitation JSON (object keyed by ayah key)</td><td>TypeError on <code>.reduce</code></td><td>read via <code>Object.entries</code></td></tr>
+<tr><td>Script JSON (object keyed by ayah key, <code>verse_key</code>)</td><td>TypeError on <code>.map</code></td><td>joined on <code>verse_key</code></td></tr>
+<tr><td>Rows with no ayah identity</td><td>silently stored under <code>undefined:undefined</code></td><td>skipped</td></tr>
+<tr><td>Check result (4 shape combinations)</td><td>pass 0, fail 4</td><td>pass 4, fail 0</td></tr>
+</table></div>
+<p class="small">How it was checked: the snippet was copied verbatim from the page and run in Node 12 Dec 2026 against fixtures built from the Data Model table (3 ayahs, synthetic timings). A second fetch the same morning returned the identical snippet. I did not download a recitation package: robots.txt disallows <code>/resources/*/*/download</code>, so the column names come from your docs, not from a file.</p>
+
+<details><summary>Full audit (46 docs pages, 200 of 6,356 tarteel.ai sitemap URLs, headers)</summary>
+<div class="tw" style="margin-top:.8rem"><table>
+<tr><th>Area</th><th>Result</th></tr>
+<tr><td>QUL docs crawl</td><td>46 pages under /docs reached from the tutorials index; 84 of 87 distinct links return 200. The other 3 are the fonts.googleapis.com / fonts.gstatic.com preconnect origins and the <code>http://localhost:3000</code> setup link, all expected.</td></tr>
+<tr><td>QUL README</td><td>12 of 12 links return 200 (docs pages, AGENTS.md, project-setup.md).</td></tr>
+<tr><td>QUL docs metadata</td><td>Every page checked is self-canonical; a made-up /docs path returns a real 404.</td></tr>
+<tr><td>qul.tarteel.ai sitemap</td><td>/sitemap.xml returns 404 and robots.txt names none, so the 46 docs pages and 14 tutorials are only reachable by links.</td></tr>
+<tr><td>tarteel.ai sitemap</td><td>6,356 URLs; the first 200 checked all return 200, self-canonical except 1 with no canonical; 0 noindex; all JSON-LD parses. 0 of 200 have an <code>&lt;h1&gt;</code> in the server HTML. 99 descriptions run over 160 characters; 8 duplicate descriptions, 6 missing.</td></tr>
+<tr><td>GitHub discoverability</td><td>GitHub's repository search for "quran" (41,560 repos, default order) places TarteelAI/quranic-universal-library 10th, the same with and without login. The repo has 7 topics; several repos above it carry 10–20 (quran-json, quran-api, quran-translation, tafsir).</td></tr>
+<tr><td>Passive headers</td><td>Both hosts: http → https with a 301 via Cloudflare; no HSTS, CSP, X-Frame-Options, Referrer-Policy, Permissions-Policy or nosniff on the home page; no security.txt. No source maps referenced in the HTML.</td></tr>
+</table></div>
+</details>
+</section>
+
+<section id="fix">
+<div class="kicker">The fix</div>
+<h2>Normalize the container and every documented key name.</h2>
+<p>The fix keeps the tutorial's three functions and their names. A small <code>toRows</code> turns a JSON object into rows and keeps the ayah key from the object; <code>normalizeAyahKey</code> reads the key columns the Data Model page lists, and returns <code>null</code> rather than a fake key; rows without an identity are skipped.</p>
+<p>It leaves the timing fields, the CDN note and the rest of the tutorial alone. The same <code>toRows</code> would also let the Translation and Tafsir tutorials accept both formats.</p>
+<pre><code>// Accept JSON exports (objects keyed by ayah key) and SQLite rows (arrays).
+const toRows = (data) =&gt;
+  Array.isArray(data) ? data : Object.entries(data).map(([key, row]) =&gt; ({ ayah_key: key, ...row }));
+
+// One stable key ("2:255") from every column naming the Data Model lists.
+const normalizeAyahKey = (row) =&gt; {
+  const key = row.ayah_key || row.verse_key;
+  if (key) return key;
+  const surah = row.surah ?? row.surah_number ?? row.sura;
+  const ayah = row.ayah ?? row.ayah_number;
+  return surah != null &amp;&amp; ayah != null ? `${surah}:${ayah}` : null;
+};
+
+const buildTimingIndex = (recitationData) =&gt;
+  toRows(recitationData).reduce((index, row) =&gt; {
+    const key = normalizeAyahKey(row);
+    if (!key) return index; // no "undefined:undefined" bucket
+    index[key] = { audioUrl: row.audio_url, from: row.timestamp_from, to: row.timestamp_to,
+                   segments: Array.isArray(row.segments) ? row.segments : [] };
+    return index;
+  }, {});
+
+const joinTextWithTiming = (scriptData, timingIndex) =&gt;
+  toRows(scriptData)
+    .map((row) =&gt; { const ayahKey = normalizeAyahKey(row); return { ...row, ayahKey, timing: timingIndex[ayahKey] || null }; })
+    .filter((row) =&gt; row.timing);</code></pre>
+<pre><code>$ node check_snippet.js snippet-recitation.js        # verbatim from the tutorial
+FAIL recitation SQLite rows + script SQLite rows | index keys: ["undefined:undefined"] | joined 0 of 3
+FAIL recitation JSON object + script SQLite rows | joined 0 of 3 | TypeError: recitationRows.reduce is not a function
+FAIL recitation SQLite rows + script JSON object | index keys: ["undefined:undefined"] | joined 0 of 3 | TypeError: scriptRows.map is not a function
+FAIL recitation JSON object + script JSON object | joined 0 of 3 | TypeError: recitationRows.reduce is not a function
+pass 0, fail 4
+
+$ node check_snippet.js snippet-recitation.fixed.js
+PASS recitation SQLite rows + script SQLite rows | index keys: ["1:1","1:2","1:3"] | joined 3 of 3
+PASS recitation JSON object + script SQLite rows | index keys: ["1:1","1:2","1:3"] | joined 3 of 3
+PASS recitation SQLite rows + script JSON object | index keys: ["1:1","1:2","1:3"] | joined 3 of 3
+PASS recitation JSON object + script JSON object | index keys: ["1:1","1:2","1:3"] | joined 3 of 3
+pass 4, fail 0</code></pre>
+<p>One line to confirm the docs change after deploy (prints 0 once the old key line is gone):</p>
+<pre><code>curl -s https://qul.tarteel.ai/docs/tutorial-recitation-end-to-end | grep -c 'return `${row.surah}:${row.ayah}`'</code></pre>
+</section>
+
+<section id="demo">
+<div class="kicker">For the job itself</div>
+<h2>A recitation sync preflight for developers building on QUL.</h2>
+<p>The role is about helping developers get from a QUL download to a working app. This tool is the step before writing a player: paste a recitation export and a script export (JSON object or array of rows, any key naming from the Data Model page), and it tells you how many ayahs will sync, what is wrong with the timings, and lets you scrub a timeline to see which ayah would be highlighted. The defaults are a small synthetic 7-ayah surah with three problems planted in it (two overlaps and a missing ayah). Nothing leaves the page.</p>
+<div class="grid2">
+<div><label for="rec">Recitation export (default: SQLite-style rows, <code>surah_number</code>/<code>ayah_number</code>)</label><textarea id="rec"></textarea></div>
+<div><label for="scr">Script export (default: JSON object keyed by ayah key)</label><textarea id="scr"></textarea></div>
+</div>
+<div class="btns"><button class="btn pri" id="run">Run preflight</button><button class="btn sec" id="swap">Load the tutorial's assumed shape</button><button class="btn sec" id="tests">Run self-tests</button></div>
+<div class="grid2" style="margin-top:1.1rem">
+<div class="card"><h3>Preflight</h3><div id="sum"></div><div id="issues" class="small" style="margin-top:.6rem"></div></div>
+<div class="card"><h3>Playback simulation</h3><label for="t" class="small" style="font-weight:400">Time: <span id="tl">0.0 s</span></label><input type="range" id="t" min="0" max="1" step="0.1" value="0"><div class="ayahs" id="ayahs"></div><p class="small" id="active"></p></div>
+</div>
+<pre id="testout" style="display:none;margin-top:1rem"></pre>
+<p class="small"><b>How it works.</b> Each input is parsed as JSON; an object becomes rows with its keys kept as <code>ayah_key</code>. Keys are read in the Data Model's order (<code>ayah_key</code>, <code>verse_key</code>, then <code>surah</code>/<code>surah_number</code>/<code>sura</code> with <code>ayah</code>/<code>ayah_number</code>). Recitation rows are sorted by time and checked for <code>from &lt; to</code>, overlaps with the next ayah, gaps over 1.5 s, segments outside their ayah window, and duplicate keys. The join reports script ayahs with no timing. The slider runs a binary search over the time windows, the same lookup a player would do on each <code>timeupdate</code>. The "tutorial's assumed shape" button runs the original snippet's key logic on the same data, so you can see the difference side by side.</p>
+</section>
+
+<section id="fit">
+<div class="kicker">Developer Advocate · remote</div>
+<h2>Why I'd be good at this.</h2>
+<p class="lead">I'm Kanishk, an engineer from Mumbai. I build speech and LLM systems and I write down how they work, including where they break.</p>
+<div class="cards">
+<div class="card"><h3>Create technical content on top of Tarteel's OSS</h3><p>This page is a worked example: a tutorial read end to end, the snippet run against your own documented data shapes, a fix with tests, and a tool a QUL user can paste their download into.</p></div>
+<div class="card"><h3>Recitation, audio and timing</h3><p>I built an on-device speech-to-speech pipeline (ASR → LLM → TTS on MLX, 24 kHz PCM over WebSockets, interruption handling) and a Hindi voice LoRA lab that scores runs by WER, CER and timing, so segment timestamps are familiar ground.</p></div>
+<div class="card"><h3>Proficiency with a frontend framework for demos</h3><p>At Taiuo Tech I built FastAPI + Next.js + Expo workflows for US clients. The demo above is plain JavaScript so it can drop into a docs playground.</p></div>
+<div class="card"><h3>Familiarity with GitHub Issues and Projects</h3><p>Section 8 of the tutorial asks for issues on mismatched mappings. The check here is written so it could be attached to that issue, or run in CI over every tutorial snippet.</p></div>
+<div class="card"><h3>AI-based tools for content and automation</h3><p>My Human Graph voice agents use local models with Playwright, approval steps and receipts, and this page's audit and checks were built in a Claude Code workflow.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US and EU hours, including your Monday–Thursday 8am–12pm Eastern meetings, and can start immediately.</p></div>
+</div>
+</section>
+
+<section id="cta">
+<h2>Want the tutorial snippets checked in CI this week?</h2>
+<p>I can ship the recitation fix, run the same shape check over all 14 tutorials, and add a sitemap for qul.tarteel.ai. <a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/tarteel">code for this page</a></p>
+</section>
+</main>
+<footer class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with Tarteel. Tarteel did not commission or review it.</footer>
+
+<script>
+const REC=[1,2,3,4,5,6,7].filter(a=>a!==5).map((a,i)=>{const f=[0,4.2,9.0,13.1,null,17.0,21.3][a-1];const to=[4.1,9.4,12.9,16.8,null,21.0,25.5][a-1];return{surah_number:1,ayah_number:a,timestamp_from:Math.round(f*1000),timestamp_to:Math.round(to*1000),segments:[[1,Math.round(f*1000),Math.round(f*1000)+900]],audio_url:"https://example.invalid/001.mp3"}});
+const SCR=Object.fromEntries([1,2,3,4,5,6,7].map(a=>["1:"+a,{verse_key:"1:"+a,text:"ayah 1:"+a}]));
+const $=id=>document.getElementById(id);
+function toRows(d){return Array.isArray(d)?d:Object.entries(d||{}).map(([k,r])=>({ayah_key:k,...r}))}
+function keyOf(r){const k=r.ayah_key||r.verse_key;if(k)return String(k);const s=r.surah??r.surah_number??r.sura,a=r.ayah??r.ayah_number;return s!=null&&a!=null?s+":"+a:null}
+function keyTutorial(r){if(r.ayah_key)return r.ayah_key;return `${r.surah}:${r.ayah}`}
+function cmpKey(a,b){const [s1,a1]=a.split(":").map(Number),[s2,a2]=b.split(":").map(Number);return s1-s2||a1-a2}
+function preflight(recData,scrData,keyFn=keyOf){
+ const issues=[];let rec=toRows(recData),scr=toRows(scrData);
+ const idx={},seen={};
+ for(const r of rec){const k=keyFn(r);if(!k||/undefined/.test(k)){issues.push(["bad","Recitation row with no ayah identity: "+JSON.stringify(r).slice(0,80)]);continue}
+  if(seen[k])issues.push(["bad","Duplicate recitation key "+k+" (later row overwrites earlier)"]);seen[k]=1;
+  const f=Number(r.timestamp_from),t=Number(r.timestamp_to);
+  if(!(f<t))issues.push(["bad",k+": timestamp_from ("+r.timestamp_from+") is not before timestamp_to ("+r.timestamp_to+")"]);
+  for(const s of (Array.isArray(r.segments)?r.segments:[])){const sf=s[1],st=s[2];if(sf<f||st>t)issues.push(["warn",k+": segment ["+s.join(", ")+"] falls outside the ayah window "+f+"–"+t+" ms"])}
+  idx[k]={from:f,to:t}}
+ const keys=Object.keys(idx).sort(cmpKey);
+ for(let i=0;i+1<keys.length;i++){const a=idx[keys[i]],b=idx[keys[i+1]];if(a.to>b.from)issues.push(["bad",keys[i]+" ends at "+a.to+" ms but "+keys[i+1]+" starts at "+b.from+" ms (overlap "+(a.to-b.from)+" ms)"]);else if(b.from-a.to>1500)issues.push(["warn","Gap of "+(b.from-a.to)+" ms between "+keys[i]+" and "+keys[i+1]])}
+ const sk=scr.map(r=>keyFn(r)).filter(Boolean);
+ const joined=sk.filter(k=>idx[k]);const missing=sk.filter(k=>!idx[k]&&!/undefined/.test(k));
+ if(missing.length)issues.push(["warn","Script ayahs with no timing: "+missing.join(", ")]);
+ return{idx,keys,joined,missing,total:sk.length,issues,recCount:rec.length}}
+function activeAt(idx,keys,ms){let lo=0,hi=keys.length-1,ans=null;while(lo<=hi){const m=(lo+hi)>>1,w=idx[keys[m]];if(w.from<=ms){ans=m;lo=m+1}else hi=m-1}if(ans==null)return null;return idx[keys[ans]].to>ms?keys[ans]:null}
+let state=null,allKeys=[];
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]))}
+function run(keyFn){let rec,scr;try{rec=JSON.parse($("rec").value);scr=JSON.parse($("scr").value)}catch(e){$("sum").innerHTML='<span class="tag fail">JSON error</span> '+esc(e.message);return}
+ state=preflight(rec,scr,keyFn);allKeys=toRows(scr).map(r=>keyFn(r)).filter(Boolean);
+ $("sum").innerHTML=`<div class="row"><span>Recitation rows</span><b>${state.recCount}</b></div><div class="row"><span>Distinct timed ayah keys</span><b>${state.keys.length}</b></div><div class="row"><span>Script ayahs that will sync</span><b style="color:${state.joined.length===state.total?'var(--ok)':'var(--bad)'}">${state.joined.length} of ${state.total}</b></div><div class="row"><span>Problems found</span><b>${state.issues.length}</b></div><div class="row"><span>Key logic</span><b>${keyFn===keyOf?'fixed':'tutorial snippet'}</b></div>`;
+ $("issues").innerHTML=state.issues.map(([lv,m])=>`<div style="margin:.25rem 0"><span class="tag ${lv==='bad'?'fail':'note'}">${lv==='bad'?'error':'warn'}</span> ${esc(m)}</div>`).join("")||'<span class="tag pass">no problems</span>';
+ const max=state.keys.length?Math.max(...state.keys.map(k=>state.idx[k].to))/1000:1;$("t").max=max.toFixed(1);draw()}
+function draw(){const ms=Number($("t").value)*1000;$("tl").textContent=(ms/1000).toFixed(1)+" s";if(!state)return;const a=activeAt(state.idx,state.keys,ms);
+ $("ayahs").innerHTML=allKeys.map(k=>`<span class="ayah ${k===a?'on':''} ${state.idx[k]?'':'miss'}">${esc(k)}</span>`).join("");
+ $("active").textContent=a?"Highlighted: "+a:"No ayah window covers this time."}
+$("rec").value=JSON.stringify(REC.map((r,i)=>i===2?{...r,timestamp_to:13400}:r),null,1);$("scr").value=JSON.stringify(SCR,null,1);
+$("run").onclick=()=>run(keyOf);$("swap").onclick=()=>run(keyTutorial);$("t").oninput=draw;run(keyOf);
+$("tests").onclick=()=>{const T=[],t=(n,c)=>T.push((c?"PASS ":"FAIL ")+n);
+ t("surah_number/ayah_number rows key as 1:1",keyOf({surah_number:1,ayah_number:1})==="1:1");
+ t("verse_key wins over numbers",keyOf({verse_key:"2:255",surah:9,ayah:9})==="2:255");
+ t("sura/ayah (translation SQLite) keys",keyOf({sura:2,ayah:3})==="2:3");
+ t("no identity returns null, not undefined:undefined",keyOf({text:"x"})===null);
+ t("JSON object keeps its keys",toRows({"1:1":{a:1}})[0].ayah_key==="1:1");
+ t("tutorial logic keys recitation rows as undefined:undefined",keyTutorial({surah_number:1,ayah_number:1})==="undefined:undefined");
+ const clean=preflight(REC,SCR);t("default data joins 6 of 7 (1:5 missing)",clean.joined.length===6&&clean.missing.join()==="1:5");
+ const ov=preflight(REC.map((r,i)=>i===2?{...r,timestamp_to:13400}:r),SCR);t("overlap 1:3→1:4 is reported",ov.issues.some(x=>/1:3 ends at 13400/.test(x[1])));
+ t("binary search finds 1:2 at 5 s",activeAt(clean.idx,clean.keys,5000)==="1:2");
+ t("no ayah in the 1:4→1:6 gap",activeAt(clean.idx,clean.keys,16900)===null);
+ t("tutorial logic joins 0 ayahs on the default data",preflight(REC,SCR,keyTutorial).joined.length===0);
+ t("reversed from/to is an error",preflight([{surah_number:1,ayah_number:1,timestamp_from:500,timestamp_to:100}],{"1:1":{}}).issues.some(x=>x[0]==="bad"));
+ const p=T.filter(x=>x.startsWith("PASS")).length;$("testout").style.display="block";$("testout").textContent=T.join("\n")+`\npass ${p}, fail ${T.length-p}`};
+</script>
+</body>
+</html>
