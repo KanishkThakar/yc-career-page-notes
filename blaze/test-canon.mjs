@@ -1,0 +1,11 @@
+import { verdict } from './check-canonicals.mjs';
+let pass = 0, fail = 0; const t = (n, c) => { if (c) pass++; else { fail++; console.log('FAIL', n); } };
+const h = (c, o) => `<link rel="canonical" href="${c}"/>` + (o ? `<meta property="og:url" content="${o}"/>` : '');
+t('live /careers fails', !verdict('https://blaze.money/careers', h('https://blaze.money', 'https://blaze.money/careers')).ok);
+t('live /send-to/mx fails', !verdict('https://blaze.money/send-to/mx', h('https://blaze.money', 'https://blaze.money')).ok);
+t('home passes', verdict('https://blaze.money', h('https://blaze.money')).ok);
+t('patched /careers passes', verdict('https://blaze.money/careers', h('https://blaze.money/careers', 'https://blaze.money/careers')).ok);
+t('trailing slash ok', verdict('https://blaze.money/pricing/', h('https://blaze.money/pricing')).ok);
+t('missing canonical fails', !verdict('https://blaze.money/airbnb-management', '<title>x</title>').ok);
+t('og:url mismatch fails', !verdict('https://blaze.money/send-to/mx', h('https://blaze.money/send-to/mx', 'https://blaze.money')).ok);
+console.log(`pass ${pass}, fail ${fail}`); process.exit(fail ? 1 : 0);
