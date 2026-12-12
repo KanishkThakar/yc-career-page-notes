@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Five sidebar links in the Tailor docs lead to a 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="An independent check of docs.tailor.tech: five sidebar section links point to .html files that do not exist, on 143 of 286 pages, and five CLI pages have no title. Includes the fix, a build check and a Shopify-order reconciliation demo for the Full-Stack Software Engineer role.">
+<meta property="og:title" content="Five sidebar links in the Tailor docs lead to a 404">
+<meta property="og:description" content="Independent job sample by Kanishk Thakar for the Tailor Full-Stack Software Engineer (remote) role. Not affiliated with Tailor.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/tailor/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--p:#535ae8;--p2:#6d73eb;--pl:#a9adf4;--pv:#eef0fd;--dark:#10122b;--ink:#111827;--muted:#374151;--dim:#646464;--line:#e5e7eb;--bg:#fcfcfc;--ok:#047857;--bad:#c2410c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,sans-serif;overflow-x:hidden}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.2rem}
+.top{background:var(--dark);color:#d7d9fb;font-size:.84rem;padding:.55rem 0;position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:space-between}
+h1,h2,h3{line-height:1.1;letter-spacing:-.025em;font-weight:700;color:var(--dark)}
+h1{font-size:clamp(2.1rem,5.6vw,3.5rem);margin:.7rem 0 1rem}
+h2{font-size:clamp(1.6rem,3.6vw,2.35rem);margin:0 0 .9rem}
+h3{font-size:1.08rem;margin:.1rem 0 .4rem;letter-spacing:-.01em}
+.hl{color:var(--p)}
+section{padding:3.4rem 0;border-bottom:1px solid var(--line)}
+.kicker{font:600 .75rem "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--p)}
+blockquote{margin:1.4rem 0 0;padding:1rem 1.1rem;background:#fff;border:1px solid var(--line);border-left:4px solid var(--p);border-radius:.75rem;font:500 .92rem/1.5 "Geist Mono",monospace;overflow-wrap:anywhere}
+blockquote cite{display:block;margin-top:.5rem;font:400 .8rem Inter,sans-serif;color:var(--dim);font-style:normal}
+.lead{font-size:1.1rem;color:var(--muted);max-width:46rem}
+.btns{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;padding:.75rem 1.35rem;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font:600 .95rem Inter,sans-serif}
+.btn.pri{background:var(--p);color:#fff}.btn.pri:hover{background:var(--p2)}
+.btn.sec{background:#fff;color:var(--dark);border:1px solid var(--line)}
+.card{background:#fff;border:1px solid var(--line);border-radius:.9rem;padding:1.15rem;box-shadow:0 2px 4px rgba(16,18,43,.04)}
+.strip{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.ev{font:13px/1.55 "Geist Mono",monospace;overflow-wrap:anywhere}
+.tag{display:inline-block;font:600 .7rem "Geist Mono",monospace;padding:.12rem .55rem;border-radius:999px;margin-bottom:.3rem}
+.fail{background:#ffedd5;color:var(--bad)}.pass{background:#d1fae5;color:var(--ok)}.note{background:var(--pv);color:var(--p)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:.9rem;margin-top:1rem;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:34rem}
+th,td{text-align:left;padding:.6rem .75rem;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{background:#f9f9f9;font-weight:600;color:var(--dark)}
+pre{background:var(--dark);color:#e5e7fb;padding:1rem;border-radius:.9rem;overflow-x:auto;font:12.5px/1.55 "Geist Mono",monospace;max-width:100%}
+code{font-family:"Geist Mono",monospace;font-size:.9em}
+p code,li code,td code{background:var(--pv);padding:.05rem .3rem;border-radius:.35rem;overflow-wrap:anywhere}
+details{margin-top:1.3rem}summary{cursor:pointer;color:var(--p);font-weight:600}
+ul{padding-left:1.2rem}li{margin:.25rem 0}
+.grid2{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+textarea{width:100%;min-height:22rem;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:.75rem;padding:.8rem;font:12.5px/1.5 "Geist Mono",monospace;resize:vertical}
+label{display:block;font-weight:600;margin-bottom:.35rem}
+.small{font-size:.86rem;color:var(--dim)}
+.chk{border:1px solid var(--line);border-radius:.75rem;padding:.6rem .8rem;margin:.5rem 0;background:#fff}
+.chk b{font-family:"Geist Mono",monospace;font-size:.8rem}
+.mini{font-size:.86rem}
+.mini td,.mini th{padding:.35rem .5rem}
+a{color:var(--p)}
+footer{padding:2.4rem 0 3rem;color:var(--dim);font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>Independent engineering work sample · not affiliated with Tailor</span><span>Kanishk Thakar · 12 Dec 2026 · for Full-Stack Software Engineer (Remote)</span></div></div>
+<main class="wrap">
+
+<section id="hero">
+<blockquote>“Work with the founding team to shape engineering standards, developer experience, and platform architecture as we grow.”<cite>Your Full-Stack Software Engineer post on jobs.ashbyhq.com/tailor, read 12 Dec 2026</cite></blockquote>
+<h1>Open <span class="hl">Plugin</span> or <span class="hl">TailorDB</span> from the SDK sidebar in a new tab. You get a 404.</h1>
+<p class="lead">I crawled all 286 pages in your docs sitemap. Five sidebar section links (Core Concepts, Workflow Service, Changelog, Plugin, TailorDB) point to <code>…/name.html</code>, which returns 404; the real page lives at <code>…/name/</code>. They show up on 143 of the 286 pages. I wrote the one-line-per-link fix and a build check that catches it. For the role itself, I built a Shopify-order-to-sales-order reconciler, the kind of integration check a customer deployment needs on day one.</p>
+<div class="btns"><a class="btn pri" href="#demo">Try the order reconciler</a><a class="btn sec" href="#found">See the 404 evidence</a></div>
+</section>
+
+<section id="evidence">
+<div class="kicker">Live evidence · checked twice on 12 Dec 2026 (IST), same result both times</div>
+<h2>What the requests return today</h2>
+<div class="strip">
+<div class="card ev"><span class="tag fail">link 1 of 5 · on 68 pages</span><br>/guides/workflow.html → <b>404</b><br>/guides/workflow/ → 200</div>
+<div class="card ev"><span class="tag fail">link 2 of 5 · on 52 pages</span><br>/sdk/plugin.html → <b>404</b><br>/sdk/plugin/ → 200</div>
+<div class="card ev"><span class="tag fail">link 3 of 5 · on 52 pages</span><br>/sdk/services/tailordb.html → <b>404</b><br>/sdk/services/tailordb/ → 200</div>
+<div class="card ev"><span class="tag fail">links 4–5 · on 14 and 9 pages</span><br>/reference/changelog.html → <b>404</b><br>/getting-started/core-concepts.html → <b>404</b></div>
+</div>
+<p class="small">Request log (both runs): <code>run1 /sdk/plugin.html=404 /sdk/plugin/=200</code> … 10 of 10 lines identical in run 2.</p>
+</section>
+
+<section id="found">
+<div class="kicker">What I found</div>
+<h2>286 pages. Five sidebar links. 143 pages carry a 404.</h2>
+<p>The docs are VitePress on GitHub Pages. Each of the five sections is a folder with an <code>index.md</code>, so VitePress builds it to <code>name/index.html</code> and the working URL is <code>name/</code>. The sidebar entries for those sections are written without the trailing slash, so the build turns them into <code>name.html</code>. That file does not exist, and GitHub Pages answers 404. Anyone who opens the link in a new tab, shares it, or follows it from a crawler or an AI agent lands on the 404 page. I checked the HTTP side only; I did not test a click inside the running app.</p>
+<p>Everything else resolves. My check read all 28,558 internal links in the 286 built pages and found exactly these five broken targets.</p>
+<div class="tw"><table>
+<tr><th>Checked 12 Dec 2026</th><th>Sidebar link today</th><th>After the fix</th></tr>
+<tr><td>Workflow Service (68 pages)</td><td><code>/guides/workflow.html</code> → 404</td><td><code>/guides/workflow/</code> → 200</td></tr>
+<tr><td>Plugin (52 pages)</td><td><code>/sdk/plugin.html</code> → 404</td><td><code>/sdk/plugin/</code> → 200</td></tr>
+<tr><td>TailorDB, SDK services (52 pages)</td><td><code>/sdk/services/tailordb.html</code> → 404</td><td><code>/sdk/services/tailordb/</code> → 200</td></tr>
+<tr><td>Changelog (14 pages)</td><td><code>/reference/changelog.html</code> → 404</td><td><code>/reference/changelog/</code> → 200</td></tr>
+<tr><td>Core Concepts (9 pages)</td><td><code>/getting-started/core-concepts.html</code> → 404</td><td><code>/getting-started/core-concepts/</code> → 200</td></tr>
+<tr><td>Pages with at least one broken link</td><td>143 of 286</td><td>0 of 286</td></tr>
+<tr><td>check-built-links.mjs</td><td>broken targets 5</td><td>broken targets 0</td></tr>
+</table></div>
+<h3 style="margin-top:2rem">A second, smaller one: five CLI pages have no title</h3>
+<p>Five of the 21 CLI reference pages (<code>organization</code>, <code>plugin</code>, <code>query</code>, <code>skills</code>, <code>upgrade</code>) start with <code>## name</code> instead of a <code># Title</code>. VitePress falls back to the site title, so the browser tab says just “Tailor”, the page has no h1, and your <code>llms.txt</code>, which tells AI assistants how to read the docs, lists all five as <b>“Untitled”</b>. The other 16 have a title, such as <code># Workspace Commands</code>. check-doc-titles.mjs: pass 1, fail 5 on the live Markdown; pass 6, fail 0 after adding the heading.</p>
+<details><summary>Full audit: tailor.tech and docs.tailor.tech</summary>
+<ul>
+<li><b>tailor.tech sitemap:</b> 228 of 228 URLs return 200. 1 sitemap URL redirects (308 <code>/resources/posts/erp-accounting-software-guide</code> → <code>accounting-erp-software-guide</code>), and both are listed, so 1 title appears twice. 228 of 228 have a self-referencing canonical, a description and og:image; 0 noindex; all JSON-LD parses. 47 titles over 60 characters, 36 descriptions over 160. 200 of 228 pages have more than one h1 (183 have two).</li>
+<li><b>Pages linked but not in the sitemap:</b> /alternatives/SAP, /alternatives/netsuite, /eab and /tos are linked from the homepage and return 200 but are not in sitemap-0.xml.</li>
+<li><b>docs.tailor.tech:</b> 286 of 286 sitemap URLs return 200. robots.txt points to the sitemap. <code>llms.txt</code> lists 285 pages, the same set as the sitemap minus the home page. 5 pages have the bare “Tailor” title and no h1 (above). 6 titles are shared by two pages each (for example “Quickstart | Tailor”, “TailorDB | Tailor”).</li>
+<li><b>Links:</b> 150 unique links on the home page, /about, careers.tailor.tech, the docs quickstart and the CLI query page. 146 return 200. 3 are the docs 404s above; 1 (YC jobs page) answered 429 to my checker.</li>
+<li><b>Careers route:</b> the English site's footer “Careers” link goes to the YC company page; this role lives on jobs.ashbyhq.com/tailor (careers.tailor.tech).</li>
+<li><b>Accessibility:</b> <code>lang</code> set on 228 of 228 pages; 0 of 4,163 images without an alt attribute.</li>
+<li><b>Performance:</b> home HTML about 170 KB, 12 script tags (1 without async/defer), 4 stylesheets.</li>
+<li><b>Headers (passive, home):</b> HSTS max-age 31536000, X-Frame-Options DENY, Referrer-Policy origin-when-cross-origin, X-Content-Type-Options nosniff. No Content-Security-Policy or Permissions-Policy. http → https 301. Real 404 for an unknown path. No security.txt on either host. No source maps referenced in the HTML.</li>
+<li><b>Functional:</b> the docs quickstart's commands (<code>npm create @tailor-platform/sdk</code>, <code>npx tailor login</code>, <code>npx tailor workspace create</code>) read consistently with the CLI reference; I did not run them, since they create a workspace on your platform.</li>
+</ul></details>
+</section>
+
+<section id="fix">
+<div class="kicker">The fix</div>
+<h2>Give the five section links a trailing slash.</h2>
+<p>In the VitePress sidebar config, a link to a folder's <code>index.md</code> needs the trailing slash; without it, VitePress appends <code>.html</code>. GitHub Pages cannot redirect, so the config is the only place to fix it. Five strings change. Nothing else moves: page URLs, the sitemap and <code>llms.txt</code> stay the same.</p>
+<p>The second change adds a <code># Title</code> line to the five CLI pages. Then a build check keeps both from coming back: it reads every built HTML file and fails CI if an internal link has no file behind it.</p>
+<pre>// docs/.vitepress/config.ts (sidebar entries; same change for all five)
+- { text: "Plugin",           link: "/sdk/plugin" },
++ { text: "Plugin",           link: "/sdk/plugin/" },
+- { text: "TailorDB",         link: "/sdk/services/tailordb" },
++ { text: "TailorDB",         link: "/sdk/services/tailordb/" },
+- { text: "Workflow Service", link: "/guides/workflow" },
++ { text: "Workflow Service", link: "/guides/workflow/" },
+- { text: "Changelog",        link: "/reference/changelog" },
++ { text: "Changelog",        link: "/reference/changelog/" },
+- { text: "Core Concepts",    link: "/getting-started/core-concepts" },
++ { text: "Core Concepts",    link: "/getting-started/core-concepts/" },
+
+// docs/sdk/cli/query.md (and organization, plugin, skills, upgrade)
+  ---
+  description: Run ad-hoc SQL or GraphQL queries from the tailor CLI, ...
+  ---
++ # Query Commands
+  ## query
+
+// scripts/check-built-links.mjs  (run after `vitepress build`)
+const resolves = (href) =&gt; {
+  const path = decodeURI(href.split(/[?#]/)[0]);
+  if (path.endsWith("/")) return existsSync(join(dist, path, "index.html"));
+  if (path.endsWith(".html")) return existsSync(join(dist, path));
+  return existsSync(join(dist, path + ".html")) || existsSync(join(dist, path));
+};
+// walk dist/**/*.html, test every href="/..." with resolves(), exit 1 on any miss</pre>
+<p>Run on a mirror of the live build, then on the same mirror with the five links changed:</p>
+<pre>$ node check-built-links.mjs mirror          # live, 12 Dec 2026
+FAIL /getting-started/core-concepts.html  (linked from 9 pages)
+FAIL /guides/workflow.html  (linked from 68 pages)
+FAIL /reference/changelog.html  (linked from 14 pages)
+FAIL /sdk/plugin.html  (linked from 52 pages)
+FAIL /sdk/services/tailordb.html  (linked from 52 pages)
+
+html files 286, internal links 28558, broken targets 5, pages affected 143
+$ node check-built-links.mjs mirror-fixed
+html files 286, internal links 28558, broken targets 0, pages affected 0
+
+$ node check-doc-titles.mjs md/*.md          # live CLI pages
+pass 1, fail 5
+$ node check-doc-titles.mjs patched/*.md
+pass 6, fail 0</pre>
+<p>One line to prove it after deploy:</p>
+<pre>curl -s https://docs.tailor.tech/sdk/ | grep -c 'href="/sdk/plugin.html"'   # expect 0</pre>
+</section>
+
+<section id="demo">
+<div class="kicker">For the job itself</div>
+<h2>Shopify order → sales order, reconciled</h2>
+<p>The role is about “building real applications on Tailor's platform” for retailers, with integrations across “accounting, commerce, or logistics”, and your integration guides start with Shopify and QuickBooks. The first thing that goes wrong in an order sync is money that doesn't add up after mapping. Paste a Shopify Admin API order (JSON). The reconciler maps it to a sales order (lines, discounts, line and shipping tax, shipping) in integer cents, then runs five checks against the order's own totals. Edit the sample to break it: drop a SKU, remove the shipping tax, or flip <code>taxes_included</code>. Everything runs in this page; nothing is uploaded.</p>
+<div class="grid2">
+<div><label for="order">Shopify order JSON</label><textarea id="order" spellcheck="false"></textarea>
+<div class="btns" style="margin-top:.7rem"><button class="btn pri" id="run">Reconcile</button><button class="btn sec" id="reset">Reset sample</button></div></div>
+<div><div id="so"></div><div id="checks"></div></div>
+</div>
+<p class="small">The sample order is made up. How it works: amounts are parsed to integer cents so 0.1 + 0.2 never drifts; line discounts come from <code>discount_allocations</code> (or the older <code>total_discount</code>); tax is counted per line and per shipping line; when <code>taxes_included</code> is true, tax is not added to the total again. Self-tests: pass 7, fail 0 in Node.</p>
+</section>
+
+<section id="fit">
+<div class="kicker">Full-Stack Software Engineer · remote</div>
+<h2>Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai. Here is how my work lines up with what the post asks for.</p>
+<div class="cards">
+<div class="card"><h3>Building and shipping full-stack web applications</h3><p>At Taiuo Tech I built skin-analysis workflows for US clients across FastAPI, Next.js and Expo / React Native, with photo-quality gates and structured validation of model responses. I work in TypeScript, React, Node and Python.</p></div>
+<div class="card"><h3>Data modeling, reliability in production</h3><p>My exam-timetable generator models cohorts, shared papers and exam windows in OR-Tools CP-SAT and runs an independent validator on every schedule before it exports to Excel, PDF and CSV.</p></div>
+<div class="card"><h3>Decomposing fuzzy asks</h3><p>The same project reads spreadsheets in whatever layout the departments send, through an LLM-assisted reading plan, and turns them into structured scheduling inputs.</p></div>
+<div class="card"><h3>Integrating with third-party APIs</h3><p>The reconciler on this page, plus Human Graph, where I connected speech recognition, LLM planning and Playwright browser actions with approvals and receipts.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>I can keep the 6-hour overlap with the US West Coast that the post asks for, and can start immediately.</p></div>
+</div>
+</section>
+
+<section id="cta">
+<h2>Want the five links fixed this week?</h2>
+<p>I can send the sidebar change, the five headings and the build check as one pull request, or take a customer workflow end to end.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/tailor">code for this page</a></p>
+</section>
+</main>
+<footer class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with Tailor.</footer>
+<script>
+// Shopify order -> ERP sales order: map and reconcile. Pure functions, no network.
+function cents(x){ return Math.round(Number(x||0)*100); }
+function fmt(c){ return (c<0?"-":"")+(Math.abs(c)/100).toFixed(2); }
+function mapOrder(o){
+  const lines=(o.line_items||[]).map(li=>{
+    const gross=cents(li.price)*(li.quantity||0);
+    const disc=(li.discount_allocations||[]).reduce((a,d)=>a+cents(d.amount),0)+(li.discount_allocations?0:cents(li.total_discount));
+    const tax=(li.tax_lines||[]).reduce((a,t)=>a+cents(t.price),0);
+    return {sku:li.sku||"", title:li.title, qty:li.quantity, unit:cents(li.price), gross, disc, net:gross-disc, tax};
+  });
+  const ship=(o.shipping_lines||[]).reduce((a,s)=>a+cents(s.price),0);
+  const shipTax=(o.shipping_lines||[]).reduce((a,s)=>a+(s.tax_lines||[]).reduce((b,t)=>b+cents(t.price),0),0);
+  const sum=k=>lines.reduce((a,l)=>a+l[k],0);
+  const so={number:o.name||String(o.id||""), currency:o.currency||"", taxesIncluded:!!o.taxes_included, lines, ship, shipTax,
+    lineNet:sum("net"), lineDisc:sum("disc"), lineTax:sum("tax")};
+  so.tax=so.lineTax+so.shipTax;
+  so.total=so.lineNet+ship+(so.taxesIncluded?0:so.tax);
+  return so;
+}
+function reconcile(o){
+  const so=mapOrder(o); const checks=[];
+  const add=(name,ok,exp,got,why)=>checks.push({name,ok,exp,got,why});
+  add("every line has a SKU", so.lines.every(l=>l.sku), "SKU on each line", so.lines.filter(l=>!l.sku).length+" line(s) without SKU", "An ERP item lookup needs a SKU; a blank SKU creates an unmatched line.");
+  add("line discounts = order total_discounts", so.lineDisc===cents(o.total_discounts), fmt(cents(o.total_discounts)), fmt(so.lineDisc), "Order-level discounts must be spread across lines before they post.");
+  add("lines after discount = subtotal_price", so.lineNet===cents(o.subtotal_price), fmt(cents(o.subtotal_price)), fmt(so.lineNet), "Subtotal should equal the sum of discounted lines.");
+  add("line + shipping tax = total_tax", so.tax===cents(o.total_tax), fmt(cents(o.total_tax)), fmt(so.tax), "Shipping tax is easy to drop when only line tax is mapped.");
+  add("rebuilt total = total_price", so.total===cents(o.total_price), fmt(cents(o.total_price)), fmt(so.total), so.taxesIncluded?"taxes_included is true: tax is inside line prices, so it is not added again.":"Subtotal + shipping + tax.");
+  return {so,checks};
+}
+
+
+const SAMPLE={name:"#1042",currency:"USD",taxes_included:false,subtotal_price:"90.00",total_discounts:"10.00",total_tax:"9.00",total_price:"109.00",
+ line_items:[{sku:"TEE-BLK-M",title:"Organic tee, black, M",quantity:2,price:"25.00",discount_allocations:[{amount:"10.00"}],tax_lines:[{title:"State tax",rate:0.09,price:"3.60"}]},
+             {sku:"MUG-01",title:"Stoneware mug",quantity:1,price:"50.00",discount_allocations:[],tax_lines:[{title:"State tax",rate:0.09,price:"4.50"}]}],
+ shipping_lines:[{title:"Standard",price:"10.00",tax_lines:[{title:"State tax",rate:0.09,price:"0.90"}]}]};
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+function run(){
+  let o; try{o=JSON.parse($("order").value);}catch(e){$("checks").innerHTML=`<div class="chk"><span class="tag fail">invalid JSON</span> ${esc(e.message)}</div>`;$("so").innerHTML="";return;}
+  const r=reconcile(o), so=r.so;
+  $("so").innerHTML=`<label>Sales order ${esc(so.number)} ${esc(so.currency)}</label><div class="tw" style="margin-top:0"><table class="mini"><tr><th>SKU</th><th>Qty</th><th>Unit</th><th>Discount</th><th>Net</th><th>Tax</th></tr>`+
+   so.lines.map(l=>`<tr><td>${esc(l.sku||"(none)")}</td><td>${l.qty}</td><td>${fmt(l.unit)}</td><td>${fmt(l.disc)}</td><td>${fmt(l.net)}</td><td>${fmt(l.tax)}</td></tr>`).join("")+
+   `<tr><td colspan="4">Shipping</td><td>${fmt(so.ship)}</td><td>${fmt(so.shipTax)}</td></tr><tr><th colspan="4">Total${so.taxesIncluded?" (tax included)":""}</th><th colspan="2">${fmt(so.total)}</th></tr></table></div>`;
+  const n=r.checks.filter(c=>c.ok).length;
+  $("checks").innerHTML=`<p class="small" style="margin-top:.8rem">pass ${n}, fail ${r.checks.length-n}</p>`+r.checks.map(c=>`<div class="chk"><span class="tag ${c.ok?"pass":"fail"}">${c.ok?"pass":"fail"}</span> ${esc(c.name)}<div class="small"><b>expected</b> ${esc(c.exp)} · <b>got</b> ${esc(c.got)}${c.ok?"":" · "+esc(c.why)}</div></div>`).join("");
+}
+$("run").onclick=run; $("reset").onclick=()=>{$("order").value=JSON.stringify(SAMPLE,null,2);run();};
+$("order").value=JSON.stringify(SAMPLE,null,2); run();
+</script>
+</body>
+</html>
