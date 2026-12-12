@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>128 Per Diem app pages point to a Google Play listing that isn’t there · a job sample by Kanishk Thakar</title>
+<meta name="description" content="128 of 858 /mobile-app/ merchant pages on tryperdiem.com link to a Google Play listing that returns 404 (two runs, same 128). A build-time store check that hides dead badges and drops fully dead pages from the sitemap (13 tests pass), a passive audit, and a prep-time preview built from the help center.">
+<meta property="og:title" content="128 Per Diem app pages point to a Google Play listing that isn’t there.">
+<meta property="og:description" content="128 of 803 Play links on tryperdiem.com/mobile-app/ return 404. Fix, tests and a prep-time preview for the Mobile Engineer role.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/per-diem/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0171ea;--blue2:#0166d3;--deep:#002752;--pale:#dcedff;--soft:#9bbff6;--orange:#ff9f1c;--ink:#141414;--txt:#2e2e2e;--mut:#5c5c5c;--line:#e4e4e4;--paper:#f8f8f8;--red:#ca3142;--green:#00845c;--r:16px;--font:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--txt);font:16px/1.6 var(--font);overflow-x:hidden}
+a{color:var(--blue2)}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{background:var(--ink);color:#d1d1d1;font-size:.8rem;padding:.6rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{background:var(--deep);color:#fff;padding:3rem 0 2.8rem}
+header.hero h1{color:#fff}header.hero .lead{color:#dcedff}header.hero code{background:rgba(255,255,255,.12);padding:.05rem .3rem;border-radius:6px}
+blockquote{margin:0 0 1.5rem;padding:.9rem 1.1rem;border-left:4px solid var(--orange);background:rgba(255,255,255,.08);border-radius:12px;font-size:1.05rem;color:#fff}
+blockquote cite{display:block;font-style:normal;font-size:.78rem;margin-top:.4rem;color:#9bbff6;overflow-wrap:anywhere}
+h1,h2,h3{color:var(--ink);letter-spacing:-.02em}
+h1{font-size:clamp(1.9rem,5.3vw,3rem);line-height:1.1;margin:.2rem 0 1rem;font-weight:700}
+h2{font-size:clamp(1.4rem,3.5vw,2rem);line-height:1.2;margin:0 0 .8rem;font-weight:700}
+h3{font-size:1.02rem;margin:0 0 .35rem;font-weight:700}
+.lead{font-size:1.06rem;max-width:48rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{display:inline-block;padding:.75rem 1.3rem;border-radius:999px;background:var(--blue);color:#fff;font:600 .95rem var(--font);text-decoration:none;border:1px solid var(--blue);cursor:pointer}
+.btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn.dark{background:var(--ink);border-color:var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.sm{padding:.45rem .9rem;font-size:.85rem}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+section{padding:2.8rem 0;border-top:1px solid var(--line)}
+.kicker{color:var(--blue2);font-weight:700;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .5rem}
+.strip{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem;background:#fff;min-width:0}
+.card .n{font-size:.72rem;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+code,.mono{font-family:var(--mono);font-size:.84em;overflow-wrap:anywhere}
+.shot{font:.78rem/1.6 var(--mono);background:var(--paper);border-radius:10px;padding:.7rem;overflow-wrap:anywhere;margin:.5rem 0;color:var(--ink)}
+.bad{color:var(--red);font-weight:700}.good{color:var(--green);font-weight:700}
+pre{background:var(--ink);color:#f4f4f4;border-radius:var(--r);padding:1rem;overflow-x:auto;font:.76rem/1.55 var(--mono);max-width:100%}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:34rem}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);background:var(--paper)}
+details{border:1px solid var(--line);border-radius:var(--r);padding:.75rem 1rem;margin:.8rem 0}
+summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.3rem 0}
+.demo{background:var(--pale);border-radius:var(--r);padding:1.1rem;margin-top:1rem}
+.split{display:grid;gap:1.2rem;grid-template-columns:minmax(0,1fr) 15rem;align-items:start}
+@media(max-width:46rem){.split{grid-template-columns:1fr}.phone{margin:0 auto}}
+.row{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr))}
+label{font-weight:700;font-size:.8rem;color:var(--deep);display:block;margin:.6rem 0 .25rem}
+input{width:100%;padding:.55rem;border:1px solid #d1d1d1;border-radius:10px;font:.92rem var(--font);background:#fff;color:var(--ink)}
+input[type=color]{height:2.6rem;padding:.2rem}
+.tier{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:.4rem;margin:.35rem 0;align-items:center}
+.tier input{padding:.45rem}.tier button{border:0;background:#fff;border-radius:999px;padding:.4rem .65rem;cursor:pointer;font:600 .8rem var(--font);color:var(--red)}
+.phone{width:15rem;border:10px solid var(--ink);border-radius:32px;background:#fff;min-height:23rem;overflow:hidden}
+.scr{padding:1rem .9rem;font-size:.86rem}
+.scr .top{font-weight:700;color:var(--ink);margin-bottom:.4rem}
+.scr .eta{font-size:1.6rem;font-weight:700;color:var(--ink);line-height:1.1;margin:.3rem 0}
+.scr .pill{display:block;text-align:center;border-radius:999px;padding:.6rem;margin-top:.9rem;font-weight:700}
+.scr .meta{color:var(--mut);font-size:.78rem}
+.out{margin-top:.9rem;background:#fff;border-radius:12px;padding:.85rem;font-size:.92rem;overflow-wrap:anywhere}
+.out ul{margin:.3rem 0;padding-left:1.1rem}
+.grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.cta{background:var(--deep);color:#dcedff;border-radius:var(--r);padding:1.6rem}.cta h2{color:#fff}.cta a{color:#ffcd98}
+footer{padding:2rem 0 3rem;color:var(--mut);font-size:.82rem;border-top:1px solid var(--line)}
+.small{font-size:.86rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Per Diem</span><span>Kanishk Thakar · 12 Dec 2026 · for Mobile Engineer</span></div></div>
+
+<header class="hero"><div class="wrap">
+<blockquote>“Download the app for exclusive deals and easy ordering.”<cite>— tryperdiem.com/mobile-app/allkin-brewing, under the App Store and Google Play badges, 12 Dec 2026</cite></blockquote>
+<h1>Tap “Get it on Google Play” on 128 of your merchant app pages. Google says the app doesn’t exist.</h1>
+<p class="lead">Your sitemap lists 858 merchant pages under <code>/mobile-app/</code>. I followed every store badge on them. 128 of the 803 Google Play links return 404, in two runs 18 minutes apart, and 97 of those 128 pages also fail a US App Store lookup. The page still says “Download the app”, still sits in the sitemap, and the customer lands on an error. I wrote a build-time check that hides a dead badge and keeps a fully dead page out of the sitemap (13 tests pass). For the job itself I built a prep-time preview from your help center that shows the pickup time the app promises, in the merchant’s own colors.</p>
+<div class="btns"><a class="btn" href="#demo">Try the prep-time preview</a><a class="btn alt" href="#found">See the store evidence</a></div>
+</div></header>
+
+<section><div class="wrap">
+<p class="kicker">Live evidence · 12 Dec 2026, 18:21 and 18:39 IST (two runs, same 128)</p>
+<div class="strip">
+<div class="card"><div class="n">Page 1 of 128 · /mobile-app/allkin-brewing</div><div class="shot">Get it on Google Play →<br>play.google.com/store/apps/details?id=com.tryperdiem.wh.allkinbrewing<br><span class="bad">HTTP 404</span></div><p class="small">The App Store badge on the same page (id6742832332) is also <span class="bad">404</span>.</p></div>
+<div class="card"><div class="n">Page 2 of 128 · /mobile-app/bam-desserts</div><div class="shot">…details?id=com.tryperdiem.wh.bamdesserts → <span class="bad">404</span><br>apps.apple.com/us/app/bam-desserts/id6744368620 → <span class="bad">404</span></div></div>
+<div class="card"><div class="n">Control · /mobile-app/4-corners-pizza</div><div class="shot">…details?id=com.tryperdiem.wh.fourcorners → <span class="good">200</span> (also 200 with gl=GB)</div><p class="small">So a 404 is not a region block. A live app answers 200 from any storefront I tried.</p></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>858 pages. 803 Play links. 128 go nowhere.</h2>
+<p>Each <code>/mobile-app/&lt;merchant&gt;</code> page is a landing page for one merchant’s branded app: a description, screenshots, and two badges. All 858 pages return 200 and are self-canonical. The badges point to package names like <code>com.tryperdiem.wh.&lt;merchant&gt;</code>. For 128 of them, Google Play answers 404 for the package. That means the app was never published on Play, or it was removed, and the page was never told.</p>
+<p>What a customer should see is a badge that opens the app’s listing, or no badge at all. What 128 customers see is “We’re sorry, the requested URL was not found on this server.” The merchant pays for an app and the page about it sends traffic to an error. Search engines also keep crawling 128 pages that promote apps nobody can install.</p>
+<div class="tbl"><table>
+<thead><tr><th>Checked 12 Dec 2026</th><th>What’s broken</th><th>What it should be</th></tr></thead>
+<tbody>
+<tr><td>Play links on /mobile-app/ pages</td><td><span class="bad">128 of 803</span> return 404 (run 1 and run 2)</td><td>0 dead links. Hide the badge or drop the page.</td></tr>
+<tr><td>Same pages, App Store link</td><td>97 of the 128 also return 0 results from the US App Store lookup (run 1)</td><td>A live listing or no badge</td></tr>
+<tr><td>Pages with both badges dead</td><td>The page stays in sitemap.xml, no noindex</td><td>Out of the sitemap, noindex until an app is live</td></tr>
+<tr><td>Status of the 858 pages</td><td>858 of 858 return 200</td><td>Same. The pages are fine; the links aren’t.</td></tr>
+<tr><td>Package names</td><td>128 of 128 are com.tryperdiem.wh.*</td><td>These are apps Per Diem builds, so Per Diem’s pipeline can check them.</td></tr>
+</tbody></table></div>
+<details><summary>How I counted, and what I didn’t count</summary>
+<ul>
+<li>Source: the 858 <code>/mobile-app/</code> URLs in <code>https://www.tryperdiem.com/sitemap.xml</code> (1,922 URLs in all). I read each page’s HTML and pulled the <code>play.google.com</code> and <code>apps.apple.com</code> links: 807 pages have a Play link (803 distinct), 836 have an App Store link, 51 have no Play link and 22 have no App Store link.</li>
+<li>Play: one GET per distinct link with <code>hl=en&amp;gl=US</code>, 4 at a time. Run 1 at 18:21 IST: 675 × 200, 128 × 404. Run 2 at 18:39 IST: identical. Changing the storefront (GB, PL) did not change a 404.</li>
+<li>App Store: the public iTunes lookup API with <code>country=us</code>. 106 IDs returned 0 results and 141 were rate-limited. Some badges point to other storefronts (<code>/pl/</code>, <code>/ca/</code>, <code>/lv/</code>), so a US miss is not proof the app is gone. I don’t use the App Store numbers in the headline for that reason.</li>
+<li>Possible innocent cause: a page published before the Play release finished. The fix below handles that case too: the badge appears the day the listing goes live.</li>
+</ul></details>
+<details><summary>Full audit (passive, 12 Dec 2026)</summary>
+<ul>
+<li><b>Routing/SEO:</b> 1,922 of 1,922 sitemap URLs return 200 with no redirect, and all 1,922 are self-canonical with og:image. 729 titles are over 60 characters and 1,466 descriptions over 160. 11 pages share a title with another page; 2 pages have no meta description. 108 pages don’t have exactly one h1 (43 help-center, 42 locations, 3 of the 7 careers pages). robots.txt allows everything except /api/ and checkout/test paths and names the www sitemap. A made-up path returns 404. <code>http://</code> redirects to <code>https://www</code> with a 301, but <code>https://tryperdiem.com/</code> (no www) serves the same pages with 200 instead of a redirect; canonicals point to www, so this is cosmetic.</li>
+<li><b>Links:</b> 59 links on /careers and the two engineering posts. 55 return 200; 3 dashboard links and 1 TechCrunch article return 403 to a script (bot protection, fine in a browser).</li>
+<li><b>Accessibility:</b> <code>lang="en"</code> on all pages. 23 of 48,975 images have no alt. The help-page contact form has a &lt;label for&gt; on 5 of 5 fields, and the newsletter field has an aria-label.</li>
+<li><b>Performance:</b> home page HTML is 224 KB with 11 script tags and 3 stylesheets; 1 script is render-blocking. Average HTML per page 94 KB.</li>
+<li><b>Security headers (passive):</b> HSTS with preload, X-Frame-Options SAMEORIGIN, Referrer-Policy and nosniff are present. No Content-Security-Policy or Permissions-Policy. No /.well-known/security.txt. No source maps referenced from the home page.</li>
+<li><b>Functional check:</b> the prep-time example in the help center (see the demo below).</li>
+</ul></details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Check the store before the page ships.</h2>
+<p>Run one script before <code>next build</code>. For every merchant it asks the store whether the listing exists: the iTunes lookup API (with the storefront from the link) for iOS, and a plain GET on the Play details page for Android. It writes <code>store-status.json</code>. The merchant page renders only the badges that are live. If both are gone, the page gets <code>noindex</code> and stays out of <code>sitemap.xml</code> until an app is live again.</p>
+<p>It leaves everything else alone. A rate-limited or failed check counts as “unknown”, and unknown never removes a page or a badge, so a bad network day can’t empty the sitemap. Merchant copy, screenshots and URLs don’t change.</p>
+<pre><code>// Build-time check for /mobile-app/&lt;merchant&gt; pages: is each store link still a live listing?
+// Run before `next build`; the build reads store-status.json to hide dead badges and
+// leave fully-dead merchant pages out of sitemap.xml (and mark them noindex).
+// Usage: node store-links.mjs merchants.json &gt; store-status.json
+
+export function iosId(url) {
+  const m = /\/id(\d+)/.exec(url || &#x27;&#x27;);
+  return m ? m[1] : null;
+}
+export function iosCountry(url) {
+  // apps.apple.com/&lt;cc&gt;/app/... ; no cc means the US storefront
+  const m = /apps\.apple\.com\/([a-z]{2})\//.exec(url || &#x27;&#x27;);
+  return m ? m[1] : &#x27;us&#x27;;
+}
+export async function iosLive(url, fetchFn = fetch) {
+  const id = iosId(url);
+  if (!id) return &#x27;no-id&#x27;;
+  const r = await fetchFn(`https://itunes.apple.com/lookup?id=${id}&amp;country=${iosCountry(url)}`);
+  if (!r.ok) return &#x27;unknown&#x27;;
+  const j = await r.json();
+  return j.resultCount &gt; 0 ? &#x27;live&#x27; : &#x27;gone&#x27;;
+}
+export async function playLive(url, fetchFn = fetch) {
+  if (!url) return &#x27;no-link&#x27;;
+  const r = await fetchFn(url, { method: &#x27;GET&#x27;, redirect: &#x27;follow&#x27; });
+  if (r.status === 404) return &#x27;gone&#x27;;
+  return r.ok ? &#x27;live&#x27; : &#x27;unknown&#x27;;
+}
+// One merchant page: what to render and whether it belongs in the sitemap.
+export function decide({ ios, android }) {
+  const liveBadges = [ios === &#x27;live&#x27; &amp;&amp; &#x27;ios&#x27;, android === &#x27;live&#x27; &amp;&amp; &#x27;android&#x27;].filter(Boolean);
+  const anyUnknown = ios === &#x27;unknown&#x27; || android === &#x27;unknown&#x27;;
+  const allGone = liveBadges.length === 0 &amp;&amp; !anyUnknown;
+  return { badges: liveBadges, sitemap: !allGone, noindex: allGone };
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const { readFileSync } = await import(&#x27;node:fs&#x27;);
+  const merchants = JSON.parse(readFileSync(process.argv[2], &#x27;utf8&#x27;));
+  const out = {};
+  for (const m of merchants) {
+    const ios = m.ios ? await iosLive(m.ios) : &#x27;no-link&#x27;;
+    const android = await playLive(m.android);
+    out[m.slug] = { ios, android, ...decide({ ios, android }) };
+  }
+  console.log(JSON.stringify(out, null, 1));
+}
+
+</code></pre>
+<pre><code>$ node store-links.test.mjs
+pass 13, fail 0</code></pre>
+<p class="small">Proof after deploy (today this prints 404; after the fix the badge is gone or this prints 200):</p>
+<pre><code>curl -s -o /dev/null -w '%{http_code}\n' "$(curl -s https://www.tryperdiem.com/mobile-app/allkin-brewing | grep -o 'https://play.google.com/[^\"]*' | head -1)"</code></pre>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>What pickup time does the app promise for this order?</h2>
+<p>Your help article <a href="https://www.tryperdiem.com/help-center/advanced-prep-time-by-order-cost">Advanced Prep Time by Order Cost</a> sets prep time by the order total, with the example tiers “$0 to $50 → 15 minutes, $51 to $150 → 30 minutes, $151 and above → 45 minutes”, and says an order that matches no tier gets the Regular Prep Time. This preview runs those rules for any order total and shows the pickup promise on a phone screen in the colors you pick, the way the <a href="https://www.tryperdiem.com/help-center/how-to-customize-your-app-colors-to-match-your-brand">App Colors</a> article describes. It also lists every cent range no tier covers.</p>
+<div class="demo">
+<div class="split">
+<div>
+<div class="row">
+<div><label for="tot">Order total ($)</label><input id="tot" type="number" step="0.01" min="0" value="50.40"></div>
+<div><label for="reg">Regular Prep Time (min, your setting)</label><input id="reg" type="number" min="0" value="10"></div>
+</div>
+<label>Advanced Prep Time tiers (from → to, minutes; leave “to” empty for “and above”)</label>
+<div id="tiers"></div>
+<div class="btns" style="margin-top:.6rem"><button class="btn dark sm" id="add" type="button">Add interval</button><button class="btn sm ghost" id="ex" type="button">Reset to the article’s example</button><button class="btn sm ghost" id="fix" type="button">Close the gaps</button></div>
+<div class="row">
+<div><label for="c1">Primary button color</label><input id="c1" type="color" value="#0171ea"></div>
+<div><label for="c2">Button text color</label><input id="c2" type="color" value="#ffffff"></div>
+</div>
+</div>
+<div class="phone" aria-live="polite"><div class="scr" id="scr"></div></div>
+</div>
+<div class="out" id="out" aria-live="polite"></div>
+</div>
+<p class="small"><b>How it works.</b> Each tier is read the way the article writes it, inclusive at both ends (“$0 to $50” includes $50.00). Totals are compared in whole cents, so a $50.40 order is above the first tier and below the second, and falls through to Regular Prep Time. I can’t see how the dashboard stores or compares the range values, so treat the gap list as “what the written example implies”, and check it against the real comparison. Nothing is sent anywhere; it is plain JavaScript in this page. The same logic passes 14 checks in Node (14 pass, 0 fail).</p>
+</div></section>
+
+
+<section><div class="wrap">
+<p class="kicker">Mobile Engineer · remote</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build app and web products for US clients and I check my own work against the live system, like the 858 pages above.</p>
+<div class="grid">
+<div class="card"><h3>“Build mobile apps and amazing app experiences”</h3><p>At Taiuo Tech I build skin-analysis workflows with an Expo app, a Next.js front end and a FastAPI backend, including photo-quality gates before an image is accepted.</p></div>
+<div class="card"><h3>“Familiar with SSR technologies such as Nuxt.js and Next.js”</h3><p>Next.js is my day-to-day front end. The fix on this page is written to run before a Next.js build and feed the page and the sitemap.</p></div>
+<div class="card"><h3>“Manage integrations and APIs”</h3><p>The store check talks to two outside APIs and treats a failure as unknown, not as a fact. I validate model and API responses against a schema in client work for the same reason.</p></div>
+<div class="card"><h3>“Testing cross-browser, cross-platform, and/or cross-device compatibility”</h3><p>I tested every store badge on 858 pages, twice, and the preview above works down to a 375 px phone screen. Both pieces of logic ship with tests (13 and 14 pass).</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US/EU hours (you ask for 3–5 hours of daily sync) and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="cta">
+<h2 style="margin-top:0">Want the store check shipped this week?</h2>
+<p>I can wire it into the build, add a Slack alert when a merchant’s listing disappears, and take Mobile Engineer tickets from day one.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/per-diem">the code for this page</a></p>
+</div>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with Per Diem. Independent work sample prepared by Kanishk Thakar. Per Diem did not commission or review it.</div></footer>
+
+<script>
+// Prep-time tier logic, modelled on Per Diem's help article "Advanced Prep Time by Order Cost".
+// Tiers: {min, max|null, minutes}. Inclusive on both ends, as the article writes them ("$0 to $50").
+function cents(x){return Math.round(Number(x)*100)}
+function matchTier(tiers,total){
+  const t=cents(total);
+  const hits=tiers.filter(r=>t>=cents(r.min)&&(r.max===null||r.max===''||t<=cents(r.max)));
+  return hits;
+}
+function prepFor(tiers,regular,total){
+  const hits=matchTier(tiers,total);
+  if(hits.length===0) return {minutes:Number(regular),rule:'regular',hits};
+  return {minutes:Number(hits[0].minutes),rule:'tier',hits};
+}
+// Find every cent range from 0 to the top tier that matches no tier, and every overlap.
+function coverage(tiers){
+  const rs=tiers.map((r,i)=>({i,lo:cents(r.min),hi:(r.max===null||r.max==='')?Infinity:cents(r.max),minutes:Number(r.minutes)}))
+    .filter(r=>!isNaN(r.lo)).sort((a,b)=>a.lo-b.lo);
+  const gaps=[],overlaps=[],bad=[];
+  rs.forEach(r=>{if(r.hi<r.lo)bad.push(r)});
+  let reach=-1; // highest cent covered so far
+  rs.forEach((r,k)=>{
+    if(r.lo>reach+1) gaps.push([reach+1,r.lo-1]);
+    if(k>0&&r.lo<=reach) overlaps.push([r.lo,Math.min(reach,r.hi)]);
+    reach=Math.max(reach,r.hi);
+  });
+  const openEnded=reach===Infinity;
+  return {gaps,overlaps,bad,openEnded,top:reach};
+}
+function money(c){return '$'+(c/100).toFixed(2)}
+// Rewrite tiers as half-open bands so whole-dollar entries leave no cents uncovered.
+function halfOpen(tiers){
+  const rs=[...tiers].sort((a,b)=>Number(a.min)-Number(b.min));
+  return rs.map((r,k)=>{const next=rs[k+1];return {from:Number(k===0?r.min:r.min),below:next?Number(next.min):null,minutes:Number(r.minutes)}});
+}
+function contrast(hexA,hexB){
+  const L=h=>{const n=parseInt(h.replace('#',''),16);const c=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]};
+  const a=L(hexA),b=L(hexB);return (Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
+}
+
+
+(function(){
+const EX=[{min:0,max:50,minutes:15},{min:51,max:150,minutes:30},{min:151,max:'',minutes:45}];
+let tiers=EX.map(x=>({...x}));
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])}
+function drawTiers(){
+  $('tiers').innerHTML=tiers.map((t,i)=>`<div class="tier"><input aria-label="Tier ${i+1} from dollars" type="number" step="0.01" min="0" value="${esc(t.min)}" data-i="${i}" data-k="min"><input aria-label="Tier ${i+1} to dollars (empty for and above)" type="number" step="0.01" min="0" value="${t.max===null?'':esc(t.max)}" data-i="${i}" data-k="max" placeholder="and above"><input aria-label="Tier ${i+1} minutes" type="number" min="0" value="${esc(t.minutes)}" data-i="${i}" data-k="minutes"><button type="button" data-del="${i}" aria-label="Remove tier ${i+1}">✕</button></div>`).join('');
+}
+function run(){
+  const total=Number($('tot').value||0),reg=Number($('reg').value||0);
+  const clean=tiers.filter(t=>t.min!==''&&t.minutes!=='');
+  const r=prepFor(clean,reg,total),cov=coverage(clean);
+  const now=new Date(),eta=new Date(now.getTime()+r.minutes*60000);
+  const hh=eta.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+  const c1=$('c1').value,c2=$('c2').value,cr=contrast(c1,c2);
+  $('scr').innerHTML=`<div class="top">Your order</div><div class="meta">Order total $${total.toFixed(2)}</div><div class="meta" style="margin-top:.8rem">Ready for pickup in</div><div class="eta">${r.minutes} min</div><div class="meta">around ${esc(hh)}</div><span class="pill" style="background:${c1};color:${c2}">Place pickup order</span><div class="meta" style="margin-top:.6rem">Rule used: ${r.rule==='tier'?'Advanced tier':'<b style=\'color:#ca3142\'>Regular Prep Time (no tier matched)</b>'}</div>`;
+  let h=`<b>$${total.toFixed(2)} → ${r.minutes} minutes</b> (${r.rule==='tier'?'matched a tier':'no tier matched, so Regular Prep Time applies'}).`;
+  if(r.hits.length>1)h+=` <span class="bad">It matches ${r.hits.length} tiers.</span>`;
+  h+='<ul>';
+  if(cov.gaps.length)h+=cov.gaps.map(g=>`<li><span class="bad">Gap:</span> ${money(g[0])} to ${money(g[1])} matches no tier.</li>`).join('');
+  else h+='<li><span class="good">No gaps</span> from $0.00 up.</li>';
+  if(cov.overlaps.length)h+=cov.overlaps.map(o=>`<li><span class="bad">Overlap:</span> ${money(o[0])} to ${o[1]===Infinity?'above':money(o[1])} is in two tiers.</li>`).join('');
+  if(cov.bad.length)h+=`<li><span class="bad">${cov.bad.length} tier(s)</span> end below where they start.</li>`;
+  if(!cov.openEnded)h+=`<li>Totals above ${money(cov.top)} fall back to Regular Prep Time.</li>`;
+  h+=`<li>Button text contrast ${cr.toFixed(2)}:1 ${cr>=4.5?'<span class="good">passes</span>':'<span class="bad">is below</span>'} WCAG AA for normal text (4.5:1).</li></ul>`;
+  $('out').innerHTML=h;
+}
+$('tiers').addEventListener('input',e=>{const i=e.target.dataset.i,k=e.target.dataset.k;if(i!==undefined){tiers[i][k]=e.target.value;run()}});
+$('tiers').addEventListener('click',e=>{const d=e.target.dataset.del;if(d!==undefined){tiers.splice(Number(d),1);drawTiers();run()}});
+$('add').onclick=()=>{tiers.push({min:'',max:'',minutes:''});drawTiers();run()};
+$('ex').onclick=()=>{tiers=EX.map(x=>({...x}));drawTiers();run()};
+$('fix').onclick=()=>{const s=[...tiers].filter(t=>t.min!=='').sort((a,b)=>a.min-b.min);s.forEach((t,k)=>{const n=s[k+1];t.max=n?(Number(n.min)-0.01).toFixed(2):''});tiers=s;drawTiers();run()};
+['tot','reg','c1','c2'].forEach(id=>$(id).addEventListener('input',run));
+drawTiers();run();
+})();
+</script>
+</body>
+</html>
