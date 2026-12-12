@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>“Try it on your own” answers 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="7 of 8 public routes on apps.zenarahealth.com, sign-up and login included, return HTTP 404 while the browser still draws the app. A Cloudflare Worker fix with 49 passing tests, a full passive audit, and an in-browser seed-a-bug lab for PHQ-9 and GAD-7 scoring tests.">
+<meta property="og:title" content="“Try it on your own” answers 404">
+<meta property="og:description" content="The page loads. The status says 404. A test that checks only one of those gets it wrong either way. Fix, tests and a mutation lab, by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/zenara-health/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300&display=swap" rel="stylesheet">
+<style>
+:root{--f:#0A3B2E;--f2:#145643;--s:#E0E6D6;--m:#F1F5EA;--w:#fff;--mut:#4d6a60;--bad:#9b2d20;--badbg:#f7e4df;--ok:#1d6b3c;--okbg:#dcefdc;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--w);color:var(--f);font:1.0625rem/1.6 'Source Sans 3',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--f);text-underline-offset:3px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 max(4vw,18px)}
+.bar{background:var(--f);color:var(--s);font-size:.85rem;padding:.55rem 0}
+.bar .wrap{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.bar a{color:var(--w)}
+.it{font-weight:300;font-style:italic}
+h1,h2,h3{margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.04;font-weight:700;margin:.3rem 0 1.2rem}
+h2{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.1;font-weight:700;margin:0 0 1rem}
+h3{font-size:1.15rem;font-weight:700;margin:0 0 .35rem}
+p{margin:0 0 1rem}
+.lbl{font-size:.9rem;font-weight:600;opacity:.75;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.6rem}
+section{padding:3.4rem 0;border-top:1px solid var(--s)}
+section.band{background:var(--m)}
+header.hero{padding:3.2rem 0 3rem;background:var(--m)}
+blockquote{margin:0 0 1.6rem;padding:1rem 1.2rem;border-left:3px solid var(--f);background:var(--w);border-radius:0 14px 14px 0;font-size:1.05rem}
+blockquote cite{display:block;font-style:normal;font-size:.85rem;color:var(--mut);margin-top:.35rem}
+.lead{font-size:1.2rem;max-width:46rem}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--w);color:var(--f);text-decoration:none;font-weight:600;border:1.5px solid var(--f);cursor:pointer;font:inherit;font-weight:600}
+.btn.dk{background:var(--f);color:var(--w)}
+.btn:hover{background:var(--s)}.btn.dk:hover{background:var(--f2)}
+.btn.sm{min-height:40px;padding:0 18px;font-size:.95rem}
+:focus-visible{outline:2px solid var(--f);outline-offset:3px}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr));gap:.8rem}
+.ev{background:var(--w);border:1px solid var(--s);border-radius:14px;padding:.9rem 1rem;font-size:.95rem}
+.ev code{font-family:var(--mono);font-size:.85rem;overflow-wrap:anywhere}
+.ev .n{font-size:.8rem;color:var(--mut)}
+.tag{display:inline-block;border-radius:999px;padding:.05rem .6rem;font-size:.8rem;font-weight:700}
+.tag.bad{background:var(--badbg);color:var(--bad)}.tag.ok{background:var(--okbg);color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:.95rem;margin:1rem 0}
+th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--s);vertical-align:top}
+th{font-weight:700;background:var(--m)}
+.tw{overflow-x:auto}
+pre{background:#06271e;color:#e6efe3;border-radius:14px;padding:1rem 1.1rem;overflow-x:auto;font:.82rem/1.55 var(--mono);margin:0 0 1rem}
+code{font-family:var(--mono);font-size:.9em}
+details{border:1px solid var(--s);border-radius:14px;padding:.8rem 1rem;margin:1rem 0;background:var(--w)}
+summary{cursor:pointer;font-weight:700}
+ul.ls{padding-left:1.2rem;margin:.4rem 0 1rem}ul.ls li{margin:.2rem 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem}
+.card{background:var(--w);border:1px solid var(--s);border-radius:18px;padding:1.1rem 1.2rem}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1rem}
+@media(max-width:760px){.lab{grid-template-columns:1fr}}
+.mut{display:flex;gap:.55rem;align-items:flex-start;padding:.5rem .3rem;border-bottom:1px solid var(--s);font-size:.95rem}
+.mut input{margin-top:.3rem;accent-color:var(--f)}
+.res{font-family:var(--mono);font-size:.82rem}
+.score{font-size:2rem;font-weight:800;line-height:1}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.qs{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:.3rem}
+.qs select{width:100%;padding:.35rem .1rem;border:1px solid var(--s);border-radius:8px;font:inherit;background:var(--w);color:var(--f)}
+.qs label{font-size:.75rem;text-align:center;display:block}
+.small{font-size:.88rem;color:var(--mut)}
+.cta{background:var(--f);color:var(--w);border-top:none}
+.cta h2,.cta a{color:var(--w)}
+footer{padding:1.6rem 0;font-size:.88rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Zenara Health</span><span>Kanishk Thakar · 12 Dec 2026 · for AI-Native Software Engineer, QA Automation</span></div></div>
+
+<header class="hero"><div class="wrap">
+<blockquote>“Here is the test: can you build a test system, seed a real bug, prove the test catches it, and explain what is still unverified?”<cite>Zenara Health, AI-Native Software Engineer, QA Automation job post</cite></blockquote>
+<h1>Click “Try it on your own.”<br><span class="it">The page opens. The server says 404.</span></h1>
+<p class="lead">The sign-up button on zenarahealth.com/assess goes to <code>apps.zenarahealth.com/register</code>. A person sees the app. The HTTP status is 404, and the same is true for login, forgot-password, the Trust pages and 3 more: 7 of the 8 public app routes I checked. I wrote a small Cloudflare Worker that serves real routes with 200 and leaves typos as 404 (49 tests pass). For the job itself I built a seed-a-bug lab for PHQ-9 and GAD-7 scoring tests, the kind of check Assess depends on.</p>
+<div class="btns"><a class="btn dk" href="#lab">Try the seed-a-bug lab →</a><a class="btn" href="#found">See the status codes</a></div>
+</div></header>
+
+<section><div class="wrap">
+<div class="lbl">Live evidence · checked 11 Dec 2026, 21:01 and 21:02 UTC (12 Dec IST)</div>
+<div class="strip">
+<div class="ev"><span class="n">route 1 of 8</span><br><code>GET /</code><br><span class="tag ok">200</span> 3,388 bytes, the app shell</div>
+<div class="ev"><span class="n">route 2 of 8 · linked from 3 marketing pages</span><br><code>GET /register</code><br><span class="tag bad">404</span> same 3,388 bytes</div>
+<div class="ev"><span class="n">route 3 of 8</span><br><code>GET /login</code><br><span class="tag bad">404</span> same 3,388 bytes</div>
+<div class="ev"><span class="n">route 4 of 8</span><br><code>GET /forgot-password</code><br><span class="tag bad">404</span> same 3,388 bytes</div>
+<div class="ev"><span class="n">routes 5–6 of 8</span><br><code>GET /trust</code>, <code>/trust/policies</code><br><span class="tag bad">404</span> same 3,388 bytes</div>
+<div class="ev"><span class="n">routes 7–8 of 8</span><br><code>GET /faq</code>, <code>/contact</code><br><span class="tag bad">404</span> same 3,388 bytes</div>
+</div>
+<p class="small" style="margin-top:1rem">Response header on the 404s: <code>x-ms-error-code: WebContentNotFound</code>. That is Azure Blob Storage's static website answering “no such file” and sending its error document, which is the app's <code>index.html</code>. The browser runs React Router, so people see the right screen.</p>
+</div></section>
+
+<section class="band" id="found"><div class="wrap">
+<div class="lbl">What I found</div>
+<h2>Eight routes. One 200. Seven 404s that look fine.</h2>
+<p>apps.zenarahealth.com is a single-page app. Only <code>/</code> and <code>/index.html</code> exist as files, so every other address, including the sign-up page that the Assess page, the APA 2026 page and the Guides page link to, comes back as “not found” with the app attached. People don't notice. Machines do: uptime monitors, link checkers, email link scanners, chat link previews and search crawlers read the status code, not the screen. It also hides real failures: when everything returns 404, a real broken link looks exactly like a working one.</p>
+<p>It is the mirror image of the question your application form asks, whether a test proves the product works “rather than only checking that the page loads or the API returns 200”. Here a status-only check says sign-up is down, and a looks-loaded check says all is well. Neither is evidence.</p>
+<ul class="ls">
+<li><code>/register</code> is linked as “Try it on your own” on /assess and “Try 5 Assess Reports for Free” on /apa2026 and /resources/guides (3 of 37 sitemap pages).</li>
+<li>The app shell's own comment says <code>data-rh="true"</code> lets react-helmet-async replace the share tags “on trust pages”, and <code>/trust</code> is one of the 404s.</li>
+<li>The router in <code>/assets/index-Qx5BxqmT.js</code> has 36 routes plus a catch-all <code>*</code>. With the fix, those 36 get 200 and anything else keeps its 404.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Checked 11 Dec 2026</th><th>Today</th><th>After the fix</th></tr>
+<tr><td>Status of <code>/register</code></td><td><span class="tag bad">404</span></td><td><span class="tag ok">200</span></td></tr>
+<tr><td>Public routes answering 200</td><td>1 of 8</td><td>8 of 8</td></tr>
+<tr><td>Typo such as <code>/registerr</code></td><td>404 (same shell)</td><td>404 (unchanged)</td></tr>
+<tr><td>Assets <code>/assets/*.js</code>, <code>/og-trust.png</code></td><td>200</td><td>200 (untouched)</td></tr>
+<tr><td>Server header saying why</td><td><code>x-ms-error-code: WebContentNotFound</code></td><td>none</td></tr>
+<tr><td>Live check <code>check-live.sh</code></td><td>pass 1, fail 7 (two runs)</td><td>pass 8, fail 0</td></tr>
+</table></div>
+<details><summary>Full audit (zenarahealth.com and apps.zenarahealth.com, passive only)</summary>
+<p><b>Routing and SEO, www.</b> 37 of 37 sitemap URLs return 200 (from sitemap_index.xml → zenara-pages-sitemap.xml); 1 redirects first (/case-studies/ → the Assess stories category); 37 of 37 are self-canonical. 14 of 37 have no meta description and 14 of 37 no og:image (all are WordPress archive, tag, legal and event pages). 8 of 37 titles are over 60 characters; one title is shared by 2 URLs (/case-studies/ and /resources/category/assess-stories/ both say “Assess stories Archives”). 36 of 37 pages have one h1; /apa2026/ has 4. 16 of 37 pages skip a heading level. 0 invalid JSON-LD blocks, 0 noindex, 0 hreflang. A made-up path returns a real 404. http:// redirects to https:// with one 301.</p>
+<p><b>Links.</b> 15 unique links on the home, Assess, Flow, Security, Our AI and Sample report pages (12 internal): 1 returns an error status, <code>apps.zenarahealth.com/register</code> (404).</p>
+<p><b>Accessibility basics.</b> <code>lang="en"</code> on 37 of 37 pages. 1 of 208 images has no alt attribute. 0 unlabeled form inputs found in the HTML.</p>
+<p><b>Performance basics.</b> Home page HTML 24 KB, 9 external scripts and 2 stylesheets, 11 of them render-blocking in the &lt;head&gt; order (jQuery and the GSAP/Lenis vendor files are loaded without defer).</p>
+<p><b>Passive security hygiene.</b> www sends HSTS (max-age=31536000) but no Content-Security-Policy, X-Frame-Options, Referrer-Policy, Permissions-Policy or X-Content-Type-Options header; no /.well-known/security.txt (404); no source maps referenced. The app sets a CSP through a meta tag. Nothing beyond public pages was requested.</p>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<div class="lbl">The fix</div>
+<h2>Give real routes a 200. Leave typos alone.</h2>
+<p>The app is already proxied by Cloudflare (<code>server: cloudflare</code>). A 25-line Worker checks the path against the router's own route table. A match gets <code>index.html</code> with status 200 and the origin's headers; the CSP meta tag inside the shell is unchanged. Anything else passes straight through to Azure.</p>
+<p>It doesn't touch assets, it doesn't turn typos into 200s (that would be a soft-404 problem of its own), and it doesn't need a change to the React build. If the app moves to Azure Static Web Apps later, the same list becomes a <code>navigationFallback</code> rule.</p>
+<pre>// worker.js · Cloudflare Worker in front of apps.zenarahealth.com
+export const ROUTES = ["/","/admin","/admin/:tab", /* …all 36 paths from the router… */ "/register","/login",
+  "/forgot-password","/form/:assessmentId","/trust","/trust/:section","/trust/policies", /* … */];
+const MATCHERS = ROUTES.map(r =&gt; new RegExp("^" + r.replace(/:[A-Za-z]+/g, "[^/]+") + "/?$"));
+export function isAppRoute(pathname) {
+  if (/\.[a-z0-9]+$/i.test(pathname)) return false;           // a file, not a route
+  return MATCHERS.some(m =&gt; m.test(pathname));
+}
+export default {
+  async fetch(request) {
+    const url = new URL(request.url);
+    if (request.method !== "GET" &amp;&amp; request.method !== "HEAD") return fetch(request);
+    if (!isAppRoute(url.pathname)) return fetch(request);     // assets and typos: unchanged
+    const shell = await fetch(new URL("/index.html", url), request);
+    return new Response(shell.body, { status: 200, headers: shell.headers });
+  },
+};</pre>
+<pre>$ node worker.test.mjs
+pass route / … pass route /workflows/clinic/config/new      (36 router paths)
+pass trailing slash /register/
+pass not a route /assets/index-Qx5BxqmT.js … /registerr … /form   (8 non-routes)
+pass worker /register -&gt; 200
+pass worker /form/abc -&gt; 200
+pass worker /registerr -&gt; 404
+pass worker /og-trust.png passes through
+
+pass 49, fail 0</pre>
+<p>Proof after deploy, one line:</p>
+<pre>for r in / /register /login /forgot-password /trust /trust/policies /faq /contact; do curl -s -o /dev/null -w "%{http_code} $r\n" https://apps.zenarahealth.com$r; done   # expect 8 × 200</pre>
+</div></section>
+
+<section class="band" id="lab"><div class="wrap">
+<div class="lbl">For the job itself</div>
+<h2>Seed a bug. Does the test catch it?</h2>
+<p>Assess scores the PHQ-9 and GAD-7 at home. Below is a small reference scorer for both (standard published bands; PHQ-9 item 9 flagged for clinician review), two test suites, and eight bugs you can switch on. The “page loads” suite checks shape and status, like a smoke test. The evidence suite checks band edges, the item-9 flag and incomplete forms. Switch on a bug, run both, and see which suite notices. Run every bug one at a time and the score is 1 of 8 for the smoke suite and 8 of 8 for the evidence suite. Everything runs in this page; nothing is sent anywhere.</p>
+<div class="lab">
+<div class="card">
+<h3>Seeded bugs</h3>
+<div id="mutants"></div>
+<div class="row" style="margin-top:.8rem"><button class="btn dk sm" id="run">Run both suites</button><button class="btn sm" id="all">Run every bug one at a time</button></div>
+</div>
+<div class="card">
+<h3>Results</h3>
+<div class="grid2" style="gap:.6rem">
+<div><div class="small">“Page loads” suite</div><div class="score" id="sw">–</div></div>
+<div><div class="small">Evidence suite</div><div class="score" id="se">–</div></div>
+</div>
+<div id="out" class="res" style="margin-top:.8rem;max-height:20rem;overflow:auto"></div>
+</div>
+</div>
+<div class="card" style="margin-top:1rem">
+<h3>Score one PHQ-9 by hand (with the bugs above switched on or off)</h3>
+<div class="qs" id="qs"></div>
+<p id="hand" class="res" style="margin-top:.7rem"></p>
+<p class="small">Test fixture only. Assess does not diagnose and neither does this; the bands are the standard published cut-offs (PHQ-9: 5, 10, 15, 20; GAD-7: 5, 10, 15).</p>
+</div>
+<details><summary>What is still unverified</summary>
+<ul class="ls">
+<li>This scorer is mine, written from the published instruments. I haven't seen Zenara's scorer, so the bugs are the classic ones, not known Zenara defects.</li>
+<li>Both suites test a pure function. The real journey also needs the form at <code>/form/:assessmentId</code> to save every answer, and the report to show the same total the scorer produced. That is a Playwright test against a seeded patient, which needs a test environment.</li>
+<li>A 100% mutation score here says the suite notices these 8 bugs. It says nothing about bugs I didn't think of.</li>
+</ul>
+</details>
+<p class="small"><b>How it works.</b> Each bug is a small change to the reference scorer (a <code>&gt;</code> where a <code>&gt;=</code> belongs, a skipped item, a default of 0 for a blank answer). Running a suite calls the scorer through every test case; a bug counts as “caught” when at least one test fails. The evidence suite's cases sit on each band edge and on the item-9 and missing-answer rules, which is why it catches what the smoke suite misses. Self-check on load: with no bug switched on, both suites must pass 100%.</p>
+</div></section>
+
+<section><div class="wrap">
+<div class="lbl">AI-Native Software Engineer, QA Automation · remote</div>
+<h2>Why I'd be good at this.</h2>
+<p>I'm Kanishk Thakar, an engineer from Mumbai. I build and test Python and TypeScript systems, and I like proof more than green ticks.</p>
+<div class="grid2">
+<div class="card"><h3>“Ability to seed a bug, run a test, and demonstrate that the test catches the failure”</h3><p>That is this page: 49 tests for the Worker fix, and a lab where 8 seeded bugs either get caught or don't.</p></div>
+<div class="card"><h3>“Build workflows where agents test independently from the agents that wrote the code”</h3><p>My NMIMS exam-timetable generator has a CP-SAT solver and a separate validator that re-checks every clash rule on the output, so the solver never grades itself.</p></div>
+<div class="card"><h3>“Strong software engineering ability” and Playwright</h3><p>At Taiuo Tech I build FastAPI + Next.js + Expo workflows for US clients with structured response validation; my Human Graph voice agents drive Playwright behind approval steps and keep receipts.</p></div>
+<div class="card"><h3>“Avoid false confidence from tests that pass without proving behavior”</h3><p>LeafScope scored 99.41% on its internal test set and 17.51% on an external one. I report both, and that gap is why I test outside the comfortable set.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US/EU hours, including the 6 PM–midnight IST window, and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the 404s gone this week?</h2>
+<p>I can ship the Worker with its tests, add the route check to CI, and start the first automated Assess journey. <a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/zenara-health">code for this page</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 11–12 Dec 2026 (UTC/IST). Not affiliated with Zenara Health; Zenara Health did not commission or review it.</div></footer>
+
+<script>
+(function(){
+const PHQ=[[0,'minimal'],[5,'mild'],[10,'moderate'],[15,'moderately severe'],[20,'severe']];
+const GAD=[[0,'minimal'],[5,'mild'],[10,'moderate'],[15,'severe']];
+const M={
+ edge10:{t:'PHQ-9 uses > instead of >= at the moderate edge (10 scores as mild)'},
+ item9:{t:'Item 9 flag ignored when the answer is 1 (“several days”)'},
+ blank0:{t:'A blank answer counts as 0 instead of marking the form incomplete'},
+ gadbands:{t:'GAD-7 is banded with the PHQ-9 table (adds a moderately severe band)'},
+ sum8:{t:'PHQ-9 total adds only the first 8 items'},
+ severe21:{t:'Severe starts at 21 instead of 20'},
+ clamp3:{t:'Answers above 3 are accepted instead of rejected'},
+ gadlen:{t:'GAD-7 accepts 6 answers as complete'}
+};
+const on=new Set();
+function band(total,table,isPhq){
+ let b=table[0][1];
+ for(const [cut,name] of table){
+  let c=cut;
+  if(isPhq&&on.has('severe21')&&name==='severe')c=21;
+  if(isPhq&&on.has('edge10')&&cut===10){ if(total>c)b=name; continue; }
+  if(total>=c)b=name;
+ }
+ return b;
+}
+function score(kind,ans){
+ const n=kind==='phq9'?9:7;
+ const needLen=(kind==='gad7'&&on.has('gadlen'))?6:n;
+ if(!Array.isArray(ans)||ans.length<needLen)return {status:'incomplete'};
+ let a=ans.slice(0,n);
+ for(const v of a){ if(v===null||v===undefined||v===''){ if(!on.has('blank0'))return {status:'incomplete'}; } }
+ a=a.map(v=>v===null||v===undefined||v===''?0:v);
+ for(const v of a){ if(!Number.isInteger(v)||v<0||(v>3&&!on.has('clamp3')))return {status:'invalid'}; }
+ const use=(kind==='phq9'&&on.has('sum8'))?a.slice(0,8):a;
+ const total=use.reduce((s,v)=>s+v,0);
+ const table=kind==='phq9'?PHQ:(on.has('gadbands')?PHQ:GAD);
+ const r={status:'ok',total,band:band(total,table,kind==='phq9')};
+ if(kind==='phq9'){const i9=a[8]||0; r.item9Flag=on.has('item9')?i9>=2:i9>=1;}
+ return r;
+}
+const P=(...x)=>x;
+function phqWith(total,i9){const a=[0,0,0,0,0,0,0,0,i9];let left=total-i9;for(let i=0;i<8&&left>0;i++){const v=Math.min(3,left);a[i]=v;left-=v;}return a;}
+function gadWith(total){const a=[0,0,0,0,0,0,0];let left=total;for(let i=0;i<7&&left>0;i++){const v=Math.min(3,left);a[i]=v;left-=v;}return a;}
+const weak=[
+ ['phq9 returns ok for a full form',()=>score('phq9',phqWith(7,0)).status==='ok'],
+ ['phq9 total is a number',()=>typeof score('phq9',phqWith(12,0)).total==='number'],
+ ['gad7 returns a band',()=>typeof score('gad7',gadWith(8)).band==='string'],
+ ['all-zero phq9 is minimal',()=>score('phq9',[0,0,0,0,0,0,0,0,0]).band==='minimal'],
+ ['all-three phq9 is 27',()=>score('phq9',[3,3,3,3,3,3,3,3,3]).total===27]
+];
+const strong=[];
+for(const [t,b] of [[4,'minimal'],[5,'mild'],[9,'mild'],[10,'moderate'],[14,'moderate'],[15,'moderately severe'],[19,'moderately severe'],[20,'severe'],[27,'severe']])
+ strong.push(['phq9 total '+t+' is '+b,()=>{const r=score('phq9',phqWith(t,t>24?3:0));return r.total===t&&r.band===b;}]);
+for(const [t,b] of [[4,'minimal'],[5,'mild'],[10,'moderate'],[15,'severe'],[21,'severe']])
+ strong.push(['gad7 total '+t+' is '+b,()=>score('gad7',gadWith(t)).band===b]);
+strong.push(['item 9 = 1 is flagged',()=>score('phq9',phqWith(4,1)).item9Flag===true]);
+strong.push(['item 9 = 0 is not flagged',()=>score('phq9',phqWith(4,0)).item9Flag===false]);
+strong.push(['item 9 counts toward total',()=>score('phq9',phqWith(3,3)).total===3]);
+strong.push(['blank phq9 answer is incomplete',()=>score('phq9',[1,1,'',1,1,1,1,1,1]).status==='incomplete']);
+strong.push(['6 gad7 answers is incomplete',()=>score('gad7',[1,1,1,1,1,1]).status==='incomplete']);
+strong.push(['answer 4 is invalid',()=>score('phq9',[4,0,0,0,0,0,0,0,0]).status==='invalid']);
+function run(suite){let p=0,f=0,fails=[];for(const [n,fn] of suite){let ok=false;try{ok=!!fn();}catch(e){ok=false;}ok?p++:(f++,fails.push(n));}return {p,f,fails};}
+const mDiv=document.getElementById('mutants');
+for(const k in M){const l=document.createElement('label');l.className='mut';l.innerHTML='<input type="checkbox" data-k="'+k+'"><span>'+M[k].t+'</span>';mDiv.appendChild(l);}
+mDiv.addEventListener('change',e=>{const k=e.target.dataset.k;e.target.checked?on.add(k):on.delete(k);hand();});
+const out=document.getElementById('out');
+function show(){const w=run(weak),s=run(strong);
+ document.getElementById('sw').textContent=w.p+'/'+(w.p+w.f);
+ document.getElementById('se').textContent=s.p+'/'+(s.p+s.f);
+ const caught=x=>x.f>0;
+ out.innerHTML=(on.size?'Bugs on: '+[...on].join(', ')+'<br>':'No bugs on (baseline).<br>')+
+ '“Page loads”: '+(on.size?(caught(w)?'<b>caught it</b>':'<b>missed it</b>'):'')+' pass '+w.p+', fail '+w.f+(w.fails.length?'<br>&nbsp;fails: '+w.fails.join('; '):'')+'<br>'+
+ 'Evidence: '+(on.size?(caught(s)?'<b>caught it</b>':'<b>missed it</b>'):'')+' pass '+s.p+', fail '+s.f+(s.fails.length?'<br>&nbsp;fails: '+s.fails.join('; '):'');}
+document.getElementById('run').onclick=show;
+document.getElementById('all').onclick=()=>{const saved=new Set(on);let rows=[],kw=0,ks=0;const keys=Object.keys(M);
+ for(const k of keys){on.clear();on.add(k);const w=run(weak).f>0,s=run(strong).f>0;kw+=w;ks+=s;rows.push((w?'✓':'·')+' '+(s?'✓':'·')+'  '+M[k].t);}
+ on.clear();saved.forEach(x=>on.add(x));
+ document.getElementById('sw').textContent=kw+'/'+keys.length+' bugs';document.getElementById('se').textContent=ks+'/'+keys.length+' bugs';
+ out.innerHTML='smoke · evidence (✓ = caught)<br>'+rows.join('<br>')+'<br><br>Mutation score: “page loads” '+kw+' of '+keys.length+', evidence '+ks+' of '+keys.length+'.';};
+const qs=document.getElementById('qs');
+for(let i=1;i<=9;i++){const d=document.createElement('div');d.innerHTML='<label for="q'+i+'">Q'+i+'</label><select id="q'+i+'"><option value="">–</option><option>0</option><option>1</option><option>2</option><option>3</option></select>';qs.appendChild(d);}
+const def=[1,2,1,2,1,1,1,1,1];def.forEach((v,i)=>document.getElementById('q'+(i+1)).value=String(v));
+function hand(){const a=[];for(let i=1;i<=9;i++){const v=document.getElementById('q'+i).value;a.push(v===''?'':Number(v));}
+ const r=score('phq9',a);document.getElementById('hand').textContent=r.status!=='ok'?'Status: '+r.status:'Total '+r.total+' · '+r.band+(r.item9Flag?' · item 9 flagged for clinician review':' · item 9 not flagged')+(on.size?'  (bugs on: '+on.size+')':'');}
+qs.addEventListener('change',hand);hand();
+// self-check: baseline must pass everything
+const b1=run(weak),b2=run(strong);
+out.textContent='Self-check on load: “page loads” pass '+b1.p+', fail '+b1.f+'; evidence pass '+b2.p+', fail '+b2.f+'. Switch on a bug and press Run.';
+window.__selftest={weak:b1,strong:b2,score,on,M,run,weakSuite:weak,strongSuite:strong};
+})();
+</script>
+</body>
+</html>
