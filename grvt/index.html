@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>pip install grvt-pysdk gets you July 2025 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="PyPI's grvt-pysdk is 0.2.1 from 24 Jul 2025. The builder-fee order signing merged on 16 Mar 2026 is in no release, and the README's clone URL names a GitHub org that does not exist. A release check (live: pass 15, fail 8; patched: pass 23, fail 0) and an in-browser order-signing preflight over all 184 GRVT instruments.">
+<meta property="og:title" content="pip install grvt-pysdk gets you July 2025">
+<meta property="og:description" content="The builder-fee signing your help center documents is on main, not on PyPI. Release check, fix and an order preflight. Job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/grvt/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--card:#0d0d0d;--card2:#141414;--fg:#fff;--txt:#d6d9d3;--mut:#9aa19a;--line:#ffffff1a;--lime:#B0E870;--teal:#11373F;--bad:#ff8a7a;--ok:#B0E870;--r:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.62 Inter,system-ui,sans-serif;overflow-x:hidden}
+a{color:var(--lime)}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.15rem}
+.bar{border-bottom:1px solid var(--line);font-size:.82rem;color:var(--mut);padding:.55rem 0}
+.bar .wrap{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+h1,h2,h3{color:var(--fg);margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,5.6vw,3.3rem);line-height:1.06;font-weight:800;margin:.3rem 0 1.1rem}
+h1 em{font-style:normal;color:var(--lime)}
+h2{font-size:clamp(1.5rem,3.8vw,2.2rem);line-height:1.15;font-weight:700;margin:0 0 1rem}
+h3{font-size:1.05rem;font-weight:700;margin:0 0 .35rem}
+p{margin:0 0 1rem}
+.lbl{font-size:.78rem;font-weight:700;color:var(--lime);text-transform:uppercase;letter-spacing:.09em;margin-bottom:.7rem}
+section{padding:3.2rem 0;border-top:1px solid var(--line)}
+header.hero{padding:3.2rem 0 3rem;background:radial-gradient(48rem 22rem at 12% 0,var(--teal) 0,#000 70%)}
+blockquote{margin:0 0 1.5rem;padding:.95rem 1.15rem;border:1px solid var(--line);border-left:3px solid var(--lime);background:var(--card);border-radius:0 var(--r) var(--r) 0;color:var(--fg)}
+blockquote cite{display:block;font-style:normal;font-size:.82rem;color:var(--mut);margin-top:.3rem}
+.lead{font-size:1.1rem;max-width:47rem}
+.btns{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.3rem}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--lime);color:var(--lime);background:transparent;text-decoration:none;font:inherit;font-weight:600;cursor:pointer}
+.btn.pri{background:var(--lime);color:#000}
+.btn:hover{filter:brightness(1.1)}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.75rem}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:.85rem 1rem;font-size:.93rem}
+.ev .n{font-size:.76rem;color:var(--mut)}
+code{font-family:var(--mono);font-size:.86em;color:var(--fg);overflow-wrap:anywhere}
+.tag{display:inline-block;border-radius:999px;padding:.02rem .55rem;font-size:.76rem;font-weight:700}
+.tag.bad{background:#ff8a7a22;color:var(--bad)}.tag.ok{background:#B0E87022;color:var(--ok)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:1rem 0}
+th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--fg);background:var(--card2)}
+pre{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1rem;overflow-x:auto;font:.8rem/1.55 var(--mono);color:#e8ece6;margin:0 0 1rem}
+details{border:1px solid var(--line);border-radius:var(--r);padding:.8rem 1rem;margin:1rem 0;background:var(--card)}
+summary{cursor:pointer;font-weight:700;color:var(--fg)}
+ul.ls{padding-left:1.2rem;margin:.3rem 0 1rem}ul.ls li{margin:.2rem 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(16.5rem,1fr));gap:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.05rem 1.15rem}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.7rem}
+.form label{display:block;font-size:.8rem;color:var(--mut);margin-bottom:.2rem}
+.form input,.form select{width:100%;background:#000;color:var(--fg);border:1px solid #ffffff33;border-radius:10px;padding:.55rem .6rem;font:inherit;font-size:.92rem}
+.res{font-family:var(--mono);font-size:.8rem}
+.chk{display:flex;gap:.5rem;padding:.35rem 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.small{font-size:.86rem;color:var(--mut)}
+.cta{background:var(--teal)}
+footer{padding:1.5rem 0;font-size:.85rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with GRVT</span><span>Kanishk Thakar · 12 Dec 2026 · for QA Automation Engineer (India, remote)</span></div></div>
+
+<header class="hero"><div class="wrap">
+<blockquote>“Always ensure payloads are signed with the correct decimal conversion for fees.”<cite>GRVT Help Center, “Builder Code – Client Integration”</cite></blockquote>
+<h1><code style="font-size:.8em">pip install grvt-pysdk</code><br><em>You get July 2025.</em></h1>
+<p class="lead">The help center explains how to sign builder-code orders. The Python SDK learned to do that on 16 March 2026 (commit bb77839, #99), but PyPI still serves 0.2.1 from 24 July 2025, which has no builder fields at all. The README on PyPI and GitHub also tells contributors to clone from <code>github.com/grvt-technologies</code>, an organisation that does not exist. I wrote a release check that catches both (today: pass 15, fail 8), the fix (pass 23, fail 0), and, for the QA job itself, an order-signing preflight over all 184 live instruments.</p>
+<div class="btns"><a class="btn pri" href="#lab">Try the order preflight</a><a class="btn" href="#found">See the release check</a></div>
+</div></header>
+
+<section><div class="wrap">
+<div class="lbl">Live evidence · checked 12 Dec 2026, 03:14 and 03:15 UTC</div>
+<div class="strip">
+<div class="ev"><span class="n">1 of 4 · pypi.org/pypi/grvt-pysdk/json</span><br>latest <code>0.2.1</code>, uploaded <code>2025-07-24</code></div>
+<div class="ev"><span class="n">2 of 4 · github main, src/pysdk/grvt_raw_signing.py</span><br><code>OrderWithBuilderFee</code> present, added 2026-03-16 <span class="tag ok">main</span></div>
+<div class="ev"><span class="n">3 of 4 · the 0.2.1 wheel</span><br><code>OrderWithBuilderFee</code>: 0 hits; <code>builder_fee</code>: 0 hits <span class="tag bad">PyPI</span></div>
+<div class="ev"><span class="n">4 of 4 · README.md line 126 and README_PYPI.md line 126</span><br><code>git clone https://github.com/grvt-technologies/…</code> → <span class="tag bad">404, org not registered</span></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<div class="lbl">What I found</div>
+<h2>Two commits on main. Sixteen months on PyPI. One org that isn't there.</h2>
+<p>Two commits landed after the last release: “include order-signing intermediates in test setup (#98)” on 14 Jan 2026 and “add OrderWithBuilderFee EIP-712 signing support (#99)” on 16 Mar 2026. Neither was released, so anyone who installs the SDK the way the README says, <code>pip install grvt-pysdk</code>, gets an <code>Order</code> type with no <code>builder</code> or <code>builder_fee</code> field and a signer that only knows the plain <code>Order</code> struct. A builder following the help-center article cannot do it with the published SDK. The TypeScript SDK doesn't have this gap: <code>@grvt/sdk</code> 0.1.3 went to npm the same day as its last commit (4 Nov 2026).</p>
+<p>The README also carries leftovers from the python-boilerplate template it was made from: three badges report another project's CI and licence, and the contributor guide's clone URL uses <code>grvt-technologies</code> instead of <code>gravity-technologies</code>. That URL fails today. Because the name is unregistered, someone else could register it later, and a trading SDK that handles API keys and signing keys is a bad thing to have that happen to. I did not touch the name; I only checked that it returns 404.</p>
+<ul class="ls">
+<li>2 of 17 modules in <code>src/pysdk</code> differ between main and the PyPI wheel: <code>grvt_raw_signing.py</code> and <code>grvt_raw_types.py</code>.</li>
+<li>The wheel also ships <code>derisk_sign.py</code>, which main no longer has.</li>
+<li>The same clone URL and badges are in <code>README_PYPI.md</code>, so they are on the PyPI project page too.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Checked 12 Dec 2026</th><th>PyPI (what users install)</th><th>main (what the docs describe)</th></tr>
+<tr><td>Version</td><td>0.2.1 · 24 Jul 2025</td><td>0.2.1 in pyproject, 2 commits newer</td></tr>
+<tr><td>Builder-fee order signing</td><td><span class="tag bad">absent</span></td><td><span class="tag ok">OrderWithBuilderFee</span></td></tr>
+<tr><td><code>Order.builder</code>, <code>Order.builder_fee</code></td><td><span class="tag bad">absent</span></td><td><span class="tag ok">present</span></td></tr>
+<tr><td>Clone URL org</td><td>grvt-technologies (404)</td><td>grvt-technologies (404)</td></tr>
+<tr><td>CI badge source</td><td>smarlhens/python-boilerplate</td><td>smarlhens/python-boilerplate</td></tr>
+<tr><td><code>check_release.py</code></td><td colspan="2">pass 15, fail 8 (two runs) → pass 23, fail 0 after the fix</td></tr>
+</table></div>
+<details><summary>Full audit (help.grvt.io, GitHub, PyPI, npm; passive only)</summary>
+<p><b>Scope.</b> grvt.io and api-docs.grvt.io answer automated requests with a Cloudflare 403, so I didn't audit them; robots.txt (200) allows everything and names /sitemap.xml, which is also 403 to scripts. I audited the public help center, the SDK repos and the package registries instead.</p>
+<p><b>Routing and SEO, help.grvt.io.</b> 192 of 192 sitemap URLs return 200, none redirect, 192 of 192 are self-canonical. 149 of 192 have no meta description; 80 of 192 titles are over 60 characters; 31 of 192 pages do not have exactly one h1; 15 skip a heading level. 0 invalid JSON-LD, 0 noindex. A made-up path returns a real 404. http:// reaches https:// in two hops (301, 302).</p>
+<p><b>Links.</b> 28 unique links on the home, Developer Resources and Builder Code pages (18 internal): 0 real breaks (the Cloudflare email-protection link 404s only without JavaScript; LinkedIn answers bots with 429). 6 articles link to api-docs.grvt.io; docs.gravitymarkets.io 301s there.</p>
+<p><b>Accessibility basics.</b> lang set on 192 of 192; 0 of 1,145 images without alt; 0 unlabeled inputs in the HTML.</p>
+<p><b>Performance basics.</b> Help home 80 KB HTML, 15 scripts, 3 stylesheets, 4 render-blocking in head order.</p>
+<p><b>Passive security hygiene.</b> help.grvt.io sends HSTS with preload, a full CSP, X-Frame-Options DENY, Referrer-Policy and nosniff; no Permissions-Policy. security.txt is served (200). No source maps referenced.</p>
+<p><b>SDK repo.</b> The newest Actions runs listed (16 Jun 2026) are failures of <code>pr</code> and of a commented-out <code>codeql.yml</code>; <code>ci.yml</code> runs pytest on pushes to main.</p>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<div class="lbl">The fix</div>
+<h2>Cut 0.2.2. Point the README at the real org.</h2>
+<p>Three small edits: bump the version so the March signing code reaches PyPI, fix the clone URL in both READMEs, and swap the template badges for this repo's own CI and licence (and drop the CodeQL badge, since that workflow is commented out). No code changes.</p>
+<p>Then keep it from happening again: run <code>check_release.py</code> in CI after each publish, or on a schedule. It compares every module on main with the newest wheel on PyPI, checks for features the docs depend on, and rejects any clone URL outside <code>gravity-technologies</code>.</p>
+<pre>--- a/README.md   (same change in README_PYPI.md)
+-[![CodeQL](https://github.com/smarlhens/python-boilerplate/workflows/codeql/badge.svg)](…)
+-[![GitHub CI](https://github.com/smarlhens/python-boilerplate/workflows/ci/badge.svg)](…)
+-[![GitHub license](https://img.shields.io/github/license/smarlhens/python-boilerplate)](…)
++[![GitHub CI](https://github.com/gravity-technologies/grvt-pysdk/actions/workflows/ci.yml/badge.svg)](…)
++[![GitHub license](https://img.shields.io/github/license/gravity-technologies/grvt-pysdk)](…)
+-   git clone https://github.com/grvt-technologies/grvt-pysdk.git
++   git clone https://github.com/gravity-technologies/grvt-pysdk.git
+--- a/pyproject.toml
+-version = "0.2.1"
++version = "0.2.2"</pre>
+<pre>$ python3 check_release.py grvt-pysdk                 # against PyPI 0.2.1 today
+FAIL grvt_raw_signing.py identical in wheel
+FAIL grvt_raw_types.py identical in wheel
+FAIL wheel can sign OrderWithBuilderFee
+FAIL wheel Order type has builder / builder_fee
+FAIL README.md: clone URLs use gravity-technologies (found ['gravity-technologies', 'grvt-technologies'])
+FAIL README.md: no python-boilerplate badges
+FAIL README_PYPI.md: clone URLs …   FAIL README_PYPI.md: no python-boilerplate badges
+pass 15, fail 8
+
+$ python3 check_release.py grvt-pysdk-patched dist/grvt_pysdk-0.2.2-py3-none-any.whl
+pass 23, fail 0</pre>
+<p>Proof after publishing, one line:</p>
+<pre>pip download grvt-pysdk --no-deps -d /tmp/g -q &amp;&amp; unzip -p /tmp/g/*.whl pysdk/grvt_raw_signing.py | grep -c OrderWithBuilderFee   # expect 2, today 0</pre>
+</div></section>
+
+<section id="lab"><div class="wrap">
+<div class="lbl">For the job itself</div>
+<h2>Preflight an order before you sign it.</h2>
+<p>The QA role tests order lifecycles across REST and WebSocket. Most signing bugs are number bugs: a size with more decimals than the instrument allows, a price off the tick, a builder fee with a fifth decimal that the SDK's <code>int(Decimal(fee) * 10**4)</code> quietly drops. This preflight takes a human order, picks <code>Order</code> or <code>OrderWithBuilderFee</code> the same way <code>sign_order</code> on main does, and shows the integers that would go into the EIP-712 message. It uses exact decimal math, and next to it what plain floating point would have produced. Instruments are the 184 live perpetuals from <code>market-data.grvt.io/full/v1/all_instruments</code> (12 Dec 2026). Nothing is signed or sent.</p>
+<div class="card">
+<div class="form">
+<div><label for="ins">Instrument</label><select id="ins"></select></div>
+<div><label for="side">Side</label><select id="side"><option value="1">Buy</option><option value="0">Sell</option></select></div>
+<div><label for="size">Size</label><input id="size" value="1.013"></div>
+<div><label for="px">Limit price</label><input id="px" value="64250.1"></div>
+<div><label for="bld">Builder address (blank = none)</label><input id="bld" value="0x1234567890abcdef1234567890abcdef12345678"></div>
+<div><label for="fee">Builder fee %</label><input id="fee" value="0.00015"></div>
+<div><label for="max">Authorized max fee %</label><input id="max" value="0.01"></div>
+</div>
+<div class="btns"><button class="btn pri" id="go">Run preflight</button><button class="btn" id="gen">Write pytest cases for this instrument</button></div>
+<div class="grid2" style="margin-top:1rem">
+<div><h3>Checks</h3><div id="checks"></div></div>
+<div><h3>EIP-712 message</h3><pre id="msg" class="res" style="min-height:8rem"></pre></div>
+</div>
+<pre id="py" class="res" style="display:none"></pre>
+<p id="self" class="small"></p>
+</div>
+<p class="small" style="margin-top:1rem"><b>How it works.</b> Every number is parsed as a decimal string and scaled with BigInt: size by 10^base_decimals, price by 10^9, builder fee by 10^4. Truncation is reported instead of hidden, because that is what Python's <code>int()</code> does to the extra digits. The float column repeats the classic <code>int(float("1.013") * 1e9) = 1012999999</code> trap that the SDK's own comment warns about. “Write pytest cases” emits boundary tests for the chosen instrument (tick edge, minimum size, minimum notional, fee at four and five decimals, builder vs no builder) as a <code>pytest.mark.parametrize</code> table. A self-test runs on load.</p>
+</div></section>
+
+<section><div class="wrap">
+<div class="lbl">QA Automation Engineer · remote, India</div>
+<h2>Why I'd be good at this.</h2>
+<p>I'm Kanishk Thakar, an engineer from Mumbai. I write Python and TypeScript, and I test the thing people actually install, not only the repo.</p>
+<div class="grid2">
+<div class="card"><h3>“Proficient in Python/Golang and Typescript”</h3><p>Python and TypeScript are what I use every day: FastAPI and Next.js/Expo client work at Taiuo Tech, and this page's checker and preflight.</p></div>
+<div class="card"><h3>“Experience testing REST API, Web-Sockets…”</h3><p>My on-device speech-to-speech project streams 24 kHz PCM over WebSockets with interruption handling, so I've had to test what happens when a stream stops halfway.</p></div>
+<div class="card"><h3>UI automation with Playwright</h3><p>My Human Graph voice agents drive Playwright behind approval steps and keep receipts of every action. A UI test should keep evidence of what it did, same as those agents.</p></div>
+<div class="card"><h3>“Cover manually caught or customer-reported bugs with automated tests”</h3><p>The release check above is that: a bug found by hand, now a 23-assertion test that fails while the gap exists and passes once it's fixed.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Based in India as the role requires. Can overlap with US/EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want 0.2.2 on PyPI this week?</h2>
+<p>I can open the README and version PR, add the release check to CI, and turn the preflight's cases into pytest for the order-signing path. <a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/grvt">code for this page</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with GRVT; GRVT did not commission or review it. Not trading or investment advice.</div></footer>
+
+<script>
+const INST=[["AAOI_USDT_Perp","0x03b301",9,"0.01","0.01","5.0"],["AAPL_USDT_Perp","0x037701",9,"0.01","0.01","5.0"],["AAVE_USDT_Perp","0x032201",9,"0.01","0.1","5.0"],["ADA_USDT_Perp","0x032101",6,"0.0001","1.0","5.0"],["AMAT_USDT_Perp","0x03b401",9,"0.01","0.01","5.0"],["AMD_USDT_Perp","0x037e01",9,"0.01","0.01","5.0"],["AMZN_USDT_Perp","0x036401",9,"0.01","0.01","5.0"],["ANTHROPIC_USDT_Perp","0x03a401",9,"0.01","0.01","5.0"],["ARB_USDT_Perp","0x030701",6,"0.00001","0.1","5.0"],["ARM_USDT_Perp","0x039601",9,"0.01","0.01","5.0"],["ASML_USDT_Perp","0x03ad01",9,"0.01","0.01","5.0"],["ASTER_USDT_Perp","0x033b01",6,"0.0001","1.0","5.0"],["ASTS_USDT_Perp","0x03a001",9,"0.01","0.01","5.0"],["ATOM_USDT_Perp","0x030c01",6,"0.001","0.01","5.0"],["AVAX_USDT_Perp","0x033001",6,"0.001","1.0","5.0"],["AVGO_USDT_Perp","0x037c01",9,"0.01","0.01","5.0"],["AVNT_USDT_Perp","0x033c01",6,"0.00001","1.0","5.0"],["AXS_USDT_Perp","0x035901",6,"0.0001","1.0","5.0"],["AXTI_USDT_Perp","0x03c401",9,"0.01","0.01","5.0"],["BABA_USDT_Perp","0x037d01",9,"0.01","0.01","5.0"],["BARD_USDT_Perp","0x033d01",6,"0.00001","1.0","5.0"],["BASED_USDT_Perp","0x037001",6,"0.00001","1.0","5.0"],["BBX_USDT_Perp","0x039d01",9,"0.001","0.01","5.0"],["BCH_USDT_Perp","0x034301",9,"0.01","0.001","20.0"],["BERA_USDT_Perp","0x032301",6,"0.00001","0.1","5.0"],["BE_USDT_Perp","0x039701",9,"0.01","0.01","5.0"],["BMNR_USDT_Perp","0x03c101",9,"0.01","0.01","5.0"],["BNB_USDT_Perp","0x030801",9,"0.01","0.01","5.0"],["BRKB_USDT_Perp","0x038d01",9,"0.01","0.01","5.0"],["BTC_USDT_Perp","0x030501",9,"0.1","0.001","100.0"],["BX_USDT_Perp","0x03c901",9,"0.01","0.01","5.0"],["BZ_USDT_Perp","0x037201",9,"0.01","0.01","5.0"],["CBRS_USDT_Perp","0x039101",9,"0.01","0.01","5.0"],["CC_USDT_Perp","0x035d01",6,"0.00001","1.0","5.0"],["CFX_USDT_Perp","0x033601",6,"0.00001","1.0","5.0"],["CL_USDT_Perp","0x037301",9,"0.01","0.01","5.0"],["COHR_USDT_Perp","0x039801",9,"0.01","0.01","5.0"],["COIN_USDT_Perp","0x036501",9,"0.01","0.01","5.0"],["COPPER_USDT_Perp","0x036901",6,"0.001","0.01","5.0"],["CRCL_USDT_Perp","0x036601",9,"0.01","0.01","5.0"],["CRDO_USDT_Perp","0x03cb01",9,"0.01","0.01","5.0"],["CRM_USDT_Perp","0x03a801",9,"0.01","0.01","5.0"],["CRV_USDT_Perp","0x033101",6,"0.0001","0.1","5.0"],["CRWD_USDT_Perp","0x03b101",9,"0.01","0.01","5.0"],["CRWV_USDT_Perp","0x038901",9,"0.01","0.01","5.0"],["CSCO_USDT_Perp","0x038101",9,"0.01","0.01","5.0"],["DELL_USDT_Perp","0x03a501",9,"0.01","0.01","5.0"],["DIS_USDT_Perp","0x038201",9,"0.01","0.01","5.0"],["DOGE_USDT_Perp","0x031e01",6,"0.00001","1.0","5.0"],["DOT_USDT_Perp","0x033e01",6,"0.0001","0.1","5.0"],["DRAM_USDT_Perp","0x038f01",9,"0.01","0.01","5.0"],["EIGEN_USDT_Perp","0x033f01",6,"0.00001","0.1","5.0"],["ENA_USDT_Perp","0x031d01",6,"0.00001","1.0","5.0"],["ETH_USDT_Perp","0x030401",9,"0.01","0.001","20.0"],["EWJ_USDT_Perp","0x036a01",9,"0.01","0.01","5.0"],["EWT_USDT_Perp","0x039f01",9,"0.01","0.01","5.0"],["EWY_USDT_Perp","0x036b01",9,"0.01","0.01","5.0"],["EWZ_USDT_Perp","0x03af01",9,"0.01","0.01","5.0"],["FARTCOIN_USDT_Perp","0x031c01",6,"0.00001","0.1","5.0"],["FIL_USDT_Perp","0x034e01",6,"0.0001","0.1","5.0"],["FLNC_USDT_Perp","0x038e01",9,"0.001","0.01","5.0"],["GIGGLE_USDT_Perp","0x035001",9,"0.01","0.01","5.0"],["GLW_USDT_Perp","0x03c001",9,"0.01","0.01","5.0"],["GOOGL_USDT_Perp","0x036d01",9,"0.01","0.01","5.0"],["GRVT_USDT_Perp","0x039301",6,"0.0001","1.0","5.0"],["GS_USDT_Perp","0x03bf01",9,"0.01","0.01","5.0"],["HANMI_USDT_Perp","0x03b901",9,"0.01","0.01","5.0"],["HBAR_USDT_Perp","0x033401",6,"0.00001","1.0","5.0"],["HD_USDT_Perp","0x038301",9,"0.01","0.01","5.0"],["HOOD_USDT_Perp","0x036301",9,"0.01","0.01","5.0"],["HYPE_USDT_Perp","0x032901",6,"0.001","0.01","5.0"],["HYUNDAI_USDT_Perp","0x03a301",9,"0.01","0.01","5.0"],["H_USDT_Perp","0x032e01",6,"0.000001","1.0","5.0"],["IBM_USDT_Perp","0x03a601",9,"0.01","0.01","5.0"],["ICP_USDT_Perp","0x034f01",6,"0.001","1.0","5.0"],["INTC_USDT_Perp","0x036201",9,"0.01","0.01","5.0"],["IREN_USDT_Perp","0x03a901",9,"0.01","0.01","5.0"],["IWM_USDT_Perp","0x03b201",9,"0.01","0.01","5.0"],["JPM_USDT_Perp","0x038b01",9,"0.01","0.01","5.0"],["JUP_USDT_Perp","0x031b01",6,"0.0001","1.0","5.0"],["KAIA_USDT_Perp","0x035a01",6,"0.00001","1.0","5.0"],["KAITO_USDT_Perp","0x032701",6,"0.0001","0.1","5.0"],["KBONK_USDT_Perp","0x031a01",6,"0.000001","1.0","5.0"],["KODEX200_USDT_Perp","0x03bc01",9,"0.01","0.01","5.0"],["KORU_USDT_Perp","0x03be01",9,"0.001","0.01","5.0"],["KPEPE_USDT_Perp","0x030d01",3,"0.0000001","1.0","5.0"],["KSHIB_USDT_Perp","0x031601",6,"0.000001","1.0","5.0"],["KSTR_USDT_Perp","0x03ca01",9,"0.01","0.01","5.0"],["LA_USDT_Perp","0x034001",6,"0.00001","0.1","5.0"],["LDO_USDT_Perp","0x034b01",6,"0.0001","1.0","5.0"],["LGELECTRONICS_USDT_Perp","0x03ba01",9,"0.01","0.01","5.0"],["LINEA_USDT_Perp","0x033a01",6,"0.000001","1.0","5.0"],["LINK_USDT_Perp","0x031901",6,"0.001","0.01","20.0"],["LITE_USDT_Perp","0x038401",9,"0.01","0.01","5.0"],["LIT_USDT_Perp","0x035501",6,"0.0001","0.1","5.0"],["LLY_USDT_Perp","0x039b01",9,"0.01","0.01","5.0"],["LTC_USDT_Perp","0x033301",9,"0.01","0.001","20.0"],["MEGA_USDT_Perp","0x035c01",6,"0.00001","1.0","5.0"],["META_USDT_Perp","0x036f01",9,"0.01","0.01","5.0"],["MINIMAX_USDT_Perp","0x03c801",9,"0.01","0.01","5.0"],["MON_USDT_Perp","0x034d01",6,"0.00001","1.0","5.0"],["MOODENG_USDT_Perp","0x032b01",6,"0.00001","1.0","5.0"],["MORPHO_USDT_Perp","0x03b601",9,"0.0001","0.1","5.0"],["MRNA_USDT_Perp","0x03cc01",9,"0.01","0.01","5.0"],["MRVL_USDT_Perp","0x038501",9,"0.01","0.01","5.0"],["MSFT_USDT_Perp","0x037b01",9,"0.01","0.01","5.0"],["MSTR_USDT_Perp","0x036701",9,"0.01","0.01","5.0"],["MU_USDT_Perp","0x037901",9,"0.01","0.01","5.0"],["NATGAS_USDT_Perp","0x037401",6,"0.001","0.1","5.0"],["NAVER_USDT_Perp","0x03bb01",9,"0.01","0.01","5.0"],["NBIS_USDT_Perp","0x039401",9,"0.01","0.01","5.0"],["NEAR_USDT_Perp","0x034101",6,"0.001","1.0","5.0"],["NFLX_USDT_Perp","0x03bd01",9,"0.01","0.01","5.0"],["NOK_USDT_Perp","0x039e01",9,"0.001","0.01","5.0"],["NOW_USDT_Perp","0x03a701",9,"0.01","0.01","5.0"],["NVDA_USDT_Perp","0x036e01",9,"0.01","0.01","5.0"],["NVO_USDT_Perp","0x039c01",9,"0.01","0.01","5.0"],["ONDO_USDT_Perp","0x033501",6,"0.0001","0.1","5.0"],["ONDS_USDT_Perp","0x03aa01",9,"0.001","0.01","5.0"],["OPENAI_USDT_Perp","0x039901",9,"0.01","0.01","5.0"],["OP_USDT_Perp","0x030b01",6,"0.00001","0.1","5.0"],["ORCL_USDT_Perp","0x038601",9,"0.01","0.01","5.0"],["PAXG_USDT_Perp","0x035301",9,"0.01","0.001","5.0"],["PAYP_USDT_Perp","0x036c01",9,"0.01","0.01","5.0"],["PENDLE_USDT_Perp","0x032501",6,"0.0001","1.0","5.0"],["PENGU_USDT_Perp","0x031801",6,"0.000001","1.0","5.0"],["PLTR_USDT_Perp","0x036801",9,"0.01","0.01","5.0"],["POL_USDT_Perp","0x030a01",6,"0.00001","1.0","5.0"],["POPCAT_USDT_Perp","0x031701",6,"0.00001","1.0","5.0"],["PROVE_USDT_Perp","0x033701",6,"0.0001","0.1","5.0"],["PUMP_USDT_Perp","0x032f01",6,"0.000001","1.0","5.0"],["QCOM_USDT_Perp","0x037f01",9,"0.01","0.01","5.0"],["QNTX_USDT_Perp","0x039a01",9,"0.01","0.01","5.0"],["QQQ_USDT_Perp","0x037501",9,"0.01","0.01","5.0"],["RIVER_USDT_Perp","0x035b01",9,"0.0001","0.1","5.0"],["RKLB_USDT_Perp","0x039001",9,"0.01","0.01","5.0"],["SAHARA_USDT_Perp","0x032d01",6,"0.000001","1.0","5.0"],["SAMSUNGEM_USDT_Perp","0x03b801",9,"0.01","0.01","5.0"],["SAMSUNG_USDT_Perp","0x03a201",9,"0.01","0.01","5.0"],["SEI_USDT_Perp","0x033201",6,"0.00001","1.0","5.0"],["SKHYNIX_USDT_Perp","0x03a101",9,"0.01","0.01","5.0"],["SKHY_USDT_Perp","0x03b701",9,"0.01","0.01","5.0"],["SMCI_USDT_Perp","0x03c701",9,"0.01","0.01","5.0"],["SNDK_USDT_Perp","0x037a01",9,"0.01","0.01","5.0"],["SOL_USDT_Perp","0x030601",9,"0.01","0.01","5.0"],["SOXL_USDT_Perp","0x038701",9,"0.01","0.01","5.0"],["SPACEX_USDT_Perp","0x03ab01",9,"0.01","0.01","5.0"],["SPY_USDT_Perp","0x037601",9,"0.01","0.01","5.0"],["SQQQ_USDT_Perp","0x03c601",9,"0.01","0.01","5.0"],["STRC_USDT_Perp","0x03c201",9,"0.01","0.01","5.0"],["STRK_USDT_Perp","0x034901",6,"0.00001","0.1","5.0"],["STXX_USDT_Perp","0x03b501",9,"0.01","0.01","5.0"],["SUI_USDT_Perp","0x031501",6,"0.0001","0.1","5.0"],["TAO_USDT_Perp","0x035401",9,"0.01","0.001","5.0"],["TQQQ_USDT_Perp","0x03c501",9,"0.01","0.01","5.0"],["TRUMP_USDT_Perp","0x031401",6,"0.001","0.01","5.0"],["TSLA_USDT_Perp","0x036101",9,"0.01","0.01","5.0"],["TSM_USDT_Perp","0x037801",9,"0.01","0.01","5.0"],["UBER_USDT_Perp","0x038801",9,"0.01","0.01","5.0"],["UNI_USDT_Perp","0x032c01",6,"0.001","1.0","5.0"],["URNM_USDT_Perp","0x03b001",9,"0.01","0.01","5.0"],["USAR_USDT_Perp","0x038001",9,"0.001","0.01","5.0"],["UVXY_USDT_Perp","0x03ac01",9,"0.01","0.01","5.0"],["VIRTUAL_USDT_Perp","0x031301",6,"0.0001","0.1","5.0"],["V_USDT_Perp","0x038c01",9,"0.01","0.01","5.0"],["WDC_USDT_Perp","0x039501",9,"0.01","0.01","5.0"],["WIF_USDT_Perp","0x031201",6,"0.0001","0.1","5.0"],["WLD_USDT_Perp","0x031101",6,"0.0001","1.0","5.0"],["WLFI_USDT_Perp","0x033901",6,"0.00001","1.0","5.0"],["WMT_USDT_Perp","0x038a01",9,"0.01","0.01","5.0"],["W_USDT_Perp","0x034201",6,"0.000001","0.1","5.0"],["XAG_USDT_Perp","0x035601",6,"0.01","0.001","5.0"],["XAUT_USDT_Perp","0x03c301",9,"0.01","0.001","5.0"],["XAU_USDT_Perp","0x035e01",9,"0.01","0.001","5.0"],["XLE_USDT_Perp","0x03ae01",9,"0.01","0.01","5.0"],["XLM_USDT_Perp","0x031001",6,"0.00001","1.0","5.0"],["XMR_USDT_Perp","0x035801",9,"0.01","0.001","5.0"],["XPD_USDT_Perp","0x036001",9,"0.01","0.001","5.0"],["XPL_USDT_Perp","0x034401",6,"0.00001","1.0","5.0"],["XPT_USDT_Perp","0x035f01",9,"0.01","0.001","5.0"],["XRP_USDT_Perp","0x030f01",6,"0.0001","0.1","5.0"],["ZEC_USDT_Perp","0x034601",9,"0.01","0.001","5.0"],["ZEN_USDT_Perp","0x035201",6,"0.001","0.1","5.0"],["ZK_USDT_Perp","0x030901",6,"0.000001","1.0","5.0"]];
+(function(){
+const $=id=>document.getElementById(id);
+function parseDec(s){s=String(s).trim();if(!/^\d+(\.\d+)?$/.test(s))return null;const [i,f='']=s.split('.');return {i,f};}
+// int(Decimal(s) * 10**d) with truncation reported
+function scale(s,d){const p=parseDec(s);if(!p)return null;const keep=p.f.slice(0,d).padEnd(d,'0');const dropped=p.f.slice(d);return {v:BigInt(p.i+keep),trunc:/[1-9]/.test(dropped),dropped};}
+function floatScale(s,d){return Math.trunc(parseFloat(s)*Math.pow(10,d));}
+function isMultiple(s,step){const d=Math.max((String(s).split('.')[1]||'').length,(String(step).split('.')[1]||'').length);const a=scale(s,d),b=scale(step,d);return a&&b&&b.v>0n&&a.v%b.v===0n;}
+function cmp(a,b){const d=Math.max((String(a).split('.')[1]||'').length,(String(b).split('.')[1]||'').length);const x=scale(a,d).v,y=scale(b,d).v;return x<y?-1:x>y?1:0;}
+function mulStr(a,b){const da=(String(a).split('.')[1]||'').length,db=(String(b).split('.')[1]||'').length;const v=scale(a,da).v*scale(b,db).v;const s=v.toString().padStart(da+db+1,'0');return da+db?s.slice(0,-(da+db))+'.'+s.slice(-(da+db)):s;}
+const ZERO='0x0000000000000000000000000000000000000000';
+function hasBuilder(b){return b&&b!==''&&b!=='0'&&b.toLowerCase()!==ZERO;}
+function preflight(o){
+ const I=INST.find(x=>x[0]===o.ins);const [name,hash,bd,tick,minSize,minNot]=I;const out=[];const ok=(t,c)=>out.push([c,t]);
+ const sz=scale(o.size,bd),px=scale(o.px,9);
+ if(!sz){ok('size is a plain decimal number',false);return {out};}
+ if(!px){ok('price is a plain decimal number',false);return {out};}
+ ok(`size has at most ${bd} decimals (base_decimals)`+(sz.trunc?` — int() would drop “${sz.dropped}”`:''),!sz.trunc);
+ ok(`size ≥ min_size ${minSize}`,cmp(o.size,minSize)>=0);
+ ok(`size is a multiple of min_size ${minSize}`,isMultiple(o.size,minSize));
+ ok(`price is a multiple of tick_size ${tick}`,isMultiple(o.px,tick));
+ const notional=mulStr(o.size,o.px);ok(`notional ${notional} ≥ min_notional ${minNot}`,cmp(notional,minNot)>=0);
+ const msg={subAccountID:'<your sub-account>',isMarket:false,timeInForce:1,postOnly:false,reduceOnly:false,legs:[{assetID:hash,contractSize:sz.v.toString(),limitPrice:px.v.toString(),isBuyingContract:o.side==='1'}]};
+ let type='Order';
+ if(hasBuilder(o.bld)){type='OrderWithBuilderFee';
+  ok('builder is a 20-byte hex address',/^0x[0-9a-fA-F]{40}$/.test(o.bld));
+  const f=scale(o.fee,4);
+  if(!f){ok('builder_fee is set (required when builder is set)',false);}
+  else{ok('builder_fee has at most 4 decimals'+(f.trunc?` — int() would drop “${f.dropped}”, signing ${f.v} instead of what you meant`:''),!f.trunc);
+   ok(`builder_fee ≤ authorized max ${o.max}%`,cmp(o.fee,o.max)<=0);
+   msg.builder=o.bld;msg.builderFee=Number(f.v);}
+ }
+ msg.nonce='<random uint32>';msg.expiration='<unix ns>';
+ const fl={contractSize:floatScale(o.size,bd),limitPrice:floatScale(o.px,9)};
+ return {out,type,msg,fl,exact:{contractSize:sz.v.toString(),limitPrice:px.v.toString()}};
+}
+function render(){
+ const o={ins:$('ins').value,side:$('side').value,size:$('size').value,px:$('px').value,bld:$('bld').value.trim(),fee:$('fee').value.trim(),max:$('max').value.trim()};
+ const r=preflight(o);
+ $('checks').innerHTML=r.out.map(([c,t])=>`<div class="chk"><span class="tag ${c?'ok':'bad'}">${c?'pass':'fail'}</span><span>${t.replace(/</g,'&lt;')}</span></div>`).join('')+(r.type?`<p class="small" style="margin-top:.6rem">${r.out.filter(x=>x[0]).length} of ${r.out.length} checks pass · type <code>${r.type}</code></p>`:'');
+ if(r.msg){const diff=[];for(const k of ['contractSize','limitPrice'])if(String(r.fl[k])!==r.exact[k])diff.push(`${k}: exact ${r.exact[k]}, float ${r.fl[k]}`);
+  $('msg').textContent='primaryType: '+r.type+'\n'+JSON.stringify(r.msg,null,1)+(diff.length?'\n\n// float would have signed:\n// '+diff.join('\n// '):'\n\n// float agrees with exact math here');}
+}
+function gen(){
+ const I=INST.find(x=>x[0]===$('ins').value);const [name,,bd,tick,minSize,minNot]=I;
+ const lines=[`import pytest`,`# Boundary cases for ${name} (base_decimals=${bd}, tick=${tick}, min_size=${minSize}, min_notional=${minNot})`,`@pytest.mark.parametrize("size,price,builder,fee,expect", [`];
+ const extra='1'.padStart(bd+1,'0');const tooFine=minSize+(minSize.includes('.')?'':'.')+'0'.repeat(Math.max(0,bd-(minSize.split('.')[1]||'').length))+'1';
+ const cases=[[minSize,'1000000',null,null,'ok: smallest size'],[tooFine,'1000000',null,null,'reject: size finer than base_decimals'],[minSize,tick,null,null,'reject if below min_notional'],[minSize,'1000000.'+'0'.repeat((tick.split('.')[1]||'').length)+'1',null,null,'reject: price off tick'],[minSize,'1000000','0x'+'ab'.repeat(20),'0.0001','ok: OrderWithBuilderFee, builderFee=1'],[minSize,'1000000','0x'+'ab'.repeat(20),'0.00015','reject: fee has 5 decimals'],[minSize,'1000000',ZERO,'0.01','ok: zero builder -> plain Order'],[minSize,'1000000','0x'+'ab'.repeat(20),null,'reject: builder without builder_fee']];
+ for(const c of cases)lines.push(`    (${c.slice(0,4).map(v=>v===null?'None':JSON.stringify(v)).join(', ')}, ${JSON.stringify(c[4])}),`);
+ lines.push(`])`,`def test_${name.toLowerCase()}_order_preflight(size, price, builder, fee, expect):`,`    ...  # build Order, call sign_order, assert type and integers or expected rejection`);
+ $('py').style.display='block';$('py').textContent=lines.join('\n');
+}
+const sel=$('ins');for(const x of INST){const op=document.createElement('option');op.value=x[0];op.textContent=x[0];sel.appendChild(op);}sel.value='BTC_USDT_Perp';
+$('go').onclick=render;$('gen').onclick=gen;['ins','side','size','px','bld','fee','max'].forEach(id=>$(id).addEventListener('change',render));
+// self-test
+const T=[];const t=(n,c)=>T.push([n,!!c]);
+t('1.013 * 1e9 exact',scale('1.013',9).v===1013000000n);
+t('float trap reproduced',floatScale('1.013',9)===1012999999);
+t('fee 0.01 -> 100',scale('0.01',4).v===100n);t('fee 0.1 -> 1000',scale('0.1',4).v===1000n);
+t('fee 0.00015 truncates to 1',scale('0.00015',4).v===1n&&scale('0.00015',4).trunc);
+t('zero builder is plain Order',preflight({ins:'BTC_USDT_Perp',side:'1',size:'0.01',px:'64250.1',bld:ZERO,fee:'0.01',max:'0.1'}).type==='Order');
+t('builder -> OrderWithBuilderFee',preflight({ins:'BTC_USDT_Perp',side:'1',size:'0.01',px:'64250.1',bld:'0x'+'ab'.repeat(20),fee:'0.01',max:'0.1'}).type==='OrderWithBuilderFee');
+t('off-tick price fails',!preflight({ins:'BTC_USDT_Perp',side:'1',size:'0.01',px:'64250.15',bld:'',fee:'',max:'0.1'}).out.find(x=>x[1].includes('tick'))[0]);
+t('min notional uses exact product',mulStr('0.001','64250.1')==='64.2501');
+t('184 instruments loaded',INST.length===184);
+const pass=T.filter(x=>x[1]).length;$('self').textContent=`Self-test on load: pass ${pass}, fail ${T.length-pass}.`+(T.length-pass?' Failed: '+T.filter(x=>!x[1]).map(x=>x[0]).join(', '):'');
+window.__selftest={pass,fail:T.length-pass};
+render();
+})();
+</script>
+</body>
+</html>
