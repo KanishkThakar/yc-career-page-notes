@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your sitemap says the homepage last changed in 2024 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="versableai.com's sitemap gives 8 of its 10 URLs a date the page itself contradicts, and leaves out the Walmart page. The fix, with tests, and a catalog preflight demo for the Product Engineer role.">
+<meta property="og:title" content="Your sitemap says the homepage last changed in 2024 · a job sample by Kanishk Thakar">
+<meta property="og:description" content="8 of 10 sitemap dates contradict the pages. A content-derived sitemap fix (pass 12, fail 0) and an in-browser catalog preflight.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/versable/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#1a9678;--teal6:#1d7f7a;--teal3:#7fe3c0;--teal1:#cef2e2;--navy:#08202e;--navy7:#2a3f52;--ink:#161c2d;--muted:#5b7189;--sky50:#e9f7fc;--sky100:#ceeaff;--sky5:#1b8fc0;--bad:#b04f48;--badbg:#fcedeb;--good:#0c7a5e;--goodbg:#dff6ec;--r:12px;--rl:16px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.6 Inter,ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;letter-spacing:-.02em;line-height:1.15}
+a{color:var(--teal6)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.notice{background:var(--navy);color:#b8ccd6;font-size:13px;padding:8px 0}
+.notice .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hero{background:var(--navy);color:#fff;padding:56px 0 64px}
+.hero blockquote{margin:0 0 22px;padding:12px 16px;border-left:3px solid var(--teal3);background:#ffffff0f;border-radius:0 var(--r) var(--r) 0;color:#b8ccd6;font-size:15px}
+.hero blockquote cite{display:block;font-style:normal;font-size:12px;color:#8ca6bc;margin-top:4px}
+.hero h1{font-size:clamp(30px,5vw,52px);margin:0 0 18px;max-width:20ch}
+.hero h1 em{font-style:normal;color:var(--teal3)}
+.hero p{max-width:62ch;color:#d9e5ec;font-size:17px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;padding:12px 20px;border-radius:9999px;font-weight:600;text-decoration:none;font-size:15px}
+.btn.p{background:var(--teal3);color:var(--navy)}.btn.s{border:1px solid #ffffff40;color:#fff}
+section{padding:56px 0;border-bottom:1px solid var(--sky100)}
+section h2{font-size:clamp(24px,3.4vw,36px);margin:0 0 14px}
+.kicker{font:600 12px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.strip{background:var(--sky50)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--sky100);border-radius:var(--rl);padding:16px}
+.card .n{font:700 12px Inter;color:var(--muted)}
+.card code{font-size:13px;word-break:break-all}
+.tag{display:inline-block;font:600 12px Inter;padding:2px 8px;border-radius:9999px}
+.tag.bad{background:var(--badbg);color:var(--bad)}.tag.ok{background:var(--goodbg);color:var(--good)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--sky100);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.tw{overflow-x:auto;border:1px solid var(--sky100);border-radius:var(--r)}
+pre{background:var(--navy);color:#d9e5ec;padding:16px;border-radius:var(--r);overflow-x:auto;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+details{border:1px solid var(--sky100);border-radius:var(--r);padding:12px 16px;margin-top:16px}
+summary{cursor:pointer;font-weight:600}
+.lab{background:var(--sky50)}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.demo{grid-template-columns:1fr}}
+textarea{width:100%;min-height:220px;font:12.5px/1.45 ui-monospace,Menlo,monospace;border:1px solid var(--sky100);border-radius:var(--r);padding:10px;background:#fff;color:var(--ink)}
+select,button{font:600 14px Inter,sans-serif;border-radius:9999px;padding:9px 16px;border:1px solid var(--navy7);background:#fff;color:var(--navy);cursor:pointer}
+button.go{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ctrls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+label{font-size:14px;font-weight:500}
+.rec{background:#fff;border:1px solid var(--sky100);border-radius:var(--r);padding:12px;margin-bottom:10px;font-size:13.5px}
+.rec h4{margin:0 0 6px;font:700 14px Manrope,Inter,sans-serif}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:2px 10px}
+.kv .k{color:var(--muted)}.add{background:var(--goodbg);color:var(--good);border-radius:4px;padding:0 4px}
+.iss{margin:6px 0 0;padding-left:18px}.iss li.e{color:var(--bad)}.iss li.w{color:#8a6500}
+.sum{font:700 15px Manrope,Inter,sans-serif;margin:6px 0 12px}
+.fit{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.fit .card h3{font-size:16px;margin:0 0 6px}
+.cta{background:var(--navy);color:#fff;border:0}.cta h2{color:#fff}.cta a{color:var(--teal3)}
+footer{padding:24px 0 40px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="notice"><div class="wrap"><span>Independent work sample · not affiliated with Versable</span><span>Kanishk Thakar · 12 Dec 2026 · for Product Engineer (contract to hire)</span></div></div>
+
+<header class="hero"><div class="wrap">
+<blockquote>“A keen eye for detail - we move fast but not at the expense of quality”<cite>Versable, Product Engineer (contract to hire) job post</cite></blockquote>
+<h1>Your sitemap says the homepage last changed in <em>March 2024</em>. It links a case study from February 2026.</h1>
+<p>I checked every URL in versableai.com/sitemap.xml against the pages themselves. 8 of the 10 dates contradict what the page says, and the Walmart page in your nav isn't listed at all. I wrote a sitemap fix that takes each date from the content instead of the build, with tests. For the role itself I built a small catalog preflight: paste supplier rows, see them normalized the way your homepage describes, and see which ones a channel would reject.</p>
+<div class="btns"><a class="btn p" href="#demo">Try the catalog preflight</a><a class="btn s" href="#found">See the 11 URLs</a></div>
+</div></header>
+
+<section class="strip"><div class="wrap">
+<div class="kicker">Live evidence · checked 12 Dec 2026, 14:07 UTC and re-checked 14:09 UTC (same result)</div>
+<div class="cards">
+<div class="card"><div class="n">URL 1 of 11 · <span class="tag bad">fail</span></div><code>https://versableai.com/</code><p>Sitemap <code>lastmod</code> <b>2024-03-25</b>. The page's “Read our JEGS case study” links a post dated <b>Feb 23, 2026</b>.</p></div>
+<div class="card"><div class="n">URL 2 of 11 · <span class="tag bad">fail</span></div><code>https://versableai.com/blog/</code><p>Sitemap <code>lastmod</code> <b>2024-03-25</b>. The index lists six posts, the newest dated <b>Jun 17, 2026</b>.</p></div>
+<div class="card"><div class="n">URLs 5–10 of 11 · <span class="tag bad">fail</span></div><code>/blog/*</code><p>All six posts: <code>2026-11-24T12:52:30.168Z</code>, the same millisecond. Their own <code>article:modified_time</code> runs from 2025-03-18 to 2026-06-17.</p></div>
+<div class="card"><div class="n">URL 11 of 11 · <span class="tag bad">fail</span></div><code>/walmart-integration/</code><p>200, <code>index, follow</code>, self-canonical, linked from the nav of all 10 sitemap pages. Not in the sitemap.</p></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<div class="kicker">What I found</div>
+<h2>Ten sitemap dates. Eight disagree with the page.</h2>
+<p>A sitemap's <code>lastmod</code> tells search engines which pages changed and are worth fetching again. Google's documentation says it uses the value only when it is “consistently and verifiably accurate”. Here it isn't: the homepage and blog index are pinned to March 2024, so a new post doesn't mark them as changed, and every post is stamped with the moment of the last build, so a post from March 2025 looks as fresh as the newest one. The Walmart page, the one product page in your nav, isn't listed.</p>
+<p>Everything else I checked works. All 10 sitemap URLs return 200 with a self-canonical, one h1, a description and an og:image. All 19 unique links on those pages return 200.</p>
+<div class="tw"><table>
+<thead><tr><th>Checked 12 Dec 2026</th><th>What the sitemap says</th><th>What the page says</th></tr></thead>
+<tbody>
+<tr><td><code>/</code></td><td>lastmod 2024-03-25</td><td>links the JEGS case study, published 2026-02-23</td></tr>
+<tr><td><code>/blog/</code></td><td>lastmod 2024-03-25</td><td>newest listed post 2026-06-17</td></tr>
+<tr><td><code>/blog/agentic-commerce-blind-spot/</code></td><td>2026-11-24T12:52:30.168Z</td><td>modified 2026-06-17</td></tr>
+<tr><td><code>/blog/versable-catalog-manager/</code></td><td>2026-11-24T12:52:30.168Z</td><td>modified 2026-05-17</td></tr>
+<tr><td><code>/blog/jegs-case-study/</code></td><td>2026-11-24T12:52:30.168Z</td><td>modified 2026-02-23</td></tr>
+<tr><td><code>/blog/ai-internet-database/</code></td><td>2026-11-24T12:52:30.168Z</td><td>modified 2026-02-17</td></tr>
+<tr><td><code>/blog/why-prompt-magic-isnt-real/</code></td><td>2026-11-24T12:52:30.168Z</td><td>modified 2025-05-21</td></tr>
+<tr><td><code>/blog/what-to-ask-ai-tools/</code></td><td>2026-11-24T12:52:30.168Z</td><td>modified 2025-03-18</td></tr>
+<tr><td><code>/walmart-integration/</code></td><td>not listed</td><td>200, index, follow, canonical to itself</td></tr>
+<tr><td><code>/privacy/</code>, <code>/terms/</code></td><td>2026-08-27</td><td>no conflicting date (pass)</td></tr>
+<tr><td>Count</td><td>10 URLs</td><td>11 indexable pages; 9 fail, 2 pass</td></tr>
+</tbody></table></div>
+<details><summary>Full audit (passive, 12 Dec 2026)</summary>
+<ul>
+<li><b>Routing/SEO:</b> robots.txt allows all except <code>/blog-preview/</code> and names the sitemap. 10 of 10 sitemap URLs: 200, no redirects, canonical to self, unique titles and descriptions, one h1 each, og:image present, no noindex, JSON-LD parses on all 10 (Organization + WebSite; BreadcrumbList on posts). 6 titles are over 60 characters and 5 descriptions over 160. A made-up path returns 404. <code>http://</code> and <code>www.</code> 308 to <code>https://versableai.com/</code>.</li>
+<li><b>Links:</b> 19 unique links across the 10 pages, 19 return 200.</li>
+<li><b>Accessibility basics:</b> <code>lang</code> set on 10 of 10; 0 of 55 images without alt; no form inputs on these pages.</li>
+<li><b>Performance basics:</b> homepage HTML 243 KB, 10 scripts, 2 stylesheets, 1 render-blocking script in the head.</li>
+<li><b>Headers (passive):</b> HSTS, X-Frame-Options SAMEORIGIN, Referrer-Policy, Permissions-Policy and nosniff are set. The CSP is sent as <code>Content-Security-Policy-Report-Only</code>, so it reports but doesn't block. No <code>/.well-known/security.txt</code>. No source maps referenced.</li>
+</ul></details>
+</div></section>
+
+<section><div class="wrap">
+<div class="kicker">The fix</div>
+<h2>Take every date from the content, never from the build.</h2>
+<p>Each post's <code>lastmod</code> becomes its own modified date (falling back to published). The blog index takes the newest post's date. Static pages carry an explicit <code>updated</code> date that moves when someone edits them. The Walmart page is added; a page marked noindex is left out.</p>
+<p>It doesn't change any URL, title or page. If you'd rather keep the Walmart “Coming soon” page out of search until it launches, mark it noindex instead and the same check passes.</p>
+<pre><code>// app/sitemap.ts (Next.js)
+import type { MetadataRoute } from 'next';
+import { getAllPosts } from '@/lib/posts'; // whatever feeds /blog today
+
+const day = (d?: string) =&gt; (d ? d.slice(0, 10) : undefined);
+const STATIC = [
+  { path: '/', updated: '2026-02-23' },
+  { path: '/blog/', listsPosts: true },
+  { path: '/walmart-integration/', updated: '2026-11-24' },
+  { path: '/privacy/', updated: '2026-08-27' },
+  { path: '/terms/', updated: '2026-08-27' },
+];
+
+export default async function sitemap(): Promise&lt;MetadataRoute.Sitemap&gt; {
+  const base = 'https://versableai.com';
+  const posts = await getAllPosts();
+  const postDate = (p) =&gt; day(p.modified ?? p.published)!;
+  const newest = posts.map(postDate).sort().at(-1);
+  return [
+    ...STATIC.map((s) =&gt; ({
+      url: base + s.path,
+      lastModified: s.listsPosts ? newest : s.updated, // never new Date()
+    })),
+    ...posts.map((p) =&gt; ({ url: `${base}/blog/${p.slug}/`, lastModified: postDate(p) })),
+  ];
+}</code></pre>
+<pre><code>$ node test.js
+ok   live sitemap: 9 of 11 URLs flagged
+ok   live: walmart page missing
+ok   live: 6 posts share one build stamp
+ok   live: homepage older than its case study
+ok   fixed: 11 entries
+ok   fixed: 0 issues
+ok   fixed: blog index = newest post
+ok   fixed: each post keeps its own date
+ok   fixed: no two posts share a timestamp
+ok   noindex page is left out
+ok   edit bumps only that post
+ok   blog index follows an edit
+pass 12, fail 0</code></pre>
+<p>After deploy, one command proves it (reads the live sitemap and every page, prints pass/fail per URL; today it prints <code>pass 2, fail 9</code>):</p>
+<pre><code>node check-live.js   # expect: pass 11, fail 0</code></pre>
+</div></section>
+
+<section class="lab" id="demo"><div class="wrap">
+<div class="kicker">For the job itself</div>
+<h2>A catalog preflight: normalize, then check before it ships.</h2>
+<p>The job post says the product engineer leads quality assurance through build cycles. Your homepage shows the normalization step: <code>"Frnt"</code> → Front, <code>"EA/each"</code> → EA, <code>"WAGNER®"</code> → Wagner, <code>1-1/8"</code> → 1.125 in. This demo does that step on pasted supplier rows, marks what it changed, then runs the checks a release gate would: required attributes for the chosen channel, a valid UPC check digit, leftover HTML, title length and duplicate part numbers. It runs in your browser; nothing is uploaded.</p>
+<div class="demo">
+<div>
+<label for="csv">Supplier rows (CSV, header row first)</label>
+<textarea id="csv" spellcheck="false"></textarea>
+<div class="ctrls">
+<label for="ch">Channel rules</label>
+<select id="ch"><option value="strict">Strict marketplace</option><option value="dist">Distributor feed</option><option value="store">Own storefront</option></select>
+<button class="go" id="run">Run preflight</button>
+<button id="reset">Reset sample</button>
+</div>
+<p style="font-size:13px;color:var(--muted)">Row 1 is the record shown on your homepage (BRK-4417, Wagner); row 2 is the same part with a valid example UPC. The homepage's sample UPC, 00864417021, is 11 digits, so the check flags it; a UPC-A has 12. The channel rule sets are illustrative, not any marketplace's published spec.</p>
+</div>
+<div>
+<div class="sum" id="sum" aria-live="polite"></div>
+<div id="out"></div>
+</div>
+</div>
+<p><b>How it works.</b> Each row is parsed, then normalized by a short list of rules (position and unit-of-measure aliases, brand marks stripped, fractional inches converted to decimals, HTML tags and entities removed). Every changed value is kept next to its original so a reviewer sees exactly what the system added. The checks then run on the normalized record: required fields per channel, the GTIN-12 mod-10 check digit, title length, leftover markup and duplicate part numbers. A row passes only with zero errors, the same rule a CI gate would use before a feed goes out.</p>
+</div></section>
+
+<section><div class="wrap">
+<div class="kicker">Product Engineer (contract to hire) · remote</div>
+<h2>Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai. I build FastAPI and Next.js products for US clients and like the checking half of the work as much as the building half.</p>
+<div class="fit">
+<div class="card"><h3>“Leading quality assurance through our build cycles”</h3><p>For an exam-timetable generator (OR-Tools CP-SAT) I wrote an independent validator that re-checks every schedule the solver produces. The sitemap check on this page works the same way: it tests the output, not the code that made it.</p></div>
+<div class="card"><h3>“Maintaining our tech stack”</h3><p>At Taiuo Tech I work on FastAPI + Next.js + Expo apps for US clients, with photo-quality gates and structured validation of model responses before they reach users. Your site runs on Next.js, so the fix above is in the stack you use.</p></div>
+<div class="card"><h3>“Sparse, unstructured raw data”</h3><p>I built OCR pipelines (PaddleOCR, OpenCV, FastAPI) that turn scanned documents into fields, and a spreadsheet ingester that uses an LLM-assisted reading plan for messy input. That is the supplier-file problem in another domain.</p></div>
+<div class="card"><h3>“Take ownership over small to medium coding tasks”</h3><p>This page is one: find the issue, measure it, write the fix and the tests, ship a demo. I'd treat your customer requests the same way.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US/EU hours and can start immediately, including on the two-month contract.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the sitemap fix shipped this week?</h2>
+<p>I can open the change, wire <code>check-live.js</code> into CI so the dates can't drift again, and then start on whatever QA your build cycle needs.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/versable">code for this page</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with Versable. Versable did not commission or review it.</div></footer>
+
+<script>
+const SAMPLE=`part_number,brand,title,position,material,bore,uom,upc,fitment,description
+BRK-4417,WAGNER®,Wagner Front Brake Caliper,Frnt,,"1-1/8""",EA/each,00864417021,2015-2020 Ford F-150,<p>Semi-metallic &amp; quiet</p>
+BRK-4417,Wagner,Wagner Front Brake Caliper,Front,Semi-metallic,1.125 in,EA,036000291452,2015-2020 Ford F-150,Remanufactured caliper
+BRK-4418,ACDelco™,ACDelco Rear Disc Brake Pad Set – Ceramic – Low Dust – Quiet Stop – Fits Many Trucks and SUVs,Rr,Ceramic,,PR/pair,042100005264,,<b>Low dust</b>
+SUS-8830,Moog,Moog Front Lower Control Arm,LH Frnt,Steel,,each,012345678905,2014-2018 Chevrolet Silverado 1500,Greaseable ball joint
+CLU-2201,Exedy,Exedy Clutch Kit,,,"7/8""",ea,,2006-2011 Honda Civic,`;
+const POS={frnt:'Front',front:'Front',fr:'Front',rr:'Rear',rear:'Rear','lh frnt':'Front Left','rh frnt':'Front Right','lh rr':'Rear Left','rh rr':'Rear Right',lh:'Left',rh:'Right'};
+const UOM={'ea/each':'EA',each:'EA',ea:'EA','pr/pair':'PR',pair:'PR',pr:'PR',kit:'KT',kt:'KT',set:'ST'};
+const CH={strict:{req:['part_number','brand','title','upc','fitment','position','material'],title:75},dist:{req:['part_number','brand','title','upc'],title:120},store:{req:['part_number','brand','title'],title:150}};
+function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'&&t[i+1]=='"'){f+='"';i++}else if(c=='"')q=false;else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!='\r')f+=c}if(f||r.length){r.push(f);rows.push(r)}const h=rows.shift().map(s=>s.trim().toLowerCase());return rows.filter(r=>r.some(x=>x.trim())).map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||'').trim()])))}
+function frac(s){const m=s.replace(/["”]|in(ch)?\b/gi,'').trim().match(/^(\d+)?[-\s]?(\d+)\/(\d+)$/);if(m){const v=(+(m[1]||0))+(+m[2])/(+m[3]);return +v.toFixed(4)+' in'}const d=s.replace(/["”]|in(ch)?\b/gi,'').trim();return /^\d+(\.\d+)?$/.test(d)?(+d)+' in':s}
+function strip(s){const d=document.createElement('textarea');d.innerHTML=s.replace(/<[^>]+>/g,' ');return d.value.replace(/\s+/g,' ').trim()}
+function upcOK(u){if(!/^\d{12}$/.test(u))return false;let s=0;for(let i=0;i<11;i++)s+=(+u[i])*(i%2?1:3);return (10-s%10)%10===+u[11]}
+function normalize(r){const n={...r},ch={};const set=(k,v)=>{if(v!==r[k]){ch[k]=r[k];n[k]=v}};
+ if(r.position)set('position',POS[r.position.toLowerCase()]||r.position);
+ if(r.uom)set('uom',UOM[r.uom.toLowerCase()]||r.uom.toUpperCase());
+ if(r.brand)set('brand',r.brand.replace(/[®™©]/g,'').trim().replace(/^[A-Z]{3,}$/,w=>w[0]+w.slice(1).toLowerCase()));
+ if(r.bore)set('bore',frac(r.bore));
+ if(r.description)set('description',strip(r.description));
+ if(r.title)set('title',strip(r.title));
+ return {n,ch}}
+function check(n,rules,seen){const e=[],w=[];
+ for(const k of rules.req)if(!n[k])e.push(`missing ${k}`);
+ if(n.upc&&!upcOK(n.upc))e.push(/^\d{12}$/.test(n.upc)?`UPC ${n.upc}: check digit is wrong`:`UPC ${n.upc}: ${n.upc.length} digits, a UPC-A has 12`);
+ if(n.title&&n.title.length>rules.title)e.push(`title is ${n.title.length} chars (limit ${rules.title})`);
+ if(n.fitment&&!/^\d{4}(-\d{4})? \S+/.test(n.fitment))w.push('fitment not in "YYYY-YYYY Make Model" form');
+ if(/<|&[a-z]+;/i.test(n.description||''))e.push('HTML left in description');
+ if(seen[n.part_number]>1)w.push(`part number ${n.part_number} appears ${seen[n.part_number]} times`);
+ if(!n.description)w.push('no description');
+ return {e,w}}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function run(){let rows;try{rows=parseCSV(document.getElementById('csv').value)}catch(x){document.getElementById('sum').textContent='Could not read the CSV.';return}
+ const rules=CH[document.getElementById('ch').value];const seen={};rows.forEach(r=>seen[r.part_number]=(seen[r.part_number]||0)+1);
+ let pass=0,fixes=0;const html=rows.map((r,i)=>{const {n,ch}=normalize(r);const {e,w}=check(n,rules,seen);if(!e.length)pass++;fixes+=Object.keys(ch).length;
+  const kv=Object.keys(n).filter(k=>n[k]).map(k=>`<span class="k">${esc(k)}</span><span>${ch[k]!==undefined?`<span class="add" title="was: ${esc(ch[k])}">${esc(n[k])}</span>`:esc(n[k])}</span>`).join('');
+  return `<div class="rec"><h4>Row ${i+1} · ${esc(n.part_number||'(no part number)')} <span class="tag ${e.length?'bad':'ok'}">${e.length?'blocked':'ready'}</span></h4><div class="kv">${kv}</div>${e.length||w.length?`<ul class="iss">${e.map(x=>`<li class="e">${esc(x)}</li>`).join('')}${w.map(x=>`<li class="w">${esc(x)}</li>`).join('')}</ul>`:''}</div>`}).join('');
+ document.getElementById('sum').textContent=`${pass} of ${rows.length} rows ready · ${rows.length-pass} blocked · ${fixes} values normalized (highlighted; hover to see the original)`;
+ document.getElementById('out').innerHTML=html}
+document.getElementById('csv').value=SAMPLE;
+document.getElementById('run').onclick=run;document.getElementById('ch').onchange=run;
+document.getElementById('reset').onclick=()=>{document.getElementById('csv').value=SAMPLE;run()};
+run();
+</script>
+</body>
+</html>
