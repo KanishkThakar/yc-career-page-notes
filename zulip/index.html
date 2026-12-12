@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Share any zulip.com page and the card links to zulipchat.com · a job sample by Kanishk Thakar</title>
+<meta name="description" content="375 of 634 crawled zulip.com pages declare og:url on zulipchat.com, which 301s back to zulip.com, while their canonical says zulip.com. The cause is one line in context_processors.py and meta_tags.html. Fix, proposed test and an in-browser Zulip narrow-link builder that follows the web client's encoder.">
+<meta property="og:title" content="Share any zulip.com page and the card links to zulipchat.com.">
+<meta property="og:description" content="375 of 634 pages: og:url on zulipchat.com, canonical on zulip.com. A one-line template fix plus canonical on 4 views (375 → 0), and a narrow-link builder.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/zulip/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--bg2:hsl(0 0% 98%);--line:hsl(0 0% 88%);--ink:hsl(0 0% 15%);--txt:hsl(0 0% 27%);--mut:hsl(0 0% 45%);--blue:hsl(217 64% 46%);--blue2:hsl(217 64% 38%);--tint:hsl(217 64% 96%);--green:hsl(145 55% 32%);--red:hsl(357 64% 44%);--r:6px;--font:"Open Sans",-apple-system,Helvetica,Arial,sans-serif;--mono:"Source Code Pro",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 var(--font);overflow-x:hidden}
+a{color:var(--blue)}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.25rem}
+.bar{border-bottom:1px solid var(--line);font-size:.8rem;color:var(--mut);padding:.6rem 0;background:var(--bg2)}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3rem 0 2.6rem}
+blockquote{margin:0 0 1.5rem;padding:.9rem 1.1rem;border:1px solid var(--line);border-left:4px solid var(--blue);background:var(--tint);border-radius:var(--r);font:.84rem/1.6 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+blockquote cite{display:block;font:normal .78rem var(--font);margin-top:.4rem;color:var(--mut)}
+h1,h2,h3{color:var(--ink)}
+h1{font-size:clamp(1.9rem,5.2vw,2.9rem);line-height:1.12;margin:.2rem 0 1rem;font-weight:700}
+h2{font-size:clamp(1.4rem,3.5vw,1.9rem);line-height:1.2;margin:0 0 .8rem;font-weight:700}
+h3{font-size:1rem;margin:0 0 .35rem;font-weight:600}
+.lead{font-size:1.05rem;max-width:47rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{display:inline-block;padding:.6rem 1.1rem;border-radius:var(--r);background:var(--blue);color:#fff;font:600 .92rem var(--font);text-decoration:none;border:1px solid var(--blue);cursor:pointer}
+.btn:hover{background:var(--blue2)}
+.btn.alt{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.sm{padding:.4rem .8rem;font-size:.84rem}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+section{padding:2.6rem 0;border-top:1px solid var(--line)}
+.kicker{color:var(--blue);font-weight:700;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .5rem}
+.strip{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem;min-width:0;background:#fff}
+.card .n{font-size:.72rem;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+code,.mono{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+.shot{font:.8rem/1.6 var(--mono);background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:.7rem;overflow-wrap:anywhere;margin:.5rem 0;color:var(--ink)}
+.bad{color:var(--red);font-weight:600}.good{color:var(--green);font-weight:600}
+pre{background:hsl(0 0% 15%);color:hsl(0 0% 94%);border-radius:var(--r);padding:.9rem 1rem;overflow-x:auto;font:.78rem/1.55 var(--mono);max-width:100%}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:34rem}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);background:var(--bg2)}
+details{border:1px solid var(--line);border-radius:var(--r);padding:.7rem 1rem;margin:.8rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.3rem 0}
+.demo{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;margin-top:1rem}
+.row{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))}
+label{font-weight:600;font-size:.8rem;color:var(--mut);display:block;margin:.6rem 0 .25rem}
+input[type=text],input[type=number]{width:100%;padding:.55rem;border:1px solid var(--line);border-radius:var(--r);font:.88rem var(--font);background:#fff;color:var(--ink)}
+.out{font:.82rem/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:.8rem;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:.7rem}
+.grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.cta{background:var(--tint);border:1px solid hsl(217 64% 85%);border-radius:var(--r);padding:1.5rem}
+footer{padding:2rem 0 3rem;color:var(--mut);font-size:.8rem;border-top:1px solid var(--line)}
+.small{font-size:.86rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Zulip</span><span>Kanishk Thakar · 12 Dec 2026 · for an engineering role (general application)</span></div></div>
+
+<header class="hero"><div class="wrap">
+<blockquote>&lt;link rel="canonical" href="https://zulip.com/api/" /&gt;<br>&lt;meta property="og:url" content="https://zulipchat.com/api/" /&gt;<cite>— the head of https://zulip.com/api/, 12 Dec 2026</cite></blockquote>
+<h1>Share any zulip.com page and the card links to zulipchat.com.</h1>
+<p class="lead">375 of the 634 zulip.com pages I crawled declare <code>og:url</code> on <code>zulipchat.com</code>, which answers with a 301 back to <code>zulip.com:443</code>. Their canonical tags say <code>zulip.com</code>. The cause is one line: <code>context_processors.py</code> builds <code>PAGE_METADATA_URL</code> from <code>ROOT_DOMAIN_URI</code>, while the portico and docs views hardcode <code>https://zulip.com</code> for the canonical. I wrote a one-line template fix plus canonical tags for the four views that lack one (375 → 0 in a recount) and a proposed test. For the engineering side I built a narrow-link builder that follows the web client’s encoder and shows where the published URL spec is less precise.</p>
+<div class="btns"><a class="btn" href="#demo">Try the link builder</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div></header>
+
+<section><div class="wrap">
+<p class="kicker">Live evidence · 12 Dec 2026, 08:59 IST crawl and 09:10 IST re-check</p>
+<div class="strip">
+<div class="card"><div class="n">Page 1 of 375 · home</div><div class="shot">https://zulip.com/<br>canonical: https://zulip.com/<br>og:url: <span class="bad">https://zulipchat.com/</span></div></div>
+<div class="card"><div class="n">What a crawler gets from og:url</div><div class="shot">GET https://zulipchat.com/api/ → <span class="bad">301</span> location: https://zulip.com:443/api/ → 200</div><p class="small">Same for /jobs/ and /plans/ (checked).</p></div>
+<div class="card"><div class="n">Re-check · 25 random crawled URLs</div><div class="shot">11 carry og:url on zulipchat.com. The other 14 are /help/ pages, which have no og:url at all.</div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>634 pages. 375 have an og:url. All 375 point at the old domain.</h2>
+<p>zulip.com has no sitemap.xml and no robots.txt (both return the 404 page), so I crawled every same-site link from the home page, /help/, /api/, /integrations/ and /jobs/: 634 URLs, all 200. Pages from the marketing site, the API docs and the integrations directory (375 in total) set <code>og:url</code> to <code>https://zulipchat.com</code> + path. That host 301s to <code>https://zulip.com:443</code> + path. Link previews in Slack, X or LinkedIn show and store the redirecting URL, and the canonical and og:url of every one of these pages disagree.</p>
+<p>In the code, <code>zerver/context_processors.py</code> sets <code>PAGE_METADATA_URL = f"{realm_url}{request.path}"</code>, and for root-domain pages <code>realm_url = settings.ROOT_DOMAIN_URI</code>, which on Zulip Cloud is zulipchat.com. The canonical comes from <code>REL_CANONICAL_LINK</code>, which <code>corporate/views/portico.py</code> and <code>zerver/views/documentation.py</code> hardcode as <code>https://zulip.com</code>. Self-hosted servers aren’t affected: their realm URL is the right host.</p>
+<div class="tbl"><table>
+<tr><th>Checked 12 Dec 2026</th><th>Today</th><th>With the fix</th></tr>
+<tr><td>Pages with og:url on zulipchat.com</td><td class="bad">375 of 375</td><td class="good">0 (recount on the crawl)</td></tr>
+<tr><td>og:url ≠ canonical</td><td class="bad">370 (5 have no canonical)</td><td class="good">0</td></tr>
+<tr><td>og:url status</td><td class="bad">301 → zulip.com:443</td><td class="good">200</td></tr>
+<tr><td>Views without a canonical</td><td>/jobs/, /apps/, /plans/, /request-demo/</td><td class="good">canonical added</td></tr>
+<tr><td>Same result twice</td><td>yes (crawl + 25-URL re-check)</td><td></td></tr>
+</table></div>
+<details><summary>Full audit (passive) · 634 crawled URLs</summary>
+<ul>
+<li><b>Routing:</b> 634 of 634 return 200. 8 crawled links redirect (7 add a trailing slash; /api/integrations-overview → /help/integrations-overview). zulipchat.com 301s to <code>https://zulip.com:443/…</code>. The explicit :443 is harmless but makes the redirect target differ from the canonical string. /robots.txt, /sitemap.xml and /.well-known/security.txt return 404. The 404 page itself declares <code>og:url</code> https://zulipchat.com/robots.txt.</li>
+<li><b>Help center:</b> 258 /help/ pages have no og:url and no og:image (different template). 445 descriptions are over 160 characters; 178 descriptions are duplicated.</li>
+<li><b>Structure and accessibility:</b> lang set on 634/634. 977 images, 1 without alt. 215 pages don’t have exactly one h1, and 314 skip a heading level (mostly generated API/help pages). No JSON-LD on any page.</li>
+<li><b>Jobs page:</b> it still says “We anticipate posting full job descriptions and starting to interview candidates in June or July of 2026.”</li>
+<li><b>Passive security hygiene:</b> HTTPS everywhere. No security.txt on zulip.com. I sent no other probes.</li>
+<li><b>Functional test:</b> the narrow-URL encoders. Web client (<code>internal_url.ts</code>), server (<code>url_encoding.py</code>) and the spec at /api/zulip-urls as written, on 7 operands. Web and server agree on 7/7. A JS client following the spec literally (encodeURIComponent + the 4 listed substitutions) differs on 2/7: <code>!</code>, <code>'</code> and <code>*</code> stay raw, and raw <code>*</code> is what the web client escapes “to bypass server markdown double tag pattern”.</li>
+</ul></details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Use the canonical for og:url when there is one.</h2>
+<p>The template already receives <code>REL_CANONICAL_LINK</code> on every portico and docs page. Prefer it for og:url, and the realm URL stays the fallback for organization pages. The four portico views without a canonical get the same one-line context entry the other views use. Self-hosted servers render exactly what they do now.</p>
+<p>The test checks the root-domain pages that a link preview would read and asserts that og:url equals the canonical. I couldn’t run Zulip’s Django test suite here, so the recount below applies the rule to the 634 crawled pages.</p>
+<pre>--- a/templates/zerver/meta_tags.html
++++ b/templates/zerver/meta_tags.html
+-&lt;meta property="og:url" content="{{ PAGE_METADATA_URL }}" /&gt;
++&lt;meta property="og:url" content="{{ REL_CANONICAL_LINK or PAGE_METADATA_URL }}" /&gt;
+
+# corporate/views/portico.py: /jobs/, /apps/, /plans/, /request-demo/
++        "REL_CANONICAL_LINK": f"https://zulip.com{request.path}",</pre>
+<pre># proposed: zerver/tests/test_middleware.py (OpenGraphTest)
+def test_og_url_matches_canonical_on_portico(self) -&gt; None:
+    for path in ["/", "/api/", "/jobs/", "/integrations/"]:
+        response = self.client_get(path, subdomain="")
+        bs = BeautifulSoup(response.content, features="lxml")
+        canonical = assert_is_not_none(bs.select_one('link[rel="canonical"]')).get("href")
+        og_url = assert_is_not_none(bs.select_one('meta[property="og:url"]')).get("content")
+        self.assertEqual(og_url, canonical)</pre>
+<pre>$ python3 simulate.py     # the rule applied to the 634-page crawl
+pages with og:url: 375 | og:url not on zulip.com: before 375 | template fix only 5 | template + canonical on 4 views 0</pre>
+<p class="small">One-line proof after deploy (prints https://zulip.com/api/):</p>
+<pre>curl -s https://zulip.com/api/ | grep -o 'og:url" content="[^"]*' | cut -d'"' -f3</pre>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>Build and read Zulip narrow links the way the web app does.</h2>
+<p>Every “link to this topic” in Zulip, in the web app, the mobile app or an integration, has to produce the same <code>#narrow/</code> URL. This builder ports <code>encodeHashComponent</code> and <code>encode_slug</code> from <code>web/src/internal_url.ts</code>. It shows the spec-as-written encoding next to it so you can see when the two differ, and decodes any narrow URL you paste.</p>
+<div class="demo">
+<div class="row">
+<div><label for="realm">Server</label><input type="text" id="realm" value="https://chat.zulip.org"></div>
+<div><label for="cid">Channel ID</label><input type="number" id="cid" value="9"></div>
+<div><label for="cname">Channel name</label><input type="text" id="cname" value="issues"></div>
+</div>
+<div class="row">
+<div><label for="topic">Topic</label><input type="text" id="topic" value="Hello! (it's *done*)"></div>
+<div><label for="mid">Message ID (optional)</label><input type="number" id="mid" value=""></div>
+</div>
+<div class="out" id="out"></div>
+<label for="dec">Paste a narrow URL to decode</label>
+<input type="text" id="dec" value="https://chat.zulip.org/#narrow/channel/9-issues/topic/v1.2E2.20release/near/123">
+<div class="out" id="decout"></div>
+<div class="btns"><button class="btn sm" id="selftest">Run self-test</button></div>
+<div class="out" id="st"></div>
+</div>
+<details><summary>How it works</summary><p>Operands are encoded with <code>encodeURIComponent</code>, then <code>% ! ' ( ) * .</code> become <code>. .21 .27 .28 .29 .2A .2E</code>, as in the web client. Channel slugs are <code>id-name</code> with spaces turned into dashes. The name hint is dropped when encoding would make it more than 10 characters longer or 1.5× the length (encode_slug’s rule), so non-ASCII names become just the ID. Decoding replaces <code>.</code> with <code>%</code> and URL-decodes. Channel operands keep only the ID before the first dash, as the spec requires. The self-test checks round-trips and known encodings.</p></details>
+</div></section>
+
+<section><div class="wrap">
+<p class="kicker">Engineer · remote (open to all applicants without regard for location)</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I work in Python and TypeScript.</p>
+<div class="grid">
+<div class="card"><h3>“Writing code, tests, comments … clearly”</h3><p>This page traces a symptom to the exact line in context_processors.py, proposes a test in Zulip’s own style, and recounts the effect on all 634 pages instead of guessing.</p></div>
+<div class="card"><h3>Python + TypeScript, server and web</h3><p>At Taiuo Tech I build FastAPI + Next.js + Expo workflows for US clients, with structured response validation between the parts.</p></div>
+<div class="card"><h3>“Reliability and maintainability”</h3><p>My NMIMS timetable generator (OR-Tools CP-SAT) ships with an independent validator, because a solver that says “done” isn’t proof.</p></div>
+<div class="card"><h3>Real-time clients</h3><p>My on-device speech-to-speech project streams 24 kHz PCM over WebSockets with interruption handling and session memory, the same kind of client/server state problem a chat app has.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>I can overlap with US or EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap"><div class="cta">
+<h2 style="margin-top:0">Want the og:url fix as a PR this week?</h2>
+<p>I can open it against zulip/zulip with the test, and a docs PR that lists all seven substitutions in /api/zulip-urls.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/KanishkThakar/yc-career-page-notes/tree/main/zulip">code for this page</a></p>
+</div></div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with Zulip or Kandra Labs. Zulip did not commission or review it.</div></footer>
+
+<script>
+const MAP=new Map([["%","."],["!",".21"],["'",".27"],["(",".28"],[")",".29"],["*",".2A"],[".",".2E"]]);
+const enc=s=>encodeURIComponent(s).replaceAll(/[%!'()*.]/g,m=>MAP.get(m));
+const SPEC=new Map([["%","."],["(",".28"],[")",".29"],[".",".2E"]]);
+const encSpec=s=>encodeURIComponent(s).replaceAll(/[%().]/g,m=>SPEC.get(m));
+const dec=s=>decodeURIComponent(s.replaceAll(".","%"));
+function encodeSlug(id,name){const slug=`${id}-${name.replaceAll(" ","-")}`;const e=enc(slug);if(e.length-slug.length>10||e.length>slug.length*1.5)return String(id);return e;}
+function build(realm,cid,cname,topic,mid){let u=`${realm.replace(/\/$/,'')}/#narrow/channel/${encodeSlug(cid,cname)}`;if(topic!=='')u+=`/topic/${enc(topic)}`;if(mid)u+=`/near/${mid}`;return u;}
+function parse(url){const i=url.indexOf('#narrow/');if(i<0)throw new Error('No #narrow/ in this URL.');const parts=url.slice(i+8).split('/');const out=[];for(let k=0;k+1<parts.length;k+=2){let op=parts[k],neg=op.startsWith('-');if(neg)op=op.slice(1);let v=parts[k+1];let shown;if(['channel','stream'].includes(op)){const m=v.match(/^(\d+)(-.*)?$/);shown=m?`ID ${m[1]}${m[2]?` (name hint: ${dec(m[2].slice(1))})`:''}`:`legacy name: ${dec(v)}`;}else if(['near','with','id'].includes(op))shown=`message ${v}`;else{try{shown=JSON.stringify(dec(v));}catch(e){shown=`(cannot decode: ${v})`;}}out.push(`${neg?'NOT ':''}${op}: ${shown}`);}return out;}
+const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function render(){const t=$('topic').value;const url=build($('realm').value,$('cid').value||0,$('cname').value,t,$('mid').value);const w=enc(t),s=encSpec(t);
+ $('out').innerHTML=`<b>Link</b>\n${esc(url)}\n\n<b>Topic operand</b>\nweb client / server: ${esc(w)}\nspec as written:     ${esc(s)}  ${w===s?'<span class="good">same</span>':'<span class="bad">differs: ! \' * left raw</span>'}`;}
+function renderDec(){try{$('decout').textContent=parse($('dec').value).join('\n');}catch(e){$('decout').textContent=e.message;}}
+['realm','cid','cname','topic','mid'].forEach(id=>$(id).addEventListener('input',render));$('dec').addEventListener('input',renderDec);
+$('selftest').onclick=()=>{const cases=[["design review","design.20review"],["v1.2 release","v1.2E2.20release"],["Hello! (it's *done*)","Hello.21.20.28it.27s.20.2Adone.2A.29"],["naïve café","na.C3.AFve.20caf.C3.A9"],["100% sure","100.25.20sure"],["a/b?c#d","a.2Fb.3Fc.23d"],["don't panic","don.27t.20panic"]];let p=0,f=0,o='';
+ for(const[i,want]of cases){const got=enc(i),rt=dec(got)===i;const ok=got===want&&rt;ok?p++:f++;o+=`${ok?'PASS':'FAIL'} ${JSON.stringify(i)} → ${got}${rt?'':' (no round-trip)'}\n`;}
+ const slugs=[[9,'issues','9-issues'],[3,'design team','3-design-team'],[7,'日本語','7']];for(const[id,n,want]of slugs){const g=encodeSlug(id,n);const ok=g===want;ok?p++:f++;o+=`${ok?'PASS':'FAIL'} slug ${id} ${JSON.stringify(n)} → ${g}\n`;}
+ $('st').textContent=o+`pass ${p}, fail ${f}`;};
+render();renderDec();
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# corporate/views/portico.py — the four views without REL_CANONICAL_LINK (/jobs/, /apps/, /plans/, /request-demo/)
+# get the same context line the other portico views already use:
++        "REL_CANONICAL_LINK": f"https://zulip.com{request.path}",

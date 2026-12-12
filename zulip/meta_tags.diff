@@ -1,0 +1,7 @@
+--- a/templates/zerver/meta_tags.html
++++ b/templates/zerver/meta_tags.html
+@@
+ <!-- Open Graph / Facebook / Twitter meta tags -->
+-<meta property="og:url" content="{{ PAGE_METADATA_URL }}" />
++<meta property="og:url" content="{{ REL_CANONICAL_LINK or PAGE_METADATA_URL }}" />
+ <meta property="og:type" content="website" />
