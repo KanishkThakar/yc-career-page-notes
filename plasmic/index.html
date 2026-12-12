@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The App Router migration guide's reference repo is a 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="docs.plasmic.app's 'Migrating to Next.js App Router' guide sends readers to github.com/plasmicapp/plasmic-prisma-integration, which returns 404; the App Router codebase lives at plasmic-prisma-starter (check: 31 of 32 plasmicapp GitHub links pass). A one-link fix, a passive audit, and an in-browser registerComponent metadata linter built from the code components reference.">
+<meta property="og:title" content="Plasmic's App Router migration guide points to a repo that 404s.">
+<meta property="og:description" content="A one-link fix with a docs repo-link check, and an in-browser registerComponent metadata linter. Job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/plasmic/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#8636f8;--pink:#f020b3;--orange:#ff9421;--red:#f8475e;--sky:#00aaff;--ink:#111;--body:#3d3d45;--mute:#6e6e78;--line:#dddddd;--soft:#f8f8f8;--green:#13804a;--warn:#b35c00;--r:10px;--grad:linear-gradient(90deg,#8636f8,#f020b3 50%,#ff9421);--sans:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--body);font:16px/1.65 var(--sans)}
+a{color:var(--purple)}a:hover{color:var(--pink)}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{background:#000;color:#bbb;font:500 .78rem/1.5 var(--mono);padding:.6rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}.bar b{color:#fff}
+h1,h2,h3{color:var(--ink);line-height:1.1;letter-spacing:-.03em;margin:0}
+h1{font-size:clamp(1.95rem,5.4vw,3.3rem);font-weight:800;margin:.9rem 0 1rem}
+h2{font-size:clamp(1.5rem,3.6vw,2.2rem);font-weight:800;margin:.4rem 0 1rem}
+h3{font-size:1.04rem;font-weight:700;margin:0 0 .4rem}
+.kicker{font:600 .74rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--purple)}
+section{padding:3.4rem 0;border-bottom:1px solid var(--line)}
+.hero{background:var(--soft);position:relative}.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--grad)}
+.quote{font:.86rem/1.6 var(--mono);background:#fff;border:1px solid var(--line);border-left:3px solid var(--purple);border-radius:var(--r);padding:.9rem 1rem;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.qsrc{font-size:.82rem;color:var(--mute);margin:.45rem 0 0}
+.lead{font-size:1.08rem;max-width:46rem}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem}
+.btn{display:inline-block;padding:.7rem 1.25rem;border-radius:999px;font-weight:700;text-decoration:none;font-size:.95rem;border:1px solid transparent;cursor:pointer;font-family:var(--sans)}
+.btn.p{background:var(--purple);color:#fff}.btn.p:hover{background:#6f22df;color:#fff}
+.btn.s{border-color:var(--ink);color:var(--ink);background:#fff}.btn.s:hover{border-color:var(--purple);color:var(--purple)}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:#f1ebfe;border-radius:5px;padding:.08rem .35rem;color:#3b1680;overflow-wrap:anywhere}
+pre{background:#14121c;border-radius:var(--r);padding:1rem;overflow-x:auto;font:.77rem/1.6 var(--mono);color:#ece9f5;margin:1rem 0}
+pre code{background:none;padding:0;color:inherit;overflow-wrap:normal}
+.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(14.5rem,1fr));gap:.75rem;margin-top:1rem}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:1rem}
+.ev .card{font:.77rem/1.55 var(--mono);background:#fff}
+.ev .n{color:var(--mute);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em}
+.ev .u{color:var(--ink);word-break:break-word;margin:.25rem 0;font-weight:600}
+.bad{color:#d3243c;font-weight:700}.ok{color:var(--green);font-weight:700}.warn{color:var(--warn);font-weight:700}
+.tw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:.89rem}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:.6rem .55rem;text-align:left;vertical-align:top}
+.tbl th{color:var(--ink);font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;background:var(--soft)}
+details{background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:.9rem 1rem;margin-top:1.25rem}
+summary{cursor:pointer;color:var(--ink);font-weight:700}
+details p{font-size:.9rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem;margin-top:1.25rem}
+.fit p{margin:0;font-size:.93rem}
+.lab{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem;margin-top:1.25rem;box-shadow:0 10px 30px rgba(134,54,248,.08)}
+label{display:block;font-weight:700;color:var(--ink);font-size:.84rem;margin:.55rem 0 .25rem}
+textarea{width:100%;font:.78rem/1.5 var(--mono);padding:.6rem .7rem;border:1px solid #cfcfd6;border-radius:var(--r);color:var(--ink);background:#fff;min-height:17rem;resize:vertical}
+textarea:focus{outline:2px solid var(--purple);outline-offset:1px}
+.hint{font-size:.8rem;color:var(--mute);margin:.25rem 0 0}
+.out{font:.78rem/1.55 var(--mono);background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:.75rem;margin-top:.75rem;white-space:pre-wrap;word-break:break-word;color:var(--ink)}
+.chk{font-size:.86rem;margin-top:.5rem}
+.cta{background:#000;color:#ccc;border:0}.cta h2{color:#fff}.cta a{color:#ffb35c}
+footer{padding:2rem 0;font-size:.85rem;color:var(--mute)}
+@media (max-width:480px){.tbl{font-size:.78rem}.tbl th,.tbl td{padding:.45rem .35rem}pre{font-size:.7rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span><b>Independent engineering work sample</b> · not affiliated with Plasmic</span><span>Kanishk Thakar · 12 Dec 2026 · open application, engineering</span></div></div>
+
+<section class="hero"><div class="wrap">
+<div class="kicker">docs.plasmic.app/learn/migrate-to-app-router · checked 12 Dec 2026</div>
+<div class="quote" style="margin-top:1rem">“For the full reference, see the example codebase in the Plasmic/Prisma integration repository.”</div>
+<p class="qsrc">Plasmic docs, <a href="https://docs.plasmic.app/learn/migrate-to-app-router/">Migrating to Next.js App Router</a></p>
+<h1>Open the reference codebase for the App Router migration.<br>GitHub answers 404.</h1>
+<p class="lead">The migration guide’s “full reference” link goes to <code>github.com/plasmicapp/plasmic-prisma-integration</code>, which doesn’t exist. The App Router codebase that matches the description is <code>plasmicapp/plasmic-prisma-starter</code> (an <code>app/</code> directory, <code>plasmic-init-client.tsx</code>, Prisma, updated August 2026). It’s the only one of the 32 links from your docs to <code>plasmicapp</code> repositories that fails. I wrote the one-link fix and a check for the docs. For the engineering work itself, I built an in-browser linter for <code>registerComponent</code> metadata, built from your code components API reference.</p>
+<div class="btns"><a class="btn p" href="#demo">Try the registerComponent linter</a><a class="btn s" href="#found">See the evidence</a></div>
+</div></section>
+
+<section id="evidence"><div class="wrap">
+<div class="kicker">Live evidence · 12 Dec 2026, 04:16 and 04:17 UTC · same result both runs</div>
+<h2>Every docs link into the plasmicapp GitHub org</h2>
+<p>From <code>python3 check_repo_links.py</code> over all 181 pages in <code>docs.plasmic.app/sitemap/sitemap-0.xml</code>.</p>
+<div class="ev">
+<div class="card"><div class="n">failure 1 of 1</div><div class="u">/learn/migrate-to-app-router/</div><div>→ github.com/plasmicapp/plasmic-prisma-integration</div><div><span class="bad">404</span></div></div>
+<div class="card"><div class="n">where the code is</div><div class="u">github.com/plasmicapp/plasmic-prisma-starter</div><div><span class="ok">200</span> · app/, auth.ts, middleware.ts, plasmic-init-client.tsx, prisma/</div><div>last push 2026-08-31</div></div>
+<div class="card"><div class="n">the other 31</div><div class="u">plasmicapp repositories</div><div>plasmic monorepo paths, examples and starters</div><div><span class="ok">all 200</span></div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<div class="kicker">What I found</div>
+<h2>32 repo links. One leads nowhere, on the migration guide.</h2>
+<p>The App Router migration is a multi-step change: the loader import moves to <code>@plasmicapp/loader-nextjs/react-server-conditional</code>, there’s a client-side init file, and routing moves to <code>app/</code>. That’s exactly when a developer wants a working codebase to diff against, and the guide offers one in its second paragraph. The link has no other copy on the page, so the guide is left without a reference.</p>
+<div class="tw"><table class="tbl">
+<thead><tr><th>Checked 12 Dec 2026</th><th>Docs today</th><th>Patched copy</th></tr></thead>
+<tbody>
+<tr><td>Docs pages (sitemap)</td><td>181</td><td>181</td></tr>
+<tr><td>Links to github.com/plasmicapp/*</td><td>32 unique</td><td>31 unique (starter already linked elsewhere)</td></tr>
+<tr><td>App Router reference repo</td><td class="bad">plasmic-prisma-integration → 404</td><td class="ok">plasmic-prisma-starter → 200</td></tr>
+<tr><td><code>check_repo_links.py</code></td><td class="bad">pass 31, fail 1</td><td class="ok">pass 31, fail 0</td></tr>
+</tbody></table></div>
+
+<details><summary>Full audit (passive, 12 Dec 2026)</summary>
+<div id="audit"><p><b>Routing / SEO.</b> www.plasmic.app: robots.txt allows everything and names a sitemap index with 2 sitemaps, 227 URLs. I fetched all 227 (concurrency 4): every one returns 200; <code>/cms</code> and <code>/templates</code> 301 to <code>/use-cases/cms</code> and <code>/marketplace</code>. Only the 39 blog posts carry a canonical tag and <code>&lt;html lang&gt;</code>; the other 188 pages (104 marketplace, 34 use-case, 7 case-study, 4 careers and others) have neither. 107 pages have no h1, 103 of them marketplace templates. 9 have no meta description and 85 have no og:image. docs.plasmic.app: robots.txt points at <code>/sitemap/sitemap-index.xml</code> (one child, 181 URLs), all 200, each with a canonical and description; 171 have one h1 and none set <code>lang</code>. Made-up paths return real 404s on both hosts.</p>
+<p><b>Links.</b> 207 unique internal links across the 181 docs pages all resolve. Of 285 unique external links, 259 return 200. The ones that don’t: the plasmicapp repo above; eight 404s to moved third-party docs (two <code>beta.nextjs.org</code> pages, Lingui’s catalog formats, Shopify Hydrogen’s <code>useQuery</code>, a Rive profile, an EDPB page and two placeholders such as <code>localhost</code>/<code>www.prod.com</code> examples); <code>plasmic-react-email.vercel.app/api/email</code> on the Emails page answers 500; and 12 bot-protection 403/429s. The Slack link on 171 docs pages redirects to a Slack invite that answers 403 to a script, so I couldn’t tell whether the invite is still active.</p>
+<p><b>Accessibility basics.</b> 188 marketing pages and all 181 docs pages have no <code>lang</code> attribute on <code>&lt;html&gt;</code>; screen readers then guess the language.</p>
+<p><b>Performance basics.</b> The median marketing page is 2.7 MB of HTML; marketplace template pages have a median of 4.7 MB and the largest is 5.5 MB, because each one inlines the whole rendered template. Docs pages have a median of 361 KB.</p>
+<p><b>Passive security hygiene.</b> www.plasmic.app sends HSTS (2 years) and an enforced CSP; no X-Frame-Options (the CSP sets <code>frame-src</code> but not <code>frame-ancestors</code>), Referrer-Policy or Permissions-Policy. <code>/.well-known/security.txt</code> returns 404.</p>
+<p><b>Functional check.</b> The careers page lists three senior roles and an open invitation to <code>hiring@plasmic.app</code>; the mailto works. I used it as the contact for this page.</p></div>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<div class="kicker">The fix</div>
+<h2>Point the guide at the starter.</h2>
+<p>The docs are rendered from Plasmic itself, so this is a one-field edit in the page: change the link target from <code>plasmic-prisma-integration</code> to <code>plasmic-prisma-starter</code>. If the integration repo was renamed rather than replaced, a GitHub redirect from the old name would also fix every copy of the link in old posts and forum answers.</p>
+<pre><code>- https://github.com/plasmicapp/plasmic-prisma-integration
++ https://github.com/plasmicapp/plasmic-prisma-starter</code></pre>
+<p><code>check_repo_links.py</code> reads the docs sitemap, collects every <code>href</code> into <code>github.com/plasmicapp/</code>, checks each with one request, and prints the page that links a failing repo. A daily run in CI catches renamed, archived-and-deleted or made-private example repos.</p>
+<pre><code>$ python3 check_repo_links.py                 # live, 12 Dec 2026 04:17 UTC
+FAIL https://github.com/plasmicapp/plasmic-prisma-integration -> 404 (linked from 1 page(s): https://docs.plasmic.app/learn/migrate-to-app-router/)
+docs pages 181 | plasmicapp GitHub links 32 | pass 31, fail 1
+
+$ python3 check_repo_links.py patched/        # same 181 pages, link updated
+docs pages 181 | plasmicapp GitHub links 31 | pass 31, fail 0</code></pre>
+<p>One line proves it after deploy:</p>
+<pre><code>curl -s https://docs.plasmic.app/learn/migrate-to-app-router/ | grep -c 'plasmic-prisma-integration'   # today 1, after the fix 0</code></pre>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<div class="kicker">For the job itself</div>
+<h2>registerComponent metadata linter</h2>
+<p>Code components are how teams bring their own React into Plasmic Studio, and most “why doesn’t my prop show up” questions come down to the metadata. This linter applies the <a href="https://docs.plasmic.app/learn/code-components-ref/">registerComponent API reference</a>. <code>name</code> must be a valid JavaScript identifier and unique, and <code>props</code> is required. Each prop must use a supported type (the 15 listed in the reference, plus the string shorthand). <code>choice</code> and <code>cardPicker</code> need <code>options</code>, <code>eventHandler</code> needs <code>argTypes</code> with name and type, and <code>array</code> takes only <code>itemType: {type: "object"}</code>. <code>defaultValue</code> must match the prop’s value type, and for codegen there’s a required <code>importPath</code>. It reads a JavaScript object literal or an array of them; nothing is sent anywhere.</p>
+<div class="lab">
+<label for="src">registerComponent(Component, <b>meta</b>): paste the meta object, or an array of them</label>
+<textarea id="src" spellcheck="false"></textarea>
+<div class="chk"><label style="display:inline;font-weight:600"><input type="checkbox" id="cg"> codegen project (importPath required)</label></div>
+<div class="btns" style="margin-top:.6rem"><button class="btn p" id="go">Lint</button><button class="btn s" id="good">Load a valid example</button><button class="btn s" id="bad">Load a broken one</button></div>
+<div class="out" id="res" aria-live="polite"></div>
+</div>
+<p style="margin-top:1rem"><b>How it works.</b> The text is read as a JavaScript expression in a sandboxed function with no access to the page, so functions such as prop control callbacks are allowed. Each component is checked field by field against the reference table; unknown top-level fields and unknown prop options become warnings, not errors, since the API grows. Shorthand props (<code>title: "string"</code>) are expanded first. A prop-control function counts as valid <code>options</code>, because the reference allows it. Self-tests: <span id="st">running…</span></p>
+</div></section>
+
+<section><div class="wrap">
+<div class="kicker">Engineering · open application · remote</div>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. Your careers page says: “Don’t fit into any of the above roles? Email us anyway and tell us how you’ll make a difference at Plasmic.” Here’s how.</p>
+<div class="grid2 fit">
+<div class="card"><h3>React and Next.js, daily</h3><p>At Taiuo Tech I build Next.js + Expo front ends on FastAPI for US clients: skin-analysis workflows with photo-quality gates and structured response validation. TypeScript, React/Next.js and Node are core tools.</p></div>
+<div class="card"><h3>Developer experience you can test</h3><p>The linter above turns your reference table into checks with self-tests. I’d like to do the same for codegen and loader setup, where most support questions start.</p></div>
+<div class="card"><h3>AI and MCP</h3><p>Your docs now cover the Plasmic MCP workflow. I build agent systems: Ollama-based voice agents that drive Playwright with approvals and receipts, and an on-device speech pipeline streaming over WebSockets.</p></div>
+<div class="card"><h3>Validators beside generators</h3><p>My exam timetable generator pairs an OR-Tools CP-SAT solver with an independent validator, and an LLM reads the messy spreadsheets first. That’s the generate-then-verify loop a visual builder with codegen needs.</p></div>
+<div class="card"><h3>“Fully remote and globally distributed”</h3><p>From Mumbai (IST) I overlap with European and US mornings, and I can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the migration guide’s reference link fixed this week?</h2>
+<p>I can make the edit, wire the repo-link check into CI, then help on codegen, loader and code-component DX.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/plasmic">code for this page</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with Plasmic. Plasmic did not commission or review it.</div></footer>
+
+<script>
+(function(){
+var TYPES={string:'string',boolean:'boolean',number:'number',dateString:'string',dateRangeStrings:'string',code:'string',href:'string',imageUrl:'string',color:'string',object:'object',array:'array',eventHandler:'function',slot:'node',choice:'choice',cardPicker:'string','class':'string',themeResetClass:'string'};
+var META=['name','props','actions','displayName','description','section','thumbnailUrl','classNameProp','refProp','refActions','defaultStyles','templates','isAttachment','providesData','styleSections','parentComponentName','hideFromContentCreators','variants','importPath','isDefaultExport','isRepeatable','importName','states','figmaMappings','trapsFocus','alwaysAutoName'];
+var COMMON=['type','displayName','description','defaultValue','defaultValueHint','required','validator','hidden','readOnly','advanced','options','multiSelect','control','min','max','step','argTypes','itemType','unbounded','allowedComponents','defaultExpanded','lang','helpText','editOnly','uncontrolledProp','mergeWithParent','isRepeated','hidePlaceholder','renderPropParams','selectors','styleSections','fields','nameFunc','allowNull','showInput','keepName','defaultValueHint','invariantable','disableDynamicValue','unstable__keyFunc'];
+function readSrc(s){return (new Function('"use strict";return ('+s+');'))();}
+function lint(input,codegen){var comps=Array.isArray(input)?input:[input],E=[],W=[],names={};
+ comps.forEach(function(c,ci){var tag=(c&&c.name)?c.name:'component '+(ci+1);
+  if(!c||typeof c!=='object'){E.push(tag+': metadata must be an object');return;}
+  if(!c.name)E.push(tag+': name is required');else{if(!/^[A-Za-z_$][\w$]*$/.test(c.name))E.push(tag+': name "'+c.name+'" should be a valid JavaScript identifier');if(names[c.name])E.push(tag+': name is registered twice');names[c.name]=1;}
+  if(!c.props||typeof c.props!=='object'||Array.isArray(c.props))E.push(tag+': props is required (an object keyed by prop name)');
+  Object.keys(c).forEach(function(k){if(META.indexOf(k)<0)W.push(tag+': unknown metadata field "'+k+'"');});
+  if(codegen&&!c.importPath)E.push(tag+': importPath is required in codegen projects');
+  if(c.thumbnailUrl&&!c.section)W.push(tag+': thumbnailUrl is only shown when section is set');
+  if(c.styleSections!==undefined&&typeof c.styleSections!=='boolean'&&!Array.isArray(c.styleSections))E.push(tag+': styleSections must be true, false or an array');
+  Object.keys(c.props||{}).forEach(function(pn){var p=c.props[pn],pt=tag+'.'+pn;
+   if(typeof p==='string')p={type:p};
+   if(!p||typeof p!=='object'){E.push(pt+': prop metadata must be a type string or an object');return;}
+   if(!(p.type in TYPES)){E.push(pt+': unsupported type "'+p.type+'"');return;}
+   Object.keys(p).forEach(function(k){if(COMMON.indexOf(k)<0)W.push(pt+': unknown option "'+k+'"');});
+   var vt=TYPES[p.type],dv=p.defaultValue;
+   if(p.type==='choice'||p.type==='cardPicker'){if(p.options===undefined)E.push(pt+': '+p.type+' needs options');else if(typeof p.options!=='function'){if(!Array.isArray(p.options))E.push(pt+': options must be an array or a prop control function');else p.options.forEach(function(o,i){if(p.type==='cardPicker'){if(!o||typeof o!=='object'||!('value' in o)||!o.imgUrl)E.push(pt+': cardPicker option '+i+' needs value and imgUrl');}else if(typeof o!=='string'&&!(o&&typeof o==='object'&&'value' in o&&'label' in o))E.push(pt+': option '+i+' must be a string or {value, label}');});}}
+   if(p.type==='eventHandler'){if(!Array.isArray(p.argTypes))E.push(pt+': eventHandler needs argTypes (an array of {name, type})');else p.argTypes.forEach(function(a,i){if(!a||!a.name||!a.type)E.push(pt+': argTypes['+i+'] needs name and type');});}
+   if(p.type==='array'&&p.itemType&&!(p.itemType.type==='object'))E.push(pt+': array itemType currently supports only {type: "object"}');
+   if(p.type==='number'&&p.control&&['default','slider'].indexOf(p.control)<0)E.push(pt+': number control must be "default" or "slider"');
+   if(p.type==='number'&&p.control==='slider'&&(p.min===undefined||p.max===undefined))W.push(pt+': a slider is easier to use with min and max');
+   if(p.multiSelect&&p.type!=='choice')W.push(pt+': multiSelect only applies to choice');
+   if(dv!==undefined&&typeof dv!=='function'){var bad=false;
+    if(vt==='string'&&typeof dv!=='string')bad=true;if(vt==='boolean'&&typeof dv!=='boolean')bad=true;if(vt==='number'&&typeof dv!=='number')bad=true;
+    if(vt==='array'&&!Array.isArray(dv))bad=true;if(vt==='function')E.push(pt+': eventHandler props take no defaultValue');
+    if(vt==='choice'&&Array.isArray(p.options)){var vals=p.options.map(function(o){return typeof o==='string'?o:o.value;});if(p.multiSelect){if(!Array.isArray(dv)||dv.some(function(x){return vals.indexOf(x)<0;}))bad=true;}else if(vals.indexOf(dv)<0)bad=true;}
+    if(bad)E.push(pt+': defaultValue '+JSON.stringify(dv)+' does not fit type '+p.type+(p.multiSelect?' (multiSelect)':''));}
+  });
+ });return {E:E,W:W,n:comps.length};}
+var GOOD='{\n  name: "ProductCard",\n  displayName: "Product card",\n  section: "Shop",\n  importPath: "./components/ProductCard",\n  props: {\n    title: "string",\n    price: { type: "number", defaultValue: 0, min: 0 },\n    badge: { type: "choice", options: ["new", "sale", "none"], defaultValue: "none" },\n    tags: { type: "choice", options: [{value: "eco", label: "Eco"}, {value: "local", label: "Local"}], multiSelect: true, defaultValue: ["eco"] },\n    image: "imageUrl",\n    children: { type: "slot" },\n    onAddToCart: { type: "eventHandler", argTypes: [{ name: "sku", type: "string" }] }\n  }\n}';
+var BAD='[{\n  name: "Product Card",\n  props: {\n    price: { type: "integer" },\n    badge: { type: "choice", defaultValue: "hot" },\n    size: { type: "choice", options: ["s", "m"], defaultValue: "xl" },\n    onAdd: { type: "eventHandler" },\n    rows: { type: "array", itemType: { type: "string" } },\n    zoom: { type: "number", control: "knob" },\n    visible: { type: "boolean", defaultValue: "yes" }\n  },\n  thumbnailUrl: "https://example.com/t.png"\n}, {\n  name: "Product Card",\n  props: { title: "string" }\n}]';
+var src=document.getElementById('src'),res=document.getElementById('res'),cg=document.getElementById('cg');
+function esc(s){return String(s).replace(/[&<>]/g,function(x){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[x];});}
+function run(){var v;try{v=readSrc(src.value);}catch(e){res.innerHTML='<span class="bad">Could not read it as JavaScript:</span> '+esc(e.message);return;}
+ var r=lint(v,cg.checked);res.innerHTML=(r.E.length?'<span class="bad">'+r.E.length+' error'+(r.E.length>1?'s':'')+'</span> in '+r.n+' component'+(r.n>1?'s':'')+'\n'+r.E.map(function(e){return '✗ '+esc(e);}).join('\n'):'<span class="ok">'+r.n+' component'+(r.n>1?'s':'')+', 0 errors.</span>')+(r.W.length?'\n<span class="warn">'+r.W.length+' warning'+(r.W.length>1?'s':'')+'</span>\n'+r.W.map(function(e){return '! '+esc(e);}).join('\n'):'');}
+document.getElementById('go').onclick=run;document.getElementById('good').onclick=function(){src.value=GOOD;cg.checked=true;run();};document.getElementById('bad').onclick=function(){src.value=BAD;cg.checked=true;run();};
+src.value=GOOD;cg.checked=true;run();
+var g=lint(readSrc(GOOD),true),b=lint(readSrc(BAD),true);
+var T=[[g.E.length===0&&g.W.length===0,'valid example clean'],[b.E.length===12,'broken example: 12 errors'],
+[lint({name:'A',props:{x:'string'}},true).E.some(function(e){return /importPath/.test(e);}),'codegen importPath'],
+[lint({name:'A',props:{x:'string'}},false).E.length===0,'loader: no importPath needed'],
+[lint({name:'A',props:{c:{type:'choice',options:function(){return [];}}}},false).E.length===0,'options function ok'],
+[lint({name:'A',props:{c:{type:'cardPicker',options:[{value:'a'}]}}},false).E.length===1,'cardPicker imgUrl'],
+[lint({name:'A',props:{t:{type:'string',defaultValue:5}}},false).E.length===1,'string default type'],
+[lint({name:'A',props:{t:{type:'class'}}},false).E.length===0,'class type ok'],
+[lint({name:'A',props:{}, foo:1},false).W.length===1,'unknown field warns']];
+var pass=T.filter(function(t){return t[0];}).length;document.getElementById('st').textContent='pass '+pass+', fail '+(T.length-pass)+(pass<T.length?' ('+T.filter(function(t){return !t[0];}).map(function(t){return t[1];}).join(', ')+')':'');
+})();
+</script>
+</body>
+</html>
