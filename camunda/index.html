@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The IDP docs link to a data-types section that's gone · a job sample by Kanishk Thakar</title>
+<meta name="description" content="4 of 190 in-page links on Camunda's 15 IDP and RPA docs pages jump to headings that don't exist, including “Extraction field data types” on the IDP overview (the section was removed after 8.9). A 4-line docs fix with a source check (before: pass 71, fail 4; after: pass 74, fail 0), plus an in-browser IDP extraction validation lab. Job sample by Kanishk Thakar for Product Builder, IDP & RPA.">
+<meta property="og:title" content="Click “Extraction field data types” in the IDP docs. You go nowhere.">
+<meta property="og:description" content="4 of 190 jump links in the IDP and RPA docs land on missing headings. The fix, and an extraction validation lab. Job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/camunda/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#FC5D0D;--orange7:#c53c00;--ink:#14151A;--txt:#2b2d36;--mut:#5d606b;--line:#e3e4e8;--soft:#f6f6f7;--cream:#fff7ed;--bg:#fff;--ok:#0f7a4a;--bad:#c0392b;--warn:#9a6700;--r:4px;--head:"Host Grotesk",system-ui,sans-serif;--sans:"Poppins",system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:15.5px/1.7 var(--sans)}
+a{color:var(--orange7)}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{background:var(--ink);color:#d9dae0;font-size:.8rem;padding:.6rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.2rem 0 2.6rem;background:linear-gradient(180deg,#fff,var(--cream))}
+blockquote{margin:0 0 1.6rem;padding:.9rem 1.1rem;border-left:4px solid var(--orange);background:#fff;border-radius:0 var(--r) var(--r) 0;font:.85rem/1.6 var(--mono);color:var(--ink);box-shadow:0 1px 3px rgba(20,21,26,.08)}
+blockquote cite{display:block;font:400 .78rem var(--sans);font-style:normal;margin-top:.4rem;color:var(--mut)}
+h1,h2,h3{font-family:var(--head);color:var(--ink);font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.1;margin:.2rem 0 1rem}
+h2{font-size:clamp(1.45rem,3.4vw,2.05rem);line-height:1.2;margin:0 0 .8rem}
+h3{font-size:1.02rem;font-weight:600;margin:0 0 .4rem}
+.lead{font-size:1.04rem;max-width:48rem}
+.kicker{color:var(--orange7);font:600 .76rem var(--head);letter-spacing:.1em;text-transform:uppercase;margin:0 0 .5rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;min-height:2.6rem;padding:0 1.2rem;border-radius:var(--r);background:var(--orange);color:#fff;text-decoration:none;border:1px solid var(--orange);font:600 .92rem var(--sans);cursor:pointer}
+.btn:hover{background:#e14f05}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--ink)}
+.btn:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #6967FF;outline-offset:2px}
+section{padding:2.9rem 0;border-top:1px solid var(--line)}
+section.alt{background:var(--soft)}
+.strip{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}
+.ev{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:.8rem .9rem;font:.76rem/1.55 var(--mono);overflow-wrap:anywhere;color:var(--ink)}
+.ev b{color:var(--orange7)}.ev .n{color:var(--mut);display:block;font:.72rem var(--sans);margin-bottom:.15rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:1rem;background:#fff}
+.tbl th,.tbl td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{background:var(--soft);color:var(--ink);font-weight:600}.tbl td{overflow-wrap:anywhere}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre{background:var(--ink);border-radius:var(--r);padding:1rem;overflow-x:auto;font:.76rem/1.55 var(--mono);color:#e9eaee;margin:.8rem 0}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+.bad{color:var(--bad)}.ok{color:var(--ok)}.warn{color:var(--warn)}
+details{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:.8rem 1rem;margin-top:1.2rem}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.35rem 0;font-size:.9rem}
+.cards{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));margin-top:1.2rem}
+.card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--orange);border-radius:var(--r);padding:1.1rem}
+.card p{margin:0;font-size:.92rem}
+.demo{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;margin-top:1rem}
+.row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:.5rem 0}
+label{font-size:.85rem;color:var(--ink)}
+select,textarea{background:#fff;color:var(--ink);border:1px solid #c9cbd2;border-radius:var(--r);padding:.4rem .5rem;font:.8rem/1.5 var(--mono);max-width:100%}
+select{font-family:var(--sans)}
+textarea{width:100%;min-height:9rem;resize:vertical}
+.pill{display:inline-block;padding:0 .45rem;border-radius:999px;font:600 .72rem var(--sans)}
+.pill.p{background:#e3f4ea;color:var(--ok)}.pill.f{background:#fbe6e3;color:var(--bad)}.pill.c{background:#fff1d6;color:var(--warn)}
+.msg{border-radius:var(--r);padding:.5rem .75rem;margin:.4rem 0;font-size:.86rem}
+.msg.e{background:#fbe6e3;color:#7a1d12}.msg.g{background:#e3f4ea;color:#0b5233}.msg.w{background:#fff1d6;color:#6b4700}
+.kpis{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));margin:.6rem 0}
+.kpi{border:1px solid var(--line);border-radius:var(--r);padding:.6rem .7rem}.kpi b{display:block;font:700 1.35rem var(--head);color:var(--ink)}.kpi span{font-size:.78rem;color:var(--mut)}
+.small{font-size:.82rem;color:var(--mut)}
+.cta{background:var(--ink);color:#fff;border-radius:var(--r);padding:1.7rem}
+.cta h2{color:#fff}.cta a{color:#ffb96d}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mut);font-size:.84rem}
+@media (max-width:480px){body{font-size:15px}header.hero{padding:2.2rem 0 1.8rem}.tbl{font-size:.78rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Camunda</span><span>Kanishk Thakar · 12 Dec 2026 · for Product Builder (IDP &amp; RPA)</span></div></div>
+<main>
+<header class="hero"><div class="wrap">
+<blockquote>Technical IDP reference information, including technical architecture and document storage, supported documents and types, and extraction models.<br>- [Extraction field data types](idp/idp-reference.md#data-types)<cite>Camunda 8 docs, “Intelligent document processing (IDP)” overview, source at camunda-docs@2d4e561, checked 12 Dec 2026</cite></blockquote>
+<p class="kicker">Product Builder · IDP &amp; RPA pod · job sample</p>
+<h1>Click “Extraction field data types” in the IDP docs. You go nowhere.</h1>
+<p class="lead">The IDP overview links to a data-types section of the IDP reference. That section existed in the 8.9 docs, but it isn’t in 8.10, which is what docs.camunda.io serves now, so the link opens the top of the reference page and stops there. I checked every in-page link on the 15 IDP and RPA pages in the sitemap. 4 of 190 jump to a heading that doesn’t exist, and all 4 are in the IDP pages. The other 3 are renamed anchors: the structured-extraction guide’s own Step 1 link, “structured and unstructured documents”, and “variable/response mapping”. I wrote the 4-line fix with a source check (before: pass 71, fail 4; after: pass 74, fail 0). For the role itself, I built an extraction validation lab: test cases, Pass/Caution/Fail per field as your docs define them, model comparison and a publish gate.</p>
+<div class="btns"><a class="btn" href="#demo">Try the validation lab</a><a class="btn ghost" href="#evidence">See the 4 dead jumps</a></div>
+</div></header>
+
+<section id="evidence" class="alt" aria-labelledby="ev-h"><div class="wrap">
+<p class="kicker">Live evidence · docs.camunda.io, 12 Dec 2026, crawl at 08:4x UTC, re-checked 08:51:55 UTC</p>
+<h2 id="ev-h" style="font:400 1rem var(--sans);color:var(--mut)">Each link, the anchor it asks for, and what the target page actually has.</h2>
+<div class="strip">
+<div class="ev"><span class="n">dead jump 1 of 4 · IDP overview</span>“Extraction field data types” → idp-reference/<b>#data-types</b><br>target has: architecture, file-formats, languages, extraction-models, ocr, table-data, status. No data types.</div>
+<div class="ev"><span class="n">dead jump 2 of 4 · Document extraction</span>“structured and unstructured documents” → idp-key-concepts/<b>#structured-and-unstructured-documents</b><br>heading id is <code>#documents</code></div>
+<div class="ev"><span class="n">dead jump 3 of 4 · Integrate IDP</span>“variable/response mapping” → use-connectors/<b>#variableresponse-mapping</b><br>heading id is <code>#variable-and-response-mapping</code></div>
+<div class="ev"><span class="n">dead jump 4 of 4 · Extract structured data</span>“Create template and upload sample document” → <b>#create</b> (same page)<br>heading id is <code>#upload</code></div>
+<div class="ev"><span class="n">also on the IDP overview</span>“Document file formats” is listed twice in the same 7-item reference list</div>
+<div class="ev"><span class="n">everything else</span>186 of 190 anchors resolve · 106 of 107 link targets return 200 (the 107th is the docs’ own <code>http://localhost:8070</code> example)</div>
+</div>
+</div></section>
+
+<section aria-labelledby="found-h"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2 id="found-h">190 jump links. Four land on nothing.</h2>
+<p>An anchor link that misses doesn’t fail loudly. The browser opens the right page at the top, and the reader assumes the docs don’t cover the thing. That’s worst for the first one: someone setting up an extraction template clicks “Extraction field data types” from the overview, lands at the top of a long reference page, scrolls through architecture, OCR and table formats, and finds no data types. The 8.9 reference had a section, “Specify the extraction field data type to indicate to the LLM what type of data it should be trying to extract”, with Boolean, Number and String. In 8.10 the extraction field is a name and a prompt, so the section went but the link stayed.</p>
+<p>The other three are older renames: the headings now carry explicit ids (<code>{#documents}</code>, <code>{#upload}</code>) or a different slug, and the links still use the old text. The same lines appear in <code>docs/</code> and <code>versioned_docs/version-8.10/</code>, so the fix goes in both.</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Checked 12 Dec 2026</th><th>Live docs / source today</th><th>With the fix</th></tr></thead>
+<tbody>
+<tr><td>In-page links on 15 IDP &amp; RPA pages that resolve (rendered site)</td><td class="bad">186 of 190</td><td class="ok">all</td></tr>
+<tr><td>“Extraction field data types” target</td><td class="bad">#data-types (removed after 8.9)</td><td class="ok">“Extraction fields” → idp-unstructured-extraction#add-fields</td></tr>
+<tr><td>Step 1 link on Extract structured data</td><td class="bad">#create</td><td class="ok">#upload</td></tr>
+<tr><td>“structured and unstructured documents”</td><td class="bad">#structured-and-unstructured-documents</td><td class="ok">#documents</td></tr>
+<tr><td>“variable/response mapping”</td><td class="bad">#variableresponse-mapping</td><td class="ok">#variable-and-response-mapping</td></tr>
+<tr><td>IDP overview reference list</td><td class="bad">“Document file formats” twice</td><td class="ok">once</td></tr>
+<tr><td>check_anchors.mjs on the Markdown source</td><td class="bad">pass 71, fail 4</td><td class="ok">pass 74, fail 0</td></tr>
+</tbody></table></div>
+<details><summary>Full audit (passive, 12 Dec 2026): what else I checked</summary>
+<ul>
+<li><b>Scope:</b> docs.camunda.io/sitemap.xml lists 4,302 URLs. I audited the 15 IDP and RPA pages (12 under hub/workspace/modeler/idp/ and 3 under components/rpa/), because that is the pod’s product, plus the Markdown source for those pages in camunda/camunda-docs at commit 2d4e561 (11 Dec 2026).</li>
+<li><b>Routing:</b> all 15 pages answer 200 with a self-canonical. A made-up docs path answers a real 404 (“Page not found | Camunda 8 Docs”). <code>docs.camunda.io/robots.txt</code> returns 404, so crawlers find the sitemap only by convention. <code>llms.txt</code> answers 200.</li>
+<li><b>Metadata:</b> 15 of 15 pages have a title and a meta description, and 15 of 15 have exactly one h1. 0 of 15 set og:image, so links shared in Slack or LinkedIn show no preview picture.</li>
+<li><b>Links:</b> 107 unique link targets in the article bodies, 52 of them external (AWS, Google Cloud, Azure, Robot Framework, GitHub releases, the RPA roadmap). 106 return 200. The 107th is <code>http://localhost:8070</code>, shown as a Self-Managed example, which is expected. 4 of 190 same-site anchor links miss, as above.</li>
+<li><b>Accessibility:</b> 224 images across the 15 pages, and 0 without an alt attribute. <code>lang="en"</code> is set. The headings step h1 → h2 → h3 in order on the pages I sampled.</li>
+<li><b>Performance:</b> the IDP overview is 102 KB of HTML with 7 script files and 7 stylesheets (Docusaurus 3.9.2 plus Algolia DocSearch). Normal for a Docusaurus site.</li>
+<li><b>Passive security hygiene:</b> HSTS with preload, X-Frame-Options SAMEORIGIN, X-Content-Type-Options nosniff on docs.camunda.io. No CSP, Referrer-Policy or Permissions-Policy header on the docs host. camunda.com serves security.txt and docs.camunda.io does not.</li>
+<li><b>Functional check:</b> I opened the Product Builder posting as an applicant would. The Ashby form asks for preferred and legal name, email, résumé, location, four product-experience self-ratings, work eligibility and status, phone, remote willingness, salary expectations, LinkedIn, full postal address and post code, and consent to BrightHire’s interview-integrity analysis. I didn’t submit it.</li>
+</ul></details>
+</div></section>
+
+<section class="alt" aria-labelledby="fix-h"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2 id="fix-h">Point the four links at the headings that exist.</h2>
+<p>Three links only need their anchor changed to the id the heading already declares. For the fourth, the data-types section is gone because extraction fields no longer have a type, so the right target is where fields are defined now: “Add extraction fields” in the unstructured-extraction guide. The same edit drops the duplicate “Document file formats” line.</p>
+<p>Nothing else moves: no heading ids change, so links from elsewhere into these pages keep working. Apply the same patch to <code>versioned_docs/version-8.10/</code>, then add the check to CI so the next renamed heading breaks the build instead of a reader’s click. (Docusaurus’s <code>onBrokenAnchors</code> setting can do part of this. The script below also covers same-page links and the explicit <code>{#id}</code> form.)</p>
+<pre><code>--- docs/components/hub/workspace/modeler/intelligent-document-processing.md
+ - [Document language support](idp/idp-reference.md#languages)
+-- [Document file formats](idp/idp-reference.md#file-formats)
+-- [Extraction field data types](idp/idp-reference.md#data-types)
++- [Extraction fields](idp/idp-unstructured-extraction.md#add-fields)
+--- docs/components/hub/workspace/modeler/idp/idp-structured-extraction.md
+-1. [Create template and upload sample document](#create): …
++1. [Create template and upload sample document](#upload): …
+--- docs/components/hub/workspace/modeler/idp/idp-document-extraction.md
+-See [structured and unstructured documents](idp-key-concepts.md#structured-and-unstructured-documents)
++See [structured and unstructured documents](idp-key-concepts.md#documents)
+--- docs/components/hub/workspace/modeler/idp/idp-integrate.md
+-see [variable/response mapping](/components/connectors/use-connectors/index.md#variableresponse-mapping).
++see [variable/response mapping](/components/connectors/use-connectors/index.md#variable-and-response-mapping).</code></pre>
+<pre><code>// check_anchors.mjs (Node, no dependencies): every [text](file.md#anchor) in the IDP and RPA docs
+// must hit a heading's explicit {#id} or its Docusaurus slug.
+const slug = s =&gt; s.trim().toLowerCase().replace(/&lt;[^&gt;]+&gt;/g,'').replace(/[`*_~]/g,'')
+                  .replace(/[^\p{L}\p{N}\s-]/gu,'').replace(/\s/g,'-');
+// headings: /^#{1,6}\s+(.*?)\s*(?:\{#([\w-]+)\})?\s*$/  → id = explicit || slug(text)
+// links:    /\]\(([^)\s]*?)#([\w-]+)\)/g  → resolve file (relative, /absolute or same page), look up id
+
+$ node check_anchors.mjs camunda-docs        # main @ 2d4e561
+FAIL …/idp/idp-document-extraction.md:53 -&gt; idp-key-concepts.md#structured-and-unstructured-documents
+FAIL …/idp/idp-integrate.md:87 -&gt; /components/connectors/use-connectors/index.md#variableresponse-mapping
+FAIL …/idp/idp-structured-extraction.md:35 -&gt; (same page)#create
+FAIL …/modeler/intelligent-document-processing.md:64 -&gt; idp/idp-reference.md#data-types
+pass 71, fail 4
+
+$ node check_anchors.mjs camunda-docs-patched
+pass 74, fail 0      # 75 links before; the duplicate list line is removed</code></pre>
+<p class="small">One-line proof after deploy: <code>curl -s https://docs.camunda.io/docs/components/hub/workspace/modeler/idp/ | grep -c 'idp-reference/#data-types'</code> should print <code>0</code>.</p>
+</div></section>
+
+<section id="demo" aria-labelledby="demo-h"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2 id="demo-h">Is this extraction template ready to publish?</h2>
+<p>The posting names the hard problems: “extraction quality, model and prompt choices, testing and trust.” This lab works the way the IDP docs describe validation. Each document has saved test cases, each extracted field gets Pass, Caution (“a test case is missing for comparison”) or Fail, and a field extraction summary lets you compare two extraction models. On top of that it adds what I’d want before trusting a template in a process: a comparison mode that separates real misses from formatting noise, a FEEL check on field names (they become process variables), and a publish gate.</p>
+<div class="demo">
+<div class="row"><label for="model">Extraction run</label><select id="model"><option value="A">Model A (preset)</option><option value="B">Model B (preset)</option></select>
+<label for="mode">Compare</label><select id="mode"><option value="exact">exact text</option><option value="norm" selected>normalized (dates, amounts, case, spaces)</option></select>
+<label for="gate">Publish gate</label><select id="gate"><option value="0.9">≥ 90% Pass, no Caution</option><option value="0.95">≥ 95% Pass, no Caution</option><option value="0.8">≥ 80% Pass, no Caution</option></select></div>
+<div class="kpis" id="kpis"></div>
+<div id="gatemsg" aria-live="polite"></div>
+<div class="scroll"><table class="tbl" id="grid"></table></div>
+<details><summary>Template fields, test cases and model output (editable JSON)</summary>
+<p class="small">Fields: <code>name</code> must be a valid FEEL variable name (it becomes a process variable). <code>expected</code> is the saved test case per document (<code>null</code> means none is saved yet). <code>runs</code> holds each model’s extracted values. Edit anything and press Re-run.</p>
+<textarea id="data" spellcheck="false" style="min-height:18rem"></textarea>
+<div class="row"><button class="btn" type="button" id="rerun">Re-run validation</button><button class="btn ghost" type="button" id="reset">Reset presets</button><button class="btn ghost" type="button" id="selftest">Run self-tests</button></div>
+</details>
+<div id="feel" aria-live="polite"></div>
+<div id="tests" aria-live="polite"></div>
+</div>
+<p class="small"><b>How it works.</b> Everything runs in this page; nothing is uploaded and no model is called. The four invoices and both model runs are made-up presets standing in for what Camunda Hub would return. For each field and document the lab compares the extracted value with the saved test case: exact text, or normalized (dates parsed from formats like 03/11/2026, 3 Nov 2026 and 2026-11-03 to ISO, amounts stripped of currency symbols and thousands separators, case and whitespace folded). A missing test case is Caution, a mismatch is Fail, a match is Pass. The summary shows the Pass rate per field and model, and the gate blocks publishing until the rate clears the threshold and no Caution is left. With the presets, model A scores 53% on exact text but 100% normalized: every miss is a date or amount format. Model B scores 89% either way, and its two misses are real: a due date copied from the invoice date, and GX-7781 read as GX-7181. Exact-match numbers alone would pick the wrong model. The gate still holds both, because one Globex field has no saved test case. 20 self-tests cover the normalizers, the FEEL rules and these counts. Field names are checked against the FEEL variable-name rules in the Camunda docs: no leading digit, no whitespace, no operators such as - + * / = &gt; &lt; ? and no keywords or literals.</p>
+</div></section>
+
+<section class="alt" aria-labelledby="fit-h"><div class="wrap">
+<p class="kicker">Product Builder · IDP &amp; RPA · remote</p>
+<h2 id="fit-h">Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I’ve built document and vision pipelines that turn messy inputs into checked, structured data.</p>
+<div class="cards">
+<div class="card"><h3>Turn invoices and other documents into structured data</h3><p>My NyayaLens project is an OCR pipeline (PaddleOCR, OpenCV, FastAPI) that turns scanned legal documents into text and fields for downstream use.</p></div>
+<div class="card"><h3>Extraction quality, testing and trust</h3><p>At Taiuo Tech I built FastAPI + Next.js workflows for US clients with local vision models, photo-quality gates and structured response validation, so a bad input or a malformed model answer never reached the user.</p></div>
+<div class="card"><h3>Build and ship it yourself, using AI tools</h3><p>For my NMIMS exam timetable generator I wrote the spreadsheet ingestion with an LLM-assisted reading plan, an OR-Tools CP-SAT solver and an independent validator that checks every output the solver produces.</p></div>
+<div class="card"><h3>Read errors and trace issues far enough to help</h3><p>This page is a small example: I followed the IDP docs as a new user, traced four dead links to their Markdown lines, and wrote the fix and a check.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Remote from Mumbai: can overlap with US/EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section aria-labelledby="cta-h"><div class="wrap">
+<div class="cta">
+<h2 id="cta-h">Want the IDP links fixed this week?</h2>
+<p>I can open the pull request on camunda-docs for <code>docs/</code> and <code>version-8.10</code>, with the anchor check wired into CI.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/camunda">the code for this page</a></p>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with Camunda. Camunda did not commission or review it.</div></footer>
+
+<script>
+(function(){
+var PRESET={
+ fields:[{name:"invoiceNumber"},{name:"invoiceDate"},{name:"vendorName"},{name:"totalAmount"},{name:"dueDate"}],
+ documents:["acme-0311.pdf","northwind-112.pdf","globex-scan-7.pdf","initech-2044.pdf"],
+ expected:{
+  "acme-0311.pdf":{invoiceNumber:"INV-0311",invoiceDate:"2026-11-03",vendorName:"Acme Supplies Ltd",totalAmount:"1250.00",dueDate:"2026-12-03"},
+  "northwind-112.pdf":{invoiceNumber:"NW-112",invoiceDate:"2026-10-28",vendorName:"Northwind Traders",totalAmount:"18400.50",dueDate:"2026-11-27"},
+  "globex-scan-7.pdf":{invoiceNumber:"GX-7781",invoiceDate:"2026-11-15",vendorName:"Globex GmbH",totalAmount:"980.00",dueDate:null},
+  "initech-2044.pdf":{invoiceNumber:"2044",invoiceDate:"2026-09-30",vendorName:"Initech",totalAmount:"75.25",dueDate:"2026-10-30"}
+ },
+ runs:{
+  A:{
+   "acme-0311.pdf":{invoiceNumber:"INV-0311",invoiceDate:"03/11/2026",vendorName:"ACME Supplies Ltd",totalAmount:"£1,250.00",dueDate:"3 Dec 2026"},
+   "northwind-112.pdf":{invoiceNumber:"NW-112",invoiceDate:"28 Oct 2026",vendorName:"Northwind Traders",totalAmount:"18,400.50",dueDate:"2026-11-27"},
+   "globex-scan-7.pdf":{invoiceNumber:"GX-7781",invoiceDate:"15.11.2026",vendorName:"Globex GmbH",totalAmount:"980,00 €",dueDate:"2026-12-15"},
+   "initech-2044.pdf":{invoiceNumber:"2044",invoiceDate:"2026-09-30",vendorName:"Initech",totalAmount:"$75.25",dueDate:"2026-10-30"}
+  },
+  B:{
+   "acme-0311.pdf":{invoiceNumber:"INV-0311",invoiceDate:"2026-11-03",vendorName:"Acme Supplies Ltd",totalAmount:"1250.00",dueDate:"2026-12-03"},
+   "northwind-112.pdf":{invoiceNumber:"NW-112",invoiceDate:"2026-10-28",vendorName:"Northwind Traders",totalAmount:"18400.50",dueDate:"2026-10-28"},
+   "globex-scan-7.pdf":{invoiceNumber:"GX-7181",invoiceDate:"2026-11-15",vendorName:"Globex GmbH",totalAmount:"980.00",dueDate:"2026-12-15"},
+   "initech-2044.pdf":{invoiceNumber:"2044",invoiceDate:"2026-09-30",vendorName:"Initech",totalAmount:"75.25",dueDate:"2026-10-30"}
+  }
+ }
+};
+var MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+function pad(n){return (n<10?"0":"")+n}
+function normDate(s){
+  var t=String(s).trim(),m;
+  if((m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/)))return m[1]+"-"+pad(+m[2])+"-"+pad(+m[3]);
+  if((m=t.match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})$/)))return m[3]+"-"+pad(+m[2])+"-"+pad(+m[1]); // day first (EU invoices)
+  if((m=t.match(/^(\d{1,2})\s+([A-Za-z]{3})[a-z]*\.?\s+(\d{4})$/))&&MON[m[2].toLowerCase()])return m[3]+"-"+pad(MON[m[2].toLowerCase()])+"-"+pad(+m[1]);
+  return null;
+}
+function normAmount(s){
+  var t=String(s).replace(/[£$€¥₹\s]|EUR|USD|GBP|INR/gi,"");
+  if(!/^[\d.,-]+$/.test(t))return null;
+  if(/,\d{2}$/.test(t)&&!/\.\d{2}$/.test(t))t=t.replace(/\./g,"").replace(",",".");   // 980,00 or 1.250,00
+  else t=t.replace(/,/g,"");
+  var n=Number(t);return isFinite(n)?n.toFixed(2):null;
+}
+function norm(v){
+  if(v===null||v===undefined)return v;
+  var d=normDate(v);if(d)return d;
+  var a=normAmount(v);if(a!==null&&/\d/.test(String(v))&&/[.,]\d{2}\s*[€£$]?$|^[£$€]/.test(String(v).trim()))return a;
+  return String(v).trim().replace(/\s+/g," ").toLowerCase();
+}
+function same(exp,got,mode){
+  if(mode==="exact")return String(exp)===String(got);
+  return norm(exp)===norm(got);
+}
+var KEYWORDS=["null","true","false","function","if","then","else","for","return","between","instance","of","not","in","and","or","some","every","satisfies"];
+function feelName(n){
+  var why=[];
+  if(typeof n!=="string"||!n.length)return ["empty name"];
+  if(/^\d/.test(n))why.push("starts with a number");
+  if(/\s/.test(n))why.push("contains whitespace");
+  if(/[+\-*\/=><?.]/.test(n))why.push("contains an operator ("+n.match(/[+\-*\/=><?.]/)[0]+")");
+  if(KEYWORDS.indexOf(n)>=0)why.push("is a FEEL keyword or literal");
+  if(!/^[\p{L}\p{N}_+\-*\/=><?.\s]+$/u.test(n))why.push("contains characters outside letters, digits and _");
+  return why;
+}
+function status(exp,got,mode){
+  if(exp===null||exp===undefined)return "Caution";
+  if(got===null||got===undefined||got==="")return "Fail";
+  return same(exp,got,mode)?"Pass":"Fail";
+}
+function evaluate(D,model,mode){
+  var run=D.runs[model]||{},cells=[],perField={},pass=0,total=0,caution=0;
+  D.fields.forEach(function(f){perField[f.name]={p:0,n:0}});
+  D.documents.forEach(function(doc){
+    var row={doc:doc,cells:[]};
+    D.fields.forEach(function(f){
+      var exp=(D.expected[doc]||{})[f.name],got=(run[doc]||{})[f.name],st=status(exp,got,mode);
+      row.cells.push({field:f.name,exp:exp,got:got,st:st});
+      if(st==="Caution")caution++;else{total++;perField[f.name].n++;if(st==="Pass"){pass++;perField[f.name].p++}}
+    });
+    cells.push(row);
+  });
+  return {rows:cells,pass:pass,total:total,caution:caution,perField:perField,rate:total?pass/total:0};
+}
+var $=function(i){return document.getElementById(i)};
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pill(st){return '<span class="pill '+(st==="Pass"?"p":st==="Fail"?"f":"c")+'">'+st+'</span>'}
+function render(){
+  var D;try{D=JSON.parse($("data").value)}catch(e){$("gatemsg").innerHTML='<div class="msg e">JSON error: '+esc(e.message)+'</div>';return}
+  var mode=$("mode").value,model=$("model").value,gate=+$("gate").value;
+  var R=evaluate(D,model,mode),other=evaluate(D,model==="A"?"B":"A",mode);
+  $("kpis").innerHTML='<div class="kpi"><b>'+Math.round(R.rate*100)+'%</b><span>field extraction summary, model '+model+'</span></div><div class="kpi"><b>'+Math.round(other.rate*100)+'%</b><span>same test cases, model '+(model==="A"?"B":"A")+'</span></div><div class="kpi"><b>'+R.pass+' / '+R.total+'</b><span>fields Pass (Caution excluded)</span></div><div class="kpi"><b>'+R.caution+'</b><span>Caution: test case missing</span></div>';
+  var bad=D.fields.map(function(f){return [f.name,feelName(f.name)]}).filter(function(x){return x[1].length});
+  var ok=R.rate>=gate&&R.caution===0&&!bad.length;
+  var reasons=[];if(R.rate<gate)reasons.push("Pass rate "+Math.round(R.rate*100)+"% is under "+Math.round(gate*100)+"%");if(R.caution)reasons.push(R.caution+" field(s) have no saved test case (save one, or the result can’t be trusted)");if(bad.length)reasons.push(bad.length+" field name(s) aren’t valid FEEL variable names");
+  $("gatemsg").innerHTML=ok?'<div class="msg g">Ready to publish: model '+model+', '+(mode==="exact"?"exact":"normalized")+' comparison.</div>':'<div class="msg e">Hold: '+esc(reasons.join("; "))+'.</div>';
+  var h='<thead><tr><th>Document</th>'+D.fields.map(function(f){var p=R.perField[f.name];return '<th>'+esc(f.name)+'<br><span class="small">'+(p.n?Math.round(p.p/p.n*100)+'% Pass':'n/a')+'</span></th>'}).join("")+'</tr></thead><tbody>';
+  R.rows.forEach(function(r){h+='<tr><td>'+esc(r.doc)+'</td>'+r.cells.map(function(c){return '<td>'+pill(c.st)+'<br><span class="small">got '+esc(c.got===undefined?"—":c.got)+(c.st==="Fail"?' · expected '+esc(c.exp):'')+'</span></td>'}).join("")+'</tr>'});
+  $("grid").innerHTML=h+'</tbody>';
+  $("feel").innerHTML=bad.length?bad.map(function(x){return '<div class="msg w">Field <code>'+esc(x[0])+'</code> '+esc(x[1].join(", "))+'. In a FEEL expression it would need backticks; rename it (for example to camelCase).</div>'}).join(""):'<div class="msg g">All '+D.fields.length+' field names are valid FEEL variable names.</div>';
+}
+function selftest(){
+  var T=[
+   [normDate("03/11/2026"),"2026-11-03"],[normDate("3 Nov 2026"),"2026-11-03"],[normDate("15.11.2026"),"2026-11-15"],[normDate("2026-9-30"),"2026-09-30"],
+   [normAmount("£1,250.00"),"1250.00"],[normAmount("980,00 €"),"980.00"],[normAmount("1.250,00"),"1250.00"],[normAmount("$75.25"),"75.25"],
+   [feelName("invoice-id").length>0,true],[feelName("1stChoice").length>0,true],[feelName("order number").length>0,true],[feelName("invoiceNumber").length,0],[feelName("in").length>0,true],
+   [status(null,"x","norm"),"Caution"],[status("NW-112","NW-112","exact"),"Pass"],[status("GX-7781","GX-7181","norm"),"Fail"],
+   [evaluate(PRESET,"A","exact").pass,10],[evaluate(PRESET,"A","norm").pass,19],[evaluate(PRESET,"B","norm").pass,17],[evaluate(PRESET,"A","norm").caution,1]
+  ];
+  var p=0,out=[];T.forEach(function(t,i){var ok=t[0]===t[1];if(ok)p++;else out.push("#"+(i+1)+" got "+t[0]+" want "+t[1])});
+  $("tests").innerHTML='<div class="msg '+(p===T.length?"g":"e")+'">Self-tests: pass '+p+', fail '+(T.length-p)+(out.length?" · "+esc(out.join("; ")):"")+'</div>';
+  return [p,T.length-p];
+}
+function reset(){$("data").value=JSON.stringify(PRESET,null,1);render()}
+["model","mode","gate"].forEach(function(id){$(id).addEventListener("change",render)});
+$("rerun").addEventListener("click",render);$("reset").addEventListener("click",reset);$("selftest").addEventListener("click",selftest);
+reset();
+window.__idpLab={evaluate:evaluate,selftest:selftest,PRESET:PRESET,feelName:feelName,normDate:normDate,normAmount:normAmount};
+})();
+</script>
+</body>
+</html>
