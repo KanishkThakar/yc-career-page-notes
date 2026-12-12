@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Share IOMETE’s MCP Server roadmap page and the card says only “IOMETE” · a job sample by Kanishk Thakar</title>
+<meta name="description" content="38 of 40 roadmap URLs in iomete.com/sitemap.xml have the title “IOMETE” and no meta description, og:title or og:image, including all 12 ✨ AI items. A Webflow template fix with a post-publish check (38 failing today, 0 on patched copies, 7 tests pass) and an in-browser run_query preflight built from the MCP Server page.">
+<meta property="og:title" content="Share IOMETE’s MCP Server roadmap page and the card says only “IOMETE”.">
+<meta property="og:description" content="38 of 40 roadmap pages: title “IOMETE”, no description, no share image. Fix, check, and a run_query preflight for the AI Software Engineer role.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/iomete/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600&family=Inter:wght@400;600&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--base:#fcfcf8;--b100:#e6e6e2;--b200:#d0d0cd;--b600:#737371;--b800:#4c4c4c;--ink:#202020;--apr:#d18538;--apr5:#e39740;--apr1:#fceccc;--apr05:#faf3e3;--ok:#4f6b4f;--bad:#b5452f;--r:.5rem;--font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--head:Archivo,Inter,ui-sans-serif,system-ui,sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--base);color:var(--b800);font:16px/1.6 var(--font);overflow-x:hidden}
+a{color:var(--ink);text-decoration-color:var(--apr);text-underline-offset:3px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{background:var(--ink);color:#babab7;font:12px/1.5 var(--mono);padding:.6rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{background:var(--ink);color:#fff;padding:3rem 0 2.8rem;border-top:1px solid #363636}
+header.hero h1{color:#fff}header.hero .lead{color:#d0d0cd}header.hero code{background:rgba(255,255,255,.1);padding:.05rem .3rem;border-radius:.25rem}
+blockquote{margin:0 0 1.5rem;padding:.9rem 1.1rem;border-left:3px solid var(--apr5);background:rgba(255,255,255,.06);border-radius:var(--r);font:13px/1.65 var(--mono);color:#fff;overflow-wrap:anywhere}
+blockquote cite{display:block;font:normal 12px var(--font);margin-top:.45rem;color:#a4a4a2}
+h1,h2,h3{color:var(--ink);font-family:var(--head);letter-spacing:-.02em}
+h1{font-size:clamp(1.9rem,5.3vw,3rem);line-height:1.08;margin:.2rem 0 1rem;font-weight:600}
+h2{font-size:clamp(1.4rem,3.5vw,2rem);line-height:1.15;margin:0 0 .8rem;font-weight:600}
+h3{font-size:1.04rem;margin:0 0 .35rem;font-weight:600}
+.lead{font-size:1.05rem;max-width:48rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:.25rem;background:var(--apr5);color:var(--ink);font:600 .92rem var(--font);text-decoration:none;border:1px solid var(--apr5);cursor:pointer}
+.btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.ghost{background:#fff;border-color:var(--b200)}
+.btn.sm{padding:.42rem .85rem;font-size:.84rem}
+:focus-visible{outline:2px solid var(--apr);outline-offset:2px}
+section{padding:2.7rem 0;border-top:1px solid var(--b100)}
+.kicker{font:12px/1.4 var(--mono);color:var(--apr);letter-spacing:.06em;text-transform:uppercase;margin:0 0 .6rem}
+.strip{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{border:1px solid var(--b100);border-radius:var(--r);padding:1rem 1.1rem;background:#fff;min-width:0}
+.card .n{font:11px/1.4 var(--mono);color:var(--b600);text-transform:uppercase;letter-spacing:.05em}
+code,.mono{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+.shot{font:12px/1.6 var(--mono);background:var(--apr05);border-radius:.25rem;padding:.7rem;overflow-wrap:anywhere;margin:.5rem 0;color:var(--ink)}
+.bad{color:var(--bad);font-weight:700}.good{color:var(--ok);font-weight:700}
+pre{background:var(--ink);color:#e6e6e2;border-radius:var(--r);padding:1rem;overflow-x:auto;font:12px/1.6 var(--mono);max-width:100%}
+.tbl{overflow-x:auto;border:1px solid var(--b100);border-radius:var(--r);margin:1rem 0;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:34rem}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--b100);vertical-align:top}
+th{font:11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--b600);background:var(--apr05)}
+details{border:1px solid var(--b100);border-radius:var(--r);padding:.75rem 1rem;margin:.8rem 0;background:#fff}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.3rem 0}
+.demo{background:#fff;border:1px solid var(--b100);border-radius:var(--r);padding:1.1rem;margin-top:1rem}
+.row{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr))}
+label{font:600 .8rem var(--font);color:var(--ink);display:block;margin:.7rem 0 .25rem}
+textarea,input,select{width:100%;padding:.55rem;border:1px solid var(--b200);border-radius:.125rem;font:.92rem var(--font);background:#fff;color:var(--ink)}
+textarea{min-height:6rem;font-family:var(--mono);font-size:.85rem;resize:vertical}
+.chk{display:flex;gap:.5rem;align-items:center;margin-top:.9rem;font-size:.9rem}.chk input{width:auto}
+.out{margin-top:1rem;background:var(--apr05);border-radius:var(--r);padding:.85rem;font-size:.92rem;overflow-wrap:anywhere}
+.out ul{margin:.3rem 0;padding-left:1.1rem}
+.grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.cta{background:var(--ink);color:#d0d0cd;border-radius:var(--r);padding:1.6rem}.cta h2{color:#fff}.cta a{color:#f7c77e}
+footer{padding:2rem 0 3rem;color:var(--b600);font-size:.82rem;border-top:1px solid var(--b100)}
+.small{font-size:.86rem;color:var(--b600)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with IOMETE</span><span>Kanishk Thakar · 12 Dec 2026 · for AI Software Engineer</span></div></div>
+
+<header class="hero"><div class="wrap">
+<blockquote>&lt;title&gt;IOMETE&lt;/title&gt;<cite>— the whole &lt;title&gt; of iomete.com/roadmap/mcp-server-for-ai-agents, 12 Dec 2026. The page itself is titled “✨ MCP Server for AI Agents (Beta)”.</cite></blockquote>
+<h1>Share your MCP Server roadmap page in Slack and the card just says “IOMETE”.</h1>
+<p class="lead">Your sitemap lists 40 roadmap URLs. 38 of them, every item page in English and German, have the title <code>IOMETE</code> and no meta description, og:title or og:image. That includes all 12 ✨ AI items: MCP Server, Model Gateway, Troubleshooting Agent, SQL Editor Copilot, Workload Optimization and AI-based Iceberg table management. In a search result, a Slack unfurl or a LinkedIn post, the work your AI team ships reads as the bare company name. The fix is a few bound fields on the Webflow Roadmap template. I wrote a post-publish check for it: 38 failing today, 0 on patched copies, 7 tests pass. For the job itself I built a <code>run_query</code> preflight from the MCP Server page: one statement, read-only unless writes are allowed, LIMIT and paging rules.</p>
+<div class="btns"><a class="btn" href="#demo">Try the run_query preflight</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div></header>
+
+<section><div class="wrap">
+<p class="kicker">Live evidence · 12 Dec 2026, 19:07 and 19:08 IST (two runs, same 38)</p>
+<div class="strip">
+<div class="card"><div class="n">Page 1 of 38 · /roadmap/mcp-server-for-ai-agents</div><div class="shot">&lt;title&gt;<span class="bad">IOMETE</span>&lt;/title&gt;<br>meta description: <span class="bad">none</span><br>og:title: <span class="bad">none</span> · og:image: <span class="bad">none</span><br>&lt;h1&gt;: ✨ MCP Server for AI Agents (Beta)</div></div>
+<div class="card"><div class="n">Page 2 of 38 · /de/roadmap/model-gateway</div><div class="shot">&lt;title&gt;<span class="bad">IOMETE</span>&lt;/title&gt;, no description, no og tags<br>&lt;h1&gt;: ✨ Model Gateway</div></div>
+<div class="card"><div class="n">Control · /roadmap (the index)</div><div class="shot">&lt;title&gt;<span class="good">Product Roadmap | IOMETE</span>&lt;/title&gt;<br>description, og:title, og:image: <span class="good">present</span></div><p class="small">So the site’s SEO settings work. Only the CMS item template is empty.</p></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>40 roadmap URLs. 38 titled “IOMETE”. 12 of them are the AI team’s.</h2>
+<p>iomete.com is a Webflow site, and the roadmap items are a CMS collection. The two roadmap index pages have full SEO settings. Every item page, generated from the collection template, ships <code>&lt;title&gt;IOMETE&lt;/title&gt;</code> and nothing else. The content is there: each page has an h1 with the item name, a status, a release version and a long overview. The template just doesn’t bind any of it to the head.</p>
+<p>What you’d expect: “MCP Server for AI Agents (Beta) | IOMETE Roadmap”, the first lines of the overview as the description, and your share image. What a reader gets today is 38 search results and link cards that all look the same. The MCP Server page is the one a developer is most likely to paste into a channel when they want to point Claude Code or Codex at a lakehouse.</p>
+<div class="tbl"><table>
+<thead><tr><th>Checked 12 Dec 2026</th><th>What’s broken</th><th>What it should be</th></tr></thead>
+<tbody>
+<tr><td>&lt;title&gt; on roadmap item pages</td><td><span class="bad">38 of 38</span> are exactly “IOMETE”</td><td>“&lt;item name&gt; | IOMETE Roadmap” (DE: “… | IOMETE Produkt-Roadmap”)</td></tr>
+<tr><td>Meta description</td><td>0 of 38</td><td>The first ~155 characters of the overview</td></tr>
+<tr><td>og:title / og:image</td><td>0 of 38 / 0 of 38</td><td>Item name / your existing iomete-meta-image.png or an item image</td></tr>
+<tr><td>✨ AI items affected</td><td>12 of 12 (6 EN + 6 DE)</td><td>0</td></tr>
+<tr><td>Roadmap index pages</td><td>2 of 2 complete</td><td>Same, already right</td></tr>
+<tr><td>Rest of iomete.com sitemap</td><td>82 of 82 other pages have a description</td><td>Same, already right</td></tr>
+</tbody></table></div>
+<details><summary>Full audit (passive, 12 Dec 2026)</summary>
+<ul>
+<li><b>Routing/SEO:</b> both sitemaps from robots.txt. Main: 122 of 122 URLs return 200, no redirects, all self-canonical, hreflang en/de/x-default on each. Resources (blog, docs, glossary): 510 of 510 return 200, all self-canonical with og:image; 1 redirects, 3 have more or fewer than one h1. Across both sitemaps, 39 pages have no description: the 38 roadmap items and 1 resources page. 58 titles are duplicated: 38 are the roadmap “IOMETE” titles, and the other 20 are 10 pairs, mostly EN/DE pages with the same name. A made-up path returns 404; http redirects to https with a 301.</li>
+<li><b>Links:</b> 274 docs pages (user-guide, reference, deployment, integrations, getting-started, tutorials, Spark jobs) link to 804 distinct iomete.com URLs. 804 of 804 return 200. The docs are in good shape.</li>
+<li><b>Accessibility:</b> lang set on every page; 0 of 2,750 images on main pages and 0 of 3,608 on resources pages lack alt.</li>
+<li><b>Performance:</b> home page HTML 171 KB, 6 render-blocking scripts in the head (Webflow + tag managers).</li>
+<li><b>Security headers (passive):</b> HSTS (1 year, includeSubDomains), <code>frame-ancestors 'self'</code>, X-Frame-Options SAMEORIGIN and nosniff are present. No Referrer-Policy or Permissions-Policy. No security.txt.</li>
+<li><b>Careers route:</b> the about page says to “check out our open roles or send your resume to careers@iomete.com”. Open roles are on Dover; AI Software Engineer is listed as Remote, “International”.</li>
+</ul></details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Bind the Roadmap template’s head to the item.</h2>
+<p>In Webflow, open the Roadmap Collection template’s page settings. Set the SEO title to <code>{{Name}} | IOMETE Roadmap</code> (German locale: <code>| IOMETE Produkt-Roadmap</code>). Bind the meta description to a short summary field, or the first lines of the overview. Set the Open Graph title to the same field as the SEO title, and the Open Graph image to your current <code>iomete-meta-image.png</code> or an image field. Publish once and all 38 pages update.</p>
+<p>It changes nothing else. URLs, hreflang, canonicals and page content stay the same, and the index pages already have their own settings. To stop it from coming back when someone adds an item, run this check after each publish. It exits non-zero if any roadmap page has a bare title or is missing a description or share tags.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Post-publish check for iomete.com Roadmap item pages (Webflow CMS template).
+Fails a page whose &lt;title&gt; is just the site name or that has no description / og:title / og:image.
+Usage: check_meta.py page.html [...]   (or --live url-list.txt)&quot;&quot;&quot;
+import re, sys, html, urllib.request
+
+def meta(t, attr, name):
+    &quot;&quot;&quot;content of &lt;meta attr=name ...&gt;, attribute order independent (Webflow writes content first).&quot;&quot;&quot;
+    for tag in re.findall(r&#x27;&lt;meta\b[^&gt;]*&gt;&#x27;, t, re.I):
+        if re.search(r&#x27;\b%s=[&quot;\&#x27;]%s[&quot;\&#x27;]&#x27; % (attr, re.escape(name)), tag, re.I):
+            m = re.search(r&#x27;\bcontent=[&quot;\&#x27;]([^&quot;\&#x27;]*)&#x27;, tag, re.I)
+            return html.unescape(m.group(1)).strip() if m else &#x27;&#x27;
+    return &#x27;&#x27;
+
+def problems(t):
+    m = re.search(r&#x27;&lt;title[^&gt;]*&gt;(.*?)&lt;/title&gt;&#x27;, t, re.I | re.S)
+    title = html.unescape(m.group(1)).strip() if m else &#x27;&#x27;
+    out = []
+    if title in (&#x27;&#x27;, &#x27;IOMETE&#x27;): out.append(f&#x27;title is &quot;{title}&quot;&#x27;)
+    if not meta(t, &#x27;name&#x27;, &#x27;description&#x27;): out.append(&#x27;no meta description&#x27;)
+    if not meta(t, &#x27;property&#x27;, &#x27;og:title&#x27;): out.append(&#x27;no og:title&#x27;)
+    if not meta(t, &#x27;property&#x27;, &#x27;og:image&#x27;): out.append(&#x27;no og:image&#x27;)
+    return out
+
+def main(args):
+    pages = []
+    if args and args[0] == &#x27;--live&#x27;:
+        for u in open(args[1]).read().split():
+            t = urllib.request.urlopen(urllib.request.Request(u, headers={&#x27;User-Agent&#x27;: &#x27;Mozilla/5.0&#x27;}), timeout=25).read().decode(&#x27;utf-8&#x27;, &#x27;replace&#x27;)
+            pages.append((u, t))
+    else:
+        pages = [(p, open(p, encoding=&#x27;utf-8&#x27;).read()) for p in args]
+    bad = 0
+    for name, t in pages:
+        p = problems(t)
+        if p: bad += 1; print(&#x27;FAIL&#x27;, name, &#x27;; &#x27;.join(p))
+    print(f&#x27;{len(pages)} pages, {bad} failing&#x27;)
+    return 1 if bad else 0
+
+if __name__ == &#x27;__main__&#x27;:
+    sys.exit(main(sys.argv[1:]))
+
+</code></pre>
+<pre><code>$ python3 check_meta.py roadmap-live/*.html | tail -1
+40 pages, 38 failing
+$ python3 check_meta.py roadmap-patched/*.html | tail -1
+40 pages, 0 failing
+$ python3 -I test_check_meta.py
+pass 7, fail 0</code></pre>
+<p class="small">One line to prove it after publishing (prints IOMETE today):</p>
+<pre><code>curl -s https://iomete.com/roadmap/mcp-server-for-ai-agents | grep -o '&lt;title&gt;[^&lt;]*'</code></pre>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>Will this run_query call go through?</h2>
+<p>Your <a href="https://iomete.com/roadmap/mcp-server-for-ai-agents">MCP Server page</a> sets the rules an agent works within: one SQL statement per <code>run_query</code>, read-only unless an administrator allows writes, at most 100 rows per page (an admin can change that), paging up to 10,000 rows only when the query ends with its own LIMIT, and a discover-then-query prompt that says to always include a LIMIT and check with <code>explain_query</code> first. This preflight applies those rules to a statement before an agent sends it. It’s the kind of guard the job’s “harness that runs, limits, traces and evaluates” agents needs.</p>
+<div class="demo">
+<label for="sql">SQL the agent wants to run</label>
+<textarea id="sql">SELECT customer_id, SUM(amount) AS total
+FROM sales.orders
+GROUP BY customer_id
+ORDER BY total DESC
+LIMIT 2500</textarea>
+<div class="row">
+<div><label for="want">Rows the agent wants back</label><input id="want" type="number" min="1" value="2500"></div>
+<div><label for="page">Rows per page (admin setting)</label><input id="page" type="number" min="1" value="100"></div>
+<div><label for="ex">Try an example</label><select id="ex"><option value="">Choose…</option><option value="SELECT * FROM sales.orders">No LIMIT</option><option value="SELECT 1; DROP TABLE sales.orders">Two statements</option><option value="WITH x AS (SELECT * FROM sales.orders) INSERT INTO sales.archive SELECT * FROM x">CTE that writes</option><option value="SELECT 'please delete me' AS note FROM sales.orders LIMIT 5">Keyword inside a string</option><option value="SELECT * FROM events LIMIT 50000">Past the paging cap</option></select></div>
+</div>
+<label class="chk"><input type="checkbox" id="writes"> An administrator has allowed writes</label>
+<div class="out" id="out" aria-live="polite"></div>
+</div>
+<p class="small"><b>How it works.</b> Comments, strings and quoted identifiers are removed first, so a keyword inside them doesn’t count. The statement is split on semicolons, and it counts as a write if it contains a write or session keyword (INSERT, MERGE, DROP, SET, CALL and others) or doesn’t start like a read. A trailing <code>LIMIT n</code> sets how many pages the agent needs at your page size, capped at 10,000 rows. The real server and Spark decide in the end; this is a client-side guard written from your page. Nothing leaves your browser. The same logic passes 12 checks in Node (12 pass, 0 fail).</p>
+</div></section>
+
+<section><div class="wrap">
+<p class="kicker">AI Software Engineer · remote</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build LLM systems that have to be right, and I check them the way this page checks your site.</p>
+<div class="grid">
+<div class="card"><h3>“LLM-based systems in production: tool calling, structured output, retrieval, evaluation”</h3><p>At Taiuo Tech I build FastAPI + Next.js workflows for US clients with structured response validation, so a model answer that doesn’t fit the schema never reaches the app.</p></div>
+<div class="card"><h3>“the harness that runs, limits, traces and evaluates” agents</h3><p>Human Graph is a set of voice agents I built on Ollama and Playwright, with an approval step and a receipt for every action. The preflight above is the same idea applied to run_query.</p></div>
+<div class="card"><h3>“how they fail”</h3><p>In LeafScope I measured 99.41% accuracy on internal data and 17.51% on external data, and I report the failure number next to the good one.</p></div>
+<div class="card"><h3>“Write the tests, docs and release notes for what you build”</h3><p>Every piece on this page ships with tests (7 and 12 pass) and a one-line command to verify it after deploy.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with Amsterdam (CET) and US hours, and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="cta">
+<h2 style="margin-top:0">Want the roadmap titles fixed this week?</h2>
+<p>I can set the template bindings, add the check to your publish routine, and start on MCP Server and agent-harness tickets.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/iomete">the code for this page</a></p>
+</div>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with IOMETE. Independent work sample prepared by Kanishk Thakar. IOMETE did not commission or review it.</div></footer>
+
+<script>
+// Preflight for one run_query call, from the rules on iomete.com/roadmap/mcp-server-for-ai-agents:
+// one SQL statement per call; read-only unless an admin allows writes; up to 100 rows per page
+// (admin-adjustable); paging up to 10,000 rows only when the query ends with its own LIMIT;
+// the discover-then-query prompt says "always include a LIMIT" and check with explain_query first.
+const WRITE = /\b(INSERT|UPDATE|DELETE|MERGE|CREATE|DROP|ALTER|TRUNCATE|REPLACE|GRANT|REVOKE|CALL|OPTIMIZE|VACUUM|MSCK|REFRESH|CACHE|UNCACHE|LOAD|COPY|SET|RESET|USE)\b/i;
+const READ_START = /^(SELECT|WITH|SHOW|DESCRIBE|DESC|EXPLAIN|VALUES|TABLE|FROM)\b/i;
+function strip(sql) {
+  // remove comments and string/identifier literals so keywords inside them don't count
+  return sql
+    .replace(/--[^\n]*/g, ' ')
+    .replace(/\/\*[\s\S]*?\*\//g, ' ')
+    .replace(/'(?:[^'\\]|\\.|'')*'/g, "''")
+    .replace(/"(?:[^"\\]|\\.)*"/g, '""')
+    .replace(/`[^`]*`/g, '``');
+}
+function statements(sql) {
+  return strip(sql).split(';').map(s => s.trim()).filter(Boolean);
+}
+function preflight(sql, { writesAllowed = false, pageSize = 100, wantRows = 100 } = {}) {
+  const st = statements(sql);
+  const out = { ok: true, issues: [], notes: [], kind: null, limit: null, pages: 0 };
+  if (st.length === 0) { out.ok = false; out.issues.push('Empty statement.'); return out; }
+  if (st.length > 1) { out.ok = false; out.issues.push(`${st.length} statements. run_query takes one SQL statement per call.`); }
+  const s = st[0];
+  const isWrite = WRITE.test(s) || !READ_START.test(s);
+  out.kind = isWrite ? 'write' : 'read';
+  if (isWrite && !writesAllowed) { out.ok = false; out.issues.push('Write statement, and writes are off (read-only is the default until an administrator allows them).'); }
+  const m = /\bLIMIT\s+(\d+)\s*$/i.exec(s);
+  out.limit = m ? Number(m[1]) : null;
+  if (out.kind === 'read' && /^(SELECT|WITH|FROM|TABLE|VALUES)\b/i.test(s)) {
+    if (out.limit === null) {
+      out.issues.push('No LIMIT at the end. The discover-then-query prompt says always include one, and without it you only get the first page.');
+      out.pages = 1; out.notes.push(`Returns at most ${pageSize} rows, no paging.`);
+    } else {
+      const reachable = Math.min(out.limit, 10000, wantRows);
+      out.pages = Math.ceil(reachable / pageSize);
+      out.notes.push(`Ends with LIMIT ${out.limit}: ${out.pages} page(s) of up to ${pageSize} rows to read ${reachable} rows.`);
+      if (wantRows > 10000) out.issues.push('Paging stops at 10,000 rows, so this many rows cannot come back through the agent.');
+      if (out.limit < wantRows) out.notes.push(`LIMIT ${out.limit} is below the ${wantRows} rows you want.`);
+    }
+    out.notes.push('Next: explain_query for the plan and risk rating before run_query.');
+  }
+  return out;
+}
+
+
+(function(){
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])}
+function run(){
+  const r=preflight($('sql').value,{writesAllowed:$('writes').checked,pageSize:Math.max(1,+$('page').value||100),wantRows:Math.max(1,+$('want').value||100)});
+  let h=`<b>${r.ok&&!r.issues.length?'<span class="good">Good to send.</span>':r.ok?'<span class="good">Allowed</span>, with warnings.':'<span class="bad">Would be refused.</span>'}</b> Statement type: <b>${r.kind||'—'}</b>${r.limit!==null?` · LIMIT ${r.limit}`:''}${r.pages?` · ${r.pages} page(s)`:''}.`;
+  if(r.issues.length)h+='<ul>'+r.issues.map(i=>`<li class="bad">${esc(i)}</li>`).join('')+'</ul>';
+  if(r.notes.length)h+='<ul>'+r.notes.map(i=>`<li>${esc(i)}</li>`).join('')+'</ul>';
+  $('out').innerHTML=h;
+}
+$('ex').onchange=()=>{if($('ex').value){$('sql').value=$('ex').value;const m=/LIMIT (\d+)/.exec($('ex').value);if(m)$('want').value=m[1];run()}};
+['sql','want','page','writes'].forEach(id=>$(id).addEventListener('input',run));$('writes').addEventListener('change',run);
+run();
+})();
+</script>
+</body>
+</html>
