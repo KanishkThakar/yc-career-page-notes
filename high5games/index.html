@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>"Submit your resume" reloads the page · a job sample by Kanishk Thakar</title>
+<meta name="description" content="On high5games.com the Submit your resume button, the consent banner's Privacy Policy link and the contact email all point nowhere. The fix, a link check, and a model drift monitor for the Machine Learning Engineer role.">
+<meta property="og:title" content="&quot;Submit your resume&quot; reloads the page · a job sample by Kanishk Thakar">
+<meta property="og:description" content="Three links on high5games.com go nowhere, one of them on all 231 sitemap pages. Fix, check, and an in-browser drift monitor for the ML Engineer role.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/high5games/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#000;--paper:#fff;--gold:#efa31c;--gold2:#fec014;--amber:#e8a512;--grey:#707070;--line:#e2e2e2;--slate:#3f404b;--bad:#c0392b;--good:#1e7d4f;--r:10px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.6 Roboto,system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-x:hidden}
+a{color:#8a5a00}
+h1,h2,h3{font-family:"Roboto Slab",Georgia,serif;line-height:1.15;margin:0 0 .6rem}
+h1{font-size:clamp(2rem,6vw,3.3rem)}
+h2{font-size:clamp(1.5rem,4.2vw,2.2rem)}
+h3{font-size:1.15rem}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.notice{background:var(--slate);color:#fff;font-size:.85rem;padding:.5rem 0;text-align:center}
+header.hero{background:#000;color:#fff;padding:56px 0 48px}
+.hero .byline{color:#bbb;font-size:.95rem;margin-bottom:1.2rem}
+blockquote{margin:0 0 1.4rem;padding:.8rem 1rem;border-left:4px solid var(--gold);background:#111;border-radius:0 var(--r) var(--r) 0;font-family:ui-monospace,Menlo,monospace;font-size:.88rem;color:#f3e2bd;overflow-wrap:anywhere}
+blockquote cite{display:block;font-family:Roboto,sans-serif;color:#999;font-style:normal;font-size:.8rem;margin-top:.4rem}
+.hero p.lede{font-size:1.1rem;max-width:44rem;color:#e8e8e8}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.4rem}
+.btn{display:inline-block;padding:.75rem 1.3rem;border-radius:var(--r);font-weight:700;text-decoration:none;text-transform:uppercase;letter-spacing:.04em;font-size:.88rem}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#000}
+.btn.line{border:2px solid var(--gold);color:var(--gold)}
+section{padding:52px 0;border-bottom:1px solid var(--line)}
+section.dark{background:#0b0b0b;color:#eee;border-bottom:0}
+section.dark a{color:var(--gold2)}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:1rem}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:1rem;background:#fff}
+section.dark .card{background:#141414;border-color:#2a2a2a}
+.card .k{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--grey)}
+section.dark .card .k{color:#aaa}
+.card code{font-size:.82rem;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:.1rem .5rem;border-radius:20px}
+.tag.bad{background:#fde8e6;color:var(--bad)}
+.tag.good{background:#e4f4ec;color:var(--good)}
+.tag.warn{background:#fff3d6;color:#8a5a00}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:520px}
+th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#faf6ec;font-weight:700}
+pre{background:#111;color:#f1f1f1;border-radius:var(--r);padding:1rem;overflow-x:auto;font-size:.82rem;line-height:1.5}
+pre .c{color:#9a9a9a}
+details{border:1px solid var(--line);border-radius:var(--r);padding:.8rem 1rem;margin-top:1rem}
+summary{cursor:pointer;font-weight:700}
+ul.tight li{margin:.25rem 0}
+/* demo */
+.demo{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:860px){.demo{grid-template-columns:320px 1fr}}
+.ctl label{display:block;font-size:.9rem;margin:.7rem 0 .2rem}
+.ctl input[type=range]{width:100%;accent-color:var(--gold)}
+.ctl select,.ctl button{font:inherit;padding:.45rem .6rem;border-radius:8px;border:1px solid #444;background:#1b1b1b;color:#eee;width:100%}
+.ctl button{background:var(--gold);color:#000;border:0;font-weight:700;cursor:pointer;margin-top:.8rem}
+.val{float:right;color:var(--gold2);font-variant-numeric:tabular-nums}
+.feat{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:600px){.feat{grid-template-columns:1fr 1fr}}
+.fbox{background:#141414;border:1px solid #2a2a2a;border-radius:var(--r);padding:.8rem}
+.fbox h4{margin:0 0 .3rem;font-size:.95rem;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bars{display:flex;align-items:flex-end;gap:3px;height:70px;margin:.4rem 0}
+.bars div{flex:1;display:flex;align-items:flex-end;gap:1px;height:100%}
+.bars span{flex:1;display:block;border-radius:2px 2px 0 0}
+.b0{background:#5b5b5b}.b1{background:var(--gold)}
+.metric{font-size:.82rem;color:#bbb;font-variant-numeric:tabular-nums}
+.alertbox{background:#141414;border:1px solid #2a2a2a;border-radius:var(--r);padding:1rem;font-family:ui-monospace,Menlo,monospace;font-size:.82rem;white-space:pre-wrap;overflow-wrap:anywhere;color:#eee}
+.tests{font-size:.85rem;color:#bbb;margin-top:.6rem}
+.fit{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.fit .card h3{font-size:1.02rem}
+footer{padding:28px 0 48px;color:var(--grey);font-size:.88rem}
+.cta{background:#faf6ec}
+</style>
+</head>
+<body>
+<div class="notice">Independent engineering work sample · not affiliated with High 5 Games</div>
+
+<header class="hero">
+<div class="wrap">
+<div class="byline">Kanishk Thakar · 12 December 2026 · for Machine Learning Engineer with an Agentic Focus (remote, India)</div>
+<blockquote>&lt;a href=""&gt;SUBMIT YOUR RESUME&lt;/a&gt;<cite>high5games.com/about/careers/, page source, fetched 12 Dec 2026 03:15 UTC</cite></blockquote>
+<h1>Click "Submit your resume".<br>You land on the same page.</h1>
+<p class="lede">Your careers page asks people who don't see a fitting role to send a resume. The button has an empty link, so it reloads the careers page. The contact page's email line is an empty <code>mailto:</code>, and the cookie banner's "Privacy Policy" link is empty on all 231 sitemap pages. I wrote the theme fix and a check that fails today and passes on a patched copy. For the role itself I built a feature-drift monitor for player data that runs in the browser.</p>
+<div class="btns"><a class="btn gold" href="#demo">Try the drift monitor</a><a class="btn line" href="#found">See the evidence</a></div>
+</div>
+</header>
+
+<section>
+<div class="wrap">
+<h2>Live evidence, 12 Dec 2026</h2>
+<p>Fetched with curl and a Python script between 03:15 and 03:22 UTC, then checked again at 03:24 UTC with the same result. Passive reads only.</p>
+<div class="strip">
+<div class="card"><div class="k">Link 1 of 3 · careers page</div><p><code>&lt;a href=""&gt;SUBMIT YOUR RESUME&lt;/a&gt;</code></p><span class="tag bad">reloads /about/careers/</span></div>
+<div class="card"><div class="k">Link 2 of 3 · contact page</div><p><code>&lt;div class="address__email"&gt;&lt;a href="mailto:"&gt;&lt;/a&gt;&lt;/div&gt;</code></p><span class="tag bad">no address, no text</span></div>
+<div class="card"><div class="k">Link 3 of 3 · consent banner, every page</div><p><code>By using our website you consent to our &lt;a href=""&gt;Privacy Policy&lt;/a&gt;</code></p><span class="tag bad">231 of 231 pages</span></div>
+<div class="card"><div class="k">Where the policy actually is</div><p><code>https://high5games.com/privacy-policy/</code></p><span class="tag good">200, in the footer</span></div>
+</div>
+</div>
+</section>
+
+<section id="found">
+<div class="wrap">
+<h2>Three empty links. One of them on every page.</h2>
+<p>An empty <code>href</code> is a valid link to the current page. The browser follows it, the page reloads, and nothing tells the visitor what went wrong. Someone sending a speculative resume gets no form, no address and no message. The contact page has a slot for an email under the Delaware office, and it renders as nothing. On a site that carries supplier licences from New Jersey, Michigan, Ontario and Alberta, the consent line's own link to the privacy policy should open it.</p>
+<p>The search for another route: the careers page names no email, the contact page's only email slot is empty, and 0 of 231 sitemap pages publish a recruiting address. The working path is the "View all jobs" button, which opens the BambooHR board (14 open roles today).</p>
+<div class="tablewrap"><table>
+<tr><th>Checked 12 Dec 2026</th><th>Today</th><th>Expected</th></tr>
+<tr><td>"Submit your resume" target</td><td><code>href=""</code> (same page)</td><td>BambooHR general application or a recruiting mailto</td></tr>
+<tr><td>Contact page email</td><td><code>mailto:</code> with no address, no text</td><td>An address, or no element</td></tr>
+<tr><td>Consent banner "Privacy Policy"</td><td><code>href=""</code> on 231 / 231 sitemap pages</td><td><code>/privacy-policy/</code> (returns 200)</td></tr>
+<tr><td>Link check on careers + contact</td><td>pass 88, fail 4</td><td>pass 91, fail 0 (patched copies)</td></tr>
+<tr><td>Sitemap named in robots.txt</td><td><code>www.high5games.com/sitemap.xml</code> → 404</td><td>200 (the apex <code>/sitemap.xml</code> works)</td></tr>
+</table></div>
+
+<details>
+<summary>Full audit (231 sitemap URLs, 4 key pages, 49 links)</summary>
+<p><b>Routing and SEO.</b> robots.txt names one sitemap, <code>https://www.high5games.com/sitemap.xml</code>, which answers 404; <code>https://www.high5games.com/</code> itself 301s to the apex, but the sitemap path on www does not. The apex <code>/sitemap.xml</code> 301s to <code>/sitemap_index.xml</code> (Yoast) with 3 child sitemaps and 231 URLs. 231 of 231 answer 200 with no redirect (130 needed a slower retry after HTTP 429 at 4 parallel requests; 0 failed in the end). 231 of 231 are self-canonical, robots meta <code>index, follow</code>, <code>lang="en-US"</code>, valid JSON-LD (0 parse errors), 0 hreflang. 219 of 231 have no meta description; 157 titles are over 60 characters; 0 duplicate titles. 225 of 231 have no <code>h1</code> (headings are styled divs); 61 have no <code>og:image</code>. A made-up path returns a real 404.</p>
+<p><b>Links.</b> 49 unique links on home, careers, contact and legal notices: 46 return 200, plus the 3 empty links above. A commented-out "Client Area" link to <code>index.html</code> sits in the HTML of every page but is not rendered. The homepage hero has a second empty <code>href</code> on its "Try it" button.</p>
+<p><b>Accessibility basics.</b> 4,353 images across the sitemap, 1 without <code>alt</code>. The contact email anchor has no text, so a screen reader announces an empty link. Brand gold on white (#efa31c on #fff) measures 2.1:1, under the 4.5:1 body-text minimum; on black it measures 9.9:1.</p>
+<p><b>Performance basics.</b> Homepage HTML is 78 KB with 14 external scripts (jQuery from ajax.googleapis.com, Swiper, Select2, WOW, Jetpack stats) and 7 stylesheets; the 7 stylesheets and 2 scripts (jQuery, respond.js) sit in <code>&lt;head&gt;</code> and block rendering, the other 12 scripts load at the end of the body. Sitemap pages average 67 KB of HTML.</p>
+<p><b>Passive security hygiene.</b> <code>http://high5games.com/</code> answers 200 over plain HTTP with no redirect, and no <code>Strict-Transport-Security</code> header is sent. CSP is <code>frame-ancestors 'self'</code> only, X-Frame-Options SAMEORIGIN is set, no Referrer-Policy or Permissions-Policy. <code>/.well-known/security.txt</code> returns 404. No source maps referenced from the HTML.</p>
+<p><b>Functional check.</b> As a visitor: careers page → "Submit your resume" → same page reloads. Contact page → email slot → nothing to click. Consent banner → "Privacy Policy" → same page reloads. "View all jobs" → BambooHR board with 14 roles, works.</p>
+</details>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>Give each link a real target.</h2>
+<p>The three links come from the <code>h5g</code> theme. The careers button and the contact email print a custom field that is empty; the banner hardcodes <code>href=""</code>. The fix reads WordPress's own privacy-policy setting for the banner, falls back to the BambooHR board for the resume button, and prints nothing when an email field is empty.</p>
+<p>It changes no copy, layout or styling, and it leaves the BambooHR board, the age gate and the cookie script alone.</p>
+<pre><span class="c">// footer.php: consent banner</span>
+By using our website you consent to our &lt;br class="mobile-visible"/&gt;
+&lt;a href="&lt;?php echo esc_url( get_privacy_policy_url() ?: home_url( '/privacy-policy/' ) ); ?&gt;"&gt;&lt;span&gt;Privacy Policy&lt;/span&gt;&lt;/a&gt;
+
+<span class="c">// page-careers.php: "Submit your resume"</span>
+&lt;?php $resume = get_field( 'submit_link' ) ?: 'https://high5games.bamboohr.com/careers'; ?&gt;
+&lt;a href="&lt;?php echo esc_url( $resume ); ?&gt;"&gt;SUBMIT YOUR RESUME&lt;/a&gt;
+
+<span class="c">// page-contact.php: only print an email that exists</span>
+&lt;?php $email = sanitize_email( get_sub_field( 'email' ) ); if ( $email ) : ?&gt;
+  &lt;div class="address__email"&gt;&lt;a href="mailto:&lt;?php echo antispambot( $email ); ?&gt;"&gt;&lt;?php echo antispambot( $email ); ?&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;?php endif; ?&gt;</pre>
+<p>The check fails on any <code>href=""</code> or bare <code>mailto:</code>, ignoring HTML comments:</p>
+<pre>$ python3 check_links.py https://high5games.com/about/careers/ https://high5games.com/about/contact-us/
+FAIL .../about/careers/ :: "SUBMIT YOUR RESUME" -&gt; href=""
+FAIL .../about/careers/ :: "Privacy Policy" -&gt; href=""
+FAIL .../about/contact-us/ :: "(no text)" -&gt; href="mailto:"
+FAIL .../about/contact-us/ :: "Privacy Policy" -&gt; href=""
+pass 88, fail 4
+
+$ python3 check_links.py careers.patched.html contact.patched.html
+pass 91, fail 0</pre>
+<p>One line to prove it after deploy:</p>
+<pre>curl -s https://high5games.com/about/careers/ | grep -c 'href=""'   <span class="c"># 2 today, 0 after the fix</span></pre>
+</div>
+</section>
+
+<section class="dark" id="demo">
+<div class="wrap">
+<h2>For the job: a feature-drift monitor for player data</h2>
+<p>The posting asks for "model monitoring and observability to detect model drift, bias, and performance degradation, leveraging tools like Vertex AI Model Monitoring". This demo compares a training baseline with a serving window for five player-session features, scores each one the way Vertex AI Model Monitoring does (Jensen-Shannon divergence for numeric features, L-infinity distance for categorical ones, alert at 0.3 by default), adds PSI as a second opinion, and drafts the on-call note. Move a slider to simulate a promo or a new market. The data is synthetic and generated in your browser; nothing is uploaded.</p>
+<div class="demo">
+<div class="ctl">
+<label>Scenario <select id="scn">
+<option value="none">No change (same population)</option>
+<option value="promo">Boosted-spins promo week</option>
+<option value="market">New market launch (more mobile, new players)</option>
+<option value="bug">Client bug: bet size logged in cents</option>
+</select></label>
+<label>Spins per minute shift <span class="val" id="v_spins"></span><input type="range" id="spins" min="-30" max="60" value="0"></label>
+<label>Session length shift <span class="val" id="v_sess"></span><input type="range" id="sess" min="-50" max="80" value="0"></label>
+<label>Bet size multiplier <span class="val" id="v_bet"></span><input type="range" id="bet" min="50" max="10000" step="50" value="100"></label>
+<label>Mobile share of sessions <span class="val" id="v_mob"></span><input type="range" id="mob" min="10" max="95" value="62"></label>
+<label>New players (first 7 days) <span class="val" id="v_new"></span><input type="range" id="newp" min="2" max="70" value="18"></label>
+<label>Alert threshold <span class="val" id="v_thr"></span><input type="range" id="thr" min="5" max="60" value="30"></label>
+<button id="reseed">New random sample</button>
+<div class="tests" id="tests"></div>
+</div>
+<div>
+<div class="feat" id="feat"></div>
+<h3 style="margin-top:1.2rem">Draft on-call note</h3>
+<div class="alertbox" id="note"></div>
+</div>
+</div>
+<p style="margin-top:1.2rem"><b>How it works.</b> Each run draws 5,000 baseline and 5,000 serving sessions from seeded generators (log-normal session length and bet size, gamma spins per minute, two categorical features). Numeric features are binned on the baseline's deciles so both windows share edges; Jensen-Shannon divergence (base 2, 0 to 1) and PSI are computed per feature, and L-infinity is the largest change in any category's share. A feature alerts when its Vertex-style score crosses the threshold; the note ranks alerts, says which ones look like a logging change rather than player behaviour (a ×100 jump in one feature with the others still), and leaves the decision to retrain to a person. Self-tests run on load.</p>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>Machine Learning Engineer · remote</h2>
+<h3>Why I'd be good at this.</h3>
+<p>I'm Kanishk, an engineer from Mumbai studying Data Science at NMIMS. I build models and the checks around them, then ship them in Python and TypeScript.</p>
+<div class="fit">
+<div class="card"><h3>Model monitoring and observability</h3><p>In the LeafScope study I co-authored, ResNet-34 scored 99.41% on internal data and 17.51% on 99 external PlantDoc images. Measuring that domain shift is the same problem as the drift monitor above.</p></div>
+<div class="card"><h3>Deploy ML models to production</h3><p>At Taiuo Tech I built skin-analysis workflows across FastAPI, Next.js and Expo for US clients, with local vision models, photo-quality gates and structured response validation in front of users.</p></div>
+<div class="card"><h3>Python and ML frameworks</h3><p>PyTorch, TensorFlow/Keras, Hugging Face and Docker day to day. In my Hindi voice LoRA lab I ran held-out evaluation with loss, WER, CER and synthesis timing, with checkpoint-resume checks.</p></div>
+<div class="card"><h3>LangGraph / agentic workflows</h3><p>Human Graph turns spoken requests into structured agent actions with action-bound approvals, cancellation and receipts. In a regulated setting like real-money gaming, an agent should propose and a person should approve.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US/EU hours and can start immediately.</p></div>
+</div>
+</div>
+</section>
+
+<section class="cta">
+<div class="wrap">
+<h2>Want the three links fixed this week?</h2>
+<p>I can ship the theme patch with the link check in CI, add the www sitemap redirect, and set up drift monitoring on one production model as a first task.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/high5games">code for this page</a></p>
+</div>
+</section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 December 2026. Not affiliated with High 5 Games. High 5 Games did not commission or review it.</div></footer>
+
+<script id="core">
+function rng(seed){let s=seed>>>0;return function(){s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+function normal(r){let u=0,v=0;while(u===0)u=r();while(v===0)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function gamma(r,k,th){/* Marsaglia-Tsang, k>=1 */const d=k-1/3,c=1/Math.sqrt(9*d);for(;;){let x,v;do{x=normal(r);v=1+c*x}while(v<=0);v=v*v*v;const u=r();if(u<1-0.0331*x*x*x*x||Math.log(u)<0.5*x*x+d*(1-v+Math.log(v)))return d*v*th}}
+function sample(seed,n,p){const r=rng(seed),rows=[];for(let i=0;i<n;i++){const isNew=r()<p.newShare;const mob=r()<p.mobileShare;
+ rows.push({session_min:Math.exp(Math.log(14)+0.6*normal(r))*p.sessMul*(isNew?0.8:1),
+ spins_per_min:gamma(r,6,1.6)*p.spinMul,
+ bet_size:Math.exp(Math.log(0.6)+0.9*normal(r))*p.betMul,
+ device:mob?'mobile':(r()<0.7?'desktop':'tablet'),
+ tenure:isNew?'new (<7d)':(r()<0.5?'7-90d':'90d+')})}return rows}
+function quantileEdges(vals,k){const s=[...vals].sort((a,b)=>a-b),e=[];for(let i=1;i<k;i++)e.push(s[Math.floor(i*s.length/k)]);return e}
+function hist(vals,edges){const h=new Array(edges.length+1).fill(0);for(const v of vals){let j=0;while(j<edges.length&&v>=edges[j])j++;h[j]++}const n=vals.length;return h.map(c=>c/n)}
+function jsd(p,q){const eps=1e-12;let s=0;for(let i=0;i<p.length;i++){const m=(p[i]+q[i])/2;if(p[i]>0)s+=0.5*p[i]*Math.log2(p[i]/Math.max(m,eps));if(q[i]>0)s+=0.5*q[i]*Math.log2(q[i]/Math.max(m,eps))}return Math.max(0,s)}
+function psi(p,q){const eps=1e-4;let s=0;for(let i=0;i<p.length;i++){const a=Math.max(p[i],eps),b=Math.max(q[i],eps);s+=(b-a)*Math.log(b/a)}return s}
+function catDist(vals,cats){const n=vals.length;return cats.map(c=>vals.filter(v=>v===c).length/n)}
+function linf(p,q){let m=0;for(let i=0;i<p.length;i++)m=Math.max(m,Math.abs(p[i]-q[i]));return m}
+const NUM=['session_min','spins_per_min','bet_size'],CAT={device:['mobile','desktop','tablet'],tenure:['new (<7d)','7-90d','90d+']};
+function score(base,serve){const out=[];for(const f of NUM){const e=quantileEdges(base.map(r=>r[f]),10);const p=hist(base.map(r=>r[f]),e),q=hist(serve.map(r=>r[f]),e);
+ const mb=base.reduce((a,r)=>a+r[f],0)/base.length,ms=serve.reduce((a,r)=>a+r[f],0)/serve.length;
+ out.push({feature:f,kind:'numeric',method:'Jensen-Shannon',score:jsd(p,q),psi:psi(p,q),p,q,ratio:ms/mb})}
+ for(const f in CAT){const p=catDist(base.map(r=>r[f]),CAT[f]),q=catDist(serve.map(r=>r[f]),CAT[f]);out.push({feature:f,kind:'categorical',method:'L-infinity',score:linf(p,q),psi:psi(p,q),p,q,labels:CAT[f]})}return out}
+function triage(scores,thr){const al=scores.filter(s=>s.score>=thr).sort((a,b)=>b.score-a.score);const unit=al.filter(s=>s.kind==='numeric'&&(s.ratio>=50||s.ratio<=0.02));return{alerts:al,unit}}
+</script>
+<script>
+const BASE={newShare:.18,mobileShare:.62,sessMul:1,spinMul:1,betMul:1};
+const $=id=>document.getElementById(id);let seed=20261212;
+const SC={none:{spins:0,sess:0,bet:100,mob:62,newp:18},promo:{spins:60,sess:45,bet:100,mob:66,newp:22},market:{spins:5,sess:-20,bet:80,mob:85,newp:55},bug:{spins:0,sess:0,bet:10000,mob:62,newp:18}};
+function params(){return{spinMul:1+$('spins').value/100,sessMul:1+$('sess').value/100,betMul:$('bet').value/100,mobileShare:$('mob').value/100,newShare:$('newp').value/100}}
+function fmt(x){return x<0.001?x.toExponential(1):x.toFixed(3)}
+function render(){
+ $('v_spins').textContent=($('spins').value>0?'+':'')+$('spins').value+'%';$('v_sess').textContent=($('sess').value>0?'+':'')+$('sess').value+'%';
+ $('v_bet').textContent='×'+($('bet').value/100).toFixed(2);$('v_mob').textContent=$('mob').value+'%';$('v_new').textContent=$('newp').value+'%';
+ const thr=$('thr').value/100;$('v_thr').textContent=thr.toFixed(2);
+ const base=sample(seed,5000,BASE),serve=sample(seed+1,5000,params());const sc=score(base,serve),t=triage(sc,thr);
+ $('feat').innerHTML=sc.map(s=>{const st=s.score>=thr?'<span class="tag bad">alert</span>':(s.score>=thr/2?'<span class="tag warn">watch</span>':'<span class="tag good">ok</span>');
+  const mx=Math.max(...s.p,...s.q);const bars=s.p.map((v,i)=>`<div><span class="b0" style="height:${(v/mx*100).toFixed(1)}%"></span><span class="b1" style="height:${(s.q[i]/mx*100).toFixed(1)}%"></span></div>`).join('');
+  return `<div class="fbox"><h4><span>${s.feature}</span>${st}</h4><div class="bars" aria-label="baseline grey, serving gold">${bars}</div><div class="metric">${s.method}: <b>${fmt(s.score)}</b> · PSI ${fmt(s.psi)}${s.ratio?` · mean ×${s.ratio.toFixed(2)}`:''}</div></div>`}).join('');
+ const L=[];const ts=new Date().toISOString().slice(0,16).replace('T',' ');
+ L.push(`[${ts} UTC] drift check · 5,000 baseline vs 5,000 serving sessions · threshold ${thr.toFixed(2)}`);
+ if(!t.alerts.length)L.push('No feature crossed the threshold. No action.');
+ else{L.push(`${t.alerts.length} of ${sc.length} features alerting:`);t.alerts.forEach(a=>L.push(`  - ${a.feature}: ${a.method} ${fmt(a.score)} (PSI ${fmt(a.psi)})`));
+  if(t.unit.length)L.push(`Likely logging change, not player behaviour: ${t.unit.map(u=>`${u.feature} mean ×${u.ratio.toFixed(1)}`).join(', ')}. Check the client release before touching the model.`);
+  const beh=t.alerts.filter(a=>!t.unit.includes(a));if(beh.length)L.push(`Behaviour shift in ${beh.map(b=>b.feature).join(', ')}: compare model calibration on this window before retraining.`);
+  L.push('Proposed: open a ticket and attach this window. Retraining needs a person to approve.')}
+ $('note').textContent=L.join('\n')}
+['spins','sess','bet','mob','newp','thr'].forEach(id=>$(id).addEventListener('input',render));
+$('scn').addEventListener('change',e=>{const s=SC[e.target.value];for(const k in s)$(k).value=s[k];render()});
+$('reseed').addEventListener('click',()=>{seed+=2;render()});
+function selfTests(){const T=[];const ok=(n,c)=>T.push([n,!!c]);
+ const p=[.25,.25,.25,.25];ok('JSD of identical = 0',jsd(p,p)<1e-12);ok('JSD of disjoint = 1',Math.abs(jsd([1,0],[0,1])-1)<1e-9);
+ ok('JSD symmetric',Math.abs(jsd([.7,.3],[.2,.8])-jsd([.2,.8],[.7,.3]))<1e-12);ok('PSI of identical = 0',psi(p,p)===0);
+ ok('L-inf known value',Math.abs(linf([.6,.3,.1],[.4,.3,.3])-.2)<1e-12);ok('deciles give ~10% bins',hist(Array.from({length:1000},(_,i)=>i),quantileEdges(Array.from({length:1000},(_,i)=>i),10)).every(v=>Math.abs(v-.1)<.002));
+ const b=sample(1,5000,BASE),s0=score(b,sample(2,5000,BASE));ok('no change: 0 alerts at 0.3',triage(s0,.3).alerts.length===0);
+ const sb=score(b,sample(2,5000,Object.assign({},BASE,{betMul:100})));const tb=triage(sb,.3);ok('cents bug: bet_size alerts',tb.alerts.some(a=>a.feature==='bet_size'));ok('cents bug flagged as logging',tb.unit.some(a=>a.feature==='bet_size'));
+ const sm=score(b,sample(2,5000,Object.assign({},BASE,{mobileShare:.95})));ok('mobile 62%→95%: device alerts',triage(sm,.3).alerts.some(a=>a.feature==='device'));
+ ok('same seed is reproducible',JSON.stringify(sample(7,50,BASE))===JSON.stringify(sample(7,50,BASE)));
+ const f=T.filter(t=>!t[1]);$('tests').textContent=`Self-tests: pass ${T.length-f.length}, fail ${f.length}${f.length?' ('+f.map(x=>x[0]).join('; ')+')':''}`;return T}
+selfTests();render();
+</script>
+</body>
+</html>
