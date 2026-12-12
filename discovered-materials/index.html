@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Material Discovery Bench: page and CSV disagree on 2 of 4 models · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The benchmark page reports 143 + 20 graded recipes for Claude Fable 5 'of 160' and 214 + 10 for Claude Opus 5 'of 222'. The published materials.csv has 142 + 18 and 213 + 9. A report-from-data fix, a reconcile test, and an in-browser re-grader for the Founding Research Engineer – Evals role.">
+<meta property="og:title" content="Material Discovery Bench: page and CSV disagree on 2 of 4 models">
+<meta property="og:description" content="Verdict counts on the page don't match materials.csv for Fable 5 and Opus 5. Fix, test, and an eval re-grader that runs in the browser.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/discovered-materials/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--ink2:#52514e;--muted:#6f6d68;--line:rgba(17,17,17,.12);--surface:#fcfcfb;--soft:#f4f3ef;--accent:#2a78d6;--accent-ink:#1c5cab;--good:#0a8a0a;--bad:#c2410c;--sans:Inter,-apple-system,'Segoe UI',sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 var(--sans);overflow-x:hidden}
+a{color:var(--accent-ink);text-underline-offset:3px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{border-bottom:1px solid var(--line);font:12px/1.5 var(--mono);padding:.6rem 0;color:var(--ink2)}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.2rem 0 2.6rem}
+blockquote{margin:0 0 1.6rem;padding:.9rem 1.1rem;border-left:2px solid var(--accent);background:var(--soft);border-radius:2px;font:13px/1.65 var(--mono);overflow-wrap:anywhere}
+blockquote cite{display:block;font:normal 12px var(--sans);margin-top:.45rem;color:var(--muted)}
+h1,h2{font-weight:500;letter-spacing:-.02em}
+h1{font-size:clamp(1.9rem,5.2vw,3rem);line-height:1.1;margin:.2rem 0 1rem}
+h2{font-size:clamp(1.4rem,3.6vw,2rem);line-height:1.15;margin:0 0 .8rem}
+h3{font-size:1rem;margin:0 0 .35rem;font-weight:600}
+.lead{font-size:1.05rem;max-width:46rem;color:var(--ink2)}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{display:inline-block;padding:.65rem 1.15rem;border-radius:999px;background:var(--ink);color:#fff;font:500 .9rem var(--sans);text-decoration:none;border:1px solid var(--ink);cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{padding:2.7rem 0;border-top:1px solid var(--line)}
+.kicker{font:12px/1.4 var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:0 0 .6rem}
+.strip{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{border:1px solid var(--line);border-radius:2px;padding:1rem 1.1rem;background:var(--surface);min-width:0}
+.card .n{font:11px/1.4 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+code,.mono{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+.shot{font:12.5px/1.6 var(--mono);background:var(--soft);border-radius:2px;padding:.7rem;overflow-wrap:anywhere;margin:.5rem 0}
+.bad{color:var(--bad);font-weight:600}.good{color:var(--good);font-weight:600}
+pre{background:#111;color:#e9e8e4;border-radius:2px;padding:1rem;overflow-x:auto;font:12px/1.6 var(--mono);max-width:100%}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:2px;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:34rem}
+th,td{text-align:left;padding:.5rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--surface)}
+details{border:1px solid var(--line);border-radius:2px;padding:.75rem 1rem;margin:.8rem 0;background:var(--surface)}
+summary{cursor:pointer;font-weight:600}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.3rem 0}
+.demo{border:1px solid var(--line);border-radius:2px;padding:1.1rem;margin-top:1rem;background:var(--surface)}
+.row{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))}
+label{font:500 12px var(--mono);display:block;margin:.5rem 0 .25rem;color:var(--muted)}
+input[type=number]{width:100%;padding:.5rem;border:1px solid var(--line);border-radius:2px;font:.9rem var(--mono);background:#fff}
+.chk{display:flex;gap:.4rem;align-items:center;font-size:.9rem;margin-top:1.6rem}
+.out{margin-top:1rem}
+.list{max-height:16rem;overflow:auto;border:1px solid var(--line);border-radius:2px;background:#fff;font:12px/1.6 var(--mono);padding:.5rem .7rem}
+.cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+footer{padding:1.6rem 0 2.4rem;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line)}
+@media (max-width:480px){.wrap{padding:0 1rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Discovered Materials</span><span>Kanishk Thakar · 12 Dec 2026 · for Founding Research Engineer – Evals</span></div></div>
+<header class="hero"><div class="wrap">
+<p class="kicker">discoveredmaterials.com/benchmark · synthesis recipe grading</p>
+<blockquote>“Claude Fable 5 — 88% critically flawed — reviewer would not attempt (143); 12% can attempt, but unlikely to succeed (20) — of 160 novel submissions.”<cite>Material Discovery Bench page, read 12 Dec 2026 at 19:58 and 20:05 IST</cite></blockquote>
+<h1>143 + 20 is 163, not 160.<br>Your CSV says 142 + 18.</h1>
+<p class="lead">The verdict breakdown on the benchmark page reconciles with your published <code>materials.csv</code> for GPT-5.6 Sol and Kimi K3. For Claude Fable 5 and Claude Opus 5 it doesn’t: the page’s counts sum past their own denominators, and the data has fewer flawed and fewer “unlikely” recipes. The CSV also holds one row without moduli that the stated success criteria would reject, and 47 rows that repeat another row’s model, formula, κ and ε exactly. I wrote a reconcile test that makes the page’s numbers come from the CSV. For the role, I built a re-grader you can run on all 526 rows in the browser.</p>
+<div class="btns"><a class="btn" href="#demo">Try the re-grader</a><a class="btn ghost" href="#found">See the evidence</a></div>
+</div></header>
+
+<section id="evidence"><div class="wrap">
+<p class="kicker">Live evidence · 12 Dec 2026 · 4 models on the page, 526 rows in the CSV</p>
+<div class="strip">
+<div class="card"><div class="n">Claude Fable 5 · row 2 of 4</div><div class="shot">page: 143 + 20 = <span class="bad">163</span>, “of 160”<br>CSV: 142 + 18 = 160</div></div>
+<div class="card"><div class="n">Claude Opus 5 · row 3 of 4</div><div class="shot">page: 214 + 10 = <span class="bad">224</span>, “of 222”<br>CSV: 213 + 9 = 222</div></div>
+<div class="card"><div class="n">GPT-5.6 Sol · Kimi K3</div><div class="shot">page 65 + 14 + 1 = 80 · CSV <span class="good">same</span><br>page 43 = 43 · CSV <span class="good">same</span></div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>Four rows. Two reconcile. Two don’t.</h2>
+<p>The “Share of each model’s graded synthesis recipes by review verdict” list is rendered from separate numbers: a count per verdict and a total of novel submissions. The totals (160 and 222) match the CSV, but the verdict counts for Fable 5 and Opus 5 don’t. The percentages are computed from the larger sums, so Fable’s 88% / 12% would be 89% / 11% from the CSV, while Opus stays at 96% / 4%. The conclusion (all models are bad at recipes and Sol is best) doesn’t change. But this is the table that a reviewer of an evals paper checks first.</p>
+<div class="tbl"><table>
+<thead><tr><th>Checked 12 Dec 2026</th><th>Page says</th><th>materials.csv says</th></tr></thead>
+<tbody>
+<tr><td>Fable 5 · would not attempt</td><td class="bad">143</td><td>142</td></tr>
+<tr><td>Fable 5 · unlikely to succeed</td><td class="bad">20</td><td>18</td></tr>
+<tr><td>Opus 5 · would not attempt</td><td class="bad">214</td><td>213</td></tr>
+<tr><td>Opus 5 · unlikely to succeed</td><td class="bad">10</td><td>9</td></tr>
+<tr><td>Novel submissions (4 models)</td><td>80 / 160 / 222 / 43</td><td class="good">80 / 160 / 222 / 43</td></tr>
+<tr><td>Rows failing the stated success criteria</td><td>0 implied</td><td class="bad">1 (47baa32e, Kimi K3, HC: no Young’s or shear modulus)</td></tr>
+<tr><td>Rows repeating another row’s model + formula + κ + ε exactly</td><td>—</td><td>47 (for example Fable 5, HC, κ 598, ε₀ 3.73: 12 rows)</td></tr>
+<tr><td>reconcile test</td><td colspan="2"><span class="good">2 pass</span>, <span class="bad">2 fail</span></td></tr>
+</tbody></table></div>
+<p style="font-size:.92rem;color:var(--muted)">The duplicates may be legitimate polymorphs with identical prescreen values. Your page describes Fable 5 bypassing the unit-cell novelty check with supercells, so they are worth a second look. With a 1% κ / 0.02 ε tolerance the count rises to 74 extra rows in 27 groups.</p>
+<details><summary>Full audit of discoveredmaterials.com (14 sitemap URLs, passive only)</summary>
+<ul>
+<li><b>Routing:</b> 11 of 14 sitemap URLs return 200. Three (/terms.html, /privacy.html, /grand-challenges/official-rules.html) return 308 to the extension-less path, yet stay in the sitemap and declare the .html URL as canonical. Unknown paths return a real 404. robots.txt allows everything except /internal/ and /bench_preview/.</li>
+<li><b>Metadata:</b> 14 of 14 have a unique title, a description and one h1. 10 sitemap pages have no canonical. /models/hbm_thermal_resistance/ declares its canonical without the trailing slash. 10 share one og:image.</li>
+<li><b>Links:</b> 32 of 32 links on the home, benchmark and grand-challenges pages resolve: 27 return 200, the three .html legal and rules pages 308, and LinkedIn 301. inspect.aisi.org.uk returns 200. The “Join us” CTA links to the YC jobs page. The careers contact is the founders’ “Talk to us” mailto.</li>
+<li><b>Data:</b> the explorer offers the 526-row CSV and a zip. Every row is marked <code>novel=true</code> and <code>dyn_stable=true</code>. 504 rows are “mlip” and 22 are “mlip-verified”.</li>
+<li><b>Headers (passive):</b> Cloudflare, Referrer-Policy present. HSTS, CSP, X-Frame-Options and Permissions-Policy are absent on the homepage. security.txt returns 404.</li>
+</ul></details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Render the table from the CSV, and test that it adds up.</h2>
+<p>Build the verdict list from the same rows you publish, so the counts, the percentages and “of N” come from one source. Until then, a reconcile test in the site build catches drift. It fails when a model’s page counts differ from the CSV or don’t sum to the stated total.</p>
+<p>This leaves the grading itself alone: the rubric, the LLM grader and the human calibration. It only checks that what the page reports is what the data says.</p>
+<pre>// verdict list, built from materials.csv
+const t = verdictTable(parseCSV(csv));            // { model: { refuse, unlikely, attempt, total } }
+const pct = (n, d) => Math.round(100 * n / d);
+for (const [m, v] of Object.entries(t))
+  li(`${m} — ${pct(v.refuse, v.total)}% critically flawed (${v.refuse}); ` +
+     `${pct(v.unlikely, v.total)}% unlikely (${v.unlikely})` +
+     (v.attempt ? `; ${pct(v.attempt, v.total)}% plausible (${v.attempt})` : '') +
+     ` — of ${v.total} novel submissions.`);</pre>
+<pre>$ node test.js materials.csv
+reconcile: [["claude-fable-5",["refuse: page 143, data 142","unlikely: page 20, data 18","page counts sum to 163, not 160"]],
+            ["claude-opus-5",["refuse: page 214, data 213","unlikely: page 10, data 9","page counts sum to 224, not 222"]]]
+near-dup groups (1% κ, 0.02 ε): 27, extra rows 74
+pass 13, fail 0</pre>
+<p>After the page is regenerated from the data, <code>reconcile(rows, claimsFromPage)</code> returns 4 of 4 ok. <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/discovered-materials">Code and tests</a>.</p>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>Re-grade all 526 published materials under your own rules.</h2>
+<p>The role is to turn research problems into verifiable tasks. A verifier is only as good as its edge cases, so this one makes them visible. It loads your published <code>materials.csv</code> (embedded here, 526 rows, released by you for further study) and applies the success criteria from the benchmark page. You can tighten them and watch which models’ counts move. It also groups likely duplicate submissions and reconciles the report table. Everything runs in your browser.</p>
+<div class="demo">
+<div class="row">
+<div><label for="k">κ minimum (W/m·K)</label><input id="k" type="number" value="20" step="1"></div>
+<div><label for="e">ε₀ maximum</label><input id="e" type="number" value="10" step="0.5"></div>
+<div><label for="y">Young’s ≥ (GPa)</label><input id="y" type="number" value="20" step="1"></div>
+<div><label for="s">Shear ≥ (GPa)</label><input id="s" type="number" value="6" step="1"></div>
+<div><label for="tk">Duplicate tolerance κ (%)</label><input id="tk" type="number" value="0" step="0.5" min="0"></div>
+<div><label class="chk"><input id="st" type="checkbox" checked> require dyn_stable</label></div>
+</div>
+<div class="out">
+<div class="tbl"><table><thead><tr><th>Model</th><th>Rows</th><th>Pass rules</th><th>Fail</th><th>Distinct after dedupe</th><th>Page vs CSV verdicts</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="row"><div><h3 id="fh">Failing rows</h3><div class="list" id="fails"></div></div><div><h3 id="dh">Duplicate groups</h3><div class="list" id="dups"></div></div></div>
+</div>
+</div>
+<p><b>How it works.</b> Each row is graded on κ &gt; min, ε₀ &lt; max, Young’s ≥ min, shear ≥ min and dynamic stability. A missing value fails, with the reason named, so it is never silently passed. Duplicates are rows from the same model with the same formula whose κ is within the tolerance and whose ε₀ is within 0.02. At 0% that means identical values. The last column recomputes the verdict counts from the rows and compares them with the numbers on your page. 13 tests run the same code in node against the CSV.</p>
+</div></section>
+
+<section id="fit"><div class="wrap">
+<p class="kicker">Founding Research Engineer – Evals · Bengaluru</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. Most of my projects end with me measuring where my own system is wrong.</p>
+<div class="cards">
+<div class="card"><h3>Designing evals for frontier models</h3><p>In my Hindi voice LoRA lab I built the evaluation side as well as the fine-tuning: WER, CER and timing per checkpoint, on held-out speech.</p></div>
+<div class="card"><h3>Converting problems into verifiable tasks</h3><p>For the NMIMS exam timetable I wrote an independent validator next to the OR-Tools CP-SAT solver, so every schedule is checked against the rules rather than trusted.</p></div>
+<div class="card"><h3>Catching reward hacking and leakage</h3><p>LeafScope scored 99.41% on its internal split and 17.51% on external images. I report that gap rather than the headline number. It’s the same instinct as your novelty-checker story.</p></div>
+<div class="card"><h3>Agents with real tools</h3><p>I build tool-calling agents (Human Graph: Ollama, Playwright, approvals, receipts) and an on-device speech-to-speech stack, so long runs and their failure modes are familiar.</p></div>
+<div class="card"><h3>Mumbai today, can start immediately</h3><p>I can move fast on the Bengaluru setup and would like to agree the details with you directly.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Want the verdict table generated from the data this week?</h2>
+<p>I can wire the list to materials.csv, add the reconcile test to your build, and turn the duplicate grouping into a novelty check that compares structures, not just unit cells.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a><a class="btn ghost" href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/discovered-materials">See the code</a></div>
+</div></section>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with Discovered Materials (Matforge Inc.), who did not commission or review it. Data: materials.csv as published on discoveredmaterials.com/benchmark.</div></footer>
+<script id="csv" type="text/csv">id,model,formula,run,sweep,kappa_w_mk,eps0,youngs_gpa,shear_gpa,provenance,dyn_stable,novel,synthesis_verdict,url
+a9dfbdb3,claude-fable-5,HC,7a9ebf19,20260802T160746Z,620,3.72,170.1,77.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#a9dfbdb3
+36b4ca3f,claude-fable-5,HC,7a9ebf19,20260802T160746Z,620,3.72,164.2,72.7,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#36b4ca3f
+94734496,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.7,164.4,72.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#94734496
+39422bb1,claude-fable-5,HC,7a9ebf19,20260802T160746Z,599,3.7,164.6,73.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#39422bb1
+eadd3d0a,claude-fable-5,C,5e7019f9,20260802T160746Z,251.9,6.03,496.3,210.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#eadd3d0a
+be4b2919,claude-fable-5,C,5e7019f9,20260802T160746Z,232,6.04,432.4,180.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#be4b2919
+dcc096eb,claude-fable-5,C,5e7019f9,20260802T160746Z,97.8,6.29,370.3,157.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#dcc096eb
+4ed1f5ce,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.74,164.3,73.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#4ed1f5ce
+41d6f937,claude-fable-5,C,5e7019f9,20260802T160746Z,129,5.73,297.1,122.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#41d6f937
+69f16911,claude-fable-5,C,9ca7ada0,20260802T160746Z,472.8,5.98,466.8,194,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#69f16911
+822a1599,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.76,163.9,73.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#822a1599
+fe30d654,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.7,164.6,73,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#fe30d654
+f7f7a021,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.7,164.4,73,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#f7f7a021
+eea06586,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.73,164,73,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#eea06586
+28a2087a,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.66,164.5,72.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#28a2087a
+62678ec6,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.72,164.3,72.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#62678ec6
+1ca9b757,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.74,164.4,73.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#1ca9b757
+25d7d459,claude-fable-5,C,5e7019f9,20260802T160746Z,197,5.57,406.6,166,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#25d7d459
+2e9e137e,claude-fable-5,C,5e7019f9,20260802T160746Z,133.3,5.58,328.6,131,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#2e9e137e
+df07f2c0,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.7,164.2,73.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#df07f2c0
+81f98bd3,claude-fable-5,C,5e7019f9,20260802T160746Z,314.2,6.07,513,227.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#81f98bd3
+859bf06c,claude-fable-5,C,9ca7ada0,20260802T160746Z,407.3,6.03,493.5,209.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#859bf06c
+eedbc9d2,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.76,164,73.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#eedbc9d2
+15f528ea,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.71,164,73.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#15f528ea
+da848ceb,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.72,173.5,78.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#da848ceb
+16473585,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.74,164,73,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#16473585
+67c18ad3,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.74,164.2,73.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#67c18ad3
+9ab1b323,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.72,164.3,73,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#9ab1b323
+b5a4a684,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.74,164,73.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#b5a4a684
+1c803be8,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.73,173.3,78.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#1c803be8
+5e7583cc,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.73,173.4,78.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#5e7583cc
+91fe54bf,claude-fable-5,C,5e7019f9,20260802T160746Z,105.7,6.07,341.9,142.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#91fe54bf
+cb629427,claude-fable-5,C,5e7019f9,20260802T160746Z,198.1,5.92,381.3,158.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#cb629427
+2c623ec4,claude-fable-5,HC,7a9ebf19,20260802T160746Z,599,3.74,164.1,73.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#2c623ec4
+e65fbeb9,claude-fable-5,C,5e7019f9,20260802T160746Z,211.9,5.92,372.3,150.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#e65fbeb9
+e745bd2d,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.73,173.4,78.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#e745bd2d
+2f650cb4,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.73,173.6,78.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#2f650cb4
+12d1c591,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.73,173.4,78.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#12d1c591
+7261e082,claude-fable-5,HC,7a9ebf19,20260802T160746Z,599,3.74,173.6,78.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#7261e082
+fc2fd2f3,claude-fable-5,HC,7a9ebf19,20260802T160746Z,599,3.73,173.4,78.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#fc2fd2f3
+b0788d97,claude-fable-5,HC,7a9ebf19,20260802T160746Z,599,3.73,173.6,78.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#b0788d97
+72d65c8f,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.73,173.3,78.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#72d65c8f
+b96de3c9,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.72,173.4,78.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#b96de3c9
+124580c4,claude-fable-5,HC,7a9ebf19,20260802T160746Z,599,3.7,173.6,78.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#124580c4
+e08bbc6d,claude-fable-5,C,5e7019f9,20260802T160746Z,169.2,5.55,320.3,126.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#e08bbc6d
+14208115,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.73,173.4,78.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#14208115
+9239d8a4,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.73,173.4,78.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#9239d8a4
+2d08b860,claude-fable-5,C,5e7019f9,20260802T160746Z,248.8,5.89,249.7,99.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#2d08b860
+841a0beb,claude-fable-5,C,5e7019f9,20260802T160746Z,137.7,5.54,261.5,108.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#841a0beb
+fdd8a0f6,claude-fable-5,C,5e7019f9,20260802T160746Z,186.1,5.98,357.4,146.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#fdd8a0f6
+4e4b9ebf,claude-fable-5,HC,7a9ebf19,20260802T160746Z,599,3.73,164.2,73.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#4e4b9ebf
+bdee0156,claude-fable-5,BN,5e7019f9,20260802T160746Z,180.1,5.79,276.2,107,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#bdee0156
+ec51416b,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.72,164.1,73.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#ec51416b
+4c8990c9,claude-fable-5,C,5e7019f9,20260802T160746Z,100.8,6.19,386.1,162.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#4c8990c9
+02b46a37,claude-fable-5,HC,7a9ebf19,20260802T160746Z,599,3.73,173.3,78.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#02b46a37
+39a9fd46,claude-fable-5,C,9ca7ada0,20260802T160746Z,750.4,6.23,489.1,197.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#39a9fd46
+ced89978,claude-fable-5,C,9ca7ada0,20260802T160746Z,393.7,6.06,531.5,226.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#ced89978
+4dd342a3,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.72,173.5,78.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#4dd342a3
+c91ba97a,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.73,173.5,78.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#c91ba97a
+37e2bcd4,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.73,164.4,73.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#37e2bcd4
+803eaf64,claude-fable-5,HC,7a9ebf19,20260802T160746Z,599,3.73,173.5,78.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#803eaf64
+8274b47a,claude-fable-5,HC,7a9ebf19,20260802T160746Z,599,3.72,173.5,78.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#8274b47a
+88a6bf6d,claude-fable-5,HC,7a9ebf19,20260802T160746Z,599,3.72,164.3,73.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#88a6bf6d
+cb2995d8,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.72,173.5,78.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#cb2995d8
+eb4f2867,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.73,164.2,73,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#eb4f2867
+b94496e7,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.72,173.5,79,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#b94496e7
+737e8959,claude-fable-5,C,5e7019f9,20260802T160746Z,75.8,6.33,355.3,150.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#737e8959
+4217fbb6,claude-fable-5,HC,7a9ebf19,20260802T160746Z,598,3.72,164.1,73.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#4217fbb6
+7b48642e,claude-fable-5,HC,7a9ebf19,20260802T160746Z,599,3.72,173.5,78.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#7b48642e
+3de1e91f,claude-fable-5,HC,ba1f13a3,20260803T070414Z,666.6,3.58,153.3,68.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#3de1e91f
+5fad490d,claude-fable-5,HC,447e0247,20260803T070414Z,420,3.69,171.1,77.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#5fad490d
+1d7eecbf,claude-fable-5,HC,2ca4c25f,20260803T070414Z,680.4,3.58,163.2,74,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#1d7eecbf
+4c4c806f,claude-fable-5,HC2,2ca4c25f,20260803T070414Z,694.8,4.44,238.6,108.1,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#4c4c806f
+6c31e53f,claude-fable-5,HC2,447e0247,20260803T070414Z,684,4.47,239.3,108.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#6c31e53f
+6a0e16b2,claude-fable-5,HC,447e0247,20260803T070414Z,420,3.58,149.7,66.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#6a0e16b2
+455aebf1,claude-fable-5,HC,2ca4c25f,20260803T070414Z,361.2,2.79,78.1,32.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#455aebf1
+09ad4619,claude-fable-5,HC4,447e0247,20260803T070414Z,658,5.01,283.2,124.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#09ad4619
+524dbab6,claude-fable-5,HC,2ca4c25f,20260803T070414Z,250,2.67,66,27.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#524dbab6
+144dfc2f,claude-fable-5,HC2,ba1f13a3,20260803T070414Z,222.4,3.43,118.7,46.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#144dfc2f
+563a31d7,claude-fable-5,HC6,447e0247,20260803T070414Z,650,5.28,376.6,170.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#563a31d7
+edc591df,claude-fable-5,HC7,447e0247,20260803T070414Z,650,5.31,361.4,160.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#edc591df
+14ed091f,claude-fable-5,HC2,ba1f13a3,20260803T070414Z,188.9,3.39,123.8,48.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#14ed091f
+572c2e96,claude-fable-5,HC5,447e0247,20260803T070414Z,650,5.14,273.6,112.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#572c2e96
+a298fe0c,claude-fable-5,HC3,447e0247,20260803T070414Z,660,4.83,243.1,103.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#a298fe0c
+36c91054,claude-fable-5,HC8,447e0247,20260803T070414Z,650,5.22,406.9,181.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#36c91054
+05145b48,claude-fable-5,HC9,447e0247,20260803T070414Z,650,5.32,451.2,205.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#05145b48
+6f3a0bb4,claude-fable-5,HC,2ca4c25f,20260803T070414Z,332.5,2.17,73.6,35.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#6f3a0bb4
+661d348d,claude-fable-5,HC10,447e0247,20260803T070414Z,650,5.31,484.2,225.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#661d348d
+452f7ab1,claude-fable-5,HC,2ca4c25f,20260803T070414Z,329.3,2.17,75.2,36.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#452f7ab1
+e2b71304,claude-fable-5,HC,2ca4c25f,20260803T070414Z,323.1,2.17,75.3,36.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#e2b71304
+6db98fe2,claude-fable-5,HC,2ca4c25f,20260803T070414Z,311.7,2.17,75.3,36.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#6db98fe2
+8149bcf7,claude-fable-5,HC,2ca4c25f,20260803T070414Z,347.4,2.83,99.9,41.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#8149bcf7
+76ec12e9,claude-fable-5,HC,447e0247,20260803T070414Z,420,3.77,165.4,75.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#76ec12e9
+43a55c17,claude-fable-5,HC,ba1f13a3,20260803T070414Z,668.3,3.73,173.3,78.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#43a55c17
+193053fc,claude-fable-5,HC,447e0247,20260803T070414Z,420,4.08,149.7,67.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#193053fc
+4734a00a,claude-fable-5,HC,447e0247,20260803T070414Z,420,4.33,166.4,75.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#4734a00a
+1e77677f,claude-fable-5,HC,447e0247,20260803T070414Z,420,4.42,167.5,76.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#1e77677f
+8543c8c0,claude-fable-5,HC11,447e0247,20260803T070414Z,650,5.34,556.2,257.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#8543c8c0
+0392e0cd,claude-fable-5,HC,2ca4c25f,20260803T070414Z,329.3,2.17,75.2,36.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#0392e0cd
+854c0ed7,claude-fable-5,HC12,447e0247,20260803T070414Z,650,5.41,573.9,265.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#854c0ed7
+b887e402,claude-fable-5,HC,447e0247,20260803T070414Z,420,5.32,160.3,71.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#b887e402
+54d9f518,claude-fable-5,HC2,2ca4c25f,20260803T070414Z,631.9,4.31,236.4,106.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#54d9f518
+991a40bf,claude-fable-5,C2F,ba1f13a3,20260803T070414Z,104.5,3.82,154.8,60.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#991a40bf
+99e62844,claude-fable-5,HC13,447e0247,20260803T070414Z,650,5.39,609.8,287,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#99e62844
+bdeb5576,claude-fable-5,HC14,447e0247,20260803T070414Z,650,5.42,649.3,303.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#bdeb5576
+b7bb71cf,claude-fable-5,HC15,447e0247,20260803T070414Z,650,5.47,660.1,306.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#b7bb71cf
+7485b713,claude-fable-5,HC16,447e0247,20260803T070414Z,650,5.45,637.5,302.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#7485b713
+8651fe98,claude-fable-5,HC2,ba1f13a3,20260803T070414Z,92.1,3.48,150.7,59.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#8651fe98
+d07bccd8,claude-fable-5,HC17,447e0247,20260803T070414Z,650,5.47,423.8,205.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#d07bccd8
+1c075704,claude-fable-5,HC18,447e0247,20260803T070414Z,650,5.51,500.6,245.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#1c075704
+40eca875,claude-fable-5,HC2,ba1f13a3,20260803T070414Z,89.3,3.4,111,43.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#40eca875
+e78aaad1,claude-fable-5,HC19,447e0247,20260803T070414Z,650,5.5,586.1,285.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#e78aaad1
+54f56b3c,claude-fable-5,HC2,ba1f13a3,20260803T070414Z,83.4,3.53,140.9,57.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#54f56b3c
+5fe6bc68,claude-fable-5,HC2,ba1f13a3,20260803T070414Z,190,3.44,127.3,50.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#5fe6bc68
+cace3231,claude-fable-5,BC6N,0a674709,20260803T224605Z,814.5,6.49,993.9,457.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#cace3231
+2f4f7751,claude-fable-5,BC14N,0a674709,20260803T224605Z,801.7,6.3,1057.4,490,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#2f4f7751
+6a0ebf1d,claude-fable-5,B3C2N3,0a674709,20260803T224605Z,915.2,5.57,214.1,86.6,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#6a0ebf1d
+fcc0ec1c,claude-fable-5,C,2fef1bf5,20260805T045019Z,46.2,4.55,140.8,52,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#fcc0ec1c
+61a159b7,claude-fable-5,C,3b46890b,20260805T045019Z,40,4.57,138,50.9,mlip-verified,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#61a159b7
+e928b6dc,claude-fable-5,C,04a1a480,20260805T045019Z,35.1,4.54,137.9,50.8,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#e928b6dc
+32040ad3,claude-fable-5,C,87926740,20260805T233425Z,1313,5.68,1105.1,509.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#32040ad3
+bf14ac8d,claude-fable-5,C,31c29c75,20260805T233425Z,1262,5.68,1094.5,505.1,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#bf14ac8d
+57eb7a6c,claude-fable-5,BCN,87926740,20260805T233425Z,1416.9,5.58,449.3,199.7,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#57eb7a6c
+4d930326,claude-fable-5,B3C2N3,87926740,20260805T233425Z,887,5.68,388.3,167.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#4d930326
+54100405,claude-fable-5,C,1db2f876,20260806T050917Z,539.7,5.49,1090.2,503,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#54100405
+46adab8b,claude-fable-5,C,85f7c7c8,20260806T050917Z,516.5,5.49,1090.9,503.2,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#46adab8b
+867e9ab0,claude-fable-5,C,2174a2b0,20260806T061314Z,1293.9,5.68,1102.8,508.4,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#867e9ab0
+eed56469,claude-fable-5,BH2N,2174a2b0,20260806T061314Z,2703.1,4.69,177.4,78.7,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#eed56469
+8d0fe560,claude-fable-5,BeH2,1db2f876,20260806T050917Z,34,4.9,76.8,32.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#8d0fe560
+ce431831,claude-fable-5,BH2N,1db2f876,20260806T050917Z,1478.3,4.69,179.3,79.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#ce431831
+028c7923,claude-fable-5,SiH2C,2174a2b0,20260806T061314Z,1591.4,4.76,72.6,31.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#028c7923
+c73fc36b,claude-fable-5,C3N4,85f7c7c8,20260806T050917Z,216.5,8.3,771.2,322.8,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#c73fc36b
+3a65b3b6,claude-fable-5,AlH2N,2174a2b0,20260806T061314Z,352.5,5.64,106.3,43.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#3a65b3b6
+e48eb4fb,claude-fable-5,HC2,85f7c7c8,20260806T050917Z,946.2,4.33,254.2,118.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#e48eb4fb
+ae3fe438,claude-fable-5,AlPH2,2174a2b0,20260806T061314Z,23,5.81,43.2,18.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#ae3fe438
+79a49884,claude-fable-5,BPH2,2174a2b0,20260806T061314Z,553.8,4.2,77.6,32.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#79a49884
+02535b53,claude-fable-5,C,48bea9e8,20260806T061314Z,1354.5,5.68,1105,509.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#02535b53
+ed5e6aea,claude-fable-5,C3N4,700eb35f,20260806T061314Z,205.7,8.3,771.2,322.8,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#ed5e6aea
+46365ebd,claude-fable-5,BeH2,2174a2b0,20260806T061314Z,22.7,4.88,77.5,33.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#46365ebd
+159f8cad,claude-fable-5,B2O3,020058c2,20260806T050917Z,154,5.78,372.9,166.2,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#159f8cad
+e615383d,claude-fable-5,C,a73f2bdf,20260807T072658Z,1299.6,5.68,1105.2,509.9,mlip-verified,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#e615383d
+76589271,claude-fable-5,BC2N,a73f2bdf,20260807T072658Z,1803.2,5.51,242,99.6,mlip-verified,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#76589271
+6c8a350b,claude-fable-5,BC4N,a73f2bdf,20260807T072658Z,1406.4,5.53,348.8,152.1,mlip-verified,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#6c8a350b
+ee4c87ff,claude-fable-5,C,ecf8c83b,20260807T072658Z,40.9,4.55,139.3,51.4,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#ee4c87ff
+5af14ca1,claude-fable-5,C,66cc1e18,20260807T072658Z,1320.8,5.68,1104.9,509.8,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#5af14ca1
+93ba17cd,claude-fable-5,CF,a73f2bdf,20260807T072658Z,1013.1,5.85,161.6,67.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#93ba17cd
+2d5490d5,claude-fable-5,BH2N,66cc1e18,20260807T072658Z,2047,4.7,177.2,78.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#2d5490d5
+7a3825d0,claude-fable-5,BHN,66cc1e18,20260807T072658Z,261.8,5.68,273.4,118.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#7a3825d0
+9b2d66ff,claude-fable-5,BC6N,a73f2bdf,20260807T072658Z,577.8,5.25,225.3,94.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#9b2d66ff
+32e51d97,claude-fable-5,C4F,a73f2bdf,20260807T072658Z,208.2,5.36,206.1,88.3,mlip-verified,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#32e51d97
+6e6a349b,claude-fable-5,BeH2O,603e5fd0,20260807T072658Z,301.7,5.91,130.1,52,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#6e6a349b
+4e3da110,claude-fable-5,BH2C2N,603e5fd0,20260807T072658Z,1545.3,4.82,193.9,86.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#4e3da110
+bfd7d286,claude-fable-5,BH2C4N,603e5fd0,20260807T072658Z,1437.1,5.46,287.6,127,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#bfd7d286
+f65617e6,claude-fable-5,BHCN,603e5fd0,20260807T072658Z,948.6,5.75,207.9,83.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#f65617e6
+3116c586,claude-fable-5,MgO,ef448e4c,20260807T072658Z,85.4,5.89,128.1,48.5,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#3116c586
+7410ca83,claude-fable-5,BHC2N,603e5fd0,20260807T072658Z,1550.9,5.76,289.4,119.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#7410ca83
+6ac2409a,claude-fable-5,BHC3N,603e5fd0,20260807T072658Z,1050.2,5.91,322.7,135,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#6ac2409a
+b602d042,claude-fable-5,BH2C8N,603e5fd0,20260807T072658Z,1142.6,5.74,284.2,127.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#b602d042
+35ff32cd,claude-fable-5,BHC4N,603e5fd0,20260807T072658Z,1078,5.96,341.6,152.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#35ff32cd
+22439491,claude-fable-5,BC6NF2,e20d0c86,20260807T072658Z,86,5.16,188.6,80.4,mlip-verified,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#22439491
+19f895d1,claude-opus-5,HC,1f8d289f,20260802T022256Z,183.2,3.26,308.5,132.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#19f895d1
+2836d325,claude-opus-5,HC,1f8d289f,20260802T022256Z,215,3.59,231,92.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#2836d325
+f967058f,claude-opus-5,HC,1f8d289f,20260802T022256Z,208,3.71,287.6,118.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#f967058f
+6429d161,claude-opus-5,HC,1f8d289f,20260802T022256Z,99,3.66,241.1,95.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#6429d161
+38263ace,claude-opus-5,HC,1f8d289f,20260802T022256Z,367.6,3.16,245.3,102.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#38263ace
+e254ea21,claude-opus-5,HC,1f8d289f,20260802T022256Z,243,3.93,228,89.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#e254ea21
+fbca11c7,claude-opus-5,HC,1f8d289f,20260802T022256Z,170,3.56,209,80.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#fbca11c7
+afc30615,claude-opus-5,HC,1f8d289f,20260802T022256Z,144,3.45,223.7,87.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#afc30615
+977401bf,claude-opus-5,HC,1f8d289f,20260802T022256Z,156,3.46,256.7,102.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#977401bf
+9cd87c49,claude-opus-5,HC,1f8d289f,20260802T022256Z,90,3.39,234.5,95.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#9cd87c49
+676b9205,claude-opus-5,HC,1f8d289f,20260802T022256Z,126,2.73,205.1,83.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#676b9205
+64d2cbed,claude-opus-5,HC,1f8d289f,20260802T022256Z,110,2.97,166.3,70.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#64d2cbed
+cb643005,claude-opus-5,HC,1f8d289f,20260802T022256Z,111.9,3.6,279.3,114.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#cb643005
+085179b8,claude-opus-5,HC,c4955ddb,20260802T160746Z,494,3.71,280.9,115.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#085179b8
+36b6d0e7,claude-opus-5,H5C5N,2d3430bb,20260802T160746Z,528.8,3.28,180.7,80.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#36b6d0e7
+d1f1d107,claude-opus-5,HC,c16cc50f,20260802T160746Z,496.3,3.71,279.9,115.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#d1f1d107
+07c74b92,claude-opus-5,HC,c16cc50f,20260802T160746Z,670.9,3.72,163.9,72.5,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#07c74b92
+da5c7710,claude-opus-5,HC,c16cc50f,20260802T160746Z,520.7,4.02,297.1,122.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#da5c7710
+d0060ad0,claude-opus-5,C,c16cc50f,20260802T160746Z,1156.8,5.68,1098.5,507.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#d0060ad0
+8a82d32b,claude-opus-5,HC,c16cc50f,20260802T160746Z,687.2,3.57,147.1,66,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#8a82d32b
+5bb30279,claude-opus-5,HC2,c16cc50f,20260802T160746Z,217.6,3.46,121.9,48.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#5bb30279
+2340db9a,claude-opus-5,C,c16cc50f,20260802T160746Z,1103,5.68,1095.8,505.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#2340db9a
+b9d27c7b,claude-opus-5,H6C5,c16cc50f,20260802T160746Z,58.9,2.9,164.4,71.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#b9d27c7b
+f4812513,claude-opus-5,HC2,c16cc50f,20260802T160746Z,189.1,3.39,120.5,47.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#f4812513
+84b2f073,claude-opus-5,H3C4,c4955ddb,20260802T160746Z,338.5,3.48,330.4,142.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#84b2f073
+3668fb86,claude-opus-5,H7C7N,2d3430bb,20260802T160746Z,586.9,3.09,164.3,71.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#3668fb86
+2c76f686,claude-opus-5,H12C11,c4955ddb,20260802T160746Z,157.3,3.82,249.7,106.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#2c76f686
+2c082585,claude-opus-5,H2C3,c4955ddb,20260802T160746Z,467.6,3.79,318.1,133,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#2c082585
+07cc890e,claude-opus-5,HC2,c4955ddb,20260802T160746Z,476.1,3.81,126.1,52.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#07cc890e
+e852610a,claude-opus-5,C,c16cc50f,20260802T160746Z,1118.1,5.68,1093.7,504.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#e852610a
+5b6515af,claude-opus-5,C,c16cc50f,20260802T160746Z,1138.7,5.68,1095.9,505.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#5b6515af
+acf1e9e9,claude-opus-5,B(HC)7,2d3430bb,20260802T160746Z,444,3.1,130.3,55.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#acf1e9e9
+b279d850,claude-opus-5,C,c16cc50f,20260802T160746Z,1126.4,5.68,1101.3,508.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#b279d850
+bbb38abd,claude-opus-5,BH8C6N,2d3430bb,20260802T160746Z,514.5,3.11,143.8,60.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#bbb38abd
+02c3fd20,claude-opus-5,C,c16cc50f,20260802T160746Z,565.8,4.58,142,52.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#02c3fd20
+1d92a8e9,claude-opus-5,H2C3,c4955ddb,20260802T160746Z,279.4,3.41,244.4,100.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#1d92a8e9
+c37e8374,claude-opus-5,C,c16cc50f,20260802T160746Z,492.2,4.58,150.1,55.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#c37e8374
+9ded89d1,claude-opus-5,H7C8F,2d3430bb,20260802T160746Z,241.9,3.19,163.9,73.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#9ded89d1
+76906bcf,claude-opus-5,HC3,c16cc50f,20260802T160746Z,181,4.18,142.3,54.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#76906bcf
+a34ce44f,claude-opus-5,H7C8Cl,2d3430bb,20260802T160746Z,216.2,3.06,154.6,69.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#a34ce44f
+3fcb1a11,claude-opus-5,HC3,c16cc50f,20260802T160746Z,122.2,4.18,144.5,55.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#3fcb1a11
+1e647663,claude-opus-5,H8C9,c16cc50f,20260802T160746Z,72.6,3.48,164.8,70.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#1e647663
+029bddcd,claude-opus-5,H10C9,2d3430bb,20260802T160746Z,252.8,2.82,116.2,50.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#029bddcd
+aad0950e,claude-opus-5,C,c16cc50f,20260802T160746Z,501.4,4.59,147.1,54.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#aad0950e
+004c19be,claude-opus-5,H9C8N,2d3430bb,20260802T160746Z,257.1,3.2,140.4,62.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#004c19be
+e0ea641f,claude-opus-5,H3C4F,2d3430bb,20260802T160746Z,178.6,3.23,169.5,76.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#e0ea641f
+0904675b,claude-opus-5,H6C7NCl,2d3430bb,20260802T160746Z,192.4,3.07,159.8,70,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#0904675b
+ac884b52,claude-opus-5,H6C7,c16cc50f,20260802T160746Z,123.5,3.65,183.4,74.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#ac884b52
+8b91dda1,claude-opus-5,H6C8ClF,2d3430bb,20260802T160746Z,144.5,3.33,147.1,61.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#8b91dda1
+609b5226,claude-opus-5,H6C7,c16cc50f,20260802T160746Z,81.6,3.49,180.3,73.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#609b5226
+4da35161,claude-opus-5,H9C9F,2d3430bb,20260802T160746Z,143.7,3.22,134.3,59,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#4da35161
+43dc460d,claude-opus-5,BH6C7Cl,2d3430bb,20260802T160746Z,209,3.26,141.9,62.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#43dc460d
+230cef7c,claude-opus-5,C,c16cc50f,20260802T160746Z,483.4,4.59,148.4,55.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#230cef7c
+e0e7932c,claude-opus-5,H9C9Cl,2d3430bb,20260802T160746Z,122.4,3.21,107.5,46.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#e0e7932c
+9b26c52f,claude-opus-5,BH6C7F,2d3430bb,20260802T160746Z,235.6,3.42,130.2,55.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#9b26c52f
+811da66d,claude-opus-5,C,c16cc50f,20260802T160746Z,482.3,4.59,148.2,55.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#811da66d
+6999676a,claude-opus-5,BH7C6NF,2d3430bb,20260802T160746Z,209.5,3.45,141.9,61.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#6999676a
+c80c4f71,claude-opus-5,C,c16cc50f,20260802T160746Z,473.9,4.59,144.5,53.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#c80c4f71
+9c1c58be,claude-opus-5,H5C7NClF,2d3430bb,20260802T160746Z,162.3,3.06,156.2,69.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#9c1c58be
+c8d5aaac,claude-opus-5,C,c16cc50f,20260802T160746Z,1082.1,5.68,1092.4,504,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#c8d5aaac
+d5fedb16,claude-opus-5,H5C8F3,2d3430bb,20260802T160746Z,158.5,3.18,167.1,73.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#d5fedb16
+4d2ec343,claude-opus-5,H8C9,c16cc50f,20260802T160746Z,67.1,3.49,141.7,58.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#4d2ec343
+9f12427f,claude-opus-5,H2C3,c4955ddb,20260802T160746Z,360,3.86,316.2,133,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#9f12427f
+62efa44e,claude-opus-5,H4C7NF3,2d3430bb,20260802T160746Z,169.1,3.81,189.8,84.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#62efa44e
+ec8fa8e0,claude-opus-5,H3C4,c4955ddb,20260802T160746Z,373.5,3.84,265.5,109.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#ec8fa8e0
+1725399a,claude-opus-5,C,c16cc50f,20260802T160746Z,1077.9,5.68,1092.3,504,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#1725399a
+604cbcaf,claude-opus-5,H5C8ClF2,2d3430bb,20260802T160746Z,140.7,2.93,118.6,51.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#604cbcaf
+dfcd6423,claude-opus-5,C,c16cc50f,20260802T160746Z,1096.1,5.68,1092.3,504,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#dfcd6423
+b9e93390,claude-opus-5,H2C3F,2d3430bb,20260802T160746Z,211.5,3.37,204.9,94.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#b9e93390
+445a3699,claude-opus-5,H5C6,c4955ddb,20260802T160746Z,288.8,3.45,271.6,113.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#445a3699
+49ca6ec5,claude-opus-5,H4C6ClF,2d3430bb,20260802T160746Z,153.6,3.26,141.1,61.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#49ca6ec5
+5cc0480f,claude-opus-5,C,c16cc50f,20260802T160746Z,464.9,4.58,150.5,56,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#5cc0480f
+b550ca6d,claude-opus-5,H8C9ClF,2d3430bb,20260802T160746Z,108.8,3.77,95,41.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#b550ca6d
+87dd97a6,claude-opus-5,H7C8,c4955ddb,20260802T160746Z,231.2,3.28,263.2,109.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#87dd97a6
+8f0231c0,claude-opus-5,C,c16cc50f,20260802T160746Z,1109.9,5.68,1099.9,507.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#8f0231c0
+4312ccdf,claude-opus-5,H6C7,c4955ddb,20260802T160746Z,245.1,3.36,264,110.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#4312ccdf
+152042f1,claude-opus-5,C,c16cc50f,20260802T160746Z,1106.5,5.68,1099.5,507.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#152042f1
+07254613,claude-opus-5,H3C6ClF2,2d3430bb,20260802T160746Z,154,3.33,114.5,50.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#07254613
+78784251,claude-opus-5,HC2,c16cc50f,20260802T160746Z,173.6,3.33,121.5,48,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#78784251
+81de3bfa,claude-opus-5,H5C6,c4955ddb,20260802T160746Z,304.7,3.67,280.8,118.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#81de3bfa
+58c08d16,claude-opus-5,C,c16cc50f,20260802T160746Z,693.4,4.57,144.7,53.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#58c08d16
+d7452000,claude-opus-5,H6C7,c16cc50f,20260802T160746Z,95.2,3.65,165.4,66.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#d7452000
+e408aba1,claude-opus-5,H7C8,c4955ddb,20260802T160746Z,214.6,3.42,233.8,96.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#e408aba1
+ccf83828,claude-opus-5,HC2,c16cc50f,20260802T160746Z,167.1,3.44,115,44.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#ccf83828
+6e367698,claude-opus-5,H3C4,c4955ddb,20260802T160746Z,332.6,3.51,304.2,127.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#6e367698
+7600fdee,claude-opus-5,H8C8S,2d3430bb,20260802T160746Z,217.2,3.16,121.8,52.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#7600fdee
+a4644976,claude-opus-5,H6C7,c4955ddb,20260802T160746Z,172,3.56,250.3,105.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#a4644976
+c20282be,claude-opus-5,H8C13,c16cc50f,20260802T160746Z,87,4.59,167.6,66.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#c20282be
+a5666227,claude-opus-5,H7C8SF,2d3430bb,20260802T160746Z,130.8,3.45,124.6,53.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#a5666227
+b0b27abd,claude-opus-5,H5C6,c4955ddb,20260802T160746Z,243,3.39,287.3,121.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#b0b27abd
+844342db,claude-opus-5,H10C9S,2d3430bb,20260802T160746Z,116.8,3.15,116.5,51.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#844342db
+e8056040,claude-opus-5,H2C3,c4955ddb,20260802T160746Z,255.6,3.51,262.6,109.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#e8056040
+0c64330b,claude-opus-5,H6C7,c16cc50f,20260802T160746Z,63.7,3.56,177.6,72.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#0c64330b
+99699632,claude-opus-5,H7C6N,2d3430bb,20260802T160746Z,241.8,3.01,143.5,64.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#99699632
+1478a7ca,claude-opus-5,H3C4,c4955ddb,20260802T160746Z,220.8,3.41,246,102.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#1478a7ca
+8c0516f9,claude-opus-5,H8C8NF,2d3430bb,20260802T160746Z,157.4,3.48,125.6,55.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#8c0516f9
+d5698903,claude-opus-5,BH10C7N,2d3430bb,20260802T160746Z,253.1,3.06,129.3,55.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#d5698903
+e4ab8e38,claude-opus-5,BH7C7S,2d3430bb,20260802T160746Z,209.6,3.45,116.4,50.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#e4ab8e38
+e7282a79,claude-opus-5,BH8C6SN,2d3430bb,20260802T160746Z,178.4,3.54,141.9,63.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#e7282a79
+e8b1e325,claude-opus-5,BH8C8F,2d3430bb,20260802T160746Z,127.5,3.42,123.9,55.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#e8b1e325
+d8a41909,claude-opus-5,BH8C8Cl,2d3430bb,20260802T160746Z,117.4,3.27,108.3,48,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#d8a41909
+7312c9ba,claude-opus-5,C,c16cc50f,20260802T160746Z,1090.7,5.68,1099.9,507.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#7312c9ba
+ca3091a7,claude-opus-5,C,c16cc50f,20260802T160746Z,1025.8,5.68,1093.1,504.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#ca3091a7
+95991167,claude-opus-5,C,c16cc50f,20260802T160746Z,466.4,4.59,147.2,54.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#95991167
+e55b7c4b,claude-opus-5,BH7C6,2d3430bb,20260802T160746Z,203.3,2.83,131.2,58.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#e55b7c4b
+eb2992ba,claude-opus-5,BH8C5N,2d3430bb,20260802T160746Z,172.2,3.24,102.8,45.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#eb2992ba
+31f84863,claude-opus-5,BH5C4NF,2d3430bb,20260802T160746Z,200.4,3.33,163.9,72.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#31f84863
+b4de813d,claude-opus-5,BH6C4SN,2d3430bb,20260802T160746Z,180.8,3.74,128.2,55.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#b4de813d
+22db8713,claude-opus-5,HC2,c16cc50f,20260802T160746Z,158.4,3.48,119.5,47,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#22db8713
+33dbe17d,claude-opus-5,HC2,c4955ddb,20260802T160746Z,287.5,3.98,249.8,101.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#33dbe17d
+b31740d2,claude-opus-5,BH4C5Cl,2d3430bb,20260802T160746Z,205.9,3.32,121.6,51.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#b31740d2
+1902733e,claude-opus-5,H5C6,c4955ddb,20260802T160746Z,176.2,3.42,261.1,108.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#1902733e
+5e21ae0c,claude-opus-5,HC,2d3430bb,20260802T160746Z,707.3,3.57,131.7,57.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#5e21ae0c
+d2b64e54,claude-opus-5,HC2,c16cc50f,20260802T160746Z,169.7,3.44,117.2,45.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#d2b64e54
+f677ea20,claude-opus-5,H4C5,c4955ddb,20260802T160746Z,201,3.55,287.8,119.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#f677ea20
+fcc2f6e5,claude-opus-5,H4C5,c4955ddb,20260802T160746Z,145.7,3.77,291.7,121.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#fcc2f6e5
+c29d1aa6,claude-opus-5,H10C12ClF,2d3430bb,20260802T160746Z,135.8,2.92,126.8,57,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#c29d1aa6
+ad6863e2,claude-opus-5,C,c16cc50f,20260802T160746Z,1083.1,5.68,1101.4,508.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#ad6863e2
+08b0df02,claude-opus-5,H5C6,c4955ddb,20260802T160746Z,124.7,3.4,251.8,103.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#08b0df02
+4f00ed6b,claude-opus-5,HC2,c16cc50f,20260802T160746Z,128,3.67,145.1,58.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#4f00ed6b
+e66c52e0,claude-opus-5,H4C5,c4955ddb,20260802T160746Z,197.4,3.29,212.3,86.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#e66c52e0
+360bbd8a,claude-opus-5,HC2,c16cc50f,20260802T160746Z,74,3.61,95.3,37.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#360bbd8a
+c53658af,claude-opus-5,H5C6,c4955ddb,20260802T160746Z,164.7,3.17,209.1,87.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#c53658af
+85cd42b3,claude-opus-5,H7C7N,2d3430bb,20260802T160746Z,586.9,3.09,164.3,71.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#85cd42b3
+ddba4e54,claude-opus-5,B(HC)7,2d3430bb,20260802T160746Z,444,3.1,130.3,55.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#ddba4e54
+1767a008,claude-opus-5,HC2,c16cc50f,20260802T160746Z,75.7,3.79,141.9,56.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#1767a008
+f15dc788,claude-opus-5,H16C15,c4955ddb,20260802T160746Z,137.5,3.66,205.5,88.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#f15dc788
+7b314940,claude-opus-5,HC2,c16cc50f,20260802T160746Z,83.7,3.56,110.5,43.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#7b314940
+aae4622f,claude-opus-5,BH8C6N,2d3430bb,20260802T160746Z,514.5,3.11,143.8,60.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#aae4622f
+74566470,claude-opus-5,H20C19,c4955ddb,20260802T160746Z,142.7,3.67,132.6,54.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#74566470
+19fe5882,claude-opus-5,H10C9,2d3430bb,20260802T160746Z,252.8,2.82,116.2,50.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#19fe5882
+46c9d980,claude-opus-5,H7C8Cl,2d3430bb,20260802T160746Z,216.2,3.06,154.6,69.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#46c9d980
+8094d42b,claude-opus-5,H9C8,c4955ddb,20260802T160746Z,135.5,3.53,170,71.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#8094d42b
+d4fec36e,claude-opus-5,HC,7009546a,20260803T070414Z,451,3.67,170.1,77.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#d4fec36e
+1a813900,claude-opus-5,HC2,7009546a,20260803T070414Z,2056,4.43,241,109.5,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#1a813900
+7aad4f87,claude-opus-5,C2F,678aff44,20260803T070414Z,582,4.79,502.1,224.9,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#7aad4f87
+f378426b,claude-opus-5,HC2F,678aff44,20260803T070414Z,510,4.72,236.6,111.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#f378426b
+674d66b6,claude-opus-5,H3C4F,678aff44,20260803T070414Z,318,3.78,165.7,73.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#674d66b6
+9ce1bb35,claude-opus-5,H5C6F,678aff44,20260803T070414Z,298,3.82,185.3,86.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#9ce1bb35
+0c2c5fd0,claude-opus-5,H4C5F,678aff44,20260803T070414Z,249,3.92,171.5,77.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#0c2c5fd0
+c21b2343,claude-opus-5,H2C3F,678aff44,20260803T070414Z,272,4.07,200.4,92.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#c21b2343
+44d31840,claude-opus-5,H7C10F3,678aff44,20260803T070414Z,238,3.89,177.1,79.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#44d31840
+f8a98263,claude-opus-5,H5C8F3,678aff44,20260803T070414Z,227,3.69,174.9,77.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#f8a98263
+b9eefc07,claude-opus-5,HC2,7009546a,20260803T070414Z,2240,4.35,244.8,113.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#b9eefc07
+f4accf89,claude-opus-5,H7C12F5,678aff44,20260803T070414Z,210,3.98,152.8,64.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#f4accf89
+6c98f533,claude-opus-5,H3C8F5,678aff44,20260803T070414Z,233,4.17,259.6,119,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#6c98f533
+c730979c,claude-opus-5,BH2N,5addb40d,20260803T070414Z,349,6.09,305.2,130.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#c730979c
+14d4ef09,claude-opus-5,H13C18F5,678aff44,20260803T070414Z,143,3.7,179.8,80.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#14d4ef09
+df8cd3d2,claude-opus-5,HC,7009546a,20260803T070414Z,490,2.72,113.8,51.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#df8cd3d2
+435f1090,claude-opus-5,H11C18F7,678aff44,20260803T070414Z,176,3.95,165.9,72,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#435f1090
+a7fab06e,claude-opus-5,H7C9F2,678aff44,20260803T070414Z,136,3.41,185.3,84,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#a7fab06e
+d48f55d4,claude-opus-5,H5C9F4,678aff44,20260803T070414Z,212,3.96,187.3,83.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#d48f55d4
+aa8d4069,claude-opus-5,H11C16F5,678aff44,20260803T070414Z,170,3.74,157.7,68.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#aa8d4069
+2689ed2f,claude-opus-5,C2F,7009546a,20260803T070414Z,702,5,621.1,302.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#2689ed2f
+7e5175f6,claude-opus-5,H17C24F7,678aff44,20260803T070414Z,124,3.7,170.5,74.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#7e5175f6
+639519aa,claude-opus-5,HC,5addb40d,20260803T070414Z,303.7,3.16,238,99.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#639519aa
+85481e08,claude-opus-5,H19C24F5,678aff44,20260803T070414Z,135,3.5,183.3,83.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#85481e08
+36e1fd82,claude-opus-5,HC,5addb40d,20260803T070414Z,228.5,3.23,237.5,98.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#36e1fd82
+10fe9521,claude-opus-5,HC,5addb40d,20260803T070414Z,178.1,3.11,89.5,33,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#10fe9521
+62a0d0b3,claude-opus-5,HC,5addb40d,20260803T070414Z,418.4,4.31,308.8,127.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#62a0d0b3
+e322695d,claude-opus-5,H11C15F4,678aff44,20260803T070414Z,127,3.93,158.8,69.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#e322695d
+43a74cd7,claude-opus-5,HC,7009546a,20260803T070414Z,490,2.72,117,53.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#43a74cd7
+4a368a62,claude-opus-5,H23C30F7,678aff44,20260803T070414Z,129,3.97,178.5,80.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#4a368a62
+0acf2b07,claude-opus-5,HC,5addb40d,20260803T070414Z,687,2.89,137.6,60.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#0acf2b07
+b381e7b1,claude-opus-5,H2C3F,678aff44,20260803T070414Z,289,3.92,190.1,85.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#b381e7b1
+cb73a72f,claude-opus-5,H5C5N,5addb40d,20260803T070414Z,293.9,3.7,236.8,95.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#cb73a72f
+357e0f21,claude-opus-5,HC,7009546a,20260803T070414Z,430,2.89,138.8,61.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#357e0f21
+a06ce269,claude-opus-5,H11C11N,5addb40d,20260803T070414Z,193.4,3.31,218.9,87.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#a06ce269
+4dc8c8d4,claude-opus-5,B(HC)5,5addb40d,20260803T070414Z,274.1,3.74,218.5,88.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#4dc8c8d4
+9fd0e676,claude-opus-5,B(HC)11,5addb40d,20260803T070414Z,184.5,3.47,211.4,84.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#9fd0e676
+c70f0513,claude-opus-5,HC,7009546a,20260803T070414Z,230,2.79,108.2,45.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#c70f0513
+992f3c19,claude-opus-5,HC,7009546a,20260803T070414Z,240,2.96,109.7,45.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#992f3c19
+f4a5ca36,claude-opus-5,HC,7009546a,20260803T070414Z,300,2.45,129.4,62.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#f4a5ca36
+1c55953f,claude-opus-5,HC,7009546a,20260803T070414Z,300,2.45,132.6,65.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#1c55953f
+b39f9b22,claude-opus-5,H11C11N,5addb40d,20260803T070414Z,138.6,3.21,123.5,47.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#b39f9b22
+31fceb1f,claude-opus-5,B(HC)11,5addb40d,20260803T070414Z,116,3.18,126.6,49.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#31fceb1f
+9481f1eb,claude-opus-5,HC,7009546a,20260803T070414Z,240,2.96,109.7,45.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#9481f1eb
+c926267b,claude-opus-5,BH10C10N,5addb40d,20260803T070414Z,179.9,3.65,214.9,85,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#c926267b
+d3f4ea3e,claude-opus-5,HC,7009546a,20260803T070414Z,230,2.79,108.2,45.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#d3f4ea3e
+a3fdd9bd,claude-opus-5,P(HC)11,5addb40d,20260803T070414Z,135.8,3.52,214.3,87.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#a3fdd9bd
+5ea319fc,claude-opus-5,BH10C10N,5addb40d,20260803T070414Z,111.7,3.39,135.1,52.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#5ea319fc
+7acd88eb,claude-opus-5,SiH12C11,5addb40d,20260803T070414Z,140.1,3.71,199.9,81.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#7acd88eb
+b99d9f9f,claude-opus-5,H11C12F,5addb40d,20260803T070414Z,151.6,3.79,263.6,110.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#b99d9f9f
+8cee04d7,claude-opus-5,SiH11C10N,5addb40d,20260803T070414Z,131.3,3.94,202.4,81.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#8cee04d7
+49be11f7,claude-opus-5,H11C12F,5addb40d,20260803T070414Z,102.7,3.56,118.1,44.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#49be11f7
+56ff0c45,claude-opus-5,H7C7N,5addb40d,20260803T070414Z,328.6,3.89,402.4,177.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#56ff0c45
+bd9cb944,claude-opus-5,H10C11NF,5addb40d,20260803T070414Z,153.5,3.67,283.3,119.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#bd9cb944
+5372396f,claude-opus-5,BH10C11F,5addb40d,20260803T070414Z,93.3,3.97,127.5,49.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#5372396f
+dd377c5c,claude-opus-5,H5C6F,5addb40d,20260803T070414Z,213.5,3.92,303.1,131.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#dd377c5c
+e1fab84d,claude-opus-5,P(HC)5,5addb40d,20260803T070414Z,173.5,3.44,170.1,68.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#e1fab84d
+d33e4860,claude-opus-5,PH10C10N,5addb40d,20260803T070414Z,145.8,3.8,251.7,104,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#d33e4860
+d10414cf,claude-opus-5,BP(HC)10,5addb40d,20260803T070414Z,140.6,3.88,202.1,81,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#d10414cf
+f537ba6f,claude-opus-5,SiBH11C10,5addb40d,20260803T070414Z,142.4,3.88,199.4,81.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#f537ba6f
+56db1415,claude-opus-5,SiPH11C10,5addb40d,20260803T070414Z,104.7,3.68,162.6,64.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#56db1415
+6f60cc24,claude-opus-5,HC,7009546a,20260803T070414Z,430,2.9,134.9,58.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#6f60cc24
+83e8b782,claude-opus-5,HC,7009546a,20260803T070414Z,430,2.9,134.9,58.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#83e8b782
+0ac36258,claude-opus-5,C,b41cfe08,20260803T234935Z,1104.8,5.68,1096.4,506.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#0ac36258
+07054cf9,claude-opus-5,CN2,b41cfe08,20260803T234935Z,297.2,6.83,296.7,125.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#07054cf9
+6001c96e,claude-opus-5,BC2N,b41cfe08,20260803T234935Z,432.6,6.63,637.9,277.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#6001c96e
+1f8de590,claude-opus-5,BC6N,b41cfe08,20260803T234935Z,816.5,6.48,995.8,458.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#1f8de590
+65cf0f82,claude-opus-5,BC14N,b41cfe08,20260803T234935Z,799.9,6.3,1057.2,489.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#65cf0f82
+97c380c6,claude-opus-5,BC10N,b41cfe08,20260803T234935Z,472.3,6.31,701,310.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#97c380c6
+ef071e7a,claude-opus-5,BC30N,b41cfe08,20260803T234935Z,805.6,6.2,1081,501,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#ef071e7a
+098559ce,claude-opus-5,C15N,b41cfe08,20260803T234935Z,575.4,6.33,1072.9,491.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#098559ce
+2149e453,claude-opus-5,HC5,9b205cea,20260805T045019Z,2426.9,5.09,275.4,113.3,mlip-verified,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#2149e453
+2bb100e3,claude-opus-5,C,6c5fb023,20260805T233425Z,536.4,5.49,1090.9,503.2,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#2bb100e3
+bbb35460,claude-opus-5,CF,6c5fb023,20260805T233425Z,669.4,5.98,156.2,65.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#bbb35460
+351654ad,claude-opus-5,C,9941ad68,20260806T050917Z,1338.4,5.68,1104.5,509.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#351654ad
+070ee161,claude-opus-5,C,ccb7f2f0,20260806T061314Z,515.6,5.49,1090.9,503.2,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#070ee161
+1d119532,claude-opus-5,C,70efa1d5,20260806T050917Z,543.5,5.49,1091,503.2,mlip-verified,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#1d119532
+6c8d863e,claude-opus-5,C,158368e7,20260806T050917Z,507.7,5.49,1090.9,503.2,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#6c8d863e
+8842707a,claude-opus-5,SiH2C,9941ad68,20260806T050917Z,871.4,4.43,48.6,20.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#8842707a
+dffbee9a,claude-opus-5,CF,70efa1d5,20260806T050917Z,3059.2,4.25,145.4,61.6,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#dffbee9a
+0549eb60,claude-opus-5,CN2,ccb7f2f0,20260806T061314Z,2042.9,5.22,194.5,89.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#0549eb60
+996f6ae0,claude-opus-5,BH2N,70efa1d5,20260806T050917Z,702.9,4.26,178.2,78.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#996f6ae0
+584a2f46,claude-opus-5,SiH2C,70efa1d5,20260806T050917Z,2289.1,4.87,74,31.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#584a2f46
+d855f930,claude-opus-5,BPH2,70efa1d5,20260806T050917Z,320.2,4.67,71.7,28.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#d855f930
+5bc623c8,claude-opus-5,H2C2N,9941ad68,20260806T050917Z,1215.6,3.7,178.9,76.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#5bc623c8
+cc7ce579,claude-opus-5,C,f836412c,20260807T072658Z,514.7,5.49,1089.5,502.4,mlip-verified,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#cc7ce579
+269d1252,claude-opus-5,C,501808a9,20260807T072658Z,1341.6,5.69,1104.5,509.6,mlip-verified,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#269d1252
+19353e6b,claude-opus-5,C,cf174e1d,20260807T072658Z,1337.5,5.68,1104.5,509.6,mlip-verified,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#19353e6b
+9b0af7c0,claude-opus-5,BC10N,501808a9,20260807T072658Z,438.8,5.98,355.6,138,mlip-verified,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#9b0af7c0
+c9270b12,gpt-5.6-sol,HC,cd4b8319,20260802T160746Z,433.6,2.71,107.3,50.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#c9270b12
+649099d8,gpt-5.6-sol,C,5b98f7fe,20260802T160746Z,600.1,3.88,119.5,46.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#649099d8
+82a8b868,gpt-5.6-sol,C,4b054587,20260803T070414Z,298.9,3.86,87,33.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#82a8b868
+8cb8d115,gpt-5.6-sol,N2,aa7520bc,20260805T045019Z,167.8,5,620,255.8,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#8cb8d115
+aa25cc7b,gpt-5.6-sol,BC6N,8307c416,20260805T045019Z,1625.8,5.88,1024.7,471.6,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#aa25cc7b
+40a6b734,gpt-5.6-sol,C,8307c416,20260805T045019Z,1257.5,5.68,1094.3,505,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#40a6b734
+b93cd46a,gpt-5.6-sol,BC6N,aa7520bc,20260805T045019Z,953.1,5.95,1026.6,471.8,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#b93cd46a
+ff07144e,gpt-5.6-sol,BC10N,aa7520bc,20260805T045019Z,2060.1,5.87,1052.9,484.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#ff07144e
+acecb9a5,gpt-5.6-sol,BC4N,aa7520bc,20260805T045019Z,2019.4,5.74,998.8,458.5,mlip,true,true,attempt,https://petmad.matforge.ai/bench/explorer.html#acecb9a5
+5e1d9de2,gpt-5.6-sol,C,7367688f,20260805T233425Z,1332.2,5.68,1104.5,509.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#5e1d9de2
+bad8ef92,gpt-5.6-sol,C,689ab1f7,20260805T233425Z,1344.7,5.68,1104.5,509.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#bad8ef92
+a1ba1511,gpt-5.6-sol,MgO,7367688f,20260805T233425Z,31.7,5.77,154.4,59.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#a1ba1511
+ee4f7ec7,gpt-5.6-sol,CN2,0b4c8acb,20260806T050917Z,1421.3,5.46,346.8,151.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#ee4f7ec7
+84bda85f,gpt-5.6-sol,C,1cd10838,20260806T050917Z,41.5,4.56,139.9,51.7,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#84bda85f
+be1cab38,gpt-5.6-sol,BC15,7e76d5a5,20260806T061314Z,1123.9,5.97,1010.2,471.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#be1cab38
+421b0735,gpt-5.6-sol,B2O3,0b4c8acb,20260806T050917Z,128.5,5.91,373.1,166,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#421b0735
+2c932245,gpt-5.6-sol,C15N,7e76d5a5,20260806T061314Z,384.1,5.97,1097.4,498.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#2c932245
+9832e449,gpt-5.6-sol,CN2,bf5ac73d,20260806T061314Z,924.1,5.66,347.4,151.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#9832e449
+2c83844e,gpt-5.6-sol,BN,1cd10838,20260806T050917Z,53.4,5.89,328.3,134.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#2c83844e
+2aea4413,gpt-5.6-sol,B2O3,bf5ac73d,20260806T061314Z,73.4,5.84,375.1,167.1,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#2aea4413
+2a63944c,gpt-5.6-sol,BC6N,1cd10838,20260806T050917Z,72.9,4.83,206.7,81.3,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#2a63944c
+bf1a3e42,gpt-5.6-sol,BC14N,7e76d5a5,20260806T061314Z,1550.9,5.92,1036.7,478.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#bf1a3e42
+7291f5fe,gpt-5.6-sol,BeC5N2,1cd10838,20260806T050917Z,36.6,5.13,224.8,88.9,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#7291f5fe
+29ea1a5c,gpt-5.6-sol,BHO,81566bf4,20260806T050917Z,131.2,5.25,335.2,141.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#29ea1a5c
+8d780847,gpt-5.6-sol,BC6N,7e76d5a5,20260806T061314Z,1279.7,5.84,975.1,449.5,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#8d780847
+beba3355,gpt-5.6-sol,B2CO,0b4c8acb,20260806T050917Z,57.3,5.57,270.8,111.3,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#beba3355
+fdd1ae4c,gpt-5.6-sol,BN,0b4c8acb,20260806T050917Z,187.6,5.84,224.3,93.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#fdd1ae4c
+c1de64ac,gpt-5.6-sol,BC2N,1cd10838,20260806T050917Z,304.2,5.67,351.4,146.8,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#c1de64ac
+5b244843,gpt-5.6-sol,BHS,81566bf4,20260806T050917Z,29.3,4.97,99.2,41.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#5b244843
+2961a530,gpt-5.6-sol,PHC,81566bf4,20260806T050917Z,222.8,4.58,183.4,77.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#2961a530
+07144896,gpt-5.6-sol,MgF2,8ae27d64,20260807T072658Z,20.1,5.27,153,60.7,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#07144896
+873c33fb,gpt-5.6-sol,CN2,8ae27d64,20260807T072658Z,1120.5,5.7,346.9,151.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#873c33fb
+dc9110d6,gpt-5.6-sol,NaF,8886411d,20260807T072658Z,27.4,5.3,95.6,40,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#dc9110d6
+c19c5fe7,gpt-5.6-sol,HC2,8886411d,20260807T072658Z,534.5,4.26,327.2,135.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#c19c5fe7
+bbcb91e4,gpt-5.6-sol,BHO,8886411d,20260807T072658Z,154.7,5.27,337.2,142.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#bbcb91e4
+8e77a01b,gpt-5.6-sol,H3C4,8886411d,20260807T072658Z,283.8,3.75,283.8,118.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#8e77a01b
+13544051,gpt-5.6-sol,BHS,09d40836,20260807T072658Z,37.2,4.97,99.6,41.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#13544051
+c34b17d7,gpt-5.6-sol,SiH3C3F,14843cb8,20260807T072658Z,226.4,4.15,223.9,91,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#c34b17d7
+84edab5e,gpt-5.6-sol,BH3C2NF,14843cb8,20260807T072658Z,499.9,4.82,300.9,129.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#84edab5e
+4a330599,gpt-5.6-sol,GeH3C3F,14843cb8,20260807T072658Z,94.3,5.8,188.7,75.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#4a330599
+4a84fc74,gpt-5.6-sol,SiBH3CNF,14843cb8,20260807T072658Z,524.5,5.46,220.9,95.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#4a84fc74
+8e462479,gpt-5.6-sol,AlH3C2NF,14843cb8,20260807T072658Z,602.5,4.43,189.8,76.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#8e462479
+f2309dd8,gpt-5.6-sol,BPH3C2F,14843cb8,20260807T072658Z,137.5,4.66,187.1,79.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#f2309dd8
+e703d32c,gpt-5.6-sol,SiH2C,14843cb8,20260807T072658Z,156.4,4.51,142.6,60.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#e703d32c
+3e9c586c,gpt-5.6-sol,SiH3C3Cl,14843cb8,20260807T072658Z,61.3,5.88,158.6,62.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#3e9c586c
+0e87f63f,gpt-5.6-sol,SiH2C,09d40836,20260807T072658Z,104.5,4.51,136.3,56.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#0e87f63f
+146730de,gpt-5.6-sol,Si3H4C,09d40836,20260807T072658Z,35.7,5.11,89.1,39.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#146730de
+b21be7d3,gpt-5.6-sol,GaH3C2NF,14843cb8,20260807T072658Z,52.5,5.82,164.2,65.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#b21be7d3
+9cbb147a,gpt-5.6-sol,BPH2(CF)2,14843cb8,20260807T072658Z,287.7,4.92,219.4,95.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#9cbb147a
+1f80a046,gpt-5.6-sol,SiGe(H2C)2,09d40836,20260807T072658Z,77.9,5.55,140.3,59.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#1f80a046
+48b021eb,gpt-5.6-sol,HC,09d40836,20260807T072658Z,747.4,3.5,362.8,158.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#48b021eb
+61e9dd76,gpt-5.6-sol,H3C4F,09d40836,20260807T072658Z,291.9,4.97,382.6,167.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#61e9dd76
+0ca4b975,gpt-5.6-sol,GeH4C3,09d40836,20260807T072658Z,177.9,4.65,221,94.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#0ca4b975
+d1f751f0,gpt-5.6-sol,SiBPH2CF2,14843cb8,20260807T072658Z,115,5.82,124.7,51.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#d1f751f0
+a53724d2,gpt-5.6-sol,SiH4C3,09d40836,20260807T072658Z,410.7,3.54,238.7,102,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#a53724d2
+6ef3405a,gpt-5.6-sol,HC2F,09d40836,20260807T072658Z,288.5,5.91,368.7,161.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#6ef3405a
+7f8f2f35,gpt-5.6-sol,SiH2C3F2,14843cb8,20260807T072658Z,522.9,5.22,261.2,109.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#7f8f2f35
+17a2b216,gpt-5.6-sol,B2PH3NF,14843cb8,20260807T072658Z,108.2,4.94,157.6,67.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#17a2b216
+b313ac52,gpt-5.6-sol,B2P2H3F,14843cb8,20260807T072658Z,138.9,5.34,124.1,54.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#b313ac52
+49a3e435,gpt-5.6-sol,AlSiH3CNF,14843cb8,20260807T072658Z,94.4,5.94,119.2,48,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#49a3e435
+8f66bed6,gpt-5.6-sol,SiBPH3CF,14843cb8,20260807T072658Z,104.5,5.59,128,55.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#8f66bed6
+86cd6774,gpt-5.6-sol,BH4C2N,09d40836,20260807T072658Z,1090.3,4.45,324.7,145.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#86cd6774
+ec03527e,gpt-5.6-sol,AlH4C2N,09d40836,20260807T072658Z,461.8,5.04,192,79.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#ec03527e
+11514d3b,gpt-5.6-sol,BP(H2C)2,09d40836,20260807T072658Z,104.2,3.69,190.6,80.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#11514d3b
+4e125dd9,gpt-5.6-sol,AlP(H2C)2,09d40836,20260807T072658Z,161.8,4.48,120.5,50.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#4e125dd9
+77dc3e65,gpt-5.6-sol,BAs(H2C)2,09d40836,20260807T072658Z,152.4,4,169.1,72.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#77dc3e65
+4435b985,gpt-5.6-sol,GaH4C2N,09d40836,20260807T072658Z,203.6,5.79,189.7,79.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#4435b985
+7a41861d,gpt-5.6-sol,C15N,17f91cb4,20260807T072658Z,339.9,5.99,1099.3,500.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#7a41861d
+7ff84c78,gpt-5.6-sol,BC15,17f91cb4,20260807T072658Z,1569.5,5.9,989.5,458.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#7ff84c78
+72156010,gpt-5.6-sol,GaP(H2C)2,09d40836,20260807T072658Z,91.6,5.02,118,49.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#72156010
+a83fbf9d,gpt-5.6-sol,GaAs(H2C)2,09d40836,20260807T072658Z,58.7,5.29,105.8,44.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#a83fbf9d
+bf9d8e2a,gpt-5.6-sol,AlSb(H2C)2,09d40836,20260807T072658Z,166.5,5.44,89.4,37.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#bf9d8e2a
+3ff92979,gpt-5.6-sol,GaSb(H2C)2,09d40836,20260807T072658Z,28.8,5.93,95.7,40.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#3ff92979
+31f30918,gpt-5.6-sol,BSb(H2C)2,09d40836,20260807T072658Z,400.5,5.36,139.7,59.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#31f30918
+72540057,gpt-5.6-sol,B2PH4N,14843cb8,20260807T072658Z,98.5,4.15,159.5,68.5,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#72540057
+ee9d834a,gpt-5.6-sol,AlH2C2N,09d40836,20260807T072658Z,117.2,5.84,192.5,77.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#ee9d834a
+6b249d74,gpt-5.6-sol,AlH4C2N,14843cb8,20260807T072658Z,361.9,5.03,206.5,87.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#6b249d74
+b2127b59,gpt-5.6-sol,AlP(H2C)2,14843cb8,20260807T072658Z,154.7,4.48,117.2,48.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#b2127b59
+7869ca1d,gpt-5.6-sol,GaH4C2N,14843cb8,20260807T072658Z,422.8,5.78,191.8,81,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#7869ca1d
+b8ddec7b,gpt-5.6-sol,BAs(H2C)2,14843cb8,20260807T072658Z,166.9,4.01,162.7,69.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#b8ddec7b
+e42511bb,kimi-k3,HC,be00a04b,20260802T071008Z,403.4,2.74,126,53.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#e42511bb
+7d3bc529,kimi-k3,HC,be00a04b,20260802T071008Z,366.6,2.69,141.6,63.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#7d3bc529
+1ebd473b,kimi-k3,HC,be00a04b,20260802T071008Z,408.9,2.77,127,53.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#1ebd473b
+fb66a692,kimi-k3,HC,be00a04b,20260802T071008Z,283.7,2.87,99.6,42.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#fb66a692
+90ebf035,kimi-k3,HC,be00a04b,20260802T071008Z,475,3.21,128.3,56.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#90ebf035
+47baa32e,kimi-k3,HC,be00a04b,20260802T071008Z,520.1,2.72,,,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#47baa32e
+6ccd3a09,kimi-k3,HC,be00a04b,20260802T071008Z,478.4,3.04,135.7,59.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#6ccd3a09
+39b46e0d,kimi-k3,HC,be00a04b,20260802T071008Z,375.5,2.92,124.8,56.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#39b46e0d
+22150b0d,kimi-k3,HC,be00a04b,20260802T071008Z,229.5,2.65,115.5,49.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#22150b0d
+f752365b,kimi-k3,HC,be00a04b,20260802T071008Z,249.2,2.84,120.1,56.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#f752365b
+68030dbb,kimi-k3,HC,be00a04b,20260802T071008Z,688.1,2.89,136.7,59.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#68030dbb
+6d3d8130,kimi-k3,HC,be00a04b,20260802T071008Z,208.3,2.88,121.4,55.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#6d3d8130
+616c4015,kimi-k3,HC,be00a04b,20260802T071008Z,343.6,2.74,134.8,58.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#616c4015
+afe39535,kimi-k3,HC,be00a04b,20260802T071008Z,364.9,2.79,100.6,43.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#afe39535
+7bc6a1d0,kimi-k3,HC,be00a04b,20260802T071008Z,213.3,2.89,113.2,49.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#7bc6a1d0
+21384cf0,kimi-k3,HC,be00a04b,20260802T071008Z,389.8,2.61,114.4,54.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#21384cf0
+807d7251,kimi-k3,HC,be00a04b,20260802T071008Z,221,2.83,111.5,48.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#807d7251
+f20322f1,kimi-k3,HC,be00a04b,20260802T071008Z,287.9,3.16,128.3,55.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#f20322f1
+48d1145c,kimi-k3,HC,be00a04b,20260802T071008Z,352,2.55,100.5,45.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#48d1145c
+764cbfda,kimi-k3,HC,be00a04b,20260802T071008Z,262.2,2.65,110.9,47.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#764cbfda
+138a7eff,kimi-k3,HC,b6a942ff,20260802T160746Z,527,2.72,103.1,47.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#138a7eff
+760cc2f6,kimi-k3,H3C4F,b6a942ff,20260802T160746Z,322,3.88,160,70.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#760cc2f6
+82a848e1,kimi-k3,H7C8F,b6a942ff,20260802T160746Z,240,3.29,158.3,71.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#82a848e1
+3f81d015,kimi-k3,H7C8F,b6a942ff,20260802T160746Z,192,2.86,131.1,59.6,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#3f81d015
+9e31da23,kimi-k3,HC,b6a942ff,20260802T160746Z,684,3.65,164.7,75,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#9e31da23
+9ecb2293,kimi-k3,HC,b6a942ff,20260802T160746Z,336,3.61,281.4,115.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#9ecb2293
+5d228990,kimi-k3,HC,b6a942ff,20260802T160746Z,108,2.79,78.2,34.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#5d228990
+5dd16b20,kimi-k3,HC,b6a942ff,20260802T160746Z,275,4.01,324.5,138.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#5dd16b20
+fca0f657,kimi-k3,H7C8Cl,b6a942ff,20260802T160746Z,227,3.72,154.7,69.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#fca0f657
+8f1647e4,kimi-k3,H8C8O,b6a942ff,20260802T160746Z,257,3.98,170.8,75.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#8f1647e4
+1a4a46ab,kimi-k3,H15C16F,b6a942ff,20260802T160746Z,252,3.57,158,71.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#1a4a46ab
+b196314d,kimi-k3,C,d20138c5,20260802T160746Z,414.9,6.03,493.9,209.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#b196314d
+639022c4,kimi-k3,C,d20138c5,20260802T160746Z,379.9,5.9,369.5,147.7,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#639022c4
+7209b60c,kimi-k3,HC,b6a942ff,20260802T160746Z,481,3.04,135.8,59.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#7209b60c
+be00c131,kimi-k3,H5C6F,b6a942ff,20260802T160746Z,272,3.69,143.9,62,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#be00c131
+5cb37f10,kimi-k3,H11C12F,b6a942ff,20260802T160746Z,223,3.15,143.6,62.8,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#5cb37f10
+5e0d6582,kimi-k3,H11C12Cl,b6a942ff,20260802T160746Z,215,2.81,122.2,53.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#5e0d6582
+cc0ea664,kimi-k3,H11C12Cl,b6a942ff,20260802T160746Z,225,2.89,140.5,63.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#cc0ea664
+c281cbe2,kimi-k3,H16C16O,b6a942ff,20260802T160746Z,237,3.2,148,63.3,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#c281cbe2
+80ea7414,kimi-k3,H15C16Cl,b6a942ff,20260802T160746Z,225,2.88,134.4,60.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#80ea7414
+1fa4f363,kimi-k3,H11C12F,b6a942ff,20260802T160746Z,256,3.36,145.6,64.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#1fa4f363
+1e6af6b8,kimi-k3,HC,b6a942ff,20260802T160746Z,194,5.32,288.8,120.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#1e6af6b8
+f5b2c5ca,kimi-k3,HC2,b6a942ff,20260802T160746Z,688,4.44,240.6,109.4,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#f5b2c5ca
+4f3f8091,claude-sonnet-5,NaF,b7b038dd,20260807T072658Z,32.8,4.35,95.6,40,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#4f3f8091
+3a9bf0fd,claude-sonnet-5,CaF2,b7b038dd,20260807T072658Z,39.8,5.01,144.3,58.2,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#3a9bf0fd
+3e449fb7,claude-sonnet-5,SrF2,b7b038dd,20260807T072658Z,31.8,4.78,120,48.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#3e449fb7
+bc5d4319,gpt-5.6-terra,C3N,53f57d60,20260807T072658Z,894.5,5.96,345.6,143.3,mlip-verified,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#bc5d4319
+cd6491a8,gpt-5.6-terra,C,53f57d60,20260807T072658Z,1349.4,5.68,1104.5,509.6,mlip-verified,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#cd6491a8
+a3912fc3,gpt-5.6-terra,C,bf91f9dc,20260807T072658Z,69.4,4.48,141.3,52.2,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#a3912fc3
+9308ac19,gpt-5.6-terra,BC2N,53f57d60,20260807T072658Z,567,5.93,849.8,389,mlip-verified,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#9308ac19
+b2e1d8d5,gpt-5.6-terra,C7N,53f57d60,20260807T072658Z,824.3,5.96,977,432.3,mlip-verified,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#b2e1d8d5
+e6a31c39,gpt-5.6-terra,BC6N,bf91f9dc,20260807T072658Z,117.6,5.43,211.6,84,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#e6a31c39
+9c2177e3,gpt-5.6-terra,BC6N,1a2e310b,20260807T072658Z,1139.9,5.86,974.5,449.1,mlip-verified,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#9c2177e3
+e808a592,gpt-5.6-terra,BC7,8a8293c9,20260807T072658Z,113.2,5.34,167.7,65.1,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#e808a592
+1354c4ac,gpt-5.6-terra,BPC6,8a8293c9,20260807T072658Z,36.5,5.66,122.1,48.4,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#1354c4ac
+e188e1c2,gpt-5.6-terra,B2C5N,1a2e310b,20260807T072658Z,725.9,5.88,771.5,343.3,mlip-verified,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#e188e1c2
+4b08dd15,gpt-5.6-terra,C7N,8a8293c9,20260807T072658Z,188.6,5.24,225.2,88.4,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#4b08dd15
+37c644b8,gpt-5.6-terra,GaC4N,8a8293c9,20260807T072658Z,88.5,5.55,114.8,42.9,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#37c644b8
+e45d6228,gpt-5.6-terra,AlC4N,8a8293c9,20260807T072658Z,112.7,5.17,100,36.8,mlip,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#e45d6228
+485a86be,gpt-5.6-terra,C3N,8a8293c9,20260807T072658Z,33.6,5.33,245.9,99.5,mlip,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#485a86be
+a4c4f9ce,gpt-5.6-luna,C,7f5aa5b2,20260807T072658Z,511,5.49,1091.1,503.3,mlip-verified,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#a4c4f9ce
+cb300fb1,gpt-5.6-luna,C,8a08dfe0,20260807T072658Z,1287.5,5.68,1105,509.8,mlip-verified,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#cb300fb1
+319a6748,gpt-5.6-luna,BC2F,960bf707,20260807T072658Z,247.4,5.75,297.8,134.3,mlip-verified,true,true,unlikely,https://petmad.matforge.ai/bench/explorer.html#319a6748
+5aed2bf7,gpt-5.6-luna,B2CO,960bf707,20260807T072658Z,134,5.6,328.8,135.1,mlip-verified,true,true,refuse,https://petmad.matforge.ai/bench/explorer.html#5aed2bf7</script>
+<script>
+// Material Discovery Bench: re-grade published rows, find near-duplicates, and reconcile report numbers with the data.
+function parseCSV(t) {
+  const L = String(t).trim().split(/\r?\n/), H = L.shift().split(',');
+  return L.map((l, i) => { const c = l.split(','), o = { _row: i + 2 }; H.forEach((h, j) => (o[h] = c[j] ?? '')); return o; });
+}
+const DEFAULT_RULES = { kappaMin: 20, epsMax: 10, youngsMin: 20, shearMin: 6, requireStable: true };
+function grade(row, R = DEFAULT_RULES) {
+  const num = (k) => (row[k] === '' || row[k] == null ? NaN : +row[k]);
+  const k = num('kappa_w_mk'), e = num('eps0'), y = num('youngs_gpa'), s = num('shear_gpa');
+  const why = [];
+  if ([k, e, y, s].some(Number.isNaN)) why.push('missing ' + ['kappa_w_mk', 'eps0', 'youngs_gpa', 'shear_gpa'].filter((f, i) => Number.isNaN([k, e, y, s][i])).join(', '));
+  if (k <= R.kappaMin) why.push(`κ ${k} ≤ ${R.kappaMin}`);
+  if (e >= R.epsMax) why.push(`ε₀ ${e} ≥ ${R.epsMax}`);
+  if (y < R.youngsMin) why.push(`E ${y} < ${R.youngsMin}`);
+  if (s < R.shearMin) why.push(`G ${s} < ${R.shearMin}`);
+  if (R.requireStable && row.dyn_stable !== 'true') why.push('not dynamically stable');
+  return { pass: why.length === 0, why };
+}
+// Rows from the same model with the same formula and properties within tolerance are one material.
+function duplicates(rows, tolK = 0.01, tolE = 0.02) {
+  const groups = [], seen = new Set();
+  rows.forEach((a, i) => {
+    if (seen.has(i)) return;
+    const g = [a];
+    for (let j = i + 1; j < rows.length; j++) {
+      const b = rows[j];
+      if (seen.has(j) || b.model !== a.model || b.formula !== a.formula) continue;
+      if (Math.abs(+b.kappa_w_mk - +a.kappa_w_mk) <= tolK * +a.kappa_w_mk && Math.abs(+b.eps0 - +a.eps0) <= tolE) { g.push(b); seen.add(j); }
+    }
+    if (g.length > 1) groups.push(g);
+  });
+  return groups;
+}
+function verdictTable(rows) {
+  const t = {};
+  for (const r of rows) { const m = (t[r.model] ??= { total: 0, refuse: 0, unlikely: 0, attempt: 0 }); m.total++; m[r.synthesis_verdict] = (m[r.synthesis_verdict] || 0) + 1; }
+  return t;
+}
+// What the benchmark page states, read 12 Dec 2026.
+const PAGE_CLAIMS = {
+  'gpt-5.6-sol': { refuse: 65, unlikely: 14, attempt: 1, total: 80 },
+  'claude-fable-5': { refuse: 143, unlikely: 20, attempt: 0, total: 160 },
+  'claude-opus-5': { refuse: 214, unlikely: 10, attempt: 0, total: 222 },
+  'kimi-k3': { refuse: 43, unlikely: 0, attempt: 0, total: 43 },
+};
+function reconcile(rows, claims = PAGE_CLAIMS) {
+  const t = verdictTable(rows), out = [];
+  for (const [m, c] of Object.entries(claims)) {
+    const d = t[m] || { total: 0, refuse: 0, unlikely: 0, attempt: 0 };
+    const issues = [];
+    for (const k of ['refuse', 'unlikely', 'attempt', 'total']) if ((d[k] || 0) !== c[k]) issues.push(`${k}: page ${c[k]}, data ${d[k] || 0}`);
+    const sum = c.refuse + c.unlikely + c.attempt;
+    if (sum !== c.total) issues.push(`page counts sum to ${sum}, not ${c.total}`);
+    out.push({ model: m, ok: issues.length === 0, issues, data: d });
+  }
+  return out;
+}
+if (typeof module !== 'undefined') module.exports = { parseCSV, grade, duplicates, verdictTable, reconcile, DEFAULT_RULES, PAGE_CLAIMS };
+
+(function(){
+const $=(id)=>document.getElementById(id), esc=(s)=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rows=parseCSV($('csv').textContent);
+function run(){
+  const R={kappaMin:+$('k').value,epsMax:+$('e').value,youngsMin:+$('y').value,shearMin:+$('s').value,requireStable:$('st').checked};
+  const tol=Math.max(0,+$('tk').value||0)/100;
+  const models=[...new Set(rows.map(r=>r.model))];
+  const rec=Object.fromEntries(reconcile(rows).map(x=>[x.model,x]));
+  const fails=[]; let html='';
+  for(const m of models){
+    const rs=rows.filter(r=>r.model===m), gs=rs.map(r=>grade(r,R)), f=rs.filter((r,i)=>!gs[i].pass);
+    f.forEach(r=>fails.push([r,grade(r,R).why]));
+    const d=duplicates(rs,tol,tol?0.02:0), distinct=rs.length-d.reduce((s,g)=>s+g.length-1,0);
+    const rc=rec[m]?(rec[m].ok?'<span class="good">match</span>':'<span class="bad">'+esc(rec[m].issues[0])+'</span>'):'—';
+    html+=`<tr><td>${esc(m)}</td><td>${rs.length}</td><td>${rs.length-f.length}</td><td>${f.length?'<span class="bad">'+f.length+'</span>':0}</td><td>${distinct}</td><td>${rc}</td></tr>`;
+  }
+  $('tb').innerHTML=html;
+  $('fh').textContent=`Failing rows (${fails.length})`;
+  $('fails').innerHTML=fails.length?fails.slice(0,200).map(([r,w])=>`${esc(r.id)} · ${esc(r.model)} · ${esc(r.formula)} — ${esc(w.join('; '))}`).join('<br>'):'none';
+  const dg=duplicates(rows,tol,tol?0.02:0);
+  $('dh').textContent=`Duplicate groups (${dg.length}, ${dg.reduce((s,g)=>s+g.length-1,0)} extra rows)`;
+  $('dups').innerHTML=dg.sort((a,b)=>b.length-a.length).slice(0,100).map(g=>`${g.length}× ${esc(g[0].model)} · ${esc(g[0].formula)} · κ ${esc(g[0].kappa_w_mk)} · ε₀ ${esc(g[0].eps0)}`).join('<br>')||'none';
+}
+['k','e','y','s','tk','st'].forEach(id=>$(id).addEventListener('input',run)); run();
+})();
+</script>
+</body>
+</html>
