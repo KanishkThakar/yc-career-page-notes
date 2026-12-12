@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your SEO service page tells Google its address is a 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="24 of 95 pages in corunit.com's sitemap, every /service/ page including Search Engine Optimization, declare a canonical, og:url and JSON-LD url on /services/, which returns 404 (check: pass 71, fail 24; patched copies pass 95, fail 0). Also: all 10 careers pages share one form that asks for years of QA experience. Plus an in-browser pre-launch page checker that writes the bug report. Job sample by Kanishk Thakar for QA Engineer.">
+<meta property="og:title" content="Your SEO service page tells Google its real address is a 404.">
+<meta property="og:description" content="24 of 95 sitemap pages point their canonical at a 404. The fix, and a pre-launch checker that writes reproducible bug reports. Job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/corunit/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1A1014;--ember:#FF6A1A;--coral:#FF3D2E;--spark:#C24E0A;--cold:#11A697;--txt:#3a2f33;--mut:#6b5f63;--line:#eadfdb;--soft:#fff6f1;--bg:#fff;--ok:#0d7a6f;--bad:#c0261a;--r:14px;--head:"Outfit",system-ui,sans-serif;--sans:"Plus Jakarta Sans",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 var(--sans)}
+a{color:var(--spark)}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{background:var(--ink);color:#f1e6e2;font-size:.8rem;padding:.6rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.2rem 0 2.6rem;background:radial-gradient(120% 80% at 100% 0,#ffe3d3 0,#fff 55%)}
+blockquote{margin:0 0 1.6rem;padding:.9rem 1.1rem;border-left:4px solid var(--ember);background:#fff;border-radius:0 var(--r) var(--r) 0;font:.84rem/1.6 var(--mono);color:var(--ink);box-shadow:0 2px 10px rgba(26,16,20,.06);overflow-wrap:anywhere}
+blockquote cite{display:block;font:400 .78rem var(--sans);font-style:normal;margin-top:.4rem;color:var(--mut)}
+h1,h2,h3{font-family:var(--head);color:var(--ink);font-weight:800;letter-spacing:-.015em}
+h1{font-size:clamp(1.95rem,5vw,3.1rem);line-height:1.08;margin:.2rem 0 1rem}
+h2{font-size:clamp(1.45rem,3.4vw,2.1rem);line-height:1.15;margin:0 0 .8rem}
+h3{font-size:1.04rem;font-weight:700;margin:0 0 .4rem}
+.lead{font-size:1.05rem;max-width:48rem}
+.kicker{color:var(--spark);font:600 .74rem var(--mono);letter-spacing:.08em;text-transform:uppercase;margin:0 0 .5rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;min-height:2.7rem;padding:0 1.3rem;border-radius:999px;background:linear-gradient(90deg,var(--coral),var(--ember));color:#fff;text-decoration:none;border:0;font:700 .93rem var(--head);cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
+section{padding:2.9rem 0;border-top:1px solid var(--line)}
+section.alt{background:var(--soft)}
+.strip{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}
+.ev{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:.8rem .9rem;font:.75rem/1.55 var(--mono);overflow-wrap:anywhere;color:var(--ink)}
+.ev b{color:var(--bad);font-weight:500}.ev .n{color:var(--mut);display:block;font:.72rem var(--sans);margin-bottom:.15rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:1rem;background:#fff}
+.tbl th,.tbl td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{background:var(--soft);color:var(--ink);font-weight:600}.tbl td{overflow-wrap:anywhere}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre{background:var(--ink);border-radius:10px;padding:1rem;overflow-x:auto;font:.75rem/1.55 var(--mono);color:#f6ece8;margin:.8rem 0}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+.bad{color:var(--bad)}.ok{color:var(--ok)}
+details{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:.8rem 1rem;margin-top:1.2rem}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.35rem 0;font-size:.9rem}
+.cards{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));margin-top:1.2rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;box-shadow:0 2px 10px rgba(26,16,20,.04)}
+.card p{margin:0;font-size:.92rem}
+.demo{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;margin-top:1rem}
+.row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:.5rem 0}
+label{font-size:.85rem;color:var(--ink)}
+select,textarea,input[type=text]{background:#fff;color:var(--ink);border:1px solid #d8cbc6;border-radius:8px;padding:.45rem .55rem;font:.78rem/1.5 var(--mono);max-width:100%}
+select{font-family:var(--sans)}
+input[type=text]{width:100%}
+textarea{width:100%;min-height:12rem;resize:vertical}
+.msg{border-radius:8px;padding:.45rem .7rem;margin:.35rem 0;font-size:.86rem}
+.msg.e{background:#fde8e5;color:#7d170f}.msg.g{background:#e2f4f1;color:#0a544c}.msg.w{background:#fff1e3;color:#7a3a06}
+.small{font-size:.82rem;color:var(--mut)}
+.cta{background:var(--ink);color:#fff;border-radius:var(--r);padding:1.7rem}
+.cta h2{color:#fff}.cta a{color:#FFB86B}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mut);font-size:.84rem}
+@media (max-width:480px){body{font-size:15px}header.hero{padding:2.2rem 0 1.8rem}.tbl{font-size:.78rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Corunit</span><span>Kanishk Thakar · 12 Dec 2026 · for QA Engineer</span></div></div>
+<main>
+<header class="hero"><div class="wrap">
+<blockquote>&lt;link rel="canonical" href="https://corunit.com/services/search-engine-optimization/"&gt;<cite>the head of https://corunit.com/service/search-engine-optimization/, which is the URL in your sitemap. The canonical URL answers 404. Checked 12 Dec 2026.</cite></blockquote>
+<p class="kicker">QA Engineer · job sample</p>
+<h1>Your SEO service page tells Google its real address is a 404.</h1>
+<p class="lead">corunit.com’s sitemap lists 95 pages. 24 of them are the /service/ pages: SEO, paid search, social, web design, the CRM page and the guides. Each one names a different URL as its own in three places: the canonical tag, og:url and the JSON-LD <code>url</code>. That URL swaps <code>/service/</code> for <code>/services/</code>, and it returns 404 on all 24 pages. Search engines are being asked to index a page that doesn’t exist instead of the one that does. I wrote the fix and a check for it (live: pass 71, fail 24; patched copies: pass 95, fail 0). While applying, I also found that all 10 careers pages share one form that asks for years of QA experience. For the role itself, I built a pre-launch page checker that tests canonicals, structured data, forms and claims, then writes the bug report.</p>
+<div class="btns"><a class="btn" href="#demo">Try the pre-launch checker</a><a class="btn ghost" href="#evidence">See the 24 pages</a></div>
+</div></header>
+
+<section id="evidence" class="alt" aria-labelledby="ev-h"><div class="wrap">
+<p class="kicker">Live evidence · 12 Dec 2026, audit at 09:06 UTC, re-check 09:07:20 UTC</p>
+<h2 id="ev-h" style="font:400 1rem var(--sans);color:var(--mut)">What each /service/ page says its address is, and what that address returns.</h2>
+<div class="strip">
+<div class="ev"><span class="n">page 1 of 24</span>/service/search-engine-optimization/ → canonical /services/search-engine-optimization/ → <b>404</b></div>
+<div class="ev"><span class="n">page 2 of 24</span>/service/paid-search-marketing/ → /services/paid-search-marketing/ → <b>404</b></div>
+<div class="ev"><span class="n">page 3 of 24</span>/service/website-design-and-development/ → /services/website-design-and-development/ → <b>404</b></div>
+<div class="ev"><span class="n">page 4 of 24</span>/service/custom-ai-chatbot-services/ → /services/custom-ai-chatbot-services/ → <b>404</b></div>
+<div class="ev"><span class="n">page 5 of 24</span>/service/crm/ → canonical /crm/ → <b>404</b> (same for /service/prm/ → /prm/)</div>
+<div class="ev"><span class="n">page 6 of 24</span>/service/ (the services index) → /services/ → <b>404</b></div>
+<div class="ev"><span class="n">the other 71 sitemap pages</span>self-canonical, 200 · total 24 of 95 fail, 24 of 24 targets 404 on both passes</div>
+<div class="ev"><span class="n">careers, 10 of 10 role pages</span>one embedded form (“Registration”) asking “Years of QA Experience*” and “Primary QA Focus / Specialization*”, even on Graphic Designer and Paid Media Specialist</div>
+</div>
+</div></section>
+
+<section aria-labelledby="found-h"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2 id="found-h">95 pages in the sitemap. 24 point at a 404.</h2>
+<p>A canonical tag is the page telling search engines “this is my real address”. When it names a URL that answers 404, the safest thing a crawler can do is drop the duplicate and index the original, but the original doesn’t exist. Here the same wrong URL also goes out as og:url, which is what LinkedIn and Slack use when someone shares the link, and as the JSON-LD <code>url</code>. The pattern is consistent: the site routes these pages at <code>/service/&lt;slug&gt;/</code>, while whatever builds the canonical uses <code>/services/&lt;slug&gt;/</code>, or drops the prefix for CRM and PRM. That points to one template or one helper, not 24 separate mistakes. For a company that sells SEO, the Search Engine Optimization page is the one that most needs to rank.</p>
+<p>The careers finding is smaller but closer to the job. Each role page says “Send the work first” and “Mention QA Engineer in the form” (or Graphic Designer, or Data Analyst). The embedded form has no field for a link to the work and none for the role. Its required fields are name, email, phone, country, years of QA experience, QA focus, notice period and expected pay. A designer has to invent a QA history to submit it.</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Checked 12 Dec 2026</th><th>corunit.com now</th><th>What it should be</th></tr></thead>
+<tbody>
+<tr><td>/service/ pages whose canonical returns 200</td><td class="bad">0 of 24</td><td class="ok">24 of 24 (self-canonical)</td></tr>
+<tr><td>og:url on those pages</td><td class="bad">/services/… (404)</td><td class="ok">same as the page</td></tr>
+<tr><td>JSON-LD WebPage url on those pages</td><td class="bad">/services/… (404)</td><td class="ok">same as the page</td></tr>
+<tr><td>Role pages in the sitemap</td><td class="bad">0 of 10 (only /careers/)</td><td class="ok">10 of 10</td></tr>
+<tr><td>Role pages whose form fits the role</td><td class="bad">1 of 10 (QA Engineer)</td><td class="ok">10 of 10, with a role and a work-link field</td></tr>
+<tr><td>check_canonicals.py</td><td class="bad">pass 71, fail 24</td><td class="ok">pass 95, fail 0 (patched copies)</td></tr>
+</tbody></table></div>
+<details><summary>Full audit (passive, 12 Dec 2026): what else I checked</summary>
+<ul>
+<li><b>Routing:</b> robots.txt is clear and well commented, and it names https://corunit.com/sitemap.xml (95 URLs, all 200, no redirects). www.corunit.com and http:// both answer 200 directly instead of redirecting to https://corunit.com. The canonical tags hide most of that for search engines, but not for people. A made-up path answers 404.</li>
+<li><b>Metadata:</b> 95 of 95 sitemap pages have exactly one h1 and og:image, and 94 of 95 have a meta description. 71 of 95 are self-canonical (the other 24 are the finding). One title is used twice: “Future-Proof Your Brand: A 6-Step Strategy (2026 Guide) | Corunit”. All 97 JSON-LD blocks parse.</li>
+<li><b>Careers:</b> 10 role pages, 0 in the sitemap, 0 with JobPosting markup. All 10 embed the same LeadConnector form, and its placeholder reads “Your LinkdIn Profile”.</li>
+<li><b>Links:</b> 91 unique links on the home, careers, QA Engineer, contact and SEO pages. 75 answer 200. The rest are the 404 canonical above, Google Fonts preconnect hosts (expected), 10 JavaScript template strings the crawler picks up from the search widget (not real links), and 3 goo.gl/maps short links that didn’t answer from my connection (worth a click test, because Google has been retiring goo.gl).</li>
+<li><b>Accessibility:</b> 900 images across the 95 pages, and 0 without an alt attribute. <code>lang</code> is set. The newsletter email input has an aria-label.</li>
+<li><b>Performance:</b> role pages are about 150 KB of HTML each. They load three Google Font families and the LeadConnector form loader on every page.</li>
+<li><b>Passive security hygiene:</b> X-Frame-Options DENY, nosniff and Referrer-Policy same-origin. No HSTS and no CSP, and plain http:// serves the site without redirecting.</li>
+<li><b>Functional check:</b> I loaded the QA Engineer application form as an applicant would and read its fields. I didn’t submit it.</li>
+</ul></details>
+</div></section>
+
+<section class="alt" aria-labelledby="fix-h"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2 id="fix-h">Build the canonical from the URL that was requested.</h2>
+<p>The site is Django: the URL names, <code>careers/&lt;slug:slug&gt;/</code> and the CSRF-style paths all point that way. The fix is to stop assembling canonical, og:url and the JSON-LD url from a hard-coded path, and use the request’s own URL in the base template. A permanent redirect from <code>/services/…</code> to <code>/service/…</code> then catches anyone who already shared the wrong address. It leaves everything else alone: no page moves, the sitemap stays as it is, and the 71 pages that are already right render the same tags.</p>
+<pre><code># templates/base.html (one place, used by every page)
+{% with page_url=request.scheme|add:"://"|add:request.get_host|add:request.path %}
+&lt;link rel="canonical" href="{{ page_url }}"&gt;
+&lt;meta property="og:url" content="{{ page_url }}"&gt;
+{% endwith %}
+{# JSON-LD: "url": "{{ request.build_absolute_uri }}" (strip any ?query first) #}
+
+# urls.py — catch links that already went out with the wrong path
+from django.views.generic import RedirectView
+urlpatterns += [
+    path("services/", RedirectView.as_view(url="/service/", permanent=True)),
+    path("services/&lt;slug:slug&gt;/", RedirectView.as_view(pattern_name="service_detail", permanent=True)),
+    path("crm/", RedirectView.as_view(url="/service/crm/", permanent=True)),
+    path("prm/", RedirectView.as_view(url="/service/prm/", permanent=True)),
+]   # use the real URL name for the service detail view</code></pre>
+<p class="small">The check reads the sitemap, fetches every page, and requires the canonical, og:url and JSON-LD url to name a URL that answers 200. In <code>--local</code> mode it reads saved copies: here, the 95 pages saved during the live run, with the 24 bad URLs replaced by the page’s own URL, which is what the template change renders.</p>
+<pre><code>$ python3 check_canonicals.py
+FAIL https://corunit.com/service/search-engine-optimization/ canonical -&gt; https://corunit.com/services/search-engine-optimization/;
+     og:url -&gt; https://corunit.com/services/search-engine-optimization/; json-ld WebPage.url -&gt; …/services/search-engine-optimization/
+… 23 more /service/ pages …
+pass 71, fail 24
+
+$ python3 check_canonicals.py --local patched
+pass 95, fail 0</code></pre>
+<p class="small">For the careers form: give each role its own form, or keep one form and add “Role” and “Link to your work” fields, showing the QA questions only when Role is QA Engineer. Add the 10 role pages to the sitemap. One-line proof for the canonical fix after deploy: <code>curl -s https://corunit.com/service/search-engine-optimization/ | grep -o 'canonical" href="[^"]*'</code> should end in <code>/service/search-engine-optimization/</code>.</p>
+</div></section>
+
+<section id="demo" aria-labelledby="demo-h"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2 id="demo-h">Is this page ready to launch? Check it, then file the bug.</h2>
+<p>The QA Engineer post asks for someone to “check links, forms, tracking and structured data actually work rather than merely exist”, “verify content claims are substantiated, because a wrong statistic is a defect” and “write reproducible bug reports that a developer can act on without a meeting”. Paste a page’s HTML and its URL, or pick a preset. The checker runs those checks and writes a bug report for each defect, with steps, expected and actual results. It doesn’t mark a release ready just because the tags exist; each check tests what they say.</p>
+<div class="demo">
+<div class="row"><label for="preset">Preset</label><select id="preset"></select><button class="btn" type="button" id="run">Run checks</button><button class="btn ghost" type="button" id="selftest">Run self-tests</button></div>
+<label for="url">Page URL</label><input type="text" id="url" spellcheck="false">
+<div class="row" style="margin-top:.5rem"><label for="known">URLs known to return 200 (one per line, stands in for the live check)</label></div>
+<textarea id="known" spellcheck="false" style="min-height:4.5rem"></textarea>
+<label for="html">Page HTML</label>
+<textarea id="html" spellcheck="false"></textarea>
+<div id="out" aria-live="polite"></div>
+<div id="report"></div>
+<div id="tests" aria-live="polite"></div>
+</div>
+<p class="small"><b>How it works.</b> Everything runs in this page; nothing is fetched or uploaded. The checker parses the HTML with the browser’s DOMParser and tests eight things. (1) The canonical, og:url and every JSON-LD <code>url</code> must equal the page URL or a URL in the “known 200” list. (2) Every JSON-LD block must parse. (3) There must be exactly one h1, and a title of 70 characters or fewer. (4) Every image needs an alt attribute. (5) No link may be empty, <code>#</code> or plain http://. (6) If the page asks applicants to “mention” the role or “send the work”, the form needs fields that can hold them, and its fields shouldn’t name a different discipline than the role. (7) A tracking tag must be present: gtag, GTM or a LeadConnector loader. (8) Numeric or superlative claims (“#1”, “300%”, “guaranteed”) must sit next to a source link or a footnote. Each failure becomes a bug report you can copy. The presets are made-up “Example Agency” pages that copy the patterns found above, not Corunit’s content. 14 self-tests cover each check (Run self-tests: pass 14, fail 0).</p>
+</div></section>
+
+<section class="alt" aria-labelledby="fit-h"><div class="wrap">
+<p class="kicker">QA Engineer · remote</p>
+<h2 id="fit-h">Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. Most of my projects end with a checker that refuses bad output, and this page is one of them.</p>
+<div class="cards">
+<div class="card"><h3>Check links, forms, tracking and structured data</h3><p>The audit above covers 95 sitemap pages, 91 links, 97 JSON-LD blocks and 10 careers forms, with a check script that runs again after the fix.</p></div>
+<div class="card"><h3>The confidence to say a build isn’t ready</h3><p>For US clients at Taiuo Tech I built FastAPI + Next.js workflows with photo-quality gates and structured response validation that reject a bad input instead of passing it on.</p></div>
+<div class="card"><h3>Automated testing</h3><p>My Human Graph agents drive Playwright with approval steps and receipts. My exam timetable generator has an independent validator that checks every schedule the solver produces.</p></div>
+<div class="card"><h3>A wrong statistic is a defect</h3><p>My LeafScope project reported 99.41% on internal data and 17.51% on external data. I publish the second number, because the first one alone would be a wrong claim.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Remote from Mumbai: can overlap with US/EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section aria-labelledby="cta-h"><div class="wrap">
+<div class="cta">
+<h2 id="cta-h">Want the 24 canonicals fixed this week?</h2>
+<p>I can ship the template change, the redirects and the check as one pull request, and set up the careers form so each role asks its own questions.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/corunit">the code for this page</a></p>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with Corunit. Corunit did not commission or review it.</div></footer>
+
+<script>
+(function(){
+function page(o){
+  return '<!doctype html><html lang="en"><head><title>'+o.title+'</title>'+
+   (o.canon?'<link rel="canonical" href="'+o.canon+'">':'')+
+   (o.og?'<meta property="og:url" content="'+o.og+'">':'')+
+   (o.ld?'<script type="application/ld+json">'+o.ld+'<\/script>':'')+
+   (o.track?'<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXAMPLE"><\/script>':'')+
+   '</head><body>'+o.body+'</body></html>';
+}
+var P=[
+ {name:"Service page with the /services/ canonical (like the finding)",url:"https://example-agency.test/service/seo/",known:"https://example-agency.test/service/seo/\nhttps://example-agency.test/",
+  html:page({title:"SEO Services | Example Agency",canon:"https://example-agency.test/services/seo/",og:"https://example-agency.test/services/seo/",ld:'{"@context":"https://schema.org","@type":"WebPage","url":"https://example-agency.test/services/seo/","name":"SEO Services"}',track:true,
+  body:'<h1>SEO that compounds</h1><p>Organic growth for regulated brands.</p><img src="/a.png" alt="Traffic chart"><a href="/contact/">Contact</a>'})},
+ {name:"Same page, fixed",url:"https://example-agency.test/service/seo/",known:"https://example-agency.test/service/seo/\nhttps://example-agency.test/",
+  html:page({title:"SEO Services | Example Agency",canon:"https://example-agency.test/service/seo/",og:"https://example-agency.test/service/seo/",ld:'{"@context":"https://schema.org","@type":"WebPage","url":"https://example-agency.test/service/seo/","name":"SEO Services"}',track:true,
+  body:'<h1>SEO that compounds</h1><p>Organic growth for regulated brands.</p><img src="/a.png" alt="Traffic chart"><a href="/contact/">Contact</a>'})},
+ {name:"Designer role page with the QA form (like the careers finding)",url:"https://example-agency.test/careers/graphic-designer/",known:"https://example-agency.test/careers/graphic-designer/",
+  html:page({title:"Graphic Designer | Careers | Example Agency",canon:"https://example-agency.test/careers/graphic-designer/",og:"https://example-agency.test/careers/graphic-designer/",track:true,
+  body:'<h1>Graphic Designer</h1><p>Send the work first. Mention Graphic Designer in the form.</p><form><input placeholder="Enter your full name*"><input placeholder="Email*"><input placeholder="Your LinkdIn Profile"><input placeholder="Years of QA Experience*"><input placeholder="Primary QA Focus / Specialization *"></form>'})},
+ {name:"Landing page with unsourced claims and broken bits",url:"https://example-agency.test/",known:"https://example-agency.test/",
+  html:page({title:"Example Agency — the #1 growth marketing agency in New York for healthcare and finance brands",canon:"https://example-agency.test/",og:"https://example-agency.test/",ld:'{"@context":"https://schema.org","@type":"Organization","url":"https://example-agency.test/",}',track:false,
+  body:'<h1>Grow faster</h1><h1>Guaranteed results</h1><p>We are the #1 agency in New York and our clients see 300% ROI in 90 days.</p><img src="/hero.png"><a href="">Pricing</a><a href="http://example-agency.test/blog/">Blog</a>'})}
+];
+var $=function(i){return document.getElementById(i)};
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var DISCIPLINES={qa:/\bQA\b|quality assurance|test(ing|er)\b/i,design:/design(er)?\b|figma|portfolio of visual/i,data:/\bdata analyst\b|\bSQL\b|dashboard/i,marketing:/paid media|PPC|ad spend|SEO/i,dev:/developer|engineer(?!.*QA)|repository|GitHub/i};
+function roleOf(h1){h1=h1||"";if(/QA|quality/i.test(h1))return"qa";if(/design/i.test(h1))return"design";if(/data/i.test(h1))return"data";if(/media|SEO|marketing|content/i.test(h1))return"marketing";if(/developer|engineer/i.test(h1))return"dev";return null}
+function check(url,html,known){
+  var doc=new DOMParser().parseFromString(html,"text/html"),B=[],okset={};
+  (known||[]).concat([url]).forEach(function(k){if(k)okset[k.trim()]=1});
+  function bug(id,title,steps,expected,actual){B.push({id:id,title:title,steps:steps,expected:expected,actual:actual})}
+  var c=doc.querySelector('link[rel="canonical"]'),og=doc.querySelector('meta[property="og:url"]');
+  var names=[];if(c)names.push(["canonical",c.getAttribute("href")]);if(og)names.push(["og:url",og.getAttribute("content")]);
+  var lds=[].slice.call(doc.querySelectorAll('script[type="application/ld+json"]'));
+  lds.forEach(function(s,i){try{var d=JSON.parse(s.textContent);(Array.isArray(d)?d:(d["@graph"]||[d])).forEach(function(it){if(it&&typeof it.url==="string")names.push(["JSON-LD "+(it["@type"]||"")+".url",it.url])})}catch(e){bug("ld-parse","JSON-LD block "+(i+1)+" doesn’t parse",["Open "+url,"View source, find script type=application/ld+json #"+(i+1),"Paste into a JSON validator"],"Valid JSON","Parse error: "+e.message)}});
+  if(!c)bug("canon-missing","No canonical tag",["Open "+url,"View source, search for rel=\"canonical\""],"One canonical naming this page","None");
+  names.forEach(function(n){if(!okset[n[1]])bug("url-"+n[0],n[0]+" names a URL that isn’t this page or a known-good URL",["Open "+url,"View source, read the "+n[0],"Request "+n[1]],n[0]+" = "+url+" (or another URL that answers 200)",n[0]+" = "+n[1]+" (not in the known-200 list)")});
+  var h1=doc.querySelectorAll("h1");if(h1.length!==1)bug("h1","Page has "+h1.length+" h1 elements",["Open "+url,"Count h1 elements in the DOM"],"Exactly 1",String(h1.length));
+  var t=(doc.querySelector("title")||{}).textContent||"";if(!t||t.length>70)bug("title","Title is "+(t?t.length+" characters":"missing"),["Open "+url,"Read <title>"],"Present, 70 characters or fewer",t?t.length+" characters: “"+t+"”":"missing");
+  var noalt=[].slice.call(doc.querySelectorAll("img")).filter(function(i){return !i.hasAttribute("alt")});if(noalt.length)bug("alt",noalt.length+" image(s) without alt",["Open "+url,"Inspect img elements: "+noalt.map(function(i){return i.getAttribute("src")}).join(", ")],"Every image has alt (empty alt if decorative)","Missing on "+noalt.length);
+  var badlinks=[].slice.call(doc.querySelectorAll("a")).filter(function(a){var h=a.getAttribute("href");return h===null||h===""||h==="#"||/^http:\/\//.test(h)});
+  if(badlinks.length)bug("links",badlinks.length+" link(s) empty, # or plain http://",["Open "+url,"Click: "+badlinks.map(function(a){return "“"+a.textContent.trim()+"” ("+(a.getAttribute("href")===""?"empty":a.getAttribute("href"))+")"}).join(", ")],"Each link goes to a real https:// destination","Reloads the page or leaves https");
+  var body=doc.body?doc.body.textContent:"",role=roleOf(h1[0]&&h1[0].textContent),fields=[].slice.call(doc.querySelectorAll("input,textarea,select")).map(function(f){return (f.getAttribute("placeholder")||f.getAttribute("name")||f.getAttribute("aria-label")||"").trim()});
+  if(fields.length){
+    if(/mention .+ in the form/i.test(body)&&!fields.some(function(f){return /role|position|message|cover|about/i.test(f)}))bug("form-role","The page says to mention the role in the form, but the form has no field for it",["Open "+url,"Read the apply section","Inspect the form fields: "+fields.join(" · ")],"A Role (or message) field","No such field");
+    if(/send the work|portfolio|repository/i.test(body)&&!fields.some(function(f){return /work|portfolio|github|repo|website|link to/i.test(f)&&!/linkedin|linkdin/i.test(f)}))bug("form-work","The page asks for the work first, but the form has no field for a link to it",["Open "+url,"Inspect the form fields"],"A “Link to your work” field","Only LinkedIn");
+    Object.keys(DISCIPLINES).forEach(function(d){if(role&&d!==role){var hit=fields.filter(function(f){return DISCIPLINES[d].test(f)});if(hit.length&&d==="qa")bug("form-discipline","A "+role+" role’s form asks QA questions",["Open "+url,"Inspect the form fields"],"Fields that fit the role","Required: "+hit.join(" · "))}});
+    fields.forEach(function(f){if(/linkdin/i.test(f))bug("typo","Form placeholder typo: “"+f+"”",["Open "+url,"Read the form placeholders"],"LinkedIn","LinkdIn")});
+  }
+  var html2=html;if(!/gtag\(|googletagmanager\.com|leadconnectorhq|link\.[a-z0-9-]+\.[a-z]+\/js\/form_embed/i.test(html2))bug("tracking","No analytics or tag-manager snippet found",["Open "+url,"View source, search for gtag / googletagmanager / LeadConnector"],"The site’s standard tracking snippet","None");
+  var claims=[];[].slice.call(doc.querySelectorAll("h1,h2,h3,h4,p,li,td,blockquote")).forEach(function(el){(el.textContent.replace(/\s+/g," ").trim().split(/(?<=[.!?])\s+/)).forEach(function(s){if(/#1|\d{2,4}\s?%|guarantee[ds]?|best in|number one/i.test(s))claims.push(s)})});
+  claims.forEach(function(cl){var srcd=/\[\d+\]|source|according to|†|\*/.test(cl);if(!srcd)bug("claim","Unsourced claim: “"+cl.trim()+"”",["Open "+url,"Find the sentence","Look for a source link or footnote nearby"],"A source, a footnote, or softer wording","No source on the page")});
+  return B;
+}
+function md(b,url){return "### "+b.title+"\nPage: "+url+"\nSteps:\n"+b.steps.map(function(s,i){return (i+1)+". "+s}).join("\n")+"\nExpected: "+b.expected+"\nActual: "+b.actual+"\n"}
+function run(){
+  var url=$("url").value.trim(),known=$("known").value.split(/\n+/).map(function(s){return s.trim()}).filter(Boolean),B=check(url,$("html").value,known);
+  $("out").innerHTML=B.length?'<div class="msg e">Not ready: '+B.length+' defect'+(B.length>1?'s':'')+'. Reports below.</div>':'<div class="msg g">Ready: all checks pass for this page.</div>';
+  $("report").innerHTML=B.length?'<pre>'+esc(B.map(function(b){return md(b,url)}).join("\n"))+'</pre>':'';
+  return B;
+}
+function selftest(){
+  function ids(i){return check(P[i].url,P[i].html,P[i].known.split("\n")).map(function(b){return b.id})}
+  var a=ids(0),b=ids(1),c=ids(2),d=ids(3);
+  var T=[
+   [a.filter(function(x){return x.indexOf("url-")===0}).length,3,"preset 1: canonical, og:url and JSON-LD url all flagged"],
+   [b.length,0,"preset 2: fixed page passes"],
+   [c.indexOf("form-role")>=0,true,"preset 3: no role field"],
+   [c.indexOf("form-work")>=0,true,"preset 3: no work-link field"],
+   [c.indexOf("form-discipline")>=0,true,"preset 3: QA questions on a designer form"],
+   [c.indexOf("typo")>=0,true,"preset 3: LinkdIn typo"],
+   [d.indexOf("ld-parse")>=0,true,"preset 4: trailing comma JSON-LD"],
+   [d.indexOf("h1")>=0,true,"preset 4: two h1"],
+   [d.indexOf("title")>=0,true,"preset 4: long title"],
+   [d.indexOf("alt")>=0,true,"preset 4: missing alt"],
+   [d.indexOf("links")>=0,true,"preset 4: empty and http links"],
+   [d.indexOf("tracking")>=0,true,"preset 4: no tracking"],
+   [d.filter(function(x){return x==="claim"}).length>=2,true,"preset 4: unsourced claims"],
+   [check("https://x.test/","<html><head><title>A</title><link rel=canonical href='https://x.test/'></head><body><h1>A</h1><p>Clients grew 40% [1].</p><script>gtag('js')<\/script></body></html>",[]).length,0,"sourced claim and minimal page pass"]
+  ];
+  var p=0,f=[];T.forEach(function(t){if(t[0]===t[1])p++;else f.push(t[2]+" (got "+t[0]+")")});
+  $("tests").innerHTML='<div class="msg '+(f.length?"e":"g")+'">Self-tests: pass '+p+', fail '+f.length+(f.length?" · "+esc(f.join("; ")):"")+'</div>';
+  return [p,f.length];
+}
+var sel=$("preset");P.forEach(function(p,i){var o=document.createElement("option");o.value=i;o.textContent=p.name;sel.appendChild(o)});
+function load(i){$("url").value=P[i].url;$("known").value=P[i].known;$("html").value=P[i].html;run()}
+sel.addEventListener("change",function(){load(+sel.value)});$("run").addEventListener("click",run);$("selftest").addEventListener("click",selftest);
+load(0);
+window.__qa={check:check,selftest:selftest,P:P};
+})();
+</script>
+</body>
+</html>
