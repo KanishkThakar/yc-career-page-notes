@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>“Sign up free” on your homepage ends on a 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The homepage “Sign up free” button goes to /signup/, which 301s to app.demandsphere.com/signup and returns 404, while the pricing page’s “Start now” registration link works. The sitemap submits /signup/ too. Redirect fix with a chain checker (5 tests pass) and an in-browser AI visibility calculator built from the DemandSphere metric definitions.">
+<meta property="og:title" content="“Sign up free” on your homepage ends on a 404.">
+<meta property="og:description" content="/signup/ → 301 → app.demandsphere.com/signup → 404. One redirect rule fixes it. Plus an AI visibility calculator built from your docs.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/demandsphere/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#141d2e;--navy2:#1c2b40;--slate:#243349;--slate2:#3d5470;--mist:#e8ecf4;--violet:#7c3aed;--violet2:#6d28d9;--green:#16a34a;--green2:#22c55e;--red:#dc2626;--txt:#33445c;--mut:#64748b;--line:#dfe4ee;--r:10px;--font:"DM Sans",sans-serif;--mono:"JetBrains Mono",monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--txt);font:16px/1.6 var(--font);overflow-x:hidden}
+a{color:var(--violet)}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.25rem}
+.bar{background:var(--navy);color:#a9b7cc;font-size:.8rem;padding:.6rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{background:var(--navy2);color:#fff;padding:3rem 0 2.8rem}
+header.hero h1{color:#fff}header.hero .lead{color:#cfd8e6}header.hero code{background:rgba(255,255,255,.1);padding:.05rem .3rem;border-radius:4px;color:#fff}
+blockquote{margin:0 0 1.5rem;padding:.9rem 1.1rem;border-left:4px solid var(--violet);background:rgba(0,0,0,.22);border-radius:var(--r);font:.8rem/1.65 var(--mono);color:#fff;overflow-wrap:anywhere}
+blockquote cite{display:block;font:normal .78rem var(--font);margin-top:.4rem;color:#a9b7cc}
+h1,h2,h3{color:var(--navy);letter-spacing:-.02em}
+h1{font-size:clamp(1.9rem,5.2vw,2.9rem);line-height:1.12;margin:.2rem 0 1rem;font-weight:700}
+h2{font-size:clamp(1.4rem,3.5vw,1.9rem);line-height:1.2;margin:0 0 .8rem;font-weight:700}
+h3{font-size:1rem;margin:0 0 .35rem;font-weight:600}
+.lead{font-size:1.05rem;max-width:47rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{display:inline-block;padding:.6rem 1.15rem;border-radius:8px;background:var(--violet);color:#fff;font:600 .92rem var(--font);text-decoration:none;border:1px solid var(--violet);cursor:pointer}
+.btn:hover{background:var(--violet2)}
+.btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.btn.sm{padding:.4rem .8rem;font-size:.84rem}.btn.lt{background:#fff;color:var(--navy);border-color:var(--line)}
+:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+section{padding:2.6rem 0;border-top:1px solid var(--line)}
+.kicker{color:var(--violet);font-weight:700;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .5rem}
+.strip{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem;background:#fff;min-width:0}
+.card .n{font-size:.72rem;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+code,.mono{font-family:var(--mono);font-size:.84em;overflow-wrap:anywhere}
+.shot{font:.77rem/1.65 var(--mono);background:var(--mist);border-radius:8px;padding:.7rem;overflow-wrap:anywhere;margin:.5rem 0;color:var(--navy)}
+.bad{color:var(--red);font-weight:600}.good{color:var(--green);font-weight:600}
+pre{background:var(--navy);color:#e2e8f0;border-radius:var(--r);padding:.9rem 1rem;overflow-x:auto;font:.76rem/1.55 var(--mono);max-width:100%}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:34rem}
+th,td{text-align:left;padding:.5rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);background:#f6f8fb}
+details{border:1px solid var(--line);border-radius:var(--r);padding:.7rem 1rem;margin:.8rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--navy)}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.3rem 0}
+.demo{background:var(--mist);border-radius:var(--r);padding:1.1rem;margin-top:1rem}
+label{font-weight:600;font-size:.8rem;color:var(--navy);display:block;margin:.6rem 0 .25rem}
+textarea{width:100%;padding:.6rem;border:1px solid var(--line);border-radius:8px;font:.76rem/1.5 var(--mono);background:#fff;color:var(--navy);min-height:9rem}
+.out{background:#fff;border-radius:8px;padding:.8rem;margin-top:.8rem;font-size:.9rem;overflow-wrap:anywhere}
+.grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.cta{background:var(--navy2);color:#cfd8e6;border-radius:var(--r);padding:1.5rem}.cta h2{color:#fff}.cta a{color:#c4b5fd}
+footer{padding:2rem 0 3rem;color:var(--mut);font-size:.8rem;border-top:1px solid var(--line)}
+.small{font-size:.86rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with DemandSphere</span><span>Kanishk Thakar · 12 Dec 2026 · for an engineering / data role (open application)</span></div></div>
+
+<header class="hero"><div class="wrap">
+<blockquote>&lt;a href="/signup/" class="btn btn-violet"&gt;Sign up free&lt;/a&gt;<br>GET /signup/ → 301 location: https://app.demandsphere.com/signup → <b>404</b> “Oops! 404 Page Not Found”<cite>— www.demandsphere.com homepage, 12 Dec 2026 (09:59 and 10:01 IST)</cite></blockquote>
+<h1>“Sign up free” on your homepage ends on a 404.</h1>
+<p class="lead">The violet <b>Sign up free</b> button on the homepage links to <code>/signup/</code>. That path 301s to <code>app.demandsphere.com/signup</code>, which returns the app’s 404 page. The working self-serve route is the pricing page’s <b>Start now</b>, which opens the registration page on <code>auth.demandsphere.com</code> (200). The sitemap also submits <code>/signup/</code>, so crawlers follow the same dead end. I wrote the one-rule fix and a redirect-chain checker for CI (5 tests pass; 1 dead end in today’s sitemap). For the work itself I built an AI visibility calculator from your own metric definitions: mentions, linked mentions, citations, visibility and AI share of voice.</p>
+<div class="btns"><a class="btn" href="#demo">Try the AI visibility calculator</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div></header>
+
+<section><div class="wrap">
+<p class="kicker">Live evidence · 12 Dec 2026 (two runs, same result)</p>
+<div class="strip">
+<div class="card"><div class="n">Homepage CTA · Sign up free</div><div class="shot">www.demandsphere.com/signup/ → <span class="bad">301</span> → app.demandsphere.com/signup → <span class="bad">404</span></div></div>
+<div class="card"><div class="n">Pricing CTA · Start now</div><div class="shot">auth.demandsphere.com/…/openid-connect/registrations?client_id=ginza_app… → <span class="good">200</span></div></div>
+<div class="card"><div class="n">Sitemap</div><div class="shot">435 URLs followed hop by hop: 4 redirect, <span class="bad">1 dead end</span> (/signup/)</div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>Two signup buttons. One works.</h2>
+<p>The homepage has two calls to action: <b>Start free trial</b>, which scrolls to the pricing page’s self-serve plans, and <b>Sign up free</b>, which goes to <code>/signup/</code>. Cloudflare answers that path with a 301 to <code>app.demandsphere.com/signup</code>. The app has no such route: it returns its own “Oops! 404 Page Not Found” page, which points the visitor to the Launchpad login. Sign-in still works (<code>/login/</code> → app → v4-app), and so does registration, but only through the pricing page’s Keycloak link.</p>
+<p>It looks like the app moved to <code>v4-app</code> with sign-up handled by <code>auth.demandsphere.com</code>, and the <code>/signup/</code> redirect still points at the old app route. It’s the most visible conversion button on the page, on a product whose job is measuring search visibility.</p>
+<div class="tbl"><table>
+<tr><th>Checked 12 Dec 2026</th><th>Sign up free (/signup/)</th><th>Start now (pricing) / fixed</th></tr>
+<tr><td>First hop</td><td>301 → app.demandsphere.com/signup</td><td>301 → auth.demandsphere.com registration</td></tr>
+<tr><td>Final status</td><td class="bad">404 “Page Not Found”</td><td class="good">200 registration form</td></tr>
+<tr><td>In sitemap</td><td class="bad">yes</td><td class="good">removed (redirects don’t belong in a sitemap)</td></tr>
+<tr><td>Chain check</td><td class="bad">dead ends: 1</td><td class="good">dead ends: 0</td></tr>
+</table></div>
+<details><summary>Full audit (passive) · 435 sitemap URLs + key pages</summary>
+<ul>
+<li><b>Routing:</b> 435 sitemap URLs followed hop by hop (concurrency 4). 4 redirect: /signup/ (dead end), /login/ → app → v4-app → Keycloak sign-in, /help/ → help center (sign-in), and /500.html (308 → /500). Made-up paths return a real 404.</li>
+<li><b>Sitemap hygiene:</b> it submits /signup/ (dead end), /login/ and /help/ (redirects to sign-in, and noindex) and /500.html (the error page).</li>
+<li><b>Metadata:</b> 432/435 pages have canonical, description, og:url and og:image. Every og:image lives under /assets/og/; robots.txt disallows /og/, which doesn’t match /assets/og/, so share images are fine. 6 pages don’t have exactly one h1 (5 blog posts with 2–3).</li>
+<li><b>Links:</b> 158 unique links on home, careers, pricing and docs. 2 non-200s: /signup/ and Cloudflare’s email-protection link on /careers/ (works with JavaScript).</li>
+<li><b>Passive security hygiene:</b> HSTS with includeSubDomains, X-Frame-Options, nosniff, Referrer-Policy and Permissions-Policy are set. The CSP header appears twice in one response (the same policy repeated after a comma), and browsers enforce both copies. security.txt returns 404. No probing beyond pages, robots and sitemap.</li>
+</ul></details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Point /signup/ at the registration page and take it out of the sitemap.</h2>
+<p>Change the one redirect rule so <code>/signup/</code> lands where the pricing page’s Start now already goes: the Keycloak registration flow on auth.demandsphere.com, or <code>/pricing/#self-serve</code> if you want visitors to pick a plan first. Then drop <code>/signup/</code>, <code>/login/</code>, <code>/help/</code> and <code>/500.html</code> from the sitemap, since they’re redirects, sign-in pages or the error page. Sign-in, the help center and the app are untouched.</p>
+<p>The checker follows every sitemap URL (and any CTA paths you add) one hop at a time and fails CI if a chain ends at 400 or above, so the next app move can’t leave a button pointing at a removed route.</p>
+<pre># Cloudflare redirect rule (or _redirects)
+- /signup/   https://app.demandsphere.com/signup   301
++ /signup/   https://auth.demandsphere.com/auth/realms/DemandSphere/protocol/openid-connect/registrations?client_id=ginza_app&amp;redirect_uri=https%3A%2F%2Fv4-app.demandsphere.com%2Fsignin&amp;response_type=code   301</pre>
+<pre># check_redirects.py (CI): follow each URL hop by hop, fail on a dead end
+def chain(url, fetch=hop, max_hops=8):
+    hops = []
+    for _ in range(max_hops):
+        status, nxt = fetch(url); hops.append((status, url))
+        if status in (301, 302, 303, 307, 308) and nxt: url = nxt; continue
+        break
+    return hops</pre>
+<pre>$ python3 -m unittest -v test_check_redirects
+test_fixed_reaches_registration ... ok   test_loop_capped ... ok
+test_plain_200 ... ok                    test_today_dead_end ... ok
+test_two_hop_login_ok ... ok
+Ran 5 tests · pass 5, fail 0
+
+$ python3 check_redirects.py sitemap-urls.txt
+FAIL 301 https://www.demandsphere.com/signup/ -&gt; 404 https://app.demandsphere.com/signup
+checked, redirected 4, dead ends 1</pre>
+<p class="small">One-line proof after the change (prints 200):</p>
+<pre>curl -s -o /dev/null -w '%{http_code}\n' -L https://www.demandsphere.com/signup/</pre>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>AI visibility, computed exactly as your docs define it.</h2>
+<p>Your docs define the counts: a <b>mention</b> is the brand in the answer, a <b>linked mention</b> is a mention with a hyperlink, a <b>citation</b> is a URL cited as a source (first party = your domain). <b>Visibility</b> is the share of tracked keywords with at least one detection, and <b>AI share of voice</b> is each brand’s share of all mentions, unweighted. Paste AI answers below (or edit the sample) and it computes all five per brand. The sample brands are made up; everything runs in the page.</p>
+<div class="demo">
+<label for="brands">Brands (name | aliases, comma-separated | domain | type)</label>
+<textarea id="brands" spellcheck="false" style="min-height:5rem">Acme Rank | Acme | acmerank.example | source
+Orbit SEO | Orbit | orbitseo.example | competitor
+Northwind Search | Northwind | northwind.example | competitor</textarea>
+<label for="resp">AI answers (“## keyword | platform”, then the answer, then “Sources:” URLs)</label>
+<textarea id="resp" spellcheck="false">## best rank tracker for agencies | ChatGPT
+For agencies, Acme Rank is popular for daily tracking ([Acme Rank](https://acmerank.example/agencies)). Orbit SEO is cheaper. Some teams pair Acme with Orbit.
+Sources: https://acmerank.example/pricing, https://reviews.example/rank-trackers
+
+## track ai overviews citations | Perplexity
+Northwind Search and Orbit SEO both track AI Overviews; [Orbit SEO](https://orbitseo.example/aio) added it first.
+Sources: https://orbitseo.example/blog/aio, https://northwind.example/docs
+
+## enterprise serp api | Gemini
+Most enterprise teams use an in-house crawler or a SERP API vendor.
+Sources: https://docs.example/serp</textarea>
+<div class="out" id="out"></div>
+<div class="btns"><button class="btn sm lt" id="selftest">Run self-test</button></div>
+<div class="out mono" id="st" style="font-size:.76rem;white-space:pre-wrap"></div>
+</div>
+<details><summary>How it works</summary><p>Each “##” block is one response for one keyword on one platform. A mention is a whole-word, case-insensitive match of the brand name or an alias in the answer text, with longer names matched first so “Acme Rank” isn’t also counted as “Acme”. A linked mention is a mention written as a Markdown link. A citation is a URL in the Sources line; it’s first party when the host is the brand’s domain, and it counts toward that brand. Visibility = keywords with at least one detection ÷ all keywords. AI share of voice = brand mentions ÷ all brand mentions. Sentiment needs a model, so it isn’t computed here.</p></details>
+</div></section>
+
+<section><div class="wrap">
+<p class="kicker">Engineering / data · remote (“team members worldwide”)</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer in Mumbai working on data pipelines, LLM workflows and the checks around them.</p>
+<div class="grid">
+<div class="card"><h3>“Data is the product”</h3><p>I’m doing a B.Tech in Data Science, and I built an 11-model thermal-comfort forecasting benchmark. I report numbers with their denominators, as on this page.</p></div>
+<div class="card"><h3>LLM answers, parsed reliably</h3><p>At Taiuo Tech I build FastAPI + Next.js workflows with structured response validation, which is the same problem as turning an AI answer into mentions and citations.</p></div>
+<div class="card"><h3>Extraction at scale</h3><p>NyayaLens OCR pipelines (PaddleOCR, OpenCV, FastAPI) taught me to treat messy documents as data with tests.</p></div>
+<div class="card"><h3>Ownership end to end</h3><p>From the redirect hop to the CI check to the metric definitions, I traced the whole path before proposing a change.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>IST overlaps Tokyo working hours and the US evening, and I can start immediately.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap"><div class="cta">
+<h2 style="margin-top:0">Want Sign up free working this week?</h2>
+<p>I can send the redirect rule, the sitemap cleanup and the chain checker as a CI step.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/KanishkThakar/yc-career-page-notes/tree/main/demandsphere">code for this page</a></p>
+</div></div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with DemandSphere. DemandSphere did not commission or review it.</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function parseBrands(t){return t.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(p=>p.length>=3&&p[0]).map(([name,al,domain,type])=>({name,names:[name,...(al||'').split(',').map(x=>x.trim()).filter(Boolean)].sort((a,b)=>b.length-a.length),domain:(domain||'').toLowerCase(),type:type||''}));}
+function parseResp(t){const out=[];for(const b of t.split(/\n(?=## )/)){const m=b.match(/^## ([^|\n]+)\|?([^\n]*)/);if(!m)continue;const lines=b.split('\n').slice(1);const src=lines.filter(l=>/^sources:/i.test(l)).join(' ');const text=lines.filter(l=>!/^sources:/i.test(l)).join('\n');out.push({keyword:m[1].trim(),platform:m[2].trim(),text,sources:(src.match(/https?:\/\/[^\s,]+/g)||[])});}return out;}
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'').toLowerCase();}catch(e){return '';}};
+function compute(brands,resps){const per=new Map(brands.map(b=>[b.name,{brand:b,mentions:0,linked:0,citations:0,firstParty:0,keywords:new Set()}]));const kws=new Set(resps.map(r=>r.keyword));
+ for(const r of resps){let txt=r.text;const links=[...txt.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)];
+  for(const b of brands){const s=per.get(b.name);
+   // linked mentions: markdown link whose label is a brand name/alias
+   let linked=0;for(const l of links){if(b.names.some(n=>new RegExp('\\b'+reEsc(n)+'\\b','i').test(l[1])))linked++;}
+   // mentions: occurrences in text, longest name first, consumed to avoid double counting
+   let t2=txt,m=0;for(const n of b.names){const re=new RegExp('\\b'+reEsc(n)+'\\b','gi');const found=t2.match(re);if(found){m+=found.length;t2=t2.replace(re,' ');}}
+   const cites=r.sources.filter(u=>b.domain&&(host(u)===b.domain||host(u).endsWith('.'+b.domain)));
+   s.mentions+=m;s.linked+=linked;s.citations+=cites.length;s.firstParty+=cites.length;
+   if(m||linked||cites.length)s.keywords.add(r.keyword);}}
+ const total=[...per.values()].reduce((a,s)=>a+s.mentions,0);
+ return {kws:kws.size,total,rows:[...per.values()].map(s=>({name:s.brand.name,type:s.brand.type,mentions:s.mentions,linked:s.linked,citations:s.citations,visibility:kws.size?s.keywords.size/kws.size:0,sov:total?s.mentions/total:0}))};}
+const pct=x=>(Math.round(x*1000)/10)+'%';
+function render(){const b=parseBrands($('brands').value),r=parseResp($('resp').value);const c=compute(b,r);
+ $('out').innerHTML=`<p><b>${r.length}</b> responses, <b>${c.kws}</b> keywords, <b>${c.total}</b> brand mentions in total.</p><div class="tbl"><table><tr><th>Brand</th><th>Type</th><th>Mentions</th><th>Linked mentions</th><th>Citations (first party)</th><th>Visibility</th><th>AI share of voice</th></tr>`+c.rows.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.type)}</td><td>${x.mentions}</td><td>${x.linked}</td><td>${x.citations}</td><td>${pct(x.visibility)}</td><td>${pct(x.sov)}</td></tr>`).join('')+'</table></div><p class="small">Visibility is coverage, not volume: a brand mentioned five times on one keyword counts the same as once.</p>';}
+['brands','resp'].forEach(id=>$(id).addEventListener('input',render));render();
+$('selftest').onclick=()=>{const b=parseBrands($('brands').defaultValue||$('brands').value),r=parseResp($('resp').defaultValue||$('resp').value);const c=compute(b,r);const g=n=>c.rows.find(x=>x.name===n);let p=0,f=0,o='';const chk=(n,ok)=>{ok?p++:f++;o+=`${ok?'PASS':'FAIL'} ${n}\n`;};
+ chk('3 responses, 3 keywords',r.length===3&&c.kws===3);
+ chk(`Acme Rank mentions = 3 (got ${g('Acme Rank').mentions})`,g('Acme Rank').mentions===3);
+ chk(`Orbit SEO mentions = 4 (got ${g('Orbit SEO').mentions})`,g('Orbit SEO').mentions===4);
+ chk(`Northwind mentions = 1 (got ${g('Northwind Search').mentions})`,g('Northwind Search').mentions===1);
+ chk(`linked: Acme 1, Orbit 1, Northwind 0`,g('Acme Rank').linked===1&&g('Orbit SEO').linked===1&&g('Northwind Search').linked===0);
+ chk(`citations: Acme 1, Orbit 1, Northwind 1`,g('Acme Rank').citations===1&&g('Orbit SEO').citations===1&&g('Northwind Search').citations===1);
+ chk(`visibility: Acme 1/3, Orbit 2/3, Northwind 1/3`,Math.abs(g('Acme Rank').visibility-1/3)<1e-9&&Math.abs(g('Orbit SEO').visibility-2/3)<1e-9&&Math.abs(g('Northwind Search').visibility-1/3)<1e-9);
+ chk(`share of voice sums to 100% (${pct(c.rows.reduce((a,x)=>a+x.sov,0))})`,Math.abs(c.rows.reduce((a,x)=>a+x.sov,0)-1)<1e-9);
+ $('st').textContent=o+`pass ${p}, fail ${f}`;};
+</script>
+</body>
+</html>
