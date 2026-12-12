@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>17 HeadSpin Appium guides call APIs today's clients removed · a job sample by Kanishk Thakar</title>
+<meta name="description" content="17 of 65 Appium pages with code on headspin.io call client APIs that current Appium and Selenium clients removed, 9 of them published in 2023–2024. A tested snippet fix, a re-runnable scan, and an in-browser Appium script linter for the Associate Automation Engineer role.">
+<meta property="og:title" content="17 HeadSpin Appium guides call APIs today's clients removed · a job sample by Kanishk Thakar">
+<meta property="og:description" content="find_element_by_*, desired_capabilities, MobileElement, findElementBy*: 39 calls on 17 pages. Fix, scan, and an Appium script linter.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/headspin/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Roboto:wght@400;500&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#27282c;--teal:#0a97b0;--orange:#dc4a17;--line:#e2e2e2;--soft:#f6f9fa;--muted:#5d6c7b;--bad:#c62a12;--ok:#127a46;--warn:#9a5b00}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16.5px/1.6 Roboto,Arial,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+.notice{background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:8px 12px}
+.hero{padding:56px 0 44px;background:linear-gradient(180deg,#eef8fa,#fff)}
+.byline{color:var(--muted);font-size:15px;margin-bottom:18px}
+h1,h2,h3{font-family:"Noto Sans",Arial,sans-serif;color:var(--ink)}
+blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--teal);background:#fff;border-radius:0 8px 8px 0;box-shadow:0 2px 14px rgba(0,0,0,.06)}
+blockquote cite{display:block;color:var(--muted);font-style:normal;font-size:13px;margin-top:6px}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.15;font-weight:400;margin:0 0 18px}h1 b{color:var(--teal);font-weight:700}
+h2{font-size:clamp(24px,3.3vw,34px);line-height:1.2;font-weight:400;margin:0 0 14px}
+h3{font-size:18px;font-weight:700;margin:0 0 6px}
+.lede{font-size:18px;max-width:800px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;font:700 16px "Noto Sans",Arial,sans-serif;border-radius:8px;padding:13px 24px;text-decoration:none;border:0;cursor:pointer;color:#fff}
+.btn.p{background:var(--orange)}.btn.s{background:#000}.btn.g{background:#fff;color:var(--ink);border:1px solid #c8c8c8}
+.btn:hover{filter:brightness(1.1)}
+section{padding:48px 0;border-top:1px solid var(--line)}section.alt{background:var(--soft)}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
+.k{font-size:12.5px;color:var(--teal);text-transform:uppercase;letter-spacing:.05em;font-weight:500}
+.tag{display:inline-block;font-size:13px;font-weight:500;border-radius:999px;padding:3px 10px;margin-top:6px}
+.bad{background:#fdeae5;color:var(--bad)}.good{background:#e5f5ec;color:var(--ok)}.warn{background:#fff3df;color:var(--warn)}
+code{font-family:"Roboto Mono",ui-monospace,Menlo,monospace;font-size:.86em;background:#eef6f8;padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:#1a1a1a;color:#e6e6e6;padding:16px;border-radius:8px;overflow:auto;font:13px/1.5 "Roboto Mono",ui-monospace,Menlo,monospace;max-width:100%}
+pre code{background:none;padding:0;color:inherit;font-size:inherit}.c{color:#8fa1b3}
+.tablewrap{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:#fff}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:#eef6f8;font-weight:500}
+details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-top:18px}summary{cursor:pointer;color:var(--teal);font-weight:500}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
+textarea{width:100%;min-height:260px;font:13px/1.5 "Roboto Mono",ui-monospace,monospace;padding:10px;border:1px solid #c8c8c8;border-radius:8px;resize:vertical}
+select{font:inherit;padding:8px;border-radius:8px;border:1px solid #c8c8c8;max-width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.f{border-left:3px solid var(--teal);padding:6px 10px;margin:8px 0;background:#f2f9fb;border-radius:0 8px 8px 0;font-size:14px;overflow-wrap:anywhere}
+.f.removed{border-color:var(--bad);background:#fdf1ee}.f.deprecated{border-color:var(--warn);background:#fff8ec}
+.small{font-size:14px;color:var(--muted)}
+.fit{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:14px}
+footer{padding:26px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:780px){.lab{grid-template-columns:1fr}.hero{padding:36px 0 28px}section{padding:36px 0}}
+</style>
+</head>
+<body>
+<div class="notice">Independent engineering work sample · not affiliated with HeadSpin or Partner One</div>
+<header class="hero"><div class="wrap">
+<div class="byline">Kanishk Thakar · 12 December 2026 · for Associate Automation Engineer (remote, India)</div>
+<blockquote>"You will create scripts using Appium, and Selenium using Python/java."<cite>Associate Automation Engineer posting (HeadSpin, a PartnerOne company), checked 12 Dec 2026</cite></blockquote>
+<h1>Copy the Appium code from your <b>October 2024</b> guide.<br>Today's Python client has no such method.</h1>
+<p class="lede">HeadSpin publishes some of the best Appium material on the web, and customers copy it. I ran every Appium page in your sitemap through a check for client APIs that current Appium and Selenium clients have removed: 17 of the 65 pages with code call at least one, 39 calls in all, and 9 of those pages were published in 2023–2024, after the removals shipped. I wrote the snippet fixes, a scan you can re-run, and, for the job itself, an Appium script linter that flags and rewrites these calls in the browser.</p>
+<div class="btns"><a class="btn p" href="#demo">Try the Appium linter</a><a class="btn s" href="#found">See the evidence</a></div>
+</div></header>
+
+<section><div class="wrap">
+<h2>Live evidence, 12 Dec 2026</h2>
+<p>Scanned at 08:55 UTC and again at 08:58 UTC with the same result. Passive reads of public pages only.</p>
+<div class="strip">
+<div class="card"><div class="k">Page 1 of 17 · published 2024-10-18</div><p><code>/blog/android-and-ios-app-testing-with-appium</code> uses <code>find_element_by_accessibility_id(...)</code> and <code>webdriver.Remote('…/wd/hub', desired_caps)</code></p><span class="tag bad">removed in Selenium 4.3 and 4.10</span></div>
+<div class="card"><div class="k">Page 2 of 17 · published 2024-08-08</div><p><code>/blog/automating-mobile-gestures-with-appium</code> casts to <code>MobileElement</code></p><span class="tag bad">removed in java-client 8.0</span></div>
+<div class="card"><div class="k">All Appium pages in sitemap.xml</div><p>115 URLs with "appium" in the path; 65 contain code blocks</p><span class="tag warn">17 of 65 call a removed API</span></div>
+<div class="card"><div class="k">After the fix</div><p>The same 17 pages' code, rewritten by the linter and re-scanned</p><span class="tag good">0 of 17, 0 calls</span></div>
+</div></div></section>
+
+<section id="found" class="alt"><div class="wrap">
+<h2>Sixty-five Appium pages with code. Seventeen won't run as written.</h2>
+<p>Four calls changed under every Appium user in 2022–2023: Selenium 4.3 removed Python's <code>find_element_by_*</code>, Selenium 4.10 and Appium-Python-Client 3 removed passing a capabilities dict to <code>webdriver.Remote</code>, and java-client 8.0 removed <code>MobileElement</code> and <code>findElementBy*()</code>. Older posts using them are normal history; the problem is that none of these 17 pages says which client version the code targets, and nine of them were written after the change, so a reader on a fresh install gets <code>AttributeError</code> or a compile error on the first line they paste. For a platform whose pitch is "Supporting 60+ automation frameworks", the tutorials are part of onboarding.</p>
+<div class="tablewrap"><table id="flagged"><tr><th>Published</th><th>Page</th><th>find_element_by_*</th><th>Remote(…, caps)</th><th>MobileElement</th><th>findElementBy*()</th></tr></table></div>
+<div class="tablewrap"><table>
+<tr><th>Checked 12 Dec 2026</th><th>As published</th><th>With the fix</th></tr>
+<tr><td>Pages calling a removed API</td><td>17 of 65</td><td>0 of 17 rewritten</td></tr>
+<tr><td>Removed-API calls</td><td>39</td><td>0</td></tr>
+<tr><td>Of those pages, published 2023 or later</td><td>9</td><td>0</td></tr>
+<tr><td>Pages saying which client version the code targets</td><td>0 of 17</td><td>17 of 17 (banner)</td></tr>
+<tr><td>scan_appium_posts.py</td><td colspan="2">17 flagged at 08:55 and at 08:58 UTC · linter self-tests pass 12, fail 0</td></tr>
+</table></div>
+<details><summary>Full audit (985 sitemap URLs, 82 internal and 15 external links on 5 key pages)</summary>
+<p><b>Routing and SEO.</b> robots.txt names <code>/sitemap.xml</code> (985 URLs: 800 blog, 81 webinar, 19 solutions…). 985 of 985 answer 200 with no redirect and a self-referencing canonical; 0 noindex; every page has a meta description and exactly one h1. 268 titles run past 60 characters, 281 descriptions past 160, 4 descriptions are shared; 13 pages have no og:image (tutorials, terms, white papers among them). 1 sitemap URL is also disallowed in robots.txt (<code>/blog/headspin-achieves-red-hat-openshift-operator-and-container-certification</code>). A made-up path returns a real 404. <b>JSON-LD:</b> 202 blocks on 195 pages fail to parse (191 blog posts, 4 solutions pages); the ones I opened are FAQPage blocks with raw line breaks inside answer strings (for example the wait-strategies answer on the gestures post), which strict parsers reject, so those FAQs are invisible to rich results.</p>
+<p><b>Links.</b> Home, careers, pricing and two Appium posts: 82 unique internal links, 82 answer 200; 15 external links, 13 answer 200 and 2 LinkedIn profiles answer 999 to scripts (bot block).</p>
+<p><b>Accessibility basics.</b> 101,623 images across the sitemap, 0 without <code>alt</code>; <code>lang</code> set on 985 of 985; 110 pages skip a heading level.</p>
+<p><b>Passive security hygiene.</b> HSTS, CSP, X-Frame-Options and X-Content-Type-Options are sent; Referrer-Policy and Permissions-Policy are not. <code>/.well-known/security.txt</code> is published (200). No source maps referenced from the HTML.</p>
+<p><b>Careers journey.</b> headspin.io/careers lists 5 roles from BambooHR. The Associate Automation Engineer role is posted on Partner One's Workable board ("HeadSpin, a PartnerOne company"), not on headspin.io/careers, so a candidate starting from your site will not find it.</p>
+</details>
+</div></section>
+<section><div class="wrap">
+<h2>Update the 17 snippets, and say which client they target.</h2>
+<p>Rewrite the 39 calls to the current API (the linter below does it mechanically, adds the imports, and leaves everything else alone), and add a one-line "code verified with" note to each Appium post from a CMS field so readers know what they are running. Re-run the scan in CI or monthly so the next client release shows up as a list of pages, not as support tickets.</p>
+<p>It changes code blocks only: no URLs, titles or prose. Pages that already use <code>AppiumBy</code> and <code>options=</code> are untouched.</p>
+<pre><code><span class="c"># Python, from /blog/android-and-ios-app-testing-with-appium (2024-10-18)</span>
+- self.driver = webdriver.Remote('http://localhost:4723/wd/hub', desired_caps)
+- element = self.driver.find_element_by_accessibility_id('ElementID')
++ from appium.options.common import AppiumOptions
++ from appium.webdriver.common.appiumby import AppiumBy
++ self.driver = webdriver.Remote('http://localhost:4723', options=AppiumOptions().load_capabilities(desired_caps))
++ element = self.driver.find_element(AppiumBy.ACCESSIBILITY_ID, 'ElementID')
+
+<span class="c">// Java, from /blog/automating-mobile-gestures-with-appium (2024-08-08)</span>
+- MobileElement source = (MobileElement) new WebDriverWait(driver, 30) …
++ WebElement source = (WebElement) new WebDriverWait(driver, 30) …
+
+<span class="c">&lt;!-- Webflow CMS: add a "Code verified with" plain-text field to Blog Posts and bind it above the first code block --&gt;</span>
+&lt;p class="code-version"&gt;Code verified with: {{Code verified with}}&lt;/p&gt;</code></pre>
+<pre><code>$ python3 scan_appium_posts.py sitemap.xml appium_scan.csv     <span class="c"># 12 Dec 2026, 08:55 and 08:58 UTC</span>
+appium URLs in sitemap: 115; with code blocks: 65; using a removed client API: 17
+  py-find-by: 2 pages, 5 calls
+  py-desired-caps: 5 pages, 5 calls
+  java-mobileelement: 4 pages, 8 calls
+  java-find-by: 8 pages, 21 calls
+
+$ node fix_snippets.js &amp;&amp; python3 recheck.py     <span class="c"># linter rewrite of the 17 pages' code, then the same four rules</span>
+code_before: 17 of 17 pages call a removed API (39 calls)
+code_after: 0 of 17 pages call a removed API (0 calls)</code></pre>
+<p>One line to prove it after the posts are updated:</p>
+<pre><code>curl -s https://www.headspin.io/blog/android-and-ios-app-testing-with-appium | grep -cE 'find_elements?_by_|desired_caps\)'   <span class="c"># expect 0 (today: 2)</span></code></pre>
+</div></section>
+<section class="alt" id="demo"><div class="wrap">
+<h2>For the job itself: an Appium script linter</h2>
+<p>The role is writing Appium and Selenium scripts in Python or Java and helping customers "get the best value out of HeadSpin". A lot of that help is a customer's script that worked last year. This linter takes a Python or Java snippet, flags calls that current clients removed or deprecated, Appium 2 capability names that need the <code>appium:</code> prefix in raw JSON, the old <code>/wd/hub</code> base path and fixed sleeps, and writes the rewritten script with the imports it needs. Paste your own or pick a sample. Nothing leaves your browser.</p>
+<div class="lab">
+<div class="panel">
+<div class="row"><label for="sample">Sample</label><select id="sample"></select><select id="lang" aria-label="Language"><option value="">auto-detect</option><option value="py">Python</option><option value="java">Java</option></select></div>
+<textarea id="src" spellcheck="false" aria-label="Appium script"></textarea>
+<div class="row"><button class="btn p" id="go">Lint</button><button class="btn g" id="copy">Copy fixed script</button></div>
+<p class="small" id="tests"></p>
+</div>
+<div class="panel">
+<h3 id="sum">Findings</h3>
+<div id="out"></div>
+<h3 style="margin-top:14px">Rewritten script</h3>
+<pre id="fixed"><code></code></pre>
+</div>
+</div>
+<h3 style="margin-top:22px">How it works</h3>
+<p>Each rule is a pattern with a severity (removed, deprecated, warn), the release that changed it, and a rewrite: <code>find_element_by_xpath(x)</code> becomes <code>find_element(By.XPATH, x)</code>, accessibility id and UiAutomator selectors map to <code>AppiumBy</code>, <code>webdriver.Remote(url, caps)</code> becomes <code>options=AppiumOptions().load_capabilities(caps)</code>, Java's <code>findElementByXPath(…)</code> becomes <code>findElement(AppiumBy.xpath(…))</code> with nested parentheses kept intact, and <code>MobileElement</code> becomes Selenium's <code>WebElement</code>. Rules that need judgment (TouchAction, sleeps) are flagged but not rewritten. The same rules, run over the 17 pages above, take them from 39 removed calls to 0.</p>
+</div></section>
+
+<section><div class="wrap">
+<p class="k">Associate Automation Engineer · remote, India</p>
+<h2>Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai. I write automation in Python, measure what it does, and like making tests that fail for the right reason.</p>
+<div class="fit">
+<div class="card"><h3>"In-depth knowledge of at least one programming language (Python, Java)"</h3><p>Python is my main language: FastAPI services at Taiuo Tech, OCR pipelines (PaddleOCR, OpenCV) in NyayaLens, and the scan and linter on this page.</p></div>
+<div class="card"><h3>"Write automation code for mobile applications"</h3><p>My Human Graph project drives a real browser with Playwright behind approval gates, and at Taiuo Tech I work on an Expo mobile app backed by FastAPI. Appium is the next tool on the same path, and the Appium Pro track in the post is how I'd learn it properly.</p></div>
+<div class="card"><h3>"Capture data and complete analysis … Create dashboards"</h3><p>I built an 11-model thermal-comfort forecasting benchmark and a Hindi voice lab that reports WER, CER and timing per run; turning raw runs into a table someone can act on is the part I enjoy.</p></div>
+<div class="card"><h3>"Strong knowledge of software QA methodologies"</h3><p>For the NMIMS exam timetable generator I wrote an independent validator that re-checks every schedule the solver produces, and in LeafScope I reported 99.41% internal vs 17.51% external accuracy instead of the flattering number.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<h2>Want the 17 guides updated this week?</h2>
+<p>I can send the rewritten snippets post by post, add the "code verified with" field, or wire the scan into a monthly check. <a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/headspin">the code for this page</a></p>
+</div></section>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 December 2026. Not affiliated with HeadSpin or Partner One. Independent work sample prepared by Kanishk Thakar. HeadSpin did not commission or review it.</div></footer>
+<script>
+var FLAGGED=[["/blog/android-and-ios-app-testing-with-appium", "A Guide to Testing Android and iOS Mobile Apps with Appium", "2024-10-18", 1, 1, 0, 0], ["/blog/automating-mobile-gestures-with-appium", "How to Automate Mobile Gestures in Appium? - Guide", "2024-08-08", 0, 0, 2, 0], ["/blog/exploring-appium-desktop-step-by-step-guide", "Mastering Appium Desktop: A Comprehensive Guide", "2024-05-14", 0, 0, 2, 0], ["/blog/a-step-by-step-guide-for-hybrid-app-testing-with-appium", "Master Appium for Seamless Hybrid App Testing", "2024-04-02", 0, 0, 0, 1], ["/blog/leverage-headspin-rest-apis-in-appium-script", "Leveraging HeadSpin REST APIs in Your Appium Script: A Comprehensive Guide", "2024-03-26", 0, 1, 0, 0], ["/blog/how-to-use-appium-to-test-your-samsung-tizen-ui", "Samsung Tizen UI Automation Testing using Appium: A Comprehensive Guide", "2023-10-30", 0, 1, 0, 0], ["/blog/step-by-step-guide-to-run-appium-cucumber-tests-on-cloud", "Executing Appium Cucumber Tests on A Cloud-Based platform", "2023-07-25", 0, 0, 3, 0], ["/blog/step-by-step-guide-to-automate-otp-in-appium-along-with-necessary-code", "How To Automate OTP in Appium – Process and Code", "2023-06-27", 0, 0, 0, 3], ["/blog/test-amazon-fire-tv-apps-using-appium-python-step-by-step-guide", "How to Use Appium for Fire TV App Test Automation", "2023-06-21", 4, 1, 0, 0], ["/blog/testing-ios-face-id-with-appium", "Testing iOS Face ID with Appium", "2019-07-31", 0, 0, 0, 3], ["/blog/starting-an-appium-server-programmatically-using-appiumservicebuilder", "Starting an Appium Server Programmatically Using AppiumServiceBuilder", "2019-05-29", 0, 0, 1, 0], ["/blog/automating-system-apps-with-appium", "Automating System Apps with Appium", "2019-04-24", 0, 0, 0, 1], ["/blog/capturing-network-traffic-in-java-with-appium", "How to Leverage Appium to Capture Network Traffic in Java", "2019-04-17", 0, 0, 0, 4], ["/blog/accessing-android-logcat-logs-with-appium", "Accessing Android Logcat Logs with Appium", "2019-01-23", 0, 1, 0, 0], ["/blog/automating-mac-apps-with-appium", "Automating Mac Apps with Appium", "2019-01-16", 0, 0, 0, 7], ["/blog/how-to-test-real-ios-devices-with-appium-part-2", "How To Test Real iOS Devices With Appium - Part 2", "2018-10-31", 0, 0, 0, 1], ["/blog/early-stage-ai-for-appium-test-automation", "Early-Stage AI for Appium Test Automation", "2018-10-18", 0, 0, 0, 1]];
+var PYBY={id:'By.ID',xpath:'By.XPATH',name:'By.NAME',class_name:'By.CLASS_NAME',css_selector:'By.CSS_SELECTOR',tag_name:'By.TAG_NAME',link_text:'By.LINK_TEXT',partial_link_text:'By.PARTIAL_LINK_TEXT',accessibility_id:'AppiumBy.ACCESSIBILITY_ID',android_uiautomator:'AppiumBy.ANDROID_UIAUTOMATOR',ios_predicate:'AppiumBy.IOS_PREDICATE',ios_class_chain:'AppiumBy.IOS_CLASS_CHAIN',image:'AppiumBy.IMAGE',android_view_tag:'AppiumBy.ANDROID_VIEWTAG',android_data_matcher:'AppiumBy.ANDROID_DATA_MATCHER'};
+var JBY={Id:'AppiumBy.id',Name:'AppiumBy.name',XPath:'AppiumBy.xpath',ClassName:'AppiumBy.className',AccessibilityId:'AppiumBy.accessibilityId',AndroidUIAutomator:'AppiumBy.androidUIAutomator',IosNsPredicate:'AppiumBy.iOSNsPredicateString',IosClassChain:'AppiumBy.iOSClassChain',Image:'AppiumBy.image',Custom:'AppiumBy.custom',CssSelector:'By.cssSelector',TagName:'By.tagName',LinkText:'By.linkText'};
+var PREFIX=['deviceName','automationName','app','udid','platformVersion','newCommandTimeout','noReset','fullReset','bundleId','appPackage','appActivity','autoGrantPermissions','orientation','language','locale'];
+var RULES=[
+ {id:'py-find-by',sev:'removed',lang:'py',rx:/\.find_(elements?)_by_([a-z_]+)\(/g,msg:'find_element_by_* was removed in Selenium 4.3; Appium-Python-Client 2+ uses find_element(by, value).',fix:function(m,el,how){return PYBY[how]?'.find_'+el+'('+PYBY[how]+', ':null}},
+ {id:'py-desired-caps',sev:'removed',lang:'py',rx:/webdriver\.Remote\(((?:'[^']*'|"[^"]*"|[^(){},'"])*?),\s*(?:desired_capabilities\s*=\s*)?(\w+)\s*\)/g,msg:'Passing a capabilities dict to webdriver.Remote was removed in Selenium 4.10; Appium-Python-Client 3+ takes options=.',fix:function(m,url,caps){return /options\s*=/.test(m)?null:'webdriver.Remote('+url+', options=AppiumOptions().load_capabilities('+caps+'))'}},
+ {id:'py-desired-caps-literal',sev:'removed',lang:'py',rx:/webdriver\.Remote\(([^()]*?),\s*desired_capabilities\s*=\s*(\{[\s\S]*?\})\s*\)/g,msg:'Passing desired_capabilities to webdriver.Remote was removed in Selenium 4.10; Appium-Python-Client 3+ takes options=.',fix:function(m,url,caps){return 'webdriver.Remote('+url+', options=AppiumOptions().load_capabilities('+caps+'))'}},
+ {id:'py-mobileby',sev:'deprecated',lang:'py',rx:/\bMobileBy\b/g,msg:'MobileBy is deprecated in favour of AppiumBy (appium.webdriver.common.appiumby).',fix:function(){return 'AppiumBy'}},
+ {id:'java-mobileelement-import',sev:'removed',lang:'java',rx:/import io\.appium\.java_client\.MobileElement;/g,msg:'MobileElement was removed in java-client 8.0; import Selenium\'s WebElement.',fix:function(){return 'import org.openqa.selenium.WebElement;'}},
+ {id:'java-driver-generic',sev:'removed',lang:'java',rx:/\b(AndroidDriver|IOSDriver|AppiumDriver)<\w+>/g,msg:'Drivers are no longer generic in java-client 8.0.',fix:function(m,d){return d}},
+ {id:'java-mobileelement',sev:'removed',lang:'java',rx:/\bMobileElement\b/g,msg:'MobileElement was removed in java-client 8.0; use WebElement.',fix:function(){return 'WebElement'}},
+ {id:'java-find-by',sev:'removed',lang:'java',rx:/\.find(Elements?)By(Id|Name|XPath|ClassName|AccessibilityId|AndroidUIAutomator|IosNsPredicate|IosClassChain|Image|Custom|CssSelector|TagName|LinkText)\(((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\)/g,msg:'findElementBy*() was removed in java-client 8.0 and Selenium 4; use findElement(AppiumBy.*).',fix:function(m,el,how,arg){return '.find'+el+'('+JBY[how]+'('+arg+'))'}},
+ {id:'java-touchaction',sev:'deprecated',lang:'java',rx:/\bnew (TouchAction|MultiTouchAction)\b/g,msg:'TouchAction is deprecated in java-client 8; use W3C Actions or the mobile: gesture commands.',fix:function(){return null}},
+ {id:'caps-prefix',sev:'warn',lang:'any',rx:new RegExp('["\']('+PREFIX.join('|')+')["\']\\s*[:,]','g'),msg:'Appium 2 only accepts W3C capabilities, so this one needs the appium: prefix when sent as raw JSON (the Options classes add it for you).',fix:function(m,k){return m.replace(k,'appium:'+k)}},
+ {id:'wd-hub',sev:'warn',lang:'any',rx:/(['"]https?:\/\/[^'"]+:4723)\/wd\/hub(['"])/g,msg:'Appium 2 serves from / by default; /wd/hub only works if the server was started with --base-path /wd/hub.',fix:function(m,a,b){return a+b}},
+ {id:'py-sleep',sev:'warn',lang:'py',rx:/\btime\.sleep\(\s*\d+(\.\d+)?\s*\)/g,msg:'Fixed sleeps make remote sessions slow and flaky; wait for a condition with WebDriverWait instead.',fix:function(){return null}},
+ {id:'java-sleep',sev:'warn',lang:'java',rx:/\bThread\.sleep\(\s*\d+\s*\)/g,msg:'Fixed sleeps make remote sessions slow and flaky; use WebDriverWait with ExpectedConditions.',fix:function(){return null}}];
+function detect(src){return /\bimport\s+[\w.]+;|public\s+(class|void)|\bnew\s+\w+\(|\bdriver\.find\w*\(By\./.test(src)&&!/^\s*(from|import)\s+\w+(\.\w+)*\s*(import|$)/m.test(src)?'java':'py'}
+function lint(src,lang){lang=lang||detect(src);var out=[],fixed=src;
+  var fired={};RULES.forEach(function(r){if(lang!=='all'&&r.lang!=='any'&&r.lang!==lang)return;r.rx.lastIndex=0;var m;while((m=r.rx.exec(src))){var line=src.slice(0,m.index).split('\n').length;fired[r.lang]=1;out.push({rule:r.id,sev:r.sev,line:line,text:m[0],msg:r.msg})}
+    fixed=fixed.replace(r.rx,function(){var f=r.fix.apply(null,arguments);return f==null?arguments[0]:f})});
+  var py=lang==='py'||(lang==='all'&&fired.py),jv=lang==='java'||(lang==='all'&&fired.java),imp=[];if(py&&/AppiumBy\./.test(fixed)&&!/import AppiumBy/.test(fixed))imp.push('from appium.webdriver.common.appiumby import AppiumBy');
+  if(py&&/\bBy\./.test(fixed)&&!/import By\b/.test(fixed))imp.push('from selenium.webdriver.common.by import By');
+  if(py&&/AppiumOptions\(\)/.test(fixed)&&!/import AppiumOptions/.test(fixed))imp.push('from appium.options.common import AppiumOptions');
+  if(jv&&/AppiumBy\./.test(fixed)&&!/import io\.appium\.java_client\.AppiumBy;/.test(fixed))imp.push('import io.appium.java_client.AppiumBy;');
+  if(imp.length)fixed=(py&&!jv?'# added by the linter\n':'// added by the linter\n')+imp.join('\n')+'\n'+fixed;
+  out.sort(function(a,b){return a.line-b.line});return {lang:lang,findings:out,fixed:fixed,removed:out.filter(function(f){return f.sev==='removed'}).length}}
+var SAMPLES={
+ 'Python, Appium 1 era':"from appium import webdriver\nimport time\n\ncaps = {\n    'platformName': 'Android',\n    'deviceName': 'Android Emulator',\n    'app': '/path/to/TheApp.apk',\n    'automationName': 'UiAutomator2'\n}\ndriver = webdriver.Remote('http://localhost:4723/wd/hub', caps)\ntime.sleep(3)\ndriver.find_element_by_accessibility_id('Login Screen').click()\ndriver.find_element_by_xpath('//android.widget.EditText[1]').send_keys('alice')\nbuttons = driver.find_elements_by_class_name('android.widget.Button')\ndriver.quit()",
+ 'Java, java-client 7':"import io.appium.java_client.MobileElement;\nimport io.appium.java_client.ios.IOSDriver;\n\npublic class LoginTest {\n    public void login(IOSDriver<MobileElement> driver) throws Exception {\n        MobileElement user = driver.findElementByAccessibilityId(\"username\");\n        user.sendKeys(\"alice\");\n        driver.findElementByXPath(\"//XCUIElementTypeButton[@name='Login']\").click();\n        Thread.sleep(2000);\n        new TouchAction(driver).press(PointOption.point(100, 500)).moveTo(PointOption.point(100, 100)).release().perform();\n    }\n}",
+ 'Python, current client':"from appium import webdriver\nfrom appium.options.common import AppiumOptions\nfrom appium.webdriver.common.appiumby import AppiumBy\nfrom selenium.webdriver.support.ui import WebDriverWait\nfrom selenium.webdriver.support import expected_conditions as EC\n\noptions = AppiumOptions().load_capabilities({'platformName': 'Android', 'appium:app': '/path/to/TheApp.apk'})\ndriver = webdriver.Remote('http://localhost:4723', options=options)\nWebDriverWait(driver, 10).until(EC.presence_of_element_located((AppiumBy.ACCESSIBILITY_ID, 'Login Screen'))).click()\ndriver.quit()"};
+var $=function(i){return document.getElementById(i)},esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+function run(){var r=lint($('src').value,$('lang').value||undefined),h='';
+  r.findings.forEach(function(f){h+='<div class="f '+f.sev+'"><b>Line '+f.line+' · '+f.sev+'</b> <code>'+esc(f.text.trim())+'</code><br>'+esc(f.msg)+'</div>'});
+  $('out').innerHTML=h||'<p class="small">No removed or deprecated calls found.</p>';
+  $('sum').textContent='Findings ('+(r.lang==='py'?'Python':'Java')+'): '+r.findings.length+', of which '+r.removed+' removed';
+  $('fixed').firstChild.textContent=r.fixed}
+function table(){var h='';FLAGGED.forEach(function(x){h+='<tr><td>'+x[2]+'</td><td><a href="https://www.headspin.io'+esc(x[0])+'">'+esc(x[1])+'</a></td><td>'+(x[3]||'')+'</td><td>'+(x[4]||'')+'</td><td>'+(x[5]||'')+'</td><td>'+(x[6]||'')+'</td></tr>'});$('flagged').insertAdjacentHTML('beforeend',h)}
+function selfTests(){var p=0,f=0,ok=function(c){c?p++:f++},S=SAMPLES,a=lint(S['Python, Appium 1 era']),b=lint(S['Java, java-client 7']),c=lint(S['Python, current client']);
+  ok(a.lang==='py'&&b.lang==='java');ok(a.removed===4&&b.removed===7&&c.findings.length===0);
+  ok(/find_element\(AppiumBy\.ACCESSIBILITY_ID, 'Login Screen'\)/.test(a.fixed)&&/find_elements\(By\.CLASS_NAME/.test(a.fixed));
+  ok(/options=AppiumOptions\(\)\.load_capabilities\(caps\)/.test(a.fixed)&&/from appium\.options\.common import AppiumOptions/.test(a.fixed));
+  ok(/'appium:deviceName'/.test(a.fixed)&&/'platformName'/.test(a.fixed));ok(!/wd\/hub/.test(a.fixed));
+  ok(/import org\.openqa\.selenium\.WebElement;/.test(b.fixed)&&!/MobileElement/.test(b.fixed)&&/IOSDriver driver/.test(b.fixed));
+  ok(/findElement\(AppiumBy\.xpath\(String\.format\(t, "Memory"\)\)\)/.test(lint('driver.findElementByXPath(String.format(t, "Memory")).click();','java').fixed));
+  ok(/new TouchAction/.test(b.fixed)&&b.findings.some(function(x){return x.rule==='java-touchaction'}));
+  ok(/load_capabilities\(\{/.test(lint("driver = webdriver.Remote('http://h:4723', desired_capabilities={\n 'platformName': 'Android'\n})",'py').fixed));
+  ok(FLAGGED.length===17&&FLAGGED.filter(function(x){return x[2]>='2023'}).length===9&&FLAGGED.reduce(function(s,x){return s+x[3]+x[4]+x[5]+x[6]},0)===39);
+  ok(esc('<b>')==='&lt;b&gt;');return {pass:p,fail:f}}
+if(typeof document!=='undefined'){
+  Object.keys(SAMPLES).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;$('sample').appendChild(o)});
+  $('sample').addEventListener('change',function(){$('src').value=SAMPLES[this.value];run()});$('go').addEventListener('click',run);$('lang').addEventListener('change',run);
+  $('copy').addEventListener('click',function(){var t=$('fixed').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t);this.textContent='Copied'});
+  $('src').value=SAMPLES['Python, Appium 1 era'];run();table();var st=selfTests();$('tests').textContent='Self-tests in this page: pass '+st.pass+', fail '+st.fail+'.'}
+</script>
+</body></html>
