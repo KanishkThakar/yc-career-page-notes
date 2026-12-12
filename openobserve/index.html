@@ -31,7 +31,7 @@ blockquote cite{display:block;font:400 .8rem Inter,sans-serif;color:var(--muted)
 .btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.3rem}
 .btn{display:inline-block;padding:.68rem 1.2rem;border-radius:10px;font:600 .95rem Poppins,Inter,sans-serif;text-decoration:none;border:1px solid var(--p);cursor:pointer}
 .btn.pri{background:var(--p);color:#fff}.btn.sec{background:var(--card);color:var(--p)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;overflow-wrap:anywhere}
 .strip{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(14.5rem,1fr))}
 .mono{font:13px/1.5 JetBrains Mono,monospace;overflow-wrap:anywhere}
 .tag{display:inline-block;font:600 .7rem JetBrains Mono,monospace;padding:.12rem .5rem;border-radius:999px}
@@ -43,7 +43,7 @@ th{background:#f3f2fa;font-weight:600;color:var(--ink)}
 pre{background:var(--ink);color:#ece9fb;padding:1rem;border-radius:var(--r);overflow-x:auto;font:12.5px/1.55 JetBrains Mono,monospace;max-width:100%}
 p code,td code,li code{font:.86em JetBrains Mono,monospace;background:#eeedf6;padding:.05rem .3rem;border-radius:.3rem;overflow-wrap:anywhere}
 details{margin-top:1.2rem}summary{cursor:pointer;font-weight:600;color:var(--p)}
-.grid2{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.grid2{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr))}.grid2>*,.cards>*,.strip>*{min-width:0}
 .cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr))}
 label{font-weight:600;font-size:.9rem;display:block;margin:.5rem 0 .25rem;color:var(--ink)}
 input,select,textarea{width:100%;font:14px Inter,sans-serif;padding:.5rem .6rem;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
