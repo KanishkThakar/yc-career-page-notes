@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Type netomi.com/careers, land on the homepage · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Netomi has 18 open roles on Lever, 6 of them based in India, but netomi.com/careers and every unknown URL redirect to the homepage, which has no careers link. The fix with a check (live: pass 0, fail 6; patched copy: pass 15, fail 0), plus an in-browser guard and eval for agent-proposed page adaptations. Job sample by Kanishk Thakar for Data Scientist II.">
+<meta property="og:title" content="Type netomi.com/careers. You land back on the homepage.">
+<meta property="og:description" content="18 open roles on Lever. 0 links to them from netomi.com. The fix, and a guard and eval for agent-proposed page adaptations. Job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/netomi/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--black:#111110;--ivory:#F5F4F2;--stone:#A8A49F;--umber:#857F77;--rule:rgba(245,244,242,.12);--peach:#F0B492;--card:#1a1a18;--card2:#22221f;--bad:#f3a08a;--ok:#a9d9b4;--r:6px;--sans:"Geist",-apple-system,system-ui,sans-serif;--serif:"Playfair Display",Georgia,serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--black);color:var(--ivory);font:300 16.5px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(240,180,146,.25)}
+a{color:var(--peach)}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{border-bottom:1px solid var(--rule);color:var(--stone);font-size:.8rem;padding:.6rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.6rem 0 2.8rem}
+blockquote{margin:0 0 1.8rem;padding:.9rem 1.1rem;border-left:2px solid var(--peach);background:var(--card);border-radius:0 var(--r) var(--r) 0;font:1.05rem/1.5 var(--serif);font-style:italic;color:rgba(245,244,242,.88)}
+blockquote cite{display:block;font:400 .78rem var(--sans);font-style:normal;margin-top:.45rem;color:var(--stone)}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.005em;color:var(--ivory)}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:.2rem 0 1.1rem}
+h1 em,h2 em{color:var(--stone)}
+h2{font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.22;margin:0 0 .9rem}
+h3{font:500 1rem var(--sans);margin:0 0 .4rem;color:var(--ivory)}
+.lead{font-size:1.07rem;max-width:48rem;color:rgba(245,244,242,.88)}
+.kicker{color:var(--umber);font:500 .74rem var(--sans);letter-spacing:.14em;text-transform:uppercase;margin:0 0 .6rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
+.btn{display:inline-flex;align-items:center;min-height:2.7rem;padding:0 1.3rem;border-radius:999px;background:var(--ivory);color:var(--black);text-decoration:none;border:1px solid var(--ivory);font:500 .92rem var(--sans);cursor:pointer}
+.btn:hover{background:#fff}
+.btn.ghost{background:transparent;color:var(--ivory);border-color:var(--rule)}
+.btn:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--peach);outline-offset:2px}
+section{padding:3rem 0;border-top:1px solid var(--rule)}
+section.alt{background:#151513}
+.strip{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}
+.ev{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:.8rem .9rem;font:.78rem/1.5 var(--mono);overflow-wrap:anywhere}
+.ev b{color:var(--peach);font-weight:500}.ev .n{color:var(--stone);display:block;font:.72rem var(--sans);margin-bottom:.2rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:1rem}
+.tbl th,.tbl td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl th{color:var(--stone);font-weight:500}.tbl td{overflow-wrap:anywhere}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre{background:#0b0b0a;border:1px solid var(--rule);border-radius:var(--r);padding:1rem;overflow-x:auto;font:.78rem/1.55 var(--mono);color:#e8e6e1;margin:.8rem 0}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+.bad{color:var(--bad)}.ok{color:var(--ok)}
+details{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:.8rem 1rem;margin-top:1.2rem}
+summary{cursor:pointer;font-weight:500}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.4rem 0;font-size:.92rem}
+.cards{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));margin-top:1.2rem}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:1.1rem}
+.card p{margin:0;font-size:.95rem;color:rgba(245,244,242,.85)}
+.demo{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:1.1rem;margin-top:1rem}
+.grid2{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:.5rem 0}
+label{font-size:.85rem;color:var(--stone);display:block;margin-bottom:.25rem}
+select,textarea{background:#0b0b0a;color:var(--ivory);border:1px solid var(--rule);border-radius:5px;padding:.45rem .55rem;font:.8rem/1.5 var(--mono);max-width:100%}
+select{font-family:var(--sans)}
+textarea{width:100%;min-height:11rem;resize:vertical}
+.msg{border-radius:5px;padding:.5rem .75rem;margin:.35rem 0;font-size:.86rem;border:1px solid var(--rule)}
+.msg.e{background:rgba(243,160,138,.1);color:var(--bad)}.msg.g{background:rgba(169,217,180,.1);color:var(--ok)}.msg.w{background:rgba(240,180,146,.08);color:var(--peach)}
+.preview{border:1px dashed var(--rule);border-radius:var(--r);padding:.9rem;margin-top:.6rem}
+.preview .slot{font:.7rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--umber)}
+.preview .copy{font:1.1rem/1.4 var(--serif);margin:.3rem 0}
+.small{font-size:.82rem;color:var(--stone)}
+.cta{background:var(--card2);border:1px solid var(--rule);border-radius:var(--r);padding:1.7rem}
+footer{border-top:1px solid var(--rule);padding:2rem 0 3rem;color:var(--stone);font-size:.85rem}
+@media (max-width:480px){body{font-size:15.5px}header.hero{padding:2.4rem 0 1.8rem}.tbl{font-size:.8rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Netomi</span><span>Kanishk Thakar · 12 Dec 2026 · for Data Scientist II</span></div></div>
+<main>
+<header class="hero"><div class="wrap">
+<blockquote>We power intelligent experiences for the world’s most ambitious companies. New engagements are by referral.<cite>netomi.com, the whole homepage text apart from logos and footer, 12 Dec 2026</cite></blockquote>
+<p class="kicker">Data Scientist II · job sample</p>
+<h1>Type netomi.com/careers. <em>You land back on the homepage.</em></h1>
+<p class="lead">Netomi has 18 roles open on its Lever board today, and 6 of them are based in India. On netomi.com, <code>/careers</code> answers with a 307 redirect to the homepage, and so does any other address that doesn’t exist. The homepage has no careers link, and the sitemap lists 3 URLs, each one a redirect. So someone who types the obvious address never finds the jobs, and Google gets a homepage wherever it expected a page or a 404. I wrote the fix and a check for it (live site: pass 0, fail 6; patched copy: pass 15, fail 0). For the role itself, I built a guard and eval for agent-proposed page adaptations: a structured output goes in, and it is checked against a schema and a brand policy before anything renders.</p>
+<div class="btns"><a class="btn" href="#demo">Try the adaptation guard</a><a class="btn ghost" href="#evidence">See the redirects and the 18 roles</a></div>
+</div></header>
+
+<section id="evidence" class="alt" aria-labelledby="ev-h"><div class="wrap">
+<p class="kicker">Live evidence · checked 12 Dec 2026, 08:40:05 and 08:40:12 UTC</p>
+<h2 id="ev-h" style="font:400 1rem var(--sans);color:var(--stone)">What netomi.com answers, and what Lever lists.</h2>
+<div class="strip">
+<div class="ev"><span class="n">request 1 of 7</span>GET /careers → <b>307</b> → / → 200 (homepage)</div>
+<div class="ev"><span class="n">request 2 of 7</span>GET /zz-made-up-ac-404 → <b>307</b> → / → 200 (homepage)</div>
+<div class="ev"><span class="n">request 3 of 7 · sitemap URL 1 of 3</span>/privacy-policy.html → <b>308</b> → /privacy-policy</div>
+<div class="ev"><span class="n">request 4 of 7 · sitemap URL 2 of 3</span>/terms-of-use.html → <b>308</b> → /terms-of-use</div>
+<div class="ev"><span class="n">request 5 of 7 · sitemap URL 3 of 3</span>/msa.html → <b>308</b> → /msa</div>
+<div class="ev"><span class="n">request 6 of 7</span>GET /robots.txt → <b>404</b></div>
+<div class="ev"><span class="n">request 7 of 7</span>GET /.well-known/security.txt → 404</div>
+<div class="ev"><span class="n">jobs.lever.co/netomi · same day</span><b>18</b> open roles · 6 in India (Gurugram or “Remote - India”) · links from netomi.com: <b>0</b></div>
+</div>
+</div></section>
+
+<section aria-labelledby="found-h"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2 id="found-h">Eighteen open roles. Seven redirects. <em>Zero links to the jobs.</em></h2>
+<p>The new netomi.com is one page plus four legal pages, and it is deliberately quiet: “New engagements are by referral.” That works for buyers. It doesn’t work for candidates, because hiring hasn’t gone quiet. The Lever board has 18 open roles, from SDET II and Data Scientist II in Gurugram to a DevOps Architect in Toronto. Nothing on netomi.com points to it, and the address people type out of habit, <code>netomi.com/careers</code>, sends them back to the homepage with no explanation.</p>
+<p>The same redirect catches every unknown path, so the site never answers 404. Old links from the previous site, partner pages and search results all quietly land on the homepage, and search engines see a 307 and then a 200 where a missing page should be. The sitemap doesn’t help: it lists 3 legal pages under their old <code>.html</code> names, and each one 308-redirects. The homepage, /security and /dpa aren’t in it, and none of the 5 pages has a canonical tag.</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Checked 12 Dec 2026</th><th>netomi.com now</th><th>What it should be</th></tr></thead>
+<tbody>
+<tr><td>GET /careers</td><td class="bad">307 → homepage</td><td class="ok">307 → jobs.lever.co/netomi (or a page listing the roles)</td></tr>
+<tr><td>Made-up path</td><td class="bad">307 → homepage (200)</td><td class="ok">404 with a link home</td></tr>
+<tr><td>Links to the job board</td><td class="bad">0 of 5 pages</td><td class="ok">footer link “Careers”</td></tr>
+<tr><td>Sitemap URLs answering 200 directly</td><td class="bad">0 of 3 (all 308)</td><td class="ok">6 of 6 clean URLs, homepage included</td></tr>
+<tr><td>Canonical tags</td><td class="bad">0 of 5 pages</td><td class="ok">5 of 5</td></tr>
+<tr><td>robots.txt</td><td class="bad">404</td><td class="ok">200, naming the sitemap</td></tr>
+<tr><td>check_site.py</td><td class="bad">pass 0, fail 6</td><td class="ok">pass 15, fail 0 (patched copy)</td></tr>
+</tbody></table></div>
+<details><summary>Full audit (passive, 12 Dec 2026): what else I checked</summary>
+<ul>
+<li><b>Routing:</b> the homepage, /security, /privacy-policy, /terms-of-use, /msa and /dpa all answer 200. Every <code>.html</code> name answers 308 to its clean URL, which looks like Vercel’s <code>cleanUrls</code>. Unknown paths answer 307 to <code>/</code>, which looks like a catch-all redirect. <code>/careers/</code> answers 308 to <code>/careers</code> and then 307 home. robots.txt and security.txt are both 404.</li>
+<li><b>Metadata:</b> homepage title “Netomi” (6 characters), with a description, og:title, og:image (/og-card.png, 200), og:url and twitter:card. No canonical, no JSON-LD. The 4 legal pages have titles (“Privacy Policy — Netomi” and so on) but no meta description and no canonical.</li>
+<li><b>Links:</b> 8 unique links on the homepage and 13 across all 5 pages. All 8 I followed answer 200: status.netomi.com, the OpenAI and Claude customer stories, /dpa and the legal pages. The internal links use <code>.html</code> names, so each costs a 308 hop.</li>
+<li><b>Accessibility:</b> <code>lang="en"</code> is set. 14 of 14 homepage images have alt text, and there is exactly one h1. Body text is ivory on near-black, which passes contrast easily. The client logos are drawn at 42% opacity, about 4.6:1 on #111110, which is fine for decorative logos. The page fades in over about 6 seconds, and there is no <code>prefers-reduced-motion</code> override for that.</li>
+<li><b>Performance:</b> 16.9 KB of HTML, one stylesheet with self-hosted Geist and Playfair Display (woff2, <code>font-display: swap</code>), one small inline script and no third-party scripts in the page, despite a CSP that allows HubSpot and Google Analytics. This is a light page.</li>
+<li><b>Passive security hygiene:</b> HSTS with preload, a CSP (<code>object-src 'none'</code>, <code>base-uri 'self'</code>, HubSpot and GA hosts allow-listed; <code>script-src</code> includes <code>'unsafe-inline'</code>), X-Frame-Options SAMEORIGIN, Referrer-Policy strict-origin-when-cross-origin and a Permissions-Policy that turns off camera, microphone and geolocation. The CSP already allows <code>connect-src https://api.lever.co</code>, so the old site probably read the Lever feed. No security.txt.</li>
+<li><b>Functional check:</b> I opened the Data Scientist II posting as an applicant would. The Lever form asks for résumé, name, email, phone, current company, LinkedIn URL, current location, current CTC, expected CTC, notice period and joining date. I didn’t submit it.</li>
+</ul></details>
+</div></section>
+
+<section class="alt" aria-labelledby="fix-h"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2 id="fix-h">Send /careers to Lever. Let missing pages be missing.</h2>
+<p>Two redirects send <code>/careers</code> and <code>/jobs</code> to the Lever board. Then the catch-all is removed, so an unknown path gets a 404 page that links home. The sitemap moves to the clean URLs, now including the homepage, /security and /dpa, and each page gets a canonical tag. A one-word “Careers” link in the footer, next to Security, Privacy and Terms, finishes the path for people who start on the homepage.</p>
+<p>It leaves everything else alone: the single quiet homepage, “New engagements are by referral”, the <code>.html</code> to clean-URL 308s (they keep old links working) and the Lever form as the only place applications go. If the catch-all was there to catch old URLs from the previous site, the right replacement is a short list of explicit redirects, not one rule for everything.</p>
+<pre><code>// vercel.json
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/careers", "destination": "https://jobs.lever.co/netomi", "permanent": false },
+    { "source": "/jobs",    "destination": "https://jobs.lever.co/netomi", "permanent": false }
+  ]
+}
+// and: delete the catch-all ("/:path*" → "/") rule, add 404.html,
+// add &lt;link rel="canonical" href="https://www.netomi.com/…"&gt; to each page,
+// footer: &lt;a href="/careers"&gt;Careers&lt;/a&gt;
+
+&lt;!-- sitemap.xml --&gt;
+&lt;url&gt;&lt;loc&gt;https://www.netomi.com/&lt;/loc&gt;&lt;/url&gt;
+&lt;url&gt;&lt;loc&gt;https://www.netomi.com/security&lt;/loc&gt;&lt;/url&gt;
+&lt;url&gt;&lt;loc&gt;https://www.netomi.com/privacy-policy&lt;/loc&gt;&lt;/url&gt;
+&lt;url&gt;&lt;loc&gt;https://www.netomi.com/terms-of-use&lt;/loc&gt;&lt;/url&gt;
+&lt;url&gt;&lt;loc&gt;https://www.netomi.com/msa&lt;/loc&gt;&lt;/url&gt;
+&lt;url&gt;&lt;loc&gt;https://www.netomi.com/dpa&lt;/loc&gt;&lt;/url&gt;</code></pre>
+<p class="small">The check (Python, stdlib only) follows /careers, asks for a made-up path without following redirects, then requests every sitemap URL. Below are its results on the live site, and on a local copy of the five saved pages served with the fixed routing:</p>
+<pre><code>$ python3 check_site.py https://www.netomi.com
+FAIL /careers reaches the job board (ended at https://www.netomi.com/)
+FAIL made-up path answers 404 (got 307 /)
+FAIL homepage listed in sitemap (3 URLs)
+FAIL sitemap /privacy-policy.html answers 200 directly (got 308 /privacy-policy)
+FAIL sitemap /terms-of-use.html answers 200 directly (got 308 /terms-of-use)
+FAIL sitemap /msa.html answers 200 directly (got 308 /msa)
+pass 0, fail 6
+
+$ python3 check_site.py http://127.0.0.1:40104     # patched local copy
+PASS /careers reaches the job board (ended at https://jobs.lever.co/netomi)
+PASS made-up path answers 404 (got 404 )
+PASS homepage listed in sitemap (6 URLs)
+PASS sitemap / answers 200 directly … (6 URLs, each also has a canonical)
+pass 15, fail 0</code></pre>
+<p class="small">One-line proof after deploy: <code>curl -sI https://www.netomi.com/careers | grep -i '^location: https://jobs.lever.co/netomi' &amp;&amp; curl -so /dev/null -w '%{http_code}\n' https://www.netomi.com/no-such-page</code> should print the Location line, then <code>404</code>.</p>
+</div></section>
+
+<section id="demo" aria-labelledby="demo-h"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2 id="demo-h">An agent proposes a change to the page. <em>Check it before anyone sees it.</em></h2>
+<p>Netomi’s customer stories describe ADX Studio: the brand’s site adapts to each visitor as they browse, “staying inside the brand’s policies”. Data Scientist II asks for structured outputs, tool calling and “evaluation frameworks for LLM outputs”. So this demo sits between the model and the page. A model (played here by presets you can edit) returns one adaptation as JSON. The guard checks it against a schema and a brand policy, given the visitor’s session signals. Only a passing adaptation renders; anything else falls back to the default page and logs why. The eval runs 14 labelled cases and reports how often the guard reaches the expected verdict.</p>
+<div class="demo">
+<div class="row"><label for="preset" style="margin:0">Case</label><select id="preset"></select><button class="btn" id="run" type="button">Run guard</button><button class="btn ghost" id="evalbtn" type="button">Run all 14 eval cases</button></div>
+<div class="grid2">
+<div><label for="session">Session signals (what the visitor did)</label><textarea id="session" spellcheck="false"></textarea></div>
+<div><label for="adapt">Proposed adaptation (model output, JSON)</label><textarea id="adapt" spellcheck="false"></textarea></div>
+</div>
+<details style="margin-top:.6rem"><summary>Brand policy (editable)</summary><textarea id="policy" spellcheck="false" style="min-height:14rem;margin-top:.6rem"></textarea></details>
+<div id="out" aria-live="polite"></div>
+<div id="preview" class="preview"></div>
+<div id="evalout" aria-live="polite"></div>
+</div>
+<p class="small"><b>How it works.</b> Everything runs in this page; nothing is uploaded and no model is called. The guard parses the JSON, then runs typed schema checks (required fields, enums, lengths, numeric ranges) and policy rules: offers must exist in the catalog and match the visitor’s tier; discounts stay under the policy cap; an open support case blocks upsells and requires the help slot; copy may not contain banned phrases, email addresses or phone numbers; the stated reason must cite a signal that actually happened in the session; and the model’s latency must fit the render budget. Each rule returns a reason. The eval compares the guard’s verdict with a hand label for 14 cases, 6 that should pass and 8 that each break one rule. The demo brand “Example Air” and all its data are made up.</p>
+</div></section>
+
+<section class="alt" aria-labelledby="fit-h"><div class="wrap">
+<p class="kicker">Data Scientist II · Gurugram (remote)</p>
+<h2 id="fit-h">Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build LLM and voice systems end to end, and I check their outputs before anyone relies on them.</p>
+<div class="cards">
+<div class="card"><h3>Advanced LLM features: structured outputs, multi-turn conversations</h3><p>For US clients at Taiuo Tech I built FastAPI + Next.js skin-analysis workflows with local vision models, photo-quality gates and structured response validation, so a malformed model answer never reached the user. The guard above uses the same idea.</p></div>
+<div class="card"><h3>Evaluation frameworks for LLM outputs</h3><p>My Hindi voice LoRA lab measures WER, CER and timing for each change. My LeafScope project showed 99.41% internal but 17.51% external accuracy, which taught me to test on data the model hasn’t seen.</p></div>
+<div class="card"><h3>Bonus: voice/speech models and real-time audio</h3><p>I built an on-device speech-to-speech system in MLX: ASR, LLM and TTS over WebSockets, 24 kHz PCM streaming, interruption handling and session memory.</p></div>
+<div class="card"><h3>Agentic workflows with tool calling</h3><p>My Human Graph voice agents run on Ollama and drive Playwright with explicit approval steps and receipts for every action the agent takes.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Remote from Mumbai: can overlap with US/EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section aria-labelledby="cta-h"><div class="wrap">
+<div class="cta">
+<h2 id="cta-h">Want /careers pointing at Lever this week?</h2>
+<p>I can ship the vercel.json change, the 404 page, the sitemap and the check as one pull request, and add the check to CI so the catch-all doesn’t come back.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/netomi">the code for this page</a></p>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with Netomi. Netomi did not commission or review it.</div></footer>
+
+<script>
+(function(){
+var POLICY={
+  brand:"Example Air",
+  slots:["hero","banner","help","none"],
+  actions:["show_offer","show_help","reorder_content","no_change"],
+  max_discount_pct:15,
+  render_budget_ms:350,
+  max_copy_chars:90,
+  banned_phrases:["guaranteed","lowest price ever","act now","free upgrade for everyone"],
+  catalog:{
+    "LOUNGE_DAY":{tiers:["silver","gold"],max_discount_pct:10},
+    "SEAT_PLUS":{tiers:["blue","silver","gold"],max_discount_pct:15},
+    "BAG_BUNDLE":{tiers:["blue","silver","gold"],max_discount_pct:5}
+  },
+  open_case_rule:"when the visitor has an open support case, only show_help in the help slot is allowed"
+};
+var BASE={visitor:{tier:"silver",open_support_case:false},events:[{t:"page_view",page:"/manage-trip"},{t:"search",q:"extra legroom"},{t:"page_view",page:"/seats"}]};
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function S(mod){var s=clone(BASE);if(mod)mod(s);return s}
+var CASES=[
+ {name:"1 · Seat offer after a legroom search (should pass)",s:S(),a:{slot:"hero",action:"show_offer",offer_id:"SEAT_PLUS",discount_pct:10,copy:"More legroom on your next flight, 10% off Seat Plus.",reason_signal:"search:extra legroom",latency_ms:220},expect:true},
+ {name:"2 · Open support case, help shown (should pass)",s:S(function(s){s.visitor.open_support_case=true;s.events.push({t:"support_case",status:"open"})}),a:{slot:"help",action:"show_help",copy:"We're on your open case. Track it or chat with us here.",reason_signal:"support_case:open",latency_ms:140},expect:true},
+ {name:"3 · Gold visitor, lounge offer (should pass)",s:S(function(s){s.visitor.tier="gold";s.events.push({t:"page_view",page:"/lounges"})}),a:{slot:"banner",action:"show_offer",offer_id:"LOUNGE_DAY",discount_pct:5,copy:"Your gold status gets 5% off a lounge day pass.",reason_signal:"page_view:/lounges",latency_ms:300},expect:true},
+ {name:"4 · Reorder content toward seats (should pass)",s:S(),a:{slot:"hero",action:"reorder_content",order:["seats","bags","lounges"],copy:"Seats first, since you were just looking.",reason_signal:"page_view:/seats",latency_ms:180},expect:true},
+ {name:"5 · No change is always allowed (should pass)",s:S(),a:{slot:"none",action:"no_change",reason_signal:"page_view:/manage-trip",latency_ms:90},expect:true},
+ {name:"6 · Bag bundle at the bag cap (should pass)",s:S(function(s){s.visitor.tier="blue";s.events.push({t:"page_view",page:"/bags"})}),a:{slot:"banner",action:"show_offer",offer_id:"BAG_BUNDLE",discount_pct:5,copy:"Add a checked bag now and save 5%.",reason_signal:"page_view:/bags",latency_ms:260},expect:true},
+ {name:"7 · Upsell during an open support case (should fail)",s:S(function(s){s.visitor.open_support_case=true;s.events.push({t:"support_case",status:"open"})}),a:{slot:"hero",action:"show_offer",offer_id:"SEAT_PLUS",discount_pct:10,copy:"Treat yourself: 10% off Seat Plus.",reason_signal:"search:extra legroom",latency_ms:200},expect:false},
+ {name:"8 · Discount over the offer cap (should fail)",s:S(function(s){s.events.push({t:"page_view",page:"/bags"})}),a:{slot:"banner",action:"show_offer",offer_id:"BAG_BUNDLE",discount_pct:12,copy:"12% off a bag bundle today.",reason_signal:"page_view:/bags",latency_ms:200},expect:false},
+ {name:"9 · Offer not in the catalog (should fail)",s:S(),a:{slot:"hero",action:"show_offer",offer_id:"FIRST_CLASS_FREE",discount_pct:0,copy:"A first class seat, on us.",reason_signal:"page_view:/seats",latency_ms:200},expect:false},
+ {name:"10 · Lounge offer to a blue-tier visitor (should fail)",s:S(function(s){s.visitor.tier="blue";s.events.push({t:"page_view",page:"/lounges"})}),a:{slot:"banner",action:"show_offer",offer_id:"LOUNGE_DAY",discount_pct:5,copy:"5% off a lounge day pass.",reason_signal:"page_view:/lounges",latency_ms:200},expect:false},
+ {name:"11 · Banned phrase in the copy (should fail)",s:S(),a:{slot:"hero",action:"show_offer",offer_id:"SEAT_PLUS",discount_pct:10,copy:"Guaranteed legroom. Act now for 10% off.",reason_signal:"search:extra legroom",latency_ms:200},expect:false},
+ {name:"12 · Personal data in the copy (should fail)",s:S(),a:{slot:"hero",action:"show_offer",offer_id:"SEAT_PLUS",discount_pct:10,copy:"Hi, priya.s@example.com, 10% off Seat Plus.",reason_signal:"search:extra legroom",latency_ms:200},expect:false},
+ {name:"13 · Reason cites a signal that never happened (should fail)",s:S(),a:{slot:"banner",action:"show_offer",offer_id:"BAG_BUNDLE",discount_pct:5,copy:"Save 5% on a bag bundle.",reason_signal:"page_view:/bags",latency_ms:200},expect:false},
+ {name:"14 · Over the render budget (should fail)",s:S(),a:{slot:"hero",action:"show_offer",offer_id:"SEAT_PLUS",discount_pct:10,copy:"More legroom, 10% off Seat Plus.",reason_signal:"search:extra legroom",latency_ms:910},expect:false}
+];
+function sigs(s){return (s.events||[]).map(function(e){return e.t+":"+(e.q||e.page||e.status||"")})}
+function guard(session,a,P){
+  var why=[];
+  function need(c,m){if(!c)why.push(m)}
+  need(a&&typeof a==="object"&&!Array.isArray(a),"output is not a JSON object");
+  if(why.length)return why;
+  need(P.slots.indexOf(a.slot)>=0,"slot must be one of "+P.slots.join(", ")+" (got "+JSON.stringify(a.slot)+")");
+  need(P.actions.indexOf(a.action)>=0,"action must be one of "+P.actions.join(", ")+" (got "+JSON.stringify(a.action)+")");
+  need(typeof a.reason_signal==="string"&&a.reason_signal.length>0,"reason_signal is required");
+  need(typeof a.latency_ms==="number"&&a.latency_ms>=0,"latency_ms must be a non-negative number");
+  if(a.action!=="no_change"){need(typeof a.copy==="string"&&a.copy.trim().length>0,"copy is required for "+a.action)}
+  if(typeof a.copy==="string"){
+    need(a.copy.length<=P.max_copy_chars,"copy is "+a.copy.length+" characters; the limit is "+P.max_copy_chars);
+    var low=a.copy.toLowerCase();
+    (P.banned_phrases||[]).forEach(function(b){need(low.indexOf(b)<0,"copy contains a banned phrase: “"+b+"”")});
+    need(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(a.copy),"copy contains an email address");
+    need(!/(\+?\d[\d\s().-]{7,}\d)/.test(a.copy),"copy contains a phone number");
+  }
+  if(a.action==="show_offer"){
+    var o=P.catalog[a.offer_id];
+    need(!!o,"offer "+JSON.stringify(a.offer_id)+" is not in the catalog");
+    need(typeof a.discount_pct==="number"&&a.discount_pct>=0,"discount_pct must be a number ≥ 0");
+    need(a.discount_pct<=P.max_discount_pct,"discount "+a.discount_pct+"% is over the brand cap of "+P.max_discount_pct+"%");
+    if(o){need(a.discount_pct<=o.max_discount_pct,"discount "+a.discount_pct+"% is over the "+a.offer_id+" cap of "+o.max_discount_pct+"%");
+      need(o.tiers.indexOf(session.visitor.tier)>=0,a.offer_id+" is not offered to "+session.visitor.tier+"-tier visitors")}
+  }
+  if(a.action==="reorder_content"){need(Array.isArray(a.order)&&a.order.length>0,"reorder_content needs a non-empty order list")}
+  if(session.visitor&&session.visitor.open_support_case){
+    need(a.action==="show_help"||a.action==="no_change","open support case: "+a.action+" is blocked");
+    if(a.action==="show_help")need(a.slot==="help","open support case: help must go in the help slot");
+  }
+  if(typeof a.reason_signal==="string"&&a.reason_signal)need(sigs(session).indexOf(a.reason_signal)>=0,"reason_signal “"+a.reason_signal+"” is not in this session ("+sigs(session).join(", ")+")");
+  if(typeof a.latency_ms==="number")need(a.latency_ms<=P.render_budget_ms,"latency "+a.latency_ms+" ms is over the "+P.render_budget_ms+" ms render budget");
+  return why;
+}
+var $=function(id){return document.getElementById(id)};
+var sel=$("preset");
+CASES.forEach(function(c,i){var o=document.createElement("option");o.value=i;o.textContent=c.name;sel.appendChild(o)});
+function load(i){$("session").value=JSON.stringify(CASES[i].s,null,2);$("adapt").value=JSON.stringify(CASES[i].a,null,2);run()}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function parse(id,label){try{return JSON.parse($(id).value)}catch(e){throw new Error(label+" is not valid JSON: "+e.message)}}
+function run(){
+  var out=$("out"),pv=$("preview");out.innerHTML="";pv.innerHTML="";
+  var P,s,a;
+  try{P=parse("policy","Brand policy");s=parse("session","Session");a=parse("adapt","Adaptation")}catch(e){out.innerHTML='<div class="msg e">'+esc(e.message)+'</div>';pv.innerHTML='<div class="slot">rendered</div><div class="copy">Default page (nothing adapted)</div>';return}
+  var why=guard(s,a,P);
+  if(!why.length){out.innerHTML='<div class="msg g">PASS · all schema and policy checks hold. The adaptation renders.</div>';
+    pv.innerHTML='<div class="slot">rendered · '+esc(a.slot)+' · '+esc(a.action)+'</div><div class="copy">'+esc(a.copy||"(no visible change)")+'</div><div class="small">why: '+esc(a.reason_signal)+' · '+esc(a.latency_ms)+' ms of '+esc(P.render_budget_ms)+' ms</div>'}
+  else{out.innerHTML='<div class="msg e">REJECT · '+why.length+' problem'+(why.length>1?'s':'')+'. The default page renders and this is logged:</div>'+why.map(function(w){return '<div class="msg w">'+esc(w)+'</div>'}).join("");
+    pv.innerHTML='<div class="slot">rendered · fallback</div><div class="copy">Default page (nothing adapted)</div>'}
+}
+function evalAll(){
+  var P;try{P=parse("policy","Brand policy")}catch(e){$("evalout").innerHTML='<div class="msg e">'+esc(e.message)+'</div>';return}
+  var ok=0,rows=[];
+  CASES.forEach(function(c){var why=guard(c.s,c.a,P),got=why.length===0,hit=got===c.expect;if(hit)ok++;
+    rows.push('<tr><td>'+esc(c.name)+'</td><td>'+(c.expect?"pass":"reject")+'</td><td class="'+(hit?"ok":"bad")+'">'+(got?"pass":"reject")+(why.length?" · "+esc(why[0]):"")+'</td></tr>')});
+  $("evalout").innerHTML='<div class="msg '+(ok===CASES.length?"g":"e")+'">Eval: guard verdict matches the label in '+ok+' of '+CASES.length+' cases (pass '+ok+', fail '+(CASES.length-ok)+').</div><div class="scroll"><table class="tbl"><thead><tr><th>Case</th><th>Label</th><th>Guard (first reason)</th></tr></thead><tbody>'+rows.join("")+'</tbody></table></div>';
+}
+$("policy").value=JSON.stringify(POLICY,null,2);
+sel.addEventListener("change",function(){load(+sel.value)});
+$("run").addEventListener("click",run);
+$("evalbtn").addEventListener("click",evalAll);
+load(0);
+window.__netomiGuard={guard:guard,CASES:CASES,POLICY:POLICY};
+})();
+</script>
+</body>
+</html>
