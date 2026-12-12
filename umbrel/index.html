@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The AnythingLLM link in your local-AI guide opens a 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Two umbrel.com AI support guides link AnythingLLM to apps.umbrel.com/app/anythingllm, which returns 404; the app's id is anything-llm (check: pass 86, fail 2). A one-word fix with a sitemap check, a passive audit, and an in-browser umbrelOS app package preflight built from the umbrel-apps packaging guide.">
+<meta property="og:title" content="Open the AnythingLLM link in Umbrel's local-AI guide. The App Store answers 404.">
+<meta property="og:description" content="A link fix with a check (pass 88, fail 0 on patched copies) and an in-browser umbrelOS app package preflight. Job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/umbrel/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#5351f3;--brand2:#4543df;--soft:#8583ff;--ink:#0b0a12;--bk:#000;--s1:#0f0f14;--s2:#18181b;--s3:#1c1c1f;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.2);--txt:#fafafa;--body:#b4b4bd;--mute:#8a8a96;--red:#ff5b6e;--green:#2dd4bf;--warn:#e3bd00;--r:12px;--sans:"Inter",ui-sans-serif,system-ui,sans-serif;--head:"Product Sans","Google Sans","Inter",ui-sans-serif,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bk);color:var(--body);font:16px/1.65 var(--sans)}
+a{color:var(--soft)}a:hover{color:#fff}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{border-bottom:1px solid var(--line);font:500 .8rem/1.5 var(--mono);color:var(--mute);padding:.6rem 0;background:var(--ink)}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}.bar b{color:var(--txt)}
+h1,h2,h3{color:var(--txt);line-height:1.12;letter-spacing:-.025em;margin:0;font-family:var(--head)}
+h1{font-size:clamp(1.9rem,5.4vw,3.3rem);font-weight:700;margin:.9rem 0 1rem}
+h2{font-size:clamp(1.5rem,3.6vw,2.2rem);font-weight:700;margin:.4rem 0 1rem}
+h3{font-size:1.06rem;font-weight:600;margin:0 0 .4rem}
+.kicker{font:600 .76rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--soft)}
+section{padding:3.4rem 0;border-bottom:1px solid var(--line)}
+.hero{background:radial-gradient(ellipse at 70% -10%,rgba(83,81,243,.45),transparent 60%),var(--bk)}
+.quote{font:.86rem/1.6 var(--mono);background:var(--s1);border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:var(--r);padding:.9rem 1rem;color:var(--txt);white-space:pre-wrap;word-break:break-word}
+.qsrc{font-size:.82rem;color:var(--mute);margin:.45rem 0 0}
+.lead{font-size:1.08rem;max-width:46rem}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem}
+.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:9999px;font-weight:600;text-decoration:none;font-size:.95rem;border:1px solid transparent;cursor:pointer;font-family:var(--sans)}
+.btn.p{background:var(--brand);color:#fff}.btn.p:hover{background:var(--brand2);color:#fff}
+.btn.s{border-color:var(--line2);color:var(--txt);background:transparent}.btn.s:hover{border-color:#fff}
+code,.mono{font-family:var(--mono);font-size:.88em}
+code{background:var(--s3);border-radius:6px;padding:.08rem .35rem;color:#e4e4e7;overflow-wrap:anywhere}
+pre{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:1rem;overflow-x:auto;font:.78rem/1.6 var(--mono);color:#e4e4e7;margin:1rem 0}
+pre code{background:none;padding:0;overflow-wrap:normal}
+.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(14.5rem,1fr));gap:.75rem;margin-top:1rem}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:1rem}
+.ev .card{font:.78rem/1.55 var(--mono)}
+.ev .n{color:var(--mute);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em}
+.ev .u{color:var(--txt);word-break:break-word;margin:.25rem 0}
+.bad{color:var(--red);font-weight:600}.ok{color:var(--green);font-weight:600}.warn{color:var(--warn);font-weight:600}
+.tw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:.9rem}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:.6rem .55rem;text-align:left;vertical-align:top}
+.tbl th{color:var(--txt);font-weight:600;font-size:.76rem;text-transform:uppercase;letter-spacing:.04em}
+details{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:.9rem 1rem;margin-top:1.25rem}
+summary{cursor:pointer;color:var(--txt);font-weight:600}
+details p{font-size:.92rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem;margin-top:1.25rem}
+.fit p{margin:0;font-size:.94rem}
+.lab{background:var(--s1);border:1px solid var(--line2);border-radius:18px;padding:1rem;margin-top:1.25rem}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.9rem}
+label{display:block;font-weight:600;color:var(--txt);font-size:.86rem;margin:.6rem 0 .25rem}
+textarea{width:100%;font:.78rem/1.5 var(--mono);padding:.6rem .7rem;border:1px solid var(--line2);border-radius:10px;color:#e4e4e7;background:var(--ink);min-height:17rem;resize:vertical}
+textarea:focus{outline:2px solid var(--brand);outline-offset:1px}
+.hint{font-size:.8rem;color:var(--mute);margin:.25rem 0 0}
+.out{font:.8rem/1.55 var(--mono);background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.75rem;margin-top:.75rem;white-space:pre-wrap;word-break:break-word;color:#e4e4e7}
+.cta{background:radial-gradient(ellipse at 20% 120%,rgba(83,81,243,.4),transparent 60%),var(--ink)}
+footer{padding:2rem 0;font-size:.85rem;color:var(--mute)}
+@media (max-width:480px){.tbl{font-size:.8rem}.tbl th,.tbl td{padding:.45rem .35rem}pre{font-size:.72rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span><b>Independent engineering work sample</b> · not affiliated with Umbrel</span><span>Kanishk Thakar · 12 Dec 2026 · for an engineering role (open application)</span></div></div>
+
+<section class="hero"><div class="wrap">
+<div class="kicker">umbrel.com/support/ai · checked 12 Dec 2026, 03:09 UTC</div>
+<div class="quote" style="margin-top:1rem">“AnythingLLM: Private document chat (RAG) over your PDFs, notes, and workspaces, backed by your local Ollama instance.”</div>
+<p class="qsrc">Umbrel support guide, <a href="https://umbrel.com/support/ai/running-ai-on-your-umbrel">Running a local AI server on your Umbrel</a></p>
+<h1>Open the AnythingLLM link in your local-AI guide.<br>The App Store answers 404.</h1>
+<p class="lead">Two of your AI guides send readers to <code>apps.umbrel.com/app/anythingllm</code>. The app’s id in umbrel-apps is <code>anything-llm</code>, so the link lands on a missing page right where someone is choosing what to install. Every other App Store link on umbrel.com works: 86 of 88. I wrote the one-word fix and a check that keeps every App Store link honest. For the job itself, I built an in-browser preflight for umbrelOS app packages. It applies the rules in your packaging guide and checks ports against all 447 apps in the store.</p>
+<div class="btns"><a class="btn p" href="#demo">Try the package preflight</a><a class="btn s" href="#found">See the evidence</a></div>
+</div></section>
+
+<section id="evidence"><div class="wrap">
+<div class="kicker">Live evidence · 12 Dec 2026, 03:09 and 03:11 UTC · same result both runs</div>
+<h2>Every App Store link on umbrel.com, checked</h2>
+<p>From <code>python3 check_app_links.py</code>: all 111 pages in <code>umbrel.com/sitemap.xml</code>, every <code>href="https://apps.umbrel.com/app/…"</code>, checked against the app folders in <a href="https://github.com/getumbrel/umbrel-apps">getumbrel/umbrel-apps</a> and against the App Store page itself.</p>
+<div class="ev">
+<div class="card"><div class="n">failure 1 of 2</div><div class="u">/support/ai/running-ai-on-your-umbrel</div><div>href …/app/<span class="bad">anythingllm</span></div><div>App Store: <span class="bad">404</span> · in umbrel-apps: <span class="bad">no</span></div><div>did you mean <span class="ok">/app/anything-llm</span> (200)</div></div>
+<div class="card"><div class="n">failure 2 of 2</div><div class="u">/support/ai/running-ai-agents-at-home</div><div>href …/app/<span class="bad">anythingllm</span></div><div>App Store: <span class="bad">404</span> · in umbrel-apps: <span class="bad">no</span></div><div>did you mean <span class="ok">/app/anything-llm</span> (200)</div></div>
+<div class="card"><div class="n">the other 86 links</div><div class="u">35 distinct apps</div><div>Ollama, Open WebUI, n8n, Murmur, Hermes Agent, LocalAI, Immich, Bitcoin Node…</div><div>all <span class="ok">200</span> and present in umbrel-apps</div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<div class="kicker">What I found</div>
+<h2>88 App Store links. Two go nowhere, both to AnythingLLM.</h2>
+<p>The App Store addresses apps by their package id, which is the folder name in umbrel-apps (<code>anything-llm/umbrel-app.yml</code> says <code>id: anything-llm</code>). The two AI guides spell it without the dash. The link text is right; only the address is wrong, so nothing on the page looks broken until someone clicks.</p>
+<p>These are the pages where a reader is deciding what to put on their Umbrel for private document chat. AnythingLLM is the only document-RAG app either guide recommends.</p>
+<div class="tw"><table class="tbl">
+<thead><tr><th>Checked 12 Dec 2026</th><th>Link in the guides</th><th>Correct link</th></tr></thead>
+<tbody>
+<tr><td>URL</td><td><code>apps.umbrel.com/app/anythingllm</code></td><td><code>apps.umbrel.com/app/anything-llm</code></td></tr>
+<tr><td>HTTP status</td><td class="bad">404</td><td class="ok">200</td></tr>
+<tr><td>Folder in umbrel-apps</td><td class="bad">none</td><td class="ok">anything-llm/ (id: anything-llm, v1.21.0)</td></tr>
+<tr><td>Pages affected</td><td>2 of 111 sitemap pages</td><td>0</td></tr>
+<tr><td><code>check_app_links.py</code></td><td class="bad">pass 86, fail 2</td><td class="ok">pass 88, fail 0 (patched copies)</td></tr>
+</tbody></table></div>
+
+<details><summary>Full audit (passive, 12 Dec 2026)</summary>
+<p><b>Routing / SEO.</b> robots.txt allows everything except <code>/api/</code> and <code>/dev/</code> and names <code>/sitemap.xml</code>. I fetched all 111 sitemap URLs (concurrency 4): 111 return 200 with no redirect, every page has one h1, a unique title and a unique meta description, og:image, the same <code>index, follow</code> robots meta, and 335 JSON-LD blocks that all parse. 110 of 111 are exactly self-canonical; the homepage declares <code>https://umbrel.com</code> (no trailing slash) for <code>https://umbrel.com/</code>, which is equivalent. <code>http://</code> and <code>www.</code> answer 308 to <code>https://umbrel.com/</code>; a made-up path returns a real 404.</p>
+<p><b>Links.</b> 303 unique links across the 111 pages: 111 internal, all 200. Of 192 external links, the non-200s are the AnythingLLM link above; <code>umbrel.local</code> (the device address, expected to fail off-LAN); reddit.com and raspberrypi.com (403 to a script, likely bot protection); two QNAP product pages that answer 202; and three third-party policy/FAQ pages cited in the “choosing a home server OS” guide that now return 404 (start9.com/faq, a TrueNAS 25.10 data-collection page and a ZimaOS privacy-policy page).</p>
+<p><b>Accessibility basics.</b> <code>lang="en"</code> on every page. 1,603 images, all with an alt attribute. 364 form controls, all labelled. One skipped heading level across 111 pages.</p>
+<p><b>Performance basics.</b> The homepage HTML is about 636 KB (content-length) with 17 script tags; it is a prerendered Next.js page served from Vercel’s cache.</p>
+<p><b>Passive security hygiene.</b> HSTS (2 years), <code>X-Content-Type-Options: nosniff</code> and <code>Referrer-Policy: strict-origin-when-cross-origin</code> are set. The CSP is sent as <code>Content-Security-Policy-Report-Only</code>, so it reports but does not enforce; <code>frame-ancestors</code> isn’t in it and there is no X-Frame-Options. No Permissions-Policy. <code>/.well-known/security.txt</code> returns 404.</p>
+<p><b>Functional check.</b> Every App Store link was followed as a reader would; see the table. The careers page’s Apply button is a <code>mailto:jobs@umbrel.com?subject=application</code> link and works.</p>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<div class="kicker">The fix</div>
+<h2>Add the dash.</h2>
+<p>In the two guide sources, change <code>apps.umbrel.com/app/anythingllm</code> to <code>apps.umbrel.com/app/anything-llm</code>. That’s the whole content fix; nothing else on the pages changes.</p>
+<p>To stop the next one, run <code>check_app_links.py</code> in CI after the site builds. It reads the sitemap, collects every App Store link, and fails if the id isn’t a folder in umbrel-apps or the App Store page isn’t 200. When the id is only missing a dash it says what was meant. It leaves non-App-Store links alone.</p>
+<pre><code>for app, pages in sorted(found.items()):
+    status = get(f"https://apps.umbrel.com/app/{app}")[1]
+    if app in ids and status == 200:          # ids = folders in getumbrel/umbrel-apps
+        passed += len(pages); continue
+    near = [i for i in ids if i.replace("-", "") == app.replace("-", "")]
+    for page in pages:
+        print(f"FAIL {page} links /app/{app}: in umbrel-apps={app in ids}, App Store page {status}"
+              + (f" (did you mean /app/{near[0]}?)" if near else ""))</code></pre>
+<pre><code>$ python3 check_app_links.py                       # live, 12 Dec 2026 03:11 UTC
+FAIL https://umbrel.com/support/ai/running-ai-on-your-umbrel links /app/anythingllm: in umbrel-apps=False, App Store page 404 (did you mean /app/anything-llm?)
+FAIL https://umbrel.com/support/ai/running-ai-agents-at-home links /app/anythingllm: in umbrel-apps=False, App Store page 404 (did you mean /app/anything-llm?)
+sitemap pages 111 | app links 88 to 35 apps | pass 86, fail 2
+
+$ python3 check_app_links.py --local patched/      # same 111 pages with the dash added
+sitemap pages 111 | app links 88 to 35 apps | pass 88, fail 0</code></pre>
+<p>One line proves it after deploy:</p>
+<pre><code>curl -s https://umbrel.com/support/ai/running-ai-on-your-umbrel | grep -c 'app/anythingllm"'   # today 1, after the fix 0</code></pre>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<div class="kicker">For the job itself</div>
+<h2>umbrelOS app package preflight</h2>
+<p>Paste an <code>umbrel-app.yml</code> and its <code>docker-compose.yml</code>. The preflight applies the rules from the <a href="https://github.com/getumbrel/umbrel-apps">umbrel-apps</a> packaging guide (<code>.agents/skills/umbrel-package-app</code>) and checks the manifest port and raw host ports against the 447 apps in the repo at commit <code>4a5123e</code>. Everything runs in your browser.</p>
+<div class="lab">
+<div class="row">
+<div><label for="man">umbrel-app.yml</label><textarea id="man" spellcheck="false"></textarea></div>
+<div><label for="cmp">docker-compose.yml</label><textarea id="cmp" spellcheck="false"></textarea></div>
+</div>
+<div class="btns" style="margin-top:.8rem"><button class="btn p" id="go">Run preflight</button><button class="btn s" id="ex1">Load anything-llm (real package)</button><button class="btn s" id="ex2">Load a broken package</button></div>
+<div class="out" id="res" aria-live="polite"></div>
+</div>
+<div class="lab">
+<h3>App Store link checker</h3>
+<p class="hint" style="margin-top:0">Paste Markdown or HTML from a guide. Every <code>apps.umbrel.com/app/&lt;id&gt;</code> link is checked against the 447 package ids.</p>
+<label for="lk">guide text</label>
+<textarea id="lk" spellcheck="false" style="min-height:7rem"></textarea>
+<div class="btns" style="margin-top:.8rem"><button class="btn p" id="lkgo">Check links</button></div>
+<div class="out" id="lkres" aria-live="polite"></div>
+</div>
+<p style="margin-top:1rem"><b>How it works.</b> A small indentation-based YAML reader turns both files into objects. Manifest checks: kebab-case <code>id</code>, the expected fields and their recommended order, <code>path</code> empty or starting with <code>/</code>, <code>requiresHttps</code> needing <code>manifestVersion</code> 2.0+, and a port that isn’t 80, 443, 2000, in the 40000–49999 VM range, or already used by another app. Compose checks: an <code>app_proxy</code> with <code>APP_HOST</code> equal to <code>&lt;id&gt;_&lt;service&gt;_1</code> for a real service and an <code>APP_PORT</code>; every image pinned as <code>tag@sha256:&lt;64 hex&gt;</code> and not <code>latest</code>; no <code>build:</code>, <code>privileged</code>, Docker socket mount or services that depend on <code>app_proxy</code>; <code>restart: on-failure</code>; data mounted under <code>${APP_DATA_DIR}</code>; and raw ports written as explicit <code>host:container</code> mappings that don’t collide. One port is shared on purpose: Originless took over File Drop’s 3232 after File Drop was removed, and its description tells users not to run both. I ran it over all 447 packages in the repo: 443 come back with 0 errors. The other 4 are File Drop and Originless sharing 3232 on purpose, koel’s <code>app_proxy</code> with a <code>depends_on</code>, and llama-gpt’s <code>APP_HOST</code> set to the bare service name <code>llama-gpt-ui</code>. Older patterns, like static-IP <code>APP_HOST</code> variables, come back as warnings. Self-tests: <span id="st">running…</span></p>
+</div></section>
+
+<section><div class="wrap">
+<div class="kicker">Engineering · open application · remote</div>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. Your careers page asks for three things; here they are.</p>
+<div class="grid2 fit">
+<div class="card"><h3>“Show us something you’ve made”</h3><p>This page, plus an on-device speech-to-speech pipeline (ASR, LLM and TTS on MLX) that streams 24 kHz PCM over WebSockets with interruption and session memory: local AI with no cloud in the loop, which is what Umbrel’s AI apps are for.</p></div>
+<div class="card"><h3>“User-first, not tech-first.”</h3><p>At Taiuo Tech I build FastAPI + Next.js skin-analysis workflows for US clients, with photo-quality gates that stop bad input before it reaches the model, so users get a clear next step instead of a bad result.</p></div>
+<div class="card"><h3>“Users store their lives on Umbrel.”</h3><p>I run local models behind APIs (Ollama for my Human Graph voice agents, with approvals and receipts for every action) and work with Python, TypeScript, PostgreSQL and Docker. The preflight above checks for the same things: pinned images, no Docker socket, data under app data.</p></div>
+<div class="card"><h3>“Readable, maintainable code”</h3><p>My NMIMS exam timetable generator pairs an OR-Tools CP-SAT solver with an independent validator, so every schedule is checked by code that didn’t produce it. The link check here works the same way.</p></div>
+<div class="card"><h3>Fully remote, from Mumbai</h3><p>I write async, can overlap with US or European hours, and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the AnythingLLM link fixed this week?</h2>
+<p>I can ship the fix and the CI link check, then work on umbrelOS app packaging and the local-AI apps.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/umbrel">code for this page</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with Umbrel. Umbrel did not commission or review it.</div></footer>
+
+<script>
+(function(){
+var APPS={"activepieces":{"n":"Activepieces","p":8146,"r":[]},"actual":{"n":"Actual","p":5007,"r":[]},"adguard-home":{"n":"AdGuard Home","p":8095,"r":[]},"adventurelog":{"n":"AdventureLog","p":8015,"r":[8016]},"affine":{"n":"Affine","p":3013,"r":[]},"agent-zero":{"n":"Agent Zero","p":3015,"r":[]},"agora":{"n":"Agora","p":12080,"r":[]},"airtrail":{"n":"AirTrail","p":3256,"r":[]},"akaunting":{"n":"Akaunting","p":8773,"r":[]},"alby-nostr-wallet-connect":{"n":"Nostr Wallet Connect","p":58000,"r":[]},"albyhub":{"n":"Alby Hub \u2728","p":59000,"r":[]},"am-i-exposed":{"n":"am-i.exposed","p":4080,"r":[]},"anything-llm":{"n":"AnythingLLM","p":3031,"r":[]},"appsmith":{"n":"Appsmith","p":8654,"r":[]},"appwrite":{"n":"Appwrite","p":8197,"r":[]},"arcane":{"n":"Arcane","p":3552,"r":[]},"archivebox":{"n":"ArchiveBox","p":8006,"r":[]},"artcraft":{"n":"ArtCraft","p":8277,"r":[]},"audiobookshelf":{"n":"Audiobookshelf","p":13378,"r":[]},"auralog":{"n":"AuraLog","p":3850,"r":[]},"autobrr":{"n":"autobrr","p":7474,"r":[]},"back-that-mac-up":{"n":"Back That Mac Up","p":3012,"r":[137,138,139,445]},"baikal":{"n":"Baikal","p":8890,"r":[]},"bark-wallet":{"n":"Bark Wallet","p":4004,"r":[]},"based-pool-dashboard":{"n":"BASED Pool Dashboard","p":6780,"r":[]},"bassin":{"n":"Bassin","p":5008,"r":[3456,3457,3458]},"bazarr":{"n":"Bazarr","p":6767,"r":[]},"bch-explorer":{"n":"BCH Explorer","p":3019,"r":[]},"bentopdf":{"n":"BentoPDF","p":8730,"r":[]},"bffless":{"n":"BFFless","p":5537,"r":[]},"bisq2-node":{"n":"Bisq 2 Node","p":8390,"r":[]},"bitaxe-sentry":{"n":"Bitaxe Sentry","p":7070,"r":[]},"bitbalance":{"n":"bitBalance","p":3710,"r":[]},"bitboard":{"n":"bitBoard","p":3711,"r":[]},"bitcoin":{"n":"Bitcoin Node","p":2100,"r":[]},"bitcoin-cash-node":{"n":"Bitcoin Cash Node","p":3330,"r":[8335]},"bitcoin-knots":{"n":"Bitcoin Knots","p":2105,"r":[]},"bitcoin-regtest-dashboard":{"n":"Bitcoin Regtest Dashboard","p":3022,"r":[60401]},"bitfeed":{"n":"Bitfeed","p":8314,"r":[]},"bitmagnet":{"n":"Bitmagnet","p":3335,"r":[3336]},"bitwatch":{"n":"Bitwatch","p":3117,"r":[]},"bleskomat-server":{"n":"Bleskomat Server","p":3333,"r":[]},"blinko":{"n":"Blinko","p":1111,"r":[]},"blockstream-blind-oracle":{"n":"Blockstream Blind Oracle","p":3344,"r":[]},"bloglite":{"n":"bloglite","p":8232,"r":[]},"bluewallet":{"n":"BlueWallet Lightning","p":3008,"r":[]},"bolt12-pay":{"n":"BOLT12 Pay","p":8367,"r":[]},"booklore":{"n":"BookLore","p":6060,"r":[]},"bookstack":{"n":"BookStack","p":6875,"r":[]},"brave":{"n":"Brave","p":3436,"r":[]},"btc-rpc-explorer":{"n":"BTC RPC Explorer","p":3002,"r":[]},"btcpay-server":{"n":"BTCPay Server","p":3003,"r":[]},"btctracker":{"n":"BTC Tracker","p":3947,"r":[]},"budibase":{"n":"Budibase","p":6733,"r":[]},"buzz":{"n":"Buzz Relay","p":3025,"r":[]},"calibre-web":{"n":"Calibre Web","p":8098,"r":[]},"calibre-web-automated":{"n":"Calibre-Web Automated","p":8186,"r":[]},"campfire":{"n":"Campfire","p":8004,"r":[]},"canary":{"n":"Canary Wallet","p":3005,"r":[]},"caravan":{"n":"Caravan","p":8376,"r":[]},"cashu-me":{"n":"Cashu.me Wallet","p":3194,"r":[]},"chainforensics":{"n":"ChainForensics","p":3016,"r":[]},"changedetection-io":{"n":"changedetection.io","p":5037,"r":[]},"chantools":{"n":"chantools CLI","p":7682,"r":[]},"chatbot-ui":{"n":"ChatBot UI","p":10101,"r":[]},"chatpad-ai":{"n":"Chatpad AI","p":10102,"r":[]},"chromium":{"n":"Chromium","p":30099,"r":[]},"circuitbreaker":{"n":"Circuit Breaker","p":9235,"r":[]},"cloudflared":{"n":"Cloudflare Tunnel","p":4499,"r":[]},"cobalt":{"n":"cobalt","p":9009,"r":[9013]},"code-server":{"n":"code-server","p":8091,"r":[]},"convertx":{"n":"ConvertX","p":8386,"r":[]},"copyparty":{"n":"copyparty","p":3923,"r":[]},"core-lightning":{"n":"Core Lightning","p":2103,"r":[]},"core-lightning-rtl":{"n":"Ride The Lightning (Core Lightning)","p":3100,"r":[]},"crafty":{"n":"Crafty Controller","p":18443,"r":[19132]},"cryptgeon":{"n":"Cryptgeon","p":8760,"r":[]},"cryptpad":{"n":"CryptPad","p":3790,"r":[]},"databag":{"n":"Databag","p":7000,"r":[]},"datum":{"n":"DATUM","p":21000,"r":[23334]},"dcrdex":{"n":"Bison Wallet","p":5758,"r":[]},"dcrpulse":{"n":"Decred Pulse","p":8735,"r":[]},"deepsea":{"n":"DeepSea Dashboard","p":5300,"r":[]},"dockge":{"n":"Dockge","p":5005,"r":[]},"docmost":{"n":"Docmost","p":8941,"r":[]},"docuseal":{"n":"DocuSeal","p":8387,"r":[]},"dojo":{"n":"Dojo","p":3027,"r":[]},"domain-locker":{"n":"Domain Locker","p":8839,"r":[]},"donetick":{"n":"Donetick","p":8121,"r":[]},"downtify":{"n":"Downtify","p":8789,"r":[]},"dropgate-server":{"n":"Dropgate Server","p":52443,"r":[]},"dtan-server":{"n":"DTAN Server","p":8022,"r":[]},"dumbpad":{"n":"DumbPad","p":8255,"r":[]},"duplicati":{"n":"Duplicati","p":38476,"r":[]},"ee-gateway":{"n":"EE Gateway","p":8083,"r":[]},"ekko-studio":{"n":"Ekko Studio","p":6063,"r":[]},"electrs":{"n":"Electrs","p":2102,"r":[]},"electrumx":{"n":"ElectrumX","p":1999,"r":[]},"element":{"n":"Element","p":8088,"r":[]},"elements":{"n":"Elements Core","p":3042,"r":[]},"emby":{"n":"Emby","p":8103,"r":[]},"enclosed":{"n":"Enclosed","p":8788,"r":[]},"endurain":{"n":"Endurain","p":8865,"r":[]},"ersatztv-legacy":{"n":"ErsatzTV Legacy","p":8409,"r":[]},"esphome":{"n":"ESPHome","p":6052,"r":[]},"etherpad":{"n":"Etherpad","p":9002,"r":[]},"excalidraw":{"n":"Excalidraw","p":4422,"r":[]},"executor":{"n":"Executor","p":4788,"r":[]},"fedimint-gateway":{"n":"Fedimint Lightning Gateway","p":8178,"r":[8177]},"fedimintd":{"n":"Fedimint","p":8175,"r":[8173,8174,8184]},"file-browser":{"n":"File Browser","p":7421,"r":[]},"file-drop":{"n":"File Drop","p":3232,"r":[]},"firefly-iii":{"n":"Firefly III","p":30009,"r":[]},"firefly-iii-importer":{"n":"Firefly III Importer","p":30010,"r":[]},"firefox":{"n":"Firefox","p":3434,"r":[]},"fizzy":{"n":"Fizzy","p":8005,"r":[]},"flaresolverr":{"n":"flaresolverr","p":8191,"r":[]},"flatnotes":{"n":"flatnotes","p":8523,"r":[]},"foldergram":{"n":"Foldergram","p":4141,"r":[]},"forgejo":{"n":"Forgejo","p":8101,"r":[]},"formicaio":{"n":"Formicaio","p":52100,"r":[]},"fossflow":{"n":"FossFLOW","p":8176,"r":[]},"freeport":{"n":"Freeport","p":1988,"r":[1989]},"freshrss":{"n":"FreshRSS","p":3432,"r":[]},"frigate":{"n":"Frigate","p":5004,"r":[8554,8555]},"fulcrum":{"n":"Fulcrum","p":2109,"r":[]},"fulcrum-bch":{"n":"Fulcrum (BCH)","p":3024,"r":[50021,50022]},"ghost":{"n":"Ghost","p":3368,"r":[]},"ghostfolio":{"n":"Ghostfolio","p":3334,"r":[]},"gitea":{"n":"Gitea","p":8085,"r":[]},"gitea-mirror":{"n":"Gitea Mirror","p":4322,"r":[]},"gitingest":{"n":"Gitingest","p":8895,"r":[]},"gitlab":{"n":"GitLab","p":8929,"r":[2424]},"glasshome":{"n":"GlassHome","p":3123,"r":[]},"gobrrr-pool":{"n":"Go Brrr Pool","p":21421,"r":[21420,21422]},"grafana":{"n":"Grafana","p":3030,"r":[]},"grocy":{"n":"Grocy","p":9283,"r":[]},"guacamole":{"n":"Apache Guacamole","p":8493,"r":[]},"gupt":{"n":"Gupt","p":8423,"r":[]},"habitica":{"n":"Habitica","p":3944,"r":[]},"hashrate-autopilot":{"n":"Hashrate Autopilot","p":3018,"r":[]},"hedgedoc":{"n":"HedgeDoc","p":3035,"r":[]},"heimdall":{"n":"Heimdall","p":7392,"r":[]},"helipad":{"n":"Helipad","p":2112,"r":[]},"hermes-agent":{"n":"Hermes Agent","p":18790,"r":[]},"hermitstash":{"n":"HermitStash","p":3081,"r":[]},"hestiacp":{"n":"Hestia Control Panel","p":9083,"r":[9088,9448]},"holesail-switchboard":{"n":"Holesail Switchboard","p":3160,"r":[3161,3162,3163,3164,3165,3166,3167,3168,3169,3170]},"homarr":{"n":"Homarr","p":7575,"r":[]},"home-assistant":{"n":"Home Assistant","p":8123,"r":[]},"home-assistant-fusion-ui":{"n":"HA-Fusion","p":5023,"r":[5023]},"homebox":{"n":"HomeBox","p":7745,"r":[]},"homebridge":{"n":"Homebridge","p":8581,"r":[]},"homehub":{"n":"HomeHub","p":5059,"r":[]},"homey":{"n":"Homey","p":4859,"r":[]},"hortusfox":{"n":"HortusFox","p":8838,"r":[]},"immich":{"n":"Immich","p":2283,"r":[]},"influxdb":{"n":"InfluxDB","p":8888,"r":[]},"influxdb2":{"n":"InfluxDB 2","p":8886,"r":[]},"invidious":{"n":"Invidious","p":3420,"r":[]},"invio":{"n":"Invio","p":8003,"r":[]},"invoice-ninja":{"n":"Invoice Ninja","p":8676,"r":[]},"iobroker":{"n":"ioBroker","p":8105,"r":[]},"ipfs-podcasting":{"n":"IPFS Podcasting","p":8675,"r":[4001]},"itchysats":{"n":"ItchySats","p":7113,"r":[]},"ittools":{"n":"IT-Tools","p":8786,"r":[]},"jackett":{"n":"Jackett","p":9117,"r":[]},"jam":{"n":"Jam","p":5002,"r":[]},"jellyfin":{"n":"Jellyfin","p":8096,"r":[7359]},"jellyseerr":{"n":"Seerr","p":5056,"r":[]},"joinstr":{"n":"Joinstr","p":5500,"r":[]},"jotty":{"n":"Jotty","p":8345,"r":[]},"jupyterlab":{"n":"JupyterLab","p":8899,"r":[]},"just-download":{"n":"Just. Download.","p":3684,"r":[]},"kan":{"n":"kan","p":8373,"r":[]},"karakeep":{"n":"Karakeep","p":8620,"r":[]},"kimai":{"n":"Kimai","p":8734,"r":[]},"kitchenowl":{"n":"KitchenOwl","p":8474,"r":[]},"kiwix":{"n":"Kiwix","p":8898,"r":[]},"koel":{"n":"Koel","p":8337,"r":[]},"kokoro":{"n":"Kokoro","p":8877,"r":[]},"kollider":{"n":"Kollider","p":4243,"r":[4244]},"komga":{"n":"Komga","p":4188,"r":[]},"komodo":{"n":"Komodo","p":9120,"r":[]},"krystal-bull":{"n":"Krystal Bull","p":3010,"r":[]},"l-town":{"n":"L-Town","p":30300,"r":[]},"langflow":{"n":"Langflow","p":8862,"r":[]},"lawallet-nwc":{"n":"LaWallet NWC","p":2288,"r":[]},"lazylibrarian":{"n":"LazyLibrarian","p":5299,"r":[]},"leafwiki":{"n":"LeafWiki","p":8066,"r":[]},"libre-relay":{"n":"Libre Relay","p":2108,"r":[]},"librechat":{"n":"LibreChat","p":7050,"r":[]},"libredb-studio":{"n":"LibreDB Studio","p":8832,"r":[]},"libreddit":{"n":"LibReddit","p":7420,"r":[]},"libreoffice":{"n":"LibreOffice","p":5001,"r":[]},"librephotos":{"n":"LibrePhotos","p":8150,"r":[]},"librespeed":{"n":"LibreSpeed","p":3011,"r":[]},"libretranslate":{"n":"LibreTranslate","p":7017,"r":[]},"lidarr":{"n":"Lidarr","p":8686,"r":[]},"lightning":{"n":"Lightning Node","p":2101,"r":[]},"lightning-shell":{"n":"Lightning Shell","p":7681,"r":[]},"lightning-terminal":{"n":"Lightning Terminal","p":3004,"r":[]},"lightningmate":{"n":"Lightning Mate","p":3742,"r":[]},"linkstack":{"n":"LinkStack","p":8190,"r":[]},"linkwarden":{"n":"Linkwarden","p":8233,"r":[]},"lively":{"n":"Lively","p":8401,"r":[]},"llama-gpt":{"n":"LlamaGPT","p":1234,"r":[]},"ln-visualizer":{"n":"LnVisualizer","p":5646,"r":[]},"lnbits":{"n":"LNbits","p":3007,"r":[]},"lnbits-holesail-proxy":{"n":"LNbits Holesail Proxy","p":3107,"r":[]},"lndboss":{"n":"LndBoss","p":8055,"r":[]},"lndg":{"n":"LNDg","p":8889,"r":[]},"lnmarkets":{"n":"LN Markets","p":4242,"r":[]},"lnplus":{"n":"Lightning Network+","p":3777,"r":[]},"lnswitchboard":{"n":"lnSwitchboard","p":22121,"r":[]},"lobe-chat":{"n":"Lobe Hub","p":7455,"r":[7458,7459,7460]},"localai":{"n":"LocalAI","p":8793,"r":[]},"lonestrike":{"n":"LoneStrike","p":32226,"r":[32222,32223,32224,32225,32227]},"lubelogger":{"n":"LubeLogger","p":8835,"r":[]},"lunalytics":{"n":"Lunalytics","p":8183,"r":[]},"mailarchiver":{"n":"Mail Archiver","p":5006,"r":[]},"mailflow":{"n":"MailFlow","p":3395,"r":[]},"mainsail":{"n":"Mainsail","p":8070,"r":[]},"manifold-fedimint-guardian":{"n":"Manifold Fedimint Guardian","p":8483,"r":[]},"mastodon":{"n":"Mastodon","p":8388,"r":[]},"matter-server":{"n":"Matter Server","p":5580,"r":[]},"mattermost":{"n":"Mattermost","p":8765,"r":[8443]},"maybe":{"n":"Maybe","p":3063,"r":[]},"mazanoke":{"n":"Mazanoke","p":3474,"r":[]},"mealie":{"n":"Mealie","p":9925,"r":[]},"memos":{"n":"Memos","p":5230,"r":[]},"mempool":{"n":"mempool","p":3006,"r":[]},"meshchatx":{"n":"MeshChatX","p":8985,"r":[]},"metube":{"n":"MeTube","p":3700,"r":[]},"miner-sentinel":{"n":"MinerSentinel","p":3082,"r":[]},"minio":{"n":"MinIO","p":9011,"r":[9010]},"monero":{"n":"Monero Node","p":9976,"r":[]},"monetr":{"n":"Monetr","p":8379,"r":[]},"morphos":{"n":"Morphos server","p":3778,"r":[]},"mosquitto":{"n":"Mosquitto","p":9021,"r":[1883]},"mqttx-web":{"n":"MQTTX Web","p":9012,"r":[]},"mstream":{"n":"mStream","p":3840,"r":[]},"murmur":{"n":"Murmur","p":18793,"r":[]},"music-assistant":{"n":"Music Assistant","p":8896,"r":[]},"myspeed":{"n":"MySpeed","p":5216,"r":[]},"mytube":{"n":"MyTube","p":5551,"r":[]},"n8n":{"n":"n8n","p":5678,"r":[]},"namecoin":{"n":"Namecoin Core","p":18082,"r":[]},"namecoin-electrumx":{"n":"Namecoin ElectrumX","p":18084,"r":[]},"navidrome":{"n":"Navidrome","p":4533,"r":[]},"neko":{"n":"Neko","p":3880,"r":[]},"netbird":{"n":"NetBird","p":8479,"r":[]},"networkingtoolbox":{"n":"Networking Toolbox","p":3686,"r":[]},"nextcloud":{"n":"Nextcloud","p":8081,"r":[]},"nginx-proxy-manager":{"n":"Nginx Proxy Manager","p":4498,"r":[40080,40443]},"nitter":{"n":"Nitter","p":8420,"r":[]},"nocodb":{"n":"NocoDB","p":2183,"r":[]},"node-red":{"n":"Node-RED (Bitcoin)","p":1880,"r":[]},"node-red-standalone":{"n":"Node-RED","p":1881,"r":[]},"nolooking":{"n":"nolooking","p":4444,"r":[]},"nostr-relay":{"n":"Nostr Relay","p":4848,"r":[]},"nostr-vpn":{"n":"Nostr VPN","p":38180,"r":[]},"nostrudel":{"n":"noStrudel","p":3149,"r":[]},"notediscovery":{"n":"NoteDiscovery","p":8736,"r":[]},"ntfy":{"n":"ntfy","p":13119,"r":[]},"nutstash-wallet":{"n":"Nutstash Wallet","p":4173,"r":[]},"oak-node":{"n":"Oak Node","p":8100,"r":[]},"obsidian":{"n":"Obsidian","p":3435,"r":[]},"octoprint":{"n":"OctoPrint","p":5003,"r":[]},"ollama":{"n":"Ollama","p":11434,"r":[]},"omada-controller":{"n":"Omada Controller","p":8074,"r":[]},"omnitools":{"n":"OmniTools","p":8678,"r":[]},"onedev":{"n":"OneDev","p":6610,"r":[6611]},"oniondrop":{"n":"OnionDrop","p":8397,"r":[]},"onlyoffice-nextcloud":{"n":"ONLYOFFICE Docs","p":3014,"r":[]},"open-webui":{"n":"Open WebUI","p":2876,"r":[]},"openclaw":{"n":"OpenClaw","p":18789,"r":[]},"opencloud":{"n":"OpenCloud","p":8844,"r":[]},"opencode":{"n":"OpenCode","p":4096,"r":[]},"opengist":{"n":"Opengist","p":6157,"r":[2224]},"openhabittracker":{"n":"OpenHabitTracker","p":8425,"r":[]},"openhands":{"n":"OpenHands","p":3993,"r":[3994]},"openreader":{"n":"OpenReader","p":3391,"r":[]},"openresty-manager":{"n":"OpenResty Manager","p":34567,"r":[3080,3443]},"openthread-border-router":{"n":"OpenThread Border Router","p":7586,"r":[]},"ordinals":{"n":"Ordinals","p":4000,"r":[]},"originless":{"n":"Originless","p":3232,"r":[4003]},"outline":{"n":"Outline","p":8942,"r":[8943]},"overseerr":{"n":"Overseerr","p":5055,"r":[]},"owncloud":{"n":"ownCloud","p":8666,"r":[]},"palmr":{"n":"Palmr","p":8075,"r":[]},"paperclip":{"n":"Paperclip","p":8860,"r":[]},"paperless":{"n":"Paperless-ngx","p":2349,"r":[]},"papra":{"n":"Papra","p":8112,"r":[]},"passky-client":{"n":"Passky Client","p":5052,"r":[]},"passky-server":{"n":"Passky Server","p":5050,"r":[]},"pastefy":{"n":"Pastefy","p":9900,"r":[]},"pearcircle-seeder":{"n":"PearCircle Seeder","p":8731,"r":[]},"peerswap":{"n":"PeerSwap","p":1984,"r":[]},"penpot":{"n":"Penpot","p":9001,"r":[]},"perplexica":{"n":"Vane","p":3444,"r":[]},"photoprism":{"n":"PhotoPrism","p":8087,"r":[]},"pi-hole":{"n":"Pi-hole","p":8082,"r":[]},"picoclaw":{"n":"PicoClaw","p":18800,"r":[]},"picsur":{"n":"Picsur","p":8286,"r":[]},"pinchflat":{"n":"Pinchflat","p":8945,"r":[]},"pingvin-share":{"n":"Pingvin Share","p":6453,"r":[]},"plane":{"n":"Plane","p":8762,"r":[8763]},"planka":{"n":"Planka","p":8546,"r":[]},"plausible":{"n":"Plausible Analytics","p":9093,"r":[]},"plex":{"n":"Plex","p":32400,"r":[]},"pocketbase":{"n":"PocketBase","p":5400,"r":[]},"podfetch":{"n":"PodFetch","p":8403,"r":[]},"pogolo":{"n":"pogolo","p":5663,"r":[5661,5662]},"portainer":{"n":"Portainer","p":9000,"r":[]},"portainer-business":{"n":"Portainer Business","p":9015,"r":[]},"postiz":{"n":"Postiz","p":4007,"r":[]},"poznote":{"n":"Poznote","p":8389,"r":[8340]},"privatebin":{"n":"PrivateBin","p":3070,"r":[]},"prowlarr":{"n":"Prowlarr","p":9696,"r":[]},"public-pool":{"n":"Public Pool","p":2019,"r":[2018]},"public-pool-web":{"n":"Public Pool's Web","p":2021,"r":[]},"pyload-ng":{"n":"pyload-ng","p":8783,"r":[]},"qbittorrent":{"n":"qBittorrent","p":8094,"r":[53187]},"radarr":{"n":"Radarr","p":7878,"r":[]},"readarr":{"n":"Readarr","p":8787,"r":[]},"readeck":{"n":"Readeck","p":8026,"r":[]},"readur":{"n":"Readur","p":8111,"r":[]},"reitti":{"n":"Reitti","p":8744,"r":[]},"remmina":{"n":"Remmina","p":8764,"r":[]},"restreamer":{"n":"Restreamer","p":8135,"r":[1935,1936,6000,8181]},"ride-the-lightning":{"n":"Ride The Lightning","p":3001,"r":[]},"robosats":{"n":"RoboSats","p":12596,"r":[]},"rocketchat":{"n":"Rocket.Chat","p":3112,"r":[]},"romarr":{"n":"ROMarr","p":6868,"r":[]},"romm":{"n":"RomM","p":4002,"r":[]},"rotki":{"n":"rotki","p":8084,"r":[]},"route96":{"n":"Route96","p":8002,"r":[]},"rustdesk-server":{"n":"RustDesk Server","p":21080,"r":[21115,21116,21117,21118,21119]},"rusty-kaspad":{"n":"Rusty Kaspad","p":4321,"r":[16110,16111,17110,18110]},"sabnzbd":{"n":"SABnzbd","p":9876,"r":[]},"saifa":{"n":"Saifa","p":9989,"r":[9988]},"samba":{"n":"Samba","p":9445,"r":[446]},"samourai-server":{"n":"Samourai Server","p":3021,"r":[]},"satoshi-dashboard":{"n":"Satoshi Dashboard","p":8410,"r":[]},"satsale":{"n":"SatSale","p":5000,"r":[]},"satsbook":{"n":"Satsbook","p":3017,"r":[]},"satwatch":{"n":"sat.watch","p":3883,"r":[]},"scanservjs":{"n":"scanservjs","p":2903,"r":[]},"seafile":{"n":"Seafile","p":8920,"r":[8921]},"searxng":{"n":"SearXNG","p":8182,"r":[]},"seedtool":{"n":"Bitcoin Seed Tool","p":8147,"r":[]},"semaphore":{"n":"Semaphore UI","p":3270,"r":[]},"shopstr":{"n":"Shopstr","p":30402,"r":[]},"sikka":{"n":"Sikka","p":64552,"r":[]},"silo":{"n":"Silo","p":9130,"r":[9131]},"simple-torrent":{"n":"SimpleTorrent","p":8086,"r":[]},"simplexmq":{"n":"SimpleX Server","p":9553,"r":[5223,5443]},"skybro":{"n":"SkyBro","p":7437,"r":[]},"slink":{"n":"Slink","p":8811,"r":[]},"snapdrop":{"n":"Snapdrop","p":8222,"r":[]},"snort":{"n":"Snort","p":52027,"r":[]},"snowflake":{"n":"Tor Snowflake Proxy","p":3800,"r":[]},"solidtime":{"n":"Solidtime","p":8770,"r":[]},"sonarr":{"n":"Sonarr","p":8989,"r":[]},"spacebot":{"n":"Spacebot","p":19898,"r":[]},"sparkkiosk":{"n":"Sparkkiosk","p":21214,"r":[]},"specter-desktop":{"n":"Specter Desktop","p":25441,"r":[]},"sphinx-relay":{"n":"Sphinx Relay","p":3300,"r":[]},"sportarr":{"n":"Sportarr","p":1867,"r":[]},"sqlitebrowser":{"n":"SQLite Browser","p":8887,"r":[]},"squeaknode":{"n":"Squeaknode","p":12994,"r":[]},"squeakroad":{"n":"Squeak Road","p":18200,"r":[]},"stalwart":{"n":"Stalwart","p":8745,"r":[10025,10110,10143,10443,10465,10587,10993,10995,14190]},"stash":{"n":"Stash","p":5173,"r":[]},"stirling-pdf":{"n":"Stirling PDF","p":27829,"r":[]},"strix":{"n":"Strix","p":4567,"r":[]},"super-productivity":{"n":"Super Productivity","p":8020,"r":[]},"sure":{"n":"Sure","p":3064,"r":[]},"suredbits-wallet":{"n":"Suredbits Wallet","p":3020,"r":[]},"sv2-ui":{"n":"Stratum V2 UI","p":8077,"r":[]},"swingmusic":{"n":"Swing Music","p":1970,"r":[]},"synapse":{"n":"Synapse","p":8008,"r":[]},"syncthing":{"n":"Syncthing","p":8384,"r":[22000]},"syslog-ng":{"n":"Syslog-ng","p":5142,"r":[514,601]},"tailscale":{"n":"Tailscale","p":8240,"r":[]},"tallycoin-connect":{"n":"Tallycoin Connect","p":8124,"r":[]},"tandoor":{"n":"Tandoor Recipes","p":9456,"r":[]},"tautulli":{"n":"tautulli","p":8212,"r":[]},"tdex":{"n":"TDEX Provider","p":9094,"r":[]},"teamspeak":{"n":"TeamSpeak","p":50371,"r":[9987,10011,30033]},"technitium-dns":{"n":"Technitium DNS Server","p":5380,"r":[]},"tela":{"n":"tela","p":8780,"r":[]},"telegrapho":{"n":"Telegrapho","p":3712,"r":[]},"termix":{"n":"Termix","p":6444,"r":[]},"thelounge":{"n":"The Lounge","p":9003,"r":[]},"thinkdashboard":{"n":"ThinkDashboard","p":8229,"r":[]},"threema":{"n":"Threema Web","p":8855,"r":[]},"thunderhub":{"n":"ThunderHub","p":3000,"r":[]},"titra":{"n":"Titra","p":3471,"r":[]},"torbrowser":{"n":"Tor Browser","p":5832,"r":[]},"torq":{"n":"Torq","p":7028,"r":[]},"toshi-moto":{"n":"Toshi Moto","p":8021,"r":[]},"transmission":{"n":"Transmission","p":9091,"r":[51413]},"transmute":{"n":"Transmute","p":3313,"r":[]},"trilium-notes":{"n":"Trilium Notes","p":3779,"r":[]},"trip":{"n":"Trip","p":8980,"r":[]},"tubearchivist":{"n":"Tube Archivist","p":8079,"r":[]},"tududi":{"n":"Tududi","p":3382,"r":[]},"tunnelsats":{"n":"TunnelSats","p":9739,"r":[]},"twenty":{"n":"Twenty","p":2020,"r":[]},"umami":{"n":"Umami","p":25727,"r":[25727]},"uptime-kuma":{"n":"Uptime Kuma","p":8385,"r":[]},"urbit":{"n":"Urbit","p":8090,"r":[34343]},"urbit-bitcoin-connector":{"n":"Urbit Bitcoin Connector","p":9090,"r":[]},"usocial":{"n":"usocial","p":8448,"r":[]},"valorgrid":{"n":"ValorGrid","p":1325,"r":[]},"vaultwarden":{"n":"Vaultwarden","p":8089,"r":[]},"vert":{"n":"VERT","p":3884,"r":[]},"vikunja":{"n":"Vikunja","p":4523,"r":[]},"wallos":{"n":"Wallos","p":8282,"r":[]},"wanderer":{"n":"Wanderer","p":3111,"r":[]},"watch-your-lan":{"n":"WatchYourLAN","p":8840,"r":[]},"wavelog":{"n":"Wavelog","p":8099,"r":[]},"wazuh":{"n":"Wazuh","p":8402,"r":[1514,1515]},"wealthfolio":{"n":"Wealthfolio","p":8880,"r":[]},"webcheck":{"n":"WebCheck","p":3093,"r":[]},"wger":{"n":"wger","p":8450,"r":[]},"whoogle-search":{"n":"Whoogle Search","p":6420,"r":[]},"wikijs":{"n":"WikiJS","p":9182,"r":[]},"wingfit":{"n":"Wingfit","p":8950,"r":[]},"wireguard":{"n":"WireGuard","p":51821,"r":[51820]},"wizarr":{"n":"Wizarr","p":5690,"r":[]},"woofbot":{"n":"WoofBot (without Lightning)","p":8092,"r":[]},"woofbot-lnd":{"n":"WoofBot (LND)","p":8093,"r":[]},"wordpress":{"n":"WordPress","p":8567,"r":[]},"yamtrack":{"n":"Yamtrack","p":8742,"r":[]},"yucca":{"n":"Yucca","p":9910,"r":[9912,10925]},"yuvomi":{"n":"Yuvomi","p":8180,"r":[]},"zabbix":{"n":"Zabbix","p":10052,"r":[10050]},"zen":{"n":"Zen","p":8894,"r":[]},"zennotes":{"n":"ZenNotes","p":7879,"r":[]},"zeronote":{"n":"ZeroNote","p":8000,"r":[]},"zerotier":{"n":"ZeroTier","p":8241,"r":[]},"zigbee2mqtt":{"n":"Zigbee2MQTT","p":60082,"r":[]},"ziit":{"n":"Ziit","p":3029,"r":[]},"zoraxy":{"n":"Zoraxy","p":8400,"r":[41080,41443]}};
+var IDS=Object.keys(APPS);
+var ORDER=['manifestVersion','id','implements','storage','category','name','version','tagline','description','releaseNotes','developer','website','dependencies','repo','support','port','gallery','path','defaultUsername','defaultPassword','submitter','submission'];
+var EXPECT=['manifestVersion','id','category','name','version','tagline','description','developer','website','repo','support','port'];
+function parseYAML(src){
+ var lines=src.replace(/\t/g,'  ').split('\n'),root={},stack=[{ind:-1,obj:root}],i=0,blockInd=null;
+ function cur(){return stack[stack.length-1];}
+ function scalar(v){v=v.replace(/\s+#.*$/,'').trim();if(/^".*"$/.test(v)||/^'.*'$/.test(v))return v.slice(1,-1);if(v==='true')return true;if(v==='false')return false;if(v==='[]')return [];if(/^-?\d+(\.\d+)?$/.test(v))return Number(v);return v;}
+ for(;i<lines.length;i++){var raw=lines[i];if(!raw.trim()||/^\s*#/.test(raw))continue;var ind=raw.match(/^ */)[0].length;
+  if(blockInd!==null){if(ind>blockInd)continue;blockInd=null;}
+  while(stack.length>1&&ind<=cur().ind)stack.pop();
+  var t=raw.trim();while(stack.length>1&&cur().same===ind&&t.indexOf('-')!==0)stack.pop();var c=cur();
+  if(t.indexOf('- ')===0||t==='-'){var item=t.slice(2);if(!Array.isArray(c.obj)){continue;}
+   var kv=item.match(/^([A-Za-z_][\w.\-]*):(?:\s+(.*)|$)/);if(kv)kv[2]=kv[2]||'';
+   if(kv&&!/^["']/.test(item)&&!/^\$\{/.test(item)){var o={};o[kv[1]]=scalar(kv[2]);c.obj.push(o);stack.push({ind:ind,obj:o});}else c.obj.push(scalar(item));continue;}
+  var m=t.match(/^("?[^":]+"?|[^:]+):\s*(.*)$/);if(!m)continue;var k=m[1].replace(/"/g,''),v=m[2];
+  if(Array.isArray(c.obj))continue;
+  if(v===''||v==='|'||v==='>'||/^[|>][-+]?$/.test(v)){
+   if(/^[|>]/.test(v)){c.obj[k]='(block)';blockInd=ind;continue;}
+   var nxt='';for(var j=i+1;j<lines.length;j++){if(lines[j].trim()&&!/^\s*#/.test(lines[j])){nxt=lines[j];break;}}
+   var nind=nxt.match(/^ */)[0].length,isList=nxt.trim().indexOf('-')===0&&nind>=ind;
+   if(nind>ind||(isList&&nind===ind)){var o2=isList?[]:{};c.obj[k]=o2;stack.push({ind:isList&&nind===ind?ind-1:ind,obj:o2,same:isList&&nind===ind?ind:null});}else c.obj[k]='';
+  }else c.obj[k]=scalar(v);
+  c.obj.__order=c.obj.__order||[];c.obj.__order.push(k);}
+ return root;}
+function reserved(p){return p===80||p===443||p===2000||(p>=40000&&p<=49999);}
+function owner(p,self){var o=[];IDS.forEach(function(id){if(id===self)return;if(APPS[id].p===p)o.push(id+' (App Store port)');if(APPS[id].r.indexOf(p)>=0)o.push(id+' (raw port)');});return o;}
+function preflight(mt,ct){var E=[],W=[],m,c;
+ try{m=parseYAML(mt);}catch(e){return {E:['umbrel-app.yml could not be read'],W:[]};}
+ try{c=parseYAML(ct);}catch(e){return {E:['docker-compose.yml could not be read'],W:[]};}
+ var id=String(m.id||'');
+ EXPECT.forEach(function(k){if(!(k in m))E.push('manifest: missing '+k);});
+ if(id&&!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id))E.push('manifest: id "'+id+'" must be lowercase kebab-case and match the folder name');
+ var ord=(m.__order||[]).filter(function(k){return ORDER.indexOf(k)>=0;}),last=-1,bad=null;ord.forEach(function(k){var x=ORDER.indexOf(k);if(x<last&&!bad)bad=k;last=Math.max(last,x);});
+ if(bad)W.push('manifest: "'+bad+'" is out of the field order the guide recommends for new packages');
+ var port=m.port;
+ if(port!==undefined){if(typeof port!=='number'||port%1)E.push('manifest: port must be a number');else{if(reserved(port))E.push('manifest: port '+port+' is reserved (80, 443, 2000 or the 40000–49999 VM range)');var ow=owner(port,id);if(ow.length)E.push('manifest: port '+port+' is already used by '+ow.slice(0,3).join(', '));}}
+ if('path' in m&&m.path!==''&&!/^\//.test(String(m.path)))E.push('manifest: path must be "" or start with "/" (no host or port)');
+ if(m.requiresHttps===true&&!(Number(m.manifestVersion)>=2))E.push('manifest: requiresHttps needs manifestVersion 2.0 or later');
+ var sv=c.services||{};var names=(sv.__order||[]);
+ if(!names.length)E.push('compose: no services found');
+ var ap=sv.app_proxy;
+ var nethost=names.some(function(n){return sv[n]&&sv[n].network_mode==='host';});
+ if(!ap&&!nethost)W.push('compose: no app_proxy service (fine only for host-network apps)');
+ if(ap){var env=ap.environment||{};var ak=Object.keys(ap).filter(function(k){return k!=='__order';});
+  if(ak.some(function(k){return k!=='environment';}))E.push('compose: app_proxy should only set environment');
+  if(!env.APP_HOST)E.push('compose: app_proxy needs APP_HOST');else if(/^\$\{?APP_[A-Z0-9_]+_IP\}?$/.test(String(env.APP_HOST)))W.push('compose: APP_HOST uses the older static-IP variable '+env.APP_HOST+'; new packages use '+id+'_<service>_1');else{var mm=String(env.APP_HOST).match(/^(.+)_(.+)_1$/);var cn=names.some(function(x){return sv[x]&&sv[x].container_name===env.APP_HOST;});if(cn)W.push('compose: APP_HOST points at a fixed container_name ('+env.APP_HOST+'); new packages use '+id+'_<service>_1');else if(!mm||mm[1]!==id||names.indexOf(mm[2])<0)E.push('compose: APP_HOST "'+env.APP_HOST+'" should be '+id+'_<service>_1 for a service in this file ('+names.filter(function(n){return n!=='app_proxy';}).join(', ')+')');}
+  if(env.APP_PORT===undefined||env.APP_PORT==='')E.push('compose: app_proxy needs APP_PORT (the port the web service listens on)');}
+ names.forEach(function(n){if(n==='app_proxy')return;var s=sv[n]||{};
+  if(s.build!==undefined)E.push(n+': uses build:, App Store packages need a prebuilt image');
+  if(s.image===undefined&&s.build===undefined)E.push(n+': no image');
+  if(s.image!==undefined&&/^\*/.test(String(s.image)))W.push(n+': image comes from YAML alias '+s.image+'; check the anchor');else if(s.image!==undefined){var im=String(s.image).replace(/^&\S+\s+/,'');var pm=im.match(/^([^@\s]+):([^@:\/\s]+)@sha256:([0-9a-f]{64})$/);
+   if(!pm)E.push(n+': image "'+im.slice(0,70)+'" must be pinned as name:tag@sha256:<64-hex digest>');else if(pm[2]==='latest')W.push(n+': tag is latest; use a release tag unless upstream has none');}
+  if(s.privileged===true)W.push(n+': privileged: true needs careful justification in the PR');
+  if(s.container_name)W.push(n+': sets container_name; let Umbrel inject it unless the app breaks without it');
+  if(s.network_mode==='host')W.push(n+': network_mode: host means no app_proxy routing; port must be a plain-HTTP host listener');
+  var dep=s.depends_on;if(dep&&((Array.isArray(dep)&&dep.indexOf('app_proxy')>=0)||(dep.app_proxy)))E.push(n+': must not depend on app_proxy (no app_proxy container runs in umbrelOS 2.0)');
+  var r=s.restart;if(r!==undefined&&r!=='on-failure')W.push(n+': restart: '+r+'; the guide defaults to on-failure');if(r===undefined)W.push(n+': no restart policy (fine only for one-shot jobs)');
+  (Array.isArray(s.volumes)?s.volumes:[]).forEach(function(v){v=String(v);var host=v.split(':')[0];
+   if(/docker\.sock/.test(v))E.push(n+': mounts the Docker socket, which App Store packages must not do');
+   else if(/^\//.test(host))W.push(n+': mounts host path '+host+'; keep data under ${APP_DATA_DIR}');
+   else if(!/^\$\{?APP_DATA_DIR/.test(host)&&!/^\$\{?UMBREL_ROOT/.test(host))W.push(n+': volume "'+v.slice(0,60)+'" is not under ${APP_DATA_DIR}');});
+  (Array.isArray(s.ports)?s.ports:[]).forEach(function(p){if(p&&typeof p==='object'){if(!p.published)E.push(n+': long-syntax port needs published');return;}p=String(p).replace(/\s+#.*$/,'');
+   if(/^"?\d+(\/(tcp|udp))?"?$/.test(p)){E.push(n+': port "'+p+'" must be an explicit host:container mapping');return;}
+   var pm2=p.match(/^(?:[\d.]+:)?(\d+):\d+(\/(tcp|udp))?$/);if(!pm2)return;var hp=Number(pm2[1]);
+   if(hp===80||hp===443||hp===2000)E.push(n+': host port '+hp+' is an umbrelOS public port');var ow2=owner(hp,id);if(ow2.length)E.push(n+': host port '+hp+' is already used by '+ow2.slice(0,3).join(', '));if(hp===port&&ap)E.push(n+': host port '+hp+' equals the manifest port that app_proxy serves');});
+ });
+ return {E:E,W:W};}
+function esc(s){return String(s).replace(/[&<>]/g,function(x){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[x];});}
+function show(r,el){el.innerHTML=(r.E.length?'<span class="bad">'+r.E.length+' error'+(r.E.length>1?'s':'')+'</span>\n'+r.E.map(function(e){return '✗ '+esc(e);}).join('\n'):'<span class="ok">0 errors.</span>')+(r.W.length?'\n<span class="warn">'+r.W.length+' warning'+(r.W.length>1?'s':'')+'</span>\n'+r.W.map(function(e){return '! '+esc(e);}).join('\n'):'');}
+var GOODM='manifestVersion: 1\nid: anything-llm\nname: AnythingLLM\ntagline: AI workspace for chat, documents, and agents\ncategory: ai\nversion: "1.21.0"\nport: 3031\ndescription: >-\n  AnythingLLM is a self-hosted AI workspace for chatting with LLMs, building\n  knowledge bases from your documents, and creating custom AI agents.\ndeveloper: Mintplex Labs\nwebsite: https://anythingllm.com\nsubmitter: Umbrel\nrepo: https://github.com/Mintplex-Labs/anything-llm\nsupport: https://github.com/Mintplex-Labs/anything-llm/issues\nsubmission: https://github.com/getumbrel/umbrel-apps/pull/5679\ngallery:\n  - 1.webp\n  - 2.webp\ndependencies: []\npath: ""\n';
+var GOODC='version: "3.7"\n\nservices:\n  app_proxy:\n    environment:\n      APP_HOST: anything-llm_app_1\n      APP_PORT: 3001\n\n  app:\n    image: mintplexlabs/anythingllm:1.21.0@sha256:7e2815041a52827b60144367091d8d1277548e8ecfb5accd88b1b81f70f26f86\n    restart: on-failure\n    user: "1000:1000"\n    cap_add:\n      - SYS_ADMIN\n    environment:\n      SERVER_PORT: 3001\n      STORAGE_DIR: /app/server/storage\n    volumes:\n      - ${APP_DATA_DIR}/data/.env:/app/server/.env\n      - ${APP_DATA_DIR}/data/server-storage:/app/server/storage\n    extra_hosts:\n      - "host.docker.internal:host-gateway"\n';
+var BADM='manifestVersion: 1\nid: My_RAG_App\nname: My RAG App\ncategory: ai\nversion: "0.3.0"\ntagline: Chat with your files\ndescription: Local document chat\nport: 3031\nrequiresHttps: true\npath: "umbrel.local/chat"\ndeveloper: me\nwebsite: https://example.com\nrepo: https://github.com/example/rag\nsupport: https://github.com/example/rag/issues\n';
+var BADC='services:\n  app_proxy:\n    environment:\n      APP_HOST: rag_web_1\n\n  web:\n    build: .\n    restart: always\n    ports:\n      - "8080"\n      - "8123:8123"\n    volumes:\n      - /var/run/docker.sock:/var/run/docker.sock\n      - ./data:/data\n    depends_on:\n      - app_proxy\n\n  db:\n    image: postgres:latest\n    restart: on-failure\n';
+var man=document.getElementById('man'),cmp=document.getElementById('cmp'),res=document.getElementById('res');
+function load(a,b){man.value=a;cmp.value=b;show(preflight(a,b),res);}
+document.getElementById('go').onclick=function(){show(preflight(man.value,cmp.value),res);};
+document.getElementById('ex1').onclick=function(){load(GOODM,GOODC);};
+document.getElementById('ex2').onclick=function(){load(BADM,BADC);};
+function checkLinks(txt){var out=[],re=/apps\.umbrel\.com\/app\/([A-Za-z0-9_.\-]+)/g,mm,p=0,f=0;while((mm=re.exec(txt))){var a=mm[1];if(IDS.indexOf(a)>=0){p++;out.push('✓ /app/'+a);}else{f++;var near=IDS.filter(function(i){return i.replace(/-/g,'')===a.replace(/-/g,'').toLowerCase();});out.push('✗ /app/'+a+' is not an App Store id'+(near.length?' (did you mean /app/'+near[0]+'?)':''));}}return {lines:out,p:p,f:f};}
+var LK='Ollama + [Open WebUI](https://apps.umbrel.com/app/open-webui) for local inference, [AnythingLLM](https://apps.umbrel.com/app/anythingllm) for private document RAG, and [n8n](https://apps.umbrel.com/app/n8n) for workflows.';
+document.getElementById('lk').value=LK;
+function lkrun(){var r=checkLinks(document.getElementById('lk').value);document.getElementById('lkres').innerHTML=(r.p+r.f?esc(r.lines.join('\n'))+'\n':'no App Store links found\n')+'pass '+r.p+', fail '+r.f;}
+document.getElementById('lkgo').onclick=lkrun;
+load(GOODM,GOODC);lkrun();
+var b=preflight(BADM,BADC),g=preflight(GOODM,GOODC);
+var tests=[[IDS.length===447,'447 ids'],[g.E.length===0,'real package has 0 errors'],[b.E.length>=10,'broken package errors'],
+[b.E.some(function(e){return /port 3031 is already used by anything-llm/.test(e);}),'port collision'],
+[b.E.some(function(e){return /kebab-case/.test(e);}),'id case'],[b.E.some(function(e){return /Docker socket/.test(e);}),'docker.sock'],
+[b.E.some(function(e){return /build:/.test(e);}),'build'],[b.E.some(function(e){return /explicit host:container/.test(e);}),'short port'],
+[b.E.some(function(e){return /requiresHttps/.test(e);}),'https needs 2.0'],[b.E.some(function(e){return /APP_PORT/.test(e);}),'APP_PORT'],
+[b.E.some(function(e){return /depend on app_proxy/.test(e);}),'depends app_proxy'],[b.E.some(function(e){return /postgres:latest/.test(e);}),'unpinned image'],
+[preflight(GOODM.replace('port: 3031','port: 2000'),GOODC).E.length===1,'reserved 2000'],[preflight(GOODM.replace('port: 3031','port: 41000'),GOODC).E.length===1,'VM range'],
+[preflight(GOODM.replace('port: 3031','port: 3232'),GOODC).E.length===1,'3232 taken'],
+[checkLinks(LK).f===1&&checkLinks(LK).p===2,'link checker'],[/anything-llm/.test(checkLinks(LK).lines[1]),'suggests dash']];
+var pass=tests.filter(function(t){return t[0];}).length;
+document.getElementById('st').textContent='pass '+pass+', fail '+(tests.length-pass)+(pass<tests.length?' ('+tests.filter(function(t){return !t[0];}).map(function(t){return t[1];}).join(', ')+')':'');
+})();
+</script>
+</body>
+</html>
