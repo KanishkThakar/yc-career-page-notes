@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your SimReady article is titled "Lightwheel" · a job sample by Kanishk Thakar</title>
+<meta name="description">26 of 38 sitemap pages on lightwheel.ai have the title "Lightwheel" and the homepage description, including 15 news articles that already set their own og:title. A Next.js metadata fix with a check, and an in-browser SimReady preflight for OpenUSD assets.">
+<meta property="og:title" content="Your SimReady article is titled &quot;Lightwheel&quot; · a job sample by Kanishk Thakar">
+<meta property="og:description" content="26 of 38 lightwheel.ai pages share one title (check: fail 26, then pass 38 patched). Plus a SimReady preflight that checks USD assets for units, mass, collision, materials and joints.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/lightwheel/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--ink:#111;--text:#3a3a3a;--mute:#8a8a8a;--line:#e6e6e6;--soft:#f5f5f5;--acc:#3b5bff;--ok:#0f7b4b;--bad:#b42318;--warn:#8a5a00}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.6 Inter,system-ui,sans-serif;color:var(--text);background:#fff;overflow-x:hidden}
+h1,h2,h3{color:var(--ink);line-height:1.12;margin:.2em 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(1.9rem,5.6vw,3.2rem);font-weight:800}h2{font-size:clamp(1.45rem,3.8vw,2.1rem);font-weight:700}h3{font-size:1.1rem}
+code,pre,textarea,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.84em}
+code{background:var(--soft);padding:.05em .3em;border-radius:4px;word-break:break-word}
+a{color:var(--acc)}
+.notice{background:#000;color:#fff;text-align:center;font-size:.85rem;padding:.55rem 1rem}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.2rem}
+section{padding:3rem 0;border-bottom:1px solid var(--line)}
+.hero{background:var(--bg);color:#cfcfcf;padding:3.4rem 0 3rem}
+.hero h1{color:#fff}.hero code{background:#1d1d1d;color:#fff}
+.byline{font-size:.9rem;color:var(--mute);margin-bottom:1.1rem}
+blockquote{margin:0 0 1.4rem;border-left:3px solid var(--acc);padding:.5rem 1rem;background:#151515;color:#eee}
+blockquote cite{display:block;font-style:normal;font-size:.8rem;color:var(--mute);margin-top:.3rem}
+.lede{font-size:1.07rem;max-width:52rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.btn{display:inline-block;padding:.75rem 1.3rem;font-weight:600;text-decoration:none;border-radius:6px}
+.btn.p{background:#fff;color:#000}.btn.s{border:1px solid #444;color:#fff}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+.card{border:1px solid var(--line);border-radius:10px;padding:1rem;background:#fff}
+.card .k{font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600}
+.card p{margin:.4rem 0 .6rem;word-break:break-word}
+.tag{display:inline-block;font-size:.8rem;font-weight:600;padding:.15rem .55rem;border-radius:4px}
+.bad{background:#fde8e6;color:var(--bad)}.good{background:#e3f6ec;color:var(--ok)}.warn{background:#fff3d6;color:var(--warn)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;min-width:34rem;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:#111;color:#fff}
+pre{background:#0f0f0f;color:#e8e8e8;padding:1rem;border-radius:8px;overflow-x:auto;line-height:1.45}
+pre .c{color:#8fa3ff}
+details{border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;margin-top:1.2rem;background:#fafafa}
+summary{cursor:pointer;font-weight:600;color:var(--acc)}
+.lab{background:var(--soft)}
+.demo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.2rem;margin-top:1rem}
+@media(max-width:860px){.demo{grid-template-columns:1fr}}
+textarea{width:100%;min-height:26rem;border:1px solid #ccc;border-radius:8px;padding:.7rem;background:#0f0f0f;color:#e8e8e8;resize:vertical}
+select{font:inherit;padding:.4rem;border-radius:6px;border:1px solid #ccc;max-width:100%}
+button{font:600 .95rem Inter,sans-serif;padding:.6rem 1.1rem;margin:.5rem .5rem 0 0;border:0;border-radius:6px;background:#111;color:#fff;cursor:pointer}
+button.g{background:#fff;color:#111;border:1px solid #ccc}
+button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.9rem;font-size:.92rem}
+.chk{display:flex;gap:.6rem;border-bottom:1px solid var(--soft);padding:.42rem 0}
+.chk:last-child{border-bottom:0}
+.pf{flex:0 0 3.3rem;text-align:center;font-weight:700;font-size:.72rem;border-radius:4px;padding:.12rem 0;height:fit-content}
+.ok{background:#e3f6ec;color:var(--ok)}.no{background:#fde8e6;color:var(--bad)}.wa{background:#fff3d6;color:var(--warn)}
+.det{font-size:.8rem;color:#666;font-family:"JetBrains Mono",monospace;word-break:break-word}
+.lvl{font-weight:800;font-size:1.3rem;color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin-top:1rem}
+.cards h3{color:var(--acc);margin-top:0}
+.cta{background:var(--bg);color:#cfcfcf}.cta h2{color:#fff}.cta a{color:#9fb0ff}
+footer{padding:2rem 0;font-size:.85rem;color:var(--mute)}
+.small{font-size:.88rem;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="notice">Independent engineering work sample · not affiliated with Lightwheel</div>
+
+<header class="hero"><div class="wrap">
+<div class="byline">Kanishk Thakar · 12 December 2026 · speculative application: research engineering / simulation internship (remote)</div>
+<blockquote>"As we accelerate global expansion, Lightwheel is hiring exceptional talent worldwide. If you are passionate about advancing Physical AI, we welcome you to join our mission."<cite>lightwheel.ai/careers, fetched 12 Dec 2026</cite></blockquote>
+<h1>Search for "SimReady: The Physics Data Infrastructure".<br>Google shows a page called "Lightwheel".</h1>
+<p class="lede">26 of the 38 pages in your sitemap have the title "Lightwheel" and the homepage description. 15 of them are news articles that already set their own og:title ("$100M in Q1 Orders", "Martin Elbs Joins Lightwheel as VP of Global Sales", the SimReady article). The page knows its name; only the <code>&lt;title&gt;</code> and description fall back to the site default. I wrote the Next.js metadata fix and a check that fails 26 today and passes all 38 on patched copies. For the work itself I built a SimReady preflight: paste an OpenUSD (.usda) asset and it checks the things your Simreadiness service lists (geometry and scale, collision properties, material specification, joint definition) before the asset reaches Isaac Sim.</p>
+<div class="btns"><a class="btn p" href="#demo">Try the SimReady preflight</a><a class="btn s" href="#found">See the evidence</a></div>
+</div></header>
+
+<section><div class="wrap">
+<h2>Live evidence, 12 Dec 2026</h2>
+<p>All 38 sitemap URLs fetched at about 09:40 UTC and checked again at 09:46 UTC with the same result. Passive reads only.</p>
+<div class="strip">
+<div class="card"><div class="k">/media/simready</div><p>og:title "SimReady: The Physics Data Infrastructure for Physical AI"</p><span class="tag bad">&lt;title&gt;Lightwheel · homepage description</span></div>
+<div class="card"><div class="k">/media/q1-orders-physical-ai</div><p>og:title "$100M in Q1 Orders — Lightwheel Marks the Start of …"</p><span class="tag bad">&lt;title&gt;Lightwheel</span></div>
+<div class="card"><div class="k">Product pages</div><p>/lightwheel-platform, /make-simready, /data-collection, /benchmark, /policy-eval …</p><span class="tag bad">11 titled "Lightwheel"</span></div>
+<div class="card"><div class="k">Pages that work</div><p>/egosuite "Lightwheel Egosuite", /robofinals, /customers, /careers …</p><span class="tag good">12 of 38 pass</span></div>
+</div></div></section>
+
+<section id="found"><div class="wrap">
+<h2>38 pages. 26 called "Lightwheel".</h2>
+<p>A search result is a title and a description. For 26 of your pages both are the same as the homepage's, so a search for one of your announcements shows a result that looks like a link to the homepage. For 15 news articles the per-page name is already in the HTML as og:title, which means the data is there and only the <code>title</code> and <code>description</code> fields of the Next.js metadata aren't set from it.</p>
+<div class="tablewrap"><table>
+<tr><th>Checked 12 Dec 2026</th><th>Pages</th><th>Title "Lightwheel" / homepage description</th></tr>
+<tr><td>/media/ news articles</td><td>19</td><td>15 (14 titled "Lightwheel"; 1 with only the homepage description)</td></tr>
+<tr><td>Product and service pages</td><td>14</td><td>11</td></tr>
+<tr><td>Homepage, careers, customers, blogs, release</td><td>5</td><td>0</td></tr>
+<tr><td>check_titles.py</td><td colspan="2">pass 12, fail 26 today · pass 38, fail 0 on patched copies</td></tr>
+</table></div>
+<details><summary>Full audit (38 sitemap URLs, careers pages, headers)</summary>
+<p><b>Routing and SEO.</b> robots.txt allows everything except <code>/private/</code> and names <code>/sitemap.xml</code> (38 URLs: 19 /media/, 17 top-level, 1 blog, 1 release). 38 of 38 return 200. <code>www.lightwheel.ai</code> also answers 200 instead of redirecting to the bare domain; 2 of 38 pages declare a canonical, 36 don't. 23 pages have no og:image. 12 pages have no h1, among them the homepage, /contact and /lightwheel-platform. 0 pages have JSON-LD. The two job pages (<code>/careers/strategic-product-manager-early-career</code>, <code>/careers/strategic-projects-manager-global-operation</code>) aren't in the sitemap and carry no JobPosting markup; they list Palo Alto while the careers page lists Santa Clara. <code>/llms.txt</code> and <code>/.well-known/security.txt</code> are 404; a made-up path returns 404.</p>
+<p><b>Accessibility basics.</b> <code>lang</code> is set; 1 of 431 images has no alt attribute.</p>
+<p><b>Passive security hygiene.</b> The homepage sends no HSTS, CSP, X-Frame-Options or Referrer-Policy (Next.js on the default headers).</p>
+<p><b>Functional check.</b> The careers page's "send your resume" link is a mailto to hr@lightwheel.ai with two colleagues on cc, and the address has working MX records.</p>
+</details>
+</div></section>
+
+<section><div class="wrap">
+<h2>Set title and description from the same values as og:title.</h2>
+<p>In the App Router, <code>generateMetadata</code> for <code>/media/[slug]</code> already returns <code>openGraph.title</code>. Return <code>title</code> and <code>description</code> from the same post fields, and give each product page its own <code>metadata</code> export. Add <code>alternates.canonical</code> while you're there so www and the bare domain stop competing.</p>
+<p>Nothing visible on the pages changes, and pages that already pass keep their metadata.</p>
+<pre><span class="c">// app/media/[slug]/page.tsx</span>
+export async function generateMetadata({ params }): Promise&lt;Metadata&gt; {
+  const post = await getPost(params.slug);
+  return {
+<span class="c">+   title: post.title,                       // layout template adds " | Lightwheel"</span>
+<span class="c">+   description: post.summary,</span>
+<span class="c">+   alternates: { canonical: `/media/${params.slug}` },</span>
+    openGraph: { title: post.title, description: post.summary, images: post.cover ? [post.cover] : [] },
+  };
+}
+
+<span class="c">// app/layout.tsx</span>
+export const metadata: Metadata = {
+  metadataBase: new URL('https://lightwheel.ai'),
+<span class="c">+ title: { default: 'Lightwheel', template: '%s | Lightwheel' },</span>
+  description: 'Lightwheel builds SimReady assets, synthetic and egocentric data …',
+};
+
+<span class="c">// app/make-simready/page.tsx (one per product page)</span>
+<span class="c">+export const metadata = { title: 'Simreadiness Service', description: 'We prepare your 3D assets for simulation: geometry, collision, materials.' };</span></pre>
+<p>I can't build your repository, so <code>patch_sim.py</code> applies the same rule to saved copies of the 38 pages: title and description from the page's own og values, or from its heading and first paragraph where it has none.</p>
+<pre>$ python3 check_titles.py pages/        <span class="c"># live copies, 12 Dec 2026</span>
+FAIL media_simready: title is just "Lightwheel"; homepage description; og:title already says "SimReady: The Physics Data Infrastructure for Phys"
+FAIL media_q1_orders_physical_ai: title is just "Lightwheel"; homepage description; og:title already says "$100M in Q1 Orders — Lightwheel Marks the Start of"
+FAIL make_simready: title is just "Lightwheel"; homepage description
+… 23 more
+pass 12, fail 26
+
+$ python3 patch_sim.py &amp;&amp; python3 check_titles.py patched/
+pass 38, fail 0</pre>
+<p>One line to prove it after deploy:</p>
+<pre>curl -s https://lightwheel.ai/media/simready | grep -o '&lt;title&gt;[^&lt;]*'   <span class="c"># expect "SimReady: The Physics Data Infrastructure for Physical AI | Lightwheel"</span></pre>
+</div></section>
+
+<section class="lab" id="demo"><div class="wrap">
+<h2>For the work itself: a SimReady preflight for OpenUSD assets</h2>
+<p>Your Simreadiness page says assets fail in simulation when they "lack the proper geometry, collision properties, or material specifications", and that rigid-articulated assets "require joint definition". This preflight reads a .usda file in the browser and checks exactly those: stage units and axis, a rigid body with positive mass, collision on the geometry (and no triangle-mesh collision on a dynamic body, which PhysX doesn't simulate), a bound physics material with plausible friction, joint targets and limits for articulated assets, and a real-world size check that catches the classic centimetre asset declared as metres. It then places the asset on the first level it fully passes. Three samples are included (a mug, a cabinet with a hinged door, and a broken mug); edit them or paste your own. Nothing is uploaded.</p>
+<div class="demo">
+<div>
+<label for="pick" class="small">Sample asset</label><br><select id="pick"><option value="0">Mug (rigid)</option><option value="1">Cabinet with door (rigid-articulated)</option><option value="2">Mug exported wrong (several faults)</option></select>
+<textarea id="usd" spellcheck="false" aria-label="USDA source"></textarea>
+<button id="run">Run preflight</button><button class="g" id="reset">Reload sample</button>
+<p class="small" id="self"></p>
+</div>
+<div class="panel"><div class="small">Result</div><div class="lvl" id="lvl">–</div><div id="out" aria-live="polite"></div></div>
+</div>
+<p class="small"><b>How it works.</b> A small parser reads the USDA text: stage metadata in the header, then each <code>def</code> prim with its type, path, <code>apiSchemas</code> and attributes (including <code>rel</code> targets and <code>extent</code>). Checks run over that tree. Rigid bodies need <code>PhysicsRigidBodyAPI</code> plus mass or density above zero; every collider under a rigid body needs <code>PhysicsCollisionAPI</code>, and a mesh collider on a dynamic body needs <code>physics:approximation</code> other than <code>none</code>; colliders need a <code>material:binding:physics</code> to a prim with <code>PhysicsMaterialAPI</code> and friction between 0 and 2 with dynamic ≤ static. Revolute and prismatic joints need existing <code>physics:body0</code>/<code>body1</code> targets and a lower limit below the upper. Size is <code>extent</code> × <code>metersPerUnit</code> (USD's fallback is 0.01 when it isn't declared); anything under 5 mm or over 5 m is flagged. This is a preflight, not a replacement for loading the asset in Isaac Sim. 12 self-tests run on load.</p>
+</div></section>
+
+<section><div class="wrap">
+<h3 style="color:var(--acc);margin-bottom:0">Research engineering / simulation internship · remote</h3>
+<h2>Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai studying Data Science at NMIMS. I work on vision and ML systems and like checks that catch problems before they reach a model.</p>
+<div class="cards">
+<div class="card"><h3>Physical AI and robot learning</h3><p>I'm new to robot simulation and want to learn it on real assets. The preflight above is my first step: your SimReady requirements written as checks over OpenUSD.</p></div>
+<div class="card"><h3>Python and PyTorch</h3><p>I benchmarked 11 models for thermal-comfort forecasting and built LeafScope, which scored 99.41% internally and 17.51% on outside photos: the same sim-to-real kind of gap your SimReady article describes.</p></div>
+<div class="card"><h3>Vision pipelines</h3><p>At Taiuo Tech I build FastAPI + Next.js + Expo skin-analysis workflows with local vision models and photo-quality gates; NyayaLens uses PaddleOCR and OpenCV.</p></div>
+<div class="card"><h3>Continue at your home university</h3><p>I'm in my B.Tech at NMIMS (2025–2028), so a research engagement that fits around university suits me.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US/EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the 26 titles fixed this week?</h2>
+<p>I can send the metadata change as a PR-ready diff and extend the preflight to your asset library format.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/lightwheel">code for this page</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 December 2026. Not affiliated with Lightwheel. Lightwheel did not commission or review it.</div></footer>
+
+<script>
+const SAMPLES=[
+`#usda 1.0
+(
+    defaultPrim = "Mug"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Mug" (
+    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+)
+{
+    float physics:mass = 0.32
+
+    def Mesh "Body" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+    )
+    {
+        float3[] extent = [(-0.045, -0.045, 0), (0.045, 0.045, 0.1)]
+        uniform token physics:approximation = "convexDecomposition"
+        rel material:binding:physics = </Mug/Ceramic>
+    }
+
+    def Material "Ceramic" (
+        prepend apiSchemas = ["PhysicsMaterialAPI"]
+    )
+    {
+        float physics:staticFriction = 0.6
+        float physics:dynamicFriction = 0.5
+        float physics:restitution = 0.1
+    }
+}`,
+`#usda 1.0
+(
+    defaultPrim = "Cabinet"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Cabinet"
+{
+    def Xform "Body" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        float physics:mass = 18
+        bool physics:kinematicEnabled = 1
+        def Cube "Shell" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.3, -0.25, 0), (0.3, 0.25, 0.9)]
+            rel material:binding:physics = </Cabinet/Wood>
+        }
+    }
+
+    def Xform "Door" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        float physics:mass = 2.5
+        def Cube "Panel" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.3, -0.01, 0), (0.3, 0.01, 0.88)]
+            rel material:binding:physics = </Cabinet/Wood>
+        }
+    }
+
+    def PhysicsRevoluteJoint "Hinge"
+    {
+        rel physics:body0 = </Cabinet/Body>
+        rel physics:body1 = </Cabinet/Door>
+        uniform token physics:axis = "Z"
+        float physics:lowerLimit = 0
+        float physics:upperLimit = 110
+    }
+
+    def Material "Wood" (
+        prepend apiSchemas = ["PhysicsMaterialAPI"]
+    )
+    {
+        float physics:staticFriction = 0.5
+        float physics:dynamicFriction = 0.4
+    }
+}`,
+`#usda 1.0
+(
+    defaultPrim = "Mug"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Mug" (
+    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+)
+{
+    float physics:mass = 0
+
+    def Mesh "Body" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+    )
+    {
+        float3[] extent = [(-4.5, 0, -4.5), (4.5, 10, 4.5)]
+        uniform token physics:approximation = "none"
+        rel material:binding:physics = </Mug/Rubber>
+    }
+
+    def Mesh "Handle"
+    {
+        float3[] extent = [(4.5, 2, -1), (7, 8, 1)]
+    }
+
+    def Material "Ceramic" (
+        prepend apiSchemas = ["PhysicsMaterialAPI"]
+    )
+    {
+        float physics:staticFriction = 0.4
+        float physics:dynamicFriction = 0.7
+    }
+}`];
+function parse(src){
+  const meta={};const head=src.match(/^#usda[^\n]*\n\s*\(([\s\S]*?)\n\)/);
+  if(head)for(const m of head[1].matchAll(/(\w+)\s*=\s*("?)([^"\n]+)\2/g))meta[m[1]]=m[3].trim();
+  const body=head?src.slice(head.index+head[0].length):src;
+  const prims=[];const stack=[];let pending=null;let inMeta=false;let metaBuf="";
+  for(const raw of body.split("\n")){const line=raw.trim();if(!line||line.startsWith("#"))continue;
+    let m=line.match(/^(?:def|over)\s+(\w+)?\s*"([^"]+)"\s*(\()?\s*$/)||line.match(/^(?:def|over)\s+(\w+)?\s*"([^"]+)"\s*(\(.*\))?\s*\{?\s*$/);
+    if(m){const parent=stack.length?stack[stack.length-1]:null;pending={type:m[1]||"",name:m[2],path:(parent?parent.path:"")+"/"+m[2],api:[],attrs:{},rels:{},parent:parent?parent.path:null};prims.push(pending);
+      if(m[3]&&m[3].startsWith("(")&&!m[3].endsWith(")")){inMeta=true;metaBuf="";}else if(m[3]){metaBuf=m[3];applyMeta(pending,metaBuf);}
+      if(/\{\s*$/.test(line)){stack.push(pending);pending=null;}continue;}
+    if(inMeta){if(line===")"){inMeta=false;applyMeta(pending,metaBuf);continue;}metaBuf+=" "+line;continue;}
+    if(line==="{"){if(pending){stack.push(pending);pending=null;}continue;}
+    if(line==="}"){stack.pop();continue;}
+    const cur=stack[stack.length-1];if(!cur)continue;
+    let r=line.match(/^rel\s+([\w:]+)\s*=\s*<([^>]+)>/);if(r){cur.rels[r[1]]=r[2];continue;}
+    let a=line.match(/^(?:uniform\s+)?[\w\[\]0-9]+\s+([\w:]+)\s*=\s*(.+)$/);if(a){cur.attrs[a[1]]=a[2].trim().replace(/^"|"$/g,"");}}
+  return {meta,prims};}
+function applyMeta(p,txt){const m=txt.match(/apiSchemas\s*=\s*\[([^\]]*)\]/);if(m)p.api=[...m[1].matchAll(/"([^"]+)"/g)].map(x=>x[1]);}
+function extentSize(e){const n=(e||"").match(/-?[\d.]+(?:e-?\d+)?/g);if(!n||n.length<6)return null;const v=n.map(Number);return Math.max(v[3]-v[0],v[4]-v[1],v[5]-v[2]);}
+function preflight(src){const {meta,prims}=parse(src);const C=[];const add=(lvl,name,ok,det,warn)=>C.push({lvl,name,ok,det,warn:!!warn});
+  const byPath=Object.fromEntries(prims.map(p=>[p.path,p]));const under=(p,root)=>p.path===root||p.path.startsWith(root+"/");
+  add(1,"defaultPrim set and exists",!!meta.defaultPrim&&!!byPath["/"+meta.defaultPrim],meta.defaultPrim?`defaultPrim = ${meta.defaultPrim}`:"no defaultPrim");
+  const mpu=meta.metersPerUnit?Number(meta.metersPerUnit):null;
+  add(1,"metersPerUnit declared",mpu!==null,mpu!==null?`metersPerUnit = ${mpu}`:"missing: USD then uses its fallback of 0.01 (centimetres); declare it so every tool agrees",true);
+  add(1,"upAxis declared",!!meta.upAxis,meta.upAxis?`upAxis = ${meta.upAxis}`+(meta.upAxis==="Y"?" (Isaac Sim stages default to Z; check the asset is rotated on import)":""):"missing",meta.upAxis==="Y");
+  const bodies=prims.filter(p=>p.api.includes("PhysicsRigidBodyAPI"));
+  add(1,"At least one rigid body",bodies.length>0,`${bodies.length} prim(s) with PhysicsRigidBodyAPI`);
+  for(const b of bodies){const mass=Number(b.attrs["physics:mass"]||0),dens=Number(b.attrs["physics:density"]||0);
+    add(2,`${b.path}: mass or density > 0`,mass>0||dens>0,mass>0?`mass ${mass} kg`:dens>0?`density ${dens}`:"mass 0 or unset: the simulator computes mass from collision volume and a default density, not from the real object");
+    const cols=prims.filter(p=>under(p,b.path)&&p.api.includes("PhysicsCollisionAPI"));
+    add(1,`${b.path}: has collision`,cols.length>0,`${cols.length} collider(s)`);
+    const geom=prims.filter(p=>under(p,b.path)&&/^(Mesh|Cube|Sphere|Cylinder|Capsule|Cone)$/.test(p.type));
+    const bare=geom.filter(g=>!g.api.includes("PhysicsCollisionAPI"));
+    if(bare.length)add(2,`${b.path}: every visible part collides`,false,"no collision on: "+bare.map(g=>g.path).join(", "),true);
+    const dynamic=!(b.attrs["physics:kinematicEnabled"]==="1"||b.attrs["physics:kinematicEnabled"]==="true");
+    for(const c of cols.filter(c=>c.type==="Mesh")){const ap=c.attrs["physics:approximation"]||"none";
+      add(1,`${c.path}: mesh collider usable on ${dynamic?"dynamic":"kinematic"} body`,!(dynamic&&ap==="none"),`approximation = ${ap}`+(dynamic&&ap==="none"?": triangle-mesh collision isn't simulated on dynamic bodies; use convexHull or convexDecomposition":""));}
+    for(const c of cols){const t=c.rels["material:binding:physics"];const mat=t&&byPath[t];
+      add(2,`${c.path}: physics material bound`,!!(mat&&mat.api.includes("PhysicsMaterialAPI")),t?(mat?`→ ${t}`:`→ ${t} (target does not exist)`):"no material:binding:physics");
+      if(mat){const s=Number(mat.attrs["physics:staticFriction"]),d=Number(mat.attrs["physics:dynamicFriction"]);
+        add(2,`${mat.path}: friction plausible`,s>=0&&s<=2&&d>=0&&d<=2&&d<=s,`static ${isNaN(s)?"unset":s}, dynamic ${isNaN(d)?"unset":d}`+(d>s?": dynamic friction above static":""));}}}
+  const joints=prims.filter(p=>/Joint$/.test(p.type));
+  for(const j of joints){const b0=j.rels["physics:body0"],b1=j.rels["physics:body1"];
+    add(2,`${j.path}: bodies exist`,!!(b0&&b1&&byPath[b0]&&byPath[b1]),`body0 ${b0||"unset"}, body1 ${b1||"unset"}`);
+    if(/Revolute|Prismatic/.test(j.type)){const lo=Number(j.attrs["physics:lowerLimit"]),hi=Number(j.attrs["physics:upperLimit"]);
+      add(3,`${j.path}: limits set`,!isNaN(lo)&&!isNaN(hi)&&lo<hi,`lower ${isNaN(lo)?"unset":lo}, upper ${isNaN(hi)?"unset":hi}`);}}
+  const sizes=prims.map(p=>extentSize(p.attrs.extent)).filter(x=>x!==null);
+  if(sizes.length){const s=Math.max(...sizes)*(mpu??0.01);add(2,"Real-world size plausible (5 mm – 5 m)",s>=0.005&&s<=5,`largest extent ${s.toFixed(3)} m`+(mpu===null?" (using the USD fallback of 0.01 m per unit)":"")+(s>5&&mpu===1?": values look like centimetres with metersPerUnit = 1":""));}
+  const kind=joints.length?"Rigid-articulated":"Rigid";
+  const levelOk=l=>C.filter(c=>c.lvl<=l&&!c.warn).every(c=>c.ok);
+  const level=levelOk(3)&&joints.length?"Articulation ready":levelOk(2)?"Contact ready":levelOk(1)?"Loads and falls (level 1)":"Not simulation-ready";
+  return {C,kind,level,prims:prims.length};}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=id=>document.getElementById(id);
+function render(){const r=preflight($("usd").value);const fails=r.C.filter(c=>!c.ok&&!c.warn).length;
+  $("lvl").textContent=`${r.kind} · ${r.level}`;
+  $("out").innerHTML=`<p class="small">${r.prims} prims · ${r.C.length} checks · ${fails} failing</p>`+r.C.map(c=>`<div class="chk"><span class="pf ${c.ok?"ok":c.warn?"wa":"no"}">${c.ok?"PASS":c.warn?"WARN":"FAIL"}</span><div><b>${esc(c.name)}</b><div class="det">${esc(c.det)}</div></div></div>`).join("");}
+function selfTest(){const T=[];const ok=(n,c)=>T.push([n,!!c]);
+  const a=preflight(SAMPLES[0]),b=preflight(SAMPLES[1]),c=preflight(SAMPLES[2]);
+  ok("mug: all checks pass",a.C.every(x=>x.ok));ok("mug: contact ready",a.level==="Contact ready");
+  ok("cabinet: classified articulated",b.kind==="Rigid-articulated");ok("cabinet: articulation ready",b.level==="Articulation ready");
+  ok("missing metersPerUnit warns and uses 0.01",(()=>{const r=preflight(SAMPLES[0].replace("    metersPerUnit = 1\n",""));return r.C.some(x=>x.name==="metersPerUnit declared"&&x.warn&&!x.ok)&&r.C.some(x=>/size plausible/.test(x.name)&&!x.ok);})());
+  ok("broken: zero mass caught",c.C.some(x=>/mass or density/.test(x.name)&&!x.ok));
+  ok("broken: triangle mesh on dynamic body caught",c.C.some(x=>/mesh collider usable/.test(x.name)&&!x.ok));
+  ok("broken: missing material target caught",c.C.some(x=>/material bound/.test(x.name)&&/does not exist/.test(x.det)));
+  ok("broken: 10 m mug caught",c.C.some(x=>/size plausible/.test(x.name)&&!x.ok));
+  ok("broken: uncollided handle warned",c.C.some(x=>/every visible part/.test(x.name)&&x.warn));
+  ok("reversed joint limits fail",preflight(SAMPLES[1].replace("lowerLimit = 0","lowerLimit = 120")).C.some(x=>/limits set/.test(x.name)&&!x.ok));
+  ok("dynamic > static friction fails",preflight(SAMPLES[0].replace("dynamicFriction = 0.5","dynamicFriction = 0.9")).C.some(x=>/friction plausible/.test(x.name)&&!x.ok));
+  const p=T.filter(t=>t[1]).length;$("self").textContent=`Self-tests: pass ${p}, fail ${T.length-p}`+(p<T.length?" ("+T.filter(t=>!t[1]).map(t=>t[0]).join("; ")+")":"");}
+$("pick").onchange=()=>{$("usd").value=SAMPLES[+$("pick").value];render();};
+$("reset").onclick=()=>{$("usd").value=SAMPLES[+$("pick").value];render();};
+$("run").onclick=render;
+$("usd").value=SAMPLES[0];selfTest();render();
+</script>
+</body>
+</html>
