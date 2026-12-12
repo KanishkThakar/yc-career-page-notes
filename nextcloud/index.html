@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Twelve open roles, zero job postings · a job sample by Kanishk Thakar</title>
+<meta name="description" content="nextcloud.com/jobs/ lists 12 open roles, but marks each one up as an FAQ Question and publishes 0 JobPosting entries (check: pass 0, fail 12). A tested JSON-LD fix, a passive audit, and an in-browser Task Processing request checker for the AI integration role.">
+<meta property="og:title" content="Twelve open roles. Search engines are told they are FAQ questions.">
+<meta property="og:description" content="A JobPosting fix with a check (pass 12, fail 0 on a patched copy) and an in-browser Task Processing request checker. Job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/nextcloud/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0082c9;--blue2:#0a92dc;--sky:#dbedf7;--navy:#0f0833;--navy2:#0c0726;--ink:#0f0833;--body:#3b3f4f;--mute:#6c6c6c;--line:#dfdfdf;--bg:#fff;--soft:#f4f9fc;--red:#d0312d;--green:#1a7f37;--warn:#a15c00;--r:8px;--sans:"Inter",system-ui,-apple-system,Segoe UI,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.65 var(--sans)}
+a{color:var(--blue)}a:hover{color:var(--navy)}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{background:var(--navy2);color:#cfd3e6;font:500 .8rem/1.5 var(--mono);padding:.6rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}.bar b{color:#fff}
+h1,h2,h3{color:var(--ink);line-height:1.15;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(1.9rem,5.2vw,3.1rem);font-weight:700;margin:.9rem 0 1rem}
+h2{font-size:clamp(1.5rem,3.6vw,2.15rem);font-weight:700;margin:.4rem 0 1rem}
+h3{font-size:1.08rem;font-weight:600;margin:0 0 .4rem}
+.kicker{font:600 .78rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--blue)}
+section{padding:3.4rem 0;border-bottom:1px solid var(--line)}
+.hero{background:linear-gradient(160deg,var(--navy) 0%,#13306b 60%,var(--blue) 140%);color:#dfe6f5;border:0}
+.hero h1{color:#fff}.hero .kicker{color:#8fd3ff}.hero .lead{color:#e6ecf8}
+.quote{font:.86rem/1.6 var(--mono);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-left:3px solid #1cafff;border-radius:var(--r);padding:.9rem 1rem;color:#fff;white-space:pre-wrap;word-break:break-word}
+.qsrc{font-size:.82rem;color:#b9c3dc;margin:.45rem 0 0}.qsrc a{color:#8fd3ff}
+.lead{font-size:1.08rem;max-width:46rem}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem}
+.btn{display:inline-block;padding:.7rem 1.25rem;border-radius:25px;font-weight:600;text-decoration:none;font-size:.95rem;border:2px solid transparent;cursor:pointer;font-family:var(--sans)}
+.btn.p{background:var(--blue);color:#fff}.btn.p:hover{background:var(--blue2);color:#fff}
+.btn.s{border-color:#fff;color:#fff}.btn.s:hover{background:#fff;color:var(--navy)}
+.btn.o{border-color:var(--blue);color:var(--blue);background:#fff}.btn.o:hover{background:var(--sky)}
+code,.mono{font-family:var(--mono);font-size:.88em}
+code{background:var(--sky);border-radius:4px;padding:.08rem .35rem;color:var(--navy);overflow-wrap:anywhere}
+pre{background:var(--navy2);border-radius:var(--r);padding:1rem;overflow-x:auto;font:.78rem/1.6 var(--mono);color:#e2e8f0;margin:1rem 0}
+pre code{background:none;padding:0;color:inherit}
+.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(14.5rem,1fr));gap:.75rem;margin-top:1rem}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:1rem}
+.ev .card{font:.78rem/1.55 var(--mono);background:#fff}
+.ev .n{color:var(--mute);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em}
+.ev .u{color:var(--ink);word-break:break-word;margin:.25rem 0;font-weight:600}
+.bad{color:var(--red);font-weight:600}.ok{color:var(--green);font-weight:600}.warn{color:var(--warn);font-weight:600}
+.tw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:.9rem}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:.6rem .55rem;text-align:left;vertical-align:top}
+.tbl th{color:var(--ink);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;background:var(--soft)}
+details{background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:.9rem 1rem;margin-top:1.25rem}
+summary{cursor:pointer;color:var(--ink);font-weight:600}
+details li,details p{font-size:.92rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem;margin-top:1.25rem}
+.fit p{margin:0;font-size:.94rem}
+.lab{background:#fff;border:1px solid var(--line);border-radius:15px;padding:1rem;margin-top:1.25rem;box-shadow:0 6px 24px rgba(15,8,51,.06)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.9rem}
+label{display:block;font-weight:600;color:var(--ink);font-size:.86rem;margin:.6rem 0 .25rem}
+select,input[type=text],textarea{width:100%;font:.84rem/1.5 var(--mono);padding:.55rem .65rem;border:1px solid #c9cfd8;border-radius:var(--r);color:var(--navy);background:#fff}
+textarea{min-height:12rem;resize:vertical}
+select:focus,input:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.hint{font-size:.8rem;color:var(--mute);margin:.25rem 0 0}
+.out{font:.8rem/1.55 var(--mono);background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:.75rem;margin-top:.75rem;white-space:pre-wrap;word-break:break-word}
+.out .bad,.out .ok,.out .warn{font-weight:600}
+.pill{display:inline-block;font:600 .72rem/1 var(--mono);padding:.3rem .55rem;border-radius:25px;background:var(--sky);color:var(--navy);margin:.15rem .25rem .15rem 0}
+.cta{background:var(--navy);color:#dfe6f5;border:0}.cta h2{color:#fff}.cta a{color:#8fd3ff}
+footer{padding:2rem 0;font-size:.85rem;color:var(--mute)}
+@media (max-width:480px){.tbl{font-size:.8rem}.tbl th,.tbl td{padding:.45rem .35rem}pre{font-size:.72rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span><b>Independent engineering work sample</b> · not affiliated with Nextcloud</span><span>Kanishk Thakar · 12 Dec 2026 · for Back-end Engineer Integration and AI (PHP/Python)</span></div></div>
+
+<section class="hero"><div class="wrap">
+<div class="kicker">nextcloud.com/jobs/ · checked 11 Dec 2026, 20:53 UTC</div>
+<div class="quote" style="margin-top:1rem">“We post new vacancies regularly, so it is worth having a look every now and then, if you don’t find a suitable vacancy first time around.”</div>
+<p class="qsrc">Nextcloud jobs FAQ, “How do I apply for a job?”, <a href="https://nextcloud.com/jobs/">nextcloud.com/jobs/</a></p>
+<h1>Twelve roles are open.<br>The page tells search engines they are twelve FAQ questions.</h1>
+<p class="lead">Each open role on the jobs page is marked up as a <code style="background:rgba(255,255,255,.15);color:#fff">schema.org/Question</code>, and the page publishes no <code style="background:rgba(255,255,255,.15);color:#fff">JobPosting</code> at all, so job search features have nothing to list. Thirteen closed roles are still in the HTML too, hidden with a CSS class. I wrote the fix and a check for it. For the AI integration role itself, I built an in-browser checker for Task Processing requests: pick one of the 23 built-in task types, and it validates your input against the documented shape and writes the OCS call.</p>
+<div class="btns"><a class="btn p" href="#demo">Try the Task Processing checker</a><a class="btn s" href="#found">See the evidence</a></div>
+</div></section>
+
+<section id="evidence"><div class="wrap">
+<div class="kicker">Live evidence · 11 Dec 2026, 20:53 and 20:54 UTC · same result both runs</div>
+<h2>What the page says about each open role</h2>
+<p>From <code>python3 check_jobs.py https://nextcloud.com/jobs/</code>. A “visible” role is an accordion after the “Open positions” heading without the <code>hidden</code> class.</p>
+<div class="ev" id="evgrid"></div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<div class="kicker">What I found</div>
+<h2>Twelve open roles. Zero job postings.</h2>
+<p>The jobs page is built from WPBakery accordions. The same accordion is used for the seven “FAQs applying with Nextcloud” answers and for every role under “Open positions”, and it carries <code>itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"</code>. So the page’s structured data says it has 32 questions: 7 real ones, 12 open roles and 13 closed roles. None of them sit inside an <code>FAQPage</code>, and the page’s only JSON-LD block is Yoast’s WebPage, image and breadcrumb graph.</p>
+<p>That matters for hiring. Google’s job search experience reads <code>JobPosting</code> data; a role described as a question isn’t eligible. The 13 closed roles (Junior Account Manager, Working Students Engineering, five marketing roles and others) are hidden with <code>.hidden{display:none}</code> but stay in the HTML, so a crawler still reads their text on a page where a visitor can’t see them.</p>
+<div class="tw"><table class="tbl">
+<thead><tr><th>Checked 11 Dec 2026</th><th>nextcloud.com/jobs/ today</th><th>Patched copy (fix applied)</th></tr></thead>
+<tbody>
+<tr><td>HTTP status</td><td>200, self-canonical</td><td>unchanged</td></tr>
+<tr><td>Visible open roles</td><td>12</td><td>12</td></tr>
+<tr><td><code>JobPosting</code> entries</td><td class="bad">0</td><td class="ok">12</td></tr>
+<tr><td>Job accordions marked <code>schema.org/Question</code></td><td class="bad">25 (12 open + 13 closed)</td><td class="ok">0</td></tr>
+<tr><td>Question items on the page</td><td>32, none inside an <code>FAQPage</code></td><td>7 (the real FAQ)</td></tr>
+<tr><td>Closed roles still in the HTML</td><td class="warn">13, hidden by CSS</td><td>13 (delete them in WPBakery)</td></tr>
+<tr><td><code>check_jobs.py</code></td><td class="bad">pass 0, fail 12</td><td class="ok">pass 12, fail 0</td></tr>
+</tbody></table></div>
+
+<details><summary>Full audit (passive, 11–12 Dec 2026)</summary>
+<div id="audit">
+<p><b>Routing / SEO.</b> robots.txt is Yoast’s default (<code>Disallow:</code> empty) and names <code>/sitemap_index.xml</code>: 11 sub-sitemaps, 2,395 URLs, 0 duplicates. <span id="sm">I fetched all 2,395 (concurrency 4): 2,387 answer 200 directly and are self-canonical; 8 are listed at an old URL that 301s (3 of them through two hops, for example <code>/order/</code> → <code>/get-a-quote/</code> and <code>/hub26-summer/</code> → <code>/hub27-winter/</code>). Every page has a title, og:image and og:url and the same <code>index, follow</code> robots meta; 2,364 carry hreflang links. 1,420 pages have no meta description, 1,499 titles run past 60 characters, and 257 pages share a title with another page (mostly blog posts translated without a translated title). 2,394 pages have exactly one h1 (the Hub 26 summer webinar page has none). 2,493 of 2,499 JSON-LD blocks parse; the 6 that don’t are all on event pages.</span> <code>http://</code> answers 308 to https; a made-up path returns a real 404.</p>
+<p><b>Links.</b> 203 unique links on home, pricing, install, enterprise and jobs: 202 return 200. The one other is an embedded Vimeo player URL on the homepage that returns 401 to a script (likely a referrer-restricted embed, not necessarily broken for visitors).</p>
+<p><b>Accessibility basics.</b> All 5 key pages set <code>lang="en-US"</code> and have one h1. Images without an alt attribute: 16 on home, 16 on pricing, 0 on install, enterprise and jobs. On each page 13 form controls have no <code>label for</code>, <code>aria-label</code> or <code>title</code>: the site search box and 12 cookie-banner checkboxes (they may be visually labelled; worth a screen-reader pass). Heading levels skip 2–5 times per page; the jobs page goes h2 → h4 for every role.</p>
+<p><b>Performance basics.</b> The jobs page HTML is 220 KB with 17 external scripts and 8 stylesheets in the document, jQuery and jQuery Migrate loaded without <code>defer</code> in the head. Home: 244 KB, 24 scripts, 17 stylesheets.</p>
+<p><b>Passive security hygiene.</b> HSTS with preload, a detailed CSP with <code>frame-ancestors</code>, <code>X-Content-Type-Options: nosniff</code> and <code>Referrer-Policy: same-origin</code> are set. No <code>Permissions-Policy</code>. <code>/.well-known/security.txt</code> returns 404 (Nextcloud runs a HackerOne programme, which a security.txt could point to).</p>
+<p><b>Functional check.</b> The jobs accordions open and close with buttons that carry <code>aria-expanded</code> and <code>aria-controls</code>. Every role has a stable id (for example <code>#backend-engineer-integration-ai</code>), except VP Finance, whose id is <code>toggle_id_vp-finance</code>, the plugin’s auto-generated form.</p>
+</div></details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<div class="kicker">The fix</div>
+<h2>Describe each open role as a JobPosting.</h2>
+<p><code>gen_jobposting.py</code> reads the jobs page, takes each visible role under “Open positions” and writes one JSON-LD <code>@graph</code> of <code>JobPosting</code> entries: title, the role’s own HTML as the description, Nextcloud GmbH as the hiring organization, <code>jobLocationType: TELECOMMUTE</code> with the Berlin office from the imprint, <code>directApply: false</code> (you apply by email) and a URL with the role’s anchor. It also removes the Question microdata from all 25 job accordions, open or closed, and leaves the seven real FAQ answers alone.</p>
+<p>It doesn’t guess what the page doesn’t say. <code>datePosted</code> falls back to the page’s <code>dateModified</code> (2026-11-13) and no employment type or countries are added. Nextcloud should fill in the real posting date and, for fully remote roles, <code>applicantLocationRequirements</code>. In WordPress the output can go into a Raw HTML element on the page or into a small <code>wp_head</code> hook; the closed roles are better deleted than hidden.</p>
+<pre><code>jobs = []
+for m in TOGGLE.finditer(page):            # WPBakery vc_toggle accordions
+    if m.start() &lt; page.find('Open positions'): continue
+    out = out.replace(m.group(0), strip_question_microdata(m.group(0)), 1)
+    if 'hidden' in m.group('cls').split(): continue        # closed role: no JobPosting
+    jobs.append({"@type": "JobPosting", "title": title, "description": body_html,
+                 "datePosted": page_date_modified, "hiringOrganization": NEXTCLOUD_GMBH,
+                 "jobLocationType": "TELECOMMUTE", "jobLocation": BERLIN_OFFICE,
+                 "directApply": False, "url": f"https://nextcloud.com/jobs/#{job_id}"})
+head += '&lt;script type="application/ld+json"&gt;' + json.dumps({"@context": "https://schema.org", "@graph": jobs}) + '&lt;/script&gt;'</code></pre>
+<p>The check (<code>check_jobs.py</code>) fails a visible role if it is marked as a Question, has no JobPosting with a matching title, or the JobPosting lacks title, description, datePosted, hiringOrganization or a location.</p>
+<pre><code>$ python3 check_jobs.py https://nextcloud.com/jobs/          # live, 11 Dec 2026 20:54 UTC
+FAIL Back-end Engineer Integration and AI (PHP/Python) (#backend-engineer-integration-ai): marked up as schema.org/Question; no JobPosting
+...
+visible positions 12 | JobPosting blocks 0 | pass 0, fail 12
+
+$ python3 gen_jobposting.py jobs.html patched.html &amp;&amp; python3 check_jobs.py patched.html
+12 JobPosting entries, datePosted=2026-11-13
+pass Developer Relations Engineer
+...
+visible positions 12 | JobPosting blocks 12 | pass 12, fail 0</code></pre>
+<p>One line proves it after deploy:</p>
+<pre><code>curl -s https://nextcloud.com/jobs/ | grep -o '"@type":"JobPosting"' | wc -l    # today 0, after the fix 12</code></pre>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<div class="kicker">For the job itself</div>
+<h2>Task Processing request checker</h2>
+<p>The role is about wiring LLMs, speech-to-text and image services into Nextcloud. Most of that goes through the Task Processing API, where every task type has a fixed input shape and file slots take Nextcloud file IDs, not data. This checker uses the 23 built-in task types and shapes from the <a href="https://docs.nextcloud.com/server/latest/developer_manual/digging_deeper/task_processing.html">developer manual</a> and the <code>/ocs/v2.php/taskprocessing/schedule</code> request body from <code>core/openapi.json</code>. It runs in your browser and sends nothing.</p>
+<div class="lab">
+<div class="row">
+<div><label for="tt">Task type</label><select id="tt"></select><p class="hint" id="ttd"></p></div>
+<div><label for="app">appId</label><input type="text" id="app" value="assistant"><label for="cid">customId (optional)</label><input type="text" id="cid" value=""></div>
+</div>
+<label for="inp">input (JSON object)</label>
+<textarea id="inp" spellcheck="false"></textarea>
+<p class="hint">Text and Enum take strings, Number takes a number, Image/Audio/Video/File take a file ID (integer), ListOf… takes an array. For chat types, each <code>history</code> item is itself a JSON string.</p>
+<div class="btns" style="margin-top:.8rem"><button class="btn p" id="go">Check request</button><button class="btn o" id="ex">Load example</button><button class="btn o" id="brk">Load a broken one</button></div>
+<div class="out" id="res" aria-live="polite"></div>
+<label for="curl">OCS call</label>
+<pre id="curl" style="margin-top:.3rem"><code></code></pre>
+</div>
+<div class="lab">
+<h3>Read a task response</h3>
+<p class="hint" style="margin-top:0">Paste the <code>ocs.data.task</code> object from <code>GET /ocs/v2.php/taskprocessing/task/{id}</code>. It tells you whether to keep polling, the progress and ETA, and which output file IDs to download.</p>
+<label for="tin">task JSON</label>
+<textarea id="tin" spellcheck="false" style="min-height:9rem"></textarea>
+<div class="btns" style="margin-top:.8rem"><button class="btn p" id="rd">Read task</button></div>
+<div class="out" id="tout" aria-live="polite"></div>
+</div>
+<p style="margin-top:1rem"><b>How it works.</b> The type list and shapes are a JSON table copied from the manual. The checker parses your input, flags missing keys, unknown keys and wrong value types, checks chat <code>history</code> items parse as JSON with a valid role and that <code>tools</code>/<code>tool_message</code> are JSON arrays, then builds the POST body (<code>input</code>, <code>type</code>, <code>appId</code>, optional <code>customId</code>) and the curl with <code>OCS-APIRequest: true</code>. The reader maps the status string to “poll again” or “done” and lists output file IDs with their <code>/tasks/{taskId}/file/{fileId}</code> download path. Self-tests: <span id="st">running…</span></p>
+</div></section>
+
+<section><div class="wrap">
+<div class="kicker">Back-end Engineer Integration and AI (PHP/Python) · remote</div>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I study Data Science at NMIMS and build AI pipelines for client projects.</p>
+<div class="grid2 fit">
+<div class="card"><h3>“Experience with speech, vision, or NLP integrations (e.g. Whisper, OCR, embeddings)”</h3><p>I built an on-device speech-to-speech pipeline (ASR, LLM and TTS on MLX) that streams 24 kHz PCM over WebSockets with interruption and session memory, and OCR pipelines with PaddleOCR, OpenCV and FastAPI.</p></div>
+<div class="card"><h3>“Experience with Python for AI/ML integrations”</h3><p>At Taiuo Tech I build FastAPI + Next.js skin-analysis workflows for US clients with local vision models, photo-quality gates and structured response validation, the same input-shape discipline the checker above enforces.</p></div>
+<div class="card"><h3>“Understanding of containerization (Docker) and model deployment workflows”</h3><p>I run local models behind APIs (Ollama for my voice agents, local vision models at Taiuo) and work with Python, TypeScript, PostgreSQL and Docker. I evaluate them too: a Hindi voice LoRA lab measured WER, CER and timing.</p></div>
+<div class="card"><h3>“Technical experience with PHP and a bit of HTML, CSS, JavaScript”</h3><p>HTML, CSS and JavaScript/TypeScript are daily tools for me, and this page’s fix reads a WordPress page’s markup. PHP is the part I’d learn on your server code; I’d start with the Task Processing providers.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>I can overlap with European or US hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the jobs page to list its roles this week?</h2>
+<p>I can ship the JSON-LD block, the check in CI and the cleanup of the 13 closed roles, then help on Task Processing integrations.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/nextcloud">code for this page</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 11–12 Dec 2026. Not affiliated with Nextcloud. Nextcloud did not commission or review it.</div></footer>
+
+<script>
+(function(){
+var ROLES=[["Developer Relations Engineer","developer-relations-engineer"],["Event & Trade Show Manager","event-trade-show-manager"],["VP Finance","toggle_id_vp-finance"],["Financial Analyst","financial-analyst"],["Account managers - Focus on farming","account-managers"],["Account Manager – New Business Team","account-manager-new-business"],["Channel Marketing Manager","channel-marketing-manager"],["Software Engineers (Frontend / JavaScript)","engineers-frontend-javascript"],["PHP back-end engineer","php-backend-developer"],["Sales Engineer/ Consultant","sales-engineer-consultant"],["Back-end Engineer Integration and AI (PHP/Python)","backend-engineer-integration-ai"],["Senior Software Engineers – JavaScript / PHP / C++ – Euro-Office","senior-software-engineers-euro-office"]];
+var g=document.getElementById('evgrid');
+ROLES.forEach(function(r,i){var d=document.createElement('div');d.className='card';d.innerHTML='<div class="n">open role '+(i+1)+' of 12</div><div class="u"></div><div>#'+r[1]+'</div><div>itemtype: <span class="bad">schema.org/Question</span></div><div>JobPosting: <span class="bad">none</span></div>';d.querySelector('.u').textContent=r[0];g.appendChild(d);});
+var c=document.createElement('div');c.className='card';c.innerHTML='<div class="n">closed roles still in the HTML</div><div class="u">13 hidden accordions</div><div>class="… hidden" → display:none</div><div>itemtype: <span class="bad">schema.org/Question</span></div>';g.appendChild(c);
+
+var T={"core:text2text": {"d": "This task allows passing an arbitrary prompt to the language model.", "in": {"input": "Text"}, "out": {"output": "Text"}}, "core:text2text:chat": {"d": "This task allows chatting with the language model.", "in": {"system_prompt": "Text", "input": "Text", "history": "ListOfTexts"}, "out": {"output": "Text"}}, "core:text2text:chatwithtools": {"d": "This task allows chatting with the language model with tools calling support.", "in": {"system_prompt": "Text", "input": "Text", "tool_message": "Text", "history": "ListOfTexts", "tools": "Text"}, "out": {"output": "Text", "tool_calls": "Text"}}, "core:text2text:multimodal-chatwithtools": {"d": "This task allows chatting with the language model with tools calling support and file attachments.", "in": {"system_prompt": "Text", "input": "Text", "input_attachments": "ListOfFiles", "tool_message": "Text", "history": "ListOfTexts", "tools": "Text"}, "out": {"output": "Text", "output_attachments": "ListOfFiles", "tool_calls": "Text"}}, "core:contextagent:interaction": {"d": "This task allows chatting with an agent.", "in": {"input": "Text", "confirmation": "Number", "conversation_token": "Text"}, "out": {"output": "Text", "conversation_token": "Text", "actions": "Text"}}, "core:contextagent:multimodal-interaction": {"d": "This task allows chatting with an agent using file attachments.", "in": {"input": "Text", "input_attachments": "ListOfFiles", "confirmation": "Number", "conversation_token": "Text", "memories": "ListOfTexts"}, "out": {"output": "Text", "output_attachments": "ListOfFiles", "conversation_token": "Text", "actions": "Text", "sources": "ListOfTexts"}}, "core:text2text:formalization": {"d": "This task will reformulate the passed input text to be more formal in tone.", "in": {"input": "Text"}, "out": {"output": "Text"}}, "core:text2text:headline": {"d": "This task will generate a headline for the passed input text.", "in": {"input": "Text"}, "out": {"output": "Text"}}, "core:text2text:improve": {"d": "This task will improve the passed input text based on instructions.", "in": {"input": "Text", "instructions": "Text"}, "out": {"output": "Text"}}, "core:text2text:reformulation": {"d": "This task will reformulate the passed input text arbitrarily.", "in": {"input": "Text"}, "out": {"output": "Text"}}, "core:text2text:simplification": {"d": "This task will reformulate the passed input text to be very easy to understand, e.g. by children.", "in": {"input": "Text"}, "out": {"output": "Text"}}, "core:text2text:summary": {"d": "This task will summarize the passed input text.", "in": {"input": "Text"}, "out": {"output": "Text"}}, "core:text2text:topics": {"d": "This task will generate a comma-separated list of topics for the passed input text.", "in": {"input": "Text"}, "out": {"output": "Text"}}, "core:text2text:translate": {"d": "This task will translate text from one language to another.", "in": {"input": "Text", "origin_language": "Enum", "target_language": "Enum"}, "out": {"output": "Text"}}, "core:audio2text": {"d": "This task type is for transcribing audio to text.", "in": {"input": "Audio"}, "out": {"output": "Text"}}, "core:audio2text:subtitles": {"d": "This task type is for transcribing audio or video to a subtitles file.", "in": {"input": "File"}, "out": {"output": "File"}}, "core:text2image": {"d": "This task type is for generating images from text prompts.", "in": {"input": "Text", "numberOfImages": "Number"}, "out": {"output": "ListOfImages"}}, "core:image2image": {"d": "This task type is for editing images based on a text description of the changes.", "in": {"input": "ListOfImages", "prompt": "Text"}, "out": {"output": "Image"}}, "core:text2text:changetone": {"d": "This task type is for reformulating a text, changing its tone.", "in": {"input": "Text", "tone": "Enum"}, "out": {"output": "Text"}}, "core:text2text:proofread": {"d": "This task type is for proofreading a text, checking it for grammar and spelling mistakes.", "in": {"input": "Text"}, "out": {"output": "Text"}}, "core:text2speech": {"d": "This task type is for generating speech from text prompts.", "in": {"input": "Text"}, "out": {"speech": "Audio"}}, "core:analyze-images": {"d": "This task type is for analyzing images.", "in": {"input": "Text", "images": "ListOfImages"}, "out": {"output": "Text"}}, "core:image2text:ocr": {"d": "This task type is for extracting text from files using OCR.", "in": {"input": "ListOfFiles"}, "out": {"output": "ListOfTexts"}}};
+var LIST={ListOfNumbers:'number',ListOfTexts:'string',ListOfImages:'id',ListOfAudio:'id',ListOfVideo:'id',ListOfFiles:'id'};
+var FILE={Image:1,Audio:1,Video:1,File:1};
+var EX={'core:text2text':{input:'Write a two-line release note for Nextcloud Hub.'},
+'core:text2text:chat':{system_prompt:'You are Nextcloud Assistant.',input:'And in German?',history:['{"role":"human","content":"Say hello"}','{"role":"assistant","content":"Hello!"}']},
+'core:text2text:chatwithtools':{system_prompt:'You can look up calendar events.',input:'What is on my calendar tomorrow?',tool_message:'[]',history:[],tools:'[{"type":"function","function":{"name":"list_events","parameters":{"type":"object","properties":{"day":{"type":"string"}}}}}]'},
+'core:text2text:translate':{input:'Guten Morgen',origin_language:'de',target_language:'en'},
+'core:audio2text':{input:4211},'core:audio2text:subtitles':{input:4212},'core:text2image':{input:'A lighthouse at dusk',numberOfImages:2},
+'core:image2text:ocr':{input:[5310,5311]},'core:analyze-images':{input:'What does this whiteboard say?',images:[5320]},
+'core:text2text:improve':{input:'pls fix this sentense',instructions:'Fix spelling only.'},'core:text2text:changetone':{input:'Send it now.',tone:'friendly'},
+'core:contextagent:interaction':{input:'Create a Talk room called Launch',confirmation:0,conversation_token:''},'core:image2image':{input:[5330],prompt:'Make the sky blue'}};
+var BROKEN={type:'core:audio2text',input:{input:'https://cloud.example.com/s/meeting.mp3',language:'en'}};
+var sel=document.getElementById('tt');
+Object.keys(T).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;sel.appendChild(o);});
+function example(k){if(EX[k])return EX[k];var o={};Object.keys(T[k].in).forEach(function(s){var ty=T[k].in[s];o[s]=ty==='Number'?1:FILE[ty]?1001:LIST[ty]?(LIST[ty]==='string'?[]:[1001]):ty==='Enum'?'':'Some text';});return o;}
+function show(){var k=sel.value;document.getElementById('ttd').textContent=T[k].d+' Input: '+Object.keys(T[k].in).map(function(s){return s+' ('+T[k].in[s]+')';}).join(', ')+'.';}
+function load(k,obj){sel.value=k;show();document.getElementById('inp').value=JSON.stringify(obj||example(k),null,2);run();}
+function isInt(v){return typeof v==='number'&&Math.floor(v)===v&&v>0;}
+function check(k,inp){var errs=[],warns=[];var sh=T[k].in;
+ if(inp===null||typeof inp!=='object'||Array.isArray(inp)){errs.push('input must be a JSON object keyed by the shape names');return {errs:errs,warns:warns};}
+ Object.keys(sh).forEach(function(s){var ty=sh[s],v=inp[s];
+  if(!(s in inp)){errs.push('missing "'+s+'" ('+ty+')');return;}
+  if(ty==='Text'||ty==='Enum'){if(typeof v!=='string')errs.push('"'+s+'" must be a string ('+ty+')');}
+  else if(ty==='Number'){if(typeof v!=='number')errs.push('"'+s+'" must be a number');}
+  else if(FILE[ty]){if(!isInt(v))errs.push('"'+s+'" must be a Nextcloud file ID (positive integer), got '+JSON.stringify(v).slice(0,60)+(typeof v==='string'&&/^https?:/.test(v)?'. Upload the file first and pass its ID':''));}
+  else if(LIST[ty]){if(!Array.isArray(v)){errs.push('"'+s+'" must be an array ('+ty+')');}else v.forEach(function(x,i){if(LIST[ty]==='string'&&typeof x!=='string')errs.push('"'+s+'"['+i+'] must be a string');if(LIST[ty]==='number'&&typeof x!=='number')errs.push('"'+s+'"['+i+'] must be a number');if(LIST[ty]==='id'&&!isInt(x))errs.push('"'+s+'"['+i+'] must be a file ID');});}
+ });
+ Object.keys(inp).forEach(function(s){if(!(s in sh))warns.push('"'+s+'" is not in the documented input shape of '+k+'; the provider may ignore it');});
+ if(Array.isArray(inp.history)&&sh.history){inp.history.forEach(function(h,i){if(typeof h!=='string')return;try{var o=JSON.parse(h);if(['human','assistant','tool'].indexOf(o.role)<0)errs.push('history['+i+'].role must be human, assistant or tool');if(typeof o.content!=='string')errs.push('history['+i+'].content must be a string');if(o.role==='tool'&&!o.tool_call_id)errs.push('history['+i+'] is a tool message without tool_call_id');}catch(e){errs.push('history['+i+'] is not a JSON string');}});}
+ ['tools','tool_message'].forEach(function(s){if(sh[s]&&typeof inp[s]==='string'){try{if(!Array.isArray(JSON.parse(inp[s])))errs.push('"'+s+'" must hold a JSON array');}catch(e){errs.push('"'+s+'" is not valid JSON');}}});
+ if(sh.confirmation&&typeof inp.confirmation==='number'&&[0,1].indexOf(inp.confirmation)<0)errs.push('"confirmation" is a boolean integer: 0 or 1');
+ if(sh.numberOfImages&&typeof inp.numberOfImages==='number'&&!(isInt(inp.numberOfImages)))errs.push('"numberOfImages" must be a positive whole number');
+ return {errs:errs,warns:warns};}
+function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+function run(){var k=sel.value,res=document.getElementById('res'),raw=document.getElementById('inp').value,inp;
+ try{inp=JSON.parse(raw);}catch(e){res.innerHTML='<span class="bad">Not valid JSON:</span> '+esc(e.message);document.querySelector('#curl code').textContent='';return;}
+ var r=check(k,inp),app=document.getElementById('app').value.trim(),cid=document.getElementById('cid').value.trim();
+ if(!app)r.errs.push('appId is required by the schedule endpoint');
+ var h=r.errs.length?'<span class="bad">'+r.errs.length+' problem'+(r.errs.length>1?'s':'')+'</span>\n'+r.errs.map(function(e){return '✗ '+esc(e);}).join('\n'):'<span class="ok">Input matches the documented shape of '+esc(k)+'.</span>';
+ if(r.warns.length)h+='\n<span class="warn">'+r.warns.length+' note'+(r.warns.length>1?'s':'')+'</span>\n'+r.warns.map(function(e){return '! '+esc(e);}).join('\n');
+ res.innerHTML=h;
+ var body={input:inp,type:k,appId:app};if(cid)body.customId=cid;
+ var b=JSON.stringify(body).replace(/'/g,"'\\''");
+ document.querySelector('#curl code').textContent=(r.errs.length?'# fix the problems above before sending\n':'')+"curl -u \"$NC_USER:$NC_APP_PASSWORD\" \\\n  -H 'OCS-APIRequest: true' -H 'Accept: application/json' -H 'Content-Type: application/json' \\\n  -X POST https://cloud.example.com/ocs/v2.php/taskprocessing/schedule \\\n  -d '"+b+"'\n\n# then poll: GET /ocs/v2.php/taskprocessing/task/{id}";}
+var TERM={STATUS_SUCCESSFUL:'done: read output',STATUS_FAILED:'done: failed',STATUS_CANCELLED:'done: cancelled',STATUS_RUNNING:'poll again',STATUS_SCHEDULED:'poll again',STATUS_UNKNOWN:'poll again, then check the task type has a provider'};
+function readTask(o,now){var out=[];var st=o.status;if(!(st in TERM))return {err:'status must be one of '+Object.keys(TERM).join(', ')};
+ out.push('status '+st+' → '+TERM[st]);
+ if(typeof o.progress==='number')out.push('progress '+Math.round(o.progress*100)+'%');
+ if(o.completionExpectedAt&&(st==='STATUS_SCHEDULED'||st==='STATUS_RUNNING')){var s=o.completionExpectedAt-now;out.push(s>0?'expected in about '+Math.round(s)+' s':'past its expected completion by '+Math.round(-s)+' s');}
+ if(st==='STATUS_FAILED'&&o.userFacingErrorMessage)out.push('tell the user: '+o.userFacingErrorMessage);
+ var files=[];var sh=T[o.type]&&T[o.type].out;
+ if(st==='STATUS_SUCCESSFUL'&&o.output&&sh){Object.keys(sh).forEach(function(s){var ty=sh[s],v=o.output[s];if(FILE[ty]&&isInt(v))files.push(v);else if(LIST[ty]==='id'&&Array.isArray(v))v.forEach(function(x){if(isInt(x))files.push(x);});else if(v!==undefined&&!FILE[ty]&&LIST[ty]!=='id')out.push(s+': '+(typeof v==='string'?v.slice(0,140):JSON.stringify(v).slice(0,140)));});
+  files.forEach(function(f){out.push('download file '+f+': GET /ocs/v2.php/taskprocessing/tasks/'+o.id+'/file/'+f);});}
+ return {lines:out,files:files,poll:/poll/.test(TERM[st])};}
+var SAMPLE={id:812,type:'core:audio2text:subtitles',status:'STATUS_SUCCESSFUL',appId:'assistant',userId:'alice',input:{input:4212},output:{output:9907},progress:1,completionExpectedAt:null,scheduledAt:1797022800,startedAt:1797022806,endedAt:1797022871,userFacingErrorMessage:null};
+document.getElementById('tin').value=JSON.stringify(SAMPLE,null,2);
+document.getElementById('rd').onclick=function(){var o,t=document.getElementById('tout');try{o=JSON.parse(document.getElementById('tin').value);}catch(e){t.innerHTML='<span class="bad">Not valid JSON:</span> '+esc(e.message);return;}var r=readTask(o,Date.now()/1000);t.innerHTML=r.err?'<span class="bad">'+esc(r.err)+'</span>':r.lines.map(esc).join('\n');};
+sel.onchange=function(){load(sel.value);};
+document.getElementById('go').onclick=run;document.getElementById('ex').onclick=function(){load(sel.value);};
+document.getElementById('brk').onclick=function(){load(BROKEN.type,BROKEN.input);};
+load('core:audio2text');document.getElementById('rd').click();
+// self-tests
+var tests=[[Object.keys(T).length===23,'23 types'],
+[check('core:audio2text',{input:4211}).errs.length===0,'audio id ok'],
+[check('core:audio2text',BROKEN.input).errs.length===1&&check('core:audio2text',BROKEN.input).warns.length===1,'url instead of file id'],
+[check('core:text2text:chat',EX['core:text2text:chat']).errs.length===0,'chat ok'],
+[check('core:text2text:chat',{system_prompt:'',input:'x',history:['{"role":"user","content":"hi"}']}).errs.length===1,'bad role'],
+[check('core:text2text:chat',{system_prompt:'',input:'x',history:['not json']}).errs.length===1,'history not json'],
+[check('core:text2text:chatwithtools',EX['core:text2text:chatwithtools']).errs.length===0,'tools ok'],
+[check('core:text2text:chatwithtools',{system_prompt:'',input:'',tool_message:'{}',history:[],tools:'[]'}).errs.length===1,'tool_message object'],
+[check('core:image2text:ocr',{input:[5310,'a.png']}).errs.length===1,'ocr list id'],
+[check('core:text2image',{input:'x'}).errs.length===1,'missing numberOfImages'],
+[check('core:text2image',{input:'x',numberOfImages:1.5}).errs.length===1,'fractional images'],
+[check('core:contextagent:interaction',{input:'x',confirmation:2,conversation_token:''}).errs.length===1,'confirmation 0/1'],
+[check('core:text2text',[]).errs.length===1,'array input'],
+[readTask(SAMPLE,0).files[0]===9907,'subtitles file id'],
+[readTask({status:'STATUS_RUNNING',progress:.4,completionExpectedAt:100,type:'core:text2text'},40).poll===true,'running polls'],
+[!!readTask({status:'RUNNING'},0).err,'bad status'],
+[readTask({id:5,status:'STATUS_SUCCESSFUL',type:'core:image2text:ocr',output:{output:['a','b']}},0).files.length===0,'ocr texts not files']];
+var p=tests.filter(function(t){return t[0];}).length;
+document.getElementById('st').textContent='pass '+p+', fail '+(tests.length-p)+(p<tests.length?' ('+tests.filter(function(t){return !t[0];}).map(function(t){return t[1];}).join(', ')+')':'');
+})();
+</script>
+</body>
+</html>
