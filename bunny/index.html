@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your docs give agents two Stream API specs. One is 1.0.0. · a job sample by Kanishk Thakar</title>
+<meta name="description" content="An independent check of bunny.net's docs: llms.txt lists a Stream OpenAPI file at version 1.0.0 next to the live 1.6.31 spec, with 12 extra operations, a missing endpoint and different oEmbed field names. Includes the fix, a check, a site audit and a WebVTT caption checker for Bunny Stream.">
+<meta property="og:title" content="Your docs give agents two Stream API specs. One is 1.0.0.">
+<meta property="og:description" content="Independent job sample by Kanishk Thakar for a bunny.net open application. Not affiliated with bunny.net.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/bunny/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#183d6d;--deep:#051e38;--orange:#fd8d32;--amber:#ffaf48;--sky:#e1f2ff;--pink:#ff2a64;--text:#223c6a;--muted:#5a6f8f;--line:#d6e4f2;--bg:#f5f9fd;--card:#fff;--ok:#1a7f37;--r:12px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Rubik,system-ui,sans-serif;overflow-x:hidden}
+.wrap{max-width:66rem;margin:0 auto;padding:0 1.1rem}
+.top{background:var(--deep);color:#cfe3f7;font-size:.84rem;padding:.55rem 0;position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between}
+h1,h2,h3{color:var(--deep);line-height:1.15}
+h1{font-size:clamp(1.9rem,5vw,3.1rem);margin:.7rem 0 1rem}
+h2{font-size:clamp(1.5rem,3.4vw,2.2rem);margin:0 0 .8rem}
+h3{font-size:1.05rem;margin:.1rem 0 .4rem}
+section{padding:3rem 0;border-bottom:1px solid var(--line)}
+.kicker{font-weight:600;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+.lead{font-size:1.08rem;max-width:46rem}
+blockquote{margin:1.3rem 0 0;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:var(--r);padding:1rem 1.1rem;font:500 .88rem/1.55 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+blockquote cite{display:block;font:400 .8rem Rubik,sans-serif;color:var(--muted);margin-top:.5rem;white-space:normal}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.3rem}
+.btn{display:inline-block;padding:.68rem 1.2rem;border-radius:999px;font:600 .95rem Rubik,sans-serif;text-decoration:none;border:2px solid var(--orange);cursor:pointer}
+.btn.pri{background:linear-gradient(90deg,var(--orange),var(--amber));color:#fff;border-color:transparent}.btn.sec{background:#fff;color:var(--navy)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;overflow-wrap:anywhere;min-width:0}
+.strip{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(min(14.5rem,100%),1fr))}
+.mono{font:13px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.tag{display:inline-block;font:600 .7rem Rubik,sans-serif;padding:.12rem .55rem;border-radius:999px}
+.fail{background:#ffe3ea;color:#c2003a}.pass{background:#e6f4ea;color:var(--ok)}.warnt{background:#fff1e0;color:#a14d00}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:.55rem .7rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:var(--sky);color:var(--deep)}
+pre{background:var(--deep);color:#e1f2ff;padding:1rem;border-radius:var(--r);overflow-x:auto;font:12.5px/1.55 ui-monospace,Menlo,monospace;max-width:100%}
+p code,td code,li code{font:.86em ui-monospace,Menlo,monospace;background:var(--sky);padding:.05rem .3rem;border-radius:.3rem;overflow-wrap:anywhere}
+details{margin-top:1.2rem}summary{cursor:pointer;font-weight:600;color:var(--navy)}
+.grid2{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr))}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(15.5rem,100%),1fr))}
+label{font-weight:600;font-size:.9rem;display:block;margin:.5rem 0 .25rem}
+textarea,select{width:100%;font:13px/1.5 ui-monospace,Menlo,monospace;padding:.55rem .6rem;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--deep)}
+textarea{min-height:13rem;resize:vertical}
+.small{font-size:.85rem;color:var(--muted)}
+footer{padding:2.2rem 0 3rem;color:var(--muted);font-size:.88rem}
+a{color:var(--navy)}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>Independent engineering work sample · not affiliated with bunny.net</span><span>Kanishk Thakar · 12 Dec 2026 · for an Open Application (engineering)</span></div></div>
+<main class="wrap">
+
+<section id="hero">
+<blockquote>## OpenAPI Specs
+- [bunnynet-video-api.public](https://video.bunnycdn.com/openapi/bunnynet-video-api.public.json)
+- [openapi](/docs/api-reference/stream/openapi.json)<cite>bunny.net/docs/llms.txt, the index your docs give to AI agents, read 12 Dec 2026.</cite></blockquote>
+<h1>Your docs give agents two Stream API specs. <span style="color:var(--orange)">One is 1.0.0.</span></h1>
+<p class="lead">The Stream API reference pages render the live spec, version 1.6.31. But llms.txt also lists <code>/docs/api-reference/stream/openapi.json</code>, last modified 30 July 2026, version 1.0.0. It has 12 <code>/live</code> operations the live spec doesn't, lacks the encoding-statistics endpoint, and spells the oEmbed fields <code>providerName</code> and <code>thumbnailUrl</code> where the API returns <code>provider_name</code> and <code>thumbnail_url</code>. An agent that builds a client from it gets the wrong contract. I wrote the fix and a check. For the work itself I built a WebVTT caption checker against Bunny Stream's 56 transcription languages.</p>
+<div class="btns"><a class="btn pri" href="#demo">Try the caption checker</a><a class="btn sec" href="#found">See the spec diff</a></div>
+</section>
+
+<section id="evidence">
+<div class="kicker">Live evidence · 12 Dec 2026 · checked twice (04:30 and 04:32 UTC)</div>
+<h2>Two specs. Three failed checks.</h2>
+<div class="strip">
+<div class="card mono"><span class="tag fail">fail 1 of 3</span><br>/docs/api-reference/stream/openapi.json vs live<br>operations → <b>12 extra, 1 missing</b></div>
+<div class="card mono"><span class="tag fail">fail 2 of 3</span><br>schema properties differ<br>→ <b>VideoModel, VideoOEmbedModel, VideoPlayDataModel, CaptionValidationModel, CollectionModel</b></div>
+<div class="card mono"><span class="tag fail">fail 3 of 3</span><br>version<br>→ <b>1.0.0</b> vs <b>1.6.31</b></div>
+<div class="card mono"><span class="tag pass">pass 3 of 3</span><br>video.bunnycdn.com/openapi/bunnynet-video-api.public.json<br>→ matches itself, and the rendered reference pages use it</div>
+</div>
+</section>
+
+<section id="found">
+<div class="kicker">What I found</div>
+<h2>Same API, two contracts.</h2>
+<p>The reference pages under <code>/docs/api-reference/stream/</code> embed the live spec from <code>video.bunnycdn.com</code> (the oEmbed page shows <code>version: 1.6.31</code>). The older file still sits at <code>/docs/api-reference/stream/openapi.json</code> and is listed in llms.txt next to the live one, with no hint which is current. Diffing the two:</p>
+<div class="tw"><table>
+<tr><th>Checked 12 Dec 2026</th><th>/docs/…/stream/openapi.json</th><th>Live spec (video.bunnycdn.com)</th></tr>
+<tr><td>info.version</td><td>1.0.0 (file last modified 2026-07-30)</td><td>1.6.31</td></tr>
+<tr><td>Operations</td><td>40</td><td>29</td></tr>
+<tr><td>Only in this file</td><td>12 under <code>/library/{libraryId}/live…</code> (create, list, play, start, stop, thumbnails, bitrate)</td><td><code>GET /library/{libraryId}/statistics/encoding</code></td></tr>
+<tr><td>oEmbed response fields</td><td><code>providerName</code>, <code>providerUrl</code>, <code>thumbnailUrl</code></td><td><code>provider_name</code>, <code>provider_url</code>, <code>thumbnail_url</code>, <code>thumbnail_width</code>, <code>thumbnail_height</code> (as oembed.com specifies)</td></tr>
+<tr><td>VideoModel</td><td>no <code>thumbnailUrl</code>, <code>playlistUrl</code>, <code>hasHighQualityPreview</code>, <code>smartGenerateFeaturesStatus</code></td><td>has all four</td></tr>
+<tr><td>Resolutions cleanup</td><td>no parameters</td><td><code>allResolutions</code>, <code>outputs</code></td></tr>
+<tr><td>Check result</td><td>pass 0, fail 3</td><td>pass 3, fail 0</td></tr>
+</table></div>
+<p class="small">The 12 <code>/live</code> operations may be internal or unreleased; the live spec and the rendered reference don't document them, while Collections pages do mention live streams. I didn't call any endpoint; this is a comparison of the two published files.</p>
+
+<details><summary>Full audit (301 sitemap URLs, docs, headers)</summary>
+<div class="tw" style="margin-top:.8rem"><table>
+<tr><th>Area</th><th>Result</th></tr>
+<tr><td>Sitemap</td><td>bunny.net/sitemap.xml lists 301 URLs: 285 return 200, 16 redirect to /not-found/ and end in a 404 (the 7 /academy/ category pages and 4 Academy articles, /vs/stackpath/, /stackpath-alternative/, /solutions/dedicated-cdn-plans/, a case study and a Life at bunny post); 1 more redirects to /customers/.</td></tr>
+<tr><td>Canonicals and metadata</td><td>145 of 301 pages have no canonical tag; 25 duplicate titles, 28 duplicate descriptions; 62 titles over 60 characters; 19 pages without exactly one h1; og:image on all.</td></tr>
+<tr><td>Transcription language count</td><td>The docs' Transcribing page lists 56 languages; the Transcribe AI product page says "over 57" and "up to 57" in two places and "56" in a third.</td></tr>
+<tr><td>Docs</td><td>llms.txt lists 6 OpenAPI files; the Stream one is the only product with two.</td></tr>
+<tr><td>Accessibility basics</td><td>lang set on all pages; 163 of 28,220 images without alt.</td></tr>
+<tr><td>Passive headers</td><td>No HSTS, CSP, X-Frame-Options, Referrer-Policy, Permissions-Policy or nosniff on the home page; no security.txt; http → https 301; a made-up path returns a real 404.</td></tr>
+</table></div>
+</details>
+</section>
+
+<section id="fix">
+<div class="kicker">The fix</div>
+<h2>One Stream spec, and it's the live one.</h2>
+<p>Either regenerate <code>/docs/api-reference/stream/openapi.json</code> from the live spec in the docs build, or delete it and point anything that used it at <code>video.bunnycdn.com/openapi/bunnynet-video-api.public.json</code>; then list one Stream spec in llms.txt. If the <code>/live</code> endpoints are meant to be public, they belong in the live spec.</p>
+<p>It leaves the rendered reference pages alone (they already use the live spec). Running the check below in the docs CI keeps the two from drifting again.</p>
+<pre><code># docs build step (Mintlify): fetch the live spec instead of keeping a copy
+curl -fsSL https://video.bunnycdn.com/openapi/bunnynet-video-api.public.json \
+  -o api-reference/stream/openapi.json
+
+# llms.txt: list it once
+- [Stream API (OpenAPI 1.6.31)](https://video.bunnycdn.com/openapi/bunnynet-video-api.public.json)</code></pre>
+<pre><code>$ python3 check_spec_drift.py https://bunny.net/docs/llms.txt https://video.bunnycdn.com/openapi/bunnynet-video-api.public.json
+PASS …/bunnynet-video-api.public.json | same operations as the live spec | 0 extra, 0 missing
+PASS …/bunnynet-video-api.public.json | same schema properties | none
+PASS …/bunnynet-video-api.public.json | same version | 1.6.31 vs 1.6.31
+FAIL https://bunny.net/docs/api-reference/stream/openapi.json | same operations as the live spec | 12 extra, 1 missing
+FAIL https://bunny.net/docs/api-reference/stream/openapi.json | same schema properties | CaptionValidationModel, CollectionModel, VideoModel, VideoOEmbedModel, VideoPlayDataModel
+FAIL https://bunny.net/docs/api-reference/stream/openapi.json | same version | 1.0.0 vs 1.6.31
+pass 3, fail 3
+
+$ python3 check_spec_drift.py llms-patched.txt video-api.json     # stale entry removed
+… 3 lines, all PASS …
+pass 3, fail 0</code></pre>
+<p>One line to confirm after deploy (prints 1.6.31, or a 404 if the file was removed):</p>
+<pre><code>curl -s https://bunny.net/docs/api-reference/stream/openapi.json | python3 -c "import sys,json;print(json.load(sys.stdin)['info']['version'])"</code></pre>
+</section>
+
+<section id="demo">
+<div class="kicker">For the work itself</div>
+<h2>A caption checker for Bunny Stream.</h2>
+<p>Bunny Stream transcribes and translates captions into 56 languages and accepts uploaded caption files. This checker is what I'd want before uploading one: paste a WebVTT file and pick the language code. It parses the cues and flags SRT-style commas, overlapping cues, cues that end before they start, reading speed over 17 characters per second, lines over 42 characters, and a language code that isn't in Bunny's ISO 639-1 table. Nothing is uploaded.</p>
+<div class="grid2">
+<div class="card"><label for="lang">Language code (from Bunny's table of 56)</label><select id="lang"></select><label for="vtt">WebVTT</label><textarea id="vtt"></textarea><div class="btns"><button class="btn sec" id="clean">Load a clean file</button><button class="btn sec" id="broken">Load a broken file</button></div></div>
+<div class="card"><h3>Result</h3><div id="res"></div><button class="btn sec" id="tests" style="margin-top:1rem">Run self-tests</button><pre id="testout" style="display:none;margin-top:1rem"></pre></div>
+</div>
+<p class="small"><b>How it works.</b> The parser reads the WEBVTT header and each <code>start --&gt; end</code> line with its text block, converting timestamps to milliseconds. Reading speed is characters (tags stripped) divided by cue duration; 17 cps and 42 characters per line are common subtitle guidelines, and both are adjustable in the code. The language list is the exact 56-code table from bunny.net/docs/stream/transcribing, so <code>nb</code> is flagged (Bunny uses <code>no</code>) and Hindi <code>hi</code> or Marathi <code>mr</code> pass.</p>
+</section>
+
+<section id="fit">
+<div class="kicker">Open Application · remote, anywhere in the world</div>
+<h2>Why I'd be good at this.</h2>
+<p class="lead">I'm Kanishk, an engineer from Mumbai. I work on speech, video-adjacent pipelines and APIs, and I like contracts that match what the server does.</p>
+<div class="cards">
+<div class="card"><h3>Transcription and captions</h3><p>I built an on-device speech-to-speech pipeline (ASR → LLM → TTS on MLX, 24 kHz PCM over WebSockets) and a Hindi voice LoRA lab scored by WER, CER and timing, which is the same timing problem captions have.</p></div>
+<div class="card"><h3>APIs that match their specs</h3><p>FastAPI services for US clients at Taiuo Tech, with structured validation of model output. This page's check compares two OpenAPI files operation by operation and schema by schema.</p></div>
+<div class="card"><h3>Developers and agents as users</h3><p>My Human Graph voice agents run tools through Playwright with approvals and receipts, so I care about the files agents are handed, like llms.txt.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with European and US hours and can start immediately.</p></div>
+</div>
+</section>
+
+<section id="cta">
+<h2>Want one Stream spec in the docs this week?</h2>
+<p>I can wire the spec fetch into the docs build, add the drift check to CI, and fix the 16 sitemap URLs that end at /not-found/. <a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/bunny">code for this page</a></p>
+</section>
+</main>
+<footer class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with bunny.net. bunny.net did not commission or review it.</footer>
+<script>
+// WebVTT caption checker for Bunny Stream: parse cues, check timing, reading speed, line length
+// and the caption's language code against the 56 codes on bunny.net/docs/stream/transcribing.
+const BUNNY_LANGS = "ar hy az be bs bg ca zh hr cs da nl en et fi fr gl de el he hi hu is id it ja kn kk ko lv lt mk ms mi mr ne no fa pl pt ro ru sr sk sl es sw sv tl ta th tr uk ur vi cy".split(" ");
+function ts(s) { const m = s.trim().match(/^(?:(\d+):)?(\d{2}):(\d{2})[.,](\d{3})$/); if (!m) return null; return ((+m[1] || 0) * 3600 + +m[2] * 60 + +m[3]) * 1000 + +m[4]; }
+function parseVtt(text) {
+  const lines = text.replace(/\r/g, "").split("\n"); const cues = [], errors = [];
+  if (!/^WEBVTT/.test(lines[0] || "")) errors.push("File must start with WEBVTT.");
+  for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].match(/^\s*([\d:.,]+)\s+-->\s+([\d:.,]+)/);
+    if (!m) continue;
+    const a = ts(m[1]), b = ts(m[2]);
+    if (a == null || b == null) { errors.push(`line ${i + 1}: bad timestamp`); continue; }
+    if (/,/.test(m[1] + m[2])) errors.push(`line ${i + 1}: WebVTT uses "." before milliseconds, not "," (SRT style)`);
+    const body = []; let j = i + 1; while (j < lines.length && lines[j].trim() !== "") body.push(lines[j++]);
+    cues.push({ line: i + 1, start: a, end: b, text: body }); i = j;
+  }
+  return { cues, errors };
+}
+function checkCaptions(text, lang, opts = { maxCps: 17, maxChars: 42, maxLines: 2, minGap: 0 }) {
+  const { cues, errors } = parseVtt(text); const issues = errors.map((e) => ["bad", e]);
+  if (lang && !BUNNY_LANGS.includes(lang.toLowerCase())) issues.push(["bad", `"${lang}" is not one of the 56 ISO 639-1 codes Bunny Stream transcribes (e.g. Norwegian is "no", Hebrew "he").`]);
+  cues.forEach((c, k) => {
+    const dur = (c.end - c.start) / 1000, chars = c.text.join(" ").replace(/<[^>]+>/g, "").length;
+    if (c.end <= c.start) issues.push(["bad", `line ${c.line}: cue ends before it starts`]);
+    else if (chars / dur > opts.maxCps) issues.push(["warn", `line ${c.line}: ${(chars / dur).toFixed(1)} characters/second (over ${opts.maxCps})`]);
+    if (c.text.length > opts.maxLines) issues.push(["warn", `line ${c.line}: ${c.text.length} lines (keep to ${opts.maxLines})`]);
+    c.text.forEach((t, n) => { const l = t.replace(/<[^>]+>/g, "").length; if (l > opts.maxChars) issues.push(["warn", `line ${c.line + 1 + n}: ${l} characters on one line (over ${opts.maxChars})`]); });
+    if (!c.text.join("").trim()) issues.push(["bad", `line ${c.line}: empty cue`]);
+    const next = cues[k + 1]; if (next && next.start < c.end) issues.push(["bad", `line ${next.line}: starts ${c.end - next.start} ms before the previous cue ends`]);
+  });
+  return { cues: cues.length, issues };
+}
+function selfTests() {
+  const T = [], t = (n, c) => T.push((c ? "PASS " : "FAIL ") + n);
+  t("Bunny table has 56 codes", BUNNY_LANGS.length === 56 && new Set(BUNNY_LANGS).size === 56);
+  const good = "WEBVTT\n\n00:00:00.000 --> 00:00:02.500\nWelcome to the demo.\n\n00:00:02.600 --> 00:00:05.000\nThis caption is fine.\n";
+  t("clean file has no issues", checkCaptions(good, "en").issues.length === 0);
+  t("cue count", checkCaptions(good, "en").cues === 2);
+  t("SRT comma timestamps are flagged", checkCaptions(good.replace("00:00:02.500", "00:00:02,500"), "en").issues.some((x) => /SRT/.test(x[1])));
+  t("overlap is flagged", checkCaptions(good.replace("00:00:02.600", "00:00:02.000"), "en").issues.some((x) => /before the previous cue ends/.test(x[1])));
+  t("fast reading speed is flagged", checkCaptions("WEBVTT\n\n00:00:00.000 --> 00:00:01.000\nThis sentence is far too long to read in one second.\n", "en").issues.some((x) => /characters\/second/.test(x[1])));
+  t("'nb' is not in Bunny's list", checkCaptions(good, "nb").issues.some((x) => /not one of the 56/.test(x[1])));
+  t("'hi' (Hindi) and 'mr' (Marathi) are accepted", checkCaptions(good, "hi").issues.length === 0 && checkCaptions(good, "mr").issues.length === 0);
+  t("missing header is flagged", checkCaptions(good.replace("WEBVTT", ""), "en").issues.some((x) => /WEBVTT/.test(x[1])));
+  const p = T.filter((x) => x.startsWith("PASS")).length; return T.join("\n") + `\npass ${p}, fail ${T.length - p}`;
+}
+
+const $=id=>document.getElementById(id);
+const CLEAN="WEBVTT\n\n00:00:00.000 --> 00:00:02.400\nWelcome to the product tour.\n\n00:00:02.500 --> 00:00:05.200\nUpload a video and pick a library.\n\n00:00:05.300 --> 00:00:08.000\nCaptions appear in the player.\n";
+const BROKEN="WEBVTT\n\n00:00:00.000 --> 00:00:02,400\nWelcome to the product tour.\n\n00:00:02.000 --> 00:00:03.000\nUpload a video, pick a library, set the encoding tier and turn on transcription.\n\n00:00:05.300 --> 00:00:05.100\n\n";
+$("lang").innerHTML=BUNNY_LANGS.map(c=>`<option ${c==='en'?'selected':''}>${c}</option>`).join("")+'<option>nb</option>';
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]))}
+function run(){const r=checkCaptions($("vtt").value,$("lang").value);$("res").innerHTML=`<p class="small">${r.cues} cue(s) parsed</p>`+(r.issues.length?r.issues.map(([lv,m])=>`<div style="margin:.3rem 0"><span class="tag ${lv==='bad'?'fail':'warnt'}">${lv==='bad'?'error':'warn'}</span> ${esc(m)}</div>`).join(""):'<span class="tag pass">ready to upload</span>')}
+$("vtt").value=BROKEN;$("vtt").oninput=run;$("lang").onchange=run;$("clean").onclick=()=>{$("vtt").value=CLEAN;run()};$("broken").onclick=()=>{$("vtt").value=BROKEN;run()};run();
+$("tests").onclick=()=>{$("testout").style.display="block";$("testout").textContent=selfTests()};
+</script>
+</body>
+</html>
