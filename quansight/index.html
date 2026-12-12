@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your Share buttons send a blank card · a job sample by Kanishk Thakar</title>
+<meta name="description" content="58 of 58 posts on the Quansight blog have Share buttons, and 0 of 58 publish og:title, og:image or a canonical. Plus three dead calls to action. The Astro fix with a check, and an in-browser NumPy 2.0 migration checker.">
+<meta property="og:title" content="Your Share buttons send a blank card · a job sample by Kanishk Thakar">
+<meta property="og:description" content="0 of 58 Quansight blog posts tell LinkedIn or X what to show. A tested Astro fix, three dead links, and a NumPy 2.0 migration checker built from the official guide.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/quansight/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Mukta:wght@400;500;700;800&family=Fira+Code:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--violet:#452392;--deep:#331A6C;--pink:#A43A8F;--green:#99C941;--ink:#191919;--mute:#4b5563;--line:#e5e7eb;--soft:#fafaff}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+h1,h2,h3{font-family:Mukta,Inter,sans-serif;line-height:1.12;margin:.2em 0 .5em;font-weight:800}
+h1{font-size:clamp(2rem,6vw,3.3rem)}h2{font-size:clamp(1.5rem,4vw,2.2rem);color:var(--violet)}h3{font-size:1.2rem}
+code,pre,textarea,.mono{font-family:"Fira Code",ui-monospace,monospace;font-size:.86em}
+code{background:#f3f4f6;padding:.05em .3em;word-break:break-word}
+a{color:var(--violet)}a:hover{color:var(--pink)}
+.notice{background:#000;color:#fff;text-align:center;font-size:.85rem;padding:.55rem 1rem;font-weight:600}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.2rem}
+section{padding:3.2rem 0;border-bottom:1px solid var(--line)}
+.hero{background:linear-gradient(135deg,var(--deep),var(--violet) 60%,var(--pink));color:#fff;padding:3.4rem 0 3rem}
+.hero h1{color:#fff}.hero a{color:#fff}
+.byline{font-size:.9rem;opacity:.85;margin-bottom:1.2rem}
+blockquote{margin:0 0 1.4rem;border-left:4px solid var(--green);padding:.4rem 1rem;background:rgba(255,255,255,.08);font-family:"Fira Code",monospace;font-size:.95rem}
+blockquote cite{display:block;font-family:Inter,sans-serif;font-style:normal;font-size:.8rem;opacity:.8;margin-top:.4rem}
+.lede{font-size:1.08rem;max-width:52rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.btn{display:inline-block;padding:.8rem 1.3rem;font-weight:700;text-decoration:none;border:2px solid #fff;border-radius:0}
+.btn.p{background:#fff;color:var(--violet)!important}.btn.p:hover{background:var(--green);border-color:var(--green)}
+.btn.s{color:#fff}.btn.s:hover{background:rgba(255,255,255,.12)}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+.card{border:1px solid var(--line);padding:1rem;background:var(--soft)}
+.card .k{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);font-weight:700}
+.card p{margin:.4rem 0 .6rem;word-break:break-word}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;padding:.15rem .5rem}
+.bad{background:#fde8f3;color:#8a1f6d}.good{background:#eef7dd;color:#3f5f0e}.warn{background:#fff4d6;color:#7a5600}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;min-width:34rem;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--violet);color:#fff}
+pre{background:#111827;color:#e5e7eb;padding:1rem;overflow-x:auto;white-space:pre;line-height:1.45}
+pre .c{color:#99C941}
+details{border:1px solid var(--line);padding:.8rem 1rem;margin-top:1.2rem;background:var(--soft)}
+summary{cursor:pointer;font-weight:700;color:var(--violet)}
+ul.ev{padding-left:1.2rem}ul.ev li{margin:.25rem 0;word-break:break-word}
+.dark{background:#111827;color:#e5e7eb}.dark h2{color:#fff}.dark a{color:var(--green)}.dark code{background:#1f2937;color:#e5e7eb}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1.2rem}
+@media(max-width:760px){.demo{grid-template-columns:1fr}}
+textarea{width:100%;min-height:19rem;background:#0b1020;color:#e5e7eb;border:1px solid #374151;padding:.8rem;resize:vertical}
+button{font:700 .95rem Inter,sans-serif;padding:.65rem 1rem;margin:.6rem .5rem 0 0;border:2px solid var(--green);background:var(--green);color:#111;cursor:pointer;border-radius:0}
+button.g{background:transparent;color:#e5e7eb;border-color:#4b5563}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.res{background:#0b1020;border:1px solid #374151;padding:.8rem;min-height:19rem;overflow:auto;font-size:.9rem}
+.res .row{border-bottom:1px solid #1f2937;padding:.45rem 0}
+.res .ln{color:#9ca3af;font-family:"Fira Code",monospace;font-size:.8rem}
+.pill{font-size:.72rem;font-weight:700;padding:.05rem .4rem;margin-right:.3rem}
+.p-removed{background:#A43A8F;color:#fff}.p-deprecated{background:#d9a400;color:#111}.p-expired{background:#4b5563;color:#fff}.p-fix{background:#99C941;color:#111}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin-top:1rem}
+.cards .card h3{color:var(--violet);margin-top:0}
+.cta{background:var(--violet);color:#fff}.cta h2{color:#fff}.cta a{color:#fff}
+footer{padding:2rem 0;font-size:.85rem;color:var(--mute)}
+.small{font-size:.88rem;color:var(--mute)}.dark .small{color:#9ca3af}
+</style>
+</head>
+<body>
+<div class="notice">Independent engineering work sample · not affiliated with Quansight</div>
+
+<header class="hero"><div class="wrap">
+<div class="byline">Kanishk Thakar · 12 December 2026 · for the Quansight General Application (Python engineering, early career)</div>
+<blockquote>Share the Post:  [Facebook] [X] [LinkedIn]<cite>the share bar at the end of every post on quansight.com/blog, 58 of 58 posts, fetched 12 Dec 2026</cite></blockquote>
+<h1>Share a Quansight post on LinkedIn.<br>The card has no title and no picture.</h1>
+<p class="lede">Every one of your 58 blog posts ends with Share buttons, but 0 of 58 publish <code>og:title</code>, <code>og:image</code>, <code>og:url</code> or a canonical. So LinkedIn, X and Slack have to guess what the post is, and the featured image you already made for 57 of them never shows. While checking I also found three calls to action that go nowhere: "Explore our latest impact report" and "reach out to us" open your 404 page, and one "Get in touch" link is not an email link at all. I wrote the Astro head fix and a check that fails 58 today and passes 58 on patched copies. Then, for the job itself, I built a NumPy 2.0 migration checker from the official migration guide.</p>
+<div class="btns"><a class="btn p" href="#demo">Try the NumPy 2.0 checker</a><a class="btn s" href="#found">See the evidence</a></div>
+</div></header>
+
+<section><div class="wrap">
+<h2>Live evidence, 12 Dec 2026</h2>
+<p>Fetched between 08:16 and 08:30 UTC and checked again at 08:34 UTC with the same result. Passive reads only: page HTML and response headers.</p>
+<div class="strip">
+<div class="card"><div class="k">Post 1 of 58</div><p><code>/blog/quansight-is-now-a-public-benefit-corporation</code></p><span class="tag bad">0 og: tags · no canonical</span></div>
+<div class="card"><div class="k">All 58 posts</div><p>Share bar present on 58. Featured image in your own blog data for 57.</p><span class="tag bad">og:image on 0 of 58</span></div>
+<div class="card"><div class="k">"Explore our latest impact report"</div><p><code>/labs-report</code> (PBC announcement)</p><span class="tag bad">404 · "The page could not be found"</span></div>
+<div class="card"><div class="k">"reach out to us"</div><p><code>/nebari-services</code> (jhub-apps post)</p><span class="tag bad">404</span></div>
+<div class="card"><div class="k">"Get in touch: connect@quansight.com"</div><p><code>href="http://connect@quansight.com"</code> (GenAI post)</p><span class="tag warn">a web URL, not mailto:</span></div>
+</div></div></section>
+
+<section id="found"><div class="wrap">
+<h2>58 posts. 58 Share bars. 0 preview cards.</h2>
+<p>When someone shares a link, LinkedIn, X, Slack and most chat apps read the page's Open Graph tags to build the card: title, description, image. Your post pages send a <code>&lt;title&gt;</code> and a meta description, and nothing else. The Share buttons also hand out <code>https://quansight.com/blog/…</code>, which 308s to <code>www</code>, and no page declares which of the two is the real address. The result is a plain link or a card the platform guesses, without the banner art that is already in your blog data for 57 of 58 posts.</p>
+<div class="tablewrap"><table>
+<tr><th>Checked 12 Dec 2026</th><th>What 58 of 58 posts send today</th><th>What a preview card needs</th></tr>
+<tr><td>og:title / og:description</td><td>missing on 58</td><td>the post title and description</td></tr>
+<tr><td>og:image</td><td>missing on 58 (images exist for 57; 57 of 57 return 200)</td><td>absolute URL of the featured image</td></tr>
+<tr><td>og:url / canonical</td><td>missing on 58; share links use the apex host, which 308s</td><td><code>https://www.quansight.com/blog/&lt;slug&gt;</code></td></tr>
+<tr><td>twitter:card</td><td>missing on 58</td><td><code>summary_large_image</code></td></tr>
+<tr><td>check_share.py</td><td>pass 0, fail 58</td><td>pass 58, fail 0 on patched copies</td></tr>
+</table></div>
+<h3>Three links that end the conversation</h3>
+<p>Across the 58 posts there are 128 in-content links I could check on your own site or as email links. 125 work. These three don't:</p>
+<ul class="ev">
+<li><b>Quansight Is Now a Public Benefit Corporation</b>: "Explore our latest impact report: Quansight Labs annual report (2024)" → <code>/labs-report</code> → 404. Your homepage links the same report at <code>labs.quansight.org/annual-reports/quansight-labs-annual-report-2024.pdf</code>.</li>
+<li><b>Jhub Apps: JupyterHub launcher with app deployment</b>: "If you'd like to deploy Nebari for your data science team, reach out to us!" → <code>/nebari-services</code> → 404.</li>
+<li><b>GenAI things you need to know that your parents didn't teach you</b>: "Questions? Get in touch: connect@quansight.com" is <code>href="http://connect@quansight.com"</code>. A browser reads that as a website with a user name, not an email, so no mail client opens.</li>
+</ul>
+<pre>$ python3 check_ctas.py pages/
+FAIL email-as-URL genai-things-you-need-to-know-that-your-parents-didnt-teach-you: http://connect@quansight.com
+FAIL 404 jhub-apps-jupyterhub-launcher-with-app-deployment: /nebari-services
+FAIL 404 quansight-is-now-a-public-benefit-corporation: /labs-report
+pass 125, fail 3</pre>
+<details><summary>Full audit (60 crawled pages, 58 posts, 484 external links)</summary>
+<p><b>Routing and SEO.</b> <code>http://quansight.com</code> → <code>https://quansight.com</code> → <code>https://www.quansight.com</code> (two 308s; <code>http://www</code> goes straight to https www). <code>/robots.txt</code>, <code>/sitemap.xml</code>, <code>/sitemap-index.xml</code> and <code>/.well-known/security.txt</code> all return 404, so search engines find pages only by crawling links. A made-up path returns a 79-byte plain-text Vercel "NOT_FOUND" page, not a branded 404. Crawling from the homepage reached 60 URLs: 58 return 200, 2 return 404 (the two above). 0 of 58 HTML pages have a canonical, og:title, og:image or JSON-LD; 58 of 58 have a meta description and <code>lang="en"</code>. 3 pages do not have exactly one h1 (careers has 3, the Quansight Quarterly page 0, the pandas geosciences post 2). One title is used twice ("Our Story I About Us I Quansight Consulting") and one description twice.</p>
+<p><b>Links.</b> 484 unique external links across the crawl: 448 return 200 to a script. Of the rest, most are bot blocks or rate limits (labs.quansight.org answers 429 to scripts, Medium and npm 403). Genuinely gone targets include <code>openai.com/research/triton</code>, <code>pangeo.io/quickstart.html</code>, <code>gitter.im/Quansight/qhub</code>, two <code>nebari.dev/docs/…</code> pages and a Netlify deploy preview of the Nebari docs (all 404), and <code>qhub.dev</code>, which no longer resolves.</p>
+<p><b>Accessibility basics.</b> 77 of 1,304 images on the crawled pages have no <code>alt</code> attribute. Share icons correctly use <code>alt=""</code> with an <code>aria-label</code> on the link.</p>
+<p><b>Performance basics.</b> Homepage HTML is 59.6 KB with 2 external scripts, 30 images and 3 render-blocking stylesheets in the head, one of them KaTeX from jsDelivr on a page with no math. No source maps are referenced.</p>
+<p><b>Passive security hygiene.</b> HSTS is sent (max-age 2 years). No CSP, X-Frame-Options, Referrer-Policy, Permissions-Policy or X-Content-Type-Options on the homepage. No security.txt.</p>
+<p><b>Functional check.</b> The blog's "Load More" list is fed by the page's own data: 58 posts with title, date and featured image, which is what the fix below reuses.</p>
+</details>
+</div></section>
+
+<section><div class="wrap">
+<h2>Put the card in the head, once, for every post.</h2>
+<p>Your site is Astro on Vercel. One component in the shared layout can emit the canonical and Open Graph tags from data each page already has: its title, its description and, for posts, the featured image. Set <code>site</code> in <code>astro.config.mjs</code> so <code>Astro.url</code> is absolute on <code>www</code>, and point the Share buttons at the same URL.</p>
+<p>It changes no visible page. The three links are a content edit, plus two Vercel redirects so old copies of the links still land somewhere useful.</p>
+<pre><span class="c">// astro.config.mjs</span>
+export default defineConfig({ site: 'https://www.quansight.com', /* … */ });
+
+<span class="c">// src/components/SocialMeta.astro  (render it inside &lt;head&gt; in the base layout)</span>
+---
+const { title, description, image = '/og-default.png', type = 'website' } = Astro.props;
+const url = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site).href;
+const img = new URL(image, Astro.site).href;
+---
+&lt;link rel="canonical" href={url} /&gt;
+&lt;meta property="og:type" content={type} /&gt;
+&lt;meta property="og:title" content={title} /&gt;
+&lt;meta property="og:description" content={description} /&gt;
+&lt;meta property="og:url" content={url} /&gt;
+&lt;meta property="og:image" content={img} /&gt;
+&lt;meta name="twitter:card" content="summary_large_image" /&gt;
+
+<span class="c">// in the post layout</span>
+&lt;SocialMeta title={post.data.title} description={post.data.description}
+            image={post.data.featuredImage?.src} type="article" /&gt;
+
+<span class="c">// vercel.json: keep the old link targets working</span>
+{ "redirects": [
+  { "source": "/labs-report", "destination": "https://labs.quansight.org/annual-reports/quansight-labs-annual-report-2024.pdf", "permanent": false },
+  { "source": "/nebari-services", "destination": "/contact-us", "permanent": false } ] }
+
+<span class="c">&lt;!-- genai-things-you-need-to-know… post --&gt;</span>
+Questions? Get in touch: [connect@quansight.com](mailto:connect@quansight.com)</pre>
+<p>I can't build your repository, so I tested the fix on saved copies of all 58 posts: <code>patch_sim.py</code> inserts exactly the tags the component above would render (title, description and image from your blog data) and makes the three link edits.</p>
+<pre>$ python3 check_share.py pages/        <span class="c"># live copies, 12 Dec 2026</span>
+FAIL 10-years-of-teaching-with-jupyter-…: missing og:title, og:description, og:image, og:url, canonical
+…
+pass 0, fail 58
+
+$ python3 patch_sim.py &amp;&amp; python3 check_share.py patched/
+pass 58, fail 0
+
+$ python3 check_ctas.py patched/
+pass 126, fail 0</pre>
+<p>One line to prove it after deploy:</p>
+<pre>curl -s https://www.quansight.com/blog/quansight-is-now-a-public-benefit-corporation | grep -Eo '&lt;(meta property="og:[a-z]+"|link rel="canonical")[^&gt;]*&gt;'   <span class="c"># expect 5 og tags + canonical</span></pre>
+</div></section>
+
+<section class="dark" id="demo"><div class="wrap">
+<h2>For the work itself: a NumPy 2.0 migration checker</h2>
+<p>Your general application asks about "Python engineering and scientific computing" and "Python packaging, build systems, and environment management", and your posts tell the story of NumPy's 2.0 journey. A lot of client work right now is getting a codebase onto NumPy 2. This checker reads Python source, resolves how NumPy was imported (<code>import numpy as np</code>, <code>import numpy as xp</code>, <code>from numpy import …</code>), and flags every member the official <a href="https://numpy.org/doc/stable/numpy_2_0_migration_guide.html">NumPy 2.0 migration guide</a> lists as removed (59), deprecated (3) or expired as an ndarray method (3), with the guide's own advice. Where the guide gives a one-to-one replacement it offers the rewrite. Paste your code or load the sample. Nothing leaves your browser.</p>
+<div class="demo">
+<div>
+<label for="src" class="small">Python source</label>
+<textarea id="src" spellcheck="false"></textarea>
+<button id="run">Check</button><button class="g" id="fix">Apply safe rewrites</button><button class="g" id="sample">Load sample</button>
+<p class="small" id="tests"></p>
+</div>
+<div><div class="small" id="sum">Results</div><div class="res" id="out" aria-live="polite"></div></div>
+</div>
+<p class="small"><b>How it works.</b> The three tables from the migration guide (65 rows, fetched 12 Dec 2026) are embedded as data. The checker strips comments and string literals so text inside them is not flagged, finds the names NumPy is bound to, then matches attribute access on those names (and names imported with <code>from numpy import</code>) against the tables. Only rows whose guidance is a straight rename become "safe rewrites"; anything that needs judgement (<code>find_common_type</code>, <code>maximum_sctype</code>, <code>set_numeric_ops</code>) is reported but never changed. Method calls like <code>.ptp()</code> are flagged as "check" because the checker cannot know whether the receiver is an ndarray. 12 self-tests run on load.</p>
+</div></section>
+
+<section><div class="wrap">
+<h3 style="color:var(--pink);margin-bottom:0">General Application (Python engineering) · remote</h3>
+<h2>Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai studying Data Science at NMIMS. I build Python and TypeScript systems for clients and on my own projects, and I like checking that things are actually true before shipping them.</p>
+<div class="cards">
+<div class="card"><h3>Python engineering and scientific computing</h3><p>At Taiuo Tech I build FastAPI + Next.js workflows for US clients around local vision models. On my own I benchmarked 11 models for thermal-comfort forecasting and built an exam timetable generator on OR-Tools CP-SAT with an independent validator.</p></div>
+<div class="card"><h3>AI/ML engineering and model optimization</h3><p>I built an on-device speech-to-speech pipeline (MLX, ASR, LLM, TTS) streaming 24 kHz PCM over WebSockets with interruption, and a Hindi voice LoRA lab measured on WER, CER and timing.</p></div>
+<div class="card"><h3>Thoughtful engineering</h3><p>LeafScope scored 99.41% on its internal split and 17.51% on external photos. I report both, because the second number is the one users meet. This page works the same way: a check that fails before and passes after.</p></div>
+<div class="card"><h3>Technical writing and developer education</h3><p>The checker above is built from the NumPy migration guide's own tables and explains each finding in the guide's words, which is how I'd want a client team to learn a migration.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US/EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the share cards and the three links fixed this week?</h2>
+<p>I can open the SocialMeta change against your site repo, or help a client team through a NumPy 2 migration with the checker above.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/quansight">code for this page</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 December 2026. Not affiliated with Quansight. Quansight did not commission or review it.</div></footer>
+
+<script>
+const GUIDE={"removed":[["add_docstring","It’s still available as np.lib.add_docstring."],["add_newdoc","It’s still available as np.lib.add_newdoc."],["add_newdoc_ufunc","It’s an internal function and doesn’t have a replacement."],["alltrue","Use np.all instead."],["asfarray","Use np.asarray with a float dtype instead."],["byte_bounds","Now it’s available under np.lib.array_utils.byte_bounds"],["cast","Use np.asarray(arr, dtype=dtype) instead."],["cfloat","Use np.complex128 instead."],["charrarray","It’s still available as np.char.chararray."],["clongfloat","Use np.clongdouble instead."],["compare_chararrays","It’s still available as np.char.compare_chararrays."],["compat","There’s no replacement, as Python 2 is no longer supported."],["complex_","Use np.complex128 instead."],["cumproduct","Use np.cumprod instead."],["DataSource","It’s still available as np.lib.npyio.DataSource."],["deprecate","Emit DeprecationWarning with warnings.warn directly, or use typing.deprecated."],["deprecate_with_doc","Emit DeprecationWarning with warnings.warn directly, or use typing.deprecated."],["disp","Use your own printing function instead."],["fastCopyAndTranspose","Use arr.T.copy() instead."],["find_common_type","Use numpy.promote_types or numpy.result_type instead. To achieve semantics for the scalar_types argument, use numpy.result_type and pass the Python values 0, 0.0, or 0j."],["format_parser","It’s still available as np.rec.format_parser."],["get_array_wrap",""],["float_","Use np.float64 instead."],["geterrobj","Use the np.errstate context manager instead."],["Inf","Use np.inf instead."],["Infinity","Use np.inf instead."],["infty","Use np.inf instead."],["issctype","Use issubclass(rep, np.generic) instead."],["issubclass_","Use issubclass builtin instead."],["issubsctype","Use np.issubdtype instead."],["mat","Use np.asmatrix instead."],["maximum_sctype","Use a specific dtype instead. You should avoid relying on any implicit mechanism and select the largest dtype of a kind explicitly in the code."],["NaN","Use np.nan instead."],["nbytes","Use np.dtype(<dtype>).itemsize instead."],["NINF","Use -np.inf instead."],["NZERO","Use -0.0 instead."],["longcomplex","Use np.clongdouble instead."],["longfloat","Use np.longdouble instead."],["lookfor","Search NumPy’s documentation directly."],["obj2sctype","Use np.dtype(obj).type instead."],["PINF","Use np.inf instead."],["product","Use np.prod instead."],["PZERO","Use 0.0 instead."],["recfromcsv","Use np.genfromtxt with comma delimiter instead."],["recfromtxt","Use np.genfromtxt instead."],["round_","Use np.round instead."],["safe_eval","Use ast.literal_eval instead."],["sctype2char","Use np.dtype(obj).char instead."],["sctypes","Access dtypes explicitly instead."],["seterrobj","Use the np.errstate context manager instead."],["set_numeric_ops","For the general case, use PyUFunc_ReplaceLoopBySignature. For ndarray subclasses, define the __array_ufunc__ method and override the relevant ufunc."],["set_string_function","Use np.set_printoptions instead with a formatter for custom printing of NumPy objects."],["singlecomplex","Use np.complex64 instead."],["string_","Use np.bytes_ instead."],["sometrue","Use np.any instead."],["source","Use inspect.getsource instead."],["tracemalloc_domain","It’s now available from np.lib."],["unicode_","Use np.str_ instead."],["who","Use an IDE variable explorer or locals() instead."]],"deprecated":[["in1d","Use np.isin instead."],["row_stack","Use np.vstack instead (row_stack was an alias for vstack)."],["trapz","Use np.trapezoid or a scipy.integrate function instead."]],"expired":[["newbyteorder","Use arr.view(arr.dtype.newbyteorder(order)) instead."],["ptp","Use np.ptp(arr, ...) instead."],["setitem","Use arr[index] = value instead."]]};
+const SAFE={alltrue:"all",cfloat:"complex128",chararray:"char.chararray",clongfloat:"clongdouble",compare_chararrays:"char.compare_chararrays",complex_:"complex128",cumproduct:"cumprod",DataSource:"lib.npyio.DataSource",float_:"float64",format_parser:"rec.format_parser",Inf:"inf",Infinity:"inf",infty:"inf",PINF:"inf",NaN:"nan",NINF:"-inf",NZERO:"-0.0",PZERO:"0.0",longcomplex:"clongdouble",longfloat:"longdouble",mat:"asmatrix",product:"prod",round_:"round",singlecomplex:"complex64",string_:"bytes_",sometrue:"any",unicode_:"str_",add_docstring:"lib.add_docstring",add_newdoc:"lib.add_newdoc",byte_bounds:"lib.array_utils.byte_bounds",tracemalloc_domain:"lib.tracemalloc_domain",in1d:"isin",row_stack:"vstack",trapz:"trapezoid"};
+const TABLE={};
+for(const kind of ["removed","deprecated"])for(const [name,how] of GUIDE[kind]){TABLE[name==="charrarray"?"chararray":name]={kind,how:how||"Removed; the guide lists no replacement."};}
+const METHODS={};for(const [name,how] of GUIDE.expired)METHODS[name]=how;
+function blank(src){ // replace comments and string literals with spaces, keep offsets and newlines
+  let out="",i=0;const n=src.length;
+  while(i<n){const c=src[i];
+    if(c==="#"){while(i<n&&src[i]!=="\n"){out+=" ";i++;}continue;}
+    if(c==="'"||c==='"'){const triple=src.substr(i,3)===c.repeat(3);const q=triple?c.repeat(3):c;out+=" ".repeat(q.length);i+=q.length;
+      while(i<n&&src.substr(i,q.length)!==q){if(src[i]==="\\"){out+="  ";i+=2;continue;}if(!triple&&src[i]==="\n")break;out+=src[i]==="\n"?"\n":" ";i++;}
+      if(i<n&&src.substr(i,q.length)===q){out+=" ".repeat(q.length);i+=q.length;}continue;}
+    out+=c;i++;}
+  return out;}
+function analyze(src){
+  const code=blank(src);const aliases=new Set();const direct={};
+  for(const m of code.matchAll(/^\s*import\s+(.+)$/gm))for(const part of m[1].split(",")){const mm=part.trim().match(/^numpy(?:\s+as\s+(\w+))?$/);if(mm)aliases.add(mm[1]||"numpy");}
+  for(const m of code.matchAll(/^\s*from\s+numpy\s+import\s+\(?([^)\n]+)\)?/gm))for(const part of m[1].split(",")){const mm=part.trim().match(/^(\w+)(?:\s+as\s+(\w+))?$/);if(mm)direct[mm[2]||mm[1]]=mm[1];}
+  const lineOf=idx=>code.slice(0,idx).split("\n").length;const hits=[];
+  for(const a of aliases){const re=new RegExp("(?<![\\w.])"+a.replace(".","\\.")+"\\.(\\w+)\\b","g");
+    for(const m of code.matchAll(re)){const name=m[1];if(TABLE[name])hits.push({line:lineOf(m.index),start:m.index,end:m.index+m[0].length,alias:a,name,...TABLE[name],safe:SAFE[name]});}}
+  for(const m of code.matchAll(/^\s*from\s+numpy\s+import\s+\(?([^)\n]+)\)?/gm))for(const part of m[1].split(",")){const nm=part.trim().split(/\s+/)[0];if(TABLE[nm])hits.push({line:lineOf(m.index),name:nm,...TABLE[nm],fromImport:true});}
+  for(const m of code.matchAll(/\.(ptp|newbyteorder|setitem)\s*\(/g)){const before=code.slice(Math.max(0,m.index-40),m.index);const recv=(before.match(/([\w.\]\)]+)$/)||["",""])[1];
+    if(aliases.has(recv))continue;hits.push({line:lineOf(m.index),name:m[1],kind:"expired",how:METHODS[m[1]],method:true});}
+  hits.sort((x,y)=>x.line-y.line);return {aliases:[...aliases],direct,hits};}
+function rewrite(src){const r=analyze(src);let out=src;let n=0;
+  const edits=r.hits.filter(h=>h.safe&&h.start!=null).sort((a,b)=>b.start-a.start);
+  for(const h of edits){let rep=h.safe.startsWith("-")?"-"+h.alias+"."+h.safe.slice(1):/^-?\d/.test(h.safe)?h.safe:h.alias+"."+h.safe;
+    if(h.safe.startsWith("-"))rep="("+rep+")";if(h.safe==="-0.0")rep="(-0.0)";
+    out=out.slice(0,h.start)+rep+out.slice(h.end);n++;}
+  return {code:out,n};}
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function render(){const src=document.getElementById("src").value;const r=analyze(src);const out=document.getElementById("out");
+  const c={removed:0,deprecated:0,expired:0};r.hits.forEach(h=>c[h.kind]++);const safe=r.hits.filter(h=>h.safe&&h.start!=null).length;
+  document.getElementById("sum").textContent=`NumPy bound as: ${r.aliases.join(", ")||"(none)"} · ${r.hits.length} findings: ${c.removed} removed, ${c.deprecated} deprecated, ${c.expired} method checks · ${safe} safe rewrites`;
+  out.innerHTML=r.hits.length?r.hits.map(h=>`<div class="row"><span class="ln">line ${h.line}</span> <span class="pill p-${h.kind}">${h.method?"check":h.kind}</span>${h.safe&&h.start!=null?'<span class="pill p-fix">rewrite</span>':""}<code>${esc(h.method?"."+h.name+"()":h.fromImport?"from numpy import "+h.name:h.alias+"."+h.name)}</code>${h.safe&&h.start!=null?" → <code>"+esc(h.safe.startsWith("-")?"-"+h.alias+"."+h.safe.slice(1):/^-?\d/.test(h.safe)?h.safe:h.alias+"."+h.safe)+"</code>":""}<div>${esc(h.how)}</div></div>`).join(""):'<p>No NumPy 2.0 removals found.</p>';}
+const SAMPLE=`import numpy as np
+from numpy import float_, product
+
+def summarise(x, y):
+    """np.NaN in a docstring is not flagged."""
+    x = np.asarray(x, dtype=np.float_)   # np.Inf in a comment is ignored
+    bad = np.isinf(x) | (x == np.NINF)
+    x[bad] = np.NaN
+    total = product(x.shape)
+    area = np.trapz(y, x)
+    span = x.ptp()
+    common = np.find_common_type([np.int32], [np.float32])
+    return np.round_(area, 2), np.in1d(x, y), np.row_stack([x, x]), span, common, total
+`;
+function tests(){const T=[];const ok=(n,c)=>T.push([n,!!c]);
+  let r=analyze("import numpy as np\nnp.float_");ok("finds np.float_",r.hits.length===1&&r.hits[0].safe==="float64");
+  r=analyze("import numpy as xp\nxp.NaN + np.NaN");ok("respects alias xp only",r.hits.length===1&&r.hits[0].alias==="xp");
+  r=analyze("import numpy as np\n# np.NaN\ns='np.Inf'");ok("ignores comments and strings",r.hits.length===0);
+  r=analyze('import numpy as np\nd="""\nnp.NaN\n"""');ok("ignores triple-quoted strings",r.hits.length===0);
+  r=analyze("from numpy import float_, product as p");ok("flags from-imports",r.hits.filter(h=>h.fromImport).length===2);
+  r=analyze("import numpy as np\nnp.float64(1)");ok("no false positive on float64",r.hits.length===0);
+  ok("NINF rewrites to (-np.inf)",rewrite("import numpy as np\nnp.NINF").code.endsWith("(-np.inf)"));
+  ok("PZERO rewrites to 0.0",rewrite("import numpy as np\nx=np.PZERO").code.endsWith("x=0.0"));
+  ok("find_common_type never rewritten",rewrite("import numpy as np\nnp.find_common_type([],[])").n===0);
+  r=analyze("import numpy as np\na.ptp()\nnp.ptp(a)");ok(".ptp() method flagged, np.ptp() not",r.hits.length===1&&r.hits[0].method);
+  ok("guide has 59 removed rows",GUIDE.removed.length===59);
+  const fixed=rewrite(SAMPLE).code;ok("sample is clean of safe items after rewrite",analyze(fixed).hits.filter(h=>h.safe&&h.start!=null).length===0);
+  const p=T.filter(t=>t[1]).length;document.getElementById("tests").textContent=`Self-tests: pass ${p}, fail ${T.length-p}`+(p<T.length?" ("+T.filter(t=>!t[1]).map(t=>t[0]).join("; ")+")":"");}
+document.getElementById("src").value=SAMPLE;
+document.getElementById("run").onclick=render;
+document.getElementById("sample").onclick=()=>{document.getElementById("src").value=SAMPLE;render();};
+document.getElementById("fix").onclick=()=>{const s=document.getElementById("src");const r=rewrite(s.value);s.value=r.code;render();document.getElementById("sum").textContent+=` · applied ${r.n} rewrites`;};
+tests();render();
+</script>
+</body>
+</html>
