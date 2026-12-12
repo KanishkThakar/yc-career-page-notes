@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Follow the n8n guide and n8n's tracing stays off · a job sample by Kanishk Thakar</title>
+<meta name="description" content="An independent check of OpenObserve's n8n integration guide: its docker run block never sets N8N_OTEL_ENABLED, which n8n defaults to false. Includes the fix, a check, a docs audit of 537 pages and an OTLP config builder and linter.">
+<meta property="og:title" content="Follow the n8n guide and n8n's tracing stays off">
+<meta property="og:description" content="Independent job sample by Kanishk Thakar for the OpenObserve Developer Advocate role. Not affiliated with OpenObserve.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/openobserve/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--p:#5527ca;--p2:#7c3aed;--pl:#efe9fd;--ink:#0f0a23;--text:#2b2f44;--muted:#6b7088;--line:#e3e6f0;--bg:#f7f7fb;--card:#fff;--ok:#059c37;--bad:#d92d20;--warn:#b7791f;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+.wrap{max-width:66rem;margin:0 auto;padding:0 1.1rem}
+.top{background:var(--ink);color:#d9d6ea;font-size:.84rem;padding:.55rem 0;position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;color:var(--ink);line-height:1.15}
+h1{font-size:clamp(1.9rem,5vw,3.1rem);margin:.7rem 0 1rem}
+h2{font-size:clamp(1.5rem,3.4vw,2.2rem);margin:0 0 .8rem}
+h3{font-size:1.05rem;margin:.1rem 0 .4rem}
+section{padding:3rem 0;border-bottom:1px solid var(--line)}
+.kicker{font:600 .76rem JetBrains Mono,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--p)}
+.lead{font-size:1.1rem;max-width:46rem}
+blockquote{margin:1.3rem 0 0;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--p);border-radius:var(--r);padding:1rem 1.1rem;font:500 .86rem/1.55 JetBrains Mono,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+blockquote cite{display:block;font:400 .8rem Inter,sans-serif;color:var(--muted);margin-top:.5rem;white-space:normal}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.3rem}
+.btn{display:inline-block;padding:.68rem 1.2rem;border-radius:10px;font:600 .95rem Poppins,Inter,sans-serif;text-decoration:none;border:1px solid var(--p);cursor:pointer}
+.btn.pri{background:var(--p);color:#fff}.btn.sec{background:var(--card);color:var(--p)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem}
+.strip{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(14.5rem,1fr))}
+.mono{font:13px/1.5 JetBrains Mono,monospace;overflow-wrap:anywhere}
+.tag{display:inline-block;font:600 .7rem JetBrains Mono,monospace;padding:.12rem .5rem;border-radius:999px}
+.fail{background:#fde8e6;color:var(--bad)}.pass{background:#e3f6e9;color:var(--ok)}.note{background:var(--pl);color:var(--p)}.warnt{background:#fdf3dc;color:var(--warn)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:.55rem .7rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:#f3f2fa;font-weight:600;color:var(--ink)}
+pre{background:var(--ink);color:#ece9fb;padding:1rem;border-radius:var(--r);overflow-x:auto;font:12.5px/1.55 JetBrains Mono,monospace;max-width:100%}
+p code,td code,li code{font:.86em JetBrains Mono,monospace;background:#eeedf6;padding:.05rem .3rem;border-radius:.3rem;overflow-wrap:anywhere}
+details{margin-top:1.2rem}summary{cursor:pointer;font-weight:600;color:var(--p)}
+.grid2{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr))}
+label{font-weight:600;font-size:.9rem;display:block;margin:.5rem 0 .25rem;color:var(--ink)}
+input,select,textarea{width:100%;font:14px Inter,sans-serif;padding:.5rem .6rem;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:9rem;font:12.5px/1.5 JetBrains Mono,monospace;resize:vertical}
+.small{font-size:.85rem;color:var(--muted)}
+footer{padding:2.2rem 0 3rem;color:var(--muted);font-size:.88rem}
+a{color:var(--p)}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>Independent engineering work sample · not affiliated with OpenObserve</span><span>Kanishk Thakar · 12 Dec 2026 · for Developer Advocate</span></div></div>
+<main class="wrap">
+
+<section id="hero">
+<blockquote>To capture native n8n workflow execution traces alongside the manual spans, start n8n with these environment variables:
+
+docker run -p 5678:5678 \
+  -e N8N_METRICS=true \
+  -e OTEL_EXPORTER_OTLP_ENDPOINT=http://host.docker.internal:5080/api/default/v1/traces \
+  -e "OTEL_EXPORTER_OTLP_HEADERS=Authorization=Basic &lt;your_base64_token&gt;" \
+  -e OTEL_SERVICE_NAME=n8n \
+  n8nio/n8n<cite>OpenObserve docs, Integrations › AI › No-code › n8n (openobserve.ai/docs/integration/ai/no-code/n8n/), read 12 Dec 2026.</cite></blockquote>
+<h1>Follow the n8n guide and n8n's own tracing <span style="color:var(--p)">stays off</span>.</h1>
+<p class="lead">n8n's native tracing turns on with <code>N8N_OTEL_ENABLED=true</code>, and n8n documents its default as <code>false</code>. The guide's <code>docker run</code> never sets it, and it passes the endpoint and token under the generic <code>OTEL_*</code> names that n8n's settings page doesn't list. So the "native n8n workflow execution traces" the guide promises never leave n8n; only the manual Python spans arrive. I wrote the fix and a check for it. For the role itself I built an OTLP config builder and linter for OpenObserve, the kind of tool a developer advocate can hand to someone stuck on "no data".</p>
+<div class="btns"><a class="btn pri" href="#demo">Try the OTLP config builder</a><a class="btn sec" href="#found">See the check</a></div>
+</section>
+
+<section id="evidence">
+<div class="kicker">Live evidence · 12 Dec 2026 · check run against the live page</div>
+<h2>One docker run block. Four of five checks fail.</h2>
+<div class="strip">
+<div class="card mono"><span class="tag fail">fail 1 of 4</span><br>N8N_OTEL_ENABLED=true<br>→ <b>not set</b> (n8n default: false)</div>
+<div class="card mono"><span class="tag fail">fail 2 of 4</span><br>endpoint via N8N_OTEL_EXPORTER_OTLP_ENDPOINT<br>→ <b>OTEL_EXPORTER_OTLP_ENDPOINT</b></div>
+<div class="card mono"><span class="tag fail">fail 3 of 4</span><br>endpoint is a base URL (n8n appends /v1/traces)<br>→ <b>…/api/default/v1/traces</b></div>
+<div class="card mono"><span class="tag fail">fail 4 of 4</span><br>auth header via N8N_OTEL_EXPORTER_OTLP_HEADERS<br>→ <b>OTEL_EXPORTER_OTLP_HEADERS</b></div>
+</div>
+</section>
+
+<section id="found">
+<div class="kicker">What I found</div>
+<h2>Tracing is opt-in. The guide never opts in.</h2>
+<p>n8n added native OpenTelemetry tracing in 2.19.0. Its settings page lists <code>N8N_OTEL_ENABLED</code> (default <code>false</code>), <code>N8N_OTEL_EXPORTER_OTLP_ENDPOINT</code> as the base URL (default <code>http://localhost:4318</code>), <code>N8N_OTEL_EXPORTER_OTLP_TRACING_PATH</code> (default <code>/v1/traces</code>, appended to the endpoint) and <code>N8N_OTEL_EXPORTER_OTLP_HEADERS</code>. It names a few standard <code>OTEL_*</code> variables that n8n reads (resource attributes, batch processor, propagators); the endpoint and headers are not among them.</p>
+<p>The OpenObserve guide sets <code>N8N_METRICS=true</code> (n8n's Prometheus <code>/metrics</code> switch, unrelated to tracing) and the generic <code>OTEL_EXPORTER_OTLP_*</code> names. Without <code>N8N_OTEL_ENABLED</code>, n8n exports no spans. And if someone renamed the variables as written, the endpoint already ends in <code>/v1/traces</code>, so n8n would append its tracing path and post to <code>/api/default/v1/traces/v1/traces</code>. Your own LobeChat and Claude Code pages already warn about that doubling for the generic variable.</p>
+<div class="tw"><table>
+<tr><th>Checked 12 Dec 2026</th><th>The n8n guide now</th><th>After the fix</th></tr>
+<tr><td>Tracing switch</td><td>not set (n8n default <code>false</code>)</td><td><code>N8N_OTEL_ENABLED=true</code></td></tr>
+<tr><td>Endpoint variable</td><td><code>OTEL_EXPORTER_OTLP_ENDPOINT</code></td><td><code>N8N_OTEL_EXPORTER_OTLP_ENDPOINT</code></td></tr>
+<tr><td>Endpoint value</td><td><code>…:5080/api/default/v1/traces</code></td><td><code>…:5080/api/default</code> + tracing path <code>/v1/traces</code></td></tr>
+<tr><td>Auth header variable</td><td><code>OTEL_EXPORTER_OTLP_HEADERS</code></td><td><code>N8N_OTEL_EXPORTER_OTLP_HEADERS</code></td></tr>
+<tr><td>Native n8n spans in OpenObserve</td><td>none (only the guide's manual Python spans)</td><td>one span per workflow and per node</td></tr>
+<tr><td>Check result</td><td>pass 1, fail 4</td><td>pass 5, fail 0</td></tr>
+</table></div>
+<p class="small">Sources: n8n's OpenTelemetry environment-variables page (docs.n8n.io) and the OpenTelemetry OTLP exporter spec ("OTEL_EXPORTER_OTLP_ENDPOINT is used as a base URL"), both read 12 Dec 2026. I didn't run n8n or OpenObserve; the check compares the guide's block with n8n's documented settings.</p>
+
+<details><summary>Full audit (537 docs pages, 400 site URLs, headers)</summary>
+<div class="tw" style="margin-top:.8rem"><table>
+<tr><th>Area</th><th>Result</th></tr>
+<tr><td>Docs links</td><td>537 of 537 docs sitemap pages return 200. 9,605 internal /docs links in article bodies: 0 broken (the per-page "View Markdown" twins all return 200 as text/markdown).</td></tr>
+<tr><td>Docs anchors</td><td>7 of 5,388 in-page anchor links point at headings that no longer exist, e.g. the Linux integration page links twice to <code>getting-started#option-1-openobserve-cloud-setup</code> (now <code>#openobserve-cloud-setup</code>), the React Native RUM page to <code>#step-10-session-replay-optional</code> (now <code>#step-10--session-replay-optional</code>), and Logs to <code>stream-details#data-retention-in-days</code> (now <code>#data-retention-days</code>).</td></tr>
+<tr><td>OTLP endpoint across all docs</td><td>28 places set <code>OTEL_EXPORTER_OTLP_ENDPOINT</code>: 22 use a base URL; 4 (LiveKit, Pipecat, Vercel AI SDK, Anthropic JS) put a full <code>/v1/traces</code> URL in it but pass it straight to the exporter, which works; 2 (n8n, Flowise) give it to the app's environment with <code>/v1/traces</code> already on the end.</td></tr>
+<tr><td>Site sitemap</td><td>robots.txt names /sitemap-index.xml; the first 400 URLs all return 200, self-canonical, 0 duplicate titles or descriptions, one h1 each, og:image on all, 0 noindex, JSON-LD parses. /sitemap.xml itself is a 404 page.</td></tr>
+<tr><td>404 behaviour</td><td>A made-up path 301s to a trailing-slash URL, which then returns a real 404.</td></tr>
+<tr><td>Accessibility basics</td><td><code>lang="en"</code> everywhere checked; 10 of 422 images on the home page have no alt attribute; 0 of 1,520 across the 400 sampled pages.</td></tr>
+<tr><td>Performance basics</td><td>Home HTML is 875 KB (inline data), 4 scripts, 5 stylesheets, 0 render-blocking scripts.</td></tr>
+<tr><td>Passive headers</td><td>HSTS, X-Frame-Options SAMEORIGIN, Referrer-Policy and nosniff set; no CSP or Permissions-Policy; no security.txt; no source maps referenced.</td></tr>
+</table></div>
+</details>
+</section>
+
+<section id="fix">
+<div class="kicker">The fix</div>
+<h2>Turn n8n's tracing on, with n8n's variable names.</h2>
+<p>Replace the block with n8n's own settings: switch tracing on, give the base URL (n8n appends <code>/v1/traces</code> itself), and pass the token through n8n's header variable. <code>N8N_OTEL_TRACES_PRODUCTION_ONLY=false</code> matters for a guide: n8n exports only production executions by default, so a reader clicking "Execute workflow" while testing would see nothing.</p>
+<p>It leaves <code>N8N_METRICS</code>, the Python SDK setup and the manual webhook spans alone, and it needs n8n 2.19.0 or later, which the guide should say. The same review would move Flowise to its own <code>METRICS_PROVIDER=open_telemetry</code> settings.</p>
+<pre><code>docker run -p 5678:5678 \
+  -e N8N_METRICS=true \
+  -e N8N_OTEL_ENABLED=true \
+  -e N8N_OTEL_EXPORTER_OTLP_ENDPOINT=http://host.docker.internal:5080/api/default \
+  -e N8N_OTEL_EXPORTER_OTLP_TRACING_PATH=/v1/traces \
+  -e "N8N_OTEL_EXPORTER_OTLP_HEADERS=Authorization=Basic &lt;your_base64_token&gt;" \
+  -e N8N_OTEL_EXPORTER_SERVICE_NAME=n8n \
+  -e N8N_OTEL_TRACES_PRODUCTION_ONLY=false \
+  n8nio/n8n</code></pre>
+<pre><code>$ python3 check_n8n_tracing.py https://openobserve.ai/docs/integration/ai/no-code/n8n.md
+PASS block found | docker run … n8nio/n8n
+FAIL N8N_OTEL_ENABLED=true (n8n default is false) | not set
+FAIL endpoint set via N8N_OTEL_EXPORTER_OTLP_ENDPOINT | OTEL_EXPORTER_OTLP_ENDPOINT
+FAIL endpoint is a base URL (tracing path is appended) | http://host.docker.internal:5080/api/default/v1/traces
+FAIL auth header via N8N_OTEL_EXPORTER_OTLP_HEADERS | OTEL_EXPORTER_OTLP_HEADERS
+pass 1, fail 4
+
+$ python3 check_n8n_tracing.py n8n-patched.md
+PASS block found | docker run … n8nio/n8n
+PASS N8N_OTEL_ENABLED=true (n8n default is false) | true
+PASS endpoint set via N8N_OTEL_EXPORTER_OTLP_ENDPOINT | N8N_OTEL_EXPORTER_OTLP_ENDPOINT
+PASS endpoint is a base URL (tracing path is appended) | http://host.docker.internal:5080/api/default
+PASS auth header via N8N_OTEL_EXPORTER_OTLP_HEADERS | N8N_OTEL_EXPORTER_OTLP_HEADERS
+pass 5, fail 0</code></pre>
+<p>One line to confirm it after the docs deploy (prints 1 once the switch is in the guide):</p>
+<pre><code>curl -s https://openobserve.ai/docs/integration/ai/no-code/n8n.md | grep -c 'N8N_OTEL_ENABLED=true'</code></pre>
+</section>
+
+<section id="demo">
+<div class="kicker">For the job itself</div>
+<h2>An OTLP config builder and linter for OpenObserve.</h2>
+<p>Most "I see no data" threads come down to an endpoint path, a header, or a variable the app doesn't read. Pick where OpenObserve runs and how your app sends data; the builder writes the config using the URL shapes from OpenObserve's docs (<code>/api/&lt;org&gt;</code> base, <code>/v1/traces|logs|metrics</code> paths, gRPC on 5081 with <code>organization</code> and <code>stream-name</code> headers). The linter takes any pasted env block and explains what's wrong. The Basic token is computed in your browser; nothing is sent anywhere.</p>
+<div class="grid2">
+<div class="card">
+<label for="host">OpenObserve</label><select id="host"><option value="cloud">OpenObserve Cloud (api.openobserve.ai)</option><option value="self">Self-hosted (http://localhost:5080)</option></select>
+<label for="org">Organization</label><input id="org" value="default">
+<label for="client">How the app sends data</label><select id="client"><option value="sdk">OTel SDK, configured by environment</option><option value="explicit">OTel exporter, URL passed in code</option><option value="n8n">n8n native tracing (2.19+)</option><option value="grpc">OTLP/gRPC</option></select>
+<label for="sig">Signal</label><select id="sig"><option>traces</option><option>logs</option><option>metrics</option></select>
+<label for="user">Email</label><input id="user" value="root@example.com">
+<label for="pw">Password or ingestion token (stays in this tab)</label><input id="pw" value="Example#Pass1" type="password">
+</div>
+<div class="card"><h3>Config</h3><pre id="out" style="margin:0;min-height:12rem"></pre><p class="small" id="why"></p></div>
+</div>
+<label for="lint" style="margin-top:1.2rem">Lint an env block (default: the guide's current n8n block)</label>
+<textarea id="lint"></textarea>
+<div class="btns"><button class="btn pri" id="lintb">Lint it</button><button class="btn sec" id="tests">Run self-tests</button></div>
+<div id="lintout" class="card" style="margin-top:.9rem"></div>
+<pre id="testout" style="display:none;margin-top:1rem"></pre>
+<p class="small"><b>How it works.</b> The builder follows the OTel spec: the generic <code>OTEL_EXPORTER_OTLP_ENDPOINT</code> gets a base URL (the SDK appends <code>/v1/&lt;signal&gt;</code>), while a URL passed in code or through a signal-specific variable is used as-is. For n8n it emits the <code>N8N_OTEL_*</code> names from n8n's settings page. The linter parses <code>KEY=value</code> pairs (including <code>-e</code> flags) and applies 9 rules: doubled signal path, signal path on the generic variable, trailing slash, missing <code>/api/&lt;org&gt;</code>, gRPC port with an HTTP protocol, n8n without <code>N8N_OTEL_ENABLED</code>, n8n endpoint under the generic name, an Authorization header without Basic/Bearer, and a raw space in <code>OTEL_EXPORTER_OTLP_HEADERS</code> (the spec reads that value percent-decoded, so <code>%20</code> is the safe form).</p>
+</section>
+
+<section id="fit">
+<div class="kicker">Developer Advocate · remote (India)</div>
+<h2>Why I'd be good at this.</h2>
+<p class="lead">I'm Kanishk, an engineer from Mumbai. I build backends and AI pipelines in Python, and I like finding the exact line where a setup stops working.</p>
+<div class="cards">
+<div class="card"><h3>Content creation: tutorials, demos, documentation</h3><p>This page is one: a guide followed against the tool's own settings, a fix with a check, a docs audit of 537 pages, and a demo a developer can use on day one.</p></div>
+<div class="card"><h3>Strong technical background: Python, Go, Java</h3><p>Python is my main language: FastAPI services for US clients at Taiuo Tech, PaddleOCR + OpenCV pipelines in NyayaLens, an OR-Tools timetable generator with an independent validator.</p></div>
+<div class="card"><h3>Containers, orchestration and observability tools</h3><p>I ship with Docker and PostgreSQL. My on-device speech pipeline streams 24 kHz PCM over WebSockets with interruption handling, where latency and dropped frames are things you have to measure, not guess.</p></div>
+<div class="card"><h3>Developer support on GitHub, Slack and forums</h3><p>The linter above is written as a support answer: paste the config, get the rule that failed and the line to change.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Already in India, can overlap with US hours, can travel to events, and can start immediately.</p></div>
+</div>
+</section>
+
+<section id="cta">
+<h2>Want the n8n guide fixed this week?</h2>
+<p>I can ship the n8n and Flowise fixes, the 7 broken anchors, and a docs CI step that lints every OTLP snippet. <a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/openobserve">code for this page</a></p>
+</section>
+</main>
+<footer class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with OpenObserve. OpenObserve did not commission or review it.</footer>
+
+<script>
+const GUIDE=`docker run -p 5678:5678 \\
+  -e N8N_METRICS=true \\
+  -e OTEL_EXPORTER_OTLP_ENDPOINT=http://host.docker.internal:5080/api/default/v1/traces \\
+  -e "OTEL_EXPORTER_OTLP_HEADERS=Authorization=Basic <your_base64_token>" \\
+  -e OTEL_SERVICE_NAME=n8n \\
+  n8nio/n8n`;
+const $=id=>document.getElementById(id);
+function b64(s){try{return btoa(unescape(encodeURIComponent(s)))}catch(e){return Buffer.from(s).toString("base64")}}
+function build(o){const base=o.host==="cloud"?"https://api.openobserve.ai":"http://localhost:5080";const api=`${base}/api/${o.org}`;const tok="Basic "+b64(`${o.user}:${o.pw}`);const S=o.sig.toUpperCase();let lines=[],why="";
+ if(o.client==="sdk"){lines=[`OTEL_EXPORTER_OTLP_ENDPOINT=${api}`,`OTEL_EXPORTER_OTLP_HEADERS=Authorization=${tok.replace(" ","%20")}`,"OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf"];why=`The SDK appends /v1/${o.sig}, so the generic variable gets the base URL. Requests go to ${api}/v1/${o.sig}.`}
+ else if(o.client==="explicit"){lines=[`OTEL_EXPORTER_OTLP_${S}_ENDPOINT=${api}/v1/${o.sig}`,`OTEL_EXPORTER_OTLP_${S}_HEADERS=Authorization=${tok.replace(" ","%20")}`,`# in code: exporter(endpoint=os.environ["OTEL_EXPORTER_OTLP_${S}_ENDPOINT"])`];why="A URL passed in code, or through the signal-specific variable, is used as-is, so it carries the full path. Naming it _"+S+"_ENDPOINT keeps other auto-configured exporters from doubling it."}
+ else if(o.client==="n8n"){const h=o.host==="self"?"http://host.docker.internal:5080":base;lines=["N8N_OTEL_ENABLED=true",`N8N_OTEL_EXPORTER_OTLP_ENDPOINT=${h}/api/${o.org}`,"N8N_OTEL_EXPORTER_OTLP_TRACING_PATH=/v1/traces",`N8N_OTEL_EXPORTER_OTLP_HEADERS=Authorization=${tok}`,"N8N_OTEL_EXPORTER_SERVICE_NAME=n8n","N8N_OTEL_TRACES_PRODUCTION_ONLY=false"];why="n8n 2.19+ only: tracing is off by default, the endpoint is a base URL and n8n appends the tracing path. n8n exports traces only."}
+ else {const g=o.host==="cloud"?"api.openobserve.ai:5081":"localhost:5081";lines=[`OTEL_EXPORTER_OTLP_ENDPOINT=${o.host==="cloud"?"https":"http"}://${g}`,"OTEL_EXPORTER_OTLP_PROTOCOL=grpc",`OTEL_EXPORTER_OTLP_HEADERS=Authorization=${tok.replace(" ","%20")},organization=${o.org},stream-name=default`];why="gRPC uses port 5081 and takes the org and stream as headers, not in the path."}
+ return{lines,why}}
+function parseEnv(txt){const env={};for(let line of txt.split(/\n/)){line=line.trim().replace(/\\$/,"").trim();
+  for(const part of line.match(/-e\s+"[^"]*"|-e\s+'[^']*'|-e\s+\S+|^(?:export\s+)?[A-Z][A-Z0-9_]+=.*$/g)||[]){let s=part.replace(/^-e\s+/,"").replace(/^export\s+/,"").trim().replace(/^["']|["']$/g,"");
+   const i=s.indexOf("=");if(i>0&&/^[A-Z][A-Z0-9_]+$/.test(s.slice(0,i)))env[s.slice(0,i)]=s.slice(i+1).replace(/^["']|["']$/g,"")}}return env}
+function lint(txt){const env=parseEnv(txt),out=[];const add=(lv,msg)=>out.push([lv,msg]);
+ const isN8n=/n8nio\/n8n|N8N_/.test(txt);
+ for(const [k,v] of Object.entries(env)){if(!/ENDPOINT$/.test(k))continue;
+  if(/\/v1\/(traces|logs|metrics)\/v1\//.test(v))add("bad",`${k} repeats the signal path: ${v}`);
+  else if(/\/v1\/(traces|logs|metrics)\/?$/.test(v)&&(k==="OTEL_EXPORTER_OTLP_ENDPOINT"||k==="N8N_OTEL_EXPORTER_OTLP_ENDPOINT"))add("bad",`${k} is a base URL; the exporter appends /v1/<signal>, so this posts to ${v.replace(/\/$/,"")}/v1/${v.match(/v1\/(\w+)/)[1]}`);
+  if(/\/$/.test(v))add("bad",`${k} ends with "/", which produces //v1/... (a 404 on OpenObserve)`);
+  if(/:5080|openobserve\.ai/.test(v)&&env.OTEL_EXPORTER_OTLP_PROTOCOL!=="grpc"&&!/\/api\/[^/]+/.test(v))add("bad",`${k} has no /api/<org> segment: ${v}`);
+  if(/:5081/.test(v)&&(env.OTEL_EXPORTER_OTLP_PROTOCOL||"http/protobuf")!=="grpc")add("bad",`${k} points at the gRPC port 5081 but the protocol is ${env.OTEL_EXPORTER_OTLP_PROTOCOL||"http/protobuf (default)"}`)}
+ if(isN8n&&env.N8N_OTEL_ENABLED!=="true")add("bad","n8n: N8N_OTEL_ENABLED is not true, and n8n's default is false, so n8n exports no spans");
+ if(isN8n&&env.OTEL_EXPORTER_OTLP_ENDPOINT&&!env.N8N_OTEL_EXPORTER_OTLP_ENDPOINT)add("warn","n8n: the endpoint is under OTEL_EXPORTER_OTLP_ENDPOINT; n8n's settings page documents N8N_OTEL_EXPORTER_OTLP_ENDPOINT");
+ for(const [k,v] of Object.entries(env)){if(!/HEADERS$/.test(k))continue;
+  if(/authorization=/i.test(v)&&!/authorization=(basic|bearer)(%20|\s)/i.test(v))add("bad",`${k}: Authorization should start with "Basic " or "Bearer "`);
+  if(k.startsWith("OTEL_")&&/authorization=(basic|bearer) /i.test(v))add("warn",`${k}: the spec reads this value percent-decoded; write "Basic%20<token>" to be safe across SDKs`)}
+ return out}
+function render(){const o={host:$("host").value,org:$("org").value.trim()||"default",client:$("client").value,sig:$("sig").value,user:$("user").value,pw:$("pw").value};const r=build(o);$("out").textContent=r.lines.join("\n");$("why").textContent=r.why}
+function renderLint(){const r=lint($("lint").value);$("lintout").innerHTML=r.length?r.map(([lv,m])=>`<div style="margin:.3rem 0"><span class="tag ${lv==='bad'?'fail':'warnt'}">${lv==='bad'?'error':'warn'}</span> ${m.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}</div>`).join(""):'<span class="tag pass">no problems found</span>'}
+["host","org","client","sig","user","pw"].forEach(id=>{$(id).oninput=render;$(id).onchange=render});
+$("lint").value=GUIDE;render();renderLint();$("lintb").onclick=renderLint;
+$("tests").onclick=()=>{const T=[],t=(n,c)=>T.push((c?"PASS ":"FAIL ")+n);
+ const g=lint(GUIDE);t("guide block: n8n switch missing",g.some(x=>/N8N_OTEL_ENABLED/.test(x[1])));t("guide block: generic endpoint ends in /v1/traces",g.some(x=>/base URL/.test(x[1])));t("guide block: raw space in OTEL headers warned",g.some(x=>/percent-decoded/.test(x[1])));
+ const fixed=build({host:"self",org:"default",client:"n8n",sig:"traces",user:"a@b.c",pw:"x"}).lines.join("\n");t("built n8n config lints clean",lint(fixed).length===0);
+ const sdk=build({host:"cloud",org:"acme",client:"sdk",sig:"logs",user:"a@b.c",pw:"x"}).lines.join("\n");t("built SDK config lints clean",lint(sdk).length===0);t("SDK endpoint is the base /api/acme",/OTEL_EXPORTER_OTLP_ENDPOINT=https:\/\/api\.openobserve\.ai\/api\/acme$/m.test(sdk));
+ const ex=build({host:"cloud",org:"acme",client:"explicit",sig:"traces",user:"a@b.c",pw:"x"}).lines.join("\n");t("explicit config uses the signal-specific variable with full path",/OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=.*\/api\/acme\/v1\/traces/.test(ex)&&lint(ex).length===0);
+ t("Basic token is base64 of user:pass",b64("root@example.com:Example#Pass1")==="cm9vdEBleGFtcGxlLmNvbTpFeGFtcGxlI1Bhc3Mx");
+ t("doubled path is an error",lint("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=http://h:5080/api/o/v1/traces/v1/traces").some(x=>/repeats/.test(x[1])));
+ t("trailing slash is an error",lint("OTEL_EXPORTER_OTLP_ENDPOINT=http://h:5080/api/o/").some(x=>/ends with/.test(x[1])));
+ t("missing /api/<org> is an error",lint("OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:5080").some(x=>/no \/api/.test(x[1])));
+ t("5081 with http protocol is an error",lint("OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:5081").some(x=>/gRPC port/.test(x[1])));
+ t("grpc cloud config lints clean",lint(build({host:"cloud",org:"default",client:"grpc",sig:"traces",user:"a@b.c",pw:"x"}).lines.join("\n")).length===0);
+ t("grpc config lints clean",lint(build({host:"self",org:"default",client:"grpc",sig:"traces",user:"a@b.c",pw:"x"}).lines.join("\n")).length===0);
+ const p=T.filter(x=>x.startsWith("PASS")).length;$("testout").style.display="block";$("testout").textContent=T.join("\n")+`\npass ${p}, fail ${T.length-p}`};
+</script>
+</body>
+</html>
