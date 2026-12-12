@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Seven FAQ answers Google can't read · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The FAQ markup on Anovia's outsourced-NOC post is invalid JSON, so its 7 questions are dropped by strict parsers. The fix, a check, and an FAQ ingestion and routing demo for the AI &amp; Data Engineer role.">
+<meta property="og:title" content="Seven FAQ answers Google can't read · a job sample by Kanishk Thakar">
+<meta property="og:description" content="1 of 5 FAQPage blocks on anovia.com fails to parse (7 of 28 questions). Fix, check, and an in-browser FAQ ingestion pipeline with a grounded router.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/anovia/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0258e0;--navy:#001a3f;--ink:#111;--soft:#f2f7ff;--line:#dbe3ef;--grey:#5b6576;--bad:#c0392b;--good:#1e7d4f;--r:12px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.6 Geist,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+a{color:var(--blue)}h1,h2,h3{line-height:1.15;margin:0 0 .6rem;color:var(--navy)}
+h1{font-size:clamp(2rem,6vw,3.2rem)}h2{font-size:clamp(1.45rem,4vw,2.1rem)}h3{font-size:1.12rem}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.notice{background:var(--navy);color:#fff;font-size:.85rem;padding:.5rem 0;text-align:center}
+header.hero{background:linear-gradient(160deg,var(--navy),#02306f);color:#fff;padding:54px 0 46px}
+header.hero h1{color:#fff}.byline{color:#b9c7dd;font-size:.95rem;margin-bottom:1.1rem}
+blockquote{margin:0 0 1.3rem;padding:.8rem 1rem;border-left:4px solid #6ea2ff;background:rgba(255,255,255,.08);border-radius:0 var(--r) var(--r) 0;font-family:ui-monospace,Menlo,monospace;font-size:.86rem;white-space:pre-wrap;overflow-wrap:anywhere}
+blockquote cite{display:block;font-family:Geist,sans-serif;color:#b9c7dd;font-style:normal;font-size:.8rem;margin-top:.4rem;white-space:normal}
+.lede{font-size:1.08rem;max-width:44rem;color:#e6edf8}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.3rem}
+.btn{display:inline-block;padding:.72rem 1.25rem;border-radius:999px;font-weight:700;text-decoration:none;font-size:.93rem}
+.btn.p{background:var(--blue);color:#fff}.btn.s{border:2px solid #fff;color:#fff}
+section{padding:50px 0;border-bottom:1px solid var(--line)}section.soft{background:var(--soft)}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:1rem}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:1rem;background:#fff}
+.k{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--grey)}
+code{font-size:.85em;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:.1rem .55rem;border-radius:20px}
+.bad{background:#fde8e6;color:var(--bad)}.good{background:#e4f4ec;color:var(--good)}.warn{background:#fff3d6;color:#7a5200}
+.tablewrap{overflow-x:auto;margin:1rem 0}table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:520px}
+th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--soft)}
+pre{background:#0b1730;color:#e8eefc;border-radius:var(--r);padding:1rem;overflow-x:auto;font-size:.82rem;line-height:1.5}
+pre .c{color:#8ea3c7}
+details{border:1px solid var(--line);border-radius:var(--r);padding:.8rem 1rem;margin-top:1rem;background:#fff}summary{cursor:pointer;font-weight:700}
+.demo{display:grid;grid-template-columns:1fr;gap:16px}@media(min-width:880px){.demo{grid-template-columns:1fr 1fr}}
+textarea,input[type=text]{width:100%;font:13px/1.45 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:10px;padding:.6rem}
+input[type=text]{font:16px Geist,sans-serif}
+button{font:inherit;font-weight:700;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:.55rem 1.1rem;cursor:pointer;margin:.5rem .4rem 0 0}
+button.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.log{background:#0b1730;color:#e8eefc;border-radius:var(--r);padding:.8rem;font:12.5px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:6rem}
+.hit{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin:.4rem 0;background:#fff}
+.hit .s{float:right;color:var(--grey);font-variant-numeric:tabular-nums;font-size:.85rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:.4rem 0}.chips button{margin:0;padding:.3rem .7rem;font-size:.82rem;background:#fff;color:var(--navy);border:1px solid var(--line)}
+.tabs button{margin:.6rem .3rem 0 0;padding:.3rem .8rem;font-size:.85rem}
+.fit{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+footer{padding:28px 0 48px;color:var(--grey);font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="notice">Independent engineering work sample · not affiliated with Anovia</div>
+<header class="hero"><div class="wrap">
+<div class="byline">Kanishk Thakar · 12 December 2026 · for AI &amp; Data Engineer (remote, India)</div>
+<blockquote>"@type": "FAQPage" … "text": "Key benefits of outsourced NOC services include:
+                                               ⏎ raw line break inside a JSON string
+<cite>anovia.com/blog/in-house-vs-outsourced-noc-services/, FAQ structured data in the page head, fetched 12 Dec 2026 03:27 UTC</cite></blockquote>
+<h1>Seven of your FAQ answers<br>don't parse as JSON.</h1>
+<p class="lede">The FAQ markup on your outsourced-NOC post has raw line breaks inside JSON strings, so a strict parser (Google's included) rejects the whole block and its 7 questions. The other 4 FAQ blocks on the site parse fine. I wrote the fix and a check that fails today and passes on a patched copy. For the role itself I built an FAQ ingestion pipeline that repairs, indexes and routes questions to the right Anovia page, with a Google Chat / Teams card as output.</p>
+<div class="btns"><a class="btn p" href="#demo">Try the FAQ pipeline</a><a class="btn s" href="#found">See the evidence</a></div>
+</div></header>
+
+<section><div class="wrap">
+<h2>Live evidence, 12 Dec 2026</h2>
+<p>All 285 URLs in the Yoast sitemap fetched at 03:27 UTC; the 5 pages that carry FAQPage markup checked again at 03:30 UTC with the same result. Passive reads only.</p>
+<div class="strip">
+<div class="card"><div class="k">FAQ block 1 of 5 · /</div><p>4 questions</p><span class="tag good">parses</span></div>
+<div class="card"><div class="k">FAQ block 2 of 5 · AI Talent on Demand post</div><p>7 questions</p><span class="tag good">parses</span></div>
+<div class="card"><div class="k">FAQ block 3 of 5 · outsourced NOC post</div><p><code>Invalid control character at line 24 col 64</code></p><span class="tag bad">7 questions dropped</span></div>
+<div class="card"><div class="k">FAQ blocks 4–5 · Technical Support post, /services/</div><p>7 + 3 questions</p><span class="tag good">parse</span></div>
+</div></div></section>
+
+<section id="found"><div class="wrap">
+<h2>Five FAQ blocks. One fails. Seven questions lost.</h2>
+<p>JSON does not allow a literal line break inside a string; it has to be written as <code>\n</code>. The NOC post's answer to "What are the benefits of outsourced NOC services?" is a bulleted list pasted with real line breaks, at line 24 of the block. Python's <code>json.loads</code>, JavaScript's <code>JSON.parse</code> and Google's structured-data parser all stop there, and the error takes the whole FAQPage with it: all 7 questions on that post, not just the one with the list. Nothing looks wrong in the browser, because the markup is invisible.</p>
+<div class="tablewrap"><table>
+<tr><th>Checked 12 Dec 2026</th><th>Today</th><th>Expected</th></tr>
+<tr><td>FAQPage blocks on 285 sitemap pages</td><td>5 (28 questions)</td><td>5 (28 questions)</td></tr>
+<tr><td>Blocks that parse as strict JSON</td><td>4 of 5</td><td>5 of 5</td></tr>
+<tr><td>Questions readable by a strict parser</td><td>21 of 28</td><td>28 of 28</td></tr>
+<tr><td>NOC post error</td><td><code>Invalid control character</code>, line 24 col 64</td><td>none</td></tr>
+<tr><td>check_faq.py</td><td>pass 4, fail 1</td><td>pass 5, fail 0 (patched copy)</td></tr>
+</table></div>
+<details><summary>Full audit (285 sitemap URLs, careers path, headers)</summary>
+<p><b>Routing and SEO.</b> robots.txt names two sitemaps: Yoast's <code>/sitemap_index.xml</code> (6 child sitemaps, 285 URLs) and <code>/st-sitemap.xml</code>, which lists only <code>/careers/</code> and <code>/fr/carrieres/</code> with hreflang; the French careers page is in no other sitemap and <code>/fr/</code> 301s to the English home page. 285 of 285 answer 200 with no redirect, all self-canonical, robots <code>index, follow</code>, <code>lang="en-US"</code>. 1 of 285 has invalid JSON-LD (the FAQ above). 119 have no meta description; 20 titles exceed 60 characters; 54 share a title, all category/tag archive pairs such as "AI Services Archives - Anovia"; 242 have no <code>og:image</code>; 284 have exactly one h1, and all 285 skip a heading level somewhere. www and http both 301 to <code>https://anovia.com/</code>; a made-up path returns 404.</p>
+<p><b>Links.</b> The careers page links to the Breezy board (<code>anovia.breezy.hr</code>, 26 open roles on 12 Dec) and publishes no email; the Breezy job page names no contact either.</p>
+<p><b>Accessibility basics.</b> 2,541 images across the sitemap, 0 without <code>alt</code>. Heading order skips a level at least once on 285 of 285 pages.</p>
+<p><b>Passive security hygiene.</b> Served through Cloudflare over HTTPS with http→https redirect. No Strict-Transport-Security, Content-Security-Policy, X-Frame-Options, Referrer-Policy or Permissions-Policy header on the home page; <code>/.well-known/security.txt</code> returns 404.</p>
+<p><b>Functional check.</b> As a visitor: careers page → its link to the Breezy board → AI &amp; Data Engineer page (200), which shows the role, its India remote rule and the apply button. Works.</p>
+</details>
+</div></section>
+
+<section class="soft"><div class="wrap">
+<h2>Generate the FAQ markup instead of pasting it.</h2>
+<p>The FAQ block sits in the page head, written by hand for each post. The safe fix is to build it from data with <code>wp_json_encode</code>, which escapes line breaks and quotes; the quick fix for this one post is to replace the raw line breaks in that answer with <code>\n</code> or a space.</p>
+<p>It changes no visible text, leaves the other four blocks alone and keeps Yoast's own schema as it is.</p>
+<pre><span class="c">// functions.php (or a snippet plugin): print FAQPage from post meta, never by hand</span>
+add_action( 'wp_head', function () {
+  if ( ! is_singular() ) return;
+  $faq = get_post_meta( get_the_ID(), 'faq_items', true ); <span class="c">// [ ['q' =&gt; ..., 'a' =&gt; ...], ... ]</span>
+  if ( empty( $faq ) ) return;
+  $data = [ '@context' =&gt; 'https://schema.org', '@type' =&gt; 'FAQPage', 'mainEntity' =&gt; array_map( fn( $i ) =&gt; [
+    '@type' =&gt; 'Question', 'name' =&gt; wp_strip_all_tags( $i['q'] ),
+    'acceptedAnswer' =&gt; [ '@type' =&gt; 'Answer', 'text' =&gt; wp_strip_all_tags( $i['a'] ) ] ], $faq ) ];
+  echo '&lt;script type="application/ld+json"&gt;' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '&lt;/script&gt;';
+} );</pre>
+<pre>$ python3 check_faq.py https://anovia.com/ …/ai-talent-on-demand-vs-in-house-teams/ …/in-house-vs-outsourced-noc-services/ …/technical-support-outsourcing-2026/ https://anovia.com/services/
+PASS https://anovia.com/ (4 questions)
+PASS …/ai-talent-on-demand-vs-in-house-teams/ (7 questions)
+FAIL …/in-house-vs-outsourced-noc-services/ :: Invalid control character at line 24 col 64 (7 questions dropped)
+PASS …/technical-support-outsourcing-2026/ (7 questions)
+PASS https://anovia.com/services/ (3 questions)
+pass 4, fail 1
+
+$ python3 check_faq.py noc.patched.html (+ the 4 saved pages)
+pass 5, fail 0</pre>
+<p>One line to prove it after deploy:</p>
+<pre>curl -s https://anovia.com/blog/in-house-vs-outsourced-noc-services/ | python3 -c "import sys,re,json;[json.loads(b) for b in re.findall(r'ld\+json\">(.*?)&lt;/script&gt;',sys.stdin.read(),re.S)];print('ok')"</pre>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<h2>For the job: FAQ ingestion and a grounded router</h2>
+<p>The posting asks for "end to end RAG pipeline design", agents that "search and execute" and "integrations with collaboration tools like Microsoft Teams or Google Chat". This demo is the ingestion end of that pipeline, using the structured data on your own site: extract FAQPage blocks, parse strictly, repair what can be repaired and log it, index the questions, then route a user's question to the Anovia page that answers it and post a Chat or Teams card. When nothing matches well enough it says so instead of guessing. Everything runs in your browser.</p>
+<div class="demo">
+<div>
+<h3>1 · Ingest a JSON-LD block</h3>
+<textarea id="src" rows="11" spellcheck="false"></textarea>
+<button id="ing">Parse and ingest</button><button class="ghost" id="ex1">Broken example</button><button class="ghost" id="ex2">Valid example</button>
+<div class="log" id="log"></div>
+</div>
+<div>
+<h3>2 · Ask</h3>
+<input type="text" id="q" value="can you give us 24/7 IT support at night?" aria-label="Question">
+<div class="chips" id="chips"></div>
+<button id="ask">Route question</button>
+<div id="hits"></div>
+<div class="tabs"><button class="ghost" id="tChat">Google Chat card</button><button class="ghost" id="tTeams">Teams Adaptive Card</button></div>
+<div class="log" id="card"></div>
+<p class="k" id="tests"></p>
+</div>
+</div>
+<p><b>How it works.</b> The index starts with the 28 questions from your 5 FAQ blocks (question text and page URL only; answers stay on your site). Ingest strictly parses with <code>JSON.parse</code>; on failure it escapes raw control characters inside strings only, re-parses, and records the repair with line and column. Routing is BM25 over question text with light stemming and a small synonym list (NOC ↔ network operations, 24/7 ↔ night, etc.) whose added terms count 0.4 of a typed word; the top hit must clear a score floor and beat the runner-up by a margin, otherwise the answer is "no grounded match" with the closest candidates. The card is built as JSON you could POST to a Chat or Teams webhook; nothing is sent from this page.</p>
+</div></section>
+
+<section class="soft"><div class="wrap">
+<h2>AI &amp; Data Engineer · remote</h2><h3>Why I'd be good at this.</h3>
+<p>I'm Kanishk, an engineer from Mumbai studying Data Science at NMIMS. I build AI features end to end, and the checks that keep them honest.</p>
+<div class="fit">
+<div class="card"><h3>GenAI &amp; agentic development</h3><p>Human Graph turns spoken requests into structured agent actions over browser and file workflows, with action-bound approvals, cancellation and receipts. RAG and agentic workflows are part of my coursework.</p></div>
+<div class="card"><h3>Integration with collaboration tools</h3><p>The demo above outputs Google Chat and Teams card JSON from a routed answer. At Taiuo Tech I wired FastAPI services to Next.js and Expo front ends for US clients.</p></div>
+<div class="card"><h3>Data engineering &amp; quality</h3><p>My NMIMS timetable generator ingests inconsistent spreadsheets with an LLM-assisted reading plan, then checks every schedule with an independent validator. Python, SQL and PostgreSQL are daily tools.</p></div>
+<div class="card"><h3>Production standards &amp; observability</h3><p>NyayaLens keeps OCR confidence and image-region evidence for human review and routes conflicting readings to a person instead of guessing, the same rule the router above follows.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US/EU hours and can start immediately.</p></div>
+</div></div></section>
+
+<section><div class="wrap">
+<h2>Want the FAQ markup fixed this week?</h2>
+<p>I can ship the generator for all five posts, add the check to your deploy, and build the first agent that answers from your own content as a starting task.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/anovia">code for this page</a></p>
+</div></section>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 December 2026. Not affiliated with Anovia. Anovia did not commission or review it.</div></footer>
+
+<script id="core">
+const SEED=[["/", "Does Anovia provide 24/7 IT support?"], ["/", "Can Anovia work alongside our internal IT teams?"], ["/", "Are your IT outsourcing services scalable?"], ["/", "Where are Anovia's operational hubs located?"], ["/blog/ai-talent-on-demand-vs-in-house-teams/", "Is AI Talent on Demand more cost-effective than building an in-house AI team?"], ["/blog/ai-talent-on-demand-vs-in-house-teams/", "How does Anovia help businesses access AI talent faster?"], ["/blog/ai-talent-on-demand-vs-in-house-teams/", "Why are businesses choosing AI Talent on Demand over traditional hiring?"], ["/blog/ai-talent-on-demand-vs-in-house-teams/", "Can Anovia support enterprise-scale AI transformation projects?"], ["/blog/ai-talent-on-demand-vs-in-house-teams/", "When should a company choose AI Talent on Demand instead of an in-house AI team?"], ["/blog/ai-talent-on-demand-vs-in-house-teams/", "Why are enterprises adopting AI Talent on Demand in 2026?"], ["/blog/ai-talent-on-demand-vs-in-house-teams/", "How long does it take to build an in-house AI team?"], ["/blog/in-house-vs-outsourced-noc-services/", "What are outsourced NOC services?"], ["/blog/in-house-vs-outsourced-noc-services/", "Is outsourcing a network operations center more cost-effective than building an in-house NOC?"], ["/blog/in-house-vs-outsourced-noc-services/", "What are the benefits of outsourced NOC services?"], ["/blog/in-house-vs-outsourced-noc-services/", "How does a network operations center improve business uptime?"], ["/blog/in-house-vs-outsourced-noc-services/", "When should a company choose outsourced NOC services?"], ["/blog/in-house-vs-outsourced-noc-services/", "Are outsourced NOC services secure?"], ["/blog/in-house-vs-outsourced-noc-services/", "How does Anovia support network operations center management?"], ["/blog/technical-support-outsourcing-2026/", "What is Technical Support outsourcing and how does it work?"], ["/blog/technical-support-outsourcing-2026/", "Why are businesses outsourcing IT support in 2026?"], ["/blog/technical-support-outsourcing-2026/", "Is Technical Support outsourcing more cost-effective than building an in-house team?"], ["/blog/technical-support-outsourcing-2026/", "What services are included in IT Support outsourcing?"], ["/blog/technical-support-outsourcing-2026/", "How does AI improve Technical Support outsourcing services?"], ["/blog/technical-support-outsourcing-2026/", "What should businesses look for when choosing a Technical Support outsourcing provider?"], ["/blog/technical-support-outsourcing-2026/", "How does Anovia help businesses with Technical Support outsourcing?"], ["/services/", "How does Anovia support legacy or EOSL systems?"], ["/services/", "Can Anovia's services scale for SMBs?"], ["/services/", "What makes Anovia different from other IT outsourcing companies?"]];
+const SYN={noc:['network','operations','center','monitoring'],night:['24/7','after-hours'],'24/7':['night','round-the-clock'],cheaper:['cost-effective','costs'],cost:['cost-effective'],staff:['team','talent'],hire:['talent','team'],ai:['ai'],secure:['security','secure'],helpdesk:['support','technical'],support:['technical'],old:['legacy','eosl'],legacy:['eosl'],small:['smbs','smb'],scale:['scalable','scale'],where:['located','hubs'],offices:['hubs','located'],watching:['monitoring'],uptime:['downtime','uptime']};
+const STOP=new Set('a an the is are do does you your our we of to for in on at and or than with what how why when can it be by from this that us me i my there any have has'.split(' '));
+function stem(w){return w.length>5?w.replace(/(ing|ed|es|s)$/,''):w}
+function tok(s){return (s.toLowerCase().replace(/[’']/g,'').match(/[a-z0-9/+-]+/g)||[]).filter(w=>!STOP.has(w)).map(stem)}
+function expand(ws){const o=new Map(ws.map(w=>[w,1]));for(const w of ws)(SYN[w]||[]).forEach(x=>tok(x).forEach(y=>{if(!o.has(y))o.set(y,.4)}));return o}
+function buildIndex(docs){const D=docs.map(d=>({...d,t:tok(d.q)}));const df={};D.forEach(d=>new Set(d.t).forEach(w=>df[w]=(df[w]||0)+1));const avg=D.reduce((a,d)=>a+d.t.length,0)/D.length;return{D,df,avg,N:D.length}}
+function bm25(ix,query,k1=1.2,b=.75){const qs=expand(tok(query));return ix.D.map(d=>{let s=0;const tf={};d.t.forEach(w=>tf[w]=(tf[w]||0)+1);for(const [w,wt] of qs){if(!tf[w])continue;const idf=Math.log(1+(ix.N-ix.df[w]+.5)/(ix.df[w]+.5));s+=wt*idf*tf[w]*(k1+1)/(tf[w]+k1*(1-b+b*d.t.length/ix.avg))}return{...d,score:s}}).sort((a,b)=>b.score-a.score)}
+function route(ix,query,floor=2.2,margin=1.08){const r=bm25(ix,query);const top=r[0],nx=r[1];const ok=top.score>=floor&&top.score>=nx.score*margin;return{grounded:ok,top,cands:r.slice(0,3)}}
+function repairJSON(text){try{return{data:JSON.parse(text),repaired:false}}catch(e){}
+ let out='',inStr=false,esc=false,line=1,col=0,fixes=[];
+ for(const ch of text){col++;if(ch==='\n'){line++;col=0}
+  if(inStr){if(esc){esc=false;out+=ch;continue}if(ch==='\\'){esc=true;out+=ch;continue}if(ch==='"'){inStr=false;out+=ch;continue}
+   const c=ch.charCodeAt(0);if(c<0x20){fixes.push({line,col,char:c});out+=c===10?'\\n':c===13?'\\r':c===9?'\\t':'\\u'+c.toString(16).padStart(4,'0');continue}out+=ch;continue}
+  if(ch==='"')inStr=true;out+=ch}
+ try{return{data:JSON.parse(out),repaired:true,fixes}}catch(e){return{error:e.message,fixes}}}
+function faqItems(d){const arr=Array.isArray(d)?d:(d['@graph']||[d]);const o=[];arr.forEach(n=>{if(n['@type']==='FAQPage')(n.mainEntity||[]).forEach(q=>o.push(q.name))});return o}
+function chatCard(res,query){const t=res.top;return res.grounded?{cardsV2:[{cardId:'faq-route',card:{header:{title:'Anovia FAQ',subtitle:query},sections:[{widgets:[{decoratedText:{topLabel:'Best match',text:t.q}},{buttonList:{buttons:[{text:'Open answer',onClick:{openLink:{url:'https://anovia.com'+t.u}}}]}}]}]}}]}:{text:'No grounded match for: '+query+'. Closest: '+res.cands.map(c=>c.q).join(' | ')}}
+function teamsCard(res,query){const t=res.top;return{type:'message',attachments:[{contentType:'application/vnd.microsoft.card.adaptive',content:{type:'AdaptiveCard',version:'1.5',body:[{type:'TextBlock',text:query,weight:'Bolder',wrap:true},{type:'TextBlock',wrap:true,text:res.grounded?'Best match: '+t.q:'No grounded match. Closest: '+res.cands.map(c=>c.q).join(' | ')}],actions:res.grounded?[{type:'Action.OpenUrl',title:'Open answer',url:'https://anovia.com'+t.u}]:[]}}]}}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+let docs=SEED.map(([u,q])=>({u,q}));let ix=buildIndex(docs),last=null,mode='chat';
+const BROKEN='{\n  "@context": "https://schema.org",\n  "@type": "FAQPage",\n  "mainEntity": [{\n    "@type": "Question",\n    "name": "Does the NOC escalate to our on-call engineer?",\n    "acceptedAnswer": {\n      "@type": "Answer",\n      "text": "Yes. Escalation steps:\n\n1. Page the on-call engineer\n\n2. Open a ticket"\n    }\n  }]\n}';
+const VALID='{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can the help desk support French-speaking users?","acceptedAnswer":{"@type":"Answer","text":"Example answer."}}]}';
+$('src').value=BROKEN;$('ex1').onclick=()=>$('src').value=BROKEN;$('ex2').onclick=()=>$('src').value=VALID;
+function log(){$('log').textContent=`Index: ${ix.N} questions from ${new Set(ix.D.map(d=>d.u)).size} pages`}
+$('ing').onclick=()=>{const r=repairJSON($('src').value);const L=[];
+ if(r.error){L.push('Rejected: '+r.error)}else{const qs=faqItems(r.data);L.push(r.repaired?`Strict parse FAILED. Repaired ${r.fixes.length} raw control character(s): `+r.fixes.slice(0,5).map(f=>`line ${f.line} col ${f.col}`).join(', '):'Strict parse OK.');
+  if(!qs.length)L.push('No FAQPage questions found.');else{qs.forEach(q=>docs.push({u:'/(pasted)/',q}));ix=buildIndex(docs);L.push(`Added ${qs.length} question(s).`)}}
+ L.push(`Index: ${ix.N} questions from ${new Set(ix.D.map(d=>d.u)).size} sources`);$('log').textContent=L.join('\n')};
+function ask(){const q=$('q').value.trim();if(!q)return;last={res:route(ix,q),q};
+ $('hits').innerHTML=(last.res.grounded?'<span class="tag good">grounded</span>':'<span class="tag warn">no grounded match</span>')+last.res.cands.map((c,i)=>`<div class="hit"><span class="s">${c.score.toFixed(2)}</span>${i===0&&last.res.grounded?'<b>':''}${c.q.replace(/</g,'&lt;')}${i===0&&last.res.grounded?'</b>':''}<br><a href="https://anovia.com${c.u}" target="_blank" rel="noopener">anovia.com${c.u}</a></div>`).join('');showCard()}
+function showCard(){if(!last)return;$('card').textContent=JSON.stringify(mode==='chat'?chatCard(last.res,last.q):teamsCard(last.res,last.q),null,2)}
+$('ask').onclick=ask;$('q').addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
+$('tChat').onclick=()=>{mode='chat';showCard()};$('tTeams').onclick=()=>{mode='teams';showCard()};
+['can you give us 24/7 IT support at night?','is outsourcing the NOC secure?','can you support our old EOSL systems?','what is the weather in Toronto?','where are your offices?'].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{$('q').value=t;ask()};$('chips').appendChild(b)});
+function selfTests(){const T=[],ok=(n,c)=>T.push([n,!!c]);const I=buildIndex(SEED.map(([u,q])=>({u,q})));
+ ok('28 seed questions, 5 pages',I.N===28&&new Set(I.D.map(d=>d.u)).size===5);
+ const r1=repairJSON(BROKEN);ok('broken example repaired',r1.repaired&&r1.fixes.length===4&&faqItems(r1.data).length===1);
+ ok('valid example not touched',repairJSON(VALID).repaired===false);ok('escaped \\n left alone',repairJSON('{"a":"x\\ny"}').data.a==='x\ny');
+ ok('garbage rejected',!!repairJSON('{"a":').error);
+ const g=(q,u)=>{const r=route(I,q);return r.grounded&&r.top.u===u};
+ ok('night question → 24/7 support FAQ',route(I,'can you give us 24/7 IT support at night?').top.q.includes('24/7'));
+ ok('NOC security → NOC post',g('is outsourcing the NOC secure?','/blog/in-house-vs-outsourced-noc-services/')&&route(I,'is outsourcing the NOC secure?').top.q.includes('secure'));
+ ok('EOSL → /services/',g('can you support our old EOSL systems?','/services/'));
+ ok('offices → home FAQ',g('where are your offices?','/'));
+ ok('weather → no grounded match',!route(I,'what is the weather in Toronto?').grounded);
+ ok('chat card has openLink',JSON.stringify(chatCard(route(I,'where are your offices?'),'x')).includes('openLink'));
+ ok('teams card is AdaptiveCard 1.5',teamsCard(route(I,'where are your offices?'),'x').attachments[0].content.version==='1.5');
+ const f=T.filter(t=>!t[1]);$('tests').textContent=`Self-tests: pass ${T.length-f.length}, fail ${f.length}${f.length?' ('+f.map(x=>x[0]).join('; ')+')':''}`;return T}
+log();selfTests();ask();
+</script>
+</body></html>
