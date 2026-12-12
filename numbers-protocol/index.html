@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The job post asks for a CV. The address isn’t on the page · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The Developer Advocate post in the Numbers Protocol docs ends “submit your resume and cover letter to \ for consideration”: the recruiting address is written as \<recruit AT numbersprotocol.io>, which browsers parse as an HTML tag and hide. Fix with tests, a passive audit, and an in-browser Nid calculator that reproduces 6 of 6 Nids from the docs.">
+<meta property="og:title" content="The job post asks for a CV. The address isn’t on the page.">
+<meta property="og:description" content="2 of 306 docs pages hide recruit@ behind a bogus HTML tag. One-line docs fix, a CI check (6 tests pass), and an in-browser Nid calculator.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/numbers-protocol/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Roboto+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a1a1a;--bg2:#111;--card:#222120;--line:#3a3733;--cream:#f4e9d5;--txt:#e6e0d4;--mut:#a59d8e;--orange:#ed5d29;--gold:#d8b76a;--blue:#2e52a0;--mint:#c1e1dc;--sage:#7f9c7e;--red:#ff7a5c;--r:4px;--serif:"Instrument Serif",Georgia,serif;--sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;--mono:"Roboto Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 var(--sans);overflow-x:hidden}
+a{color:var(--mint)}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.25rem}
+.bar{border-bottom:1px solid var(--line);font:.72rem/1.5 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mut);padding:.6rem 0;background:var(--bg2)}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.2rem 0 2.8rem}
+blockquote{margin:0 0 1.6rem;padding:.9rem 1.1rem;border:1px solid var(--line);border-left:3px solid var(--orange);background:var(--card);border-radius:var(--r);font:.82rem/1.6 var(--mono);color:var(--cream);overflow-wrap:anywhere}
+blockquote cite{display:block;font:normal .75rem var(--mono);margin-top:.4rem;color:var(--mut)}
+h1,h2{font-family:var(--serif);font-weight:400;color:var(--cream);letter-spacing:-.01em}
+h1{font-size:clamp(2.3rem,7vw,4.2rem);line-height:1.02;margin:.2rem 0 1.1rem}
+h2{font-size:clamp(1.8rem,4.6vw,2.7rem);line-height:1.08;margin:0 0 .9rem}
+h3{font:600 1rem/1.35 var(--sans);color:var(--cream);margin:0 0 .4rem}
+.lead{font-size:1.05rem;max-width:47rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-block;padding:.75rem 1.2rem;border-radius:var(--r);background:#262626;color:var(--cream);font:500 .78rem var(--mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:1px solid var(--cream);cursor:pointer}
+.btn:hover{background:#333}
+.btn.alt{border-color:var(--line);color:var(--txt)}
+.btn.sm{padding:.45rem .8rem;font-size:.7rem}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+section{padding:2.8rem 0;border-top:1px solid var(--line)}
+.kicker{color:var(--gold);font:500 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;margin:0 0 .6rem}
+.strip{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem;min-width:0}
+.card .n{font:500 .7rem var(--mono);color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.card code,.mono{font-family:var(--mono);font-size:.82rem}
+.shot{font:.8rem/1.6 var(--mono);background:#0f0f0f;border:1px solid var(--line);border-radius:var(--r);padding:.8rem;color:var(--cream);overflow-wrap:anywhere;margin:.5rem 0 0}
+.shot .gone{background:#4a1f14;color:#ffb39c;padding:0 .2rem;border-radius:2px}
+.shot .ok{background:#1f3a2f;color:var(--mint);padding:0 .2rem;border-radius:2px}
+pre{background:#0f0f0f;border:1px solid var(--line);border-radius:var(--r);padding:.9rem 1rem;overflow-x:auto;font:.78rem/1.55 var(--mono);color:var(--cream);max-width:100%}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:34rem}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 .7rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);background:#1f1e1d}
+td.bad{color:#ffb39c}td.good{color:var(--mint)}
+details{border:1px solid var(--line);border-radius:var(--r);padding:.7rem 1rem;margin:.8rem 0;background:var(--card)}
+summary{cursor:pointer;font:500 .8rem var(--mono);color:var(--cream);text-transform:uppercase;letter-spacing:.05em}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.25rem 0}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;margin-top:1rem}
+.drop{border:1px dashed var(--mut);border-radius:var(--r);padding:1.2rem;text-align:center;color:var(--mut);margin:.6rem 0}
+.drop.on{border-color:var(--mint);color:var(--mint)}
+label{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);display:block;margin:.8rem 0 .3rem}
+textarea,input[type=text]{width:100%;background:#0f0f0f;color:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:.6rem;font:.8rem/1.5 var(--mono)}
+textarea{min-height:7rem}
+.out{font:.8rem/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:.7rem;color:var(--txt)}
+.out b{color:var(--cream)}
+.pass{color:var(--mint)}.fail{color:#ffb39c}
+.grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.cta{background:#211d17;border:1px solid var(--gold);border-radius:var(--r);padding:1.5rem}
+footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--mut);font:.75rem/1.6 var(--mono)}
+.small{font-size:.86rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent work sample · not affiliated with Numbers Protocol</span><span>Kanishk Thakar · 12 Dec 2026 · for Developer Advocate</span></div></div>
+
+<header class="hero"><div class="wrap">
+<blockquote>“If you are interested in this position and meet the abovementioned qualifications, please submit your resume and cover letter to \ for consideration.”<cite>— the Developer Advocate post, as a browser shows it: docs.numbersprotocol.io/developers/working-with-us/job-opportunity/ (12 Dec 2026)</cite></blockquote>
+<h1>The job post asks for a CV.<br>The address isn’t on the page.</h1>
+<p class="lead">In the docs source the sentence reads <code class="mono">\&lt;recruit AT numbersprotocol.io&gt;</code>. Markdown passes the angle brackets through, so the browser reads <code class="mono">&lt;recruit …&gt;</code> as an unknown HTML element and shows nothing. The same thing happens on the “Working With Us” page. I wrote a one-line docs fix and a build check that catches this class of bug (6 tests pass). For the role itself I built a Nid calculator that runs in the browser and reproduces all 6 Nids I could fetch from your docs examples, including the multi-chunk image.</p>
+<div class="btns"><a class="btn" href="#demo">Try the Nid calculator</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div></header>
+
+<section id="evidence"><div class="wrap">
+<p class="kicker">Live evidence · checked 12 Dec 2026</p>
+<div class="strip">
+<div class="card"><div class="n">Result 1 of 2 · job-opportunity/</div><div class="shot">…submit your resume and cover letter to \<span class="gone">&lt;recruit AT numbersprotocol.io&gt;</span> for consideration.</div><p class="small">Visible text: “…cover letter to \ for consideration.” Parsed as element <code>&lt;recruit at="" numbersprotocol.io=""&gt;</code>.</p></div>
+<div class="card"><div class="n">Result 2 of 2 · working-with-us/</div><div class="shot">…please share your profile with \<span class="gone">&lt;recruit AT numbersprotocol.io&gt;</span>. We're always looking for talented individuals from around the world…</div><p class="small">Visible text: “…share your profile with \. We're always looking…”</p></div>
+<div class="card"><div class="n">numbersprotocol.io/careers/</div><div class="shot">Raw HTML: “Developer Advocate” <span class="gone">0×</span>, “recruit” <span class="gone">0×</span>. After JavaScript: the role, <span class="ok">mailto:recruit@numbersprotocol.io</span>, “FULL-TIME”.</div><p class="small">The careers page does have a working Apply link, but only once the JS bundle loads.</p></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>306 docs pages. Two hide the address. Both are the hiring pages.</h2>
+<p>I fetched all 306 URLs in the docs sitemap and looked for text that a browser would parse as an element it doesn’t know. Only two pages have any: the job post and its parent “Working With Us” page. On both, the address was written in an “AT” form to slow down scrapers. The backslash escapes only the first bracket for Markdown. Python-Markdown then passes the raw <code>&lt;recruit AT numbersprotocol.io&gt;</code> into the HTML, and the HTML parser turns it into an empty <code>&lt;recruit&gt;</code> element with two attributes. A reader sees “to \ for consideration”.</p>
+<p>The main site’s careers page has the right address, <code>recruit@numbersprotocol.io</code>, but only inside a lazy-loaded JS chunk (<code>/assets/index-Ba_gCit2.js</code>). The raw HTML for <code>/careers/</code> contains no role and no address, and its Organization JSON-LD lists only <code>hi@</code>. Your robots.txt says “All crawlers welcome! Numbers Protocol encourages AI discovery” and sets <code>ai-input=yes</code>, so readers that don’t run JS land on the docs version. The two versions also disagree on the terms.</p>
+<div class="tbl"><table>
+<tr><th>Checked 12 Dec 2026</th><th>Docs job post (what a developer sees)</th><th>Careers page / fixed version</th></tr>
+<tr><td>Recruiting address shown</td><td class="bad">none (“to \ for consideration”)</td><td class="good">recruit@numbersprotocol.io (mailto, after JS)</td></tr>
+<tr><td>Raw HTML contains the address</td><td class="bad">only as a bogus tag</td><td class="bad">no (careers) · <span class="good">yes (fixed docs)</span></td></tr>
+<tr><td>Pages affected</td><td class="bad">2 of 306 docs pages</td><td class="good">0 of 306 after the fix</td></tr>
+<tr><td>Type</td><td>“part-time, 4-6 hours per day”</td><td>“FULL-TIME”</td></tr>
+<tr><td>Pay</td><td>“USD $800 per month”</td><td>not stated</td></tr>
+<tr><td>HTTP status / canonical</td><td>200 · self-canonical</td><td>200 · self-canonical</td></tr>
+<tr><td>Same result on a second run</td><td>yes (02:32 and 02:33 IST, re-checked 08:30 IST)</td><td>yes</td></tr>
+</table></div>
+<details><summary>Full audit (passive) · 306 docs URLs + 185 site URLs</summary>
+<ul>
+<li><b>Routing:</b> docs sitemap 306 of 306 return 200, 0 redirects, 0 non-self canonicals. Site sitemap 185 of 185 return 200, 0 redirects, 1 page with no canonical. http:// redirects to https:// (301) on both hosts. Made-up paths return a real 404 on both.</li>
+<li><b>Titles/descriptions:</b> docs: 275 of 306 pages share the default description “Documentation for Numbers Protocol - The Decentralized Provenance Standard”; 14 duplicate titles; 24 titles over 60 characters. Site: 155 of 185 titles over 60 characters; 2 duplicates; 2 pages with no og:title/og:image.</li>
+<li><b>Structured data:</b> JSON-LD on 306 of 306 docs pages and 184 of 185 site pages, 0 invalid blocks. No JobPosting anywhere; the careers page’s Organization block lists hi@ (customer service) only.</li>
+<li><b>Links:</b> 340 unique links on 5 key pages (home, careers, docs home, Working With Us, job post). 1 broken: <code>/introduction/weekly-summary/2026/26-mar-2026.md</code> (404, a .md link that MkDocs didn’t rewrite). The other 404 was the bare fonts.gstatic.com preconnect origin, which is expected.</li>
+<li><b>Accessibility basics:</b> lang set on every page; 861 images in the docs HTML, 0 without alt; 1 docs page without exactly one h1; 37 docs pages skip a heading level (h1 to h3, including the job post).</li>
+<li><b>Performance:</b> docs pages median 164 KB of HTML (the full nav tree of ~300 entries is inlined on every page), 2 scripts, 6 stylesheets. Site pages median 9.9 KB of prerendered HTML plus a 369 KB main bundle.</li>
+<li><b>Passive security hygiene:</b> HTTPS enforced. security.txt returns 404 on both hosts (the docs do have a “Reporting Security Vulnerability” page). No source maps referenced from the HTML I read. Nothing sensitive is published here.</li>
+<li><b>Functional test:</b> read-commits-via-API and the Nid FAQ: the docs say a Nid is a Kubo CIDv1; the calculator below reproduces the docs’ example Nids byte-for-byte.</li>
+</ul></details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Write the address as a link, and fail the build on hidden tags.</h2>
+<p>In <code>job-opportunity.md</code> and <code>working-with-us/index.md</code>, replace the “AT” form with a normal Markdown mailto link, the same address the careers page already uses. That restores the sentence for readers, crawlers and screen readers. If you want to keep some scraper friction, the careers page’s JS link already gives you that on the main site.</p>
+<p>The check runs on the built <code>site/</code> folder after <code>mkdocs build</code>. It flags any element name the browser doesn’t know, so it also catches placeholders like <code>&lt;YOUR_CAPTURE_TOKEN&gt;</code> written outside code blocks. It skips code blocks and custom elements with a hyphen. It changes no styling and adds no dependency.</p>
+<pre>- please submit your resume and cover letter to \&lt;recruit AT numbersprotocol.io&gt; for consideration.
++ please submit your resume and cover letter to [recruit@numbersprotocol.io](mailto:recruit@numbersprotocol.io) for consideration.</pre>
+<pre># check_swallowed.py  (run after mkdocs build)
+import re, sys, pathlib
+KNOWN = set("a abbr address area article aside audio b ... video wbr svg path g".split())  # full list in the repo
+TAG = re.compile(r"&lt;([a-zA-Z][^\s/&lt;&gt;]*)(\s[^&lt;&gt;]*)?/?&gt;")
+def swallowed(html):
+    body = re.sub(r'&lt;(script|style|pre|code)\b.*?&lt;/\1&gt;', '', html, flags=re.S | re.I)
+    return [m.group(0) for m in TAG.finditer(body)
+            if m.group(1).lower() not in KNOWN and '-' not in m.group(1)]
+def main(root):
+    bad = 0
+    for f in sorted(pathlib.Path(root).rglob('*.html')):
+        for tag in swallowed(f.read_text('utf-8', 'replace')):
+            print(f'{f}: hidden by the browser: {tag}'); bad += 1
+    print(f'{bad} swallowed snippet(s)'); return 1 if bad else 0
+sys.exit(main(sys.argv[1] if len(sys.argv) &gt; 1 else 'site'))</pre>
+<pre>$ python3 -m unittest -v test_check_swallowed
+test_code_blocks_ignored ... ok
+test_custom_elements_pass ... ok
+test_fixed_job_post_is_clean ... ok
+test_live_job_post_is_flagged ... ok
+test_other_placeholders_flagged ... ok
+test_real_tags_pass ... ok
+Ran 6 tests · pass 6, fail 0
+
+$ python3 check_swallowed.py live/     # the two pages as served today
+2 swallowed snippet(s)
+$ python3 check_swallowed.py fixed/    # same pages with the one-line fix
+0 swallowed snippet(s)</pre>
+<p class="small">One-line proof after deploy (prints 1 when fixed, 0 today):</p>
+<pre>curl -s https://docs.numbersprotocol.io/developers/working-with-us/job-opportunity/ | grep -c 'mailto:recruit@numbersprotocol.io'</pre>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>“Why doesn’t my Nid match?” answered in the browser.</h2>
+<p>Your FAQ warns that “users might generate the hash incorrectly, leading to difficulties in locating the required history”. A Developer Advocate gets that question a lot. This tool computes the Nid of any file exactly as <code>ipfs add --cid-version=1</code> does (the call nit makes), shows why it differs from what the user expected, and writes the read-commits request from your docs. Nothing is uploaded.</p>
+<div class="demo">
+<div class="btns" style="margin-top:0"><button class="btn sm" id="selftest">Run self-test (docs examples)</button><button class="btn sm alt" id="nl">Same file + one newline</button></div>
+<div class="out" id="st"></div>
+<div class="drop" id="drop">Drop a file here, or <label for="f" style="display:inline;color:var(--mint);cursor:pointer;text-transform:none;letter-spacing:0;font:inherit;text-decoration:underline">choose one</label><input type="file" id="f" style="position:absolute;left:-9999px"></div>
+<label for="expect">Nid the user expected (optional)</label>
+<input type="text" id="expect" placeholder="bafkrei… or bafybei…" autocomplete="off" spellcheck="false">
+<div class="out" id="res">No file yet.</div>
+</div>
+<details><summary>How it works</summary><p>Files up to 256 KiB become a single raw block: Nid = CIDv1(raw 0x55, sha2-256), base32, 59 characters, starting <code>bafkrei</code>. Larger files are cut into 256 KiB raw leaves and joined by dag-pb UnixFS nodes of up to 174 links (Kubo’s balanced layout), giving <code>bafybei…</code>. I fetched 6 example Nids from your docs through ipfs-pin.numbersprotocol.io and reproduced all 6 (5 single-block JSON files, 1 two-chunk 441,249-byte PNG). Trees deeper than one level (files over ~44 MiB) use the same rule but aren’t covered by that test. The diagnosis compares the expected Nid’s prefix: a <code>Qm…</code> is CIDv0, <code>bafybei</code> on a small file means it was added without raw leaves, and a mismatch on the same prefix means the bytes differ (often a re-saved file or a trailing newline).</p></details>
+<details><summary>Paste-in docs linter</summary><p class="small">Paste Markdown or HTML. It shows what a reader would lose.</p><textarea id="lint">If you're interested in joining our dev team, please share your profile with \&lt;recruit AT numbersprotocol.io&gt;.
+Authorization: token &lt;YOUR_CAPTURE_TOKEN&gt;
+</textarea><div class="out" id="lintout"></div></details>
+</div></section>
+
+<section><div class="wrap">
+<p class="kicker">Developer Advocate · remote</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build, test and explain developer-facing workflows.</p>
+<div class="grid">
+<div class="card"><h3>“Technical experience in software development”</h3><p>At Taiuo Tech I build FastAPI + Next.js + Expo workflows for US clients, with photo-quality gates and structured response validation. Python and TypeScript every day.</p></div>
+<div class="card"><h3>“Respond to product and technical issues”</h3><p>This page is the kind of answer I’d give: reproduce the problem, check it twice, show the fix and the test. The Nid tool matches your docs’ own examples byte for byte.</p></div>
+<div class="card"><h3>“Create technical or product-related posts”</h3><p>I wrote up my on-device speech-to-speech project (MLX, ASR/LLM/TTS, WebSockets, 24 kHz PCM streaming) and my OCR pipelines for NyayaLens (PaddleOCR, OpenCV, FastAPI).</p></div>
+<div class="card"><h3>“Provide feedback to the dev team”</h3><p>My exam timetable generator (OR-Tools CP-SAT) ships with an independent validator, because I want the feedback loop to be a check, not a feeling.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>I can overlap with Taiwan, US or EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap"><div class="cta">
+<h2 style="margin-top:0">Want the job post readable this week?</h2>
+<p>I can send the two-line docs PR, the build check, and a JobPosting block for /careers/ so the role and address are in the HTML.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/KanishkThakar/yc-career-page-notes/tree/main/numbers-protocol">code for this page</a></p>
+</div></div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with Numbers Protocol. Numbers Protocol did not commission or review it.</div></footer>
+
+<script>
+const CHUNK=262144,MAXLINKS=174;
+function varint(n){const o=[];while(n>=0x80){o.push((n&0x7f)|0x80);n=Math.floor(n/128);}o.push(n);return o;}
+function cat(...a){let n=0;for(const x of a)n+=x.length;const o=new Uint8Array(n);let i=0;for(const x of a){o.set(x,i);i+=x.length;}return o;}
+function field(num,wire,p){return wire===0?Uint8Array.from([...varint(num<<3),...varint(p)]):cat(Uint8Array.from([...varint(num<<3|2),...varint(p.length)]),p);}
+const B32='abcdefghijklmnopqrstuvwxyz234567';
+function base32(b){let bits=0,v=0,s='';for(const x of b){v=((v<<8)|x)&0xffff;bits+=8;while(bits>=5){s+=B32[(v>>>(bits-5))&31];bits-=5;}}if(bits>0)s+=B32[(v<<(5-bits))&31];return s;}
+async function sha(b){return new Uint8Array(await crypto.subtle.digest('SHA-256',b));}
+function cidB(codec,d){return cat(Uint8Array.from([1,...varint(codec),0x12,0x20]),d);}
+async function nid(bytes){
+ if(bytes.length<=CHUNK)return{nid:'b'+base32(cidB(0x55,await sha(bytes))),kind:'raw',chunks:1};
+ let level=[];
+ for(let o=0;o<bytes.length;o+=CHUNK){const ch=bytes.subarray(o,Math.min(o+CHUNK,bytes.length));level.push({cid:cidB(0x55,await sha(ch)),size:ch.length,tsize:ch.length});}
+ const chunks=level.length;
+ while(level.length>1){const next=[];
+  for(let i=0;i<level.length;i+=MAXLINKS){const kids=level.slice(i,i+MAXLINKS);const fs=kids.reduce((a,k)=>a+k.size,0);
+   let ufs=cat(field(1,0,2),field(3,0,fs));for(const k of kids)ufs=cat(ufs,field(4,0,k.size));
+   let node=new Uint8Array(0);for(const k of kids)node=cat(node,field(2,2,cat(field(1,2,k.cid),field(2,2,new Uint8Array(0)),field(3,0,k.tsize))));
+   node=cat(node,field(1,2,ufs));next.push({cid:cidB(0x70,await sha(node)),size:fs,tsize:node.length+kids.reduce((a,k)=>a+k.tsize,0)});}
+  level=next;}
+ return{nid:'b'+base32(level[0].cid),kind:'dag-pb',chunks};
+}
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const SAMPLES=[['bafkreih3uxaubc6q7dghn2xxfluygn6bw4rx47rfuypdzc53oeqpyoqicy','WwogIHsKICAgICJuZXR3b3JrIjogMTA4LAogICAgImNvbnRyYWN0QWRkcmVzcyI6ICIweDU5ZDZmZTE0ZTdiZmFmN2M4OWMyOTdiZTMwMTE5NWI5NjMzNWRmMGUiLAogICAgInRva2VuSWQiOiAiMzcyNjIiCiAgfQpd','NFT record (123 bytes)'],['bafkreicptxn6f752c4pvb6gqwro7s7wb336idkzr6wmolkifj3aafhvwii','ewogICJuZXR3b3JrQWN0aW9uTmFtZSI6ICJpbml0aWFsIHJlZ2lzdHJhdGlvbiIsCiAgImJsb2NrY2hhaW4iOiAiamFkZSIsCiAgInRva2VuQWRkcmVzcyI6ICIiLAogICJwcm92aWRlciI6ICJiYWZrcmVpZ3J0NXRlcHljZXdwcHlzZHdjamNjZGtkdnZjMnp0ZWxxdjY0aWRnYXV0cTUyZzN2Zmg0aSIsCiAgImFic3RyYWN0IjogIlJlZ2lzdGVyIGFzc2V0IHRvIHRoZSBOdW1iZXJzIG5ldHdvcmsiLAogICJ0eXBlIjogIm5ldyIKfQo=','action record (245 bytes)']];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+$('selftest').onclick=async()=>{let p=0,f=0,out='';for(const[want,b,label]of SAMPLES){const r=await nid(b64(b));const ok=r.nid===want;ok?p++:f++;out+=`<span class="${ok?'pass':'fail'}">${ok?'PASS':'FAIL'}</span> ${label}: ${r.nid}\n`;}
+ out+=`pass ${p}, fail ${f} (embedded docs examples; the 441,249-byte PNG passed in the Node test, see repo)`;$('st').innerHTML=out;};
+$('nl').onclick=async()=>{const a=b64(SAMPLES[0][1]),b=cat(a,Uint8Array.from([10]));const r1=await nid(a),r2=await nid(b);
+ $('st').innerHTML=`original (123 bytes):        <b>${r1.nid}</b>\nwith a trailing \\n (124 bytes): <b>${r2.nid}</b>\nOne byte, a completely different Nid. That is the most common reason a commit “can’t be found”.`;};
+async function handle(file){const bytes=new Uint8Array(await file.arrayBuffer());$('res').textContent='Hashing '+bytes.length.toLocaleString()+' bytes…';
+ const r=await nid(bytes);const hex=[...await sha(bytes)].map(x=>x.toString(16).padStart(2,'0')).join('');
+ const exp=$('expect').value.trim();let diag='';
+ if(exp){if(exp===r.nid)diag='<span class="pass">Match.</span> The expected Nid is this file.';
+  else if(/^Qm/.test(exp))diag='<span class="fail">Mismatch.</span> The expected value is a CIDv0 (Qm…). Nids are CIDv1: re-add with --cid-version=1.';
+  else if(r.kind==='raw'&&/^bafybei/.test(exp))diag='<span class="fail">Mismatch.</span> Small file but a dag-pb (bafybei) CID: it was added without raw leaves. Nid uses raw leaves (bafkrei for files ≤ 256 KiB).';
+  else if(exp.length!==59)diag='<span class="fail">Mismatch.</span> A Nid is 59 characters; this one is '+exp.length+'. Check for a gateway URL or a different base.';
+  else diag='<span class="fail">Mismatch.</span> Same format, different bytes. The file was probably re-saved, re-encoded or stripped of metadata after it was registered.';}
+ $('res').innerHTML=`<b>Nid</b>      ${r.nid}\n<b>type</b>     ${r.kind}, ${r.chunks} chunk(s), ${bytes.length.toLocaleString()} bytes\n<b>sha256</b>   ${hex}  (assetSha256 in the asset tree)\n${diag?diag+'\n':''}\n<b>Read its commits</b> (from “Read commits via API”):\ncurl -H "Authorization: token YOUR_CAPTURE_TOKEN" \\\n  "https://e23hi68y55.execute-api.us-east-1.amazonaws.com/default/get-commits-storage-backend-jade-near?nid=${r.nid}"`;}
+$('f').onchange=e=>{if(e.target.files[0])handle(e.target.files[0]);};
+const d=$('drop');['dragenter','dragover'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.add('on');}));
+['dragleave','drop'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.remove('on');}));
+d.addEventListener('drop',e=>{if(e.dataTransfer.files[0])handle(e.dataTransfer.files[0]);});
+const KNOWN=new Set('a abbr address area article aside audio b base bdi bdo blockquote body br button canvas caption cite code col colgroup data datalist dd del details dfn dialog div dl dt em embed fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 head header hgroup hr html i iframe img input ins kbd label legend li link main map mark menu meta meter nav noscript object ol optgroup option output p param picture pre progress q rp rt ruby s samp script search section select slot small source span strong style sub summary sup table tbody td template textarea tfoot th thead time title tr track u ul var video wbr svg path g'.split(' '));
+function lint(){const src=$('lint').value.replace(/```[\s\S]*?```|`[^`]*`/g,'');const hits=[...src.matchAll(/<([a-zA-Z][^\s\/<>]*)(\s[^<>]*)?\/?>/g)].filter(m=>!KNOWN.has(m[1].toLowerCase())&&!m[1].includes('-')&&!/^(https?:|mailto:)/i.test(m[1])&&!/@/.test(m[1]));
+ if(!hits.length){$('lintout').innerHTML='<span class="pass">0 hidden snippets.</span>';return;}
+ $('lintout').innerHTML=hits.map(m=>{let s=`<span class="fail">hidden:</span> ${esc(m[0])}`;const at=m[0].match(/<([\w.+-]+)\s+(?:AT|at)\s+([\w.-]+\.[a-z]{2,})>/);
+  s+= at?`\n  write instead: [${at[1]}@${at[2]}](mailto:${at[1]}@${at[2]})`:`\n  write instead: \`${esc(m[0])}\` (inline code) or &amp;lt;…&amp;gt;`;return s;}).join('\n')+`\n${hits.length} hidden snippet(s)`;}
+$('lint').addEventListener('input',lint);lint();
+</script>
+</body>
+</html>
