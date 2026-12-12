@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your TypeScript SDK row links a 2023 demo app · a job sample by Kanishk Thakar</title>
+<meta name="description" content="4 of 60 library links on opencagedata.com/sdks don't lead to a working library: revgeod (C) is gone, and the TypeScript, React Native and ReactJS rows link demo apps. A list fix with a check, and an in-browser SDK guideline test bench built on OpenCage's documented test keys.">
+<meta property="og:title" content="Your TypeScript SDK row links a 2023 demo app · a job sample by Kanishk Thakar">
+<meta property="og:description" content="4 of 60 SDK links miss. Fix with a check (fail 4 → pass 59), plus a guideline test bench replaying OpenCage's 7 test-key responses.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/opencage/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--g:#20b282;--gd:#1a8865;--gl:#e3f5ed;--ink:#212529;--mute:#6c757d;--line:#dee2e6;--soft:#f8f9fa;--red:#dc3545;--amber:#ffc107}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.6 Roboto,system-ui,sans-serif;color:var(--ink);overflow-x:hidden}
+h1,h2,h3{line-height:1.15;margin:.2em 0 .5em;font-weight:900}
+h1{font-size:clamp(1.9rem,5.6vw,3.1rem)}h2{font-size:clamp(1.45rem,3.8vw,2.1rem)}h3{font-size:1.15rem;font-weight:700}
+code,pre,.mono{font-family:"Roboto Mono",ui-monospace,monospace;font-size:.86em}
+code{background:var(--soft);border:1px solid var(--line);border-radius:.25rem;padding:0 .25em;word-break:break-word}
+a{color:var(--gd)}
+.notice{background:var(--ink);color:#fff;text-align:center;font-size:.85rem;padding:.55rem 1rem;font-weight:500}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.2rem}
+section{padding:3rem 0;border-bottom:1px solid var(--line)}
+.hero{background:var(--gl);padding:3.2rem 0 3rem}
+.byline{font-size:.9rem;color:var(--mute);margin-bottom:1.1rem}
+blockquote{margin:0 0 1.4rem;border-left:4px solid var(--g);background:#fff;padding:.6rem 1rem;border-radius:0 .5rem .5rem 0}
+blockquote cite{display:block;font-style:normal;font-size:.8rem;color:var(--mute);margin-top:.3rem}
+.lede{font-size:1.07rem;max-width:52rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.btn{display:inline-block;padding:.7rem 1.3rem;font-weight:700;text-decoration:none;border-radius:2rem;border:2px solid var(--g)}
+.btn.p{background:var(--g);color:#fff}.btn.p:hover{background:var(--gd);border-color:var(--gd)}
+.btn.s{color:var(--gd);background:#fff}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+.card{border:1px solid var(--line);border-radius:.75rem;padding:1rem;background:#fff}
+.card .k{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);font-weight:700}
+.card p{margin:.4rem 0 .6rem;word-break:break-word}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;padding:.15rem .55rem;border-radius:1rem}
+.bad{background:#f8d7da;color:#842029}.good{background:var(--gl);color:#0f5132}.warn{background:#fff3cd;color:#664d03}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;min-width:34rem;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--gd);color:#fff}
+pre{background:#14201b;color:#e6f2ec;padding:1rem;border-radius:.5rem;overflow-x:auto;line-height:1.45}
+pre .c{color:#7fd8b6}
+details{border:1px solid var(--line);border-radius:.5rem;padding:.8rem 1rem;margin-top:1.2rem;background:var(--soft)}
+summary{cursor:pointer;font-weight:700;color:var(--gd)}
+ul.ev li{margin:.3rem 0;word-break:break-word}
+.lab{background:var(--soft)}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.2rem;margin-top:1rem}
+@media(max-width:780px){.demo{grid-template-columns:1fr}}
+fieldset{border:1px solid var(--line);border-radius:.5rem;background:#fff;margin:0 0 1rem;padding:.6rem 1rem}
+legend{font-weight:700;padding:0 .3rem}
+label{display:block;margin:.3rem 0;cursor:pointer}
+button{font:700 .95rem Roboto,sans-serif;padding:.6rem 1.1rem;margin:.4rem .5rem 0 0;border:2px solid var(--g);background:var(--g);color:#fff;border-radius:2rem;cursor:pointer}
+button.g{background:#fff;color:var(--gd)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+.res{background:#fff;border:1px solid var(--line);border-radius:.5rem;padding:.8rem;font-size:.9rem;min-height:18rem}
+.row{display:flex;gap:.6rem;align-items:flex-start;border-bottom:1px solid var(--line);padding:.45rem 0}
+.row:last-child{border-bottom:0}
+.pf{flex:0 0 3.2rem;text-align:center;font-weight:700;font-size:.78rem;border-radius:1rem;padding:.1rem 0}
+.pf.ok{background:var(--gl);color:#0f5132}.pf.no{background:#f8d7da;color:#842029}
+.log{font-family:"Roboto Mono",monospace;font-size:.78rem;color:var(--mute);white-space:pre-wrap;word-break:break-word}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin-top:1rem}
+.cards h3{color:var(--gd);margin-top:0}
+.cta{background:var(--gd);color:#fff}.cta h2,.cta a{color:#fff}
+footer{padding:2rem 0;font-size:.85rem;color:var(--mute)}
+.small{font-size:.88rem;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="notice">Independent engineering work sample · not affiliated with OpenCage</div>
+
+<header class="hero"><div class="wrap">
+<div class="byline">Kanishk Thakar · 12 December 2026 · for the freelance SDK / integration role on opencagedata.com/jobs</div>
+<blockquote>“Please get in touch if you would like to write and release an SDK in a programming language we don't yet support. Assuming you follow our SDK guidelines, we'll gladly pay you a market-competitive day rate for your development time.”<cite>opencagedata.com/jobs, Freelance / Project-based roles, fetched 12 Dec 2026</cite></blockquote>
+<h1>Look up the TypeScript SDK on your SDKs page.<br>You get a React Native demo app from 2023.</h1>
+<p class="lede">I started where a freelancer would: the SDK list, to see what exists. 4 of its 60 library links don't lead to a working library. The C entry <code>revgeod</code> is gone from GitHub, and the TypeScript, React Native and ReactJS rows link two repos that describe themselves as example apps, last pushed in 2023. Meanwhile your maintained TypeScript client, <code>opencage-api-client</code> (2.3.0, published 16 Nov 2026, ships its own types), is listed only under Node.js. I wrote the list fix and a check that fails 4 today and passes on the patched list. For the job itself I built an SDK guideline test bench: it replays your seven documented test-key responses through a client and checks each of your SDK guidelines.</p>
+<div class="btns"><a class="btn p" href="#demo">Try the guideline test bench</a><a class="btn s" href="#found">See the evidence</a></div>
+</div></header>
+
+<section><div class="wrap">
+<h2>Live evidence, 12 Dec 2026</h2>
+<p>Read at about 08:40 UTC and checked again at 08:55 UTC with the same result. Passive reads only: the public page, the GitHub API and the npm registry.</p>
+<div class="strip">
+<div class="card"><div class="k">Row "Typescript", 1 of 51 rows</div><p><code>github.com/tsamaya/opencage-react-native</code>: "React-native demonstrator app using OpenCage Data Geocoder API"</p><span class="tag bad">demo app · last push 9 Jan 2023 · not on npm</span></div>
+<div class="card"><div class="k">The TypeScript client you do have</div><p><code>opencage-api-client</code> 2.3.0, <code>types: dist/index.d.ts</code>, repo language TypeScript</p><span class="tag good">published 16 Nov 2026 · listed under Node.js only</span></div>
+<div class="card"><div class="k">Row "C"</div><p><code>github.com/jpmens/revgeod</code></p><span class="tag bad">404 · repo gone</span></div>
+<div class="card"><div class="k">Row "ReactJS"</div><p><code>react-leaflet-opencage</code>: "A example app using react, Leaflet and Opencage Data geocoder"</p><span class="tag warn">example app listed as a library</span></div>
+</div></div></section>
+
+<section id="found"><div class="wrap">
+<h2>60 links. 4 misses. One of them is the TypeScript row.</h2>
+<p>The SDKs page is the first stop for anyone choosing how to call the API, and the obvious first stop for a freelancer checking which languages still need an SDK. A TypeScript developer who clicks the TypeScript row gets a React Native demo app (an Android/iOS project, last pushed January 2023, never published to npm) instead of the typed client the same author, Arnaud Ferrand, still publishes. A C developer who picks the second C entry gets GitHub's 404. The React Native and ReactJS rows point at example apps too, which is fine, as long as they're labelled as examples.</p>
+<div class="tablewrap"><table>
+<tr><th>Checked 12 Dec 2026</th><th>Row as listed</th><th>What it should point to</th></tr>
+<tr><td>Typescript</td><td>opencage-react-native (demo app, 2023, not on npm)</td><td>opencage-api-client (2.3.0, types included)</td></tr>
+<tr><td>C</td><td>revgeod → 404</td><td>remove, or relink if JP Mens confirms a new home (an unrelated-looking copy exists at halteren/revgeod)</td></tr>
+<tr><td>React Native</td><td>opencage-react-native, shown as a library</td><td>same link, labelled "example app"</td></tr>
+<tr><td>ReactJS</td><td>react-leaflet-opencage, shown as a library</td><td>same link, labelled "example app"</td></tr>
+<tr><td>check_sdk_list.py</td><td>pass 56, fail 4</td><td>pass 59, fail 0 on the patched list</td></tr>
+</table></div>
+<p>Also worth knowing, not a bug: 11 of the 31 GitHub-hosted libraries that still exist were last pushed before 2023 (for example the C++, Erlang and Cloudflare Workers clients). They may still work, but nobody would know from the page.</p>
+<details><summary>Full audit (108 sitemap URLs, 60 SDK links, headers)</summary>
+<p><b>Routing and SEO.</b> robots.txt names <code>/sitemap.xml</code> (108 URLs) and an llms.txt, and sets <code>Content-Signal: ai-train=no, search=yes, ai-input=yes</code>. 108 of 108 sitemap URLs return 200 with no redirects. 0 of 107 HTML pages declare a canonical; 107 of 107 have a meta description, og:title, og:image, JSON-LD and <code>index, follow</code>, and exactly one h1 (the 108th URL is llms.txt). 15 titles are longer than 60 characters; no duplicate titles. <code>http://</code> and <code>www.</code> both 301 to <code>https://opencagedata.com/</code>; a made-up path returns 404.</p>
+<p><b>Links.</b> 60 library links on /sdks: 56 resolve and are what they say; the 4 above don't. npm package pages return 403 to scripts (bot wall, not dead); crates.io pages need its API to check.</p>
+<p><b>Accessibility basics.</b> <code>lang="en"</code> set; 466 images across the sitemap pages, 0 without an <code>alt</code> attribute.</p>
+<p><b>Passive security hygiene.</b> Strong: HSTS with preload, a nonce-based CSP with <code>frame-ancestors 'none'</code> and <code>object-src 'none'</code>, X-Frame-Options, X-Content-Type-Options and a Referrer-Policy. <code>/.well-known/security.txt</code> answers 200 (it is disallowed in robots.txt, which only affects crawlers).</p>
+<p><b>Functional check.</b> I sent the seven documented test-key requests once each (200, 0 results via NOWHERE-INTERESTING, 401, 402, 403 disabled, 403 IP rejected, 429). All seven return exactly the status and message the API docs list. The 402 body also carries a <code>become_a_customer</code> link and a <code>rate</code> block with 0 remaining; the zero-result response carries no <code>rate</code> block.</p>
+</details>
+</div></section>
+
+<section><div class="wrap">
+<h2>Point TypeScript at the typed client, and label the demos.</h2>
+<p>Two list edits and two labels. The TypeScript row gets <code>opencage-api-client</code>, the dead C link goes until its author names a new home, and the two example apps keep their links with "(example app)" in the name, the same way the page already marks tutorials.</p>
+<p>No library loses its place and no author credit changes. The check runs against the rendered page, so it can sit in CI next to the site build.</p>
+<pre><span class="c"># SDK list data (one entry per row; names as on the page)</span>
+- language: Typescript
+-   name: opencage-react-native
+-   url: https://github.com/tsamaya/opencage-react-native
++   name: opencage-api-client
++   url: https://github.com/tsamaya/opencage-api-client
+    author: Arnaud Ferrand
+
+- language: C            <span class="c"># second entry</span>
+-   name: revgeod
+-   url: https://github.com/jpmens/revgeod
+-   author: JP Mens
+
+  language: React Native
+-   name: opencage-react-native
++   name: opencage-react-native (example app)
+
+  language: ReactJS
+-   name: react-leaflet-opencage
++   name: react-leaflet-opencage (example app)</pre>
+<pre>$ python3 check_sdk_list.py sdks.html          <span class="c"># live page, 12 Dec 2026</span>
+FAIL C: revgeod &lt;https://github.com/jpmens/revgeod&gt;: link does not resolve
+FAIL ReactJS: react-leaflet-opencage: repo describes itself as a demo app, listed as a library
+FAIL React Native: opencage-react-native: repo describes itself as a demo app, listed as a library
+FAIL Typescript: opencage-react-native: repo describes itself as a demo app, listed as a library
+pass 56, fail 4
+
+$ python3 check_sdk_list.py sdks.patched.html
+pass 59, fail 0</pre>
+<p>One line to prove it after deploy:</p>
+<pre>curl -s https://opencagedata.com/sdks | grep -A12 'alt="Typescript"' | grep -o 'github.com/[^"]*'   <span class="c"># expect tsamaya/opencage-api-client</span></pre>
+</div></section>
+
+<section class="lab" id="demo"><div class="wrap">
+<h2>For the job itself: an SDK guideline test bench</h2>
+<p>Your freelance role pays for new SDKs that follow your guidelines. Those guidelines are concrete: don't call without a key, stop on 402 and 403, show <code>status.message</code>, handle a valid response with 0 results, send a unique versioned User-Agent, encode the query once, don't assume components like a postcode exist, and cope with paid accounts that have no <code>rate</code> block. This bench turns each one into a test and runs it against a small reference client (the code is in this page) using the real responses your seven documented test keys returned on 12 Dec 2026. Switch on a mistake to watch the matching test fail. Nothing is sent anywhere; the "network" is a recorded replay.</p>
+<div class="demo">
+<div>
+<fieldset><legend>Seed a mistake into the client</legend>
+<label><input type="checkbox" data-bug="continueAfterStop"> keeps going after a 402 or 403</label>
+<label><input type="checkbox" data-bug="dropMessage"> throws a generic error, drops <code>status.message</code></label>
+<label><input type="checkbox" data-bug="doubleEncode"> encodes the query twice</label>
+<label><input type="checkbox" data-bug="assumePostcode"> reads <code>components.postcode</code> without checking</label>
+<label><input type="checkbox" data-bug="noKeyCheck"> calls the API without a key</label>
+<label><input type="checkbox" data-bug="genericUA"> sends a generic User-Agent</label>
+<label><input type="checkbox" data-bug="needRate"> expects <code>rate</code> on every response</label>
+</fieldset>
+<button id="run">Run the guideline tests</button><button class="g" id="clear">Clear mistakes</button>
+<p class="small" id="selftest"></p>
+</div>
+<div><div class="small" id="sum">Results</div><div class="res" id="out" aria-live="polite"></div></div>
+</div>
+<p class="small"><b>How it works.</b> <code>makeClient()</code> is a 60-line geocoding client written to your guidelines: it builds <code>/geocode/v1/json</code> URLs with <code>URLSearchParams</code>, refuses to run without a key, turns non-200 responses into an error that carries the API's message, and latches shut after 402 or 403 so a batch stops instead of hammering the API. The bench swaps <code>fetch</code> for a replay keyed by test key and query, records every request, and checks 9 guideline tests against what the client did. With no mistakes seeded, all 9 pass; each seeded mistake flips the test it belongs to.</p>
+</div></section>
+
+<section><div class="wrap">
+<h3 style="color:var(--g);margin-bottom:0">Freelance SDK / integration developer · remote</h3>
+<h2>Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai studying Data Science at NMIMS. I write Python and TypeScript for client projects and build my own tools around APIs and models.</p>
+<div class="cards">
+<div class="card"><h3>Follow our SDK guidelines</h3><p>The bench above is your guideline list turned into 9 tests against your own test keys. Any SDK I write for you would ship with the same tests in its CI.</p></div>
+<div class="card"><h3>Languages and frameworks you don't support yet</h3><p>I work in Python, TypeScript, JavaScript and SQL, and I build Expo apps at Taiuo Tech, so a maintained React Native / Expo client is a natural first offer.</p></div>
+<div class="card"><h3>Handle the response codes</h3><p>My client projects at Taiuo Tech use FastAPI + Next.js with structured response validation, so a 402 or a missing field is a handled case, not a crash.</p></div>
+<div class="card"><h3>Design for a diverse world</h3><p>My NyayaLens OCR pipelines (PaddleOCR, OpenCV, FastAPI) read Indian legal documents, where formats and scripts vary a lot. Same lesson as your components advice: never assume the field is there.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US/EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the SDK list fixed, and a new SDK built to your guidelines?</h2>
+<p>I can send the list edits as a PR-ready diff this week, and propose a language or framework you don't cover yet, priced by your day rate.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/opencage">code for this page</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 December 2026. Not affiliated with OpenCage. OpenCage did not commission or review it.</div></footer>
+
+<script>
+const FX={"200":{"status":{"code":200,"message":"OK"},"total_results":1,"rate":{"limit":2500,"remaining":2499,"reset":1797120000},"results":[{"components":{"_type":"social_facility","city":"Münster","country":"Germany","country_code":"de","house_number":"7","postcode":"48153","road":"Friedrich-Ebert-Straße","state":"North Rhine-Westphalia"},"confidence":9,"formatted":"Chance e.V., Friedrich-Ebert-Straße 7, 48153 Münster, Germany","geometry":{"lat":51.9526622,"lng":7.6324709}}]},"200z":{"status":{"code":200,"message":"OK"},"total_results":0,"results":[]},"401":{"status":{"code":401,"message":"missing API key"},"total_results":0,"results":[]},"402":{"status":{"become_a_customer":"https://opencagedata.com/pricing","code":402,"message":"quota exceeded"},"total_results":0,"rate":{"limit":2500,"remaining":0,"reset":1797120000},"results":[]},"403a":{"status":{"code":403,"message":"disabled"},"total_results":0,"results":[]},"403b":{"status":{"code":403,"message":"IP address rejected"},"total_results":0,"results":[]},"429":{"status":{"code":429,"message":"requesting too quickly"},"total_results":0,"results":[]}};
+const KEYS={"6d0e711d72d74daeb2b0bfd2a5cdfdba":"200","4372eff77b8343cebfc843eb4da4ddc4":"402","2e10e5e828262eb243ec0b54681d699a":"403a","6c79ee8e1ca44ad58ad1fc493ba9542f":"403b","d6d0f0065f4348a4bdfe4587ba02714b":"429"};
+const OK_KEY="6d0e711d72d74daeb2b0bfd2a5cdfdba",KEY_402="4372eff77b8343cebfc843eb4da4ddc4",KEY_403="2e10e5e828262eb243ec0b54681d699a",KEY_429="d6d0f0065f4348a4bdfe4587ba02714b";
+// Replay of the real responses the documented test keys returned on 12 Dec 2026.
+function makeReplay(){const log=[];async function fetch(url,opts={}){const u=new URL(url);const key=u.searchParams.get("key");const q=u.searchParams.get("q");
+  log.push({url,q,key,ua:(opts.headers||{})["User-Agent"]||""});
+  let name=!key?"401":KEYS[key]||"401";if(name==="200"&&q==="NOWHERE-INTERESTING")name="200z";
+  const body=JSON.parse(JSON.stringify(FX[name]));return {status:body.status.code,json:async()=>body};}
+  return {fetch,log};}
+// Reference client, written to the OpenCage SDK guidelines.
+function makeClient({key,fetch,bugs={},version="0.1.0"}){let stopped=null;
+  const ua=bugs.genericUA?"Mozilla/5.0":`opencage-guideline-bench/${version}`;
+  async function geocode(query,params={}){
+    if(!key&&!bugs.noKeyCheck)throw new Error("No API key: set OPENCAGE_API_KEY");
+    if(stopped&&!bugs.continueAfterStop)throw stopped;
+    const q=bugs.doubleEncode?encodeURIComponent(query):query;
+    const qs=new URLSearchParams({q,key:key||"",...params});
+    const res=await fetch(`https://api.opencagedata.com/geocode/v1/json?${qs}`,{headers:{"User-Agent":ua}});
+    const body=await res.json();
+    if(bugs.needRate&&!body.rate)throw new Error("unexpected response: no rate");
+    if(body.status.code!==200){const err=new Error(bugs.dropMessage?"request failed":`${body.status.code} ${body.status.message}`);err.code=body.status.code;
+      if(body.status.code===402||body.status.code===403)stopped=err;throw err;}
+    return {results:body.results,rate:body.rate||null,total:body.total_results};}
+  function label(r){const c=r.components||{};
+    if(bugs.assumePostcode)return c.postcode.toUpperCase()+" "+(c.city||c.country||"");
+    return [c.postcode,c.city||c.town||c.village,c.country].filter(Boolean).join(" ")||r.formatted||"(no label)";}
+  return {geocode,label,ua};}
+async function runTests(bugs){const T=[];const add=(name,ok,detail)=>T.push({name,ok,detail});
+  { const r=makeReplay();const c=makeClient({key:"",fetch:r.fetch,bugs});let threw=false;try{await c.geocode("Berlin")}catch(e){threw=true}
+    add("No request without an API key",threw&&r.log.length===0,`${r.log.length} request(s) sent`); }
+  { const r=makeReplay();const c=makeClient({key:KEY_402,fetch:r.fetch,bugs});let errs=0;for(const q of ["Berlin","Paris","Mumbai"]){try{await c.geocode(q)}catch(e){errs++}}
+    add("Stops after 402 quota exceeded",r.log.length===1,`3 queries in a batch → ${r.log.length} request(s)`); }
+  { const r=makeReplay();const c=makeClient({key:KEY_403,fetch:r.fetch,bugs});for(const q of ["Berlin","Paris"]){try{await c.geocode(q)}catch(e){}}
+    add("Stops after 403 disabled",r.log.length===1,`2 queries → ${r.log.length} request(s)`); }
+  { const r=makeReplay();const c=makeClient({key:KEY_402,fetch:r.fetch,bugs});let msg="";try{await c.geocode("Berlin")}catch(e){msg=e.message}
+    add("Shows status.message to the user",/quota exceeded/.test(msg),`error: "${msg}"`); }
+  { const r=makeReplay();const c=makeClient({key:KEY_429,fetch:r.fetch,bugs});let msg="";try{await c.geocode("Berlin")}catch(e){msg=e.message}
+    add("429 surfaces 'requesting too quickly'",/requesting too quickly/.test(msg),`error: "${msg}"`); }
+  { const r=makeReplay();const c=makeClient({key:OK_KEY,fetch:r.fetch,bugs});let out=null,err="";try{out=await c.geocode("NOWHERE-INTERESTING")}catch(e){err=e.message}
+    add("Valid query with 0 results is not an error",out&&out.results.length===0,out?`${out.results.length} results, rate ${out.rate?"present":"absent"}`:`threw "${err}"`); }
+  { const r=makeReplay();const c=makeClient({key:OK_KEY,fetch:r.fetch,bugs});try{await c.geocode("München, Germany")}catch(e){}
+    const sent=r.log[0]?r.log[0].q:"";add("Query encoded exactly once",sent==="München, Germany",`server saw q = "${sent}"`); }
+  { const r=makeReplay();const c=makeClient({key:OK_KEY,fetch:r.fetch,bugs});try{await c.geocode("Berlin")}catch(e){}
+    const ua=r.log[0]?r.log[0].ua:"";add("Unique, versioned User-Agent",/\/\d+\.\d+/.test(ua)&&!/^Mozilla/.test(ua),`User-Agent: ${ua||"(none)"}`); }
+  { const c=makeClient({key:OK_KEY,fetch:makeReplay().fetch,bugs});let s="",err="";
+    try{s=c.label({components:{_type:"body_of_water",body_of_water:"Atlantic Ocean"},formatted:"Atlantic Ocean"})}catch(e){err=e.message}
+    add("No postcode or country assumed",!err&&s.length>0,err?`threw: ${err}`:`label: "${s}"`); }
+  return T;}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function bugsFromUI(){const b={};document.querySelectorAll("[data-bug]").forEach(x=>{if(x.checked)b[x.dataset.bug]=true});return b;}
+async function render(){const T=await runTests(bugsFromUI());const p=T.filter(t=>t.ok).length;
+  document.getElementById("sum").textContent=`Guideline tests: pass ${p}, fail ${T.length-p}`;
+  document.getElementById("out").innerHTML=T.map(t=>`<div class="row"><span class="pf ${t.ok?"ok":"no"}">${t.ok?"PASS":"FAIL"}</span><div><b>${esc(t.name)}</b><div class="log">${esc(t.detail)}</div></div></div>`).join("");}
+async function selfTest(){const all=["continueAfterStop","dropMessage","doubleEncode","assumePostcode","noKeyCheck","genericUA","needRate"];
+  const clean=await runTests({});let ok=clean.every(t=>t.ok);let flips=0;
+  for(const b of all){const T=await runTests({[b]:true});if(T.some(t=>!t.ok))flips++;}
+  const fx=FX["402"].status.message==="quota exceeded"&&FX["200z"].results.length===0&&!FX["200z"].rate&&FX["403b"].status.message==="IP address rejected";
+  const n=(ok?1:0)+flips+(fx?1:0),of=all.length+2;document.getElementById("selftest").textContent=`Self-tests: pass ${n}, fail ${of-n} (clean client passes all 9; each of 7 seeded mistakes is caught; fixtures match the docs)`;return [n,of];}
+document.getElementById("run").onclick=render;
+document.getElementById("clear").onclick=()=>{document.querySelectorAll("[data-bug]").forEach(x=>x.checked=false);render();};
+document.querySelectorAll("[data-bug]").forEach(x=>x.onchange=render);
+selfTest();render();
+</script>
+</body>
+</html>
