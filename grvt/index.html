@@ -109,7 +109,7 @@ footer{padding:1.5rem 0;font-size:.85rem;color:var(--mut)}
 <p><b>Links.</b> 28 unique links on the home, Developer Resources and Builder Code pages (18 internal): 0 real breaks (the Cloudflare email-protection link 404s only without JavaScript; LinkedIn answers bots with 429). 6 articles link to api-docs.grvt.io; docs.gravitymarkets.io 301s there.</p>
 <p><b>Accessibility basics.</b> lang set on 192 of 192; 0 of 1,145 images without alt; 0 unlabeled inputs in the HTML.</p>
 <p><b>Performance basics.</b> Help home 80 KB HTML, 15 scripts, 3 stylesheets, 4 render-blocking in head order.</p>
-<p><b>Passive security hygiene.</b> help.grvt.io sends HSTS with preload, a full CSP, X-Frame-Options DENY, Referrer-Policy and nosniff; no Permissions-Policy. security.txt is served (200). No source maps referenced.</p>
+<p><b>Passive security hygiene.</b> help.grvt.io sends HSTS with preload, a full CSP, X-Frame-Options DENY, Referrer-Policy and nosniff; no Permissions-Policy. /.well-known/security.txt returns Intercom's own file (it names Intercom's contacts, not GRVT's). No source maps referenced.</p>
 <p><b>SDK repo.</b> The newest Actions runs listed (16 Jun 2026) are failures of <code>pr</code> and of a commented-out <code>codeql.yml</code>; <code>ci.yml</code> runs pytest on pushes to main.</p>
 </details>
 </div></section>
