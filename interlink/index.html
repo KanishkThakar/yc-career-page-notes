@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your peering policy names an AS-SET that doesn't exist · a job sample by Kanishk Thakar</title>
+<meta name="description" content="docs.inter.link/peering-policy tells peers to build filters from RIPE::AS5405:INTERDOTLINK. RIPE DB rejects that name; the real set is AS5405:AS-INTERDOTLINK. The fix, a check, and a BGP community builder for AS5405.">
+<meta property="og:title" content="Your peering policy names an AS-SET that doesn't exist · a job sample by Kanishk Thakar">
+<meta property="og:description" content="The peering policy's AS-SET is RIPE::AS5405:INTERDOTLINK; RIPE DB and IRRd don't know it. PeeringDB has the right one. Fix, check, and an in-browser AS5405 community builder.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/interlink/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#47216a;--pink:#ff1f6f;--dark:#17191d;--blue:#2ea3f2;--teal:#82c0c7;--line:#d9d9d9;--soft:#f5f2f8;--grey:#5d5f66;--good:#1e7d4f;--r:10px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.6 Rubik,system-ui,sans-serif;color:var(--dark);background:#fff;overflow-x:hidden}
+a{color:#066aab}h1,h2,h3{line-height:1.15;margin:0 0 .6rem}
+h1{font-size:clamp(2rem,6vw,3.2rem)}h2{font-size:clamp(1.45rem,4vw,2.1rem)}h3{font-size:1.1rem}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.notice{background:var(--dark);color:#fff;font-size:.85rem;padding:.5rem 0;text-align:center}
+header.hero{background:linear-gradient(135deg,var(--purple),#2a1240);color:#fff;padding:54px 0 46px}
+.byline{color:#d7c8e6;font-size:.95rem;margin-bottom:1.1rem}
+blockquote{margin:0 0 1.3rem;padding:.8rem 1rem;border-left:4px solid var(--pink);background:rgba(255,255,255,.08);border-radius:0 var(--r) var(--r) 0;font-family:ui-monospace,Menlo,monospace;font-size:.88rem;overflow-wrap:anywhere}
+blockquote cite{display:block;font-family:Rubik,sans-serif;color:#d7c8e6;font-style:normal;font-size:.8rem;margin-top:.4rem}
+.lede{font-size:1.08rem;max-width:44rem;color:#f1eaf7}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.3rem}
+.btn{display:inline-block;padding:.72rem 1.25rem;border-radius:var(--r);font-weight:700;text-decoration:none}
+.btn.p{background:var(--pink);color:#fff}.btn.s{border:2px solid #fff;color:#fff}
+section{padding:50px 0;border-bottom:1px solid var(--line)}section.soft{background:var(--soft)}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:1rem}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:1rem;background:#fff}
+.k{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--grey)}
+code{font-size:.86em;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:.1rem .55rem;border-radius:20px}
+.bad{background:#ffe1ec;color:#b0084a}.good{background:#e4f4ec;color:var(--good)}.warn{background:#fff3d6;color:#7a5200}
+.tablewrap{overflow-x:auto;margin:1rem 0}table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:520px}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--soft)}
+pre{background:var(--dark);color:#eee;border-radius:var(--r);padding:1rem;overflow-x:auto;font-size:.82rem;line-height:1.5}pre .c{color:#9aa}
+details{border:1px solid var(--line);border-radius:var(--r);padding:.8rem 1rem;margin-top:1rem;background:#fff}summary{cursor:pointer;font-weight:700}
+.demo{display:grid;grid-template-columns:1fr;gap:18px}@media(min-width:900px){.demo{grid-template-columns:340px 1fr}}
+.ctl label{display:block;font-size:.88rem;margin:.6rem 0 .2rem;color:var(--grey)}
+select,input[type=text],input[type=number]{width:100%;font:inherit;padding:.45rem .55rem;border:1px solid var(--line);border-radius:8px;background:#fff}
+button{font:inherit;font-weight:700;background:var(--purple);color:#fff;border:0;border-radius:8px;padding:.5rem .9rem;cursor:pointer;margin:.5rem .35rem 0 0}
+button.ghost{background:#fff;color:var(--purple);border:2px solid var(--purple)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font:13px ui-monospace,Menlo,monospace;background:#efe7f6;border-radius:20px;padding:.2rem .6rem;display:inline-flex;gap:6px;align-items:center}
+.chip b{cursor:pointer;color:var(--pink)}
+.out{background:var(--dark);color:#eee;border-radius:var(--r);padding:.8rem;font:12.5px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.grid{overflow-x:auto}.grid table{min-width:560px;font-size:.82rem}.grid td{text-align:center}.grid td:first-child,.grid th:first-child{text-align:left}
+.a0{background:#e4f4ec}.a1,.a2,.a3{background:#fff3d6}.a9{background:#ffe1ec;color:#b0084a}
+.fit{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+footer{padding:28px 0 48px;color:var(--grey);font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="notice">Independent engineering work sample · not affiliated with Inter.link</div>
+<header class="hero"><div class="wrap">
+<div class="byline">Kanishk Thakar · 12 December 2026 · general application (engineering)</div>
+<blockquote>Inter.link publishes its announcements under the AS-SET RIPE::AS5405:INTERDOTLINK. The AS-SET is populated automatically and should be used by peers to build route filters.<cite>docs.inter.link/peering-policy/, Technical requirements, fetched 12 Dec 2026 04:08 UTC</cite></blockquote>
+<h1>Build your filters from that AS-SET<br>and the IRR says "no such set".</h1>
+<p class="lede">Your peering policy tells new peers to build route filters from <code>RIPE::AS5405:INTERDOTLINK</code>. The RIPE Database rejects that name as an invalid as-set key and RADb's IRRd answers "D" (not found). The set that exists, and that your PeeringDB record names, is <code>AS5405:AS-INTERDOTLINK</code>. I wrote the doc fix and a check that compares the docs, the RIPE DB and PeeringDB. Then I built an AS5405 BGP community builder from your BGP Communities spec that decodes every published example and shows where a route goes.</p>
+<div class="btns"><a class="btn p" href="#demo">Try the community builder</a><a class="btn s" href="#found">See the evidence</a></div>
+</div></header>
+
+<section><div class="wrap">
+<h2>Live evidence, 12 Dec 2026</h2>
+<p>Queried at 04:08 UTC and checked again at 04:10 UTC with the same result. Read-only lookups in public registries.</p>
+<div class="strip">
+<div class="card"><div class="k">1 of 3 · the peering policy</div><p><code>RIPE::AS5405:INTERDOTLINK</code> (3 mentions on the page)</p><span class="tag bad">named for peers</span></div>
+<div class="card"><div class="k">2 of 3 · RIPE Database</div><p><code>as-set/AS5405:INTERDOTLINK</code> → HTTP 400, "ERROR:115: invalid search key"</p><span class="tag bad">doesn't exist</span></div>
+<div class="card"><div class="k">3 of 3 · RADb IRRd</div><p><code>!iAS5405:INTERDOTLINK,1</code> → <code>D</code></p><span class="tag bad">key not found</span></div>
+<div class="card"><div class="k">The real set</div><p><code>AS5405:AS-INTERDOTLINK</code>: 248 direct members, last-modified 2026-12-11, named in PeeringDB</p><span class="tag good">exists</span></div>
+</div></div></section>
+
+<section id="found"><div class="wrap">
+<h2>One AS-SET name. Two spellings. One of them is real.</h2>
+<p>In RPSL, every component of a hierarchical as-set name after the AS number has to start with <code>AS-</code>, so <code>AS5405:INTERDOTLINK</code> is not just absent, it can't exist. A peer who copies the name from the policy into bgpq4 or their IRR tooling gets an empty or failed expansion. Depending on their automation that means a session with no prefix filter generated, a failed config push, or an email to your NOC asking which set is right. PeeringDB, the RIPE DB and your own data already agree on <code>AS5405:AS-INTERDOTLINK</code>; only the peering policy (and its PDF) differs.</p>
+<div class="tablewrap"><table>
+<tr><th>Checked 12 Dec 2026</th><th>Peering policy</th><th>PeeringDB AS5405</th></tr>
+<tr><td>AS-SET named</td><td><code>RIPE::AS5405:INTERDOTLINK</code></td><td><code>RIPE::AS5405:AS-INTERDOTLINK</code></td></tr>
+<tr><td>RIPE DB lookup</td><td>HTTP 400 · invalid search key</td><td>200 · 248 members</td></tr>
+<tr><td>RADb IRRd <code>!i…,1</code></td><td><code>D</code> (not found)</td><td>expands (57,331 ASNs with <code>!sRIPE</code>)</td></tr>
+<tr><td>check_asset.py</td><td>pass 0, fail 1</td><td>pass 1, fail 0 (patched page)</td></tr>
+</table></div>
+<details><summary>Full audit (221 inter.link sitemap URLs, 16 docs pages, 64 prefixes, 138 links)</summary>
+<p><b>Network data.</b> 64 prefixes announced by AS5405 in RIPEstat (28 Nov to 12 Dec): 64 of 64 RPKI-valid. RIPEstat shows 2,546 downstream-side and 112 upstream-side neighbours, consistent with the "2500+ peers" on the homepage. PeeringDB lists 80 facilities and 23 IX ports, policy Selective. The looking glass <code>lg.as5405.net</code> answers 200. The aut-num object carries no community remarks; the communities live in the docs (consistent across the HTML page and its dated PDF).</p>
+<p><b>Docs (docs.inter.link, Starlight).</b> 16 sitemap pages, all 200, each with a "Last updated" date that matches its PDF file name (16 of 16). 40 unique links across the docs, 40 of 40 return 200. <code>/robots.txt</code> is the 404 page and <code>/sitemap.xml</code> is 404 (the sitemap is at <code>/sitemap-index.xml</code>, which a robots.txt line would point crawlers to).</p>
+<p><b>Routing and SEO (inter.link, WordPress + Yoast).</b> 221 of 221 sitemap URLs 200, no redirects; 219 self-canonical, 2 without a canonical; 55 with no meta description, 51 titles over 60 characters, 38 sharing a title (category archives), 34 sharing a description; 21 pages have no h1; 50 have no <code>og:image</code>; 0 JSON-LD errors; 20 pages declare <code>lang="en"</code> and 201 <code>lang="en-US"</code>. The static knowledge base under <code>/knowledgebase/</code> (16 pages) is clean: every page self-canonical, one h1, valid JSON-LD.</p>
+<p><b>Links.</b> 98 unique links on home, careers, network and knowledge base pages: all internal targets resolve (the knowledge base uses relative <code>*.html</code> links, which resolve under <code>/knowledgebase/</code>); 1 third-party 403 (cookiedatabase.org, bot block).</p>
+<p><b>Accessibility basics.</b> 2,231 images across the sitemap, 211 without <code>alt</code>. 209 of 221 pages skip a heading level.</p>
+<p><b>Passive security hygiene.</b> HSTS (30 days, includeSubDomains), X-Frame-Options SAMEORIGIN and Referrer-Policy are sent; no Content-Security-Policy or Permissions-Policy on the homepage.</p>
+</details>
+</div></section>
+
+<section class="soft"><div class="wrap">
+<h2>Use the name PeeringDB already uses.</h2>
+<p>Change the three mentions in the peering policy (and regenerate its PDF) to <code>RIPE::AS5405:AS-INTERDOTLINK</code>. Then let CI compare the docs with the registry, so the next rename can't drift.</p>
+<p>It changes no routing, no AS-SET and no PeeringDB data. Only the documentation moves.</p>
+<pre><span class="c">&lt;!-- peering-policy page source (Starlight), and the PDF built from it --&gt;</span>
+-Inter.link publishes its announcements under the AS-SET RIPE::AS5405:INTERDOTLINK.
++Inter.link publishes its announcements under the AS-SET RIPE::AS5405:AS-INTERDOTLINK.
+
+<span class="c"># CI: fail the docs build if a named AS-SET is missing from RIPE DB or differs from PeeringDB</span>
+python3 check_asset.py dist/peering-policy/index.html 5405</pre>
+<pre>$ python3 check_asset.py https://docs.inter.link/peering-policy/
+FAIL AS5405:INTERDOTLINK not in RIPE DB (HTTP 400)
+pass 0, fail 1
+
+$ python3 check_asset.py peering-policy.patched.html
+PASS AS5405:AS-INTERDOTLINK exists in RIPE DB and matches PeeringDB (RIPE::AS5405:AS-INTERDOTLINK)
+pass 1, fail 0</pre>
+<p>One line to prove it after deploy:</p>
+<pre>curl -s https://docs.inter.link/peering-policy/ | grep -o 'AS5405:[A-Z-]*INTERDOTLINK' | sort -u   <span class="c"># expect only AS5405:AS-INTERDOTLINK</span></pre>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<h2>For the work itself: an AS5405 community builder and route-reach simulator</h2>
+<p>Your BGP Communities spec is precise enough to compute from: origin communities, the large-community format <code>5405:&lt;scope&gt;&lt;location&gt;&lt;P&gt;&lt;action&gt;:&lt;AAA&gt;</code>, selective RTBH, and the identifier appendix for 8 continents, 27 countries, 42 cities and 45 PoPs. This tool builds communities from menus, decodes any community you paste, flags values the spec doesn't define, and shows what happens to a route at every city and peer type under the spec's precedence rules. All 11 published examples are loaded as one-click presets and decode to the meaning your docs give them.</p>
+<div class="demo">
+<div class="ctl">
+<label>Scope<select id="scope"><option value="1">Continent</option><option value="2">Country</option><option value="3">City</option></select></label>
+<label>Location<select id="loc"></select></label>
+<label>Peer type<select id="ptype"></select></label>
+<label>Action<select id="act"><option value="0">Announce unmodified</option><option value="1">Prepend AS5405 ×1</option><option value="2">Prepend AS5405 ×2</option><option value="3">Prepend AS5405 ×3</option><option value="9">Do not announce</option></select></label>
+<label>Target ASN (0 = all)<input type="number" id="asn" value="0" min="0" max="4294967295"></label>
+<button id="add">Add community</button>
+<label>Or paste communities (space or comma separated)<input type="text" id="paste" placeholder="5405:1539:0 5405:666:3003"></label>
+<button class="ghost" id="addp">Decode and add</button><button class="ghost" id="clr">Clear</button>
+<label>Presets from the published examples<select id="preset"><option value="">Choose an example…</option></select></label>
+<p class="k" id="tests"></p>
+</div>
+<div>
+<div class="chips" id="chips"></div>
+<div class="out" id="decoded" style="margin-top:.8rem"></div>
+<h3 style="margin-top:1rem">Where the route goes (toward all ASNs<span id="asnnote"></span>)</h3>
+<label class="k">Simulate toward ASN <input type="number" id="simasn" value="0" min="0" style="width:9rem;display:inline-block"></label>
+<div class="grid" id="grid"></div>
+</div>
+</div>
+<p><b>How it works.</b> Each community is parsed into scope, location, peer type, action and target ASN and checked against the identifier appendix (unknown IDs are flagged, not guessed). For the reach table, every city in the appendix is mapped to its country and continent, and every rule that covers a (city, peer type, ASN) cell is ranked by your precedence text: more specific location first (all-continents, all-countries, all-cities, then a named continent, country, city), then a named ASN over all ASNs, then a named peer type over all peer types, and on a tie announce over prepend over do-not-announce. Where the spec doesn't say how to rank two dimensions against each other, I chose location first; the spec's 11 examples all come out as documented under that order. Selective RTBH communities are shown as blackhole cells.</p>
+</div></section>
+
+<section class="soft"><div class="wrap">
+<h2>Engineering · remote</h2><h3>Why I'd be good at this.</h3>
+<p>I'm Kanishk, an engineer from Mumbai studying Data Science at NMIMS. I like specifications I can turn into code and check, which is most of what your docs are.</p>
+<div class="fit">
+<div class="card"><h3>"API-first" automation</h3><p>At Taiuo Tech I built FastAPI services behind Next.js and Expo apps for US clients, with structured response validation so a bad payload is caught before it reaches anything that acts on it.</p></div>
+<div class="card"><h3>Rules turned into checked code</h3><p>My NMIMS timetable generator encodes scheduling rules in OR-Tools CP-SAT and runs every result through an independent validator, the same pattern as the community simulator above.</p></div>
+<div class="card"><h3>Real-time systems</h3><p>I built an on-device speech-to-speech system with 24 kHz PCM streaming over WebSockets, interruption handling and session memory.</p></div>
+<div class="card"><h3>Operations you can audit</h3><p>Human Graph runs agent actions only after an approval and leaves a receipt for each one, which is how I'd want automated provisioning to behave too.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with EU hours and can start immediately.</p></div>
+</div></div></section>
+
+<section><div class="wrap">
+<h2>Want the policy fixed and checked this week?</h2>
+<p>I can ship the docs change with the registry check in CI, and turn the community builder into a page for your customer docs.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/interlink">code for this page</a></p>
+</div></section>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 December 2026. Not affiliated with Inter.link. Inter.link did not commission or review it.</div></footer>
+
+<script id="core">
+const PEER={0:'All peer types',1:'Customers',2:'Transit',3:'IXP peering / route servers',4:'PNI peering'};
+const CONT={0:'All continents',1:'Africa',2:'Antarctica',3:'Asia',4:'Australia',5:'Europe',6:'North America',7:'Central America',8:'South America'};
+const CTRY={'00':'All countries','01':'Australia','02':'Austria','03':'China','04':'Czechia','05':'Denmark','06':'Finland','07':'France','08':'Germany','09':'Hong Kong','10':'Ireland','11':'Italy','12':'Japan','13':'Netherlands','14':'Norway','15':'Portugal','16':'Singapore','17':'Spain','18':'Sweden','19':'Switzerland','20':'United Arab Emirates','21':'United Kingdom','22':'United States','23':'Hungary','24':'Slovenia','25':'Romania','26':'Bulgaria','27':'Greece'};
+const CTRY_CONT={'01':4,'02':5,'03':3,'04':5,'05':5,'06':5,'07':5,'08':5,'09':3,'10':5,'11':5,'12':3,'13':5,'14':5,'15':5,'16':3,'17':5,'18':5,'19':5,'20':3,'21':5,'22':6,'23':5,'24':5,'25':5,'26':5,'27':5};
+const CITY={'000':['All cities',null],'001':['Amsterdam','13'],'002':['Ashburn','22'],'003':['Berlin','08'],'004':['Copenhagen','05'],'005':['Dubai','20'],'006':['Dublin','10'],'007':['Dusseldorf','08'],'008':['Frankfurt','08'],'009':['Helsinki','06'],'010':['Hongkong','09'],'011':['Lisbon','15'],'012':['London','21'],'013':['Los Angeles','22'],'014':['Madrid','17'],'015':['Miami','22'],'016':['Milan','11'],'017':['Munich','08'],'018':['New York','22'],'019':['Nuremberg','08'],'020':['Oslo','14'],'021':['Paris','07'],'022':['Prague','04'],'023':['Seattle','22'],'024':['Silicon Valley','22'],'025':['Singapore','16'],'026':['Stockholm','18'],'027':['Stuttgart','08'],'028':['Sydney','01'],'029':['Tokyo','12'],'030':['Vienna','02'],'031':['Zurich','19'],'032':['Marseille','07'],'033':['Budapest','23'],'034':['Ahrensburg','08'],'035':['Hamburg','08'],'036':['Reston','22'],'037':['Ljubljana','24'],'038':['Bucharest','25'],'039':['Aarhus','05'],'040':['Skanderborg','05'],'041':['Sofia','26'],'042':['Thessaloniki','27']};
+const POP={'001':'AMS1-NL','002':'AMS2-NL','003':'ASH1-US','004':'BER1-DE','006':'BER2-DE','007':'BER3-DE','008':'BER4-DE','014':'CPH1-DK','015':'DUB1-IE','016':'DUS1-DE','018':'FRA1-DE','019':'FRA2-DE','020':'FRA3-DE','024':'LON1-GB','026':'MAD1-ES','028':'MIL1-IT','029':'MUC1-DE','030':'NUE1-DE','031':'NYC1-US','033':'PAR1-FR','034':'PRG1-CZ','035':'SEA1-US','038':'STO1-SE','039':'STO2-SE','040':'STR1-DE','043':'VIE1-AT','044':'VIE2-AT','045':'ZRH1-CH','047':'MRS1-FR','048':'BUD1-HU','049':'AHR1-DE','050':'HAM1-DE','051':'RTV1-US','052':'LJU1-SI','053':'BUH1-RO','054':'AAR1-DK','055':'AAR2-DK','056':'CPH2-DK','057':'CPH3-DK','058':'SKG1-DK','059':'SKG2-DK','060':'MUC2-DE','061':'SOF1-BG','062':'SKG1-GR','069':'QAS1-US'};
+const ACT={0:'announce unmodified',1:'prepend AS5405 ×1',2:'prepend AS5405 ×2',3:'prepend AS5405 ×3',9:'do not announce'};
+function locName(scope,id){return scope==1?CONT[id]:scope==2?CTRY[id]:CITY[id]&&CITY[id][0]}
+function parse(c){c=c.trim();let m;
+ if((m=c.match(/^5405:666:(\d+)$/))){const v=m[1],s=+v[0],id=v.slice(1);const ok=(s==1&&id.length==1&&CONT[id]&&id!=='0')||(s==2&&id.length==2&&CTRY[id]&&id!=='00')||(s==3&&id.length==3&&CITY[id]&&id!=='000');
+  return ok?{kind:'rtbh',scope:s,id,text:`Selective RTBH within ${locName(s,id)}`}:{kind:'error',text:'RTBH scope/identifier not in the appendix (wildcards are not allowed for RTBH)'}}
+ if((m=c.match(/^5405:(\d+):(\d+)$/))){const v=m[1],asn=+m[2];if(asn>4294967295)return{kind:'error',text:'ASN out of 32-bit range'};
+  const s=+v[0],L={1:1,2:2,3:3}[s];if(!L)return{kind:'error',text:'scope digit must be 1, 2 or 3'};if(v.length!==1+L+2)return{kind:'error',text:`expected ${1+L+2} digits after 5405: for scope ${s}`};
+  const id=v.slice(1,1+L),P=v[1+L],a=v[2+L];if(!locName(s,id))return{kind:'error',text:`location ${id} is not in the appendix`};if(!PEER[P])return{kind:'error',text:`peer type ${P} is not defined`};if(!ACT[a])return{kind:'error',text:`action ${a} is not defined (0, 1–3, 9)`};
+  return{kind:'signal',scope:s,id,P:+P,a:+a,asn,text:`${ACT[a][0].toUpperCase()+ACT[a].slice(1)} toward ${asn?'AS'+asn:'all ASNs'}, ${PEER[P].toLowerCase()}, in ${locName(s,id)}`}}
+ if((m=c.match(/^5405:(\d+)$/))){const v=m[1];if(v==='30'||v==='50')return{kind:'std',text:`Decrease local preference by ${v}`};
+  if(v.length===1&&PEER[v]&&v!=='0')return{kind:'origin',text:`Origin: learned from ${PEER[v]}`};const s=v[0],id=v.slice(1);
+  if(s==='1'&&id.length===1&&CONT[id]&&id!=='0')return{kind:'origin',text:`Origin: learned in ${CONT[id]}`};if(s==='2'&&id.length===2&&CTRY[id]&&id!=='00')return{kind:'origin',text:`Origin: learned in ${CTRY[id]}`};
+  if(s==='3'&&id.length===3&&CITY[id]&&id!=='000')return{kind:'origin',text:`Origin: learned in ${CITY[id][0]}`};if(s==='4'&&id.length===3&&POP[id])return{kind:'origin',text:`Origin: learned at PoP ${POP[id]}`};
+  return{kind:'error',text:'5405:'+v+' is not a documented standard community'}}
+ const W={'65535:0':'GRACEFUL_SHUTDOWN: local preference 1','65535:666':'BLACKHOLE: global RTBH','65535:65281':'NO_EXPORT','65535:65282':'NO_ADVERTISE','65535:700':'DDoS redirect (only if enabled for the session)'};
+ if(W[c])return{kind:'std',text:W[c]};return{kind:'error',text:'not a documented AS5405 community'}}
+function build(s,id,P,a,asn){return `5405:${s}${id}${P}${a}:${asn}`}
+function covers(r,city,P,asn){const [,cc]=CITY[city];const ct=CTRY_CONT[cc];
+ const locOK=r.scope==1?(r.id==='0'||+r.id===ct):r.scope==2?(r.id==='00'||r.id===cc):(r.id==='000'||r.id===city);
+ return locOK&&(r.P===0||r.P===P)&&(r.asn===0||r.asn===asn)}
+function rank(r){const wild=(r.scope==1&&r.id==='0')||(r.scope==2&&r.id==='00')||(r.scope==3&&r.id==='000');const loc=wild?r.scope-1:2+r.scope;const pa={0:2,1:1,2:1,3:1,9:0}[r.a];return [loc,r.asn?1:0,r.P?1:0,pa]}
+function cmp(x,y){for(let i=0;i<x.length;i++)if(x[i]!==y[i])return x[i]-y[i];return 0}
+function decide(rules,city,P,asn){const rt=rules.filter(r=>r.kind==='rtbh');for(const r of rt){const [,cc]=CITY[city];if((r.scope==1&&+r.id===CTRY_CONT[cc])||(r.scope==2&&r.id===cc)||(r.scope==3&&r.id===city))return'RTBH'}
+ const c=rules.filter(r=>r.kind==='signal'&&covers(r,city,P,asn));if(!c.length)return 0;c.sort((x,y)=>cmp(rank(y),rank(x)));return c[0].a}
+</script>
+<script>
+const $=id=>document.getElementById(id);let list=[];
+const EX=[['5405:1002:65550','Across all continents and peer types, prepend AS5405 twice toward AS65550'],['5405:1539:0','In Europe, do not advertise to any IXP peer'],['5405:21749:0','In Spain, do not advertise to any PNI peer'],['5405:1039:0','Do not advertise to any IXP peer in any continent'],['5405:1049:0','Do not advertise to any PNI peer in any continent'],['5405:1039:0 5405:1049:0','Suppress IXP and PNI propagation (NOPEER-like)'],['5405:1009:0 5405:1300:0','Advertise only in Asia'],['5405:20009:0 5405:20100:0','Advertise only in Australia'],['5405:1009:0 5405:300300:123','Advertise only in Berlin, and only toward AS123'],['5405:1502:0 5405:301230:0','Prepend twice in Europe, except IXP peers in London'],['5405:666:3003','Selective RTBH within Berlin']];
+EX.forEach(([c,t],i)=>{const o=document.createElement('option');o.value=i;o.textContent=t;$('preset').appendChild(o)});
+for(const k in PEER){const o=document.createElement('option');o.value=k;o.textContent=k+' · '+PEER[k];$('ptype').appendChild(o)}
+function fillLoc(){const s=$('scope').value,src=s==1?CONT:s==2?CTRY:Object.fromEntries(Object.entries(CITY).map(([k,v])=>[k,v[0]]));$('loc').innerHTML=Object.entries(src).map(([k,v])=>`<option value="${k}">${k} · ${v}</option>`).join('')}
+$('scope').onchange=fillLoc;fillLoc();
+function addC(c){const p=parse(c);list.push({c,...p});render()}
+$('add').onclick=()=>addC(build($('scope').value,$('loc').value,$('ptype').value,$('act').value,Math.max(0,parseInt($('asn').value)||0)));
+$('addp').onclick=()=>{$('paste').value.split(/[\s,]+/).filter(Boolean).forEach(addC);$('paste').value=''};
+$('clr').onclick=()=>{list=[];render()};$('preset').onchange=e=>{if(e.target.value==='')return;list=[];EX[e.target.value][0].split(' ').forEach(addC);$('simasn').value=EX[e.target.value][0].includes(':123')?123:0;render()};
+$('simasn').oninput=render;
+function render(){$('chips').innerHTML=list.map((x,i)=>`<span class="chip">${x.c}<b data-i="${i}" title="remove">×</b></span>`).join('');
+ $('chips').querySelectorAll('b').forEach(b=>b.onclick=()=>{list.splice(+b.dataset.i,1);render()});
+ $('decoded').textContent=list.length?list.map(x=>`${x.c.padEnd(18)} ${x.kind==='error'?'⚠ '+x.text:x.text}`).join('\n'):'Add or paste a community, or pick a published example.';
+ const asn=Math.max(0,parseInt($('simasn').value)||0);$('asnnote').textContent=asn?'; simulating AS'+asn:'';
+ const rules=list.filter(x=>x.kind==='signal'||x.kind==='rtbh');const cities=Object.keys(CITY).filter(k=>k!=='000');
+ const lab=a=>a==='RTBH'?'<td class="a9">RTBH</td>':`<td class="a${a}">${a===0?'✓':a===9?'✗':'+'+a}</td>`;
+ $('grid').innerHTML=`<table><tr><th>City</th>${[1,2,3,4].map(p=>`<th>${PEER[p]}</th>`).join('')}</tr>${cities.map(c=>`<tr><td>${CITY[c][0]}</td>${[1,2,3,4].map(p=>lab(decide(rules,c,p,asn))).join('')}</tr>`).join('')}</table><p class="k">✓ announce · +N prepend N times · ✗ not announced</p>`}
+function selfTests(){const T=[],ok=(n,c)=>T.push([n,!!c]);
+ ok('all 11 published examples parse without errors',EX.every(([c])=>c.split(' ').every(x=>parse(x).kind!=='error')));
+ ok('5405:1002:65550 = prepend ×2 toward AS65550, all',(p=>p.a===2&&p.asn===65550&&p.id==='0'&&p.P===0)(parse('5405:1002:65550')));
+ ok('5405:21749:0 = Spain, PNI, do not announce',(p=>p.scope===2&&p.id==='17'&&p.P===4&&p.a===9)(parse('5405:21749:0')));
+ const R=s=>s.split(' ').map(parse);
+ ok('Asia only: Tokyo yes, Berlin no',decide(R('5405:1009:0 5405:1300:0'),'029',3,0)===0&&decide(R('5405:1009:0 5405:1300:0'),'003',3,0)===9);
+ ok('Australia only: Sydney yes, Singapore no',decide(R('5405:20009:0 5405:20100:0'),'028',2,0)===0&&decide(R('5405:20009:0 5405:20100:0'),'025',2,0)===9);
+ ok('Berlin & AS123 only: Berlin/AS123 yes, Berlin/AS64500 no, Paris/AS123 no',decide(R('5405:1009:0 5405:300300:123'),'003',3,123)===0&&decide(R('5405:1009:0 5405:300300:123'),'003',3,64500)===9&&decide(R('5405:1009:0 5405:300300:123'),'021',3,123)===9);
+ ok('London IXP unmodified, London PNI +2, Paris IXP +2',decide(R('5405:1502:0 5405:301230:0'),'012',3,0)===0&&decide(R('5405:1502:0 5405:301230:0'),'012',4,0)===2&&decide(R('5405:1502:0 5405:301230:0'),'021',3,0)===2);
+ ok('NOPEER-like: IXP and PNI suppressed, transit announced',decide(R('5405:1039:0 5405:1049:0'),'008',3,0)===9&&decide(R('5405:1039:0 5405:1049:0'),'008',4,0)===9&&decide(R('5405:1039:0 5405:1049:0'),'008',2,0)===0);
+ ok('RTBH Berlin only',decide(R('5405:666:3003'),'003',1,0)==='RTBH'&&decide(R('5405:666:3003'),'017',1,0)===0);
+ ok('origin example decodes',['5405:3','5405:15','5405:208','5405:3003','5405:4004'].every(c=>parse(c).kind==='origin')&&parse('5405:4004').text.includes('BER1-DE'));
+ ok('undefined PoP 4005 flagged',parse('5405:4005').kind==='error');ok('RTBH wildcard rejected',parse('5405:666:3000').kind==='error');
+ ok('action 5 rejected',parse('5405:1505:0').kind==='error');ok('builder round-trips',parse(build('3','012','3','0',0)).text.includes('London'));
+ const f=T.filter(t=>!t[1]);$('tests').textContent=`Self-tests: pass ${T.length-f.length}, fail ${f.length}${f.length?' ('+f.map(x=>x[0]).join('; ')+')':''}`;return T}
+selfTests();$('preset').value='9';$('preset').onchange({target:$('preset')});
+</script>
+</body></html>
