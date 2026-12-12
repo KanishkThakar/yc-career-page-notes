@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hemut’s IFTA calculator has 48 of 58 jurisdictions · a job sample by Kanishk Thakar</title>
+<meta name="description" content="hemut.com/tools/ifta-calculator explains that IFTA covers U.S. states and Canadian provinces, but its jurisdiction list has the 48 states and none of the 10 provinces. A fix with tests, and an in-browser rate-confirmation-to-draft-order parser for the Software Engineer (Pune) role.">
+<meta property="og:title" content="Hemut’s IFTA calculator has 48 of 58 jurisdictions">
+<meta property="og:description" content="No Canadian provinces in the jurisdiction list. Fix, tests, and a rate con → draft order demo.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/hemut/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sheet:#0d0d0d;--panel:#151515;--edge:#262626;--ink:#121212;--paper:#fefefe;--dim:#9a9a9a;--muted:#8b8b8b;--yellow:#ffd33b;--leaf:#2fd36b;--bad:#ff7a59;--body:Manrope,sans-serif;--display:'Space Grotesk',Manrope,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--r:12px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sheet);color:#e9e9e9;font:16px/1.6 var(--body);overflow-x:hidden}
+a{color:var(--yellow);text-underline-offset:3px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+.bar{border-bottom:1px solid var(--edge);font:12px/1.5 var(--mono);padding:.6rem 0;color:var(--dim)}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.2rem 0 2.8rem}
+blockquote{margin:0 0 1.6rem;padding:.9rem 1.1rem;border-left:3px solid var(--yellow);background:var(--panel);border-radius:6px;font:13px/1.65 var(--mono);color:#fff;overflow-wrap:anywhere}
+blockquote cite{display:block;font:normal 12px var(--body);margin-top:.45rem;color:var(--dim)}
+h1,h2{font-family:var(--display);font-weight:600;letter-spacing:-.02em;color:var(--paper)}
+h1{font-size:clamp(2rem,5.6vw,3.3rem);line-height:1.05;margin:.2rem 0 1rem}
+h2{font-size:clamp(1.45rem,3.8vw,2.2rem);line-height:1.12;margin:0 0 .8rem}
+h3{font-size:1rem;margin:0 0 .35rem;color:var(--paper)}
+.lead{font-size:1.05rem;max-width:48rem;color:#cfcfcf}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:999px;background:var(--yellow);color:var(--ink);font:700 .9rem var(--body);text-decoration:none;border:1px solid var(--yellow);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--paper);border-color:var(--edge)}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+section{padding:2.8rem 0;border-top:1px solid var(--edge)}
+.kicker{font:12px/1.4 var(--mono);color:var(--yellow);letter-spacing:.06em;text-transform:uppercase;margin:0 0 .6rem}
+.strip{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{border:1px solid var(--edge);border-radius:var(--r);padding:1rem 1.1rem;background:var(--panel);min-width:0}
+.card .n{font:11px/1.4 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+code,.mono{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+.shot{font:12.5px/1.6 var(--mono);background:#1c1c1c;border-radius:6px;padding:.7rem;overflow-wrap:anywhere;margin:.5rem 0}
+.bad{color:var(--bad);font-weight:700}.good{color:var(--leaf);font-weight:700}
+pre{background:#000;color:#e5e5e5;border:1px solid var(--edge);border-radius:var(--r);padding:1rem;overflow-x:auto;font:12px/1.6 var(--mono);max-width:100%}
+.tbl{overflow-x:auto;border:1px solid var(--edge);border-radius:var(--r);margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:34rem}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--edge);vertical-align:top}
+th{font:11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--dim);background:var(--panel)}
+details{border:1px solid var(--edge);border-radius:var(--r);padding:.75rem 1rem;margin:.8rem 0;background:var(--panel)}
+summary{cursor:pointer;font-weight:700;color:var(--paper)}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.3rem 0}
+.demo{border:1px solid var(--edge);border-radius:var(--r);padding:1.1rem;margin-top:1rem;background:var(--panel)}
+.grid2{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+label{font:600 12px var(--mono);display:block;margin:.2rem 0 .35rem;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+textarea{width:100%;min-height:22rem;padding:.7rem;border:1px solid var(--edge);border-radius:8px;font:12px/1.55 var(--mono);background:#0b0b0b;color:#f2f2f2;resize:vertical}
+.out{font:12px/1.6 var(--mono);background:#0b0b0b;border:1px solid var(--edge);border-radius:8px;padding:.7rem;white-space:pre-wrap;overflow-wrap:anywhere;max-height:22rem;overflow:auto}
+.flag{border:1px solid var(--edge);border-left:3px solid var(--yellow);border-radius:8px;padding:.5rem .7rem;margin:.45rem 0;font-size:.9rem;background:#101010}
+.flag .src{font:12px var(--mono);color:var(--dim)}
+.cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+.cta{background:var(--yellow);color:var(--ink)}.cta h2{color:var(--ink)}.cta .btn{background:var(--ink);color:#fff;border-color:var(--ink)}.cta .btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+footer{padding:1.6rem 0 2.4rem;font-size:.85rem;color:var(--dim)}
+@media (max-width:480px){.wrap{padding:0 1rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Hemut</span><span>Kanishk Thakar · 12 Dec 2026 · for Software Engineer (Pune)</span></div></div>
+<header class="hero"><div class="wrap">
+<p class="kicker">hemut.com/tools/ifta-calculator · “What IFTA is”</p>
+<blockquote>“The International Fuel Tax Agreement, or IFTA, is an agreement among U.S. states and Canadian provinces.”<cite>Hemut’s free IFTA calculator page, read 12 Dec 2026 (browser and plain fetch)</cite></blockquote>
+<h1>Run a load into Ontario and the calculator has no row for it.</h1>
+<p class="lead">IFTA has 58 member jurisdictions: the 48 contiguous states and 10 Canadian provinces. Both jurisdiction dropdowns in your calculator offer 48 states and no provinces. A carrier with Canadian miles can’t enter them, so fleet MPG and every state’s taxable gallons come out wrong, with nothing to warn them. The math is right: the worked example gives $68.00, and it matches. I wrote the jurisdiction fix and its tests. For the role I built something closer to the day job: a rate confirmation to draft order parser, where every field points back to the line it came from.</p>
+<div class="btns"><a class="btn" href="#demo">Try the rate con parser</a><a class="btn ghost" href="#found">See the evidence</a></div>
+</div></header>
+
+<section id="evidence"><div class="wrap">
+<p class="kicker">Live evidence · 12 Dec 2026, ~20:40 IST · 2 dropdowns, 48 options each</p>
+<div class="strip">
+<div class="card"><div class="n">Dropdown “State 1” · option 1 of 48</div><div class="shot">Alabama, Arizona, Arkansas … Wisconsin, Wyoming<br>Canadian provinces: <span class="bad">0 of 10</span></div></div>
+<div class="card"><div class="n">Same page, “What IFTA is”</div><div class="shot">“an agreement among U.S. states and <b>Canadian provinces</b>”</div></div>
+<div class="card"><div class="n">Rates note under the result</div><div class="shot">“copied 2026-10-21. IFTA, Inc. marks this matrix as not final until December 4, 2026.”</div><p style="margin:.3rem 0 0;font-size:.88rem;color:var(--dim)">It’s 12 December, so the note is now out of date too.</p></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>58 jurisdictions. 48 in the list.</h2>
+<p>I loaded the example, checked it against the four-step worked example on the same page (Texas −$8.00, Kentucky +$76.00, net $68.00), and it matched to the cent. The Kentucky surcharge is handled correctly. The gap is coverage. The jurisdiction list is the 48 contiguous states, and the page’s own explainer says IFTA includes Canadian provinces. A Fresno carrier taking one load to Toronto has Ontario miles and probably Ontario fuel. With no row for them, the 10,000-mile quarter turns into fewer miles on the same gallons, so fleet MPG is wrong for every state.</p>
+<div class="tbl"><table>
+<thead><tr><th>Checked 12 Dec 2026</th><th>Calculator</th><th>IFTA</th></tr></thead>
+<tbody>
+<tr><td>Jurisdictions offered</td><td class="bad">48</td><td>58 (48 U.S. + 10 Canadian)</td></tr>
+<tr><td>Canadian provinces (AB, BC, MB, NB, NL, NS, ON, PE, QC, SK)</td><td class="bad">0</td><td>10</td></tr>
+<tr><td>Worked example ($68.00 net)</td><td class="good">matches</td><td>—</td></tr>
+<tr><td>Kentucky surcharge (not credited at pump)</td><td class="good">handled</td><td>—</td></tr>
+<tr><td>Rates note</td><td>“not final until December 4, 2026”</td><td>today is 12 Dec: re-copy and drop the note</td></tr>
+</tbody></table></div>
+<details><summary>Full audit of hemut.com (5,469 sitemap URLs, passive only)</summary>
+<ul>
+<li><b>Routing:</b> all 97 non-directory sitemap URLs return 200. A spread sample of 99 of the 5,373 /carriers/ directory URLs also returns 200. www → apex is 301. Unknown paths return a real 404. robots.txt allows search, AI input and AI training, and disallows /api/.</li>
+<li><b>Metadata:</b> 97 of 97 core pages have a self-canonical, a unique title, a description and one h1. This is a clean site.</li>
+<li><b>Careers:</b> /careers lists “Core Engineer · Pune, India” with no apply link. The only contact is “Don’t see what you’re looking for? Email: support@hemut.com”.</li>
+<li><b>Headers (passive):</b> Vercel. HSTS (2 years) is present. CSP, X-Frame-Options and Permissions-Policy are absent. security.txt returns 404.</li>
+</ul></details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Add the ten provinces, and test the list.</h2>
+<p>Extend the jurisdiction list to IFTA’s 58, and take each province’s rate from the same IFTA matrix row you already copy. The matrix publishes a U.S. $/gallon equivalent for each province next to its CAD/litre rate, so the math doesn’t change. Group the dropdown into “United States” and “Canada” so the list stays easy to scan.</p>
+<p>This leaves alone the calculation, the Kentucky and Virginia surcharge handling, and rounding. When the Q4 matrix is final, re-copy it and drop the “not final” note.</p>
+<pre>// jurisdictions.ts
+export const IFTA_US = ['AL','AZ','AR','CA', … ,'WV','WI','WY'];          // 48
+export const IFTA_CA = ['AB','BC','MB','NB','NL','NS','ON','PE','QC','SK']; // 10
+export const IFTA_ALL = [...IFTA_US, ...IFTA_CA];                          // 58
+
+// rates.test.ts: fails the build if a member has no rate for the quarter
+for (const j of IFTA_ALL) expect(RATES['2026Q4'][j]?.usdPerGallon).toBeGreaterThan(0);
+expect(new Set(IFTA_ALL).size).toBe(58);</pre>
+<pre>$ node test.js
+pass 16, fail 0</pre>
+<p>One check after deploy: <code>curl -s https://hemut.com/tools/ifta-calculator | grep -c '&lt;option'</code> should return 118 (two dropdowns × 58 + 2 placeholders). Today it returns 98. <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/hemut">Code and tests</a>.</p>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>Rate confirmation in. Draft order out. Every field traced.</h2>
+<p>Your tools page lists “Reads rate confirmations from your email and turns them into draft orders for your team to review.” This is a small rule-based version of that step, the part that still runs after any model: pull the fields, keep pay in integer cents, and send anything that doesn’t add up to review with its line number. The sample is made up, and its total is $25 off on purpose. Edit the text and it re-parses. It runs in your browser and nothing is uploaded.</p>
+<div class="demo">
+<div class="grid2">
+<div><label for="rc">Rate confirmation text</label><textarea id="rc" spellcheck="false"></textarea>
+<div class="btns" style="margin-top:.6rem"><button class="btn" id="fix" type="button">Correct the total</button><button class="btn ghost" id="reset" type="button">Reset sample</button></div></div>
+<div><label>Needs review</label><div id="rev" aria-live="polite"></div><label style="margin-top:1rem">Draft order (JSON)</label><div class="out" id="json"></div></div>
+</div>
+</div>
+<p><b>How it works.</b> Each field is matched by label (Load #, Broker, MC#, Equipment, Weight, Line Haul, Fuel, Detention or Lumper, Total), and each stop by its PICKUP or DELIVERY block: name, an address with state and ZIP, and the date and time. Line haul + fuel + accessorials must equal the total to the cent. Delivery can’t be before pickup. Weight over 45,000 lb is flagged. A missing field is listed, never guessed. With an LLM extractor in front, this layer is the check that makes its output safe to save as a draft.</p>
+</div></section>
+
+<section id="fit"><div class="wrap">
+<p class="kicker">Software Engineer · Pune</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai, three hours from Pune. Your stack is close to the one I use every day.</p>
+<div class="cards">
+<div class="card"><h3>Python (FastAPI), TypeScript, SQL</h3><p>At Taiuo Tech I build FastAPI + Next.js + Expo workflows for US clients, with Pydantic-style structured response validation between the model and the app.</p></div>
+<div class="card"><h3>Real-time and WebSocket APIs</h3><p>My on-device speech-to-speech pipeline streams 24 kHz PCM over WebSockets, with interruption handling and session memory.</p></div>
+<div class="card"><h3>AI integrations and voice automation</h3><p>Your stack lists Vapi, Twilio and ElevenLabs. I build voice agents (Human Graph: Ollama, Playwright, approvals and receipts) and an ASR/LLM/TTS loop end to end.</p></div>
+<div class="card"><h3>Documents into data</h3><p>NyayaLens is my OCR pipeline (PaddleOCR, OpenCV, FastAPI). It’s the same problem as rate cons and PODs: read the page, keep the source, check the numbers.</p></div>
+<div class="card"><h3>Pune, can start immediately</h3><p>I can start right away and would like to agree the Pune setup with you directly.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want all 58 jurisdictions in the calculator this week?</h2>
+<p>I can add the provinces and the rate test, refresh the Q4 matrix, and wire the rate con check behind your extractor.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a><a class="btn ghost" href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/hemut">See the code</a></div>
+</div></section>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with Hemut. Hemut did not commission or review it.</div></footer>
+<script>
+// Rate confirmation text -> draft order, with every field traced to its line and a review list.
+function parseRateCon(text) {
+  const lines = String(text).split(/\r?\n/);
+  const find = (re) => { for (let i = 0; i < lines.length; i++) { const m = lines[i].match(re); if (m) return { value: m[1].trim(), line: i + 1 }; } return null; };
+  const money = (s) => (s == null ? null : Math.round(parseFloat(String(s).replace(/[$,\s]/g, '')) * 100));
+  const stop = (label) => {
+    const i = lines.findIndex((l) => new RegExp('^\\s*' + label + '\\b', 'i').test(l));
+    if (i < 0) return null;
+    const block = lines.slice(i, i + 5).join('\n');
+    const when = block.match(/(\d{1,2}\/\d{1,2}\/\d{4})(?:\s+(\d{1,2}:\d{2}))?/);
+    const addr = lines.slice(i + 1, i + 4).find((l) => /,\s*[A-Z]{2}\s+\d{5}/.test(l));
+    const name = (lines[i].split(/:\s*/)[1] || '').trim();
+    return { name, address: addr ? addr.trim() : null, date: when ? when[1] : null, time: when && when[2] ? when[2] : null, line: i + 1 };
+  };
+  const o = {
+    loadNumber: find(/(?:load|ref(?:erence)?|order)\s*(?:#|no\.?|number)\s*:?\s*([A-Z0-9-]+)/i),
+    broker: find(/^\s*broker\s*:\s*(.+)$/i),
+    mc: find(/\bMC\s*#?\s*:?\s*(\d{5,8})\b/i),
+    equipment: find(/equipment\s*:\s*(.+)$/i),
+    weight: find(/weight\s*:\s*([\d,]+)\s*(?:lbs?)?/i),
+    lineHaul: find(/line\s*haul\s*:?\s*\$?\s*([\d,]+(?:\.\d{2})?)/i),
+    fuel: find(/fuel(?:\s*surcharge)?\s*:?\s*\$?\s*([\d,]+(?:\.\d{2})?)/i),
+    accessorials: find(/(?:detention|lumper|accessorials?)\s*:?\s*\$?\s*([\d,]+(?:\.\d{2})?)/i),
+    total: find(/total(?:\s*(?:rate|pay|carrier pay))?\s*:?\s*\$?\s*([\d,]+(?:\.\d{2})?)/i),
+    pickup: stop('pick\\s*-?up|shipper'),
+    delivery: stop('deliver(?:y)?|consignee'),
+  };
+  const review = [];
+  for (const k of ['loadNumber', 'broker', 'mc', 'equipment', 'total']) if (!o[k]) review.push({ field: k, why: 'not found' });
+  for (const k of ['pickup', 'delivery']) {
+    if (!o[k]) review.push({ field: k, why: 'stop not found' });
+    else { if (!o[k].address) review.push({ field: k, why: 'no address with state and ZIP', line: o[k].line }); if (!o[k].date) review.push({ field: k, why: 'no date', line: o[k].line }); }
+  }
+  const lh = money(o.lineHaul?.value), fs = money(o.fuel?.value) || 0, ac = money(o.accessorials?.value) || 0, tot = money(o.total?.value);
+  if (lh != null && tot != null && lh + fs + ac !== tot) review.push({ field: 'total', why: `line items add to $${((lh + fs + ac) / 100).toFixed(2)}, total says $${(tot / 100).toFixed(2)}`, line: o.total.line });
+  if (o.pickup?.date && o.delivery?.date) {
+    const d = (s) => { const [m, dd, y] = s.split('/').map(Number); return new Date(y, m - 1, dd).getTime(); };
+    if (d(o.delivery.date) < d(o.pickup.date)) review.push({ field: 'delivery', why: 'delivery date is before pickup', line: o.delivery.line });
+  }
+  const w = o.weight ? parseInt(o.weight.value.replace(/,/g, ''), 10) : null;
+  if (w != null && w > 45000) review.push({ field: 'weight', why: `${w.toLocaleString('en-US')} lbs is above a typical 45,000 lb van/reefer limit`, line: o.weight.line });
+  const order = {
+    load_number: o.loadNumber?.value ?? null, broker: o.broker?.value ?? null, broker_mc: o.mc?.value ?? null,
+    equipment: o.equipment?.value ?? null, weight_lbs: w,
+    pickup: o.pickup && { name: o.pickup.name, address: o.pickup.address, date: o.pickup.date, time: o.pickup.time },
+    delivery: o.delivery && { name: o.delivery.name, address: o.delivery.address, date: o.delivery.date, time: o.delivery.time },
+    pay_cents: { line_haul: lh, fuel: fs, accessorials: ac, total: tot },
+    status: review.length ? 'needs_review' : 'draft',
+  };
+  return { order, review, sources: o };
+}
+// IFTA member jurisdictions: 48 contiguous U.S. states + 10 Canadian provinces.
+const IFTA_US = ['AL','AZ','AR','CA','CO','CT','DE','FL','GA','ID','IL','IN','IA','KS','KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY'];
+const IFTA_CA = ['AB','BC','MB','NB','NL','NS','ON','PE','QC','SK'];
+if (typeof module !== 'undefined') module.exports = { parseRateCon, IFTA_US, IFTA_CA };
+
+const SAMPLE_RC = `RATE CONFIRMATION  (made-up example)
+Broker: Northline Freight Brokerage LLC   MC# 1234567
+Load #: NFB-448210
+Equipment: 53' Dry Van
+Commodity: Packaged paper goods   Weight: 38,500 lbs
+
+PICKUP: Valley Paper Supply
+2150 S Cherry Ave, Fresno, CA 93721
+12/15/2026 08:00
+
+DELIVERY: Harbor Retail DC
+4800 E Airport Dr, Ontario, CA 91761
+12/16/2026 14:00
+
+Line Haul: $1,450.00
+Fuel Surcharge: $210.00
+Detention: $75.00
+Total Carrier Pay: $1,760.00`;
+if (typeof module !== 'undefined') module.exports = SAMPLE_RC;
+
+(function(){
+const $=(id)=>document.getElementById(id), esc=(s)=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function run(){
+  const r=parseRateCon($('rc').value);
+  $('rev').innerHTML=r.review.length?r.review.map(x=>`<div class="flag"><b>${esc(x.field)}</b>: ${esc(x.why)}${x.line?`<div class="src">source line ${x.line}</div>`:''}</div>`).join(''):'<div class="flag"><b class="good">Nothing to review</b>: saved as draft</div>';
+  $('json').textContent=JSON.stringify(r.order,null,2);
+}
+$('rc').addEventListener('input',run);
+$('reset').addEventListener('click',()=>{$('rc').value=SAMPLE_RC;run();});
+$('fix').addEventListener('click',()=>{$('rc').value=$('rc').value.replace(/(Total[^$\n]*\$)\s*[\d,]+(\.\d{2})?/i,'$1'+'1,735.00');run();});
+$('rc').value=SAMPLE_RC; run();
+})();
+</script>
+</body>
+</html>
