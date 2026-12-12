@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>airfordable.com tells Google the real site is v2.airfordable.com · a job sample by Kanishk Thakar</title>
+<meta name="description" content="13 of 13 www.airfordable.com pages declare a canonical on v2.airfordable.com, and the www sitemap lists only v2 URLs. A Gatsby siteUrl fix with a post-build check (27 problems before, 0 after, 6 tests pass), a passive audit and an in-browser booking-rules preview built from the FAQ.">
+<meta property="og:title" content="airfordable.com tells Google the real site is v2.airfordable.com.">
+<meta property="og:description" content="13 of 13 canonicals and 14 of 14 sitemap entries point at v2. Fix, check and a booking-rules preview.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/airfordable/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#171f45;--navy2:#141929;--ink:#080808;--txt:#484848;--mut:#7c848e;--line:#dbdbdb;--soft:#f2f2f2;--tint:#e6f1f5;--teal:#00a699;--red:#d93f3f;--r:10px;--font:Inter,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--txt);font:16px/1.6 var(--font);overflow-x:hidden}
+a{color:var(--navy)}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.25rem}
+.bar{background:var(--navy2);color:#cfd3e6;font-size:.8rem;padding:.6rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{background:var(--navy);color:#fff;padding:3rem 0 2.8rem}
+header.hero h1{color:#fff}header.hero .lead{color:#dfe3f3}header.hero code{background:rgba(255,255,255,.12);padding:.05rem .3rem;border-radius:4px}
+blockquote{margin:0 0 1.5rem;padding:.9rem 1.1rem;border-left:4px solid var(--teal);background:rgba(255,255,255,.08);border-radius:var(--r);font:.8rem/1.6 var(--mono);color:#fff;overflow-wrap:anywhere}
+blockquote cite{display:block;font:normal .78rem var(--font);margin-top:.4rem;color:#b9bfdc}
+h1,h2,h3{color:var(--ink);letter-spacing:-.02em}
+h1{font-size:clamp(1.9rem,5.3vw,3rem);line-height:1.1;margin:.2rem 0 1rem;font-weight:700}
+h2{font-size:clamp(1.4rem,3.5vw,1.95rem);line-height:1.2;margin:0 0 .8rem;font-weight:700}
+h3{font-size:1rem;margin:0 0 .35rem;font-weight:600}
+.lead{font-size:1.05rem;max-width:47rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:999px;background:#fff;color:var(--navy);font:600 .92rem var(--font);text-decoration:none;border:1px solid #fff;cursor:pointer}
+.btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.btn.dark{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn.sm{padding:.4rem .85rem;font-size:.84rem}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+section{padding:2.7rem 0;border-top:1px solid var(--line)}
+.kicker{color:var(--teal);font-weight:700;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .5rem}
+.strip{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem;background:#fff;min-width:0}
+.card .n{font-size:.72rem;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+code,.mono{font-family:var(--mono);font-size:.84em;overflow-wrap:anywhere}
+.shot{font:.78rem/1.6 var(--mono);background:var(--soft);border-radius:8px;padding:.7rem;overflow-wrap:anywhere;margin:.5rem 0;color:var(--ink)}
+.bad{color:var(--red);font-weight:600}.good{color:var(--teal);font-weight:600}
+pre{background:var(--navy2);color:#e9ecf7;border-radius:var(--r);padding:.9rem 1rem;overflow-x:auto;font:.77rem/1.55 var(--mono);max-width:100%}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:34rem}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);background:var(--soft)}
+details{border:1px solid var(--line);border-radius:var(--r);padding:.7rem 1rem;margin:.8rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.3rem 0}
+.demo{background:var(--tint);border-radius:var(--r);padding:1.1rem;margin-top:1rem}
+.row{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr))}
+label{font-weight:600;font-size:.8rem;color:var(--navy);display:block;margin:.6rem 0 .25rem}
+input,select{width:100%;padding:.55rem;border:1px solid var(--line);border-radius:8px;font:.9rem var(--font);background:#fff;color:var(--ink)}
+.out{margin-top:.9rem;background:#fff;border-radius:8px;padding:.8rem;font-size:.9rem;overflow-wrap:anywhere}
+.out ul{margin:.3rem 0;padding-left:1.1rem}
+.grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.cta{background:var(--navy);color:#e9ecf7;border-radius:var(--r);padding:1.5rem}.cta h2{color:#fff}.cta a{color:#9fe3db}
+footer{padding:2rem 0 3rem;color:var(--mut);font-size:.8rem;border-top:1px solid var(--line)}
+.small{font-size:.86rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Airfordable</span><span>Kanishk Thakar · 12 Dec 2026 · for a software engineering role (open application)</span></div></div>
+
+<header class="hero"><div class="wrap">
+<blockquote>&lt;link rel="canonical" href="https://v2.airfordable.com/" data-baseprotocol="https:" data-basehost="v2.airfordable.com"/&gt;<cite>— the head of https://www.airfordable.com/, 12 Dec 2026</cite></blockquote>
+<h1>airfordable.com tells Google the real site is v2.airfordable.com.</h1>
+<p class="lead">All 13 pages on <code>www.airfordable.com</code> declare their canonical on <code>v2.airfordable.com</code>, and <code>www.airfordable.com/sitemap.xml</code> lists only v2 URLs (14 of 14). v2 serves the same pages, also self-canonical, and its robots.txt allows everything. So search engines are asked to index the v2 host, not the one on your app-store listings and social cards (og:url says www). The fix is the Gatsby <code>siteUrl</code> plus a 301 from v2. I wrote it with a post-build check: 27 problems today, 0 on a patched copy, 6 tests pass. For the job itself I built a booking-rules preview from your FAQ, the kind of check support and the app both run before a booking is accepted.</p>
+<div class="btns"><a class="btn" href="#demo">Try the booking-rules preview</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div></header>
+
+<section><div class="wrap">
+<p class="kicker">Live evidence · 12 Dec 2026, 09:29 and 09:30 IST (two runs, same result)</p>
+<div class="strip">
+<div class="card"><div class="n">Page 1 of 13 · /faq/</div><div class="shot">https://www.airfordable.com/faq/<br>canonical: <span class="bad">https://v2.airfordable.com/faq/</span><br>og:url: https://www.airfordable.com/faq/</div></div>
+<div class="card"><div class="n">www.airfordable.com/sitemap.xml</div><div class="shot">&lt;sitemapindex&gt; → <span class="bad">https://v2.airfordable.com/sitemap-pages.xml</span> → 13 URLs, all on v2</div><p class="small">It includes /delete-account, /confirm-deletion and /verify.</p></div>
+<div class="card"><div class="n">The duplicate host</div><div class="shot">GET https://v2.airfordable.com/ → 200, canonical v2, robots.txt “Disallow:” (allow all)</div><p class="small">Same 13 pages, same content, two hosts.</p></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>13 pages, 13 canonicals, 14 sitemap entries. All on v2.</h2>
+<p>The site is a Gatsby build served on both <code>www.airfordable.com</code> and <code>v2.airfordable.com</code>. The <code>data-basehost="v2.airfordable.com"</code> attribute on the canonical tag comes from Gatsby’s canonical-URL plugin, so the build’s <code>siteUrl</code> is set to v2. Every page therefore tells crawlers that v2 is the original, and the sitemap the build generates submits v2 URLs only. Social tags already use www, so the head of each page disagrees with itself.</p>
+<p>What you’d expect is that results, app links and share cards all point at the brand host, with link equity going to one URL per page. Today, search can index v2.airfordable.com as the primary copy of the home page, the FAQ (including the Spirit Airlines notice), and the account-deletion pages.</p>
+<div class="tbl"><table>
+<tr><th>Checked 12 Dec 2026</th><th>Today</th><th>After the fix</th></tr>
+<tr><td>www pages with canonical on www</td><td class="bad">0 of 13</td><td class="good">13 of 13</td></tr>
+<tr><td>Sitemap entries on www</td><td class="bad">0 of 14</td><td class="good">14 of 14</td></tr>
+<tr><td>og:url vs canonical</td><td class="bad">disagree on 13 of 13</td><td class="good">agree</td></tr>
+<tr><td>v2.airfordable.com</td><td class="bad">200, self-canonical, crawlable</td><td class="good">301 → www</td></tr>
+<tr><td>Post-build check</td><td class="bad">27 problems</td><td class="good">0 problems</td></tr>
+</table></div>
+<details><summary>Full audit (passive) · 13 URLs × 3 hosts, robots, sitemaps, headers, FAQ</summary>
+<ul>
+<li><b>Routing:</b> the 13 sitemap paths on www and v2 are 26 of 26 200 (www adds a trailing slash with a 301). On v1.airfordable.com, 11 of 13 are 404; the home page and /press are 200 with <code>noindex</code> and a separate robots.txt. http → https is enforced.</li>
+<li><b>FAQ rendering:</b> the static HTML of /faq/ (and the page-data JSON) answers “What is the minimum amount per booking?” with the literal text <code>{{ minFareCostAir }}</code> and <code>{{ minFareCostHotel }}</code>. The FAQ component replaces them in the browser once the booking-constraints request succeeds, and logs “Missing air booking constraints” if it doesn’t. Crawlers and no-JS readers get the braces.</li>
+<li><b>Homepage support card:</b> “Talk to support … Chat with us” links to <code>mailto:</code> with no address. The FAQ points to team@airfordable.com.</li>
+<li><b>Metadata:</b> 13 of 13 pages have a title and description, with 4 of 13 titles over 60 characters (8 of 26 across both hosts). Three pages (home, /confirm-deletion, /verify) share the home title “Purchase your flight in installments…”. No hreflang. 1 JSON-LD block, valid.</li>
+<li><b>Accessibility basics (26 www + v2 pages):</b> lang is set. 874 images, 0 without alt. 16 of 26 don’t have exactly one h1, and 12 skip a heading level.</li>
+<li><b>Passive security hygiene:</b> HSTS, <code>frame-ancestors 'none'</code>, X-Frame-Options DENY, nosniff and Referrer-Policy on www (CloudFront, Express). No security.txt. I sent no probes beyond robots, sitemaps and these pages.</li>
+</ul></details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Build for www, and send v2 home with a 301.</h2>
+<p>Set the site URL that Gatsby’s canonical and sitemap plugins read to <code>https://www.airfordable.com</code>. Every canonical, og:url and sitemap entry then comes out on www from the next build. On the server that answers for v2, redirect every path to the same path on www, so links that already point at v2 keep working and pass their weight on. Content, routes and the app links are untouched.</p>
+<p>The check runs on <code>public/</code> after <code>gatsby build</code> and fails CI if any canonical, og:url or sitemap URL leaves the public host. I ran it on the live pages and on the same pages with the host swapped.</p>
+<pre>// gatsby-config.js
+ siteMetadata: {
+-  siteUrl: "https://v2.airfordable.com",
++  siteUrl: "https://www.airfordable.com",
+ },
+ // gatsby-plugin-canonical-urls / gatsby-plugin-react-helmet-canonical-urls
+-  options: { siteUrl: "https://v2.airfordable.com" },
++  options: { siteUrl: "https://www.airfordable.com" },
+
+// Express, on the v2 host
+app.use((req, res, next) =&gt; req.hostname === "v2.airfordable.com"
+  ? res.redirect(301, "https://www.airfordable.com" + req.originalUrl) : next());</pre>
+<pre># check_public_host.py  (post-build)
+def problems(text, host):
+    errs = []
+    for m in re.finditer(r'&lt;link rel="canonical" href="([^"]+)"', text):
+        if not m.group(1).startswith(host + '/'): errs.append('canonical ' + m.group(1))
+    for m in re.finditer(r'&lt;meta property="og:url" content="([^"]+)"', text):
+        if not m.group(1).startswith(host + '/'): errs.append('og:url ' + m.group(1))
+    for m in re.finditer(r'&lt;loc&gt;([^&lt;]+)&lt;/loc&gt;', text):
+        if not m.group(1).startswith(host + '/'): errs.append('sitemap loc ' + m.group(1))
+    return errs</pre>
+<pre>$ python3 -m unittest -v test_check_public_host
+test_bare_host_flagged ... ok      test_og_url_ok ... ok
+test_v2_canonical_flagged ... ok   test_v2_sitemap_flagged ... ok
+test_www_canonical_ok ... ok       test_www_sitemap_ok ... ok
+Ran 6 tests · pass 6, fail 0
+
+$ python3 check_public_host.py live/      # 13 pages + 2 sitemaps as served today
+27 problem(s)                             # 13 canonical, 14 sitemap
+$ python3 check_public_host.py patched/   # same files, siteUrl = www
+0 problem(s)</pre>
+<p class="small">One-line proof after deploy (prints https://www.airfordable.com/faq/):</p>
+<pre>curl -sL https://www.airfordable.com/faq/ | grep -o 'rel="canonical" href="[^"]*' | cut -d'"' -f4</pre>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>Will this booking go through? Check it against the FAQ rules.</h2>
+<p>Every rule below comes from your public FAQ: 19 days’ notice, up to 7 travelers, up to 5 bookings at a time, an upfront payment then up to four installments before departure, the airlines that the app or the website can’t book, and the Spirit shutdown notice. Support, the app and the website all need the same answer, so I wrote the rules once as data and show which one decides. The minimum fare isn’t in your public HTML (that’s the <code>{{ minFareCostAir }}</code> placeholder), so you enter it here and it is never guessed. Everything runs in the page.</p>
+<div class="demo">
+<div class="row">
+<div><label for="type">Booking</label><select id="type"><option value="air">Flight</option><option value="hotel">Hotel</option></select></div>
+<div><label for="channel">Channel</label><select id="channel"><option value="app">Mobile app</option><option value="web">Website (screenshot booking)</option></select></div>
+<div><label for="airline">Airline</label><select id="airline"><option>United</option><option>American Airlines</option><option>Spirit Airlines</option><option>Southwest</option><option>Delta</option><option>Air France</option><option>KLM</option><option>Kenya Airways</option><option>Allegiant Air</option><option>TAP Portugal</option><option>JetBlue</option><option>Alaska Airlines</option></select></div>
+</div>
+<div class="row">
+<div><label for="today">Booking date</label><input type="date" id="today"></div>
+<div><label for="dep">Departure / check-in</label><input type="date" id="dep"></div>
+<div><label for="pax">Travelers (or rooms)</label><input type="number" id="pax" value="2" min="1"></div>
+<div><label for="active">Active bookings already</label><input type="number" id="active" value="1" min="0"></div>
+</div>
+<div class="row">
+<div><label for="fare">Total fare / stay cost ($)</label><input type="number" id="fare" value="640" min="0"></div>
+<div><label for="minplan">Min. cost for a payment plan ($, from your config)</label><input type="number" id="minplan" placeholder="unknown" min="0"></div>
+<div><label for="upfront">Upfront share (%)</label><input type="number" id="upfront" value="25" min="0" max="100"></div>
+<div><label for="inst">Installments (1–4)</label><input type="number" id="inst" value="4" min="1" max="4"></div>
+</div>
+<div class="out" id="out"></div>
+<div class="btns"><button class="btn sm dark" id="selftest">Run self-test</button></div>
+<div class="out mono" id="st" style="font-size:.78rem"></div>
+</div>
+<details><summary>How it works</summary><p>The rules are a list of objects, each with an id, a FAQ quote and a test, so the same list could feed the app, a support macro and a CI check. The schedule spreads the balance over the chosen number of installments, with the last one a week before departure (my assumption; the FAQ only says “before your departure date”). Upfront share and installment count are inputs because the FAQ says the app shows the plans, and I didn’t want to invent your plan terms. Rules that block a booking are shown first, and the one that decided is named. The self-test runs 9 checks: 8 booking cases (e.g. 18 days’ notice, 8 travelers, Delta in the app, TAP on the website, a hotel with 6 rooms) and one that the schedule sums to the fare.</p></details>
+</div></section>
+
+<section><div class="wrap">
+<p class="kicker">Software engineer · remote (“The team works remotely”)</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build full-stack product workflows and the checks that keep them honest.</p>
+<div class="grid">
+<div class="card"><h3>Web + mobile, one team</h3><p>At Taiuo Tech I build FastAPI + Next.js + Expo workflows for US clients, so I’m used to one backend serving both a website and an app, like your app and screenshot-booking site.</p></div>
+<div class="card"><h3>Rules that can’t drift</h3><p>My NMIMS timetable generator (OR-Tools CP-SAT) has an independent validator that re-checks every constraint. The booking-rules preview above uses the same pattern.</p></div>
+<div class="card"><h3>Reading documents</h3><p>The screenshot-booking flow turns images into itineraries. I’ve built OCR pipelines (PaddleOCR, OpenCV, FastAPI) for NyayaLens and photo-quality gates at Taiuo Tech.</p></div>
+<div class="card"><h3>Shipping with evidence</h3><p>This page reports counts, a twice-run check and a fix with tests, not opinions.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>I can overlap with US Central hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap"><div class="cta">
+<h2 style="margin-top:0">Want the canonical fix shipped this week?</h2>
+<p>I can send the gatsby-config change, the v2 redirect, the post-build check for CI, and a server-rendered fallback for the FAQ minimums.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/KanishkThakar/yc-career-page-notes/tree/main/airfordable">code for this page</a></p>
+</div></div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with Airfordable. Airfordable did not commission or review it.</div></footer>
+
+<script>
+const APP_BLOCKED=['Southwest','Delta','Air France','KLM','Allegiant Air','Kenya Airways','TAP Portugal'];
+const ALL_BLOCKED=['TAP Portugal','Allegiant Air'];
+const DAY=86400000;
+const RULES=[
+ {id:'notice',quote:'“Your departure date has to be at least 19 days away from when you submit your booking.”',test:b=>b.days>=19,why:b=>`${b.days} days’ notice`},
+ {id:'party',quote:'Flights: “up to 7 travelers on one booking”. Hotels: “up to 5 rooms on one booking”.',test:b=>b.pax>=1&&b.pax<=(b.type==='air'?7:5),why:b=>`${b.pax} ${b.type==='air'?'travelers':'rooms'}`},
+ {id:'active',quote:'“You can have a maximum of 5 bookings at a time.”',test:b=>b.active+1<=5,why:b=>`this would be booking ${b.active+1}`},
+ {id:'airline-all',quote:'“TAP Portugal and Allegiant Air are restricted on both the mobile app and website booking experience.”',test:b=>b.type!=='air'||!ALL_BLOCKED.includes(b.airline),why:b=>b.airline},
+ {id:'airline-app',quote:'App: “except Southwest, Delta, Air France, KLM, Allegiant Air, Kenya Airways and TAP Portugal … use our screenshot process … on our website”.',test:b=>b.type!=='air'||b.channel!=='app'||!APP_BLOCKED.includes(b.airline),why:b=>`${b.airline} in the app`,fix:'Book on the website with a screenshot.'},
+ {id:'spirit',quote:'“Spirit Airlines has shut down … A refund of the fare cost paid so far is the only option at this time.”',test:b=>b.type!=='air'||b.airline!=='Spirit Airlines',why:()=>'Spirit Airlines'},
+ {id:'minplan',quote:'Payment plan only if the cost is at least the configured minimum (shown in the app; {{ minFareCostAir }} in static HTML).',test:b=>b.minplan==null||b.fare>=b.minplan,why:b=>`$${b.fare} vs minimum $${b.minplan}`,soft:true,fix:'Pay the full amount upfront instead.'}
+];
+function evaluate(b){const res=RULES.map(r=>({r,ok:r.test(b)}));const blocking=res.filter(x=>!x.ok&&!x.r.soft);const soft=res.filter(x=>!x.ok&&x.r.soft);return{ok:blocking.length===0,planOk:soft.length===0&&blocking.length===0,blocking,soft,res};}
+function schedule(b){const up=Math.round(b.fare*b.upfront)/100;const rest=Math.round((b.fare-up)*100)/100;const n=Math.max(1,Math.min(4,b.inst));const last=b.dep-7*DAY;const span=Math.max(0,last-b.today);const out=[{d:b.today,a:up,label:'Upfront (today)'}];let paid=0;for(let i=1;i<=n;i++){const amt=i<n?Math.floor(rest/n*100)/100:Math.round((rest-paid)*100)/100;paid=Math.round((paid+amt)*100)/100;out.push({d:new Date(b.today.getTime()+span*i/n),a:amt,label:`Installment ${i}`});}return out;}
+const $=id=>document.getElementById(id);
+function read(){const today=new Date($('today').value+'T00:00:00'),dep=new Date($('dep').value+'T00:00:00');const mp=$('minplan').value;return{type:$('type').value,channel:$('channel').value,airline:$('airline').value,today,dep,days:Math.round((dep-today)/DAY),pax:+$('pax').value,active:+$('active').value,fare:+$('fare').value,minplan:mp===''?null:+mp,upfront:+$('upfront').value,inst:+$('inst').value};}
+const fmt=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function render(){const b=read();if(isNaN(b.days)){$('out').textContent='Pick dates.';return;}const e=evaluate(b);let h='';
+ if(!e.ok){h+=`<p class="bad">Not bookable: ${e.blocking.length} rule(s) block it. Deciding rule: <b>${e.blocking[0].r.id}</b> (${e.blocking[0].r.why(b)}).</p><ul>`+e.blocking.map(x=>`<li><b>${x.r.id}</b>: ${x.r.why(b)}. ${x.r.quote}${x.r.fix?' <i>'+x.r.fix+'</i>':''}</li>`).join('')+'</ul>';}
+ else{h+=`<p class="good">Bookable. ${b.days} days’ notice, ${b.pax} ${b.type==='air'?'traveler(s)':'room(s)'}.</p>`;
+  if(b.minplan==null)h+='<p class="small">Payment-plan minimum unknown: enter it to check eligibility (your static FAQ shows only the placeholder).</p>';
+  if(e.soft.length)h+=`<p class="bad">No payment plan: ${e.soft[0].r.why(b)}. ${e.soft[0].r.fix}</p>`;
+  else{const s=schedule(b);h+='<div class="tbl"><table><tr><th>Payment</th><th>Date</th><th>Amount</th></tr>'+s.map(x=>`<tr><td>${x.label}</td><td>${fmt(x.d)}</td><td>$${x.a.toFixed(2)}</td></tr>`).join('')+`</table></div><p class="small">Total $${s.reduce((a,x)=>a+x.a,0).toFixed(2)} before the one-time service fee shown in the app. Last installment ${fmt(s[s.length-1].d)}, 7 days before departure (preview assumption, not a published rule).</p>`;}}
+ $('out').innerHTML=h;}
+['type','channel','airline','today','dep','pax','active','fare','minplan','upfront','inst'].forEach(id=>$(id).addEventListener('input',render));
+const t0=new Date();$('today').value=fmt(t0);$('dep').value=fmt(new Date(t0.getTime()+45*DAY));render();
+$('selftest').onclick=()=>{const base={type:'air',channel:'app',airline:'United',today:new Date('2026-12-12'),pax:2,active:1,fare:640,minplan:null,upfront:25,inst:4};const mk=(o)=>{const b={...base,...o};b.dep=b.dep||new Date(b.today.getTime()+(o.days??45)*DAY);b.days=Math.round((b.dep-b.today)/DAY);return b;};
+ const cases=[['45 days, United, app',mk({}),true,null],['18 days notice',mk({days:18}),false,'notice'],['19 days notice',mk({days:19}),true,null],['8 travelers',mk({pax:8}),false,'party'],['6th active booking',mk({active:5}),false,'active'],['Delta in app',mk({airline:'Delta'}),false,'airline-app'],['TAP on website',mk({airline:'TAP Portugal',channel:'web'}),false,'airline-all'],['Hotel with 6 rooms',mk({type:'hotel',pax:6}),false,'party']];
+ let p=0,f=0,o='';for(const[n,b,ok,rule]of cases){const e=evaluate(b);const got=e.ok,dec=e.ok?null:e.blocking[0].r.id;const pass=got===ok&&dec===rule;pass?p++:f++;o+=`${pass?'PASS':'FAIL'} ${n} → ${got?'bookable':'blocked by '+dec}\n`;}
+ const s=schedule(mk({}));const tot=s.reduce((a,x)=>a+x.a,0);const sp=Math.abs(tot-640)<0.005;sp?p++:f++;o+=`${sp?'PASS':'FAIL'} schedule sums to fare ($${tot.toFixed(2)})\n`;
+ $('st').textContent=o+`pass ${p}, fail ${f}`;};
+</script>
+</body>
+</html>
