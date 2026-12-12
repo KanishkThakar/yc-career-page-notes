@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your nursing jobs tell Google they pay $0 an hour · a job sample by Kanishk Thakar</title>
+<meta name="description" content="8 of the 10 JobPosting pages on directshifts.com send baseSalary 0 USD per hour while the page says Competitive Salary, and all 10 expired in 2025 but are still in the sitemap. A template fix with tests, and an in-browser JobPosting preflight for the job board.">
+<meta property="og:title" content="Your nursing jobs tell Google they pay $0 an hour · a job sample by Kanishk Thakar">
+<meta property="og:description" content="8 of 10 DirectShifts JobPosting pages advertise $0/hour; 10 of 10 expired in 2025 but are still in the sitemap. Fix with tests (pass 32, fail 0) and a JobPosting preflight demo.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/directshifts/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#4343e5;--purple-soft:#c9c9f7;--ink:#12142b;--navy:#111235;--text:#515151;--mute:#676b75;--line:#e3e3ee;--soft:#f9f9f9;--ghost:#ebeef5;--green:#1bbb4e;--green-soft:#dafae4;--bad:#c0392b;--bad-soft:#fdeceb;--warn:#8a5a00;--warn-soft:#fff3d6}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.6 Roboto,system-ui,sans-serif;color:var(--text);background:#fff;overflow-x:hidden}
+h1,h2,h3{font-family:"Nunito Sans",sans-serif;color:var(--ink);line-height:1.15;margin:.2em 0 .5em}
+h1{font-size:clamp(1.9rem,5.4vw,3.1rem);font-weight:800}h2{font-size:clamp(1.45rem,3.6vw,2.1rem);font-weight:800}h3{font-size:1.12rem;font-weight:700}
+code,pre,textarea,.mono{font-family:"Roboto Mono",ui-monospace,monospace;font-size:.84em}
+code{background:var(--ghost);padding:.05em .35em;border-radius:6px;word-break:break-word}
+a{color:var(--purple)}
+.notice{background:var(--navy);color:#fff;text-align:center;font-size:.85rem;padding:.55rem 1rem}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.2rem}
+section{padding:3.2rem 0;border-bottom:1px solid var(--line)}
+.hero{background:var(--ink);color:#d7d8ea;padding:3.4rem 0 3.2rem}
+.hero h1{color:#fff}.hero code{background:#23264a;color:#fff}
+.byline{font-size:.9rem;color:#a7a9c4;margin-bottom:1.2rem}
+blockquote{margin:0 0 1.4rem;border-left:4px solid var(--purple);padding:.6rem 1rem;background:#1c1f3d;color:#fff;border-radius:0 10px 10px 0;font-family:"Nunito Sans",sans-serif;font-size:1.05rem}
+blockquote cite{display:block;font-style:normal;font-size:.8rem;color:#a7a9c4;margin-top:.3rem;font-family:Roboto,sans-serif}
+.lede{font-size:1.07rem;max-width:52rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem}
+.btn{display:inline-block;padding:.75rem 1.4rem;font-weight:600;text-decoration:none;border-radius:50px;font-family:"Nunito Sans",sans-serif}
+.btn.p{background:var(--purple);color:#fff}.btn.s{border:1.5px solid #8f91c9;color:#fff}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.card{border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;background:#fff}
+.card .k{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:700}
+.card p{margin:.35rem 0 .5rem;word-break:break-word}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;padding:.15rem .6rem;border-radius:50px}
+.bad{background:var(--bad-soft);color:var(--bad)}.good{background:var(--green-soft);color:#11702f}.warn{background:var(--warn-soft);color:var(--warn)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0;border-radius:10px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:36rem;font-size:.92rem}
+th,td{border-bottom:1px solid var(--line);padding:.55rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--ghost);color:var(--ink);font-family:"Nunito Sans",sans-serif}
+pre{background:var(--navy);color:#e8e9ff;padding:1rem;border-radius:10px;overflow-x:auto;line-height:1.45;margin:.8rem 0}
+pre .c{color:#9fa2ff}
+details{border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;margin-top:1.2rem;background:var(--soft)}
+summary{cursor:pointer;font-weight:700;color:var(--purple);font-family:"Nunito Sans",sans-serif}
+.lab{background:var(--soft)}
+.demo{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1.2rem;margin-top:1rem}
+@media(max-width:860px){.demo{grid-template-columns:1fr}}
+textarea{width:100%;min-height:24rem;border:1px solid #c9c9e0;border-radius:10px;padding:.7rem;background:#fff;color:var(--ink);resize:vertical;line-height:1.4}
+select,input[type=text],input[type=number],input[type=date]{font:inherit;padding:.45rem .6rem;border-radius:8px;border:1px solid #c9c9e0;max-width:100%;background:#fff}
+label{font-size:.85rem;font-weight:600;color:var(--ink);display:block;margin:.5rem 0 .2rem}
+button{font:600 .95rem "Nunito Sans",sans-serif;padding:.6rem 1.2rem;margin:.5rem .5rem 0 0;border:0;border-radius:50px;background:var(--purple);color:#fff;cursor:pointer}
+button.g{background:#fff;color:var(--ink);border:1px solid #c9c9e0}
+button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem;font-size:.93rem}
+.issue{display:flex;gap:.6rem;border-bottom:1px solid var(--ghost);padding:.45rem 0}.issue:last-child{border-bottom:0}
+.issue .tag{flex:0 0 auto;height:fit-content}
+.gcard{border:1px solid #dadce0;border-radius:12px;padding:1rem;font-family:Roboto,Arial,sans-serif;margin-top:1rem}
+.gcard .t{font-size:1.1rem;color:#202124;font-weight:500}.gcard .o{color:#5f6368;font-size:.9rem}
+.gcard .chips span{display:inline-block;background:#f1f3f4;border-radius:6px;padding:.15rem .5rem;margin:.4rem .3rem 0 0;font-size:.82rem;color:#3c4043}
+.gcard .chips span.pay{background:#fce8e6;color:#a50e0e;font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin-top:1rem}
+.fit h3{margin-bottom:.3rem}.fit p{margin:0}
+.cta{background:var(--ink);color:#d7d8ea}.cta h2{color:#fff}.cta a{color:#c9c9f7}
+footer{padding:2rem 0;font-size:.88rem;color:var(--mute)}
+.small{font-size:.88rem;color:var(--mute)}
+ul.ev{padding-left:1.1rem}ul.ev li{margin:.25rem 0;word-break:break-word}
+</style>
+</head>
+<body>
+<div class="notice">Independent engineering work sample · not affiliated with DirectShifts</div>
+
+<header class="hero"><div class="wrap">
+<p class="byline">Kanishk Thakar · 12 December 2026 · for Full Stack Engineer (remote, India)</p>
+<blockquote>“Pay, shift details, and internal roadmaps — we default to open. No hidden terms, inside or out.”<cite>DirectShifts careers page, “Radical transparency”</cite></blockquote>
+<h1>Your nursing jobs tell Google they pay $0 an hour.</h1>
+<p class="lede">8 of the 10 job pages on directshifts.com that carry <code>JobPosting</code> markup send <code>baseSalary: 0 USD per HOUR</code> to search engines, while the page itself says “Competitive Salary”. All 10 also expired in 2025 and are still in your sitemap. I wrote the template fix with tests, and for the job itself I built a JobPosting preflight for your job board: paste a posting, see what a job seeker would see, get the corrected markup.</p>
+<div class="btns"><a class="btn p" href="#demo">Try the JobPosting preflight</a><a class="btn s" href="#found">See the 10 postings</a></div>
+</div></header>
+
+<section><div class="wrap">
+<h2 style="font-size:1.3rem">Live evidence · checked 12 Dec 2026, 12:43 UTC and re-checked 12:45 UTC (same result)</h2>
+<div class="strip">
+<div class="card"><div class="k">Posting 6 of 10</div><p><a href="https://www.directshifts.com/registered-nurse-emergency-department-nights">/registered-nurse-emergency-department-nights</a></p><p>Page: <b>Pay · Competitive Salary</b><br>Markup: <code>"value": 0, "unitText": "HOUR"</code></p><span class="tag bad">$0 / hour</span> <span class="tag bad">expired 2025-12-31</span></div>
+<div class="card"><div class="k">Posting 1 of 10</div><p><a href="https://www.directshifts.com/hiring-rns-across-specialties-prn-ny">/hiring-rns-across-specialties-prn-ny</a></p><p>Page: <b>Pay · Up to $75</b><br>Markup: <code>"validThrough": "2025-09-18T00:00"</code></p><span class="tag good">$75 / hour</span> <span class="tag bad">expired 2025-09-18</span></div>
+<div class="card"><div class="k">All 10 postings</div><p><code>"employmentType": "Contract" | "Permanent" | "Per diem (PRN)"</code></p><p>None of the three is a value Google reads (<code>CONTRACTOR</code>, <code>FULL_TIME</code>, <code>PER_DIEM</code>).</p><span class="tag warn">10 of 10</span></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<h2>989 pages. Ten job postings. Eight at $0.</h2>
+<p>I fetched every URL in <code>directshifts.com/sitemap.xml</code> (989 of 989, all returned 200) and read the JSON-LD on each page. Ten pages describe a job with schema.org <code>JobPosting</code>. That markup is what Google for Jobs and other aggregators read to build a job listing, including the pay chip.</p>
+<p>Eight of the ten set <code>baseSalary</code> to <code>0</code> USD per hour. The pages show “Competitive Salary” to people, so the CMS field for pay is probably empty and the template prints 0 anyway. All ten have a <code>validThrough</code> date in 2025 (two on 18 Sep 2025, eight on 31 Dec 2025), yet they are still listed in the sitemap and still served. Eight titles say Brooklyn while the markup gives the address as <code>streetAddress: "New York"</code>, <code>10018</code>, which is the DirectShifts office postcode.</p>
+<ul class="ev small"><li>1 of 10 · <a href="https://www.directshifts.com/hiring-rns-across-specialties-prn-ny">/hiring-rns-across-specialties-prn-ny</a> · baseSalary 75 USD/hour · validThrough 2025-09-18 · employmentType “Per diem (PRN)”</li>
+<li>2 of 10 · <a href="https://www.directshifts.com/hiring-rns-across-specialties-ny">/hiring-rns-across-specialties-ny</a> · baseSalary 75 USD/hour · validThrough 2025-09-18 · employmentType “Per diem (PRN)”</li>
+<li>3 of 10 · <a href="https://www.directshifts.com/certified-nursing-assistant-new-york">/certified-nursing-assistant-new-york</a> · baseSalary 0 USD/hour · validThrough 2025-12-31 · employmentType “Contract”</li>
+<li>4 of 10 · <a href="https://www.directshifts.com/registered-professional-nurse-medical-surgical-care">/registered-professional-nurse-medical-surgical-care</a> · baseSalary 0 USD/hour · validThrough 2025-12-31 · employmentType “Permanent”</li>
+<li>5 of 10 · <a href="https://www.directshifts.com/licensed-practical-nurse-brooklyn-ny">/licensed-practical-nurse-brooklyn-ny</a> · baseSalary 0 USD/hour · validThrough 2025-12-31 · employmentType “Permanent”</li>
+<li>6 of 10 · <a href="https://www.directshifts.com/registered-nurse-emergency-department-nights">/registered-nurse-emergency-department-nights</a> · baseSalary 0 USD/hour · validThrough 2025-12-31 · employmentType “Contract”</li>
+<li>7 of 10 · <a href="https://www.directshifts.com/urgent-need-wound-care-registered-nurse-brooklyn-ny">/urgent-need-wound-care-registered-nurse-brooklyn-ny</a> · baseSalary 0 USD/hour · validThrough 2025-12-31 · employmentType “Contract”</li>
+<li>8 of 10 · <a href="https://www.directshifts.com/x-ray-tech-radiology-brooklyn-ny">/x-ray-tech-radiology-brooklyn-ny</a> · baseSalary 0 USD/hour · validThrough 2025-12-31 · employmentType “Contract”</li>
+<li>9 of 10 · <a href="https://www.directshifts.com/associate-director-of-nursing">/associate-director-of-nursing</a> · baseSalary 0 USD/hour · validThrough 2025-12-31 · employmentType “Contract”</li>
+<li>10 of 10 · <a href="https://www.directshifts.com/director-of-nursing-emergency-department">/director-of-nursing-emergency-department</a> · baseSalary 0 USD/hour · validThrough 2025-12-31 · employmentType “Contract”</li></ul>
+<div class="tablewrap"><table>
+<tr><th>Checked 12 Dec 2026</th><th>What the markup says</th><th>What it should say</th></tr>
+<tr><td>Pay on 8 postings</td><td><code>baseSalary.value.value: 0</code>, <code>unitText: HOUR</code></td><td>No <code>baseSalary</code> when pay is “Competitive”; a real range when known</td></tr>
+<tr><td>End date, 10 of 10</td><td><code>validThrough</code> 2025-09-18 (2) and 2025-12-31 (8)</td><td>A future date while open; out of the sitemap once closed</td></tr>
+<tr><td>Employment type, 10 of 10</td><td><code>Contract</code>, <code>Permanent</code>, <code>Per diem (PRN)</code></td><td><code>CONTRACTOR</code>, <code>FULL_TIME</code>, <code>PER_DIEM</code></td></tr>
+<tr><td>Location, 10 of 10</td><td><code>streetAddress: "New York"</code>, <code>addressRegion: "New York, NY"</code>, <code>10018</code></td><td>The facility’s locality (Brooklyn), region <code>NY</code>, no fake street</td></tr>
+<tr><td>Status code</td><td>200 on all 10</td><td>200 while open; 410 or out of sitemap after</td></tr>
+<tr><td>Preflight result</td><td>pass 0, fail 10</td><td>pass 10 (open) or removed (closed)</td></tr>
+</table></div>
+<details><summary>Full audit (all 989 sitemap URLs, 12 Dec 2026)</summary>
+<ul class="small">
+<li><b>Routing:</b> 989 of 989 sitemap URLs return 200. 1 sitemap URL redirects (301) to a different section: <code>/employer-resources/tips-for-choosing-the-best-locum-tenens-recruiter…</code> → <code>/clinician-resources/…</code>. http → https is a single 301. A made-up path returns a real 404.</li>
+<li><b>Canonicals:</b> 989 of 989 have one, and every one points at itself.</li>
+<li><b>Titles and descriptions:</b> 23 pages have an empty <code>&lt;title&gt;</code> (for example <code>/clinician-resource/licensing</code> and <code>/clinician-resource/salary</code>); 529 titles are longer than 60 characters; 87 pages have no meta description and 17 share “DirectShifts has new roles for clinicians of all levels…”; 5 pages share the title “Top Jobs for Friday”.</li>
+<li><b>Social tags:</b> og:title missing on 187, og:image on 302, og:url on 306.</li>
+<li><b>Structured data:</b> 989 pages carry JSON-LD; 31 blocks on 31 pages do not parse (raw line breaks inside strings on FAQ and event pages, and an empty value in 6 <code>/community-questions/</code> QAPage blocks). The 10 JobPosting blocks parse but fail the checks above.</li>
+<li><b>Accessibility:</b> <code>lang</code> set on all pages; 12 of 28,198 images have no alt; 198 of 250 form inputs have no label or aria-label; 37 pages have more than one h1; 770 pages skip a heading level.</li>
+<li><b>Robots:</b> robots.txt 200 with one sitemap; 2 pages are noindex (two terms pages). llms.txt exists (200).</li>
+<li><b>Performance (home):</b> 156 KB of HTML, 9 render-blocking scripts in the head, 1 stylesheet (622 KB).</li>
+<li><b>Passive security headers (home):</b> HSTS, CSP, X-Frame-Options and X-Content-Type-Options present; Referrer-Policy and Permissions-Policy absent; no <code>/.well-known/security.txt</code> (404); no source maps referenced.</li>
+<li><b>Careers:</b> the Full Stack Engineer page links to a Google Form and a <code>hello@</code> mailto; the three careers pages carry no JobPosting markup, so they are not eligible for job search results either.</li>
+</ul></details>
+</div></section>
+
+<section><div class="wrap">
+<h2>Print pay only when there is pay. Drop closed jobs from the sitemap.</h2>
+<p>The fix is in the template that writes the JSON-LD for each CMS job. Leave out <code>baseSalary</code> when the pay field is empty or zero, map the employment type to Google’s values, put the facility’s city in <code>addressLocality</code>, and stop listing a job in the sitemap once <code>validThrough</code> has passed. In Webflow that means two Code Embeds with conditional visibility (pay set / not set) and a sitemap rule on a “closed” switch, or the same logic wherever the job pages are generated.</p>
+<p>It leaves the visible page, the job copy and the canonicals alone. Postings with a real rate (the two “Up to $75” RN pages) keep their pay.</p>
+<pre><span class="c">// what the template should emit for one CMS job (the same function runs the preflight below)</span>
+function fixPosting(jp) {
+  const f = structuredClone(jp), v = f.baseSalary?.value || {};
+  const nums = [v.value, v.minValue, v.maxValue].filter(x =&gt; x !== undefined).map(Number);
+  if (f.baseSalary &amp;&amp; (!nums.length || nums.some(n =&gt; !(n &gt; 0)))) delete f.baseSalary;   <span class="c">// "Competitive" ≠ $0</span>
+  f.employmentType = [].concat(f.employmentType).map(e =&gt; EMP.includes(e) ? e : EMP_MAP[e.toLowerCase()] || 'OTHER');
+  const a = f.jobLocation?.address;
+  if (a &amp;&amp; a.streetAddress === a.addressLocality) delete a.streetAddress;            <span class="c">// "New York" is not a street</span>
+  if (a &amp;&amp; /, [A-Z]{2}$/.test(a.addressRegion)) a.addressRegion = a.addressRegion.slice(-2); <span class="c">// "New York, NY" → "NY"</span>
+  return f;
+}
+<span class="c">// sitemap: list a job only while it is open</span>
+const sitemapJobs = jobs.filter(j =&gt; !j.validThrough || j.validThrough.slice(0, 10) &gt;= today);</pre>
+<p class="small">Test run on the 10 real postings copied from the site (node test.js fixtures.json):</p>
+<pre>ok   registered-nurse-emergency-department-nights: preflight catches what is wrong today
+ok   registered-nurse-emergency-department-nights: fixed template output has no errors while the job is open
+ok   registered-nurse-emergency-department-nights: sitemap filter drops it once expired
+… 3 checks × 10 postings, plus “a real pay range is kept” and “employment types map to Google values”
+pass 32, fail 0</pre>
+<p class="small">After deploy, this should print <code>pass 0, fail 0</code> (closed jobs gone from the sitemap) or <code>pass N, fail 0</code> for jobs that are still open:</p>
+<pre>curl -s https://www.directshifts.com/sitemap.xml | grep -oE '&lt;loc&gt;[^&lt;]+' | cut -c6- &gt; urls.txt &amp;&amp; node check-live.js urls.txt</pre>
+</div></section>
+
+<section class="lab" id="demo"><div class="wrap">
+<h2>For the job itself: a JobPosting preflight for your job board</h2>
+<p>The Full Stack Engineer owns the web app and the APIs behind it, and DirectShifts sells a healthcare job board and ATS to employers. Every posting an employer publishes there becomes a JobPosting somewhere. This tool is the check I would put in front of that publish button. Pick one of your 10 real postings or edit the JSON, and it shows what a job seeker would see in a search listing, every problem with the reason, and the corrected markup. It runs in your browser; nothing is uploaded.</p>
+<div class="demo">
+<div>
+<label for="pick">Posting from directshifts.com (12 Dec 2026)</label>
+<select id="pick"></select>
+<div class="grid2" style="margin-top:.4rem">
+<div><label for="today">Check as of</label><input type="date" id="today" value="2026-12-12"></div>
+<div><label for="pay">Quick edit: hourly pay (USD, blank = not set)</label><input type="number" id="pay" min="0" step="1" placeholder="e.g. 68"></div>
+</div>
+<label for="json">JobPosting JSON-LD</label>
+<textarea id="json" spellcheck="false" aria-describedby="jsonerr"></textarea>
+<p id="jsonerr" class="small" role="status"></p>
+<button id="run">Check posting</button><button class="g" id="fix">Apply the fix</button><button class="g" id="copy">Copy fixed JSON</button>
+</div>
+<div>
+<div class="panel" aria-live="polite"><h3 id="verdict">Result</h3><div id="issues"></div></div>
+<div class="gcard" aria-label="Preview of a search job listing"><div class="t" id="gt"></div><div class="o" id="go"></div><div class="chips" id="gc"></div></div>
+<p class="small">The preview is a plain approximation of a search job card built only from the markup, to show which fields a job seeker sees.</p>
+</div>
+</div>
+<p class="small" style="margin-top:1.2rem"><b>How it works.</b> The page holds the ten JobPosting blocks exactly as directshifts.com served them (descriptions shortened). <code>checkPosting()</code> applies Google’s job-posting rules: required fields, a TELECOMMUTE job needs applicant countries, <code>validThrough</code> not in the past, employment types from Google’s list, a salary block with a currency and a number above zero. <code>fixPosting()</code> is the template change from the section above. The same two functions run the Node tests, so the demo and the fix cannot drift apart.</p>
+</div></section>
+
+<section><div class="wrap">
+<p class="small" style="margin:0">Full Stack Engineer · remote</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build web and mobile products end to end, and I like finding the gap between what a system shows people and what it sends to other systems.</p>
+<div class="grid2 fit">
+<div class="card"><h3>“Own the frontend … and the APIs that power the web app (and the mobile apps)”</h3><p>At Taiuo Tech I built skin-analysis workflows across FastAPI, Next.js and Expo / React Native for US clients, with structured response validation between the model and the UI.</p></div>
+<div class="card"><h3>“1+ years on reactjs” and “Strong HTML, JavaScript &amp; CSS”</h3><p>React and Next.js are in my day-to-day stack. This page and its preflight are hand-written HTML, CSS and JavaScript with no libraries, and work at 375 px.</p></div>
+<div class="card"><h3>Matching clinicians to shifts</h3><p>I built an exam timetable generator for NMIMS with OR-Tools CP-SAT: cohort conflicts, exam windows, an independent validator and Excel/PDF/CSV exports. Shift matching is the same kind of constraint problem.</p></div>
+<div class="card"><h3>“Strong foundation of Ruby on Rails”</h3><p>Honest gap: I have not shipped Rails in production. My back ends are FastAPI and Node, and I would pick up your Rails codebase first.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the JobPosting fix shipped this week?</h2>
+<p>I can make the template change, add the preflight to the job board’s publish flow, and clean up the 31 JSON-LD blocks that don’t parse.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/directshifts">code for this page</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 December 2026. Not affiliated with DirectShifts. DirectShifts did not commission or review it.</div></footer>
+
+<script>
+// JobPosting preflight: checks one schema.org JobPosting object against Google's
+// job-posting structured data rules. Same code runs in Node (tests) and the sample page.
+const EMP = ['FULL_TIME','PART_TIME','CONTRACTOR','TEMPORARY','INTERN','VOLUNTEER','PER_DIEM','OTHER'];
+const EMP_MAP = {'per diem (prn)':'PER_DIEM','per diem':'PER_DIEM','prn':'PER_DIEM','contract':'CONTRACTOR','permanent':'FULL_TIME','full-time':'FULL_TIME','full time':'FULL_TIME','part-time':'PART_TIME','part time':'PART_TIME','travel':'TEMPORARY','locum':'TEMPORARY','temporary':'TEMPORARY','internship':'INTERN'};
+const UNITS = ['HOUR','DAY','WEEK','MONTH','YEAR'];
+function checkPosting(jp, today) {
+  today = today || new Date().toISOString().slice(0,10);
+  const out = [];
+  const add = (level, field, msg) => out.push({level, field, msg});
+  if (!jp || jp['@type'] !== 'JobPosting') { add('error','@type','Not a JobPosting'); return out; }
+  for (const f of ['title','description','datePosted','hiringOrganization']) if (!jp[f]) add('error', f, 'Required by Google, missing');
+  const remote = jp.jobLocationType === 'TELECOMMUTE';
+  if (!jp.jobLocation && !remote) add('error','jobLocation','Required unless jobLocationType is TELECOMMUTE');
+  if (remote && !jp.applicantLocationRequirements) add('error','applicantLocationRequirements','Remote job without the countries/states candidates may live in');
+  if (jp.validThrough) {
+    const vt = String(jp.validThrough).slice(0,10);
+    if (vt < today) add('error','validThrough', `Expired on ${vt}; Google treats the job as closed. Remove the page from the sitemap or update the date.`);
+  } else add('warn','validThrough','Recommended: an end date so closed jobs drop out');
+  if (jp.datePosted && jp.validThrough && String(jp.validThrough).slice(0,10) < String(jp.datePosted).slice(0,10)) add('error','validThrough','Ends before it was posted');
+  const et = [].concat(jp.employmentType || []);
+  if (!et.length) add('warn','employmentType','Recommended field missing');
+  for (const e of et) if (!EMP.includes(e)) add('warn','employmentType', `"${e}" is not one of Google's values; use ${EMP_MAP[String(e).toLowerCase()] || 'FULL_TIME, CONTRACTOR, PER_DIEM, …'}`);
+  const bs = jp.baseSalary;
+  if (bs) {
+    const v = bs.value || {};
+    const nums = [v.value, v.minValue, v.maxValue].filter(x => x !== undefined && x !== null && x !== '').map(Number);
+    if (!bs.currency) add('error','baseSalary.currency','Missing currency');
+    if (v.unitText && !UNITS.includes(v.unitText)) add('warn','baseSalary.unitText', `"${v.unitText}" is not HOUR/DAY/WEEK/MONTH/YEAR`);
+    if (!nums.length) add('error','baseSalary.value','Salary block with no number');
+    else if (nums.some(n => !(n > 0))) add('error','baseSalary.value', `Advertises ${bs.currency || ''} ${nums.join('–')} per ${(v.unitText||'?').toLowerCase()}. A zero salary is shown to job seekers as the pay; omit baseSalary when pay is "Competitive".`);
+  } else add('warn','baseSalary','Recommended: pay range (omit only when unknown)');
+  const org = jp.hiringOrganization || {};
+  if (org && !org.name) add('error','hiringOrganization.name','Missing');
+  const addr = jp.jobLocation && jp.jobLocation.address;
+  if (addr && addr.streetAddress && addr.addressLocality && addr.streetAddress.trim().toLowerCase() === String(addr.addressLocality).trim().toLowerCase()) add('warn','jobLocation.address.streetAddress', `Street address is just the city ("${addr.streetAddress}")`);
+  return out;
+}
+// The fix, as data: what the template should emit for one CMS item.
+function fixPosting(jp, today) {
+  today = today || new Date().toISOString().slice(0,10);
+  const f = JSON.parse(JSON.stringify(jp));
+  const v = f.baseSalary && f.baseSalary.value || {};
+  const nums = [v.value, v.minValue, v.maxValue].filter(x => x !== undefined).map(Number);
+  if (f.baseSalary && (!nums.length || nums.some(n => !(n > 0)))) delete f.baseSalary;
+  f.employmentType = [].concat(f.employmentType || []).map(e => EMP.includes(e) ? e : (EMP_MAP[String(e).toLowerCase()] || 'OTHER'));
+  const a = f.jobLocation && f.jobLocation.address;
+  if (a && a.streetAddress && String(a.streetAddress).trim().toLowerCase() === String(a.addressLocality||'').trim().toLowerCase()) delete a.streetAddress;
+  if (a && /,\s*[A-Z]{2}$/.test(a.addressRegion || '')) a.addressRegion = a.addressRegion.match(/([A-Z]{2})$/)[1];
+  return f;
+}
+function isExpired(jp, today){ today = today || new Date().toISOString().slice(0,10); return !!jp.validThrough && String(jp.validThrough).slice(0,10) < today; }
+if (typeof module !== 'undefined') module.exports = { checkPosting, fixPosting, isExpired, EMP, EMP_MAP };
+
+const FIX = [{"url":"https://www.directshifts.com/hiring-rns-across-specialties-prn-ny","jp":{"@context":"https://schema.org/","@type":"JobPosting","title":"Hiring RNs across specialties | PRN | NY","description":"Join our dynamic team of skilled Registered Nurses! We're on the lookout for passionateindividuals across diverse specialties to be part of our growing healthcare family. With a plethoraof per diem (PRN) positions available throughout vibrant New York, we prov…","identifier":{"@type":"PropertyValue","name":"Directshifts","value":"12236"},"datePosted":"2024-05-17","validThrough":"2025-09-18T00:00","employmentType":"Per diem (PRN)","hiringOrganization":{"@type":"Organization","name":"Directshifts","sameAs":"https://www.directshifts.com/"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"New York","addressLocality":"New York","addressRegion":"New York, NY","postalCode":"10018","addressCountry":"US"}},"baseSalary":{"@type":"MonetaryAmount","currency":"USD","value":{"@type":"QuantitativeValue","value":75,"unitText":"HOUR"}}}},{"url":"https://www.directshifts.com/hiring-rns-across-specialties-ny","jp":{"@context":"https://schema.org/","@type":"JobPosting","title":"Hiring RNs across specialties | PRN | NY","description":"Join our dynamic team of skilled Registered Nurses! We're on the lookout for passionateindividuals across diverse specialties to be part of our growing healthcare family. With a plethoraof per diem (PRN) positions available throughout vibrant New York, we prov…","identifier":{"@type":"PropertyValue","name":"Directshifts","value":"12236"},"datePosted":"2024-05-17","validThrough":"2025-09-18T00:00","employmentType":"Per diem (PRN)","hiringOrganization":{"@type":"Organization","name":"Directshifts","sameAs":"https://www.directshifts.com/"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"New York","addressLocality":"New York","addressRegion":"New York, NY","postalCode":"10018","addressCountry":"US"}},"baseSalary":{"@type":"MonetaryAmount","currency":"USD","value":{"@type":"QuantitativeValue","value":75,"unitText":"HOUR"}}}},{"url":"https://www.directshifts.com/certified-nursing-assistant-new-york","jp":{"@context":"https://schema.org/","@type":"JobPosting","title":"Certified Nursing Assistant - New York","description":"The Nursing Attendant provides direct patient care and related support. This role involves assisting patients with daily personal care needs and ensuring their comfort and safety.","identifier":{"@type":"PropertyValue","name":"Directshifts","value":"12180"},"datePosted":"2025-08-26","validThrough":"2025-12-31T00:00","employmentType":"Contract","hiringOrganization":{"@type":"Organization","name":"Directshifts","sameAs":"https://www.directshifts.com/"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"New York","addressLocality":"New York","addressRegion":"New York, NY","postalCode":"10018","addressCountry":"US"}},"baseSalary":{"@type":"MonetaryAmount","currency":"USD","value":{"@type":"QuantitativeValue","value":0,"unitText":"HOUR"}}}},{"url":"https://www.directshifts.com/registered-professional-nurse-medical-surgical-care","jp":{"@context":"https://schema.org/","@type":"JobPosting","title":"Registered Professional Nurse /Medical-Surgical Care","description":"Are you a compassionate and experienced Registered Nurse looking to make a difference in the lives of adult patients? We are seeking a dedicated RN to join our team and provide comprehensive medical and surgical care.","identifier":{"@type":"PropertyValue","name":"Directshifts","value":"8249"},"datePosted":"2025-08-26","validThrough":"2025-12-31T00:00","employmentType":"Permanent","hiringOrganization":{"@type":"Organization","name":"Directshifts","sameAs":"https://www.directshifts.com/"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"New York","addressLocality":"New York","addressRegion":"New York, NY","postalCode":"10018","addressCountry":"US"}},"baseSalary":{"@type":"MonetaryAmount","currency":"USD","value":{"@type":"QuantitativeValue","value":0,"unitText":"HOUR"}}}},{"url":"https://www.directshifts.com/licensed-practical-nurse-brooklyn-ny","jp":{"@context":"https://schema.org/","@type":"JobPosting","title":"Licensed Practical Nurse - Brooklyn , NY","description":"Are you a compassionate and skilled Licensed Practical Nurse looking to make a meaningful impact in the lives of residents? We are seeking a dedicated LPN to join our healthcare team in New York.","identifier":{"@type":"PropertyValue","name":"Directshifts","value":"12013"},"datePosted":"2025-08-26","validThrough":"2025-12-31T00:00","employmentType":"Permanent","hiringOrganization":{"@type":"Organization","name":"Directshifts","sameAs":"https://www.directshifts.com/"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"New York","addressLocality":"New York","addressRegion":"New York, NY","postalCode":"10018","addressCountry":"US"}},"baseSalary":{"@type":"MonetaryAmount","currency":"USD","value":{"@type":"QuantitativeValue","value":0,"unitText":"HOUR"}}}},{"url":"https://www.directshifts.com/registered-nurse-emergency-department-nights","jp":{"@context":"https://schema.org/","@type":"JobPosting","title":"Registered Nurse, Emergency Department I Nights","description":"Registered Professional Nurse who provides safe, competent, quality care based on nursing theory and research to Emergency Room patients","identifier":{"@type":"PropertyValue","name":"Directshifts","value":"8663"},"datePosted":"2025-08-26","validThrough":"2025-12-31T00:00","employmentType":"Contract","hiringOrganization":{"@type":"Organization","name":"Directshifts","sameAs":"https://www.directshifts.com/"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"New York","addressLocality":"New York","addressRegion":"New York, NY","postalCode":"10018","addressCountry":"US"}},"baseSalary":{"@type":"MonetaryAmount","currency":"USD","value":{"@type":"QuantitativeValue","value":0,"unitText":"HOUR"}}}},{"url":"https://www.directshifts.com/urgent-need-wound-care-registered-nurse-brooklyn-ny","jp":{"@context":"https://schema.org/","@type":"JobPosting","title":"Urgent Need | Wound Care Registered Nurse | Brooklyn, NY","description":"Are you a dedicated nurse passionate about providing exceptional care to patients with wound, ostomy, and continence needs? We are seeking a skilled and compassionate professional to join our client's team under the direction and supervision of the Wound and O…","identifier":{"@type":"PropertyValue","name":"Directshifts","value":"12266"},"datePosted":"2025-08-26","validThrough":"2025-12-31T00:00","employmentType":"Contract","hiringOrganization":{"@type":"Organization","name":"Directshifts","sameAs":"https://www.directshifts.com/"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"New York","addressLocality":"New York","addressRegion":"New York, NY","postalCode":"10018","addressCountry":"US"}},"baseSalary":{"@type":"MonetaryAmount","currency":"USD","value":{"@type":"QuantitativeValue","value":0,"unitText":"HOUR"}}}},{"url":"https://www.directshifts.com/x-ray-tech-radiology-brooklyn-ny","jp":{"@context":"https://schema.org/","@type":"JobPosting","title":"X Ray Tech | Radiology | Brooklyn | NY","description":"We are on the look out for X Ray techs to start asap at Brooklyn, NY!","identifier":{"@type":"PropertyValue","name":"Directshifts","value":"11302"},"datePosted":"2025-08-26","validThrough":"2025-12-31T00:00","employmentType":"Contract","hiringOrganization":{"@type":"Organization","name":"Directshifts","sameAs":"https://www.directshifts.com/"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"New York","addressLocality":"New York","addressRegion":"New York, NY","postalCode":"10018","addressCountry":"US"}},"baseSalary":{"@type":"MonetaryAmount","currency":"USD","value":{"@type":"QuantitativeValue","value":0,"unitText":"HOUR"}}}},{"url":"https://www.directshifts.com/associate-director-of-nursing","jp":{"@context":"https://schema.org/","@type":"JobPosting","title":"Associate Director of Nursing","description":"We are looking Associate Directors of Nursing to serve as off-shift supervisors on weekends and holidays. These individuals will be responsible for overseeing nursing operations, ensuring quality patient care, and supporting compliance with hospital policies a…","identifier":{"@type":"PropertyValue","name":"Directshifts","value":"12984"},"datePosted":"2025-08-26","validThrough":"2025-12-31T00:00","employmentType":"Contract","hiringOrganization":{"@type":"Organization","name":"Directshifts","sameAs":"https://www.directshifts.com/"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"New York","addressLocality":"New York","addressRegion":"New York, NY","postalCode":"10018","addressCountry":"US"}},"baseSalary":{"@type":"MonetaryAmount","currency":"USD","value":{"@type":"QuantitativeValue","value":0,"unitText":"HOUR"}}}},{"url":"https://www.directshifts.com/director-of-nursing-emergency-department","jp":{"@context":"https://schema.org/","@type":"JobPosting","title":"Director of Nursing, Emergency Department","description":"The Director of Nursing for the Emergency Department provides strategic leadership and direction for nursing services within the department. Reporting to the Senior Vice President of Patient Care Services/CNO, this role is responsible for overseeing clinical o…","identifier":{"@type":"PropertyValue","name":"Directshifts","value":"12992"},"datePosted":"2025-08-26","validThrough":"2025-12-31T00:00","employmentType":"Contract","hiringOrganization":{"@type":"Organization","name":"Directshifts","sameAs":"https://www.directshifts.com/"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"New York","addressLocality":"New York","addressRegion":"New York, NY","postalCode":"10018","addressCountry":"US"}},"baseSalary":{"@type":"MonetaryAmount","currency":"USD","value":{"@type":"QuantitativeValue","value":0,"unitText":"HOUR"}}}}];
+const $ = id => document.getElementById(id);
+FIX.forEach((f, i) => { const o = document.createElement('option'); o.value = i; o.textContent = (i + 1) + '. ' + f.url.split('/').pop(); $('pick').appendChild(o); });
+let current = null;
+function load(i) { current = JSON.parse(JSON.stringify(FIX[i].jp)); $('json').value = JSON.stringify(current, null, 2); $('pay').value = ''; run(); }
+function parse() { try { const j = JSON.parse($('json').value); $('jsonerr').textContent = ''; return j; } catch (e) { $('jsonerr').textContent = 'JSON does not parse: ' + e.message; return null; } }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function preview(jp) {
+  $('gt').textContent = jp.title || '(no title)';
+  const a = (jp.jobLocation && jp.jobLocation.address) || {};
+  $('go').textContent = ((jp.hiringOrganization || {}).name || '?') + ' · ' + [a.addressLocality, a.addressRegion].filter(Boolean).join(', ');
+  const chips = [];
+  const v = jp.baseSalary && jp.baseSalary.value;
+  if (v) { const n = [v.value, v.minValue, v.maxValue].filter(x => x !== undefined); const zero = n.some(x => !(Number(x) > 0)); chips.push(`<span class="${zero ? 'pay' : ''}">$${n.join('–')} an ${String(v.unitText || '').toLowerCase()}</span>`); }
+  [].concat(jp.employmentType || []).forEach(e => chips.push(`<span>${esc(e)}</span>`));
+  if (jp.datePosted) chips.push(`<span>Posted ${esc(jp.datePosted)}</span>`);
+  $('gc').innerHTML = chips.join('');
+}
+function run() {
+  const jp = parse(); if (!jp) return;
+  const iss = checkPosting(jp, $('today').value || undefined);
+  const errs = iss.filter(i => i.level === 'error').length;
+  $('verdict').textContent = errs ? `${errs} error${errs > 1 ? 's' : ''}, ${iss.length - errs} warning${iss.length - errs === 1 ? '' : 's'}` : (iss.length ? `No errors · ${iss.length} warning${iss.length > 1 ? 's' : ''}` : 'No problems found');
+  $('issues').innerHTML = iss.length ? iss.map(i => `<div class="issue"><span class="tag ${i.level === 'error' ? 'bad' : 'warn'}">${i.level}</span><div><code>${esc(i.field)}</code> ${esc(i.msg)}</div></div>`).join('') : '<div class="issue"><span class="tag good">ok</span><div>Every check passed.</div></div>';
+  preview(jp);
+}
+$('pick').onchange = e => load(+e.target.value);
+$('run').onclick = run; $('today').onchange = run;
+$('json').addEventListener('input', () => { clearTimeout(window._t); window._t = setTimeout(run, 300); });
+$('pay').oninput = () => { const jp = parse(); if (!jp) return; const n = $('pay').value; if (n === '') delete jp.baseSalary; else jp.baseSalary = { '@type': 'MonetaryAmount', currency: 'USD', value: { '@type': 'QuantitativeValue', value: Number(n), unitText: 'HOUR' } }; $('json').value = JSON.stringify(jp, null, 2); run(); };
+$('fix').onclick = () => { const jp = parse(); if (!jp) return; const today = $('today').value || new Date().toISOString().slice(0, 10); let f = fixPosting(jp, today); if (isExpired(f, today)) { $('jsonerr').textContent = 'Fixed fields. This job is past validThrough, so the fix also takes it out of the sitemap; set a future validThrough if it is still open.'; } $('json').value = JSON.stringify(f, null, 2); run(); };
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText($('json').value); $('jsonerr').textContent = 'Copied.'; } catch { $('jsonerr').textContent = 'Copy blocked by the browser; select the text instead.'; } };
+$('pick').value = 5; load(5);
+</script>
+</body>
+</html>

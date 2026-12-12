@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Four addresses, two copies of sieve.ai · a job sample by Kanishk Thakar</title>
+<meta name="description" content="An independent check of sieve.ai: www.sieve.ai and sieve.ai both serve every page with no canonical, robots.txt or sitemap. Includes the fix, a check script and a support log-triage demo for the Platform Support Engineer role.">
+<meta property="og:title" content="Four addresses, two copies of sieve.ai">
+<meta property="og:description" content="Independent job sample by Kanishk Thakar for the Sieve Platform Support Engineer (India) role. Not affiliated with Sieve.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/sieve/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08080a;--deep:#060607;--card:#121117;--raised:#0d0c10;--ink:#f4f4f6;--muted:#b4b4be;--dim:#77748a;--line:rgba(255,255,255,.1);--acc:#f3d3a0;--soft:#f6deb8;--accfg:#14110c;--ok:#7dd3a8;--bad:#f19a8f}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,ui-sans-serif,system-ui,sans-serif;overflow-x:hidden}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.2rem}
+.top{background:var(--deep);border-bottom:1px solid var(--line);font-size:.84rem;color:var(--muted);padding:.55rem 0;position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:space-between}
+h1,h2,h3{line-height:1.08;letter-spacing:-.03em;font-weight:600}
+h1{font-size:clamp(2.1rem,5.6vw,3.6rem);margin:.7rem 0 1rem}
+h2{font-size:clamp(1.6rem,3.6vw,2.4rem);margin:0 0 .9rem}
+h3{font-size:1.1rem;margin:.1rem 0 .4rem;letter-spacing:-.01em}
+.acc{color:var(--acc)}
+section{padding:3.4rem 0;border-bottom:1px solid var(--line)}
+.kicker{font:500 .75rem "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.16em;color:var(--soft)}
+blockquote{margin:1.4rem 0 0;padding:1rem 1.1rem;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:1rem;font:500 .92rem/1.5 "Geist Mono",monospace;overflow-wrap:anywhere}
+blockquote cite{display:block;margin-top:.5rem;font:400 .8rem Geist,sans-serif;color:var(--dim);font-style:normal}
+.lead{font-size:1.1rem;color:var(--muted);max-width:46rem}
+.btns{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;padding:.8rem 1.4rem;border-radius:999px;font-weight:500;text-decoration:none;border:0;cursor:pointer;font:500 .95rem Geist,sans-serif}
+.btn.pri{background:var(--acc);color:var(--accfg)}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.25)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1.1rem;padding:1.15rem}
+.strip{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.ev{font:13px/1.55 "Geist Mono",monospace;overflow-wrap:anywhere}
+.tag{display:inline-block;font:500 .7rem "Geist Mono",monospace;padding:.12rem .55rem;border-radius:999px;margin-bottom:.3rem}
+.fail{background:rgba(241,154,143,.15);color:var(--bad)}.pass{background:rgba(125,211,168,.14);color:var(--ok)}.note{background:rgba(243,211,160,.14);color:var(--acc)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:1rem;margin-top:1rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:34rem}
+th,td{text-align:left;padding:.6rem .75rem;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{background:var(--raised);color:var(--soft);font-weight:500}
+pre{background:var(--deep);border:1px solid var(--line);color:#e8e6ef;padding:1rem;border-radius:1rem;overflow-x:auto;font:12.5px/1.55 "Geist Mono",monospace;max-width:100%}
+code{font-family:"Geist Mono",monospace;font-size:.9em}
+p code,li code,td code{background:rgba(255,255,255,.07);padding:.05rem .3rem;border-radius:.35rem;overflow-wrap:anywhere}
+details{margin-top:1.3rem}summary{cursor:pointer;color:var(--acc);font-weight:500}
+ul{padding-left:1.2rem}li{margin:.25rem 0}
+.grid2{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+textarea{width:100%;min-height:14rem;background:var(--deep);color:var(--ink);border:1px solid var(--line);border-radius:.9rem;padding:.8rem;font:12.5px/1.5 "Geist Mono",monospace;resize:vertical}
+label{display:block;font-weight:500;margin-bottom:.35rem}
+.grp{border:1px solid var(--line);border-radius:.9rem;padding:.8rem;margin:.6rem 0;background:var(--raised);cursor:pointer}
+.grp.sel{border-color:var(--acc)}
+.grp b{color:var(--acc)}
+.small{font-size:.86rem;color:var(--dim)}
+a{color:var(--soft)}
+footer{padding:2.4rem 0 3rem;color:var(--dim);font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>Independent engineering work sample · not affiliated with Sieve</span><span>Kanishk Thakar · 12 Dec 2026 · for Platform Support Engineer, Vendor Platform (India)</span></div></div>
+<main class="wrap">
+
+<section id="hero">
+<blockquote>“Use logs, monitoring tools, API testing, and database queries to identify root causes.”<cite>Your Platform Support Engineer post on jobs.ashbyhq.com/sieve, read 12 Dec 2026</cite></blockquote>
+<h1>Type <span class="acc">www.sieve.ai</span> and you get a second copy of the whole site.</h1>
+<p class="lead">I followed the role's own advice and tested the public site the way a support engineer would: request by request. <code>sieve.ai</code> and <code>www.sieve.ai</code> both answer 200 for every page, nothing says which one is real, and there is no robots.txt or sitemap to settle it. I wrote the fix and a check that proves it. For the job itself, I built a log-triage tool that groups vendor-platform errors and drafts the escalation note.</p>
+<div class="btns"><a class="btn pri" href="#demo">Try the log triage</a><a class="btn sec" href="#found">See the request log</a></div>
+</section>
+
+<section id="evidence">
+<div class="kicker">Live evidence · checked twice on 12 Dec 2026 (IST), same result both times</div>
+<h2>What the check prints today</h2>
+<div class="strip">
+<div class="card ev"><span class="tag fail">result 1 of 4 hosts</span><br>https://www.sieve.ai/careers<br>→ <b>200</b>, stays on www, canonical: none</div>
+<div class="card ev"><span class="tag fail">result 2 of 4 hosts</span><br>https://sieve.ai/careers<br>→ <b>200</b>, same page, canonical: none</div>
+<div class="card ev"><span class="tag note">old domain</span><br>www.sievedata.com/careers → 308 → <b>www.sieve.ai</b><br>sievedata.com/careers → 308 → <b>sieve.ai</b></div>
+<div class="card ev"><span class="tag fail">site files</span><br>/robots.txt → <b>404</b><br>/sitemap.xml → <b>404</b></div>
+</div>
+<p class="small">check_hosts.py: pass 0, fail 18 (16 host × path combinations plus robots.txt and sitemap.xml).</p>
+</section>
+
+<section id="found">
+<div class="kicker">What I found</div>
+<h2>Four addresses. Two live copies. No canonical on 10 of 10 pages.</h2>
+<p>The old domain is handled: <code>sievedata.com</code> sends visitors on with a 308. But it sends them to two different places. The bare domain goes to <code>sieve.ai</code>; the <code>www</code> form goes to <code>www.sieve.ai</code>. Both of those then serve the page with a 200. Neither host redirects to the other.</p>
+<p>Nothing on the pages picks a winner. None of the 10 pages I checked (home, careers, about, blog, contact, partners, privacy and 3 posts) has a <code>&lt;link rel="canonical"&gt;</code>. Six pages set <code>og:url</code> to the homepage, <code>https://sieve.ai</code>, even on /careers and /contact, so a shared careers link previews as the homepage. <code>robots.txt</code> and <code>sitemap.xml</code> both return 404, so search engines get no list of pages and no hint about the preferred host. The page source also says <code>index, follow</code> on every page, so both copies ask to be indexed.</p>
+<div class="tw"><table>
+<tr><th>Checked 12 Dec 2026</th><th>Now</th><th>After the fix</th></tr>
+<tr><td>https://www.sieve.ai/careers</td><td>200 on www (copy 2)</td><td>308 → https://sieve.ai/careers</td></tr>
+<tr><td>https://www.sievedata.com/careers</td><td>308 → www.sieve.ai, 200</td><td>308 → https://sieve.ai/careers</td></tr>
+<tr><td>Canonical link (10 pages)</td><td>0 of 10</td><td>10 of 10, self-referencing on sieve.ai</td></tr>
+<tr><td><code>og:url</code> on /careers</td><td>https://sieve.ai (homepage)</td><td>https://sieve.ai/careers</td></tr>
+<tr><td>/robots.txt, /sitemap.xml</td><td>404, 404</td><td>200, 200</td></tr>
+<tr><td>check_hosts.py</td><td>pass 0, fail 18</td><td>pass 18, fail 0</td></tr>
+</table></div>
+<details><summary>Full request log (18 checks)</summary><pre>FAIL https://sieve.ai/ ends on sieve.ai with a canonical  -&gt; 200 https://sieve.ai/ canonical=none
+FAIL https://sieve.ai/careers ends on sieve.ai with a canonical  -&gt; 200 https://sieve.ai/careers canonical=none
+FAIL https://sieve.ai/about ends on sieve.ai with a canonical  -&gt; 200 https://sieve.ai/about canonical=none
+FAIL https://sieve.ai/blog ends on sieve.ai with a canonical  -&gt; 200 https://sieve.ai/blog canonical=none
+FAIL https://www.sieve.ai/ ends on sieve.ai with a canonical  -&gt; 200 https://www.sieve.ai/ canonical=none
+FAIL https://www.sieve.ai/careers ends on sieve.ai with a canonical  -&gt; 200 https://www.sieve.ai/careers canonical=none
+FAIL https://www.sieve.ai/about ends on sieve.ai with a canonical  -&gt; 200 https://www.sieve.ai/about canonical=none
+FAIL https://www.sieve.ai/blog ends on sieve.ai with a canonical  -&gt; 200 https://www.sieve.ai/blog canonical=none
+FAIL https://sievedata.com/ ends on sieve.ai with a canonical  -&gt; 200 https://sieve.ai/ canonical=none
+FAIL https://sievedata.com/careers ends on sieve.ai with a canonical  -&gt; 200 https://sieve.ai/careers canonical=none
+FAIL https://sievedata.com/about ends on sieve.ai with a canonical  -&gt; 200 https://sieve.ai/about canonical=none
+FAIL https://sievedata.com/blog ends on sieve.ai with a canonical  -&gt; 200 https://sieve.ai/blog canonical=none
+FAIL https://www.sievedata.com/ ends on sieve.ai with a canonical  -&gt; 200 https://www.sieve.ai/ canonical=none
+FAIL https://www.sievedata.com/careers ends on sieve.ai with a canonical  -&gt; 200 https://www.sieve.ai/careers canonical=none
+FAIL https://www.sievedata.com/about ends on sieve.ai with a canonical  -&gt; 200 https://www.sieve.ai/about canonical=none
+FAIL https://www.sievedata.com/blog ends on sieve.ai with a canonical  -&gt; 200 https://www.sieve.ai/blog canonical=none
+FAIL https://sieve.ai/robots.txt exists  -&gt; 404
+FAIL https://sieve.ai/sitemap.xml exists  -&gt; 404
+
+pass 0, fail 18</pre></details>
+<details><summary>Full audit: routing, links, accessibility, performance, headers</summary>
+<ul>
+<li><b>Pages:</b> no sitemap exists, so I used the 7 pages in the nav and footer plus the 3 posts linked from /blog: 10 of 10 return 200, 10 of 10 have <code>lang="en"</code>, 9 have one h1 and 1 post has two. Titles: /, /blog and /privacy-policy share the homepage title. 0 JSON-LD blocks.</li>
+<li><b>Hosts:</b> 4 entry hosts × 4 paths = 16 requests. 8 end on sieve.ai, 8 end on www.sieve.ai. All 16 are 200 with no canonical.</li>
+<li><b>Old URLs:</b> /pricing, /functions and /dashboard on www.sievedata.com redirect, then 404 on www.sieve.ai (3 of 3 tried). The 404 page itself is a real 404.</li>
+<li><b>Links:</b> 23 unique links on home, careers, about, blog and contact: 23 of 23 return 200. The careers page embeds the Ashby board (22 roles on 12 Dec).</li>
+<li><b>Accessibility:</b> 0 of 24 images without an alt attribute. The menu button has <code>aria-label="Open menu"</code>.</li>
+<li><b>Performance:</b> home HTML is about 74 KB with 13 script tags, all <code>async</code>; 2 stylesheets.</li>
+<li><b>Headers (passive):</b> HSTS is set (max-age 63072000). http → https is a 308. No Content-Security-Policy, X-Frame-Options, Referrer-Policy, Permissions-Policy or X-Content-Type-Options on the home response. No /.well-known/security.txt. No source maps referenced in the HTML.</li>
+<li><b>Functional:</b> the contact form renders on the client, so I did not test it without a browser.</li>
+</ul></details>
+</section>
+
+<section id="fix">
+<div class="kicker">The fix</div>
+<h2>Send every host to sieve.ai and say so on the page.</h2>
+<p>Three small changes in the Next.js app. A host-matched redirect sends <code>www.sieve.ai</code> and both sievedata.com hosts straight to <code>https://sieve.ai</code> in one hop, keeping the path. <code>metadataBase</code> plus a per-page <code>alternates.canonical</code> gives each page a self-referencing canonical and a correct <code>og:url</code>. <code>app/robots.ts</code> and <code>app/sitemap.ts</code> publish the two files that are missing today.</p>
+<p>It leaves the pages, the Ashby embed and the existing http → https redirect alone. If you prefer www as the main host, swap the two names; the check script only needs one host to be the answer.</p>
+<pre>// next.config.ts
+const MAIN = "https://sieve.ai";
+export default {
+  async redirects() {
+    return ["www.sieve.ai", "sievedata.com", "www.sievedata.com"].map((host) =&gt; ({
+      source: "/:path*",
+      has: [{ type: "host", value: host }],
+      destination: `${MAIN}/:path*`,
+      permanent: true, // 308
+    }));
+  },
+};
+
+// app/layout.tsx
+export const metadata = { metadataBase: new URL("https://sieve.ai") };
+// app/careers/page.tsx (same pattern on each page)
+export const metadata = { alternates: { canonical: "/careers" }, openGraph: { url: "/careers" } };
+
+// app/robots.ts
+export default function robots() {
+  return { rules: [{ userAgent: "*", allow: "/" }], sitemap: "https://sieve.ai/sitemap.xml" };
+}
+
+// app/sitemap.ts
+const pages = ["", "/careers", "/about", "/blog", "/contact", "/partners", "/privacy-policy"];
+export default function sitemap() {
+  return pages.map((p) =&gt; ({ url: `https://sieve.ai${p}` })); // add blog posts from the same source as /blog
+}</pre>
+<p>The check, run on the live site and on the patched routing rules:</p>
+<pre>$ python3 check_hosts.py                      # live, 12 Dec 2026
+pass 0, fail 18
+$ python3 check_hosts.py --simulate rules-patched.json
+pass 18, fail 0</pre>
+<p>One line to prove it after deploy:</p>
+<pre>curl -sI https://www.sieve.ai/careers | grep -iE '^(HTTP|location)'   # expect 308 + location: https://sieve.ai/careers</pre>
+</section>
+
+<section id="demo">
+<div class="kicker">For the job itself</div>
+<h2>Vendor-platform log triage</h2>
+<p>The post describes the day: triage support requests, find root causes in logs, write small scripts for repetitive work, and escalate with "clear evidence and reproduction steps". This tool does the first pass. Paste log lines (plain text or JSON lines). It keeps warnings and errors, strips the parts that change between occurrences (UUIDs, numbers, IPs, quoted values, <code>*_id=</code> tokens) to get a signature, groups by service and signature, and ranks groups by severity × count × vendors affected. Click a group to get an escalation note. Everything runs in this page; nothing is uploaded.</p>
+<div class="grid2">
+<div><label for="log">Log lines</label><textarea id="log" spellcheck="false"></textarea>
+<div class="btns" style="margin-top:.7rem"><button class="btn pri" id="run">Triage</button><button class="btn sec" id="reset">Reset sample</button></div></div>
+<div><div id="sum" class="small"></div><div id="groups"></div><label for="note" style="margin-top:.8rem">Escalation note</label><textarea id="note" style="min-height:9rem" readonly></textarea></div>
+</div>
+<p class="small">The sample log is made up for this page. Self-tests for the triage functions: pass 9, fail 0 in Node.</p>
+</section>
+
+<section id="fit">
+<div class="kicker">Platform Support Engineer · India · remote</div>
+<h2>Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai. Here is how my work lines up with what the post asks for.</p>
+<div class="cards">
+<div class="card"><h3>Troubleshooting production applications and APIs</h3><p>At Taiuo Tech I built skin-analysis workflows for US clients across FastAPI, Next.js and Expo, with photo-quality gates and structured validation of model responses.</p></div>
+<div class="card"><h3>Focused, well-tested fixes</h3><p>On this page: one routing problem, a fix that touches three files, and a check that fails 18 of 18 today and passes 18 of 18 on the patched rules.</p></div>
+<div class="card"><h3>Small scripts that automate repetitive support work</h3><p>My exam-timetable generator reads messy spreadsheets through an LLM-assisted reading plan and runs an independent validator on every schedule it produces, so bad input is caught before anyone sees it.</p></div>
+<div class="card"><h3>Evidence and clean handoffs</h3><p>In my NyayaLens OCR pipeline, conflicting readings go to human review with the confidence and image region attached, the same habit as an escalation with a repro.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>I can overlap with US hours for handoffs and can start immediately.</p></div>
+</div>
+</section>
+
+<section id="cta">
+<h2>Want the host fix shipped this week?</h2>
+<p>I can send it as a pull request with the check wired into CI, or start on the vendor-platform queue directly.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/sieve">code for this page</a></p>
+</section>
+</main>
+<footer class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with Sieve.</footer>
+<script>
+// Support log triage: group error lines by signature, rank by impact, draft an escalation note. No network.
+function signature(msg){
+  return msg.replace(/\b\w*_id=\S+/g,"")
+    .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi,"<uuid>")
+    .replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g,"<ip>")
+    .replace(/\b[0-9a-f]{16,}\b/gi,"<hex>")
+    .replace(/"[^"]*"|'[^']*'/g,"<str>")
+    .replace(/\b\d+(\.\d+)?(ms|s|kb|mb|gb)?\b/gi,"<n>")
+    .replace(/\s+/g," ").trim();
+}
+function parseLine(line){
+  line=line.trim(); if(!line) return null;
+  if(line.startsWith("{")){ try{ const j=JSON.parse(line);
+    return {ts:j.ts||j.time||j.timestamp||"", level:String(j.level||j.severity||"info").toLowerCase(), svc:j.service||j.svc||"", msg:String(j.msg||j.message||""), vendor:j.vendor_id||j.vendor||"" }; }catch(e){} }
+  const m=line.match(/^(\S+T\S+|\d{4}-\d\d-\d\d[ T]\d\d:\d\d:\d\d\S*)\s+(\w+)\s+(?:\[([^\]]+)\]\s+)?(.*)$/);
+  if(m){ const v=(m[4].match(/vendor(?:_id)?[=: ]+([\w-]+)/i)||[])[1]||""; return {ts:m[1], level:m[2].toLowerCase(), svc:m[3]||"", msg:m[4], vendor:v}; }
+  return {ts:"", level:/error|exception|fail/i.test(line)?"error":"info", svc:"", msg:line, vendor:""};
+}
+function triage(text){
+  const rows=text.split(/\n/).map(parseLine).filter(Boolean);
+  const errs=rows.filter(r=>/^(error|err|fatal|crit|critical|warn|warning)$/.test(r.level));
+  const g=new Map();
+  for(const r of errs){ const k=(r.svc?r.svc+": ":"")+signature(r.msg);
+    if(!g.has(k)) g.set(k,{sig:k,level:r.level,count:0,first:r.ts,last:r.ts,vendors:new Set(),example:r.msg});
+    const x=g.get(k); x.count++; if(r.ts&&(!x.first||r.ts<x.first)) x.first=r.ts; if(r.ts&&r.ts>x.last) x.last=r.ts; if(r.vendor) x.vendors.add(r.vendor);
+    if(/error|fatal|crit/.test(r.level)) x.level="error"; }
+  const groups=[...g.values()].map(x=>({...x,vendors:[...x.vendors],score:(x.level==="error"?3:1)*x.count*Math.max(1,x.vendors.size)}))
+    .sort((a,b)=>b.score-a.score);
+  return {total:rows.length, errors:errs.length, groups};
+}
+function escalation(group){
+  return [`Signature: ${group.sig}`, `Seen: ${group.count}x between ${group.first||"?"} and ${group.last||"?"}`,
+    `Vendors affected: ${group.vendors.length?group.vendors.join(", "):"not in the log"}`, `Example: ${group.example}`,
+    `Repro: (fill in) the request or job that produced the example line`, `Next step: (fill in) workaround applied, or the change the core team needs to make`].join("\n");
+}
+
+
+const SAMPLE=`2026-12-12T03:00:01Z ERROR [vendor-sync] payout export failed vendor_id=v-102 status 502 after 3001ms
+2026-12-12T03:01:12Z INFO [vendor-api] GET /vendors/v-102/orders 200 84ms
+2026-12-12T03:02:40Z WARN [vendor-api] slow query 812ms vendor_id=v-102 table=shipments
+2026-12-12T03:05:01Z ERROR [vendor-sync] payout export failed vendor_id=v-117 status 502 after 2950ms
+{"ts":"2026-12-12T03:07:00Z","level":"error","service":"vendor-sync","msg":"payout export failed status 502 after 3100ms","vendor_id":"v-131"}
+2026-12-12T03:09:30Z ERROR [vendor-portal] upload 3f2b1c9e-1a2b-4c3d-8e9f-0123456789ab rejected: missing field "tax_id" vendor_id=v-140
+2026-12-12T03:11:02Z ERROR [vendor-portal] upload 7a1d2e3f-0000-4c3d-8e9f-abcdefabcdef rejected: missing field "bank_iban" vendor_id=v-140
+2026-12-12T03:12:45Z WARN [vendor-api] slow query 1290ms vendor_id=v-117 table=shipments
+2026-12-12T03:15:00Z INFO [vendor-sync] retry scheduled in 300s`;
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+let last=null;
+function run(){
+  last=triage($("log").value);
+  $("sum").textContent=`${last.total} lines, ${last.errors} warnings/errors, ${last.groups.length} groups`;
+  $("groups").innerHTML=last.groups.map((g,i)=>`<div class="grp" data-i="${i}" tabindex="0"><b>${g.count}×</b> <span class="tag ${g.level==="error"?"fail":"note"}">${g.level}</span> ${esc(g.sig)}<div class="small">vendors: ${g.vendors.length?esc(g.vendors.join(", ")):"none in log"} · ${esc(g.first)} → ${esc(g.last)}</div></div>`).join("");
+  document.querySelectorAll(".grp").forEach(el=>{const pick=()=>{document.querySelectorAll(".grp").forEach(x=>x.classList.remove("sel"));el.classList.add("sel");$("note").value=escalation(last.groups[+el.dataset.i]);};el.onclick=pick;el.onkeydown=e=>{if(e.key==="Enter")pick();};});
+  $("note").value=last.groups.length?escalation(last.groups[0]):"";
+  if(last.groups.length) document.querySelector(".grp").classList.add("sel");
+}
+$("run").onclick=run; $("reset").onclick=()=>{$("log").value=SAMPLE;run();};
+$("log").value=SAMPLE; run();
+</script>
+</body>
+</html>
