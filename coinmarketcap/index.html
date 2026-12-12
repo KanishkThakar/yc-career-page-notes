@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The x402 skill sends agents to a host that 404s · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The cmc-x402 agent skill sends every x402 request to pro.coinmarketcap.com, where 4 of 4 documented routes return 404. The server's own 402 response names pro-api.coinmarketcap.com. The x402-mcp-proxy README points MCP clients at a URL that times out. Fix with a lint (7 tests pass) and an in-browser x402 402-response decoder.">
+<meta property="og:title" content="The x402 skill sends agents to a host that 404s.">
+<meta property="og:description" content="11 x402 URLs on the wrong host, 1 unconfigured route, 7 MCP URLs that time out. A one-host docs fix, a CI lint (21 problems before, 0 after) and an x402 response decoder.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/coinmarketcap/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--bg2:#f8fafd;--card:#fff;--line:#eff2f5;--line2:#cfd6e4;--ink:#0d1421;--txt:#222531;--mut:#58667e;--blue:#3861fb;--blue2:#2a4fd6;--green:#16c784;--red:#ea3943;--amber:#f5a623;--r:8px;--font:"Inter",-apple-system,Helvetica,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 var(--font);overflow-x:hidden}
+a{color:var(--blue)}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.25rem}
+.bar{background:var(--ink);color:#cfd6e4;font-size:.78rem;padding:.55rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3rem 0 2.6rem;background:var(--bg2);border-bottom:1px solid var(--line)}
+blockquote{margin:0 0 1.5rem;padding:.9rem 1.1rem;border:1px solid var(--line2);border-left:4px solid var(--blue);background:#fff;border-radius:var(--r);font:.82rem/1.6 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+blockquote cite{display:block;font:normal .76rem var(--font);margin-top:.4rem;color:var(--mut)}
+h1,h2,h3{color:var(--ink);letter-spacing:-.02em}
+h1{font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.1;margin:.2rem 0 1rem;font-weight:700}
+h2{font-size:clamp(1.4rem,3.6vw,2rem);line-height:1.2;margin:0 0 .8rem;font-weight:700}
+h3{font-size:1rem;margin:0 0 .35rem;font-weight:600}
+.lead{font-size:1.05rem;max-width:47rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{display:inline-block;padding:.65rem 1.15rem;border-radius:var(--r);background:var(--blue);color:#fff;font:600 .92rem var(--font);text-decoration:none;border:1px solid var(--blue);cursor:pointer}
+.btn:hover{background:var(--blue2)}
+.btn.alt{background:#fff;color:var(--ink);border-color:var(--line2)}
+.btn.sm{padding:.4rem .8rem;font-size:.84rem}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+section{padding:2.7rem 0;border-top:1px solid var(--line)}
+.kicker{color:var(--blue);font:600 .75rem var(--font);letter-spacing:.08em;text-transform:uppercase;margin:0 0 .5rem}
+.strip{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:1rem 1.1rem;min-width:0}
+.card .n{font:600 .72rem var(--font);color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+code,.mono{font-family:var(--mono);font-size:.84em;overflow-wrap:anywhere}
+.shot{font:.78rem/1.6 var(--mono);background:#0d1421;color:#e6e9f0;border-radius:var(--r);padding:.75rem;overflow-wrap:anywhere;margin:.5rem 0}
+.bad{color:var(--red);font-weight:600}.good{color:var(--green);font-weight:600}
+pre{background:#0d1421;color:#e6e9f0;border-radius:var(--r);padding:.9rem 1rem;overflow-x:auto;font:.76rem/1.55 var(--mono);max-width:100%}
+.tbl{overflow-x:auto;border:1px solid var(--line2);border-radius:var(--r);margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:36rem}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);background:var(--bg2)}
+details{border:1px solid var(--line2);border-radius:var(--r);padding:.7rem 1rem;margin:.8rem 0;background:#fff}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.3rem 0}
+.demo{background:var(--bg2);border:1px solid var(--line2);border-radius:var(--r);padding:1.1rem;margin-top:1rem}
+label{font:600 .78rem var(--font);color:var(--mut);display:block;margin:.8rem 0 .3rem}
+textarea{width:100%;background:#fff;color:var(--ink);border:1px solid var(--line2);border-radius:var(--r);padding:.6rem;font:.76rem/1.5 var(--mono);min-height:8rem}
+.out{font-size:.86rem;margin-top:.7rem;overflow-wrap:anywhere}
+.pill{display:inline-block;padding:.05rem .45rem;border-radius:999px;font-size:.72rem;font-weight:600;background:#eef2ff;color:var(--blue)}
+.pill.base{background:#e8f7ff;color:#0a6ebd}.pill.bnb{background:#fff6e0;color:#a26b00}
+.grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.cta{background:var(--ink);color:#e6e9f0;border-radius:var(--r);padding:1.5rem}
+.cta h2{color:#fff}.cta a{color:#9fb4ff}
+footer{padding:2rem 0 3rem;color:var(--mut);font-size:.8rem;border-top:1px solid var(--line)}
+.small{font-size:.86rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with CoinMarketCap</span><span>Kanishk Thakar · 12 Dec 2026 · for AI Agentic Trading Expert</span></div></div>
+
+<header class="hero"><div class="wrap">
+<blockquote>Base URL: `https://pro.coinmarketcap.com`<br>GET https://pro.coinmarketcap.com/x402/v3/cryptocurrency/quotes/latest?id=1,1027<cite>— OpenCMC/skills-for-ai-agents-by-CoinMarketCap, skills/cmc-x402/references/endpoints.md</cite></blockquote>
+<h1>An agent that follows the x402 skill gets a 404 page, not a 402.</h1>
+<p class="lead">The cmc-x402 skill sends every x402 request to <code>pro.coinmarketcap.com</code>. On that host, 4 of 4 documented x402 routes return a 404 HTML page. Your server’s own 402 response says the resource lives on <code>pro-api.coinmarketcap.com</code>. One documented route (<code>listing/latest</code>) isn’t configured even there. The x402-mcp-proxy README also points MCP clients at <code>pro.coinmarketcap.com/x402/mcp</code>, where an MCP initialize times out (504), while the repo’s own example config uses <code>mcp.coinmarketcap.com/x402/mcp</code>, which answers. I wrote the docs fix and a CI lint (21 problems before, 0 after; 7 tests pass). For the role itself I built an x402 402-response decoder that turns the payment-required body into something an agent developer can read.</p>
+<div class="btns"><a class="btn" href="#demo">Try the 402 decoder</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div></header>
+
+<section><div class="wrap">
+<p class="kicker">Live evidence · 12 Dec 2026, 08:51 and 08:52 IST (two runs, same result)</p>
+<div class="strip">
+<div class="card"><div class="n">Route 1 of 4 · documented host</div><div class="shot">GET https://pro.coinmarketcap.com/x402/v3/cryptocurrency/quotes/latest<br><span class="bad">404 text/html</span></div><p class="small">Same request on pro-api.coinmarketcap.com: <span class="good">402 application/json</span> with 7 payment options.</p></div>
+<div class="card"><div class="n">Route 2 of 4 · listing/latest</div><div class="shot">GET https://pro-api.coinmarketcap.com/x402/v3/cryptocurrency/listing/latest<br><span class="bad">"error":"Path not configured for x402 payment"</span>, accepts: []</div><p class="small"><code>listings/latest</code> (plural, as in the Pro API) is configured.</p></div>
+<div class="card"><div class="n">MCP · x402-mcp-proxy README (6 lines + .env.example)</div><div class="shot">POST https://pro.coinmarketcap.com/x402/mcp initialize → <span class="bad">504 Gateway Time-out</span><br>POST https://mcp.coinmarketcap.com/x402/mcp initialize → <span class="good">200 text/event-stream</span></div><p class="small">The second URL is the one in the repo’s own x402-mcps.example.json.</p></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>21 x402 references in two official repos. None works as written.</h2>
+<p>I took every x402 URL and path in the cmc-x402 skill (SKILL.md, endpoints.md, payment-details.md) and in the x402-mcp-proxy README and .env.example, and requested each one without a payment header. This is a plain GET (or an MCP initialize), so nothing is paid. A configured x402 route answers <code>402</code> with a list of payment options. An unconfigured one answers <code>402</code> with an empty list and “Path not configured”. A wrong host answers with the website’s 404 page.</p>
+<p>The REST examples all use <code>pro.coinmarketcap.com</code>, the dashboard host. The server names <code>https://pro-api.coinmarketcap.com/x402/…</code> as the resource URL in its own 402 body, so that’s where an x402 client has to send the request. For MCP, the proxy README and the example JSON in the same repo disagree, and only the example JSON works.</p>
+<div class="tbl"><table>
+<tr><th>Checked 12 Dec 2026</th><th>As documented</th><th>Working / fixed</th></tr>
+<tr><td>REST host</td><td class="bad">pro.coinmarketcap.com → 404 on 4 of 4 routes</td><td class="good">pro-api.coinmarketcap.com → 402 with payment options</td></tr>
+<tr><td>Listings path</td><td class="bad">/x402/v3/cryptocurrency/listing/latest → “Path not configured”</td><td class="good">/x402/v3/cryptocurrency/listings/latest → configured</td></tr>
+<tr><td>MCP URL</td><td class="bad">pro.coinmarketcap.com/x402/mcp → 504</td><td class="good">mcp.coinmarketcap.com/x402/mcp → 200 (MCP initialize)</td></tr>
+<tr><td>Lint problems</td><td class="bad">21 (11 REST host, 3 route, 7 MCP URL)</td><td class="good">0</td></tr>
+<tr><td>Payment options in the live 402</td><td>skill: “$0.01 USDC per request on Base”</td><td>7 options: 1 on Base (USDC, 0.01), 6 on BNB Chain (USDC, USDT, USD1, United Stables)</td></tr>
+</table></div>
+<details><summary>Full audit (passive) · scope and results</summary>
+<ul>
+<li><b>x402 routes:</b> 4 distinct documented paths, each requested on both hosts, twice (08:51 and 08:52 IST). Documented host: 4/4 return 404. pro-api: 3/4 configured, 1/4 “Path not configured”. Note that pro-api answers 402 for any /x402 path, including made-up ones, so I report “configured” only when the 402 body lists payment options.</li>
+<li><b>Endpoint coverage:</b> 63 distinct non-x402 API paths referenced across the 8 skills, checked against <code>coinmarketcap-openapi</code> (112 Pro + 35 keyless paths). 63 of 63 exist in the spec.</li>
+<li><b>Links:</b> 204 unique URLs across the skills repo, CMC-Skillhub-Composer, CoinMarketCap-CLI and x402-mcp-proxy docs (concurrency 4). 0 real broken links. The 12 non-200s are placeholders (user-123.jpg, example.com, an elided <code>news/...</code>), an OAuth callback, a raw.githubusercontent prefix, and MCP endpoints that answer 405 to GET, as they should.</li>
+<li><b>robots.txt:</b> <code>Content-Signal: search=yes, ai-train=no, ai-input=yes</code>, so agents are invited to read the site, which makes skill accuracy matter more.</li>
+<li><b>Passive security hygiene (coinmarketcap.com/api/):</b> HSTS with includeSubdomains; CSP with frame-ancestors; X-Frame-Options SAMEORIGIN; Referrer-Policy origin-when-cross-origin. /.well-known/security.txt returns 404. Nothing sensitive is published here, and no payment was attempted.</li>
+</ul></details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Point x402 at pro-api and MCP at mcp.coinmarketcap.com.</h2>
+<p>Three files in the skill and two in the proxy change. Every <code>https://pro.coinmarketcap.com/x402/…</code> REST example becomes <code>https://pro-api.coinmarketcap.com/x402/…</code>, the base URL line follows, <code>listing/latest</code> becomes <code>listings/latest</code>, and the proxy’s MCP URL becomes the one its example JSON already uses. Prices, parameters and the payment flow are untouched.</p>
+<p>The lint keeps it that way. It knows the two hosts and the four routes the server answers with payment options, and it fails CI when a doc drifts. When a new x402 route ships, add it to <code>ROUTES</code> in the same PR.</p>
+<pre>-Base URL: `https://pro.coinmarketcap.com`
++Base URL: `https://pro-api.coinmarketcap.com`
+-Use `/x402/v3/cryptocurrency/listing/latest` with limit parameter.
++Use `/x402/v3/cryptocurrency/listings/latest` with limit parameter.
+-      "url": "https://pro.coinmarketcap.com/x402/mcp",
++      "url": "https://mcp.coinmarketcap.com/x402/mcp",</pre>
+<pre># check_x402_docs.py (CI): fail on wrong x402 host, wrong MCP URL, or an unconfigured route
+REST_HOST, MCP_URL = 'https://pro-api.coinmarketcap.com', 'https://mcp.coinmarketcap.com/x402/mcp'
+ROUTES = {'/x402/v3/cryptocurrency/quotes/latest', '/x402/v3/cryptocurrency/listings/latest',
+          '/x402/v1/dex/search', '/x402/v4/dex/pairs/quotes/latest'}
+URL  = re.compile(r'https://[a-z0-9.-]*coinmarketcap\.com(/x402/[A-Za-z0-9_/\-]+)')
+PATH = re.compile(r'(?&lt;![\w.])(/x402/v\d/[a-z0-9_/\-]+)')
+def lint(text):
+    errs = []
+    for m in URL.finditer(text):
+        full, path = m.group(0), m.group(1).rstrip('/')
+        if path == '/x402/mcp':
+            if full != MCP_URL: errs.append(f'MCP URL {full} -&gt; use {MCP_URL}')
+        elif not full.startswith(REST_HOST + '/'): errs.append(f'REST host in {full} -&gt; use {REST_HOST}')
+    for m in PATH.finditer(text):
+        if m.group(1).rstrip('/') not in ROUTES: errs.append(f'unknown x402 route {m.group(1)}')
+    return errs</pre>
+<pre>$ python3 -m unittest -v test_check_x402_docs
+test_new_mcp ... ok          test_new_rest_host ... ok
+test_non_x402_ignored ... ok test_old_mcp ... ok
+test_old_rest_host ... ok    test_plural_listings ... ok
+test_singular_listing ... ok
+Ran 7 tests · pass 7, fail 0
+
+$ python3 check_x402_docs.py skills/cmc-x402 x402-mcp-proxy    # today
+21 problem(s)
+$ python3 check_x402_docs.py skills/cmc-x402 x402-mcp-proxy    # with the fix
+0 problem(s)</pre>
+<p class="small">One-line proof after the fix merges (prints 402, not 404):</p>
+<pre>curl -s -o /dev/null -w '%{http_code}\n' "$(grep -o 'https://[^ `]*x402/v3/cryptocurrency/quotes/latest' skills/cmc-x402/SKILL.md | head -1)"</pre>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>Read a 402 the way an agent developer needs to.</h2>
+<p>When a skill call fails, the first question is “what did the server actually ask for?”. The answer sits in a base64 <code>payment-required</code> header or a JSON body full of chain IDs, contract addresses and 18-decimal integers. Paste either one below. It decodes it, names the networks and tokens, converts amounts to dollars, and checks it against what the skill promises. The sample is the real 402 for quotes/latest that I captured on 12 Dec. Nothing leaves the page and nothing is paid.</p>
+<div class="demo">
+<div class="btns" style="margin-top:0"><button class="btn sm" id="sample">Load the live quotes/latest 402</button><button class="btn sm alt" id="bad">Load the listing/latest 402</button></div>
+<label for="in">402 body (JSON) or payment-required header (base64)</label>
+<textarea id="in" spellcheck="false"></textarea>
+<div class="out" id="out">Paste a 402 or load a sample.</div>
+</div>
+<details><summary>Paste-in docs lint (the CI check, in the browser)</summary><label for="md">Markdown</label><textarea id="md" spellcheck="false">Base URL: `https://pro.coinmarketcap.com`
+GET https://pro.coinmarketcap.com/x402/v3/cryptocurrency/quotes/latest?id=1,1027
+Use `/x402/v3/cryptocurrency/listing/latest` with limit parameter.
+"url": "https://pro.coinmarketcap.com/x402/mcp"</textarea><div class="out" id="mdout"></div></details>
+<details><summary>How it works</summary><p>It accepts x402 v2 bodies (<code>accepts[]</code> with <code>network</code>, <code>asset</code>, <code>amount</code>, <code>extra</code>) or the base64 header. Networks are CAIP-2 IDs (eip155:8453 = Base, eip155:56 = BNB Chain). Decimals come from a small table of the assets in your live response: USDC on Base has 6, and the BNB Chain stablecoins have 18. An asset it doesn’t know is shown raw rather than guessed. It flags an empty <code>accepts</code> (“route not configured”), a resource host other than pro-api, and payment options that the skill doesn’t mention.</p></details>
+</div></section>
+
+<section><div class="wrap">
+<p class="kicker">AI Agentic Trading Expert · remote (Global)</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build agent and data pipelines and the checks around them.</p>
+<div class="grid">
+<div class="card"><h3>“AI agent systems, hands-on: function calling, tool use, MCP”</h3><p>I built Human Graph voice agents on Ollama with Playwright tools, approval steps and receipts for every action. This page tests your MCP endpoints with a real initialize call.</p></div>
+<div class="card"><h3>“Build evaluation harnesses that measure skill accuracy”</h3><p>My Hindi voice LoRA lab reports WER, CER and timing for each run, and my timetable generator ships with an independent validator. The lint here is the same idea for skill docs.</p></div>
+<div class="card"><h3>“Developer-product instincts … why most developer docs are bad”</h3><p>The bug above isn’t in the API. It’s in the doc an agent reads before it calls the API. I check docs by running them.</p></div>
+<div class="card"><h3>“Every painful integration becomes a docs page or a helper API”</h3><p>At Taiuo Tech I build FastAPI + Next.js workflows for US clients with structured response validation, which is the helper layer between a model and an API.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>I can overlap with Asia, EU or US hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap"><div class="cta">
+<h2 style="margin-top:0">Want the x402 skill and proxy fixed this week?</h2>
+<p>I can send the two PRs (skill and proxy README), the CI lint, and a route-coverage eval that runs on every skill release.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/KanishkThakar/yc-career-page-notes/tree/main/coinmarketcap">code for this page</a></p>
+</div></div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with CoinMarketCap. CoinMarketCap did not commission or review it.</div></footer>
+
+<script>
+const LIVE={"x402Version":2,"resource":{"url":"https://pro-api.coinmarketcap.com/x402/v3/cryptocurrency/quotes/latest","description":"Get the latest market quotes for one or more cryptocurrencies.","mimeType":"application/json"},"accepts":[{"scheme":"exact","network":"eip155:56","asset":"0xcE24439F2D9C6a2289F741120FE202248B666666","payTo":"0x3C5f3a6cE224BB89D72f5EB4232ecC27F67B3eeA","maxTimeoutSeconds":30,"extra":{"name":"United Stables","version":"1","x402PaymentConfigId":"69ef242e50455dcce02f3061","assetTransferMethod":"permit2-exact","signerAddress":"0x34F7a661160780Ce1346e6D7B96D2bE244590899","spenderAddress":"0x3038f7ac3b4D1a3fe886BdCB5cD01e9f6BDd8633"},"amount":"10000000000000000"},{"scheme":"exact","network":"eip155:56","asset":"0xcE24439F2D9C6a2289F741120FE202248B666666","payTo":"0x3C5f3a6cE224BB89D72f5EB4232ecC27F67B3eeA","maxTimeoutSeconds":30,"extra":{"name":"United Stables","version":"1","x402PaymentConfigId":"69ef242e50455dcce02f2e77","assetTransferMethod":"eip3009","signerAddress":"0x34F7a661160780Ce1346e6D7B96D2bE244590899"},"amount":"10000000000000000"},{"scheme":"exact","network":"eip155:8453","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","payTo":"0x3C5f3a6cE224BB89D72f5EB4232ecC27F67B3eeA","maxTimeoutSeconds":30,"extra":{"name":"USD Coin","version":"2","x402PaymentConfigId":"699dbab79f32ffde650104aa","assetTransferMethod":"eip3009"},"amount":"10000"},{"scheme":"exact","network":"eip155:56","asset":"0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d","payTo":"0x3C5f3a6cE224BB89D72f5EB4232ecC27F67B3eeA","maxTimeoutSeconds":30,"extra":{"name":"USD Coin","version":"1","x402PaymentConfigId":"69ef242f50455dcce02f4530","assetTransferMethod":"permit2-exact","signerAddress":"0x34F7a661160780Ce1346e6D7B96D2bE244590899","spenderAddress":"0x3038f7ac3b4D1a3fe886BdCB5cD01e9f6BDd8633"},"amount":"10000000000000000"},{"scheme":"exact","network":"eip155:56","asset":"0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d","payTo":"0x3C5f3a6cE224BB89D72f5EB4232ecC27F67B3eeA","maxTimeoutSeconds":30,"extra":{"name":"World Liberty Financial USD","version":"1","x402PaymentConfigId":"6a0c0019f37d0e2f6c9a3610","assetTransferMethod":"permit2-exact","signerAddress":"0x34F7a661160780Ce1346e6D7B96D2bE244590899","spenderAddress":"0x3038f7ac3b4D1a3fe886BdCB5cD01e9f6BDd8633"},"amount":"10000000000000000"},{"scheme":"exact","network":"eip155:56","asset":"0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d","payTo":"0x3C5f3a6cE224BB89D72f5EB4232ecC27F67B3eeA","maxTimeoutSeconds":30,"extra":{"name":"World Liberty Financial USD","version":"1","x402PaymentConfigId":"6a0c0062f37d0e2f6c9a3612","assetTransferMethod":"eip3009","signerAddress":"0x34F7a661160780Ce1346e6D7B96D2bE244590899"},"amount":"10000000000000000"},{"scheme":"exact","network":"eip155:56","asset":"0x55d398326f99059fF775485246999027B3197955","payTo":"0x3C5f3a6cE224BB89D72f5EB4232ecC27F67B3eeA","maxTimeoutSeconds":30,"extra":{"name":"Tether USD","version":"1","x402PaymentConfigId":"69ef242f50455dcce02f3c2f","assetTransferMethod":"permit2-exact","signerAddress":"0x34F7a661160780Ce1346e6D7B96D2bE244590899","spenderAddress":"0x3038f7ac3b4D1a3fe886BdCB5cD01e9f6BDd8633"},"amount":"10000000000000000"}],"error":"Payment required"};
+const NOTCONF={"x402Version":2,"resource":{"url":"https://pro-api.coinmarketcap.com/x402/v3/cryptocurrency/listing/latest","mimeType":"application/json"},"accepts":[],"error":"Path not configured for x402 payment"};
+const NET={"eip155:8453":["Base","base"],"eip155:56":["BNB Chain","bnb"],"eip155:1":["Ethereum",""],"eip155:84532":["Base Sepolia","base"]};
+const DEC={"eip155:8453|0x833589fcd6edb6e08f4c7c32d4f71b54bda02913":6,"eip155:56|0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d":18,"eip155:56|0x55d398326f99059ff775485246999027b3197955":18,"eip155:56|0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d":18,"eip155:56|0xce24439f2d9c6a2289f741120fe202248b666666":18};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const short=a=>a&&a.length>14?a.slice(0,6)+'…'+a.slice(-4):a;
+function units(amount,dec){if(dec==null)return null;const s=BigInt(amount).toString().padStart(dec+1,'0');const i=s.slice(0,s.length-dec),f=s.slice(s.length-dec).replace(/0+$/,'');return f?i+'.'+f:i;}
+function parse(txt){txt=txt.trim();if(!txt)return null;if(txt[0]!=='{'){try{txt=atob(txt.replace(/\s+/g,''));}catch(e){throw new Error('Not JSON and not valid base64.');}}return JSON.parse(txt);}
+function render(){const o=document.getElementById('out');let j;try{j=parse(document.getElementById('in').value);}catch(e){o.innerHTML='<span class="bad">'+esc(e.message)+'</span>';return;}if(!j){o.textContent='Paste a 402 or load a sample.';return;}
+ const notes=[];const url=(j.resource&&j.resource.url)||'';
+ if(url&&!url.startsWith('https://pro-api.coinmarketcap.com/'))notes.push('<span class="bad">Resource host is not pro-api.coinmarketcap.com.</span>');
+ if(!j.accepts||!j.accepts.length){o.innerHTML=`<p><b>Resource</b> <code>${esc(url)}</code></p><p class="bad">No payment options: ${esc(j.error||'empty accepts')}. This route is not configured for x402, so no client can pay for it. Check the path (for example listing → listings).</p>`;return;}
+ let base=0,rows='';
+ for(const a of j.accepts){const n=NET[a.network]||[a.network,''];if(a.network==='eip155:8453')base++;const d=DEC[(a.network+'|'+String(a.asset).toLowerCase())];const u=units(a.amount,d);
+  rows+=`<tr><td><span class="pill ${n[1]}">${esc(n[0])}</span></td><td>${esc((a.extra&&a.extra.name)||'?')}<br><code>${esc(short(a.asset))}</code></td><td>${u!=null?'<b>'+esc(u)+'</b>':'<code>'+esc(a.amount)+'</code> (decimals unknown)'}</td><td>${esc((a.extra&&a.extra.assetTransferMethod)||'')}</td><td><code>${esc(short(a.payTo))}</code></td><td>${esc(a.maxTimeoutSeconds||'')}s</td></tr>`;}
+ const others=j.accepts.length-base;
+ notes.push(`Skill says “$0.01 USDC per request on Base”. Server offers <b>${j.accepts.length}</b> options: ${base} on Base, ${others} elsewhere${others?' (the skill could mention them)':''}.`);
+ o.innerHTML=`<p><b>Resource</b> <code>${esc(url)}</code><br>${esc((j.resource&&j.resource.description)||'')}</p><div class="tbl"><table><tr><th>Network</th><th>Asset</th><th>Price</th><th>Transfer</th><th>Pay to</th><th>Timeout</th></tr>${rows}</table></div><p>${notes.join('<br>')}</p>`;}
+document.getElementById('in').addEventListener('input',render);
+document.getElementById('sample').onclick=()=>{document.getElementById('in').value=JSON.stringify(LIVE,null,1);render();};
+document.getElementById('bad').onclick=()=>{document.getElementById('in').value=JSON.stringify(NOTCONF);render();};
+const REST='https://pro-api.coinmarketcap.com',MCP='https://mcp.coinmarketcap.com/x402/mcp';
+const ROUTES=new Set(['/x402/v3/cryptocurrency/quotes/latest','/x402/v3/cryptocurrency/listings/latest','/x402/v1/dex/search','/x402/v4/dex/pairs/quotes/latest']);
+function lint(t){const e=[];for(const m of t.matchAll(/https:\/\/[a-z0-9.-]*coinmarketcap\.com(\/x402\/[A-Za-z0-9_\/\-]+)/g)){const full=m[0],p=m[1].replace(/\/$/,'');if(p==='/x402/mcp'){if(full!==MCP)e.push(`MCP URL ${full} → use ${MCP}`);}else if(!full.startsWith(REST+'/'))e.push(`REST host in ${full} → use ${REST}`);}
+ for(const m of t.matchAll(/(?<![\w.])(\/x402\/v\d\/[a-z0-9_\/\-]+)/g)){if(!ROUTES.has(m[1].replace(/\/$/,'')))e.push(`unknown x402 route ${m[1]}`);}return e;}
+function runLint(){const e=lint(document.getElementById('md').value);document.getElementById('mdout').innerHTML=e.length?e.map(x=>'<span class="bad">✗</span> '+esc(x)).join('<br>')+`<br><b>${e.length} problem(s)</b>`:'<span class="good">0 problem(s)</span>';}
+document.getElementById('md').addEventListener('input',runLint);runLint();
+</script>
+</body>
+</html>

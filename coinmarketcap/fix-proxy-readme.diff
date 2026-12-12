@@ -1,0 +1,67 @@
+--- x402-mcp-proxy/README.md	2026-12-12 08:50:34
++++ fixed/proxy/README.md	2026-12-12 08:54:22
+@@ -35,7 +35,7 @@
+ {
+   "x402mcpServers": [
+     {
+-      "url": "https://pro.coinmarketcap.com/x402/mcp",
++      "url": "https://mcp.coinmarketcap.com/x402/mcp",
+       "prefix": "cmc"
+     },
+     {
+@@ -52,7 +52,7 @@
+ Or pass it as an environment variable (prefix, url pairs):
+ 
+ ```bash
+-export X402_REMOTE_MCPS="cmc,https://pro.coinmarketcap.com/x402/mcp"
++export X402_REMOTE_MCPS="cmc,https://mcp.coinmarketcap.com/x402/mcp"
+ ```
+ 
+ ### 3. Configure Wallet
+@@ -91,7 +91,7 @@
+       "args": ["/path/to/x402-mcp-proxy/dist/index.js"],
+       "env": {
+         "EVM_PRIVATE_KEY": "0x...",
+-        "X402_REMOTE_MCPS": "cmc,https://pro.coinmarketcap.com/x402/mcp"
++        "X402_REMOTE_MCPS": "cmc,https://mcp.coinmarketcap.com/x402/mcp"
+       }
+     }
+   }
+@@ -108,7 +108,7 @@
+       "args": ["/path/to/x402-mcp-proxy/dist/index.js"],
+       "env": {
+         "EVM_PRIVATE_KEY": "0x...",
+-        "X402_REMOTE_MCPS": "cmc,https://pro.coinmarketcap.com/x402/mcp"
++        "X402_REMOTE_MCPS": "cmc,https://mcp.coinmarketcap.com/x402/mcp"
+       }
+     }
+   }
+@@ -134,7 +134,7 @@
+ **Env var format** — prefix/url pairs, no headers support:
+ 
+ ```json
+-["cmc", "https://pro.coinmarketcap.com/x402/mcp"]
++["cmc", "https://mcp.coinmarketcap.com/x402/mcp"]
+ ```
+ 
+ **Config file format** — full control with headers. Set `"x402": false` on remotes that never charge (e.g. API-key auth) so the proxy never signs a payment for them:
+@@ -144,7 +144,7 @@
+   "x402mcpServers": [
+     {
+       "prefix": "cmc",
+-      "url": "https://pro.coinmarketcap.com/x402/mcp"
++      "url": "https://mcp.coinmarketcap.com/x402/mcp"
+     },
+     {
+       "prefix": "other",
+--- x402-mcp-proxy/.env.example	2026-12-12 08:50:34
++++ fixed/proxy/.env.example	2026-12-12 08:54:22
+@@ -9,7 +9,7 @@
+ # X402_ALLOWED_ASSETS=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913,EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
+ 
+ # Remote MCPs — prefix,url pairs (alternative to x402-mcps.json config file)
+-# X402_REMOTE_MCPS=cmc,https://pro.coinmarketcap.com/x402/mcp
++# X402_REMOTE_MCPS=cmc,https://mcp.coinmarketcap.com/x402/mcp
+ 
+ # Path to config file (default: x402-mcps.json in project root; relative paths resolve against project root)
+ # X402_CONFIG=./x402-mcps.json

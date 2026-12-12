@@ -1,0 +1,120 @@
+diff -ru skills-for-ai-agents-by-CoinMarketCap/skills/cmc-x402/SKILL.md fixed/skills/skills/cmc-x402/SKILL.md
+--- skills-for-ai-agents-by-CoinMarketCap/skills/cmc-x402/SKILL.md	2026-12-12 08:50:16
++++ fixed/skills/skills/cmc-x402/SKILL.md	2026-12-12 08:54:22
+@@ -33,7 +33,7 @@
+ Example: Get BTC and ETH prices for a portfolio tracker.
+ 
+ **List top cryptocurrencies:**
+-Use `/x402/v3/cryptocurrency/listing/latest` with limit parameter.
++Use `/x402/v3/cryptocurrency/listings/latest` with limit parameter.
+ Example: Display top 100 coins ranked by market cap.
+ 
+ **Search for DEX tokens:**
+@@ -77,7 +77,7 @@
+ });
+ 
+ const response = await client.get(
+-  "https://pro.coinmarketcap.com/x402/v3/cryptocurrency/quotes/latest",
++  "https://pro-api.coinmarketcap.com/x402/v3/cryptocurrency/quotes/latest",
+   { params: { symbol: "BTC,ETH" } }
+ );
+ 
+@@ -86,12 +86,12 @@
+ 
+ ## Endpoints
+ 
+-Base URL: `https://pro.coinmarketcap.com`
++Base URL: `https://pro-api.coinmarketcap.com`
+ 
+ | Endpoint | Path | Use For |
+ |----------|------|---------|
+ | Quotes | `/x402/v3/cryptocurrency/quotes/latest` | Current prices for specific coins |
+-| Listings | `/x402/v3/cryptocurrency/listing/latest` | Top coins by market cap |
++| Listings | `/x402/v3/cryptocurrency/listings/latest` | Top coins by market cap |
+ | DEX Search | `/x402/v1/dex/search` | Find DEX tokens by keyword |
+ | DEX Pairs | `/x402/v4/dex/pairs/quotes/latest` | DEX pair trading data |
+ 
+diff -ru skills-for-ai-agents-by-CoinMarketCap/skills/cmc-x402/references/endpoints.md fixed/skills/skills/cmc-x402/references/endpoints.md
+--- skills-for-ai-agents-by-CoinMarketCap/skills/cmc-x402/references/endpoints.md	2026-12-12 08:50:16
++++ fixed/skills/skills/cmc-x402/references/endpoints.md	2026-12-12 08:54:22
+@@ -2,7 +2,7 @@
+ 
+ Full parameter reference for all x402 endpoints. These endpoints mirror the standard CMC Pro API.
+ 
+-Base URL: `https://pro.coinmarketcap.com`
++Base URL: `https://pro-api.coinmarketcap.com`
+ 
+ ---
+ 
+@@ -29,8 +29,8 @@
+ ### Example
+ 
+ ```
+-GET https://pro.coinmarketcap.com/x402/v3/cryptocurrency/quotes/latest?id=1,1027
+-GET https://pro.coinmarketcap.com/x402/v3/cryptocurrency/quotes/latest?symbol=BTC,ETH
++GET https://pro-api.coinmarketcap.com/x402/v3/cryptocurrency/quotes/latest?id=1,1027
++GET https://pro-api.coinmarketcap.com/x402/v3/cryptocurrency/quotes/latest?symbol=BTC,ETH
+ ```
+ 
+ ### Returns
+@@ -41,7 +41,7 @@
+ 
+ ## Cryptocurrency Listings Latest
+ 
+-**Path:** `GET /x402/v3/cryptocurrency/listing/latest`
++**Path:** `GET /x402/v3/cryptocurrency/listings/latest`
+ 
+ Returns a paginated list of all active cryptocurrencies ranked by market cap.
+ 
+@@ -65,8 +65,8 @@
+ ### Example
+ 
+ ```
+-GET https://pro.coinmarketcap.com/x402/v3/cryptocurrency/listing/latest?start=1&limit=10
+-GET https://pro.coinmarketcap.com/x402/v3/cryptocurrency/listing/latest?limit=100&sort=volume_24h
++GET https://pro-api.coinmarketcap.com/x402/v3/cryptocurrency/listings/latest?start=1&limit=10
++GET https://pro-api.coinmarketcap.com/x402/v3/cryptocurrency/listings/latest?limit=100&sort=volume_24h
+ ```
+ 
+ ### Returns
+@@ -95,8 +95,8 @@
+ ### Example
+ 
+ ```
+-GET https://pro.coinmarketcap.com/x402/v1/dex/search?q=pepe
+-GET https://pro.coinmarketcap.com/x402/v1/dex/search?q=bonk&network_slug=solana
++GET https://pro-api.coinmarketcap.com/x402/v1/dex/search?q=pepe
++GET https://pro-api.coinmarketcap.com/x402/v1/dex/search?q=bonk&network_slug=solana
+ ```
+ 
+ ### Returns
+@@ -124,8 +124,8 @@
+ ### Example
+ 
+ ```
+-GET https://pro.coinmarketcap.com/x402/v4/dex/pairs/quotes/latest?pair_address=0x...
+-GET https://pro.coinmarketcap.com/x402/v4/dex/pairs/quotes/latest?pair_address=0x...&network_slug=ethereum
++GET https://pro-api.coinmarketcap.com/x402/v4/dex/pairs/quotes/latest?pair_address=0x...
++GET https://pro-api.coinmarketcap.com/x402/v4/dex/pairs/quotes/latest?pair_address=0x...&network_slug=ethereum
+ ```
+ 
+ ### Returns
+diff -ru skills-for-ai-agents-by-CoinMarketCap/skills/cmc-x402/references/payment-details.md fixed/skills/skills/cmc-x402/references/payment-details.md
+--- skills-for-ai-agents-by-CoinMarketCap/skills/cmc-x402/references/payment-details.md	2026-12-12 08:50:16
++++ fixed/skills/skills/cmc-x402/references/payment-details.md	2026-12-12 08:54:22
+@@ -73,13 +73,13 @@
+ 
+ ```bash
+ # Step 1: Get the 402 response with payment requirements
+-curl -s -D - 'https://pro.coinmarketcap.com/x402/v1/dex/search?q=bnb'
++curl -s -D - 'https://pro-api.coinmarketcap.com/x402/v1/dex/search?q=bnb'
+ 
+ # Step 2: Sign the payment using your x402 client or custom implementation
+ 
+ # Step 3: Retry with the payment signature
+ curl --request GET \
+-  --url 'https://pro.coinmarketcap.com/x402/v1/dex/search?q=bnb' \
++  --url 'https://pro-api.coinmarketcap.com/x402/v1/dex/search?q=bnb' \
+   -H 'PAYMENT-SIGNATURE: <base64-encoded-payment-payload>'
+ ```
+ 
