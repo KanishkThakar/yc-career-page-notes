@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your four open roles tell search engines not to index them · a job sample by Kanishk Thakar</title>
+<meta name="description" content="All 4 job pages linked from shapeblue.com/careers send robots 'noindex, follow', have no canonical, are missing from the sitemap and carry no JobPosting data (check: pass 0, fail 4). A Yoast setting plus JobPosting fix tested on saved copies (pass 4, fail 0), a passive audit, and an in-browser CloudStack API request signer and signature debugger.">
+<meta property="og:title" content="ShapeBlue's four open roles tell search engines not to index them.">
+<meta property="og:description" content="A fix with a check (pass 4, fail 0 on patched copies) and an in-browser CloudStack API signer and signature-mismatch debugger. Job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/shapeblue/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d0d0d;--ink2:#08111f;--blue:#199cd8;--blue2:#1863dc;--grey:#d0d0d0;--body:#3c3c3c;--mute:#6b6b6b;--line:#e3e3e3;--soft:#f5f8fa;--red:#c62828;--green:#1b7f3b;--warn:#a65d00;--r:6px;--sans:"Montserrat","Helvetica",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--body);font:16px/1.65 var(--sans)}
+a{color:var(--blue2)}a:hover{color:var(--ink)}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{background:var(--ink);color:#bdbdbd;font:500 .76rem/1.5 var(--mono);padding:.6rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}.bar b{color:#fff}
+h1,h2,h3{color:var(--ink);line-height:1.15;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(1.85rem,5vw,3rem);font-weight:800;margin:.9rem 0 1rem}
+h2{font-size:clamp(1.45rem,3.5vw,2.1rem);font-weight:800;margin:.4rem 0 1rem}
+h3{font-size:1.02rem;font-weight:700;margin:0 0 .4rem}
+.kicker{font:600 .74rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--blue)}
+section{padding:3.4rem 0;border-bottom:1px solid var(--line)}
+.hero{background:linear-gradient(135deg,var(--ink2),#0f2742 70%,#14507a);color:#d9e4ee;border:0}
+.hero h1{color:#fff}.hero .lead{color:#e4edf5}
+.quote{font:.86rem/1.6 var(--mono);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-left:3px solid var(--blue);border-radius:var(--r);padding:.9rem 1rem;color:#fff;white-space:pre-wrap;word-break:break-word}
+.qsrc{font-size:.82rem;color:#aebfcf;margin:.45rem 0 0}.qsrc a{color:#7fcff3}
+.lead{font-size:1.06rem;max-width:46rem}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem}
+.btn{display:inline-block;padding:.7rem 1.25rem;border-radius:var(--r);font-weight:700;text-decoration:none;font-size:.92rem;border:2px solid transparent;cursor:pointer;font-family:var(--sans)}
+.btn.p{background:var(--blue);color:#fff}.btn.p:hover{background:var(--blue2);color:#fff}
+.btn.s{border-color:#fff;color:#fff;background:transparent}.btn.s:hover{background:#fff;color:var(--ink)}
+.btn.o{border-color:var(--ink);color:var(--ink);background:#fff}.btn.o:hover{border-color:var(--blue);color:var(--blue2)}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:#eef4f8;border-radius:4px;padding:.08rem .35rem;color:var(--ink);overflow-wrap:anywhere}
+.hero code{background:rgba(255,255,255,.14);color:#fff}
+pre{background:var(--ink);border-radius:var(--r);padding:1rem;overflow-x:auto;font:.77rem/1.6 var(--mono);color:#e8e8e8;margin:1rem 0}
+pre code{background:none;padding:0;color:inherit;overflow-wrap:normal}
+.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(14.5rem,1fr));gap:.75rem;margin-top:1rem}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:1rem}
+.ev .card{font:.77rem/1.55 var(--mono);background:#fff}
+.ev .n{color:var(--mute);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em}
+.ev .u{color:var(--ink);word-break:break-word;margin:.25rem 0;font-weight:600}
+.bad{color:var(--red);font-weight:700}.ok{color:var(--green);font-weight:700}.warn{color:var(--warn);font-weight:700}
+.tw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:.88rem}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:.6rem .55rem;text-align:left;vertical-align:top}
+.tbl th{color:var(--ink);font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;background:var(--soft)}
+details{background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:.9rem 1rem;margin-top:1.25rem}
+summary{cursor:pointer;color:var(--ink);font-weight:700}
+details p{font-size:.9rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem;margin-top:1.25rem}
+.fit p{margin:0;font-size:.93rem}
+.lab{background:#fff;border:1px solid var(--line);border-radius:10px;padding:1rem;margin-top:1.25rem;box-shadow:0 8px 26px rgba(8,17,31,.07)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem .9rem}
+label{display:block;font-weight:700;color:var(--ink);font-size:.83rem;margin:.55rem 0 .25rem}
+input[type=text],textarea{width:100%;font:.78rem/1.5 var(--mono);padding:.55rem .65rem;border:1px solid #c9cfd6;border-radius:var(--r);color:var(--ink);background:#fff}
+textarea{min-height:5rem;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.hint{font-size:.8rem;color:var(--mute);margin:.25rem 0 0}
+.out{font:.77rem/1.55 var(--mono);background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:.75rem;margin-top:.75rem;white-space:pre-wrap;word-break:break-all;color:var(--ink)}
+.cta{background:var(--ink2);color:#cfdbe6;border:0}.cta h2{color:#fff}.cta a{color:#7fcff3}
+footer{padding:2rem 0;font-size:.85rem;color:var(--mute)}
+@media (max-width:480px){.tbl{font-size:.78rem}.tbl th,.tbl td{padding:.45rem .35rem}pre{font-size:.7rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span><b>Independent engineering work sample</b> · not affiliated with ShapeBlue</span><span>Kanishk Thakar · 12 Dec 2026 · for QA Engineer – Junior to Mid Level</span></div></div>
+
+<section class="hero"><div class="wrap">
+<div class="kicker" style="color:#7fcff3">shapeblue.com/job/qa-engineer-junior-to-mid-level/ · checked 12 Dec 2026</div>
+<div class="quote" style="margin-top:1rem">&lt;meta name='robots' content='noindex, follow' /&gt;</div>
+<p class="qsrc">Line 6 of every job page linked from <a href="https://www.shapeblue.com/careers/">shapeblue.com/careers</a></p>
+<h1>Your four open roles tell search engines<br>not to index them.</h1>
+<p class="lead">All four job pages on the careers page (QA Engineer, Software Engineer (Test), Opensource Software Engineers and the marketing role) send <code>noindex, follow</code>. They also have no canonical, aren’t in any of the five sitemaps, and carry no <code>JobPosting</code> data. So the roles can’t show up in Google or its job search, even though the pages are live and linked. The pattern looks like the Jobs post type being hidden in Yoast. I wrote the fix and a check that fails today and passes on patched copies. For the QA role itself, I built an in-browser CloudStack API request signer and signature-mismatch debugger, verified against the worked example in the CloudStack developer guide.</p>
+<div class="btns"><a class="btn p" href="#demo">Try the API signer</a><a class="btn s" href="#found">See the evidence</a></div>
+</div></section>
+
+<section id="evidence"><div class="wrap">
+<div class="kicker">Live evidence · 12 Dec 2026, 03:50 and 03:52 UTC · same result both runs</div>
+<h2>Each job page, as a crawler sees it</h2>
+<div class="ev">
+<div class="card"><div class="n">job page 1 of 4 · posted 2026-10-08</div><div class="u">QA Engineer – Junior to Mid Level</div><div>robots: <span class="bad">noindex, follow</span></div><div>canonical: <span class="bad">none</span> · sitemap: <span class="bad">absent</span></div><div>JobPosting: <span class="bad">none</span></div></div>
+<div class="card"><div class="n">job page 2 of 4</div><div class="u">Software Engineer (Test)</div><div>robots: <span class="bad">noindex, follow</span></div><div>canonical: <span class="bad">none</span> · sitemap: <span class="bad">absent</span></div><div>JobPosting: <span class="bad">none</span></div></div>
+<div class="card"><div class="n">job page 3 of 4</div><div class="u">Opensource Software Engineers</div><div>robots: <span class="bad">noindex, follow</span></div><div>canonical: <span class="bad">none</span> · sitemap: <span class="bad">absent</span></div><div>JobPosting: <span class="bad">none</span></div></div>
+<div class="card"><div class="n">job page 4 of 4</div><div class="u">Digital Marketing Specialist</div><div>robots: <span class="bad">noindex, follow</span></div><div>canonical: <span class="bad">none</span> · sitemap: <span class="bad">absent</span></div><div>JobPosting: <span class="bad">none</span></div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<div class="kicker">What I found</div>
+<h2>Four live roles. Zero indexable.</h2>
+<p>The careers page itself is indexable and canonical. The <code>/job/…</code> pages it links to are a separate WordPress post type, and every one of them carries <code>noindex, follow</code> in the robots meta Yoast writes. Yoast also leaves out the canonical tag and the post type’s sitemap, which is what it does when a post type is set not to show in search results. The sitemap index lists posts, pages, resources, integrations and tags, 714 URLs in all, and no jobs (<code>/job-sitemap.xml</code> returns 404).</p>
+<p>The careers list also shows the QA role without the “REMOTE · Global Locations” label the engineering roles carry. The job page itself says “Location: Remote”, and the company lists offices in London, Mountain View, Rio de Janeiro, Cape Town and Bangalore.</p>
+<div class="tw"><table class="tbl">
+<thead><tr><th>Checked 12 Dec 2026</th><th>Today</th><th>Patched copies</th></tr></thead>
+<tbody>
+<tr><td>Job pages linked from /careers/</td><td>4</td><td>4</td></tr>
+<tr><td>robots meta</td><td class="bad">noindex, follow (4 of 4)</td><td class="ok">index, follow</td></tr>
+<tr><td>Self-canonical</td><td class="bad">0 of 4</td><td class="ok">4 of 4</td></tr>
+<tr><td>In the sitemap index</td><td class="bad">0 of 4 (no job sitemap)</td><td class="ok">4 of 4 (job-sitemap.xml)</td></tr>
+<tr><td><code>JobPosting</code> JSON-LD</td><td class="bad">0 of 4</td><td class="ok">4 of 4</td></tr>
+<tr><td><code>check_jobs.py</code></td><td class="bad">pass 0, fail 4</td><td class="ok">pass 4, fail 0</td></tr>
+</tbody></table></div>
+
+<details><summary>Full audit (passive, 12 Dec 2026)</summary>
+<div id="audit"><p><b>Routing / SEO.</b> robots.txt allows everything and names <code>/sitemap_index.xml</code>: five sitemaps (posts, pages, resources, integrations, tags), 714 page URLs, no job sitemap. I fetched all 714 (concurrency 4): every one returns 200; <code>/apache-cloudstack/</code> reaches <code>/apache-cloudstack-overview/</code> through two 301s. 704 are self-canonical. Two declare a canonical with a raw non-ASCII character where the sitemap uses the encoded form (a non-breaking hyphen in two post slugs). One resources slug uses a Cyrillic “о” in “overview”. Four event-plugin pages (<code>/locations/</code>, <code>/categories/</code>, <code>/tags/</code>, <code>/my-bookings/</code>) canonicalize to <code>/events/…</code>. Two sitemap pages are <code>noindex</code> (<code>/vmware/</code>, <code>/case-studies/</code>) and two are <code>nofollow</code>. 264 pages have no meta description, 70 share a title with another page, and 45 have no h1. All 716 JSON-LD blocks parse. <code>http://shapeblue.com</code> 301s to <code>https://www.shapeblue.com/</code>; a made-up path returns a real 404.</p>
+<p><b>Links.</b> 57 unique links on home, careers, the QA job page and the CloudStack overview: 57 of 57 return 200.</p>
+<p><b>Accessibility basics.</b> <code>lang="en-US"</code> on all 714 pages. On the four key pages every image has an alt attribute; the 5 form controls in the shared header and footer (search and newsletter) have no label, aria-label or title.</p>
+<p><b>Performance basics.</b> The homepage is 777 KB of HTML with 36 stylesheet references; the careers page is 500 KB with 30 (an Elementor build).</p>
+<p><b>Passive security hygiene.</b> The homepage response carries no HSTS, CSP, X-Frame-Options, Referrer-Policy or Permissions-Policy headers, and sends <code>X-Powered-By: PHP/8.2.36</code>. <code>/.well-known/security.txt</code> returns 404.</p>
+<p><b>Functional check.</b> The QA job page’s apply route is email to <code>jobs@shapeblue.com</code> plus a Google Form questionnaire (eight required questions, including salary expectation and start date). Both links work.</p></div>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<div class="kicker">The fix</div>
+<h2>Show Jobs in search results, and describe them as jobs.</h2>
+<p>Step one is a setting: Yoast SEO → Settings → Content types → Jobs → “Show Jobs in search results” on. That drops the <code>noindex</code>, restores the self-canonical and adds <code>job-sitemap.xml</code> to the index. Step two adds a <code>JobPosting</code> to Yoast’s graph from data the page already has: the title, the publish date and the job text. Closed roles should be unpublished rather than left as noindexed pages.</p>
+<pre><code>// mu-plugins/shapeblue-jobposting.php
+add_filter('wpseo_schema_graph', function ($graph) {
+    if (!is_singular('job')) return $graph;
+    $post = get_post();
+    $graph[] = [
+        '@type'              => 'JobPosting',
+        'title'              => get_the_title($post),
+        'description'        => apply_filters('the_content', $post->post_content),
+        'datePosted'         => get_the_date('Y-m-d', $post),
+        'hiringOrganization' => ['@type' => 'Organization', 'name' => 'ShapeBlue', 'sameAs' => home_url('/')],
+        'jobLocationType'    => 'TELECOMMUTE',          // add applicantLocationRequirements per role
+        'directApply'        => false,                  // applications go to jobs@shapeblue.com
+        'url'                => get_permalink($post),
+    ];
+    return $graph;
+});</code></pre>
+<p><code>check_jobs.py</code> reads the careers page, follows every <code>/job/</code> link, and fails a page that is <code>noindex</code>, isn’t self-canonical, isn’t in any sitemap under the index, or has no <code>JobPosting</code> with title, datePosted, hiringOrganization and a location. I couldn’t run PHP here, so <code>patch_jobs.py</code> applies the same output to saved copies (robots, canonical, a JobPosting built from each page, and a job sitemap) to prove the check passes once the site emits it.</p>
+<pre><code>$ python3 check_jobs.py                       # live, 12 Dec 2026 03:52 UTC
+FAIL https://www.shapeblue.com/job/digital-marketing-demand-ai/: robots "noindex, follow"; no self-canonical; not in sitemap; no JobPosting
+FAIL https://www.shapeblue.com/job/opensource-software-engineers/: robots "noindex, follow"; no self-canonical; not in sitemap; no JobPosting
+FAIL https://www.shapeblue.com/job/qa-engineer-junior-to-mid-level/: robots "noindex, follow"; no self-canonical; not in sitemap; no JobPosting
+FAIL https://www.shapeblue.com/job/software-engineer-test/: robots "noindex, follow"; no self-canonical; not in sitemap; no JobPosting
+job pages 4 | sitemap URLs 714 | pass 0, fail 4
+
+$ python3 patch_jobs.py saved patched &amp;&amp; python3 check_jobs.py patched
+patched 4 job pages and the sitemap index
+job pages 4 | sitemap URLs 718 | pass 4, fail 0</code></pre>
+<p>One line proves it after deploy:</p>
+<pre><code>curl -s https://www.shapeblue.com/job/qa-engineer-junior-to-mid-level/ | grep -c "noindex"    # today 1, after the fix 0</code></pre>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<div class="kicker">For the job itself</div>
+<h2>CloudStack API signer and signature debugger</h2>
+<p>Every automated CloudStack test starts with a signed API call, and a signature mismatch (HTTP 401, “unable to verify user credentials and/or request signature”) is one of the first things a tester debugs. This tool follows the signing steps in the <a href="https://docs.cloudstack.apache.org/en/latest/developersguide/dev.html">CloudStack developer guide</a>. It URL-encodes each value (spaces as <code>%20</code>), lowercases the command string, sorts by field, computes HMAC-SHA1 with the secret key and base64-encodes the result. It reproduces the guide’s worked example (<code>listUsers</code> → <code>TTpdDq/7j/J58XCRHomKoQXEQds=</code>). The debugger also tries the usual mistakes, so you can see which one a failing client made. HMAC runs in your browser with WebCrypto; nothing is sent.</p>
+<div class="lab">
+<div class="row">
+<div><label for="base">API endpoint</label><input type="text" id="base" value="http://localhost:8080/client/api"></div>
+<div><label for="cmd">command</label><input type="text" id="cmd" value="listUsers"></div>
+<div><label for="ak">apiKey</label><input type="text" id="ak"></div>
+<div><label for="sk">secret key</label><input type="text" id="sk"></div>
+</div>
+<label for="params">other parameters (one per line, key=value)</label>
+<textarea id="params" spellcheck="false">response=json</textarea>
+<div class="btns" style="margin-top:.8rem"><button class="btn p" id="sign">Sign request</button><button class="btn o" id="docs">Load the docs example</button></div>
+<div class="out" id="res" aria-live="polite"></div>
+<label for="bad">Debug a failing request: paste the full URL a client sent (same secret key as above)</label>
+<textarea id="bad" spellcheck="false"></textarea>
+<div class="btns" style="margin-top:.6rem"><button class="btn p" id="dbg">Explain the signature</button></div>
+<div class="out" id="dres" aria-live="polite"></div>
+</div>
+<p style="margin-top:1rem"><b>How it works.</b> The signer builds the string to sign exactly as the guide describes (<code>apikey=…&amp;command=…&amp;response=…</code>, keys and values lowercased, sorted by key, <code>%20</code> for spaces) and computes <code>base64(HMAC-SHA1(secret, string))</code> with WebCrypto, then URL-encodes it into the request. The debugger parses the pasted URL, drops its <code>signature</code>, and recomputes the signature six ways: correct; with <code>+</code> instead of <code>%20</code>; without lowercasing; unsorted; with the signature parameter left in; and with raw, unencoded values. It reports which variant produces the signature the client sent. Self-tests: <span id="st">running…</span></p>
+</div></section>
+
+<section><div class="wrap">
+<div class="kicker">QA Engineer – Junior to Mid Level · remote</div>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. Each card below takes a line from your job post.</p>
+<div class="grid2 fit">
+<div class="card"><h3>“Hands-on experience with AI-driven development is a must”</h3><p>I built Human Graph voice agents: Ollama-driven agents that run multi-step browser tasks with Playwright, behind approvals and receipts, so every action an agent takes can be reviewed and verified.</p></div>
+<div class="card"><h3>“You should also know how to review and verify AI output”</h3><p>My NMIMS exam timetable generator has an LLM-assisted reading step for messy spreadsheets and an independent validator that checks every schedule the solver produces. At Taiuo Tech I add structured response validation to model output.</p></div>
+<div class="card"><h3>“Automating the testing of API-based … distributed systems using Python”</h3><p>Python is my main language (FastAPI services, PyTorch, OCR pipelines). The signer above is the first brick of an API test harness: verified against the guide’s example and with its own self-tests.</p></div>
+<div class="card"><h3>“Designing and writing test plans, test cases, and test datasets”</h3><p>My Hindi voice LoRA lab measured WER, CER and timing on held-out sets, and my LeafScope project showed 99.41% internal vs 17.51% external accuracy. Building the external test set is where I learned that.</p></div>
+<div class="card"><h3>“Ability to work as part of a remote team”</h3><p>From Mumbai, near your Bangalore office’s time zone, with overlap into UK hours. I can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want your roles back in search this week?</h2>
+<p>I can make the Yoast change, add the JobPosting filter and the check, then get on with CloudStack test automation.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/shapeblue">code for this page</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with ShapeBlue. ShapeBlue did not commission or review it.</div></footer>
+
+<script>
+(function(){
+var DOC={ak:'plgWJfZK4gyS3mOMTVmjUVg-X-jlWlnfaUJ9GAbBbf9EdM-kAYMmAiLqzzq1ElZLYq_u38zCm0bewzGUdP66mg',sk:'VDaACYb0LV9eNjTetIOElcVQkvJck_J_QljX_FcHRj87ZKiy0z0ty0ZsYBkoXkY9b7eq1EhwJaw7FF3akA3KBQ',cmd:'listUsers',params:'response=json',want:'TTpdDq/7j/J58XCRHomKoQXEQds='};
+function enc(v){return encodeURIComponent(v).replace(/[!'()*]/g,function(c){return '%'+c.charCodeAt(0).toString(16).toUpperCase();});}
+function plusEnc(v){return enc(v).replace(/%20/g,'+');}
+function hmac(secret,msg){var e=new TextEncoder();return crypto.subtle.importKey('raw',e.encode(secret),{name:'HMAC',hash:'SHA-1'},false,['sign']).then(function(k){return crypto.subtle.sign('HMAC',k,e.encode(msg));}).then(function(b){var s='';new Uint8Array(b).forEach(function(x){s+=String.fromCharCode(x);});return btoa(s);});}
+function sigString(pairs,opt){opt=opt||{};var ps=pairs.filter(function(p){return opt.keepSig||p[0].toLowerCase()!=='signature';}).map(function(p){var v=opt.raw?p[1]:(opt.plus?plusEnc(p[1]):enc(p[1]));return [opt.noLower?p[0]:p[0].toLowerCase(),opt.noLower?v:v.toLowerCase()];});
+ if(!opt.noSort)ps.sort(function(a,b){return a[0]<b[0]?-1:a[0]>b[0]?1:0;});return ps.map(function(p){return p[0]+'='+p[1];}).join('&');}
+function pairsFromForm(){var p=[['command',val('cmd')]];document.getElementById('params').value.split('\n').forEach(function(l){var i=l.indexOf('=');if(i>0)p.push([l.slice(0,i).trim(),l.slice(i+1).trim()]);});p.push(['apiKey',val('ak')]);return p;}
+function val(id){return document.getElementById(id).value.trim();}
+function esc(s){return String(s).replace(/[&<>]/g,function(x){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[x];});}
+function sign(){var p=pairsFromForm(),s=sigString(p),sk=val('sk'),out=document.getElementById('res');if(!sk||!val('ak')){out.innerHTML='<span class="bad">Enter an apiKey and secret key (or load the docs example).</span>';return;}
+ hmac(sk,s).then(function(sig){var q=p.map(function(x){return x[0]+'='+enc(x[1]);}).join('&')+'&signature='+enc(sig);var isDoc=(val('ak')===DOC.ak&&val('sk')===DOC.sk&&val('cmd')===DOC.cmd);
+  out.innerHTML='string to sign:\n'+esc(s)+'\n\nsignature (base64 HMAC-SHA1):\n'+sig+(isDoc?(sig===DOC.want?'  <span class="ok">matches the developer guide</span>':'  <span class="bad">differs from the developer guide</span>'):'')+'\n\nrequest:\n'+esc(val('base')+'?'+q);
+  document.getElementById('bad').value=val('base')+'?'+p.map(function(x){return x[0]+'='+plusEnc(x[1]);}).join('&')+'&signature=';});}
+var VARIANTS=[['correct (guide steps)',{}],['spaces encoded as + instead of %20',{plus:true}],['string not lowercased',{noLower:true}],['parameters not sorted',{noSort:true}],['signature parameter left in the string',{keepSig:true}],['values not URL-encoded',{raw:true}]];
+function debug(){var out=document.getElementById('dres'),u;try{u=new URL(val('bad'));}catch(e){out.innerHTML='<span class="bad">Not a URL.</span>';return;}var sk=val('sk');if(!sk){out.innerHTML='<span class="bad">Enter the secret key above.</span>';return;}
+ var pairs=[],sent=null;u.search.slice(1).split('&').forEach(function(kv){if(!kv)return;var i=kv.indexOf('='),k=decodeURIComponent(i<0?kv:kv.slice(0,i)),v=i<0?'':decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '));if(k.toLowerCase()==='signature')sent=v;pairs.push([k,v]);});
+ Promise.all(VARIANTS.map(function(v){return hmac(sk,sigString(pairs,v[1]));})).then(function(sigs){var lines=VARIANTS.map(function(v,i){var hit=sent&&sigs[i]===sent;return (hit?'→ ':'  ')+v[0]+': '+sigs[i]+(hit?'  <span class="'+(i===0?'ok':'bad')+'">matches what the client sent</span>':'');});
+  var verdict=!sent?'<span class="warn">No signature in the URL; the correct one is shown on the first line.</span>':(sigs[0]===sent?'<span class="ok">The signature is correct.</span> If the server still rejects it, check the clock (expires) and the key pair.':(sigs.indexOf(sent)>0?'<span class="bad">Signed with a mistake:</span> '+VARIANTS[sigs.indexOf(sent)][0]+'.':'<span class="bad">No variant matches.</span> Check that the secret key belongs to this apiKey.'));
+  out.innerHTML=verdict+'\n\n'+lines.join('\n');});}
+document.getElementById('sign').onclick=sign;document.getElementById('dbg').onclick=debug;
+document.getElementById('docs').onclick=function(){document.getElementById('ak').value=DOC.ak;document.getElementById('sk').value=DOC.sk;document.getElementById('cmd').value=DOC.cmd;document.getElementById('params').value=DOC.params;sign();};
+document.getElementById('docs').click();
+// self-tests
+var T=[],docPairs=[['command','listUsers'],['response','json'],['apikey',DOC.ak]];
+hmac(DOC.sk,sigString(docPairs)).then(function(s){T.push([s===DOC.want,'docs vector']);
+ T.push([sigString(docPairs)==='apikey='+DOC.ak.toLowerCase()+'&command=listusers&response=json','docs string to sign']);
+ T.push([sigString([['name','a b']])==='name=a%20b','space as %20']);T.push([sigString([['name','a b']],{plus:true})==='name=a+b','plus variant']);
+ T.push([sigString([['b','1'],['A','2']])==='a=2&b=1','lowercase + sort']);T.push([sigString([['x','1'],['signature','zz']])==='x=1','signature excluded']);
+ return Promise.all([hmac(DOC.sk,sigString([['command','listUsers'],['name','a b'],['apikey',DOC.ak]],{plus:true})),hmac(DOC.sk,sigString([['command','listUsers'],['name','a b'],['apikey',DOC.ak]]))]);}).then(function(r){T.push([r[0]!==r[1],'plus vs %20 differ']);
+ var pass=T.filter(function(t){return t[0];}).length;document.getElementById('st').textContent='pass '+pass+', fail '+(T.length-pass)+(pass<T.length?' ('+T.filter(function(t){return !t[0];}).map(function(t){return t[1];}).join(', ')+')':'');});
+})();
+</script>
+</body>
+</html>
