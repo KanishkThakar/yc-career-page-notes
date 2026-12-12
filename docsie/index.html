@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>1,871 live glossary pages, 0 in the sitemap · a job sample by Kanishk Thakar</title>
+<meta name="description" content="An independent check of docsie.io: the glossary the careers page counts as 1,900+ pages has 1,871 indexable pages and none of them are in sitemap.xml. Includes the fix, a check, a site audit and an MCP client config linter for Docsie's MCP server.">
+<meta property="og:title" content="1,871 live glossary pages, 0 in the sitemap">
+<meta property="og:description" content="Independent job sample by Kanishk Thakar for the Docsie AI Developer role. Not affiliated with Docsie.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/docsie/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFFCF9;--orange:#FF6738;--orange-d:#E55527;--brown:#3C2218;--brown-l:#6F5A52;--muted:#8A766F;--line:#eadfd8;--card:#fff;--ok:#0f8f3d;--bad:#c2410c;--r:12px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--brown);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+.wrap{max-width:66rem;margin:0 auto;padding:0 1.1rem}
+.top{background:var(--brown);color:#f3e9e3;font-size:.84rem;padding:.55rem 0;position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between}
+h1,h2{font-family:Lora,Georgia,serif;line-height:1.15;color:var(--brown)}
+h3{font-size:1.05rem;margin:.1rem 0 .4rem}
+h1{font-size:clamp(1.9rem,5vw,3.1rem);margin:.7rem 0 1rem}
+h2{font-size:clamp(1.5rem,3.4vw,2.2rem);margin:0 0 .8rem}
+section{padding:3rem 0;border-bottom:1px solid var(--line)}
+.kicker{font:600 .76rem ui-monospace,Menlo,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--orange-d)}
+.lead{font-size:1.1rem;max-width:46rem;color:var(--brown-l)}
+blockquote{margin:1.3rem 0 0;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:var(--r);padding:1rem 1.1rem;font:italic 500 1.05rem/1.5 Lora,Georgia,serif}
+blockquote cite{display:block;font:400 .8rem Inter,sans-serif;color:var(--muted);margin-top:.5rem;font-style:normal}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.3rem}
+.btn{display:inline-block;padding:.68rem 1.2rem;border-radius:999px;font:600 .95rem Inter,sans-serif;text-decoration:none;border:1px solid var(--orange);cursor:pointer}
+.btn.pri{background:var(--orange);color:#fff}.btn.sec{background:var(--card);color:var(--orange-d)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;overflow-wrap:anywhere;min-width:0}
+.strip{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(min(14.5rem,100%),1fr))}
+.mono{font:13px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.tag{display:inline-block;font:600 .7rem ui-monospace,Menlo,monospace;padding:.12rem .5rem;border-radius:999px}
+.fail{background:#fde6dc;color:var(--bad)}.pass{background:#e2f5e8;color:var(--ok)}.warnt{background:#fff1e6;color:#9a4b00}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:.55rem .7rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:#fbf3ee;font-weight:600}
+pre{background:#2F1A12;color:#fbeee6;padding:1rem;border-radius:var(--r);overflow-x:auto;font:12.5px/1.55 ui-monospace,Menlo,monospace;max-width:100%}
+p code,td code,li code{font:.86em ui-monospace,Menlo,monospace;background:#f6ebe4;padding:.05rem .3rem;border-radius:.3rem;overflow-wrap:anywhere}
+details{margin-top:1.2rem}summary{cursor:pointer;font-weight:600;color:var(--orange-d)}
+.grid2{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr))}
+.grid2>*{min-width:0}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(15.5rem,100%),1fr))}
+label{font-weight:600;font-size:.9rem;display:block;margin:.5rem 0 .25rem}
+select,textarea{width:100%;font:14px Inter,sans-serif;padding:.5rem .6rem;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--brown)}
+textarea{min-height:11rem;font:12.5px/1.5 ui-monospace,Menlo,monospace;resize:vertical}
+.small{font-size:.85rem;color:var(--muted)}
+footer{padding:2.2rem 0 3rem;color:var(--muted);font-size:.88rem}
+a{color:var(--orange-d)}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>Independent engineering work sample · not affiliated with Docsie</span><span>Kanishk Thakar · 12 Dec 2026 · for AI Developer (Codex / Claude Code)</span></div></div>
+<main class="wrap">
+
+<section id="hero">
+<blockquote>"We publish 700+ blog articles, 1,900+ glossary pages, and 1,300+ comparison pages."<cite>Docsie careers page, Content Specialist role (docsie.io/careers/), read 12 Dec 2026.</cite></blockquote>
+<h1>The glossary has <span style="color:var(--orange-d)">1,871</span> live pages. The sitemap lists none of them.</h1>
+<p class="lead">docsie.io/blog/glossary/ links to 1,889 term pages. 1,871 of them return 200, are self-canonical and say <code>index, follow</code>. sitemap.xml has 2,055 URLs, and 0 are glossary pages, so search engines can only find them by crawling one 6.8 MB index page. I wrote the fix and a check. For the role itself I built a config linter for Docsie's MCP server, covering the five clients your MCP page documents.</p>
+<div class="btns"><a class="btn pri" href="#demo">Try the MCP config linter</a><a class="btn sec" href="#found">See the sitemap check</a></div>
+</section>
+
+<section id="evidence">
+<div class="kicker">Live evidence · 12 Dec 2026 · run twice</div>
+<h2>2,055 sitemap URLs. 0 glossary pages.</h2>
+<div class="strip">
+<div class="card mono"><span class="tag fail">fail 1 of 1,889</span><br>/blog/glossary/202-accepted/<br>200 · self-canonical · index, follow<br>→ <b>not in sitemap.xml</b></div>
+<div class="card mono"><span class="tag fail">fail 1,889 of 1,889</span><br>/blog/glossary/2fa/ … /blog/glossary/zettabytes/ (every one)<br>→ <b>not in sitemap.xml</b></div>
+<div class="card mono"><span class="tag warnt">index page</span><br>/blog/glossary/<br>→ <b>6.8 MB of HTML</b>, 3,779 links to term pages, the only way in</div>
+<div class="card mono"><span class="tag warnt">18 dead</span><br>/blog/glossary/quality-assurance--qa/ (and 17 more “term--acronym” slugs)<br>→ linked from the index, <b>returns 404</b></div>
+</div>
+</section>
+
+<section id="found">
+<div class="kicker">What I found</div>
+<h2>Eighteen hundred pages, found only by crawling.</h2>
+<p>The careers page counts the glossary as one of three content engines, next to the blog and comparison pages. On the site, the glossary index at <code>/blog/glossary/</code> links to 1,889 term pages. I fetched every one: 1,871 return 200 with a canonical that points at themselves and a robots meta of <code>index, follow, max-image-preview:large, …</code>. They are built to rank.</p>
+<p>robots.txt names one sitemap, <code>/sitemap.xml</code>, with 2,055 URLs: 969 tutorials, 780 solutions, 230 blog URLs, 20 vs pages and the rest. No URL starts with <code>/blog/glossary/</code>. So Google and Bing can reach the glossary only through the 6.8 MB index page, and new or edited terms carry no lastmod for them to notice. 18 of the index's links already lead to a 404.</p>
+<div class="tw"><table>
+<tr><th>Checked 12 Dec 2026</th><th>Now</th><th>After the fix</th></tr>
+<tr><td>Glossary pages linked from /blog/glossary/</td><td>1,889</td><td>1,889 (the 18 dead links point at their working single-hyphen pages)</td></tr>
+<tr><td>Of those, 200 + self-canonical + index</td><td>1,871</td><td>1,871</td></tr>
+<tr><td>Glossary URLs in sitemap.xml</td><td>0 of 2,055</td><td>1,889, in their own child sitemap with lastmod</td></tr>
+<tr><td>Ways for a crawler to find a term</td><td>one 6.8 MB index page</td><td>sitemap + index</td></tr>
+<tr><td>Check result</td><td>pass 0, fail 1,889</td><td>pass 1,889, fail 0</td></tr>
+</table></div>
+
+<details><summary>Full audit (sitemap sample, 1,889 glossary pages, headers)</summary>
+<div class="tw" style="margin-top:.8rem"><table>
+<tr><th>Area</th><th>Result</th></tr>
+<tr><td>Glossary crawl</td><td>1,889 unique term links on /blog/glossary/ (3,779 anchors): 1,871 return 200, self-canonical, <code>index, follow</code>; 18 return 404, all with a double hyphen before an acronym (e.g. <code>quality-assurance--qa</code>); the single-hyphen URL works for 18 of 18.</td></tr>
+<tr><td>Sitemap</td><td>robots.txt names /sitemap.xml: 2,055 URLs (969 tutorials, 780 solutions, 230 blog, 20 vs, 14 mcp, …), 0 glossary. The careers page counts 700+ blog articles; the sitemap has 133 /blog/articles/ URLs.</td></tr>
+<tr><td>Sitemap sample (first 300 URLs)</td><td>300 of 300 return 200, 0 redirects, all self-canonical, 0 noindex. 8 duplicate titles, 15 duplicate descriptions, 3 missing; 178 titles over 60 characters; 23 pages without exactly one h1; 39 without og:image; 4 pages with a JSON-LD block that doesn't parse; 108 of 2,566 images without alt.</td></tr>
+<tr><td>Glossary index weight</td><td>/blog/glossary/ is 6.8 MB of HTML in one response (2.4 s on my connection).</td></tr>
+<tr><td>Passive headers</td><td>HSTS with preload, a CSP (allows <code>unsafe-inline</code>/<code>unsafe-eval</code>), X-Frame-Options SAMEORIGIN, Referrer-Policy, nosniff; no Permissions-Policy; no security.txt; http → https 301; a made-up path returns a real 404.</td></tr>
+<tr><td>Legal pages</td><td>/terms/ renders only navigation; the terms text lives on terms.docsie.io, linked from the footer.</td></tr>
+</table></div>
+</details>
+</section>
+
+<section id="fix">
+<div class="kicker">The fix</div>
+<h2>Give the glossary its own sitemap.</h2>
+<p>The site's robots.txt and URL layout (<code>/accounts/</code>, <code>/rest-auth/</code>) suggest Django, so the fix is a sitemap class for the glossary plus a sitemap index that keeps today's sitemap as one child. If the glossary is generated from files rather than a model, the same list of slugs feeds <code>items()</code>.</p>
+<p>It leaves the existing 2,055 URLs, robots.txt rules and page templates alone. The second part fixes the 18 dead links: the index builds “term--acronym” slugs from names like “Quality Assurance (QA)”, while the pages live at the single-hyphen slug; collapsing repeated hyphens in the link builder fixes 18 of 18.</p>
+<pre><code># sitemaps.py
+from django.contrib.sitemaps import Sitemap
+from django.contrib.sitemaps.views import index, sitemap
+from glossary.models import Term   # or however the glossary pages are stored
+
+class GlossarySitemap(Sitemap):
+    protocol = "https"
+    changefreq = "monthly"
+    priority = 0.4
+    def items(self):
+        return Term.objects.filter(published=True).order_by("slug")
+    def location(self, term):
+        return f"/blog/glossary/{term.slug}/"
+    def lastmod(self, term):
+        return term.updated_at
+
+SITEMAPS = {"pages": ExistingSitemap, "glossary": GlossarySitemap}
+
+# urls.py
+path("sitemap.xml", index, {"sitemaps": SITEMAPS}),
+path("sitemap-&lt;section&gt;.xml", sitemap, {"sitemaps": SITEMAPS},
+     name="django.contrib.sitemaps.views.sitemap"),</code></pre>
+<pre><code># wherever the glossary index builds its links ("Quality Assurance (QA)" -&gt; "quality-assurance--qa")
+import re
+from django.utils.text import slugify
+def term_slug(name: str) -&gt; str:
+    return re.sub(r"-{2,}", "-", slugify(name))   # -&gt; "quality-assurance-qa", the URL that exists</code></pre>
+<pre><code>$ python3 check_sitemap_coverage.py https://www.docsie.io/sitemap.xml https://www.docsie.io/blog/glossary/
+sitemap URLs: 2055 | glossary pages linked from /blog/glossary/: 1889
+pass 0, fail 1889  e.g. https://www.docsie.io/blog/glossary/202-accepted/
+
+$ python3 check_sitemap_coverage.py patched-sitemap.xml glossary-index-patched.html   # 18 slugs fixed, 1,889 URLs added
+sitemap URLs: 3944 | glossary pages linked from /blog/glossary/: 1889
+pass 1889, fail 0</code></pre>
+<p>One line to confirm it after deploy (prints the number of glossary URLs the sitemaps list; today it prints 0):</p>
+<pre><code>curl -s https://www.docsie.io/sitemap-glossary.xml https://www.docsie.io/sitemap.xml | grep -c '/blog/glossary/'</code></pre>
+</section>
+
+<section id="demo">
+<div class="kicker">For the job itself</div>
+<h2>An MCP config linter for the Docsie server.</h2>
+<p>The role builds "MCP servers, tool integrations, RAG pipelines" and improves the agent workflows around them. Your MCP page documents five clients with five different config shapes: a CLI flag, two JSON files with different top-level keys, a TOML table and an mcp-remote bridge. This linter starts from those snippets and tells a user exactly why theirs doesn't connect. Pick a client, edit the config, and it checks it. Nothing is sent anywhere.</p>
+<div class="grid2">
+<div class="card"><label for="client">Client</label><select id="client"></select><p class="small" id="file"></p><label for="cfg">Config</label><textarea id="cfg"></textarea>
+<div class="btns"><button class="btn sec" id="reset">Docsie's snippet</button><button class="btn sec" id="break">Show a common mistake</button></div></div>
+<div class="card"><h3>Result</h3><div id="res"></div><button class="btn sec" id="tests" style="margin-top:1rem">Run self-tests</button><pre id="testout" style="display:none;margin-top:1rem"></pre></div>
+</div>
+<p class="small"><b>How it works.</b> Each client has the shape from docsie.io/mcp: Claude Code needs <code>claude mcp add --transport http docsie https://app.docsie.io/mcp</code>; Cursor and Windsurf read <code>mcpServers</code> (Windsurf through <code>npx mcp-remote</code>); VS Code reads <code>servers</code> and needs <code>"type": "http"</code>; Codex reads a <code>[mcp_servers.docsie]</code> TOML table with <code>bearer_token_env_var</code>. The linter parses JSON or a small TOML subset in the browser, checks the top-level key, the URL, the transport and where the token lives, and flags a token pasted into a file. 16 self-tests run Docsie's own five snippets (all must pass) and eleven broken variants (all must fail).</p>
+</section>
+
+<section id="fit">
+<div class="kicker">AI Developer (Codex / Claude Code) · remote, global</div>
+<h2>Why I'd be good at this.</h2>
+<p class="lead">I'm Kanishk, an engineer from Mumbai. I ship Python and TypeScript with AI coding agents and I check what they produce.</p>
+<div class="cards">
+<div class="card"><h3>Build features end-to-end using AI coding agents</h3><p>This page, its crawl of 1,889 pages, the check and the linter were built in a Claude Code workflow, and every number on it comes from a script that is in the repo.</p></div>
+<div class="card"><h3>Design MCP servers, tool integrations, RAG pipelines</h3><p>My Human Graph voice agents run local models through Ollama with Playwright tools, an approval step before actions and a receipt for each one. NyayaLens is an OCR pipeline (PaddleOCR, OpenCV, FastAPI) that turns scanned documents into searchable text.</p></div>
+<div class="card"><h3>Own production code: Python, TypeScript, infra</h3><p>At Taiuo Tech I built FastAPI + Next.js + Expo skin-analysis workflows for US clients, with photo-quality gates and validation of structured model output.</p></div>
+<div class="card"><h3>Strong taste for clean, minimal code</h3><p>The fix above is one sitemap class and two URL lines. My timetable generator pairs OR-Tools CP-SAT with a separate validator, so a wrong schedule can't pass silently.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US and EU hours and can start immediately.</p></div>
+</div>
+</section>
+
+<section id="cta">
+<h2>Want the glossary in the sitemap this week?</h2>
+<p>I can ship the glossary sitemap, fix the 18 double-hyphen links, and add the coverage check to CI. <a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/docsie">code for this page</a></p>
+</section>
+</main>
+<footer class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with Docsie. Docsie did not commission or review it.</footer>
+<script>
+const URL_ = "https://app.docsie.io/mcp";
+const CLIENTS = {
+  claudecode: { name: "Claude Code", file: "terminal", lang: "sh", make: () => `claude mcp add --transport http docsie ${URL_}` },
+  cursor: { name: "Cursor", file: "~/.cursor/mcp.json", lang: "json", make: () => JSON.stringify({ mcpServers: { docsie: { url: URL_ } } }, null, 2) },
+  vscode: { name: "VS Code", file: ".vscode/mcp.json", lang: "json", make: () => JSON.stringify({ servers: { docsie: { type: "http", url: URL_ } } }, null, 2) },
+  codex: { name: "OpenAI Codex", file: "~/.codex/config.toml", lang: "toml", make: () => `[mcp_servers.docsie]\nurl = "${URL_}"\nbearer_token_env_var = "DOCSIE_MCP_TOKEN"` },
+  windsurf: { name: "Windsurf", file: "Windsurf MCP panel", lang: "json", make: () => JSON.stringify({ mcpServers: { docsie: { command: "npx", args: ["mcp-remote", URL_] } } }, null, 2) },
+};
+function parseToml(t) {
+  const out = {}; let cur = null, n = 0;
+  for (const raw of t.split(/\n/)) {
+    n++; const line = raw.replace(/#.*$/, "").trim(); if (!line) continue;
+    let m = line.match(/^\[([^\]]+)\]$/); if (m) { cur = m[1].trim(); out[cur] = out[cur] || {}; continue; }
+    m = line.match(/^([A-Za-z0-9_\-]+)\s*=\s*(.+)$/);
+    if (!m) throw new Error(`line ${n}: expected key = value`);
+    let v = m[2].trim();
+    if (/^".*"$/.test(v)) v = v.slice(1, -1); else if (/^\[.*\]$/.test(v)) v = JSON.parse(v); else if (v === "true" || v === "false") v = v === "true"; else if (!/^-?\d+(\.\d+)?$/.test(v)) throw new Error(`line ${n}: string values need double quotes`);
+    if (!cur) throw new Error(`line ${n}: key outside a [table]`);
+    out[cur][m[1]] = v;
+  }
+  return out;
+}
+function lintConfig(client, text) {
+  const issues = []; const add = (lv, m) => issues.push([lv, m]);
+  const t = text.trim();
+  if (!t) { add("bad", "Empty config."); return issues; }
+  if (client === "claudecode") {
+    if (!/^claude\s+mcp\s+add\b/.test(t)) add("bad", "Start with: claude mcp add");
+    if (!/--transport\s+http\b/.test(t)) add("bad", /--transport\s+sse/.test(t) ? "Docsie's URL is a streamable HTTP server: use --transport http, not sse." : "Add --transport http; without it Claude Code treats the argument as a local command.");
+    if (!t.includes(URL_)) add("bad", `The server URL should be ${URL_}`);
+    if (!/\bdocsie\b/.test(t.replace(URL_, ""))) add("warn", "Give the server a name, e.g. docsie, before the URL.");
+    return issues;
+  }
+  if (client === "codex") {
+    let cfg; try { cfg = parseToml(t); } catch (e) { add("bad", "TOML: " + e.message); return issues; }
+    const key = Object.keys(cfg).find(k => /^mcp[_.-]?servers\.docsie$/i.test(k) || /^mcpServers\.docsie$/.test(k));
+    if (!key) { add("bad", "No [mcp_servers.docsie] table."); return issues; }
+    if (key !== "mcp_servers.docsie") add("bad", `Codex reads [mcp_servers.<name>]; found [${key}].`);
+    const s = cfg[key];
+    if (s.url !== URL_) add("bad", `url should be "${URL_}" (found ${JSON.stringify(s.url)}).`);
+    if (s.bearer_token) add("bad", "A raw bearer_token is in the file. Use bearer_token_env_var = \"DOCSIE_MCP_TOKEN\" and keep the token in the environment.");
+    else if (!s.bearer_token_env_var) add("warn", "No bearer_token_env_var: Codex needs a Docsie service token from MCP Access settings.");
+    return issues;
+  }
+  let j; try { j = JSON.parse(t); } catch (e) { add("bad", "JSON: " + e.message); return issues; }
+  const top = client === "vscode" ? "servers" : "mcpServers";
+  const other = client === "vscode" ? "mcpServers" : "servers";
+  if (!j[top]) { add("bad", j[other] ? `${CLIENTS[client].name} reads "${top}", not "${other}".` : `Missing the "${top}" object.`); return issues; }
+  const s = j[top].docsie || Object.values(j[top])[0];
+  if (!s) { add("bad", `No server entry under "${top}".`); return issues; }
+  if (client === "windsurf") {
+    if (s.url) add("warn", "Docsie's Windsurf setup goes through mcp-remote (command + args), not a url field.");
+    else if (s.command !== "npx" || !Array.isArray(s.args) || s.args[0] !== "mcp-remote" || s.args[1] !== URL_) add("bad", `Use command "npx" with args ["mcp-remote", "${URL_}"].`);
+    return issues;
+  }
+  if (s.url !== URL_) add("bad", `url should be ${URL_} (found ${JSON.stringify(s.url || s.serverUrl || null)}).`);
+  if (client === "vscode" && s.type !== "http") add("bad", `VS Code needs "type": "http" for a remote server (found ${JSON.stringify(s.type || null)}).`);
+  if (s.headers && /authorization/i.test(JSON.stringify(s.headers))) add("warn", "A token in the file is not needed: Docsie signs you in with OAuth.");
+  return issues;
+}
+function selfTests() {
+  const T = [], t = (n, c) => T.push((c ? "PASS " : "FAIL ") + n);
+  for (const k of Object.keys(CLIENTS)) t(`${CLIENTS[k].name}: Docsie's own snippet lints clean`, lintConfig(k, CLIENTS[k].make()).length === 0);
+  t("VS Code with mcpServers is caught", lintConfig("vscode", JSON.stringify({ mcpServers: { docsie: { type: "http", url: URL_ } } })).some(x => /reads "servers"/.test(x[1])));
+  t("VS Code without type is caught", lintConfig("vscode", JSON.stringify({ servers: { docsie: { url: URL_ } } })).some(x => /type/.test(x[1])));
+  t("Cursor with servers is caught", lintConfig("cursor", JSON.stringify({ servers: { docsie: { url: URL_ } } })).some(x => /reads "mcpServers"/.test(x[1])));
+  t("Cursor wrong URL is caught", lintConfig("cursor", JSON.stringify({ mcpServers: { docsie: { url: URL_ + "/sse" } } })).some(x => /url should be/.test(x[1])));
+  t("Codex inline token is caught", lintConfig("codex", `[mcp_servers.docsie]\nurl = "${URL_}"\nbearer_token = "abc"`).some(x => /raw bearer_token/.test(x[1])));
+  t("Codex camelCase table is caught", lintConfig("codex", `[mcpServers.docsie]\nurl = "${URL_}"\nbearer_token_env_var = "DOCSIE_MCP_TOKEN"`).some(x => /reads \[mcp_servers/.test(x[1])));
+  t("Codex unquoted string is caught", lintConfig("codex", `[mcp_servers.docsie]\nurl = https://app.docsie.io/mcp`).some(x => /TOML/.test(x[1])));
+  t("Claude Code without --transport http is caught", lintConfig("claudecode", `claude mcp add docsie ${URL_}`).some(x => /--transport http/.test(x[1])));
+  t("Claude Code with sse is caught", lintConfig("claudecode", `claude mcp add --transport sse docsie ${URL_}`).some(x => /not sse/.test(x[1])));
+  t("broken JSON reports the parser error", lintConfig("cursor", "{ mcpServers: }").some(x => /^JSON/.test(x[1])));
+  t("Windsurf with a bare url gets a warning", lintConfig("windsurf", JSON.stringify({ mcpServers: { docsie: { url: URL_ } } })).some(x => /mcp-remote/.test(x[1])));
+  const p = T.filter(x => x.startsWith("PASS")).length;
+  return T.join("\n") + `\npass ${p}, fail ${T.length - p}`;
+}
+
+
+const $=id=>document.getElementById(id);
+const BREAK={claudecode:"claude mcp add docsie https://app.docsie.io/mcp",cursor:JSON.stringify({servers:{docsie:{url:"https://app.docsie.io/mcp"}}},null,2),vscode:JSON.stringify({mcpServers:{docsie:{url:"https://app.docsie.io/mcp"}}},null,2),codex:'[mcp_servers.docsie]\nurl = "https://app.docsie.io/mcp"\nbearer_token = "dsk_live_paste_here"',windsurf:JSON.stringify({mcpServers:{docsie:{url:"https://app.docsie.io/mcp"}}},null,2)};
+$("client").innerHTML=Object.entries(CLIENTS).map(([k,c])=>`<option value="${k}">${c.name}</option>`).join("");
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]))}
+function check(){const k=$("client").value,r=lintConfig(k,$("cfg").value);$("file").textContent="Where it goes: "+CLIENTS[k].file;
+ $("res").innerHTML=r.length?r.map(([lv,m])=>`<div style="margin:.35rem 0"><span class="tag ${lv==='bad'?'fail':'warnt'}">${lv==='bad'?'error':'warn'}</span> ${esc(m)}</div>`).join(""):'<span class="tag pass">looks right</span> <span class="small">This matches the setup on docsie.io/mcp.</span>'}
+function reset(){$("cfg").value=CLIENTS[$("client").value].make();check()}
+$("client").onchange=()=>{$("cfg").value=BREAK[$("client").value];check()};$("cfg").oninput=check;$("reset").onclick=reset;$("break").onclick=()=>{$("cfg").value=BREAK[$("client").value];check()};
+$("tests").onclick=()=>{$("testout").style.display="block";$("testout").textContent=selfTests()};
+$("client").value="vscode";$("cfg").value=BREAK.vscode;check();
+</script>
+</body>
+</html>
