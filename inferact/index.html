@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>One trailing comma breaks the structured data on all 13 of your posts · a job sample by Kanishk Thakar</title>
+<meta name="description" content="An independent check of inferact.ai/news: every post's BlogPosting JSON-LD fails to parse because of an empty author followed by a trailing comma, and the AgentX methodology link in the TPU megakernels post returns 401. Includes the fix, a checker, a site audit and a vLLM KV-cache planner.">
+<meta property="og:title" content="One trailing comma breaks the structured data on all 13 of your posts">
+<meta property="og:description" content="Independent job sample by Kanishk Thakar for Member of Technical Staff, Exceptional Generalist (Remote) at Inferact. Not affiliated with Inferact.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/inferact/">
+<style>
+:root{--ink:#16181a;--char:#323842;--slate:#606a74;--ice:#e2f1fb;--blue:#3b9eff;--sky:#70c1ff;--lemon:#f0ee82;--lav:#c4b5fd;--paper:#fafafd;--line:#0000001f;--bad:#c2362b;--ok:#1d7a4a;--warn:#7a5d00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 Arial,"Helvetica Neue",sans-serif;overflow-x:hidden}
+.wrap{max-width:68rem;margin:0 auto;padding:0 20px}
+.top{background:var(--ink);color:#fafafd;font:12.5px/1.5 ui-monospace,Menlo,monospace;padding:8px 0;position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between}
+h1,h2,h3{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:400;color:var(--ink);letter-spacing:-.015em}
+h1{font-size:clamp(34px,5.4vw,60px);line-height:1.06;margin:20px 0}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin-bottom:14px}
+h3{font-size:20px;margin-bottom:6px}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+.eyebrow{font:500 12px/1 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--slate)}
+.lead{font-size:19px;max-width:44rem}
+p{max-width:46rem}
+blockquote{margin:20px 0 0;background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;padding:14px 18px;font:13.5px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-width:46rem}
+blockquote cite{display:block;font:13px Arial,sans-serif;color:var(--slate);margin-top:8px;white-space:normal}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-block;padding:10px 18px;border-radius:0;font:500 14px ui-monospace,Menlo,monospace;text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;text-transform:uppercase;letter-spacing:.04em}
+.btn.pri{background:var(--ink);color:var(--paper)}
+.strip{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));margin-top:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;overflow-wrap:anywhere;min-width:0}
+.mono,code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.mono{font-size:13px;line-height:1.5}
+.tag{display:inline-block;font:500 11px ui-monospace,Menlo,monospace;padding:2px 8px;border-radius:3px}
+.t-fail{background:#fde2df;color:var(--bad)}.t-pass{background:#dcf2e6;color:var(--ok)}.t-warn{background:var(--lemon);color:var(--warn)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin-top:16px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:var(--ice);font-weight:600}
+td.r,th.r{text-align:right}
+pre{background:var(--ink);color:#e2f1fb;padding:16px;border-radius:8px;overflow-x:auto;font-size:12.5px;line-height:1.55;max-width:100%;margin:14px 0 0}
+p code,td code,li code{font-size:.86em;background:var(--ice);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+details{margin-top:22px}summary{cursor:pointer;font-weight:600}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));margin-top:16px}
+.form{display:grid;gap:10px 14px;grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr));margin-top:16px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+input,select{width:100%;font:14px Arial,sans-serif;padding:9px 10px;border:1px solid #00000040;border-radius:3px;background:#fff;color:var(--ink)}
+.big{font:400 34px/1.1 Georgia,serif}
+.small{font-size:13px;color:var(--slate)}
+footer{padding:36px 0 52px;color:var(--slate);font-size:13px}
+a{color:#1f6fd1}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>Independent engineering work sample · not affiliated with Inferact</span><span>Kanishk Thakar · 12 Dec 2026 · for MTS, Exceptional Generalist (Remote)</span></div></div>
+<main class="wrap">
+
+<section id="hero">
+<blockquote>  "author": {
+    "@type": "Person",
+    "name": "",
+  },<cite>Lines 10–13 of the JSON-LD on inferact.ai/news/tpu-megakernels-vllm, and on all 12 other posts, fetched 12 Dec 2026</cite></blockquote>
+<h1>One trailing comma breaks the structured data on all 13 of your posts.</h1>
+<p class="lead">Every post on inferact.ai/news carries BlogPosting JSON-LD, and on every one the author is an empty name followed by a comma, which makes the block invalid JSON. Search engines that read it throw the whole block away. I also found that the AgentX “methodology” link in the TPU megakernels post goes to a private deployment that returns 401. I wrote a fix that builds the JSON-LD with <code>JSON.stringify</code> (checker: 13 failures now, 0 after), and for the job itself I built a KV-cache planner for a vLLM replica.</p>
+<div class="btns"><a class="btn pri" href="#demo">Try the KV-cache planner</a><a class="btn" href="#evidence">See the 13 posts</a></div>
+</section>
+
+<section id="live">
+<div class="eyebrow">Live evidence · 12 Dec 2026, two runs (09:49 and 09:51 UTC)</div>
+<div class="strip">
+<div class="card"><span class="tag t-fail">invalid JSON</span><p class="mono">/news/tpu-megakernels-vllm<br>line 13 col 15 · trailing comma after "name": ""</p><p class="small">Post 1 of 13</p></div>
+<div class="card"><span class="tag t-fail">invalid JSON</span><p class="mono">/news/7-trillion-tokens-a-day<br>line 13 col 15 · same spot</p><p class="small">Post 2 of 13</p></div>
+<div class="card"><span class="tag t-fail">invalid JSON</span><p class="mono">/news/introducing-inferact-building-the-future-of-ai-inference<br>line 13 col 15 · same spot</p><p class="small">Post 3 of 13</p></div>
+<div class="card"><span class="tag t-fail">401</span><p class="mono">inferencex-app-private-tpu.vercel.app/agentx/methodology<br>linked from /news/tpu-megakernels-vllm</p><p class="small">The benchmark methodology link</p></div>
+</div>
+</section>
+
+<section id="evidence">
+<div class="eyebrow">What I found</div>
+<h2>Thirteen posts. One template. Zero parse.</h2>
+<p>The 13 posts in the sitemap share one JSON-LD template. It writes the author as <code>{"@type": "Person", "name": "",}</code>: the name is empty and a comma follows it, which isn’t allowed in JSON. Every block fails at line 13, column 15. Parsers don’t guess around that. The whole block, headline, dates, image and publisher, gets discarded, so none of the posts can show as an article in search. The template also writes <code>url</code> as a relative path and <code>articleBody</code> as an empty string.</p>
+<p>Separately, the TPU megakernels post calls AgentX “SemiAnalysis’s public agentic benchmark”, but its methodology link points to <code>inferencex-app-private-tpu.vercel.app</code>, which answers 401 with a Vercel login. Readers who want to check the numbers can’t.</p>
+<div class="tw"><table>
+<thead><tr><th>Checked 12 Dec</th><th>Thing</th><th>Now</th><th>Should be</th></tr></thead>
+<tbody>
+<tr><td>2 runs</td><td>JSON-LD on 13 posts</td><td>13 of 13 invalid (trailing comma, line 13 col 15)</td><td>13 of 13 parse</td></tr>
+<tr><td>2 runs</td><td><code>author.name</code></td><td><code>""</code> on 13 of 13</td><td>The author, or Inferact as an Organization</td></tr>
+<tr><td>1 run</td><td><code>url</code></td><td>Relative, e.g. <code>/news/tpu-megakernels-vllm</code></td><td>Absolute <code>https://inferact.ai/news/…</code></td></tr>
+<tr><td>2 runs</td><td>AgentX methodology link</td><td>401 (private Vercel deployment)</td><td>A public URL, or no link</td></tr>
+<tr><td>1 run</td><td>Post pages</td><td>13 of 13 return 200</td><td>Unchanged</td></tr>
+</tbody></table></div>
+
+<details><summary>Full audit of inferact.ai (22 sitemap URLs, 58 links, headers)</summary>
+<div class="tw"><table>
+<thead><tr><th>Check</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Robots and sitemap</td><td><code>robots.txt</code> is one line, <code>Sitemap: https://inferact.ai/sitemap.xml</code>, with no <code>User-agent</code> group (crawlers treat that as allow-all, which seems intended). The sitemap lists 22 URLs; 22 of 22 return 200. <code>/brand</code> is linked from the home page but isn’t in the sitemap.</td></tr>
+<tr><td>Canonical and meta</td><td>0 of 22 pages declare a canonical. 21 of 22 have og:image. <code>/news/moonshot-partnership</code> has no meta description; the home description is 166 characters.</td></tr>
+<tr><td>Headings</td><td><code>/news</code> has no h1. <code>/news/pipeline-parallelism-in-agentic-era</code> has 6.</td></tr>
+<tr><td>llms.txt</td><td>Present and accurate: it tells agents that roles load from Ashby at runtime and to query Ashby directly. Its 3 links return 200.</td></tr>
+<tr><td>Links</td><td>58 unique links on the 22 pages. 55 return 200 on the first pass. The AgentX methodology link is a 401 (above). Two GitHub links to DeepInfer timed out on the first pass and return 200 on recheck.</td></tr>
+<tr><td>Accessibility</td><td>205 of 205 images have alt text.</td></tr>
+<tr><td>Contact</td><td>The only published address is <code>contact@inferact.ai</code>; careers apply through Ashby.</td></tr>
+</tbody></table></div>
+</details>
+</section>
+
+<section id="fix">
+<div class="eyebrow">The fix</div>
+<h2>Build the JSON-LD as an object, then stringify it.</h2>
+<p>A string template can’t know when a field is empty, so it leaves the comma behind. Building an object and calling <code>JSON.stringify</code> can’t produce invalid JSON. Empty fields are dropped, the URL is made absolute, and when a post has no named author the author becomes the Inferact organization. That’s valid, and better than a person with no name.</p>
+<p>Nothing visible changes. The page content, the publisher and the dates stay as they are. The methodology link needs a public URL from whoever owns the AgentX dashboard.</p>
+<pre>// article_ld.mjs
+export function articleLd({ headline, description, datePublished, dateModified, image, url, keywords, authors = [] }) {
+  const ld = { "@context": "https://schema.org", "@type": "BlogPosting", headline, description, datePublished,
+    dateModified, inLanguage: "en", image, url: new URL(url, "https://inferact.ai").href,
+    publisher: { "@type": "Organization", name: "Inferact", url: "https://inferact.ai" }, keywords };
+  const named = authors.filter(a =&gt; a &amp;&amp; a.trim());
+  ld.author = named.length ? named.map(name =&gt; ({ "@type": "Person", name }))
+                           : { "@type": "Organization", name: "Inferact", url: "https://inferact.ai" };
+  for (const k of Object.keys(ld)) if (ld[k] === undefined || ld[k] === "") delete ld[k];
+  return JSON.stringify(ld, null, 2).replace(/&lt;/g, "\\u003c");   // safe inside &lt;script&gt;
+}</pre>
+<pre>$ node check_ld.mjs posts/*.html            # the 13 live posts, 12 Dec 2026
+FAIL  posts/7-trillion-tokens-a-day.html  Expected double-quoted property name in JSON at position 521 (line 14 column 3)
+FAIL  posts/agent-v-connecting-people-and-agents-for-autonomous-inference.html  Expected double-quoted property name in JSON at position 563 (line 14 column 3)
+FAIL  posts/building-autonomous-inference-system.html  Expected double-quoted property name in JSON at position 479 (line 14 column 3)
+FAIL  posts/google-tpu-partnership.html  Expected double-quoted property name in JSON at position 567 (line 14 column 3)
+FAIL  posts/inferact-collaborates-with-amd-to-expand-agentic-inference-to-vllm-on-amd-instinct-tm-gpus.html  Expected double-quoted property name in JSON at position 619 (line 14 column 3)
+FAIL  posts/introducing-inferact-building-the-future-of-ai-inference.html  Expected double-quoted property name in JSON at position 549 (line 14 column 3)
+FAIL  posts/kimi-k3-kvv.html  Expected double-quoted property name in JSON at position 569 (line 14 column 3)
+FAIL  posts/minimax-partnership.html  Expected double-quoted property name in JSON at position 541 (line 14 column 3)
+FAIL  posts/moonshot-partnership.html  Expected double-quoted property name in JSON at position 418 (line 14 column 3)
+FAIL  posts/pipeline-parallelism-in-agentic-era.html  Expected double-quoted property name in JSON at position 523 (line 14 column 3)
+FAIL  posts/tencent-partnership.html  Expected double-quoted property name in JSON at position 559 (line 14 column 3)
+FAIL  posts/tpu-megakernels-vllm.html  Expected double-quoted property name in JSON at position 421 (line 14 column 3)
+FAIL  posts/tpu-megakernels.html  Expected double-quoted property name in JSON at position 503 (line 14 column 3)
+pass 0, fail 13
+# exit 1
+$ node check_ld.mjs --fixed posts/*.html    # same posts, JSON-LD rebuilt with articleLd()
+PASS  posts/7-trillion-tokens-a-day.html
+PASS  posts/agent-v-connecting-people-and-agents-for-autonomous-inference.html
+PASS  posts/building-autonomous-inference-system.html
+PASS  posts/google-tpu-partnership.html
+PASS  posts/inferact-collaborates-with-amd-to-expand-agentic-inference-to-vllm-on-amd-instinct-tm-gpus.html
+PASS  posts/introducing-inferact-building-the-future-of-ai-inference.html
+PASS  posts/kimi-k3-kvv.html
+PASS  posts/minimax-partnership.html
+PASS  posts/moonshot-partnership.html
+PASS  posts/pipeline-parallelism-in-agentic-era.html
+PASS  posts/tencent-partnership.html
+PASS  posts/tpu-megakernels-vllm.html
+PASS  posts/tpu-megakernels.html
+pass 13, fail 0
+# exit 0</pre>
+<p class="small">After deploy, this prints nothing: <code>curl -s https://inferact.ai/news/tpu-megakernels-vllm | grep -n '"name": "",'</code></p>
+</section>
+
+<section id="demo">
+<div class="eyebrow">For the job itself</div>
+<h2>KV-cache planner for one vLLM replica</h2>
+<p>The role lists “Transformer architectures, KV-cache memory management, and model serving” among the depth areas. Before a deployment, the question is simple: after weights, how many tokens of KV cache fit, and how many full-length sequences is that? This works it out for GQA and MLA models the way vLLM’s paged allocator counts it, in blocks.</p>
+<div class="form">
+<div><label for="model">Model</label><select id="model"></select></div>
+<div><label for="gpus">GPUs (tensor parallel)</label><input id="gpus" type="number" min="1" max="64" value="1"></div>
+<div><label for="gpuGiB">Memory per GPU (GiB)</label><input id="gpuGiB" type="number" min="8" value="80"></div>
+<div><label for="util">gpu_memory_utilization</label><input id="util" type="number" step="0.01" min="0.1" max="0.99" value="0.90"></div>
+<div><label for="wd">Weights dtype</label><select id="wd"><option>bf16</option><option>fp8</option></select></div>
+<div><label for="kd">KV cache dtype</label><select id="kd"><option>bf16</option><option>fp8</option></select></div>
+<div><label for="ctx">Context per sequence (tokens)</label><input id="ctx" type="number" min="256" step="256" value="32768"></div>
+<div><label for="oh">Other overhead per GPU (GiB)</label><input id="oh" type="number" min="0" step="0.5" value="2"></div>
+</div>
+<div id="out" class="strip" aria-live="polite" style="margin-top:18px"></div>
+<h3 style="margin-top:28px">How it works</h3>
+<p>KV bytes per token are <code>2 × layers × kv_heads × head_dim × dtype</code> for GQA models and <code>layers × (kv_lora_rank + rope_dim) × dtype</code> for MLA (DeepSeek-V3 caches one compressed latent per layer). The budget is <code>GPUs × memory × gpu_memory_utilization − weights − overhead</code>. It is split into 16-token blocks, and a sequence of length L needs ⌈L/16⌉ blocks. Configs come from the models’ public <code>config.json</code> files. Overhead (activations, CUDA graphs) is an input because it depends on batch shape. The planner passes 8 of 8 tests in Node: for example, Llama-3.1-8B in bf16 needs exactly 128 KiB per token, and 70B in bf16 doesn’t fit on one 80 GiB GPU.</p>
+</section>
+
+<section id="fit">
+<div class="eyebrow">MTS, Exceptional Generalist · remote</div>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I like inference problems that are measured in milliseconds and megabytes, and I work well alone across time zones.</p>
+<div class="cards">
+<div class="card"><h3>“Python with PyTorch … and LLM inference systems”</h3><p>I built an on-device speech-to-speech pipeline (ASR → LLM → TTS on MLX) that streams 24 kHz PCM over WebSockets and handles interruption and session memory.</p></div>
+<div class="card"><h3>“Take a vague problem statement and turn it into shipped code”</h3><p>This page started as “look at inferact.ai” and became a checked finding, a fix with a 13 → 0 test, and a working planner.</p></div>
+<div class="card"><h3>“How you knew it worked”</h3><p>I evaluate before I claim: my Hindi voice LoRA lab measures WER, CER and timing, and LeafScope’s report shows 99.41% internal against 17.51% external accuracy.</p></div>
+<div class="card"><h3>“Excellent asynchronous communication”</h3><p>At Taiuo Tech I ship FastAPI + Next.js work for US clients from Mumbai, across time zones.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with Pacific time for critical syncs and can start immediately.</p></div>
+</div>
+</section>
+
+<section id="cta">
+<h2>Want valid structured data on every post this week?</h2>
+<p>I can swap the template for <code>articleLd()</code>, add the checker to the site build, and fix the canonicals, the missing h1 and the methodology link.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/inferact">Code for this page</a></p>
+</section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 December 2026. Not affiliated with Inferact. Inferact did not commission or review it.</div></footer>
+<script>
+// KV-cache budget for one vLLM replica: how many tokens and sequences fit after weights.
+const DTYPE = { bf16: 2, fp16: 2, fp8: 1 };
+const MODELS = {
+  "Llama-3.1-8B (GQA)":   { params: 8.03e9, layers: 32, kvHeads: 8, headDim: 128 },
+  "Llama-3.1-70B (GQA)":  { params: 70.6e9, layers: 80, kvHeads: 8, headDim: 128 },
+  "Qwen2.5-7B (GQA)":     { params: 7.62e9, layers: 28, kvHeads: 4, headDim: 128 },
+  "Mistral-7B-v0.3 (GQA)":{ params: 7.25e9, layers: 32, kvHeads: 8, headDim: 128 },
+  "DeepSeek-V3 (MLA)":    { params: 671e9, layers: 61, mla: { kvLoraRank: 512, ropeDim: 64 } },
+};
+function kvBytesPerToken(m, kvDtype) {
+  const b = DTYPE[kvDtype];
+  return m.mla ? m.layers * (m.mla.kvLoraRank + m.mla.ropeDim) * b      // one latent vector per layer
+               : 2 * m.layers * m.kvHeads * m.headDim * b;               // K and V per KV head per layer
+}
+function plan({ model, gpus, gpuGiB, util = 0.9, weightDtype = "bf16", kvDtype = "bf16", ctx, blockSize = 16, overheadGiB = 2 }) {
+  const m = MODELS[model], GiB = 2 ** 30;
+  const weights = m.params * DTYPE[weightDtype];
+  const usable = gpus * gpuGiB * GiB * util;
+  const kvBudget = usable - weights - gpus * overheadGiB * GiB;          // activations, CUDA graphs, etc.
+  const perTok = kvBytesPerToken(m, kvDtype);
+  if (kvBudget <= 0) return { fits: false, weightsGiB: weights / GiB, usableGiB: usable / GiB, perTokKiB: perTok / 1024 };
+  const blocks = Math.floor(kvBudget / (perTok * blockSize));
+  const tokens = blocks * blockSize;
+  const blocksPerSeq = Math.ceil(ctx / blockSize);
+  return { fits: true, weightsGiB: weights / GiB, usableGiB: usable / GiB, kvGiB: kvBudget / GiB, perTokKiB: perTok / 1024,
+           blocks, tokens, seqsAtCtx: Math.floor(blocks / blocksPerSeq), maxModelLenFits: tokens >= ctx };
+}
+
+
+const $ = id => document.getElementById(id);
+Object.keys(MODELS).forEach(k => { const o = document.createElement("option"); o.textContent = k; $("model").appendChild(o); });
+const f = (n, d = 1) => Number(n).toLocaleString("en-US", { maximumFractionDigits: d });
+function run() {
+  const r = plan({ model: $("model").value, gpus: +$("gpus").value, gpuGiB: +$("gpuGiB").value, util: +$("util").value, weightDtype: $("wd").value, kvDtype: $("kd").value, ctx: +$("ctx").value, overheadGiB: +$("oh").value });
+  $("out").innerHTML = !r.fits
+    ? `<div class="card"><span class="tag t-fail">doesn't fit</span><p class="big">${f(r.weightsGiB)} GiB</p><p class="small">of weights against ${f(r.usableGiB)} GiB usable. Add GPUs, use fp8 weights or raise gpu_memory_utilization.</p></div>`
+    : `<div class="card"><span class="tag t-pass">KV cache</span><p class="big">${f(r.kvGiB)} GiB</p><p class="small">after ${f(r.weightsGiB)} GiB of weights, ${f(r.perTokKiB, 2)} KiB per token</p></div>
+       <div class="card"><span class="tag t-pass">tokens</span><p class="big">${f(r.tokens, 0)}</p><p class="small">${f(r.blocks, 0)} blocks of 16</p></div>
+       <div class="card"><span class="tag ${r.seqsAtCtx >= 1 ? "t-pass" : "t-fail"}">sequences</span><p class="big">${f(r.seqsAtCtx, 0)}</p><p class="small">at ${f(+$("ctx").value, 0)} tokens each${r.maxModelLenFits ? "" : ", and one full-length sequence doesn't fit"}</p></div>`;
+}
+["model", "gpus", "gpuGiB", "util", "wd", "kd", "ctx", "oh"].forEach(id => $(id).addEventListener("input", run));
+run();
+</script>
+</body>
+</html>
