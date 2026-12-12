@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your 25 November docs fix never reached production · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The buildship-docs commit that fixed the Telegram sidebar link (77da26e, 25 Nov 2026) failed its Vercel production deploy, so docs.buildship.com still serves a sidebar link that 404s on all 150 pages; 16 internal link targets 404 in total. A redirect fix tested against every docs page, a passive audit, and an in-browser cron schedule previewer for the Scheduled Cron Trigger.">
+<meta property="og:title" content="BuildShip's 25 November docs fix never reached production.">
+<meta property="og:description" content="16 broken docs link targets, a tested redirect fix, and an in-browser cron schedule previewer. Job sample by Kanishk Thakar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/buildship/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inconsolata:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101013;--s1:#18181b;--s2:#1f1f24;--line:#2c2c33;--line2:#3d3d46;--txt:#f4f4f6;--body:#b2b2bd;--mute:#7c7c87;--pink:#ff69f9;--yellow:#edf186;--blue:#2c91ed;--teal:#00d1ac;--red:#ff5a6e;--r:12px;--sans:"Manrope",system-ui,sans-serif;--mono:"Inconsolata",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.65 var(--sans)}
+a{color:var(--teal)}a:hover{color:#fff}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{border-bottom:1px solid var(--line);font:500 .85rem/1.5 var(--mono);color:var(--mute);padding:.6rem 0;background:#0b0b0d}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}.bar b{color:var(--txt)}
+h1,h2,h3{color:var(--txt);line-height:1.12;letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(1.95rem,5.3vw,3.25rem);font-weight:800;margin:.9rem 0 1rem}
+h2{font-size:clamp(1.5rem,3.6vw,2.15rem);font-weight:800;margin:.4rem 0 1rem}
+h3{font-size:1.04rem;font-weight:700;margin:0 0 .4rem}
+.kicker{font:600 .82rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--pink)}
+section{padding:3.4rem 0;border-bottom:1px solid var(--line)}
+.hero{background:radial-gradient(ellipse at 85% -15%,rgba(255,105,249,.22),transparent 55%),radial-gradient(ellipse at 0% 120%,rgba(0,209,172,.16),transparent 55%),var(--bg)}
+.quote{font:.92rem/1.6 var(--mono);background:var(--s1);border:1px solid var(--line);border-left:3px solid var(--pink);border-radius:var(--r);padding:.9rem 1rem;color:var(--txt);white-space:pre-wrap;word-break:break-word}
+.qsrc{font-size:.82rem;color:var(--mute);margin:.45rem 0 0}
+.lead{font-size:1.08rem;max-width:46rem}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem}
+.btn{display:inline-block;padding:.7rem 1.25rem;border-radius:999px;font-weight:700;text-decoration:none;font-size:.95rem;border:1px solid transparent;cursor:pointer;font-family:var(--sans)}
+.btn.p{background:#fff;color:#101013}.btn.p:hover{background:var(--yellow);color:#101013}
+.btn.s{border-color:var(--line2);color:var(--txt);background:transparent}.btn.s:hover{border-color:var(--pink)}
+code,.mono{font-family:var(--mono);font-size:.95em}
+code{background:var(--s2);border-radius:5px;padding:.08rem .35rem;color:#ececf1;overflow-wrap:anywhere}
+pre{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:1rem;overflow-x:auto;font:.84rem/1.55 var(--mono);color:#ececf1;margin:1rem 0}
+pre code{background:none;padding:0;overflow-wrap:normal}
+.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(14.5rem,1fr));gap:.75rem;margin-top:1rem}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:1rem}
+.ev .card{font:.86rem/1.5 var(--mono)}
+.ev .n{color:var(--mute);font-size:.76rem;text-transform:uppercase;letter-spacing:.06em}
+.ev .u{color:var(--txt);word-break:break-word;margin:.25rem 0}
+.bad{color:var(--red);font-weight:700}.ok{color:var(--teal);font-weight:700}.warn{color:var(--yellow);font-weight:700}
+.tw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:.9rem}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:.6rem .55rem;text-align:left;vertical-align:top}
+.tbl th{color:var(--txt);font-weight:700;font-size:.76rem;text-transform:uppercase;letter-spacing:.04em}
+details{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:.9rem 1rem;margin-top:1.25rem}
+summary{cursor:pointer;color:var(--txt);font-weight:700}
+details p{font-size:.92rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem;margin-top:1.25rem}
+.fit p{margin:0;font-size:.94rem}
+.lab{background:var(--s1);border:1px solid var(--line2);border-radius:16px;padding:1rem;margin-top:1.25rem}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.6rem .9rem}
+label{display:block;font-weight:700;color:var(--txt);font-size:.86rem;margin:.55rem 0 .25rem}
+input[type=text],select{width:100%;font:.95rem/1.5 var(--mono);padding:.55rem .65rem;border:1px solid var(--line2);border-radius:10px;color:#ececf1;background:#0b0b0d}
+input:focus,select:focus{outline:2px solid var(--pink);outline-offset:1px}
+.hint{font-size:.8rem;color:var(--mute);margin:.25rem 0 0}
+.out{font:.88rem/1.55 var(--mono);background:#0b0b0d;border:1px solid var(--line);border-radius:10px;padding:.75rem;margin-top:.75rem;white-space:pre-wrap;word-break:break-word;color:#ececf1}
+.cta{background:radial-gradient(ellipse at 10% 120%,rgba(255,105,249,.2),transparent 60%),#0b0b0d}
+footer{padding:2rem 0;font-size:.85rem;color:var(--mute)}
+@media (max-width:480px){.tbl{font-size:.8rem}.tbl th,.tbl td{padding:.45rem .35rem}pre{font-size:.76rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span><b>Independent engineering work sample</b> · not affiliated with BuildShip (Rowy Inc.)</span><span>Kanishk Thakar · 12 Dec 2026 · for Software Engineer</span></div></div>
+
+<section class="hero"><div class="wrap">
+<div class="kicker">github.com/rowyio/buildship-docs · deployment for 77da26e · checked 12 Dec 2026</div>
+<div class="quote" style="margin-top:1rem">Production · 77da26e · failure · “Deployment has failed”</div>
+<p class="qsrc">The GitHub deployment status for “Fix BuildShip docs copy, links, and SEO (#227)”, merged 25 Nov 2026</p>
+<h1>Your 25 November docs fix<br>never reached production.</h1>
+<p class="lead">Commit <code>77da26e</code> fixed the sidebar’s Telegram link, the broken Discord link on the docs home and a redirect. Its Vercel production deploy failed, so <code>docs.buildship.com</code> still serves the older build. The Messaging → Telegram link in the sidebar goes to <code>/trigger-nodes/telegram-bot</code>, which returns 404 on all 150 pages. Counting everything, 16 internal link targets on the live docs return 404, and 13 of them weren’t covered by that commit. I wrote the redirect rules and source fixes for those, and a link check that passes on every page once they’re in. For the role itself, I built an in-browser schedule previewer for the Scheduled Cron Trigger, following the cron rules your docs describe.</p>
+<div class="btns"><a class="btn p" href="#demo">Try the cron previewer</a><a class="btn s" href="#found">See the evidence</a></div>
+</div></section>
+
+<section id="evidence"><div class="wrap">
+<div class="kicker">Live evidence · 12 Dec 2026, 04:31 and 04:34 UTC · same result both runs</div>
+<h2>What the live docs link to</h2>
+<p>From <code>python3 check_docs_links.py</code>: every internal <code>href</code> on all 150 pages in <code>sitemap-0.xml</code> (20,814 link occurrences), followed through your existing redirects.</p>
+<div class="ev">
+<div class="card"><div class="n">broken target 1 of 16 · 150 pages</div><div class="u">/trigger-nodes/telegram-bot</div><div>sidebar → Messaging → Telegram</div><div><span class="bad">404</span> · content lives at <span class="ok">/triggers-bots/telegram-bot</span></div></div>
+<div class="card"><div class="n">broken targets 2–9 · “Create Triggers”, “Triggers”</div><div class="u">/trigger-nodes/{github,supabase,rowy,youtube,buildship}-trigger, lemon-squeezy, revenue-cat, scheduled-cron</div><div><span class="bad">404</span> · moved to /triggers-{integrations,database,payments,scheduled}/</div></div>
+<div class="card"><div class="n">broken targets 10–14</div><div class="u">/basics/ship-an-api, /core-nodes/output-node, /workflow/input, /input, /script</div><div><span class="bad">404</span> · now /workflows/ship-an-api, /nodes/output, /nodes/input, /core-nodes/script</div></div>
+<div class="card"><div class="n">broken targets 15–16 · malformed</div><div class="u">href="https:/buildship.com/discord" · href="/https://buildship.notion.site/…"</div><div>resolve inside docs.buildship.com → <span class="bad">404</span></div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<div class="kicker">What I found</div>
+<h2>A fix in main, a failed deploy, and 168 dead clicks.</h2>
+<p>The <code>/trigger-nodes/</code> section was split into <code>/triggers-bots/</code>, <code>/triggers-database/</code>, <code>/triggers-integrations/</code>, <code>/triggers-payments/</code>, <code>/triggers-rest-api/</code> and <code>/triggers-scheduled/</code>, and <code>next.config.mjs</code> already redirects several old paths. The live site still has gaps. The sidebar’s Telegram item was repointed in <code>pages/messaging/_meta.json</code> in #227, and #227 also added the <code>/trigger-nodes/telegram-bot</code> redirect. That deploy reports <code>failure</code>, so neither is live. Even the old <code>/telegram-bot</code> short link redirects into the 404.</p>
+<p>The other 13 broken targets are still in <code>main</code>: <code>create-triggers.mdx</code>, <code>triggers.mdx</code>, <code>workflows.mdx</code>, <code>core-nodes/http.mdx</code>, <code>database/supabase.mdx</code>, <code>ai-assistant/assistant.mdx</code>, <code>triggers-rest-api/firebase-auth.mdx</code> and <code>triggers-integrations/notion-trigger.mdx</code> link to old paths. Two rules already in <code>main</code> also redirect into 404s: <code>/:slug(rest-api|scheduled-cron|scheduled-interval|rowy-trigger)</code> sends <code>/scheduled-cron</code> and <code>/rowy-trigger</code> to <code>/trigger-nodes/…</code>, which no longer exist.</p>
+<div class="tw"><table class="tbl">
+<thead><tr><th>Checked 12 Dec 2026</th><th>Live docs today</th><th>With the fix</th></tr></thead>
+<tbody>
+<tr><td>Production deploy of main (77da26e)</td><td class="bad">failure (25 Nov 2026 22:18 UTC)</td><td class="ok">redeployed</td></tr>
+<tr><td>Pages with the dead Telegram sidebar link</td><td class="bad">150 of 150</td><td class="ok">0</td></tr>
+<tr><td>Internal link targets that 404</td><td class="bad">16 (168 page-links)</td><td class="ok">0</td></tr>
+<tr><td>Old short links that redirect into a 404</td><td class="bad">/telegram-bot, /scheduled-cron, /rowy-trigger</td><td class="ok">0</td></tr>
+<tr><td><code>check_docs_links.py</code></td><td class="bad">fail: 16 targets</td><td class="ok">pass: 0 targets (all 150 pages)</td></tr>
+</tbody></table></div>
+
+<details><summary>Full audit (passive, 12 Dec 2026)</summary>
+<div id="audit"><p><b>Routing / SEO.</b> buildship.com: robots.txt allows everything; the sitemap lists 5,807 URLs, 5,627 of them integration pages. All 5,807 answer 200 directly. Full checks on the 181 non-integration pages and a random 100 integration pages: every one is self-canonical with a description and og:image; 19 pages have two h1s; none of the 281 sets <code>lang</code> on <code>&lt;html&gt;</code>. The three job pages under <code>/careers/</code> are not in the sitemap. docs.buildship.com (Nextra): 150 sitemap pages, all 200, each with a canonical and one h1, none with <code>lang</code>. Made-up paths return real 404s on both hosts.</p>
+<p><b>Links.</b> Beyond the 16 internal targets above, the docs link 9 template pages on buildship.com that return 404 (for example <code>/templates/chat-with-assistant</code>, <code>/templates/quiz-master</code>, <code>/templates/telegram-chatbot</code>, mostly from the AI Assistant guide at /ai-assistant/assistant), plus 3 moved third-party pages (an OpenAI models page, a Perplexity API reference, a Vercel demo store search). <code>buildship.tools</code>, linked from the Tools pages, timed out. All 23 links in <code>buildship.com/llms.txt</code> return 200.</p>
+<p><b>Accessibility basics.</b> No <code>lang</code> on the marketing site or the docs. On the Software Engineer and Enterprise Sales job pages, the “We don’t want:” and “We want:” lists are images with an empty <code>alt</code>, so a screen reader hears two headings with nothing under them.</p>
+<p><b>Performance basics.</b> buildship.com is served by Framer from <code>ap-south-1</code> with static generation (<code>ssg-status: optimized</code>).</p>
+<p><b>Passive security hygiene.</b> buildship.com sends HSTS (1 year); no CSP, X-Frame-Options, Referrer-Policy or Permissions-Policy, and <code>/.well-known/security.txt</code> returns 404.</p>
+<p><b>Functional check.</b> The Software Engineer page has an inline form (name, email, LinkedIn, portfolio, “What makes you stand out?”) and also says “You can also email us at jobs@rowy.io”. The older rowy.io/jobs page, which invites email applications to the same address, still shows lorem-ipsum testimonials.</p></div>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<div class="kicker">The fix</div>
+<h2>Redeploy main, then redirect the rest.</h2>
+<p>First, find why the production build of <code>77da26e</code> failed (<code>npx vercel inspect dpl_4FALz4M7ZP6YHB3yYKBnZVKam3Zc --logs</code>, as the deployment status says) and redeploy. That alone fixes the sidebar on all 150 pages, the Discord link and the <code>/telegram-bot</code> short link. Then add redirects for the remaining old paths and fix the one malformed Notion link. Redirects fix old bookmarks and search results too, not only the links in the docs.</p>
+<pre><code>// next.config.mjs, before the existing '/telegram-bot' rule
+{ source: '/trigger-nodes/:slug(buildship-trigger|github-trigger|youtube-trigger|email-trigger)',
+  destination: '/triggers-integrations/:slug', permanent: true },
+{ source: '/trigger-nodes/:slug(rowy-trigger|supabase-trigger|mongodb-trigger)',
+  destination: '/triggers-database/:slug', permanent: true },
+{ source: '/trigger-nodes/:slug(lemon-squeezy|revenue-cat|stripe)',
+  destination: '/triggers-payments/:slug', permanent: true },
+{ source: '/trigger-nodes/scheduled-cron', destination: '/triggers-scheduled/scheduled-cron', permanent: true },
+{ source: '/basics/ship-an-api',          destination: '/workflows/ship-an-api',            permanent: true },
+{ source: '/core-nodes/output-node',      destination: '/nodes/output',                     permanent: true },
+{ source: '/workflow/input',              destination: '/nodes/input',                      permanent: true },
+{ source: '/input',                       destination: '/nodes/input',                      permanent: true },
+{ source: '/script',                      destination: '/core-nodes/script',                permanent: true },
+
+// pages/triggers-integrations/notion-trigger.mdx
+-[here](/https://buildship.notion.site/Notion-Hook-e04872e7009a4d58b80436f34b59ae68)
++[here](https://buildship.notion.site/Notion-Hook-e04872e7009a4d58b80436f34b59ae68)</code></pre>
+<p><code>check_docs_links.py</code> reads the sitemap, collects every internal <code>href</code> on every page, and passes a target that is in the sitemap or returns 200 after the site’s redirects. With <code>--redirects</code>, it first applies the new rules, so you can test a change before deploying it. I couldn’t run the Next.js build here, so the redirect behaviour is simulated in Python. The config change itself parses with <code>node --check</code>.</p>
+<pre><code>$ python3 check_docs_links.py                       # live, 12 Dec 2026 04:34 UTC
+FAIL /trigger-nodes/telegram-bot (linked from 150 page(s), e.g. https://docs.buildship.com)
+FAIL /trigger-nodes/github-trigger (linked from 2 page(s), e.g. https://docs.buildship.com/create-triggers)
+…
+docs pages 150 | internal link occurrences 20814 | broken targets 16 on 168 page-links | fail
+
+$ python3 check_docs_links.py patched/ --redirects redirects.json   # 150 saved pages + the fix
+docs pages 150 | internal link occurrences 20812 | broken targets 0 on 0 page-links | pass</code></pre>
+<p>One line proves it after deploy:</p>
+<pre><code>curl -s -o /dev/null -w '%{http_code}\n' -L https://docs.buildship.com/trigger-nodes/telegram-bot   # today 404, after 200</code></pre>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<div class="kicker">For the job itself</div>
+<h2>Scheduled Cron Trigger previewer</h2>
+<p>The Custom Schedule (Cron) trigger takes a five-field cron pattern and a time zone, and the docs explain the fields with <code>*/x</code>, <code>x-y</code> and <code>x,y,z</code>. Before saving a schedule you want to see when it will actually fire. Type a pattern and pick a zone. The previewer validates each field against the ranges in your docs (day of week 0–6, with 7 also meaning Sunday), explains it in words, and lists the next runs in that zone and in UTC. It runs in your browser.</p>
+<div class="lab">
+<div class="row">
+<div><label for="cron">Schedule (cron)</label><input type="text" id="cron" value="0 9 * * 1-5"></div>
+<div><label for="tz">Time zone</label><select id="tz"></select></div>
+<div><label for="ex">Docs examples</label><select id="ex"><option value="">Choose…</option><option value="*/20 * * * *">*/20 * * * * · every 20 minutes</option><option value="30 15 * * *">30 15 * * * · daily 3:30 PM</option><option value="0 9 * * 1-5">0 9 * * 1-5 · weekdays 9 AM</option><option value="0 0 * * *">0 0 * * * · daily backup</option><option value="0 9 1,15 * *">0 9 1,15 * * · 1st and 15th</option></select></div>
+</div>
+<div class="out" id="res" aria-live="polite"></div>
+</div>
+<p style="margin-top:1rem"><b>How it works.</b> Each field is parsed into the set of values it allows (<code>*</code>, numbers, ranges, lists, <code>*/step</code> and <code>range/step</code>, plus month and weekday names). Out-of-range values are errors with the allowed range in the message. When both day of month and day of week are restricted, the job runs when either matches, as in standard unix cron (the format Google Cloud Scheduler uses). Next runs are found by walking forward minute by minute in the chosen zone’s wall-clock time with <code>Intl.DateTimeFormat</code>, skipping whole hours and days that can’t match. Self-tests: <span id="st">running…</span></p>
+</div></section>
+
+<section><div class="wrap">
+<div class="kicker">Software Engineer · remote</div>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. The headings are from your job post.</p>
+<div class="grid2 fit">
+<div class="card"><h3>“Experience building high quality production apps in React, Typescript”</h3><p>At Taiuo Tech I build Next.js and Expo front ends on FastAPI for US clients: skin-analysis workflows with photo-quality gates and structured response validation.</p></div>
+<div class="card"><h3>“Comfortable using APIs”</h3><p>FastAPI services, WebSocket streaming (an on-device speech-to-speech pipeline at 24 kHz PCM) and OCR pipelines with PaddleOCR. This page’s checker drives your sitemap and redirects the same way.</p></div>
+<div class="card"><h3>AI workflows and agents</h3><p>Human Graph: Ollama-based voice agents that run Playwright actions behind approvals and receipts. That’s the kind of AI workflow BuildShip makes visual.</p></div>
+<div class="card"><h3>“Open-source contributions are added bonus”</h3><p>This page includes a ready patch for rowyio/buildship-docs (redirects plus a Notion link fix) and a CI check, which I can open as a PR.</p></div>
+<div class="card"><h3>“100% remote”</h3><p>From Mumbai (IST), close to your teammates in India and with overlap into Sydney and US hours. I can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the docs fix live this week?</h2>
+<p>I can chase down the failed deploy, open the redirect PR and add the link check to CI.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/buildship">code for this page</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with BuildShip or Rowy Inc. They did not commission or review it.</div></footer>
+
+<script>
+(function(){
+var F=[{n:'minute',lo:0,hi:59},{n:'hour',lo:0,hi:23},{n:'day of month',lo:1,hi:31},{n:'month',lo:1,hi:12,names:['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC']},{n:'day of week',lo:0,hi:7,names:['SUN','MON','TUE','WED','THU','FRI','SAT']}];
+function field(s,f){var set={},any=s==='*';s.split(',').forEach(function(part){var m=part.match(/^(\*|[A-Za-z0-9]+(?:-[A-Za-z0-9]+)?)(?:\/(\d+))?$/);if(!m)throw f.n+': "'+part+'" is not a value, range, list or step';
+ var step=m[2]?parseInt(m[2],10):1;if(step<1)throw f.n+': step must be 1 or more';var a,b;
+ function val(x){if(/^\d+$/.test(x))return parseInt(x,10);var i=f.names?f.names.indexOf(x.toUpperCase()):-1;if(i<0)throw f.n+': "'+x+'" is not a number'+(f.names?' or name':'');return f.names.length===12?i+1:i;}
+ if(m[1]==='*'){a=f.lo;b=f.n==='day of week'?6:f.hi;}else if(m[1].indexOf('-')>0){var r=m[1].split('-');a=val(r[0]);b=val(r[1]);}else{a=val(m[1]);b=m[2]?(f.n==='day of week'?6:f.hi):a;}
+ if(a<f.lo||b>f.hi||a>f.hi)throw f.n+': '+m[1]+' is outside '+f.lo+'–'+f.hi;if(a>b)throw f.n+': range '+m[1]+' runs backwards';
+ for(var v=a;v<=b;v+=step)set[f.n==='day of week'&&v===7?0:v]=1;});return {set:set,any:any};}
+function parse(expr){var p=expr.trim().split(/\s+/);if(p.length!==5)throw 'a cron schedule has 5 fields (minute hour day-of-month month day-of-week); got '+p.length;return p.map(function(x,i){return field(x,F[i]);});}
+var fmts={};function parts(ts,tz){var f=fmts[tz]||(fmts[tz]=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',weekday:'short'}));var o={};f.formatToParts(new Date(ts)).forEach(function(x){o[x.type]=x.value;});return {y:+o.year,mo:+o.month,d:+o.day,h:+o.hour,mi:+o.minute,wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday)};}
+function dayOk(c,p){var dom=c[2].set[p.d],dow=c[4].set[p.wd];if(!c[2].any&&!c[4].any)return dom||dow;if(!c[2].any)return dom;if(!c[4].any)return dow;return true;}
+function next(c,tz,from,n){var out=[],t=Math.floor(from/60000)*60000+60000,guard=0;while(out.length<n&&guard++<2000000){var p=parts(t,tz);
+ if(!c[3].set[p.mo]||!dayOk(c,p)){t+=((23-p.h)*60+(60-p.mi))*60000;continue;}if(!c[1].set[p.h]){t+=(60-p.mi)*60000;continue;}if(c[0].set[p.mi])out.push(t);t+=60000;}return out;}
+function explain(c,expr){var p=expr.trim().split(/\s+/);var w=[];w.push(p[0]==='*'?'every minute':(/^\*\/\d+$/.test(p[0])?'every '+p[0].slice(2)+' minutes':'at minute '+p[0]));w.push(p[1]==='*'?'of every hour':'past hour '+p[1]);
+ if(p[2]!=='*')w.push('on day-of-month '+p[2]);if(p[3]!=='*')w.push('in month '+p[3]);if(p[4]!=='*')w.push((p[2]!=='*'?'or ':'on ')+'weekday '+p[4]+' (0=Sun)');return w.join(' ');}
+var ZONES=['UTC','Asia/Kolkata','America/Los_Angeles','America/New_York','Europe/London','Europe/Berlin','Australia/Sydney','Asia/Singapore','Asia/Tokyo'];
+var tzs=document.getElementById('tz');ZONES.forEach(function(z){var o=document.createElement('option');o.value=o.textContent=z;tzs.appendChild(o);});tzs.value='Asia/Kolkata';
+function fmt(ts,tz){return new Intl.DateTimeFormat('en-GB',{timeZone:tz,weekday:'short',year:'numeric',month:'short',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(ts));}
+function esc(s){return String(s).replace(/[&<>]/g,function(x){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[x];});}
+function run(){var expr=document.getElementById('cron').value,tz=tzs.value,res=document.getElementById('res'),c;try{c=parse(expr);}catch(e){res.innerHTML='<span class="bad">Invalid:</span> '+esc(e);return;}
+ var ns=next(c,tz,Date.now(),6);res.innerHTML='<span class="ok">Valid.</span> Runs '+esc(explain(c,expr))+', '+esc(tz)+'.\n\nNext '+ns.length+' runs:\n'+ns.map(function(t,i){return (i+1)+'. '+fmt(t,tz)+'   ('+fmt(t,'UTC')+' UTC)';}).join('\n');}
+document.getElementById('cron').oninput=run;tzs.onchange=run;document.getElementById('ex').onchange=function(){if(this.value){document.getElementById('cron').value=this.value;run();}};run();
+var base=Date.UTC(2026,11,12,4,5);
+function iso(ts){return new Date(ts).toISOString().slice(0,16);}
+var T=[];function t(ok,n){T.push([ok,n]);}
+try{t(next(parse('*/20 * * * *'),'UTC',base,3).map(iso).join()==='2026-12-12T04:20,2026-12-12T04:40,2026-12-12T05:00','every 20 min');}catch(e){t(false,'every 20 min');}
+try{t(iso(next(parse('0 9 * * 1-5'),'Asia/Kolkata',base,1)[0])==='2026-12-14T03:30','weekday 9 IST');}catch(e){t(false,'weekday 9 IST');}
+try{t(iso(next(parse('30 15 * * *'),'UTC',base,1)[0])==='2026-12-12T15:30','daily 15:30');}catch(e){t(false,'daily 15:30');}
+try{t(iso(next(parse('0 0 1 * 0'),'UTC',base,1)[0])==='2026-12-13T00:00','dom OR dow');}catch(e){t(false,'dom OR dow');}
+try{t(iso(next(parse('0 0 * * 7'),'UTC',base,1)[0])==='2026-12-13T00:00','7 is Sunday');}catch(e){t(false,'7 is Sunday');}
+t((function(){try{parse('0 24 * * *');return false;}catch(e){return /hour/.test(e);}})(),'hour 24 rejected');
+t((function(){try{parse('0 9 * *');return false;}catch(e){return /5 fields/.test(e);}})(),'four fields rejected');
+try{t(iso(next(parse('0 12 * JAN MON'),'UTC',base,1)[0])==='2027-01-04T12:00','names');}catch(e){t(false,'names');}
+var pass=T.filter(function(x){return x[0];}).length;document.getElementById('st').textContent='pass '+pass+', fail '+(T.length-pass)+(pass<T.length?' ('+T.filter(function(x){return !x[0];}).map(function(x){return x[1];}).join(', ')+')':'');
+})();
+</script>
+</body>
+</html>
