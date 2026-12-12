@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Double Cc and the bandwidth drops 11×? · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Atrisa's homepage demo says a 2 pF to 4 pF Miller cap took GBW from 320 MHz to 28 MHz. First order, doubling Cc halves it. A model fitted to the demo's own start point, a one-file fix, and an in-browser claim checker and Cc tuner for the Founding AI / ML Engineer role.">
+<meta property="og:title" content="Double Cc and the bandwidth drops 11×?">
+<meta property="og:description" content="The homepage agent's fix step fails a first-order check. Model, fix, and a claim checker for agent runs.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/atrisa/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#071311;--ink2:#0d1c19;--ink3:#12231f;--paper:#f3eee4;--paper2:#e6dfd2;--paper3:#d8cdbd;--teal:#11c7ae;--teal-l:#84f1df;--teal-d:#087d70;--sage:#9bb2aa;--muted:#5d6e69;--line:rgba(7,19,17,.14);--bad:#b4442e;--display:'Newsreader',Georgia,serif;--sans:'Manrope',-apple-system,'Segoe UI',sans-serif;--mono:'DM Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:hidden}
+a{color:var(--teal-d);text-underline-offset:3px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+.bar{background:var(--ink);color:var(--sage);font:12px/1.5 var(--mono);padding:.6rem 0;border-bottom:1px solid rgba(227,244,238,.12)}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{background:var(--ink);color:#e9f2ef;padding:3rem 0 3rem}
+header.hero h1{color:#fff}header.hero .lead{color:#c9d6d2}
+blockquote{margin:0 0 1.5rem;padding:.9rem 1.1rem;border-left:2px solid var(--teal);background:var(--ink3);border-radius:3px;font:13px/1.65 var(--mono);color:var(--teal-l);overflow-wrap:anywhere}
+blockquote cite{display:block;font:normal 12px var(--sans);margin-top:.45rem;color:var(--sage)}
+h1,h2{font-family:var(--display);font-weight:500;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,5.6vw,3.3rem);line-height:1.06;margin:.2rem 0 1rem}
+h2{font-size:clamp(1.5rem,3.8vw,2.2rem);line-height:1.12;margin:0 0 .8rem}
+h3{font:700 1rem/1.35 var(--sans);margin:0 0 .35rem}
+.lead{font-size:1.05rem;max-width:48rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{display:inline-block;padding:.7rem 1.15rem;border-radius:3px;background:var(--teal);color:var(--ink);font:700 .9rem var(--sans);text-decoration:none;border:1px solid var(--teal);cursor:pointer}
+.btn.alt{background:transparent;color:#fff;border-color:rgba(227,244,238,.3)}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+:focus-visible{outline:2px solid var(--teal-d);outline-offset:2px}
+section{padding:2.8rem 0;border-top:1px solid var(--line)}
+.kicker{font:12px/1.4 var(--mono);color:var(--teal-d);letter-spacing:.08em;text-transform:uppercase;margin:0 0 .6rem}
+header .kicker{color:var(--teal)}
+.strip{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{border:1px solid var(--line);border-radius:5px;padding:1rem 1.1rem;background:#faf7f1;min-width:0}
+.card .n{font:11px/1.4 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+code,.mono{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+.shot{font:12.5px/1.6 var(--mono);background:var(--paper2);border-radius:3px;padding:.7rem;overflow-wrap:anywhere;margin:.5rem 0}
+.bad{color:var(--bad);font-weight:700}.good{color:var(--teal-d);font-weight:700}
+pre{background:var(--ink);color:#d8e6e2;border-radius:5px;padding:1rem;overflow-x:auto;font:12px/1.6 var(--mono);max-width:100%}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:5px;margin:1rem 0;background:#faf7f1}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:34rem}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--paper2)}
+details{border:1px solid var(--line);border-radius:5px;padding:.75rem 1rem;margin:.8rem 0;background:#faf7f1}
+summary{cursor:pointer;font-weight:700}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.3rem 0}
+.demo{background:var(--ink);color:#d8e6e2;border-radius:6px;padding:1.1rem;margin-top:1rem}
+.demo h3{color:#fff}.demo label{color:var(--sage)}
+.grid2{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+label{font:500 12px var(--mono);display:block;margin:.7rem 0 .25rem;text-transform:uppercase;letter-spacing:.05em}
+textarea,input[type=number]{width:100%;padding:.55rem;border:1px solid rgba(227,244,238,.2);border-radius:3px;font:.9rem var(--mono);background:var(--ink2);color:#fff}
+textarea{min-height:5.2rem;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--teal)}
+svg{max-width:100%;height:auto;display:block;background:var(--ink2);border-radius:5px}
+.out{font:12.5px/1.6 var(--mono);background:var(--ink2);border-radius:3px;padding:.7rem;margin-top:.6rem;overflow-wrap:anywhere;min-height:2.5rem}
+.out .bad{color:#ff8f78}.out .good{color:var(--teal-l)}
+.trace{max-height:15rem;overflow:auto;margin-top:.6rem;border:1px solid rgba(227,244,238,.12);border-radius:3px}
+.trace table{min-width:28rem;font:12px var(--mono);color:#d8e6e2}.trace th{background:var(--ink3);color:var(--sage)}.trace td,.trace th{border-color:rgba(227,244,238,.1);padding:.35rem .55rem}
+.cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+.cta{background:var(--ink);color:#e9f2ef}.cta h2{color:#fff}
+footer{padding:1.6rem 0 2.4rem;font-size:.85rem;color:var(--muted)}
+@media (max-width:480px){.wrap{padding:0 1rem}table{min-width:30rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Atrisa</span><span>Kanishk Thakar · 12 Dec 2026 · for Founding AI / ML Engineer</span></div></div>
+<header class="hero"><div class="wrap">
+<p class="kicker">atrisa.ai · homepage demo · step 4 of 4</p>
+<blockquote>“Increased Cc to 4 pF and re-ran AC analysis. Phase margin is now 62° at 28 MHz GBW.”<cite>The agent’s reply in the homepage demo, atrisa.ai/lib/atrisa-demo.js line 70, read 12 Dec 2026</cite></blockquote>
+<h1>Double the Miller cap and the bandwidth falls 11×?<br>An analog engineer will catch that.</h1>
+<p class="lead">The demo starts at Cc 2 pF, 320 MHz and 38°. To first order the unity-gain frequency is gm1/(2π·Cc), so going to 4 pF should roughly halve it, to about 160–195 MHz, not 28 MHz. I fitted a two-stage Miller model to the demo’s own starting numbers. In it, 4 pF gives 51°, and 62° needs about 8.5 pF at about 99 MHz. The fix is three strings, plus a check that re-simulates every number the demo prints. For the role itself I built a small agent harness: a Cc tuner that logs every simulator call, and a checker that tests an agent’s claim against the simulator.</p>
+<div class="btns"><a class="btn" href="#demo">Try the claim checker</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div></header>
+
+<section id="evidence"><div class="wrap">
+<p class="kicker">Live evidence · read 12 Dec 2026, 19:15 and 19:21 IST</p>
+<div class="strip">
+<div class="card"><div class="n">Step 3 of 4 · demo.js line 63</div><div class="shot">“The design reaches 72.4 dB gain, but phase margin is only 38° at 320 MHz GBW.”</div></div>
+<div class="card"><div class="n">Step 4 of 4 · demo.js line 70</div><div class="shot">“Increased Cc to 4 pF … Phase margin is now 62° at <span class="bad">28 MHz</span> GBW.”</div></div>
+<div class="card"><div class="n">Plot readout · line 218</div><div class="shot">Cc 4 pF · PM 62° · <span class="bad">28 MHz</span></div><p class="mono" style="margin:.3rem 0 0">The Bode plot agrees with the text: crossover at x=463 on the 50.3 px/decade axis is 28 MHz. So the drawing and the sentence share the same mistake.</p></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>One capacitor doubled. Bandwidth divided by 11.4.</h2>
+<p>The homepage demo is the first time a visiting analog engineer watches the Atrisa agent work. In step 4 it doubles the compensation capacitor and reports a crossover 11.4× lower. In a two-stage Miller op-amp the unity-gain frequency is set by gm1/Cc. Doubling Cc can lower it by about 2×, not 11×. Getting from 320 MHz to 28 MHz with the same input stage would need around 23–30 pF.</p>
+<p>I read the numbers off the plot as well. The demo’s own SVG puts p1 at 81 kHz before and 7.1 kHz after, an 11.3× move. p2 goes from about 600 MHz to about 9.4 GHz, a 15× move. In the pole-splitting formulas p1 scales as 1/Cc and p2 can at most double when Cc doubles. Every number in step 3 is self-consistent (72.4 dB × p1 81 kHz ≈ 338 MHz), so the problem is only the step-4 numbers.</p>
+<div class="tbl"><table>
+<thead><tr><th>Checked 12 Dec 2026</th><th>Demo says (Cc 4 pF)</th><th>First-order rule</th><th>Model fitted to step 3</th></tr></thead>
+<tbody>
+<tr><td>Unity-gain frequency</td><td class="bad">28 MHz</td><td>≈ 320 / 2 = 160 MHz</td><td>194 MHz</td></tr>
+<tr><td>Phase margin</td><td>62°</td><td>rises, not specified</td><td>51°</td></tr>
+<tr><td>Dominant pole p1 (from SVG)</td><td class="bad">81 kHz → 7.1 kHz (÷11.3)</td><td>÷2</td><td>÷2.0</td></tr>
+<tr><td>Cc needed for 62°</td><td>4 pF</td><td>—</td><td class="good">≈ 8.5 pF at 99 MHz</td></tr>
+<tr><td>Claims checked (check-demo.js)</td><td colspan="3">3 claims with Cc + MHz in the file: <span class="good">1 pass</span> (step 3 readout), <span class="bad">2 fail</span> (lines 70 and 218)</td></tr>
+</tbody></table></div>
+<p style="font-size:.9rem;color:var(--muted)">Model: standard two-stage small-signal loop gain with the RHP zero. Fitted values: gm1 5.39 mS, gm2 20 mS, gm·R = 64.6 per stage (72.4 dB), C1 0.5 pF, C2 6.69 pF. A different C1/C2/gm2 split moves the 8.5 pF figure. It does not change the gm1/Cc point.</p>
+<details><summary>Full audit of atrisa.ai (2 pages, 14 linked resources, passive only)</summary>
+<ul>
+<li><b>Routing:</b> https://atrisa.ai/ and /careers return 200. www → apex and http → https are 301. /careers/ → /careers is 308. An unknown path returns a real 404 (“Page not found.”). /sitemap.xml is 404 and robots.txt has no Sitemap line.</li>
+<li><b>Metadata:</b> both pages have a title, description and og:title. /careers has a canonical and og:url. The homepage has neither. Both use a relative og:image (<code>/assets/atrisa-social.png</code>, 1.32 MB PNG). Open Graph expects a full URL, and some link unfurlers don’t resolve relative paths. Neither page has JSON-LD, so the two roles have no JobPosting markup for Google’s job listings.</li>
+<li><b>Links:</b> 14 of 14 linked resources on the two pages load (13 return 200, LinkedIn 302). The two bare font preconnect origins return 404, which is normal for preconnect hints. The email links use Cloudflare email obfuscation and need JavaScript. The careers page has a noscript mailto fallback. On /careers the footer “Careers” link opens an email, not the careers page.</li>
+<li><b>Careers form:</b> /api/careers/config returns <code>{"delivery":"email"}</code>, so the form is live. Client validation is sound: PDF only, ≤5 MB, not empty, name ≥2 characters, note ≥20 characters, http(s) profile link, honeypot field. I did not submit it.</li>
+<li><b>Accessibility:</b> lang is set. 8 of 8 images are decorative logos with alt="". The demo prompt input has a screen-reader label. The conversation is aria-live. The Bode SVG has role="img" and a label.</li>
+<li><b>Performance:</b> the homepage HTML is 48.8 kB with 1 site stylesheet and 1 Google Fonts stylesheet, both render-blocking. design-flow.mp4 uses preload="metadata".</li>
+<li><b>Headers (passive):</b> Referrer-Policy and X-Content-Type-Options are present. HSTS, CSP, X-Frame-Options/frame-ancestors and Permissions-Policy are absent. /.well-known/security.txt is 404. No source maps are referenced.</li>
+</ul></details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Make the step-4 numbers come from the simulator.</h2>
+<p>The smallest fix is three strings in atrisa-demo.js and a regenerated after-compensation curve in the homepage SVG. With the fitted model, 62° needs Cc ≈ 8.5 pF and the crossover lands at about 99 MHz (x ≈ 490 on your axis). If your own simulator has the real netlist for this op-amp, use its numbers. The point is that the text and the plot should come from one simulation run.</p>
+<p>Leave the step-1 to step-3 story and the 38° start alone. They are consistent. The check below re-runs every “Cc … pF … MHz” claim in the file through the model and fails the build when a number drifts by more than 5° or 25 %.</p>
+<pre>--- lib/atrisa-demo.js (live)
++++ lib/atrisa-demo.js (patched)
+@@ line 70
+-  response: 'Increased Cc to 4 pF and re-ran AC analysis. Phase margin is now 62° at 28 MHz GBW.',
++  response: 'Increased Cc to 8.5 pF and re-ran AC analysis. Phase margin is now 62° at 99 MHz GBW.',
+@@ lines 217-218
+-  ccValue.textContent = '4 pF';
+-  pmReadout.textContent = 'Cc 4 pF · PM 62° · 28 MHz';
++  ccValue.textContent = '8.5 pF';
++  pmReadout.textContent = 'Cc 8.5 pF · PM 62° · 99 MHz';
+
+&lt;!-- index.html: regenerate .wave-v2 paths from the same model (bodePaths(), 25 points) --&gt;
+&lt;path class="wave-path wave-v2" … d="M 88.0 66.3 L 290.8 67.5 L 331.4 79.6 L 392.3 111.9 L 453.1 144.8 L 493.7 166.7 L 574.8 209.1"/&gt;
+&lt;!-- move the pm-v2 marker from x=463 to x=490.5 --&gt;</pre>
+<pre>$ node test.js
+tune: Cc 7.16 pF -> PM 60.0 deg at 116.5 MHz in 13 sims
+4 pF model: 193.8 MHz, 50.9 deg
+pass 16, fail 0
+
+$ curl -s 'https://atrisa.ai/lib/atrisa-demo.js?v=20260806-bode-2' | node check-demo.js
+FAIL line 70: Increased Cc to 4 pF … 62° at 28 MHz GBW.  -> PM: claimed 62 deg, model 50.9 deg; GBW: claimed 28.0 MHz, model 193.8 MHz
+PASS line 135: Cc 2 pF · PM 38° · 320 MHz
+FAIL line 218: Cc 4 pF · PM 62° · 28 MHz  -> (same)
+3 claims checked, 2 failing
+
+$ node check-demo.js &lt; demo.patched.js
+3 claims checked, 0 failing</pre>
+<p>After deploy, one command proves it: <code>curl -s https://atrisa.ai/lib/atrisa-demo.js | node check-demo.js</code> exits 0.</p>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>An agent harness for one op-amp: tune, log every simulator call, check the claim.</h2>
+<p>The role asks for agents that drive circuit simulators, reward functions and evaluations grounded in circuit performance, and observability into agent runs. This is a small version of all three. It runs in your browser and nothing is uploaded.</p>
+<div class="demo">
+<div class="grid2">
+<div>
+<h3>Loop gain</h3>
+<svg id="bode" viewBox="40 20 620 345" role="img" aria-label="Bode plot of the modelled loop gain at the selected Cc"></svg>
+<label for="cc">Miller cap Cc: <span id="ccv">2.0</span> pF</label>
+<input id="cc" type="range" min="0.5" max="30" step="0.1" value="2">
+<div class="out" id="meas" aria-live="polite"></div>
+</div>
+<div>
+<h3>1 · Tune Cc for a phase-margin target</h3>
+<div class="grid2" style="gap:.6rem"><div><label for="tgt">Target PM (°)</label><input id="tgt" type="number" min="30" max="89" step="1" value="60"></div><div><label for="hi">Cc search limit (pF)</label><input id="hi" type="number" min="1" max="500" step="1" value="200"></div></div>
+<div class="btns" style="margin-top:.8rem"><button class="btn" id="run" type="button">Run agent</button></div>
+<div class="out" id="runout" aria-live="polite">Bisection on Cc. Reward = meets the PM target with the smallest Cc, which keeps the most bandwidth. Try 89° to see a failure report instead of a wrong answer.</div>
+<div class="trace"><table><thead><tr><th>sim</th><th>Cc pF</th><th>GBW MHz</th><th>PM °</th><th>meets</th></tr></thead><tbody id="trace"></tbody></table></div>
+<h3 style="margin-top:1.2rem">2 · Check an agent’s claim</h3>
+<label for="claim">Agent reply</label>
+<textarea id="claim">Increased Cc to 4 pF and re-ran AC analysis. Phase margin is now 62° at 28 MHz GBW.</textarea>
+<div class="btns" style="margin-top:.6rem"><button class="btn" id="chk" type="button">Check against the simulator</button><button class="btn alt" id="usetuned" type="button">Use the tuned result</button></div>
+<div class="out" id="chkout" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<p><b>How it works.</b> The page solves the standard two-stage Miller loop gain, A0(1 − sCc/gm2)/(1 + as + bs²), with the RHP zero included. It finds the 0 dB crossover by bisection and reads the phase there. The preset is fitted to your demo’s step 3 (72.4 dB, 320 MHz, 38° at 2 pF). The tuner bisects Cc and logs every simulator call, so a run can be replayed and audited, and it reports “not reachable” instead of guessing. The checker pulls Cc, PM and GBW out of free text and re-simulates. Any number more than 5° or 25 % off fails. The same code runs in node for the 16 tests and the CI check above.</p>
+</div></section>
+<section id="fit"><div class="wrap">
+<p class="kicker">Founding AI / ML Engineer · Bangalore (hybrid)</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build agents that call tools and check their own output, and I train and evaluate speech models.</p>
+<div class="cards">
+<div class="card"><h3>Build agents that interact with simulators and design environments</h3><p>My Human Graph voice agents run on Ollama, drive Playwright, and keep approvals and receipts for every action. The tuner on this page logs each simulator call the same way.</p></div>
+<div class="card"><h3>Hands-on model training or fine-tuning</h3><p>In my Hindi voice LoRA lab I fine-tune adapters and score them on WER, CER and timing. I have also built an on-device speech-to-speech pipeline (MLX ASR, LLM and TTS, streamed as 24 kHz PCM over WebSockets, with interruption).</p></div>
+<div class="card"><h3>Design evaluations and debug failures across models, data and software</h3><p>LeafScope scored 99.41 % on its internal split and 17.51 % on external images. I report that gap rather than hide it. The claim checker here is the same habit applied to your demo.</p></div>
+<div class="card"><h3>Strong Python and PyTorch</h3><p>Python, PyTorch and FastAPI are my daily tools. For the NMIMS exam timetable I paired an OR-Tools CP-SAT solver with an independent validator, so no schedule ships unchecked.</p></div>
+<div class="card"><h3>Mumbai today, start immediately</h3><p>I can start right away and work up to 40 hours a week. For the Bangalore hybrid setup, I’d like to agree the details with you directly.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the step-4 numbers fixed this week?</h2>
+<p>I can patch the demo text and the curve, add the claim check to your build, and wire the same checker to your real simulator output.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a><a class="btn alt" href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/atrisa">See the code</a></div>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 Dec 2026. Not affiliated with Atrisa. Atrisa did not commission or review it.</div></footer>
+<script>
+// Two-stage Miller op-amp loop gain (standard small-signal model, RHP zero included).
+// p = {gm1, gm2, R1, R2, C1, C2, Cc} in S, ohm, F.
+const TAU = 2 * Math.PI;
+function tf(f, p) {
+  const w = TAU * f;
+  const a = p.R1 * (p.C1 + p.Cc) + p.R2 * (p.C2 + p.Cc) + p.gm2 * p.R1 * p.R2 * p.Cc;
+  const b = p.R1 * p.R2 * (p.C1 * p.C2 + p.Cc * (p.C1 + p.C2));
+  const A0 = p.gm1 * p.R1 * p.gm2 * p.R2;
+  // numerator 1 - jw Cc/gm2 ; denominator (1 - w^2 b) + jw a
+  const nr = 1, ni = -w * p.Cc / p.gm2, dr = 1 - w * w * b, di = w * a;
+  const mag = A0 * Math.hypot(nr, ni) / Math.hypot(dr, di);
+  // unwrapped phase: zero and two poles, each contributes 0..-90 / 0..-180
+  const ph = Math.atan2(ni, nr) - Math.atan2(di, dr);
+  return { mag, db: 20 * Math.log10(mag), deg: ph * 180 / Math.PI };
+}
+function measure(p) {
+  const A0 = p.gm1 * p.R1 * p.gm2 * p.R2;
+  if (!(A0 > 1) || ![p.gm1, p.gm2, p.R1, p.R2, p.C1, p.C2, p.Cc].every((v) => Number.isFinite(v) && v > 0))
+    return { ok: false, error: 'invalid parameters or DC gain below 1' };
+  let lo = 1, hi = 1e13;
+  for (let i = 0; i < 200; i++) { const m = Math.sqrt(lo * hi); if (tf(m, p).mag > 1) lo = m; else hi = m; }
+  const r = tf(lo, p);
+  return { ok: true, gainDb: 20 * Math.log10(A0), ugfHz: lo, pmDeg: 180 + r.deg };
+}
+// Preset fitted to the starting point Atrisa's demo states: 72.4 dB, 38 deg at 320 MHz with Cc = 2 pF.
+const PRESET = { gm1: 5.389e-3, gm2: 20e-3, R1: 64.6 / 5.389e-3, R2: 64.6 / 20e-3, C1: 0.5e-12, C2: 6.687e-12, Cc: 2e-12 };
+// Read the numbers an agent reports: "Cc to 4 pF ... 62° at 28 MHz GBW"
+function parseClaim(text) {
+  const t = String(text).replace(/°/g, ' deg');
+  const num = (re) => { const m = t.match(re); return m ? parseFloat(m[1]) : null; };
+  const cc = num(/Cc[^0-9]{0,20}([0-9.]+)\s*pF/i);
+  const pm = num(/(?:phase margin|PM)[^0-9]{0,20}([0-9.]+)\s*deg/i) ?? num(/([0-9.]+)\s*deg\s*phase margin/i);
+  const gbwM = t.match(/([0-9.]+)\s*(k|M|G)Hz/i);
+  const gbw = gbwM ? parseFloat(gbwM[1]) * { k: 1e3, m: 1e6, g: 1e9 }[gbwM[2].toLowerCase()] : null;
+  return { ccPf: cc, pmDeg: pm, gbwHz: gbw };
+}
+// Check a claim against the model. Tolerances: PM +-5 deg, GBW +-25 %.
+function checkClaim(text, base = PRESET) {
+  const c = parseClaim(text);
+  if (c.ccPf == null) return { ok: false, reason: 'no Cc value in the claim', claim: c };
+  const m = measure({ ...base, Cc: c.ccPf * 1e-12 });
+  if (!m.ok) return { ok: false, reason: m.error, claim: c };
+  const issues = [];
+  if (c.pmDeg != null && Math.abs(c.pmDeg - m.pmDeg) > 5) issues.push(`PM: claimed ${c.pmDeg} deg, model ${m.pmDeg.toFixed(1)} deg`);
+  if (c.gbwHz != null && Math.abs(Math.log(c.gbwHz / m.ugfHz)) > Math.log(1.25)) issues.push(`GBW: claimed ${(c.gbwHz / 1e6).toFixed(1)} MHz, model ${(m.ugfHz / 1e6).toFixed(1)} MHz`);
+  return { ok: issues.length === 0, issues, claim: c, model: m };
+}
+// Smallest Cc that meets a PM target, logged step by step (what an agent run should record).
+function tuneCc(target = 60, base = PRESET, lo = 0.5e-12, hi = 200e-12) {
+  const log = [];
+  const sim = (cc) => { const m = measure({ ...base, Cc: cc }); log.push({ step: log.length + 1, ccPf: +(cc * 1e12).toFixed(3), ...m }); return m; };
+  if (sim(hi).pmDeg < target) return { ok: false, reason: `target ${target} deg not reachable below ${hi * 1e12} pF`, log };
+  if (sim(lo).pmDeg >= target) return { ok: true, ccPf: lo * 1e12, log };
+  for (let i = 0; i < 24 && hi / lo > 1.005; i++) { const m = Math.sqrt(lo * hi); if (sim(m).pmDeg >= target) hi = m; else lo = m; }
+  const fin = measure({ ...base, Cc: hi });
+  return { ok: true, ccPf: hi * 1e12, result: fin, log };
+}
+// Map to the SVG frame Atrisa's homepage uses (1 Hz at x=88, 50.33 px/decade; 0 dB at y=165, 1.3625 px/dB; phase 0 at y=225, -180 at y=330).
+function bodePaths(p, f0 = 1, f1 = 4.7e9, n = 120) {
+  const X = (f) => 88 + Math.log10(f) * (151 / 3), Ym = (db) => 165 - db * (109 / 80), Yp = (deg) => 225 - deg * (105 / 180);
+  let m = '', ph = '';
+  for (let i = 0; i <= n; i++) {
+    const f = f0 * Math.pow(f1 / f0, i / n), r = tf(f, p);
+    const c = i ? ' L ' : 'M ';
+    m += c + X(f).toFixed(1) + ' ' + Ym(r.db).toFixed(1); ph += c + X(f).toFixed(1) + ' ' + Yp(r.deg).toFixed(1);
+  }
+  return { magnitude: m, phase: ph };
+}
+if (typeof module !== 'undefined') module.exports = { tf, measure, PRESET, parseClaim, checkClaim, tuneCc, bodePaths };
+
+(function(){
+const $=(id)=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const svg=$('bode');
+const X=(f)=>88+Math.log10(f)*(151/3), Ym=(db)=>165-db*(109/80), Yp=(deg)=>225-deg*(105/180);
+let grid='';
+[[0,'1 Hz'],[3,'1 kHz'],[6,'1 MHz'],[9,'1 GHz']].forEach(([d,l])=>{const x=88+d*151/3;grid+=`<line x1="${x}" y1="56" x2="${x}" y2="330" stroke="rgba(227,244,238,.1)"/><text x="${x}" y="350" fill="#9bb2aa" font-size="11" text-anchor="middle" font-family="DM Mono,monospace">${l}</text>`;});
+[[80,56],[40,110],[0,165],[-20,192]].forEach(([d,y])=>{grid+=`<line x1="88" y1="${y}" x2="642" y2="${y}" stroke="${d===0?'rgba(132,241,223,.45)':'rgba(227,244,238,.1)'}"/><text x="80" y="${y+4}" fill="#9bb2aa" font-size="11" text-anchor="end" font-family="DM Mono,monospace">${d}</text>`;});
+[[0,225],[-90,278],[-180,330]].forEach(([d,y])=>{grid+=`<line x1="88" y1="${y}" x2="642" y2="${y}" stroke="${d===-180?'rgba(132,241,223,.45)':'rgba(227,244,238,.1)'}"/><text x="80" y="${y+4}" fill="#9bb2aa" font-size="11" text-anchor="end" font-family="DM Mono,monospace">${d}°</text>`;});
+grid+=`<text x="88" y="40" fill="#9bb2aa" font-size="11" font-family="DM Mono,monospace">MAGNITUDE (dB) · PHASE (°)</text><clipPath id="c1"><rect x="88" y="54" width="554" height="141"/></clipPath><clipPath id="c2"><rect x="88" y="223" width="554" height="108"/></clipPath>`;
+function draw(){
+  const cc=parseFloat($('cc').value); $('ccv').textContent=cc.toFixed(1);
+  const p={...PRESET,Cc:cc*1e-12}, b=bodePaths(p,1,4.7e9,140), m=measure(p);
+  const xc=X(m.ugfHz).toFixed(1), yph=Yp(m.pmDeg-180).toFixed(1);
+  svg.innerHTML=grid+`<path d="${b.magnitude}" fill="none" stroke="#11c7ae" stroke-width="2" clip-path="url(#c1)"/><path d="${b.phase}" fill="none" stroke="#84f1df" stroke-width="2" clip-path="url(#c2)"/><line x1="${xc}" y1="165" x2="${xc}" y2="330" stroke="#f3eee4" stroke-dasharray="3 3"/><text x="${+xc+6}" y="${Math.min(+yph,320)}" fill="#f3eee4" font-size="12" font-family="DM Mono,monospace">${m.pmDeg.toFixed(1)}° PM</text>`;
+  $('meas').innerHTML=`Cc ${cc.toFixed(1)} pF · gain ${m.gainDb.toFixed(1)} dB · crossover <b>${(m.ugfHz/1e6).toFixed(1)} MHz</b> · PM <b>${m.pmDeg.toFixed(1)}°</b>`;
+}
+$('cc').addEventListener('input',draw); draw();
+let last=null;
+$('run').addEventListener('click',()=>{
+  const tgt=parseFloat($('tgt').value), hi=parseFloat($('hi').value);
+  const r=tuneCc(tgt,PRESET,0.5e-12,hi*1e-12); last=r;
+  $('trace').innerHTML=r.log.map(l=>`<tr><td>${l.step}</td><td>${l.ccPf.toFixed(3)}</td><td>${l.ok?(l.ugfHz/1e6).toFixed(1):'—'}</td><td>${l.ok?l.pmDeg.toFixed(2):'—'}</td><td>${l.ok&&l.pmDeg>=tgt?'yes':'no'}</td></tr>`).join('');
+  if(r.ok){ $('runout').innerHTML=`<span class="good">PASS</span> Cc ${r.ccPf.toFixed(2)} pF gives PM ${r.result.pmDeg.toFixed(1)}° at ${(r.result.ugfHz/1e6).toFixed(1)} MHz after ${r.log.length} simulator calls.`; $('cc').value=Math.min(30,r.ccPf).toFixed(1); draw(); }
+  else $('runout').innerHTML=`<span class="bad">STOPPED</span> ${r.reason}. ${r.log.length} simulator calls logged; no Cc reported.`;
+});
+$('usetuned').addEventListener('click',()=>{ if(!last||!last.ok) $('run').click(); if(last&&last.ok){ $('claim').value=`Increased Cc to ${last.ccPf.toFixed(1)} pF and re-ran AC analysis. Phase margin is now ${last.result.pmDeg.toFixed(0)}° at ${(last.result.ugfHz/1e6).toFixed(0)} MHz GBW.`; $('chk').click(); }});
+$('chk').addEventListener('click',()=>{
+  const r=checkClaim($('claim').value);
+  if(!r.model){ $('chkout').innerHTML=`<span class="bad">CANNOT CHECK</span> ${r.reason}.`; return; }
+  const c=r.claim, m=r.model;
+  $('chkout').innerHTML=(r.ok?'<span class="good">PASS</span>':'<span class="bad">FAIL</span>')+` Claim: Cc ${c.ccPf} pF, PM ${c.pmDeg??'—'}°, GBW ${c.gbwHz?(c.gbwHz/1e6)+' MHz':'—'}. Simulator: PM ${m.pmDeg.toFixed(1)}°, crossover ${(m.ugfHz/1e6).toFixed(1)} MHz.`+(r.issues.length?'<br>'+r.issues.join('<br>'):'');
+});
+$('chk').click();
+})();
+</script>
+</body>
+</html>
