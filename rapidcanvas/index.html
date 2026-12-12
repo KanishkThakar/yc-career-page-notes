@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your llms.txt sends agents to your docs. The docs tell them to leave. · a job sample by Kanishk Thakar</title>
+<meta name="description" content="An independent check of rapidcanvas.ai: llms.txt and robots.txt invite AI agents, but docs.rapidcanvas.ai disallows every crawler and marks all 323 pages noindex. Includes the fix, a check, a site audit and a grounding checker for customer-facing RAG answers.">
+<meta property="og:title" content="Your llms.txt sends agents to your docs. The docs tell them to leave.">
+<meta property="og:description" content="Independent job sample by Kanishk Thakar for the AI Engineer (Customer Facing) role, Remote - India. Not affiliated with RapidCanvas.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/rapidcanvas/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0e1328;--orange:#ff5c00;--slate:#4646b5;--pink:#fd9dff;--violet:#4c46c9;--subtle:#f6f6f6;--soft:#f9f9f9;--line:#eee;--strong:#b4b4b4;--muted:#4d4d4d;--ok:#00875f;--bad:#c4320a;--warn:#8a5a00}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--navy);font:400 16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+.wrap{max-width:70rem;margin:0 auto;padding:0 20px}
+.top{background:var(--navy);color:#fff;font-size:13px;padding:8px 0;position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between}
+h1,h2,h3{color:var(--navy);margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(34px,5.4vw,60px);line-height:1.05;font-weight:700;margin:20px 0}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;font-weight:700;margin-bottom:14px}
+h3{font-size:18px;line-height:1.3;font-weight:600;margin-bottom:6px}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--orange)}
+.lead{font-size:19px;max-width:44rem;color:var(--navy)}
+p{max-width:46rem}
+blockquote{margin:20px 0 0;background:var(--subtle);border-left:4px solid var(--orange);border-radius:12px;padding:14px 18px;font:500 14px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-width:46rem}
+blockquote cite{display:block;font:400 13px Inter,sans-serif;color:var(--muted);margin-top:8px;white-space:normal}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-block;padding:11px 20px;border-radius:100px;font:600 15px Inter,sans-serif;text-decoration:none;border:1.5px solid var(--navy);color:var(--navy);background:#fff;cursor:pointer}
+.btn.pri{background:var(--orange);border-color:var(--orange);color:#fff}
+.strip{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));margin-top:14px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-wrap:anywhere;min-width:0}
+.mono,code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.mono{font-size:13px;line-height:1.5}
+.tag{display:inline-block;font:600 11px Inter,sans-serif;padding:2px 9px;border-radius:9999px}
+.t-fail{background:#ffe6dc;color:var(--bad)}.t-pass{background:#dcf5ec;color:var(--ok)}.t-warn{background:#fff2cc;color:var(--warn)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:var(--subtle);font-weight:600}
+pre{background:var(--navy);color:#e6e6e6;padding:16px;border-radius:12px;overflow-x:auto;font-size:12.5px;line-height:1.55;max-width:100%;margin:14px 0 0}
+p code,td code,li code{font-size:.86em;background:var(--subtle);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+details{margin-top:22px}summary{cursor:pointer;font-weight:600}
+.grid2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr))}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));margin-top:16px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
+input[type=text],textarea{width:100%;font:14px/1.5 Inter,sans-serif;padding:10px 12px;border:1px solid var(--strong);border-radius:8px;background:#fff;color:var(--navy)}
+textarea{min-height:8.5rem;resize:vertical}
+.small{font-size:13px;color:var(--muted)}
+ol.res{padding-left:20px}ol.res li{margin:8px 0}
+.sent{border-left:4px solid var(--line);padding:6px 10px;margin:8px 0;background:#fff;border-radius:4px}
+.sent.ok{border-color:var(--ok)}.sent.no{border-color:var(--bad)}
+footer{padding:36px 0 52px;color:var(--muted);font-size:13px}
+a{color:var(--slate)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>Independent engineering work sample · not affiliated with RapidCanvas</span><span>Kanishk Thakar · 12 Dec 2026 · for AI Engineer (Customer Facing), Remote - India</span></div></div>
+<main class="wrap">
+
+<section id="hero">
+<blockquote>- [Documentation](https://docs.rapidcanvas.ai/): Product documentation.<cite>rapidcanvas.ai/llms.txt, the index your site publishes for AI agents (line 105)</cite></blockquote>
+<blockquote>User-agent: *
+Content-Signal: ai-train=no, search=no, ai-input=no
+Disallow: /<cite>docs.rapidcanvas.ai/robots.txt, the whole file, fetched 12 Dec 2026</cite></blockquote>
+<h1>Your llms.txt sends agents to your docs. The docs tell them to leave.</h1>
+<p class="lead">rapidcanvas.ai welcomes 20 named AI crawlers and agents in its robots.txt and lists the docs in llms.txt. But docs.rapidcanvas.ai disallows every crawler, and all 323 docs pages carry <code>noindex, nofollow</code>. A prospect who searches for “RapidCanvas docs”, or asks an assistant how a connector works, can’t be sent there. I wrote the fix and a check for it, and for the role itself I built a grounding checker that flags unsupported sentences in a customer-facing RAG answer.</p>
+<div class="btns"><a class="btn pri" href="#demo">Try the grounding checker</a><a class="btn" href="#evidence">See the evidence</a></div>
+</section>
+
+<section id="live">
+<div class="kicker">Live evidence · 12 Dec 2026, two runs (09:02 and 09:06 UTC)</div>
+<div class="strip">
+<div class="card"><span class="tag t-pass">allow</span><p class="mono">rapidcanvas.ai/robots.txt<br>21 user-agent groups, all “Allow: /”, incl. Claude-User, ChatGPT-User, PerplexityBot</p><p class="small">Main site</p></div>
+<div class="card"><span class="tag t-pass">200</span><p class="mono">rapidcanvas.ai/llms.txt<br>86 links, 86 return 200, one is docs.rapidcanvas.ai</p><p class="small">The agent index</p></div>
+<div class="card"><span class="tag t-fail">Disallow: /</span><p class="mono">docs.rapidcanvas.ai/robots.txt<br>User-agent: * · Disallow: /</p><p class="small">Same file on both runs</p></div>
+<div class="card"><span class="tag t-fail">noindex</span><p class="mono">docs.rapidcanvas.ai · 323 of 323 sitemap pages<br>&lt;meta name="robots" content="noindex, nofollow"&gt;</p><p class="small">Page 1 of 323 is the docs home</p></div>
+</div>
+</section>
+
+<section id="evidence">
+<div class="kicker">What I found</div>
+<h2>One link in. 323 pages. All marked “keep out”.</h2>
+<p>The main site is set up to be read by AI systems: its robots.txt names 20 AI crawlers and assistants and allows each one, and <code>/llms.txt</code> gives them 86 links with one-line summaries. I fetched all 86; every one returns 200. One of them is the documentation.</p>
+<p>The docs site, hosted on GitBook, says the opposite. Its robots.txt disallows every path for every user agent and adds a Content-Signal line declining search, AI input and training. Every one of the 323 pages in its two sitemaps also carries <code>noindex, nofollow</code>. Search engines won’t list the docs, and assistants that respect robots.txt (Claude-User and ChatGPT-User fetch on a user’s behalf and check it) won’t open them, even though the docs’ own <code>/llms.txt</code> invites agents to read them and use the GitBook MCP server.</p>
+<p>If the docs are meant to be private, the main llms.txt is pointing agents at a dead end. If they are meant to be public, the setting is hiding them. Either way the two files disagree.</p>
+<div class="tw"><table>
+<thead><tr><th>Checked</th><th>Thing</th><th>What it says now</th><th>What it should say</th></tr></thead>
+<tbody>
+<tr><td>12 Dec, 2 runs</td><td>docs robots.txt</td><td><code>User-agent: *</code> · <code>Disallow: /</code></td><td><code>Allow: /</code> + <code>Sitemap:</code> line</td></tr>
+<tr><td>12 Dec, 2 runs</td><td>docs pages, meta robots</td><td><code>noindex, nofollow</code> on 323 of 323</td><td>No robots meta (index, follow) on public pages</td></tr>
+<tr><td>12 Dec</td><td>docs pages, HTTP status</td><td>323 of 323 return 200</td><td>200 (unchanged)</td></tr>
+<tr><td>12 Dec</td><td>Main robots.txt</td><td>21 groups, all <code>Allow: /</code></td><td>Unchanged</td></tr>
+<tr><td>12 Dec</td><td>Main llms.txt → docs</td><td>Listed as “Product documentation”</td><td>Listed, and reachable by the agents it is written for</td></tr>
+</tbody></table></div>
+
+<details><summary>Full audit of rapidcanvas.ai (890 sitemap URLs, links, headers)</summary>
+<div class="tw"><table>
+<thead><tr><th>Check</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Sitemap</td><td>890 URLs. 890 end in 200. 9 of them are old addresses that 301 to a new page (for example <code>/solutions/market-basket-analysis</code>, <code>/departments/risk</code>); the sitemap should list the targets instead.</td></tr>
+<tr><td>Canonical</td><td>888 of 890 point to themselves. <code>/engineering</code> declares <code>/manufacturing</code> as canonical and <code>/scenario-planning2</code> declares <code>/scenario-planning</code>; <code>/scenario-planning2</code> is also <code>noindex</code>, so it shouldn’t be in the sitemap. <code>/daniel-bessmert/financial-institutions</code> has no canonical and no og:image.</td></tr>
+<tr><td>Titles</td><td>64 pages share 32 titles (pairs such as two “AI-Powered Manufacturing | RapidCanvas” pages). Every page has exactly one h1. JSON-LD parses on every page that has it.</td></tr>
+<tr><td>llms.txt</td><td>86 links, 86 return 200 with no redirects.</td></tr>
+<tr><td>Careers</td><td>11 job pages. The India senior role lives at <code>/careers/ai-engineer-customer-facing</code> (titled “Senior AI Engineer”, 5+ years, applies through Keka) while its siblings use <code>-india</code>, <code>-usa</code>, <code>sr-</code> slugs and apply by email. A candidate guessing the URL for the 3–5-year India role lands on the senior one.</td></tr>
+<tr><td>Links</td><td>956 unique links found on the 890 pages. 530 of 530 internal links return 200. Of 426 external links, 2 are real 404s: a HubSpot meeting link on <code>/events/sas-innovate-2026</code> (<code>meetings-na2.hubspot.com/madhav-singh</code>) and a UNECA story linked from the September 2026 “This month in AI” post. Another 88 return 403 and 27 time out, almost all McKinsey, BCG and news sites that refuse scripted requests; I didn’t count those as broken.</td></tr>
+<tr><td>Accessibility</td><td><code>lang="en"</code> on every page; every <code>&lt;img&gt;</code> found has an alt attribute.</td></tr>
+<tr><td>Weight</td><td>Median page 137 KB of HTML, largest 510 KB.</td></tr>
+<tr><td>Headers (passive)</td><td>HSTS (2 years), <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code> present. No CSP or frame-ancestors header. No <code>/.well-known/security.txt</code> (404). A made-up path returns a real 404.</td></tr>
+</tbody></table></div>
+</details>
+</section>
+
+<section id="fix">
+<div class="kicker">The fix</div>
+<h2>Let search engines and agents into the docs.</h2>
+<p>In GitBook, search indexing is a per-site setting; turning it on removes the <code>noindex</code> tag from every page and replaces the robots.txt with one that allows crawling and lists the sitemap. If a Cloudflare managed robots.txt sits in front of the docs (the Content-Signal line is Cloudflare’s format), its “block AI” option needs the same change.</p>
+<p>It leaves everything else alone: the docs stay where they are, the MCP server and ask endpoint keep working, and nothing on the main site changes. If the docs are meant to stay private, the one-line alternative is to drop the Documentation entry from the main <code>llms.txt</code>. The check below covers either decision.</p>
+<pre># check_docs_indexing.py (excerpt) · python3 check_docs_indexing.py [--fixture DIR]
+AGENTS = ["Googlebot", "Bingbot", "Claude-User", "ChatGPT-User", "PerplexityBot"]
+rp = urllib.robotparser.RobotFileParser(); rp.parse(get("/robots.txt").splitlines())
+for a in AGENTS:
+    check(f"robots.txt lets {a} fetch /", rp.can_fetch(a, BASE + "/"))
+for p in ["/", "/getting-started/quickstart", "/getting-started/quick-start-guide"]:
+    m = re.search(r'&lt;meta name="robots" content="([^"]+)"', get(p))
+    check(f"{p} has no noindex", not (m and "noindex" in m.group(1)))</pre>
+<pre>$ python3 check_docs_indexing.py                       # live, 12 Dec 2026
+FAIL  robots.txt lets Googlebot fetch /
+FAIL  robots.txt lets Bingbot fetch /
+FAIL  robots.txt lets Claude-User fetch /
+FAIL  robots.txt lets ChatGPT-User fetch /
+FAIL  robots.txt lets PerplexityBot fetch /
+FAIL  / has no noindex  &lt;meta name=&quot;robots&quot; content=&quot;noindex, nofollow&quot;
+FAIL  /getting-started/quickstart has no noindex  &lt;meta name=&quot;robots&quot; content=&quot;noindex, nofollow&quot;
+FAIL  /getting-started/quick-start-guide has no noindex  &lt;meta name=&quot;robots&quot; content=&quot;noindex, nofollow&quot;
+pass 0, fail 8
+# exit 1
+$ python3 check_docs_indexing.py --fixture fixed/      # same pages with indexing turned on
+PASS  robots.txt lets Googlebot fetch /
+PASS  robots.txt lets Bingbot fetch /
+PASS  robots.txt lets Claude-User fetch /
+PASS  robots.txt lets ChatGPT-User fetch /
+PASS  robots.txt lets PerplexityBot fetch /
+PASS  / has no noindex  &lt;meta name=&quot;robots&quot; content=&quot;index, follow&quot;
+PASS  /getting-started/quickstart has no noindex  &lt;meta name=&quot;robots&quot; content=&quot;index, follow&quot;
+PASS  /getting-started/quick-start-guide has no noindex  &lt;meta name=&quot;robots&quot; content=&quot;index, follow&quot;
+pass 8, fail 0
+# exit 0</pre>
+<p class="small">After the change, one line proves it: <code>curl -s https://docs.rapidcanvas.ai/robots.txt | grep -c 'Disallow: /$'</code> should print 0.</p>
+</section>
+
+<section id="demo">
+<div class="kicker">For the job itself</div>
+<h2>Grounding checker for customer-facing answers</h2>
+<p>The role asks for grounding pipelines with retrieval-augmented generation that keep LLM answers tied to client knowledge. Before an answer goes to a customer, every sentence should be traceable to a source. This tool does both halves on a small corpus: the 87 entries of RapidCanvas’s own <code>llms.txt</code>.</p>
+<div class="grid2">
+<div>
+<label for="q">1. Ask the corpus</label>
+<input type="text" id="q" value="What do I get from the AI workshop?">
+<div class="btns"><button class="btn pri" id="ask" type="button">Retrieve</button></div>
+<ol class="res" id="hits" aria-live="polite"></ol>
+</div>
+<div>
+<label for="draft">2. Check a draft answer, sentence by sentence</label>
+<textarea id="draft">The 2-day workshop produces a phased implementation roadmap. 100% of workshop cost credits toward a subscription. Customers rate RapidCanvas 4.7/5 on G2. RapidCanvas trains every customer model on its own GPUs in Iceland.</textarea>
+<div class="btns"><button class="btn pri" id="check" type="button">Check grounding</button></div>
+<p class="small">The sample draft is made up for testing: two sentences are supported, one has a wrong number, one is invented.</p>
+</div>
+</div>
+<div id="g" aria-live="polite"></div>
+<h3 style="margin-top:28px">How it works</h3>
+<p>Retrieval is BM25 over each entry’s title and summary. For the check, each sentence of the draft is matched against its best passage; the sentence passes when at least 60% of its content words appear in that passage and every number in it (ratings, percentages, durations) appears there exactly. Failing sentences show what was missing and which source came closest, which is what a reviewer needs before an answer goes to a customer. It runs entirely in this page; nothing is sent anywhere. The checker passes 9 of 9 tests in Node, including the wrong-rating and invented-claim cases above.</p>
+<p class="small">Corpus: the link titles and summaries in rapidcanvas.ai/llms.txt as published on 12 Dec 2026, plus its opening summary, each linked to its page.</p>
+</section>
+
+<section id="fit">
+<div class="kicker">AI Engineer (Customer Facing) · remote, India</div>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build LLM and agent systems in Python and I’ve delivered them for clients.</p>
+<div class="cards">
+<div class="card"><h3>Interact directly with customers</h3><p>At Taiuo Tech I build client projects for US customers: FastAPI + Next.js + Expo skin-analysis workflows, from their requirements to a working product.</p></div>
+<div class="card"><h3>Implement LLM &amp; RAG pipelines</h3><p>Those Taiuo workflows run local vision models behind photo-quality gates and validate every structured response before it is used. The grounding checker above applies the same rule to text.</p></div>
+<div class="card"><h3>Build &amp; integrate agents</h3><p>My Human Graph project runs voice agents on Ollama that drive a browser with Playwright, with human approvals and receipts for every action they take.</p></div>
+<div class="card"><h3>Write clean, maintainable Python code</h3><p>NyayaLens OCR pipelines (PaddleOCR, OpenCV, FastAPI) and an exam timetable generator with OR-Tools CP-SAT and an independent validator, both in Python.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US/EU hours and can start immediately.</p></div>
+</div>
+</section>
+
+<section id="cta">
+<h2>Want the docs open to search and agents this week?</h2>
+<p>I can make the change with your team, add the check to CI, clean the 9 redirecting sitemap URLs and the <code>noindex</code> page, and wire the grounding check into an answer-review step.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/rapidcanvas">Code for this page</a></p>
+</section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 12 December 2026. Not affiliated with RapidCanvas. RapidCanvas did not commission or review it.</div></footer>
+<script>
+// Grounding check: retrieve from a small corpus with BM25, then score each sentence of a draft answer
+// by how much of its content is found in the best passage. Sentences below the bar are flagged.
+const STOP = new Set("a an and are as at be by can for from has have how in into is it its of on or that the their this to was we what when which who will with you your our does do not no than then them they".split(" "));
+const tok = s => (s.toLowerCase().normalize("NFKD").match(/[a-z0-9]+(?:[.\/][0-9]+)?/g) || []).filter(w => !STOP.has(w)).map(w => w.length > 4 ? w.replace(/(ing|ed|es|s)$/, "") : w);
+function index(docs) {
+  const toks = docs.map(d => tok(`${d.t} ${d.t} ${d.d}`));
+  const df = new Map(); toks.forEach(ts => new Set(ts).forEach(w => df.set(w, (df.get(w) || 0) + 1)));
+  const avg = toks.reduce((a, t) => a + t.length, 0) / toks.length;
+  return { docs, toks, df, avg, N: docs.length };
+}
+function search(ix, q, k = 3) {
+  const qt = [...new Set(tok(q))], k1 = 1.2, b = 0.75;
+  const scored = ix.toks.map((ts, i) => {
+    let s = 0;
+    for (const w of qt) {
+      const f = ts.filter(x => x === w).length; if (!f) continue;
+      const idf = Math.log(1 + (ix.N - ix.df.get(w) + 0.5) / (ix.df.get(w) + 0.5));
+      s += idf * (f * (k1 + 1)) / (f + k1 * (1 - b + b * ts.length / ix.avg));
+    }
+    return { i, s };
+  }).filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, k);
+  return scored.map(x => ({ ...ix.docs[x.i], score: +x.s.toFixed(2) }));
+}
+const sentences = t => t.replace(/\s+/g, " ").split(/(?<=[.!?])\s+(?=[A-Z0-9"“])/).map(s => s.trim()).filter(s => tok(s).length >= 3);
+function ground(ix, answer, bar = 0.6) {
+  return sentences(answer).map(s => {
+    const words = [...new Set(tok(s))];
+    let best = null, cov = 0;
+    for (const d of search(ix, s, 5)) {
+      const dt = new Set(tok(`${d.t} ${d.d}`));
+      const c = words.filter(w => dt.has(w)).length / words.length;
+      if (c > cov) { cov = c; best = d; }
+    }
+    const missing = best ? words.filter(w => !new Set(tok(`${best.t} ${best.d}`)).has(w)) : words;
+    const nums = (s.match(/\d+(?:[.,\/]\d+)*%?/g) || []).filter(n => !best || !`${best.t} ${best.d}`.includes(n));
+    const ok = cov >= bar && nums.length === 0;
+    return { sentence: s, coverage: +cov.toFixed(2), source: best, missing, badNumbers: nums, ok };
+  });
+}
+
+
+const CORPUS = [{"s":"About","t":"RapidCanvas (llms.txt summary)","u":"https://www.rapidcanvas.ai/llms.txt","d":"RapidCanvas helps enterprises build, deploy, and operate AI agents that deliver real business outcomes. Its Hybrid Approach™ pairs an agentic AI platform with vertical experts and PhD-level data scientists, taking companies from use-case discovery to production AI - typically starting with a 2-day expert-led workshop that produces a tailored AI roadmap with ROI-prioritized use cases. RapidCanvas serves mid-market and enterprise customers across financial services, manufacturing, retail & CPG, healthcare, energy & utilities, real estate, supply chain, and higher education. Customers rate it 4.9/5 on G2 and 5/5 on Gartner Peer Insights."},{"s":"Platform","t":"Platform overview","u":"https://www.rapidcanvas.ai/platform","d":"The agentic AI platform - build, deploy, govern, and operate AI agents integrated with existing enterprise systems."},{"s":"Platform","t":"Context Engine","u":"https://www.rapidcanvas.ai/context-engine","d":"How RapidCanvas grounds AI agents in a company's data, goals, and institutional knowledge."},{"s":"Platform","t":"Enterprise Intelligence Assistant","u":"https://www.rapidcanvas.ai/enterprise-intelligence-assistant","d":"Conversational AI over enterprise data."},{"s":"Platform","t":"Design AI solutions","u":"https://www.rapidcanvas.ai/design","d":"Business-language specs in, governed workflows out. The design stage of the delivery lifecycle."},{"s":"Platform","t":"Connect data and knowledge","u":"https://www.rapidcanvas.ai/connect","d":"Connect existing data and knowledge assets without migrating or mirroring them."},{"s":"Platform","t":"Implement AI solutions","u":"https://www.rapidcanvas.ai/implement","d":"Build in a real development environment on existing context and skills, then run the pipeline to a schedule with a record of every execution."},{"s":"Platform","t":"Governance","u":"https://www.rapidcanvas.ai/govern","d":"Controls, observability, and guardrails for production AI."},{"s":"Platform","t":"Skills","u":"https://www.rapidcanvas.ai/skills","d":"Reusable horizontal (platform) and vertical (domain) capabilities every new solution inherits."},{"s":"Platform","t":"Compounding Intelligence","u":"https://www.rapidcanvas.ai/compounding-intelligence","d":"The flywheel the Context Engine drives, and why each solution makes the next one faster."},{"s":"Solutions","t":"Solutions catalog","u":"https://www.rapidcanvas.ai/solutions-catalog","d":"Browse prebuilt AI agent solutions by function and industry."},{"s":"Solutions","t":"Use cases","u":"https://www.rapidcanvas.ai/use-cases","d":"Example AI use cases with business outcomes."},{"s":"Solutions","t":"Departments","u":"https://www.rapidcanvas.ai/departments","d":"Solutions by business function (finance, sales & marketing, supply chain, risk)."},{"s":"Solutions","t":"Finance","u":"https://www.rapidcanvas.ai/finance","d":"AI for FP&A, close, and finance operations."},{"s":"Solutions","t":"Sales & marketing","u":"https://www.rapidcanvas.ai/sales-marketing","d":"Pipeline, demand, and revenue intelligence."},{"s":"Solutions","t":"Risk","u":"https://www.rapidcanvas.ai/risk","d":"Risk, fraud, and compliance intelligence."},{"s":"Industries","t":"Financial services","u":"https://www.rapidcanvas.ai/financial-services","d":"AI agents for banks, lenders, and financial institutions."},{"s":"Industries","t":"Manufacturing","u":"https://www.rapidcanvas.ai/manufacturing","d":"Supply chain, quality, and operations AI."},{"s":"Industries","t":"Retail & CPG","u":"https://www.rapidcanvas.ai/retail","d":"Demand, pricing, and merchandising intelligence."},{"s":"Industries","t":"Healthcare","u":"https://www.rapidcanvas.ai/healthcare","d":"AI for healthcare operations."},{"s":"Industries","t":"Energy & utilities","u":"https://www.rapidcanvas.ai/energy-and-utilities","d":"Asset and operations intelligence."},{"s":"Industries","t":"Real estate","u":"https://www.rapidcanvas.ai/real-estate","d":"Portfolio, leasing, and asset intelligence."},{"s":"Industries","t":"Supply chain","u":"https://www.rapidcanvas.ai/supply-chain-management","d":"Planning, logistics, and fulfilment intelligence."},{"s":"Industries","t":"Higher education","u":"https://www.rapidcanvas.ai/industry/higher-education","d":"AI for enrolment, retention, and institutional operations."},{"s":"Industries","t":"Transportation & logistics","u":"https://www.rapidcanvas.ai/industry/transportation-and-logistics","d":"Fleet, route, and freight operations intelligence."},{"s":"Industries","t":"Architecture, engineering & construction","u":"https://www.rapidcanvas.ai/industry/architecture-engineering-construction-aec","d":"Project, cost, and field-operations intelligence for AEC."},{"s":"Getting started","t":"Book an AI workshop","u":"https://www.rapidcanvas.ai/book-ai-workshop","d":"The 2-day executive workshop - stakeholder interviews, use-case validation, and a phased implementation roadmap. 100% of workshop cost credits toward a subscription."},{"s":"Getting started","t":"Pricing","u":"https://www.rapidcanvas.ai/pricing","d":"Plans and what's included."},{"s":"Getting started","t":"Customer stories","u":"https://www.rapidcanvas.ai/customers","d":"Case studies and outcomes."},{"s":"Getting started","t":"Book a discovery call","u":"https://www.rapidcanvas.ai/book-a-discovery-call","d":"Complimentary 30-minute call to assess fit."},{"s":"Getting started","t":"Contact","u":"https://www.rapidcanvas.ai/contact","d":"Reach the RapidCanvas team."},{"s":"Getting started","t":"Support","u":"https://www.rapidcanvas.ai/support","d":"Product support for existing customers."},{"s":"Company","t":"About","u":"https://www.rapidcanvas.ai/company","d":"Leadership and company background."},{"s":"Company","t":"Careers","u":"https://www.rapidcanvas.ai/careers","d":"Open roles."},{"s":"Company","t":"Newsroom","u":"https://www.rapidcanvas.ai/newsroom","d":"Press and announcements."},{"s":"Company","t":"Partners","u":"https://www.rapidcanvas.ai/partners","d":"Partner program."},{"s":"Resources","t":"Resource library","u":"https://www.rapidcanvas.ai/resources","d":"Guides, case studies, one-pagers, and videos in one filterable index."},{"s":"Resources","t":"Guides","u":"https://www.rapidcanvas.ai/guides","d":"Long-form, practitioner-facing guides to enterprise AI."},{"s":"Resources","t":"One-pagers","u":"https://www.rapidcanvas.ai/one-pagers","d":"Single-page briefs on individual solutions and capabilities."},{"s":"Resources","t":"Webinars","u":"https://www.rapidcanvas.ai/webinar","d":"Recorded and upcoming sessions with the RapidCanvas team."},{"s":"Resources","t":"Glossary","u":"https://www.rapidcanvas.ai/glossary","d":"Plain-language definitions of enterprise AI and ML terms."},{"s":"Guides","t":"A Blueprint for Transformed Sales Performance and Intelligence","u":"https://www.rapidcanvas.ai/guides/a-blueprint-for-transformed-sales-performance-and-intelligence","d":"An agentic AI layer that unifies your existing sales stack into one intelligent ecosystem."},{"s":"Guides","t":"AI for the Challenger Enterprise","u":"https://www.rapidcanvas.ai/guides/ai-for-the-challenger-enterprise","d":"Why midsized companies are perfectly positioned to win with AI."},{"s":"Guides","t":"AI in Banking: The Executive Playbook","u":"https://www.rapidcanvas.ai/guides/ai-in-banking-the-executive-playbook","d":"For banking leaders moving beyond AI experimentation to measurable business outcomes."},{"s":"Guides","t":"Choose Right: Workflow-Based vs. Agent-Based AI","u":"https://www.rapidcanvas.ai/guides/choose-right-workflow-based-vs-agent-based-ai","d":"Predictable workflows vs. adaptive agents - and how to choose for each task."},{"s":"Guides","t":"Difference Between Rule-Based and Machine Learning Based Decision Systems","u":"https://www.rapidcanvas.ai/guides/guide-to-the-difference-between-rule-based-and-machine-learning-based-decision-systems","d":"How rule-based logic and machine learning differ - and when to use each."},{"s":"Guides","t":"From Pilot to Production: The Manufacturing Proof Points","u":"https://www.rapidcanvas.ai/guides/from-pilot-to-production-the-manufacturing-proof-points","d":"Four manufacturers turned AI investment into real operational results - see how the Hybrid Approach™ moved them from pilot to production."},{"s":"Guides","t":"Guide to Predicting Churn using AI","u":"https://www.rapidcanvas.ai/guides/guide-to-predicting-churn-using-autoai","d":"How AI and machine learning turn customer data into accurate, explainable churn predictions."},{"s":"Guides","t":"Is Your Business AI Ready?","u":"https://www.rapidcanvas.ai/guides/is-your-business-ai-ready","d":"How to assess AI readiness and find value before you invest."},{"s":"Guides","t":"Making Better Credit Decisions with AI","u":"https://www.rapidcanvas.ai/guides/making-better-credit-decisions-with-autoai","d":"How AI, machine learning, and AutoAI transform credit risk assessment into accurate, explainable decisions."},{"s":"Guides","t":"Navigating the Landscape: A Comprehensive Comparison of LLM Providers","u":"https://www.rapidcanvas.ai/guides/navigating-the-landscape-a-comprehensive-comparison-of-llm-providers","d":"How today's leading LLMs compare on summarization and code generation."},{"s":"Guides","t":"Retail Ready AI: Solving merchant challenges with unified data and agentic AI","u":"https://www.rapidcanvas.ai/guides/retail-ready-ai","d":"Turning fragmented, real-world retail data into real-time intelligence - without a system overhaul."},{"s":"Guides","t":"The Revenue Leader's Guide to AI Transformation","u":"https://www.rapidcanvas.ai/guides/the-revenue-leaders-guide-to-ai-transformation","d":"A practical framework for turning AI's promise into measurable revenue outcomes."},{"s":"Guides","t":"Transform Your Business with Agentic AI: A Guide for Business Leaders","u":"https://www.rapidcanvas.ai/guides/transform-your-business-with-agentic-ai-a-guide-for-business-leaders","d":"What agentic AI is, why it matters now, and how to move from exploration to execution."},{"s":"Guides","t":"Understanding The Cost Of AI Projects","u":"https://www.rapidcanvas.ai/guides/understanding-the-cost-of-ai-projects","d":"What really drives the cost of an AI project - and how to choose the right approach."},{"s":"Guides","t":"What Is AutoAI?","u":"https://www.rapidcanvas.ai/guides/what-is-autoai","d":"AutoAI offers the capability to automate the entire lifecycle of AI development. This automation includes all the tasks beginning with data preparation, feature engineering, model selection, hyperparameter tuning, and model deployment, to data app or..."},{"s":"Glossary","t":"AI & ML Glossary (hub)","u":"https://www.rapidcanvas.ai/glossary","d":"Plain-language definitions of key AI/ML terms, each linking to a fuller explainer."},{"s":"Glossary","t":"Aftermarket Services","u":"https://www.rapidcanvas.ai/glossary/aftermarket-services","d":"Aftermarket services are the parts, repairs, service contracts, and upgrades a manufacturer sells to customers after the original equipment sale."},{"s":"Glossary","t":"Agentic AI","u":"https://www.rapidcanvas.ai/glossary/agentic-ai","d":"Agentic AI refers to AI systems that pursue goals autonomously - planning multi-step tasks, using tools, and taking actions with limited human oversight, rather than only responding to a single prompt."},{"s":"Glossary","t":"AI Agents","u":"https://www.rapidcanvas.ai/glossary/ai-agents","d":"An AI agent is a software system that uses an AI model to perceive context, decide, and act toward a goal - calling tools, querying data, and completing multi-step tasks on a user’s behalf."},{"s":"Glossary","t":"AI Governance","u":"https://www.rapidcanvas.ai/glossary/ai-governance","d":"AI governance is the framework of policies, controls, and oversight that ensures AI systems are used safely, transparently, and in compliance with regulations and business standards."},{"s":"Glossary","t":"AI Implementation Partner","u":"https://www.rapidcanvas.ai/glossary/ai-implementation-partner","d":"An AI implementation partner is a firm that designs, builds, deploys, and supports AI systems in your production workflows and owns the outcome with you."},{"s":"Glossary","t":"AI Terms Crib Sheet for Non-Data Scientists","u":"https://www.rapidcanvas.ai/glossary/ai-terms-crib-sheet","d":"A set of rules or instructions that a computer follows to solve a problem or complete a task. Think of it like a..."},{"s":"Glossary","t":"Artificial Intelligence","u":"https://www.rapidcanvas.ai/glossary/artificial-intelligence","d":"This glossary is part of a series of concise and insightful glossaries developed by RapidCanvas, tailored specifically for AI enthusiasts and business decision-makers. We understand the transformative potential of AI and machine learning across various industries. Our goal is..."},{"s":"Glossary","t":"Condition Monitoring AI","u":"https://www.rapidcanvas.ai/glossary/condition-monitoring-ai","d":"Condition monitoring AI uses machine learning on sensor and inspection data to detect equipment degradation early, so you can plan repairs before failure."},{"s":"Glossary","t":"Context Engineering","u":"https://www.rapidcanvas.ai/glossary/context-engineering","d":"Context engineering is the practice of supplying an AI system with the right data, definitions, and institutional knowledge it needs to produce accurate, business-specific answers and actions."},{"s":"Glossary","t":"Custom AI Development","u":"https://www.rapidcanvas.ai/glossary/custom-ai-development","d":"Custom AI development is building AI models and agents fitted to your own data, workflows, and systems, then running them in production with governance."},{"s":"Glossary","t":"Enterprise AI","u":"https://www.rapidcanvas.ai/glossary/enterprise-ai","d":"Enterprise AI is the application of artificial intelligence at organisational scale - integrated with business systems, data, and governance to deliver measurable outcomes across functions."},{"s":"Glossary","t":"Explainable AI (XAI)","u":"https://www.rapidcanvas.ai/glossary/explainable-ai","d":"Explainable AI (XAI) refers to methods that make an AI model’s decisions understandable to humans - showing why a prediction was made - which is essential for trust, compliance, and debugging."},{"s":"Glossary","t":"Finite Capacity Scheduling","u":"https://www.rapidcanvas.ai/glossary/finite-capacity-scheduling","d":"Finite capacity scheduling is a production scheduling method that assigns work only when the machines, labor, and materials it needs are available."},{"s":"Glossary","t":"Generative AI","u":"https://www.rapidcanvas.ai/glossary/generative-ai","d":"Generative AI is a class of artificial intelligence that creates new content - text, images, code, or audio - by learning patterns from training data, rather than only classifying or predicting."},{"s":"Glossary","t":"Installed Base","u":"https://www.rapidcanvas.ai/glossary/installed-base","d":"Installed base is the full set of a manufacturer’s equipment in service at customer sites, the record OEMs use to sell parts, service, and upgrades."},{"s":"Glossary","t":"Invoice Exception Handling","u":"https://www.rapidcanvas.ai/glossary/invoice-exception-handling","d":"Invoice exception handling is how AP teams find, route, and resolve invoices that fail matching or validation so only true problems reach a person."},{"s":"Glossary","t":"Invoice Reconciliation Automation","u":"https://www.rapidcanvas.ai/glossary/invoice-reconciliation-automation","d":"Invoice reconciliation automation uses software and AI to match invoices to purchase orders, receipts, and payments and flag only the exceptions for review."},{"s":"Glossary","t":"Large Language Model (LLM)","u":"https://www.rapidcanvas.ai/glossary/large-language-model","d":"A large language model (LLM) is an AI model trained on vast amounts of text to understand and generate human-like language, powering tasks such as answering questions, summarising, and writing code."},{"s":"Glossary","t":"Machine Learning","u":"https://www.rapidcanvas.ai/glossary/machine-learning","d":"This glossary is part of a series of concise and insightful glossaries developed by RapidCanvas, tailored specifically for AI enthusiasts and business decision-makers. We understand the transformative potential of AI and machine learning across various industries. Our goal is..."},{"s":"Glossary","t":"MLOps","u":"https://www.rapidcanvas.ai/glossary/mlops","d":"MLOps (machine learning operations) is the set of practices for deploying, monitoring, and maintaining machine learning models in production reliably - the ML counterpart to DevOps."},{"s":"Glossary","t":"Model Drift","u":"https://www.rapidcanvas.ai/glossary/model-drift","d":"Model drift is the gradual decline in a machine learning model’s accuracy over time as real-world data diverges from the data it was trained on, requiring monitoring and retraining."},{"s":"Glossary","t":"Predictive Analytics","u":"https://www.rapidcanvas.ai/glossary/predictive-analytics","d":"Predictive analytics uses historical data, statistics, and machine learning to forecast future outcomes - such as demand, churn, or risk - so organisations can act ahead of events rather than react to them."},{"s":"Glossary","t":"Retrieval-Augmented Generation (RAG)","u":"https://www.rapidcanvas.ai/glossary/retrieval-augmented-generation","d":"Retrieval-augmented generation (RAG) is a technique that grounds a language model’s answers in retrieved documents or data, so responses are based on your own up-to-date information instead of the model’s memory alone."},{"s":"Glossary","t":"SKU Forecasting","u":"https://www.rapidcanvas.ai/glossary/sku-forecasting","d":"SKU forecasting predicts future demand for each stock keeping unit by location and period, so planners can set inventory levels product by product."},{"s":"Glossary","t":"Transformer Monitoring System","u":"https://www.rapidcanvas.ai/glossary/transformer-monitoring-system","d":"A transformer monitoring system tracks sensor data from power transformers and flags early signs of failure so utilities can repair them before an outage."},{"s":"Optional","t":"Documentation","u":"https://docs.rapidcanvas.ai/","d":"Product documentation."},{"s":"Optional","t":"Trust Center","u":"https://trustcenter.rapidcanvas.ai/","d":"Security and compliance posture."},{"s":"Optional","t":"Blog","u":"https://www.rapidcanvas.ai/blogs","d":"Articles on enterprise AI."},{"s":"Optional","t":"Events","u":"https://www.rapidcanvas.ai/events","d":"Upcoming and past events."},{"s":"Optional","t":"Blog RSS feed","u":"https://www.rapidcanvas.ai/blogs/rss.xml","d":"Machine-readable feed of new articles."}];
+const ix = index(CORPUS);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+function ask() {
+  const hits = search(ix, document.getElementById("q").value, 3);
+  document.getElementById("hits").innerHTML = hits.length ? hits.map(h => `<li><a href="${esc(h.u)}">${esc(h.t)}</a> <span class="small">score ${h.score}</span><br>${esc(h.d)}</li>`).join("") : "<li>No passage matches. Try other words.</li>";
+}
+function check() {
+  const res = ground(ix, document.getElementById("draft").value);
+  const ok = res.filter(r => r.ok).length;
+  document.getElementById("g").innerHTML = `<h3 style="margin-top:22px">${ok} of ${res.length} sentences grounded</h3>` + res.map(r => `<div class="sent ${r.ok ? "ok" : "no"}"><span class="tag ${r.ok ? "t-pass" : "t-fail"}">${r.ok ? "grounded" : "not grounded"}</span> ${esc(r.sentence)}<br><span class="small">coverage ${Math.round(r.coverage * 100)}%${r.source ? ` · closest source: <a href="${esc(r.source.u)}">${esc(r.source.t)}</a>` : ""}${r.badNumbers.length ? ` · number not in source: ${esc(r.badNumbers.join(", "))}` : ""}${!r.ok && r.missing.length ? ` · missing: ${esc(r.missing.join(", "))}` : ""}</span></div>`).join("");
+}
+document.getElementById("ask").addEventListener("click", ask);
+document.getElementById("check").addEventListener("click", check);
+document.getElementById("q").addEventListener("keydown", e => { if (e.key === "Enter") ask(); });
+ask(); check();
+</script>
+</body>
+</html>
