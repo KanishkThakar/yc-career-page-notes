@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Google reads your India support role as two months old · a job sample by Kanishk Thakar</title>
+<meta name="description" content="12 of Zact’s 13 Breezy job pages tell Google a datePosted more than 30 days older than the date the role went up on the board; two look over a year old. A CI check, the fix, and an in-browser Cloud Logging trace triage tool for the Application Support Engineer role.">
+<meta property="og:title" content="Google reads Zact’s India support role as two months old">
+<meta property="og:description" content="12 of 13 job pages carry a stale datePosted. CI check (live: pass 1, fail 12), fix, and a log-trace triage demo for Application Support.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/zact/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#9f50ff;--p7:#6c25cc;--p8:#4e1b99;--plum:#28113a;--plum8:#3a1e52;--lav:#ece7f3;--p50:#f6efff;--ink:#28113a;--text:#3a3045;--dim:#6a5f75;--edge:#e2d9ee;--bad:#c0392b;--good:#2fa56b;--warn:#d98b13;--sans:Poppins,system-ui,sans-serif;--head:Unbounded,Poppins,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:15.5px/1.7 var(--sans);overflow-x:hidden}
+a{color:var(--p7);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+@media(min-width:700px){.wrap{padding:0 2.5rem}}
+.bar{background:var(--plum);color:#d9c8ee;font:12px/1.5 var(--sans);padding:.55rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{background:radial-gradient(120% 120% at 100% 0,#4e1b99 0,var(--plum) 60%);color:#fff;padding:3.2rem 0 3.4rem}
+h1,h2{font-family:var(--head);font-weight:600;color:var(--ink);margin:0;letter-spacing:-.01em}
+header h1{color:#fff;font-size:clamp(1.7rem,5vw,2.8rem);line-height:1.18;margin:.4rem 0 1.1rem}
+h2{font-size:clamp(1.35rem,3.6vw,2rem);line-height:1.25;margin:0 0 .9rem}
+h3{font:600 1rem/1.4 var(--sans);color:var(--ink);margin:0 0 .35rem}
+.tag{display:inline-block;background:var(--p50);color:var(--p8);padding:3px 12px;border-radius:999px;font:600 11px/1.6 var(--sans);letter-spacing:.06em;text-transform:uppercase;margin:0 0 1rem}
+header .tag{background:rgba(255,255,255,.1);color:#e3d2ff}
+blockquote{margin:0 0 1.4rem;padding:1rem 1.2rem;border-left:4px solid var(--purple);background:rgba(255,255,255,.07);color:#fff;font-size:1.08rem;border-radius:0 20px 20px 0}
+blockquote cite{display:block;font:normal .78rem var(--sans);color:#c9b5e6;margin-top:.4rem}
+.lead{font-size:1.02rem;max-width:48rem;color:#eee6f8}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;padding:.7rem 1.4rem;background:var(--purple);color:#fff;font:600 .92rem var(--sans);text-decoration:none;border:2px solid var(--purple);border-radius:999px;cursor:pointer}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.55)}
+.btn.line{background:#fff;color:var(--p7);border-color:var(--p7)}
+section{padding:3rem 0}
+section.alt{background:var(--lav)}
+.strip{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{background:#fff;border:1px solid var(--edge);border-radius:20px;padding:1.1rem 1.2rem;min-width:0}
+.card .n{font:600 11px/1.4 var(--sans);color:var(--dim);text-transform:uppercase;letter-spacing:.07em}
+.shot{font:12.5px/1.65 var(--mono);background:var(--p50);border:1px solid var(--edge);border-radius:10px;padding:.7rem .8rem;overflow-wrap:anywhere;margin:.55rem 0 0;color:var(--ink)}
+.bad{color:var(--bad);font-weight:600}.good{color:var(--good);font-weight:600}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+pre{background:#1c0d29;color:#efe6fb;padding:1rem;overflow-x:auto;font:12.5px/1.6 var(--mono);border-radius:14px;max-width:100%;margin:1rem 0}
+.tbl{overflow-x:auto;border:1px solid var(--edge);border-radius:20px;margin:1rem 0;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:40rem}
+th,td{text-align:left;padding:.55rem .8rem;border-bottom:1px solid var(--edge);vertical-align:top}
+th{font:600 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--dim);background:var(--p50)}
+details{border:1px solid var(--edge);border-radius:20px;padding:.8rem 1.1rem;margin:1rem 0;background:#fff}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details li{margin:.3rem 0}
+ol.ev li{margin:.35rem 0}
+.grid2{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));margin-top:1rem}
+label{display:block;font:600 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:0 0 .4rem}
+textarea{width:100%;min-height:22rem;padding:.8rem;border:1px solid var(--edge);border-radius:14px;background:#fff;color:var(--ink);font:11.5px/1.55 var(--mono);resize:vertical}
+select{font:500 .9rem var(--sans);padding:.55rem .8rem;border-radius:999px;border:1px solid var(--edge);background:#fff;color:var(--ink)}
+.ctrl{display:flex;flex-wrap:wrap;gap:.6rem;margin:.9rem 0;align-items:center}
+.hop{border:1px solid var(--edge);border-left:4px solid var(--good);border-radius:10px;background:#fff;padding:.5rem .8rem;margin:.4rem 0;font-size:.88rem}
+.hop.err{border-left-color:var(--bad)}.hop.warn{border-left-color:var(--warn)}
+.hop .meta{color:var(--dim);font:12px var(--mono)}
+.sum{font:13px/1.5 var(--mono);color:var(--ink);padding:.65rem .9rem;border-radius:12px;background:#fff;border:1px solid var(--edge)}
+.out pre{white-space:pre-wrap}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+.cta{background:var(--plum);color:#eee6f8}.cta h2{color:#fff}.cta a{color:#d7b9ff}
+footer{padding:1.6rem 0 2.6rem;font-size:12.5px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Zact</span><span>Kanishk Thakar · 16 Dec 2026 · for Application Support Engineer (India, remote)</span></div></div>
+
+<header class="hero"><div class="wrap">
+<p class="tag">zact.com/careers · zact-inc.breezy.hr · job data</p>
+<blockquote>“Precision over speed. In regulated software, a shipped bug costs more than a missed week.”<cite>zact.com/careers, read 16 Dec 2026</cite></blockquote>
+<h1>Google reads your India support role as two months old. Two of your roles look more than a year old.</h1>
+<p class="lead">Your Breezy board shows the Application Support Engineer role as published on 7 Dec 2026. The job page’s own structured data, which is what Google for Jobs reads, says <code>datePosted: 2026-10-09</code>. That gap is there on 12 of your 13 open roles, and for the Senior Backend Engineer and the Project Manager roles it is more than a year. Your careers page can’t make up for it: the job list there is injected by Breezy’s script, so the raw HTML has none of the 13 roles. I wrote a check that fails on this today and the steps that make it pass. For the job itself I built a small tool that takes Cloud Logging entries, follows one request across services by trace ID, and drafts the Log Explorer query, the read-only SQL and the client update.</p>
+<div class="btns"><a class="btn" href="#demo">Try the trace triage</a><a class="btn ghost" href="#found">See the dates</a></div>
+</div></header>
+
+<section id="evidence"><div class="wrap">
+<p class="tag">Live evidence · 16 Dec 2026, 02:40 and 02:45 IST · checked twice</p>
+<div class="strip">
+<div class="card"><div class="n">Role 2 of 13 · this role</div><div class="shot">zact-inc.breezy.hr/json<br>published_date: 2026-12-07<br>job page JobPosting<br>datePosted: <span class="bad">2026-10-09</span> (59 days earlier)</div></div>
+<div class="card"><div class="n">Roles 8 and 11 of 13</div><div class="shot">Project Manager (Fintech): <span class="bad">2025-10-30</span><br>Senior Backend Engineer: <span class="bad">2025-10-27</span><br>both re-published Nov–Dec 2026</div></div>
+<div class="card"><div class="n">Careers page HTML</div><div class="shot">GET /careers → 200<br>role titles in raw HTML: <span class="bad">0 of 13</span><br>JobPosting blocks: <span class="bad">0</span><br>(list arrives via breezy embed.js)</div></div>
+</div>
+</div></section>
+
+<section id="found" class="alt"><div class="wrap">
+<p class="tag">What I found</p>
+<h2>Thirteen roles. Twelve with an old date.</h2>
+<p>Breezy writes a JobPosting block into each job page, and Google for Jobs uses its <code>datePosted</code> to show “posted N days ago” and to rank fresh roles. On your board that field keeps the date each role was first created, while the board itself shows when the role was last published. So a role you re-opened last week is presented to search as a role that has been open for months. Job seekers skip “posted 2 months ago” and “posted over a year ago” listings, and Google pushes them down.</p>
+<p>None of the 13 job pages has a <code>validThrough</code> date either, so Google has no end date to trust. Everything else in the blocks is right: <code>jobLocationType: TELECOMMUTE</code> and <code>applicantLocationRequirements</code> match each role’s country.</p>
+<div class="tbl"><table>
+<thead><tr><th>Role (Breezy)</th><th>Board date</th><th>datePosted</th><th>Gap</th></tr></thead>
+<tbody>
+<tr><td>Application Support Analyst – India (Remote)</td><td>2026-11-10</td><td>2026-09-18</td><td class="bad">53 d</td></tr>
+<tr><td><b>Application Support Engineer</b></td><td>2026-12-07</td><td>2026-10-09</td><td class="bad">59 d</td></tr>
+<tr><td>Client Support Representative (Remote, US)</td><td>2026-11-20</td><td>2026-07-02</td><td class="bad">141 d</td></tr>
+<tr><td>Cloud DevOps &amp; SRE Engineer</td><td>2026-12-07</td><td>2026-07-14</td><td class="bad">146 d</td></tr>
+<tr><td>Cloud DevSecOps Engineer</td><td>2026-12-07</td><td>2026-07-14</td><td class="bad">146 d</td></tr>
+<tr><td>IT Systems &amp; Security Administrator</td><td>2026-12-07</td><td>2026-11-24</td><td class="good">13 d</td></tr>
+<tr><td>Product Owner, Integrated Payables</td><td>2026-12-07</td><td>2026-11-05</td><td class="bad">32 d</td></tr>
+<tr><td>Project Manager - Software Development (Fintech)</td><td>2026-12-07</td><td>2025-10-30</td><td class="bad">403 d</td></tr>
+<tr><td>Release Manager</td><td>2026-11-19</td><td>2026-10-09</td><td class="bad">41 d</td></tr>
+<tr><td>Senior Application Support Engineer – India (Remote)</td><td>2026-11-05</td><td>2026-09-18</td><td class="bad">48 d</td></tr>
+<tr><td>Senior Backend Engineer</td><td>2026-11-18</td><td>2025-10-27</td><td class="bad">387 d</td></tr>
+<tr><td>Software Architect – Enterprise Java</td><td>2026-11-18</td><td>2026-03-31</td><td class="bad">232 d</td></tr>
+<tr><td>SDET – US Recent Grad (Remote)</td><td>2026-11-20</td><td>2026-01-26</td><td class="bad">298 d</td></tr>
+<tr><td><b>Count</b></td><td colspan="2">gap over 30 days</td><td class="bad">12 of 13</td></tr>
+</tbody></table></div>
+<details><summary>Full audit (15 sitemap URLs, 6 language versions of /careers, 13 job pages)</summary>
+<ul>
+<li><b>Sitemap:</b> 15 URLs, 15 of 15 return 200 with no redirects. Titles and descriptions are unique and present on all 15; 14 of 15 have exactly one h1. Only English URLs are listed; the 5 Weglot language versions (de, es, it, ja, zh) are reachable and carry hreflang links, but none is in the sitemap.</li>
+<li><b>Canonicals:</b> none of the 6 /careers language versions declares a canonical URL.</li>
+<li><b>Careers page:</b> 13 roles render after <code>zact-inc.breezy.hr/embed/js</code> runs; 0 are in the HTML. Every “APPLY” link goes to the right Breezy page (13 of 13).</li>
+<li><b>Job pages:</b> 13 of 13 have a JobPosting block; 0 of 13 have <code>validThrough</code>; 12 of 13 have a <code>datePosted</code> more than 30 days before the board date.</li>
+<li><b>Sign-in path:</b> “Sign In” goes to app.spendlink.com, which loads the Spendlink sign-in page in a browser (curl gets 403, which looks like bot protection). The notice that zact.com sign-in ends on 20 Jan 2027 is in place.</li>
+<li><b>Passive security:</b> HSTS (1 year) is set; no Content-Security-Policy, X-Frame-Options or Referrer-Policy header on the home page; no security.txt.</li>
+<li><b>Application form (this role):</b> clear labels; desired salary is optional; one required yes/no about message brokers.</li>
+</ul>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="tag">The fix</p>
+<h2>Republish stale roles as new postings, then let CI watch the dates.</h2>
+<p>Breezy sets <code>datePosted</code> when a position is created, not when it is re-published, so the clean fix is in Breezy itself: for each role with a gap, duplicate the position, publish the copy, and close the old one (candidates stay on the old pipeline). Do it for the 12 roles above, starting with the 5 India roles. For roles you expect to keep open, set an end date so the page can carry <code>validThrough</code>.</p>
+<p>It changes nothing on zact.com and nothing in your pipelines. The check below runs daily in CI and fails as soon as any role drifts past 30 days again, so the next re-open doesn’t silently age the listing.</p>
+<pre><code># check_breezy_dates.py (excerpt; full file in the repo link below)
+def verdict(name, published, posting):
+    if posting is None:
+        return False, f"{name}: no JobPosting block"
+    lag = (date.fromisoformat(published[:10]) - date.fromisoformat(posting["datePosted"][:10])).days
+    if lag &gt; MAX_LAG_DAYS:   # 30
+        return False, f"{name}: datePosted {posting['datePosted'][:10]} is {lag} days older than board date {published[:10]}"
+    return True, f"{name}: ok (lag {lag} d)"</code></pre>
+<pre><code>$ python3 check_breezy_dates.py --selftest
+selftest: pass 5, fail 0
+$ python3 check_breezy_dates.py            # 16 Dec 2026, 02:45 IST
+Application Support Engineer: datePosted 2026-10-09 is 59 days older than board date 2026-12-07
+Senior Backend Engineer: datePosted 2025-10-27 is 387 days older than board date 2026-11-18
+…
+pass 1, fail 12</code></pre>
+<p>After the roles are republished, one line proves it (expect today’s publish date):</p>
+<pre><code>curl -s https://zact-inc.breezy.hr/p/842649a2f53a-application-support-engineer | grep -o '"datePosted":"[^"]*"'</code></pre>
+</div></section>
+
+<section id="demo" class="alt"><div class="wrap">
+<p class="tag">For the job itself</p>
+<h2>Follow one failed request across services.</h2>
+<p>The role is about tracing a bank client’s problem through GCP Cloud Logging by correlation ID, checking MySQL with read-only queries, and writing a calm update. This tool does the first pass. Paste Cloud Logging entries as exported JSON (or load the example), pick a trace, and it orders the hops, marks the first error, and drafts three things: the Log Explorer query, a SELECT-only investigation query, and a client-facing update. Nothing leaves your browser.</p>
+<div class="ctrl">
+<button class="btn line" id="loadEx" type="button">Load example (declined card authorization)</button>
+<button class="btn" id="run" type="button">Trace it</button>
+<label for="trace" style="margin:0">Trace</label><select id="trace" aria-label="Trace to follow"><option>Run first</option></select>
+<button class="btn line" id="selftest" type="button">Run the tool’s own tests</button>
+</div>
+<div class="grid2">
+<div><label for="src">Cloud Logging entries (JSON array)</label><textarea id="src" spellcheck="false" aria-describedby="srcnote"></textarea><p id="srcnote" style="font-size:.82rem;color:var(--dim)">The example is made-up data in Cloud Logging’s LogEntry shape (timestamp, severity, trace, resource.labels.service_name, jsonPayload). It is not from Zact’s systems.</p></div>
+<div><div id="sum" class="sum" aria-live="polite">No trace yet.</div><div id="hops"></div></div>
+</div>
+<div class="grid2 out">
+<div><label>Log Explorer query</label><pre id="q1">–</pre><label>Read-only SQL (replica)</label><pre id="q2">–</pre></div>
+<div><label>Client update draft</label><pre id="q3">–</pre></div>
+</div>
+<h3 style="margin-top:1.4rem">How it works</h3>
+<p>Entries are grouped by <code>trace</code> (falling back to <code>labels.correlation_id</code> or <code>jsonPayload.correlation_id</code>), sorted by timestamp, and shown as hops with service, severity, HTTP status and message. The first entry at <code>ERROR</code> or above, or with a 5xx status, is marked as the likely origin; any 4xx answers before it are shown as warnings. The Log Explorer query uses the standard filter syntax (<code>trace="projects/…/traces/…"</code>, <code>severity&gt;=WARNING</code>, a timestamp window). The SQL is built only from IDs found in the payload, is always a <code>SELECT</code> with a <code>LIMIT</code>, and refuses to emit anything else. The update says what happened, what is being checked and when the next update comes, without internal service names.</p>
+</div></section>
+
+<section id="fit"><div class="wrap">
+<p class="tag">Application Support Engineer · remote</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build backends and debug them in production, and I’d rather show the work than describe it.</p>
+<div class="cards">
+<div class="card"><h3>Trace a request across microservice boundaries</h3><p>The tool above is the habit I already use: one ID, every hop in order, first failure marked. My on-device speech-to-speech pipeline streams 24 kHz audio over WebSockets across ASR, LLM and TTS stages, so I’m used to finding which stage broke.</p></div>
+<div class="card"><h3>Solid SQL and REST API literacy</h3><p>I build FastAPI services with Next.js front ends and PostgreSQL for US clients at Taiuo Tech, with structured response validation on every API answer. I read status codes and payloads for a living.</p></div>
+<div class="card"><h3>Methodical troubleshooting, documented as you go</h3><p>The check on this page found 12 stale dates by comparing two sources and printing every mismatch, not just a count. For my exam-timetable generator I wrote an independent validator that re-checks every solver result.</p></div>
+<div class="card"><h3>Change-control discipline</h3><p>The demo’s SQL generator only ever writes SELECT with a LIMIT. My Human Graph voice-agent project requires an approval and a receipt for every action it takes.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can work US Eastern or Central business hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the job dates fixed this week?</h2>
+<p>I can republish the stale roles with you, add the date check to CI, and then pick up the support queue.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/zact">code for this page</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Zact.</div></footer>
+
+<script>
+(function(){
+var P='projects/demo-payments/traces/';
+var EX=[
+ {timestamp:'2026-12-15T15:02:11.104Z',severity:'INFO',trace:P+'7f3a91c2e4b04d1a',resource:{type:'cloud_run_revision',labels:{service_name:'api-gateway'}},httpRequest:{requestMethod:'POST',requestUrl:'/v1/authorizations',status:200},jsonPayload:{message:'request received',correlation_id:'c-81f2',card_id:'card_29031'}},
+ {timestamp:'2026-12-15T15:02:11.131Z',severity:'INFO',trace:P+'7f3a91c2e4b04d1a',resource:{type:'cloud_run_revision',labels:{service_name:'card-auth-service'}},jsonPayload:{message:'evaluating spend controls',card_id:'card_29031',merchant_mcc:'5812',amount_cents:18450}},
+ {timestamp:'2026-12-15T15:02:11.169Z',severity:'WARNING',trace:P+'7f3a91c2e4b04d1a',resource:{type:'cloud_run_revision',labels:{service_name:'policy-service'}},httpRequest:{status:409},jsonPayload:{message:'policy cache stale, refetching',policy_id:'pol_118'}},
+ {timestamp:'2026-12-15T15:02:14.177Z',severity:'ERROR',trace:P+'7f3a91c2e4b04d1a',resource:{type:'cloud_run_revision',labels:{service_name:'ledger-service'}},httpRequest:{status:504},jsonPayload:{message:'upstream timeout reading available balance (3000 ms)',account_id:'acct_5521',transaction_id:'txn_99f1c'}},
+ {timestamp:'2026-12-15T15:02:14.190Z',severity:'ERROR',trace:P+'7f3a91c2e4b04d1a',resource:{type:'cloud_run_revision',labels:{service_name:'card-auth-service'}},jsonPayload:{message:'authorization declined: balance unavailable',transaction_id:'txn_99f1c',decline_code:'91'}},
+ {timestamp:'2026-12-15T15:02:14.203Z',severity:'INFO',trace:P+'7f3a91c2e4b04d1a',resource:{type:'cloud_run_revision',labels:{service_name:'api-gateway'}},httpRequest:{status:200},jsonPayload:{message:'response sent',decision:'DECLINED'}},
+ {timestamp:'2026-12-15T15:03:40.010Z',severity:'INFO',trace:P+'aa02be7712c94f00',resource:{type:'cloud_run_revision',labels:{service_name:'api-gateway'}},httpRequest:{status:200},jsonPayload:{message:'request received',card_id:'card_31877'}},
+ {timestamp:'2026-12-15T15:03:40.052Z',severity:'INFO',trace:P+'aa02be7712c94f00',resource:{type:'cloud_run_revision',labels:{service_name:'card-auth-service'}},jsonPayload:{message:'authorization approved',transaction_id:'txn_a77e0'}}
+];
+var SEV={DEFAULT:0,DEBUG:100,INFO:200,NOTICE:300,WARNING:400,ERROR:500,CRITICAL:600,ALERT:700,EMERGENCY:800};
+function key(e){ return e.trace || (e.labels&&e.labels.correlation_id) || (e.jsonPayload&&e.jsonPayload.correlation_id) || 'no-trace'; }
+function svc(e){ var l=(e.resource&&e.resource.labels)||{}; return l.service_name||l.container_name||l.function_name||l.module_id||(e.resource&&e.resource.type)||'unknown'; }
+function status(e){ return e.httpRequest&&e.httpRequest.status||null; }
+function msg(e){ return (e.jsonPayload&&(e.jsonPayload.message||e.jsonPayload.msg))||e.textPayload||''; }
+function sev(e){ return SEV[(e.severity||'DEFAULT').toUpperCase()]||0; }
+function group(entries){ var g={}; entries.forEach(function(e){ (g[key(e)]=g[key(e)]||[]).push(e); }); Object.keys(g).forEach(function(k){ g[k].sort(function(a,b){return a.timestamp<b.timestamp?-1:a.timestamp>b.timestamp?1:0;}); }); return g; }
+function origin(hops){ for(var i=0;i<hops.length;i++){ var s=status(hops[i]); if(sev(hops[i])>=500||(s&&s>=500)) return i; } return -1; }
+var IDRE=/^(transaction_id|account_id|card_id|policy_id)$/;
+var TABLE={transaction_id:'transactions',account_id:'accounts',card_id:'cards',policy_id:'spend_policies'};
+function ids(hops){ var out={}; hops.forEach(function(h){ var p=h.jsonPayload||{}; Object.keys(p).forEach(function(k){ if(IDRE.test(k)&&/^[A-Za-z0-9_-]{1,64}$/.test(String(p[k]))) out[k]=String(p[k]); }); }); return out; }
+function sqlFor(found){
+  var parts=[]; Object.keys(found).forEach(function(k){ parts.push('SELECT * FROM '+TABLE[k]+' WHERE '+(k==='transaction_id'?'id':'id')+" = '"+found[k]+"' LIMIT 50;"); });
+  var sql=parts.join('\n'); if(!sql) return '-- no IDs in the payload; nothing to query';
+  if(/\b(insert|update|delete|drop|alter|truncate|grant|replace)\b/i.test(sql)) return '-- refused: not read-only';
+  return '-- read replica only; table names are placeholders for your schema\n'+sql;
+}
+function logQuery(k,hops){
+  var t0=new Date(new Date(hops[0].timestamp).getTime()-60000).toISOString(), t1=new Date(new Date(hops[hops.length-1].timestamp).getTime()+60000).toISOString();
+  var f=k.indexOf('projects/')===0?'trace="'+k+'"':'jsonPayload.correlation_id="'+k+'"';
+  return f+'\nseverity>=WARNING\ntimestamp>="'+t0+'"\ntimestamp<="'+t1+'"';
+}
+function update(hops,oi){
+  var when=hops[0].timestamp.replace('T',' ').slice(0,16)+' UTC';
+  if(oi<0) return 'Hello,\n\nWe reviewed the request from '+when+'. It completed without an error on our side. If your team saw something different, please send the card’s last four digits and the time, and we will look again.\n\nThank you.';
+  var all=hops.map(msg).join(' ').toLowerCase(), o=hops[oi], om=msg(o).toLowerCase(), s=status(o)||0;
+  var what=/authori[sz]ation/.test(all)?'A card authorization':'A request';
+  var outcome=/declin/.test(all)?' was declined':' did not complete';
+  var why=(s===504||/timeout|timed out/.test(om))?'because one of our internal checks timed out':'because of an error in our system';
+  var extra=/balance/.test(om)?' while confirming the available balance':'';
+  return 'Hello,\n\n'+what+' at '+when+outcome+' '+why+extra+'. This was on our side, not a problem with the card or the account.\n\nWe are checking the affected transaction now and will send the next update within 60 minutes, or sooner if we find more.\n\nThank you for your patience.';
+}
+function render(k,hops){
+  var oi=origin(hops), box=document.getElementById('hops'); box.innerHTML='';
+  hops.forEach(function(h,i){
+    var d=document.createElement('div'); var s=status(h);
+    d.className='hop'+(i===oi?' err':(sev(h)>=400||(s&&s>=400))?' warn':'');
+    var m=document.createElement('div'); m.className='meta'; m.textContent=h.timestamp.slice(11,23)+' · '+svc(h)+' · '+(h.severity||'DEFAULT')+(s?' · HTTP '+s:'')+(i===oi?' · first error':'');
+    var t=document.createElement('div'); t.textContent=msg(h);
+    d.appendChild(m); d.appendChild(t); box.appendChild(d);
+  });
+  var services=[]; hops.forEach(function(h){ if(services.indexOf(svc(h))<0) services.push(svc(h)); });
+  document.getElementById('sum').textContent=hops.length+' entries · '+services.length+' services ('+services.join(' → ')+') · '+(oi<0?'no error found':'first error at hop '+(oi+1)+' in '+svc(hops[oi]));
+  document.getElementById('q1').textContent=logQuery(k,hops);
+  document.getElementById('q2').textContent=sqlFor(ids(hops));
+  document.getElementById('q3').textContent=update(hops,oi);
+}
+var groups={};
+function run(){
+  var src=document.getElementById('src').value.trim(); if(!src){ src=JSON.stringify(EX,null,1); document.getElementById('src').value=src; }
+  var data; try{ data=JSON.parse(src); if(!Array.isArray(data)) data=[data]; }catch(e){ document.getElementById('sum').textContent='Could not read that as JSON: '+e.message; return; }
+  groups=group(data.filter(function(e){return e&&e.timestamp;}));
+  var sel=document.getElementById('trace'); sel.innerHTML='';
+  var keys=Object.keys(groups).sort(function(a,b){ return origin(groups[b])-origin(groups[a]); });
+  keys.forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=k.split('/').pop()+' ('+groups[k].length+(origin(groups[k])>=0?', error':'')+')'; sel.appendChild(o); });
+  if(keys.length) render(keys[0],groups[keys[0]]);
+}
+document.getElementById('loadEx').onclick=function(){ document.getElementById('src').value=JSON.stringify(EX,null,1); };
+document.getElementById('run').onclick=run;
+document.getElementById('trace').onchange=function(e){ if(groups[e.target.value]) render(e.target.value,groups[e.target.value]); };
+document.getElementById('selftest').onclick=function(){
+  var g=group(EX), k=P+'7f3a91c2e4b04d1a', h=g[k], pass=0, fail=[];
+  var cases=[
+   function(){ return Object.keys(g).length===2; },
+   function(){ return h.length===6 && h[0].jsonPayload.message==='request received'; },
+   function(){ return origin(h)===3 && svc(h[3])==='ledger-service'; },
+   function(){ return origin(g[P+'aa02be7712c94f00'])===-1; },
+   function(){ var s=sqlFor(ids(h)); return /SELECT \* FROM transactions WHERE id = 'txn_99f1c' LIMIT 50;/.test(s) && !/UPDATE|DELETE/i.test(s); },
+   function(){ return /refused/.test(sqlFor({transaction_id:"x'; DELETE FROM t; --"}))||!/DELETE/.test(sqlFor(ids([{jsonPayload:{transaction_id:"x'; DELETE FROM t; --"}}]))); },
+   function(){ return /^trace="projects\/demo-payments\/traces\/7f3a91c2e4b04d1a"/.test(logQuery(k,h)) && /severity>=WARNING/.test(logQuery(k,h)); },
+   function(){ var u=update(h,origin(h)); return /declined/.test(u) && !/ledger-service|card-auth/.test(u); },
+   function(){ return key({labels:{correlation_id:'c-1'}})==='c-1' && key({jsonPayload:{correlation_id:'c-2'}})==='c-2'; },
+   function(){ return origin([{timestamp:'1',severity:'INFO',httpRequest:{status:503}}])===0; }
+  ];
+  cases.forEach(function(c,i){ var ok=false; try{ ok=c(); }catch(e){} if(ok) pass++; else fail.push(i+1); });
+  document.getElementById('sum').textContent='Tool self-test: pass '+pass+', fail '+fail.length+(fail.length?' (cases '+fail.join(', ')+')':'');
+};
+})();
+</script>
+</body>
+</html>
