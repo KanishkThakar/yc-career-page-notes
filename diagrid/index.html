@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>402 of 780 links in Diagrid's llms-full.txt lead to a 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="docs.diagrid.io publishes llms-full.txt for AI agents, but 402 of its 780 relative links point at source files that 404 on the site. A tested link rewrite, and a Dapr Workflow replay playground for the Developer Advocate (India) role.">
+<meta property="og:title" content="402 of 780 links in Diagrid's llms-full.txt lead to a 404">
+<meta property="og:description" content="Source-file links (.md/.mdx) survive into the agent-facing docs export. Fix with tests, plus a workflow replay playground.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/diagrid/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--panel:#0d1110;--muted:#262b29;--edge:#313735;--fg:#f8fbfa;--dim:#b2bcb8;--accent:#41bd9b;--bad:#ff6568;--amber:#fcbb00;--body:Geist,system-ui,sans-serif;--display:'Bricolage Grotesque',Geist,sans-serif;--mono:'Geist Mono',ui-monospace,Menlo,monospace;--r:1rem}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);overflow-x:hidden}
+a{color:var(--accent);text-underline-offset:3px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+.bar{border-bottom:1px solid var(--edge);font:12px/1.5 var(--mono);padding:.6rem 0;color:var(--dim)}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.2rem 0 2.6rem}
+blockquote{margin:0 0 1.6rem;padding:.9rem 1.1rem;border-left:3px solid var(--accent);background:var(--panel);border-radius:8px;font:13px/1.65 var(--mono);overflow-wrap:anywhere}
+blockquote cite{display:block;font:normal 12px var(--body);margin-top:.45rem;color:var(--dim)}
+h1,h2{font-family:var(--display);font-weight:600;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,5.6vw,3.3rem);line-height:1.06;margin:.2rem 0 1rem}
+h2{font-size:clamp(1.45rem,3.8vw,2.2rem);line-height:1.12;margin:0 0 .8rem}
+h3{font-size:1rem;margin:0 0 .35rem}
+.lead{font-size:1.05rem;max-width:48rem;color:var(--dim)}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{display:inline-block;padding:.65rem 1.15rem;border-radius:999px;background:var(--fg);color:#0f1211;font:600 .9rem var(--body);text-decoration:none;border:1px solid var(--fg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--edge)}
+.btn.acc{background:var(--accent);border-color:var(--accent);color:#0a0e0d}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{padding:2.8rem 0;border-top:1px solid var(--edge)}
+.kicker{font:12px/1.4 var(--mono);color:var(--accent);letter-spacing:.06em;text-transform:uppercase;margin:0 0 .6rem}
+.strip{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{border:1px solid var(--edge);border-radius:var(--r);padding:1rem 1.1rem;background:var(--panel);min-width:0}
+.card .n{font:11px/1.4 var(--mono);color:var(--dim)}
+.card code,.mono{font:12.5px/1.5 var(--mono);overflow-wrap:anywhere}
+.s404{color:var(--bad);font:600 12px var(--mono)} .s200{color:var(--accent);font:600 12px var(--mono)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--edge);vertical-align:top}
+th{font:500 12px var(--mono);color:var(--dim)}
+.tbl{overflow-x:auto}
+pre{background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:1rem;overflow-x:auto;font:12.5px/1.55 var(--mono);color:#dfe7e4}
+ul.ev{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+ul.ev li{background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:.5rem .7rem;font:12.5px/1.5 var(--mono);overflow-wrap:anywhere}
+details{border:1px solid var(--edge);border-radius:10px;padding:.8rem 1rem;background:var(--panel);margin-top:1.2rem}
+summary{cursor:pointer;font-weight:600}
+.demo{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.ctl{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin:.6rem 0 1rem}
+select,input[type=checkbox]{accent-color:var(--accent)}
+select{background:var(--muted);color:var(--fg);border:1px solid var(--edge);border-radius:8px;padding:.4rem .5rem;font:inherit}
+#wf-hist{margin:0;padding-left:0;list-style:none;font:12px/1.6 var(--mono)} #wf-hist span{color:var(--dim);display:inline-block;min-width:1.6rem}
+#wf-log{font:12px/1.6 var(--mono);min-height:9rem} #wf-log .ok{color:var(--accent)} #wf-log .bad{color:var(--bad)} #wf-log .skip{color:var(--dim)} #wf-log .h{color:var(--amber);margin-top:.4rem}
+#wf-verdict{font-weight:600;margin-top:.6rem} .muted{color:var(--dim)}
+.fit{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+footer{border-top:1px solid var(--edge);padding:2rem 0 3rem;color:var(--dim);font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent work sample · not affiliated with Diagrid</span><span>Kanishk Thakar · 16 Dec 2026 · for Developer Advocate (India, remote)</span></div></div>
+<main>
+<header class="hero"><div class="wrap">
+<blockquote># For AI agents and other non-browser readers. Every page is also published as<br># raw markdown at its own URL plus ".md" (or "/index.md").<br># llms-full.txt: https://docs.diagrid.io/llms-full.txt<cite>docs.diagrid.io/robots.txt, read 16 Dec 2026</cite></blockquote>
+<h1>Hand an agent your llms-full.txt. 402 of its 780 links lead to a 404.</h1>
+<p class="lead">Diagrid's docs export for agents is good: 889 of 890 docs pages have a working markdown twin. But inside <span class="mono">llms-full.txt</span>, links between pages keep their source-file form, like <span class="mono">./access/access.md</span> or <span class="mono">../ingress-dns.mdx</span>. Resolved against the page each one sits on, 402 of 780 return 404. The rendered HTML pages link correctly; only the agent-facing export is broken. I wrote and tested a rewrite that fixes 189 of the 190 broken targets, and I built a Dapr Workflow replay playground of the kind a Developer Advocate ships for the community.</p>
+<div class="btns"><a class="btn acc" href="#demo">Try the replay playground</a><a class="btn ghost" href="#found">See the 404s</a></div>
+</div></header>
+
+<section id="evidence"><div class="wrap">
+<p class="kicker">Live evidence · checked 16 Dec 2026, 01:30 IST</p>
+<div class="strip">
+<div class="card"><div class="n">link 1 of 402 · on cli-reference/agent</div><code>./access/access.md</code><br><span class="s404">404</span> <span class="mono">…/cli-reference/agent/access/access.md</span><br><span class="s200">200</span> <span class="mono">…/cli-reference/agent/access.md</span> (the real twin)</div>
+<div class="card"><div class="n">link 2 of 402 · on dapr-open-source/security-guide</div><code>./d3e/d3e.mdx</code><br><span class="s404">404</span> <span class="mono">…/dapr-open-source/d3e/d3e.mdx</span><br>85 links point at <span class="mono">.mdx</span> source files</div>
+<div class="card"><div class="n">link 3 of 402 · on 13 self-managed pages</div><code>./reference.md</code> (31 links)<br><span class="s404">404</span> <span class="mono">…/self-managed/reference.md</span><br><span class="s200">200</span> HTML only: the Helm Chart Reference has no markdown twin</div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>780 links. 402 dead ends. One missing page.</h2>
+<p>The export says each page is "preceded by its canonical URL" in a <span class="mono">&lt;!-- source: … --&gt;</span> comment, so an agent resolves relative links against that URL. I did that for all 671 pages in the file. 341 pages carry relative links (780 links in total). Because Docusaurus serves pages with a trailing slash, I resolved every link both ways (with and without the slash) and only counted it broken when both readings returned 404. 402 links on 299 pages still failed.</p>
+<p>The cause is the same in each case: the markdown export copies the link as written in the repo. Docusaurus rewrites those links to permalinks when it renders HTML, so the website is fine. The export skips that step. Separately, the Helm Chart Reference is the only docs page without a <span class="mono">.md</span> twin, and it is not in <span class="mono">llms-full.txt</span> either: 19 of the 31 <span class="mono">global.*</span> chart values it documents appear nowhere in the 3.9 MB file. Thirteen self-managed pages send readers to it.</p>
+<div class="tbl"><table>
+<tr><th>Checked 16 Dec 2026</th><th>Agent-facing export (llms-full.txt)</th><th>Rendered docs (HTML)</th></tr>
+<tr><td>Relative links that resolve</td><td>378 of 780</td><td>189 of 190 targets taken from the rendered pages return 200</td></tr>
+<tr><td>Links to <span class="mono">.mdx</span> source files</td><td>85 (all 404)</td><td>0</td></tr>
+<tr><td>Helm Chart Reference</td><td>no twin; 31 links to <span class="mono">reference.md</span> → 404</td><td><span class="mono">/self-managed/reference/</span> → 200</td></tr>
+<tr><td>Markdown twins for docs pages</td><td>889 of 890 (all but Helm reference)</td><td>n/a</td></tr>
+<tr><td>Status of llms-full.txt itself</td><td>200, 671 pages</td><td>n/a</td></tr>
+</table></div>
+<details><summary>Full evidence: the most-linked broken targets</summary>
+<ul class="ev">
+<li>reference.md · 31 links · …/byoc/self-managed/reference.md → 404</li>
+<li>access.md · 18 links · e.g. …/cli-reference/agent/access/access.md → 404</li>
+<li>production-planning.mdx · 11 links → 404</li>
+<li>group.md · 11 links → 404</li>
+<li>ingress-dns.mdx · 10 links → 404</li>
+<li>compute.md · 10 links → 404</li>
+<li>user.md · 10 links → 404</li>
+<li>mcpserver.md · 10 links → 404</li>
+</ul>
+<p class="muted">The full list (402 rows: source page, link, both resolved URLs) is kept with my notes and I'm happy to send it.</p>
+</details>
+<details><summary>Full audit (www.diagrid.io and docs.diagrid.io)</summary>
+<ul>
+<li><b>www sitemap:</b> 1,893 of 1,893 URLs return 200 (4 FAQ pages timed out on the first pass and returned 200 on recheck). 1,893 of 1,893 have a self-canonical, one h1, og:url and an index robots tag. 1,432 of the URLs are FAQ pages.</li>
+<li><b>Metadata:</b> 29 meta descriptions are shared by 100 pages (mostly FAQ pages under one topic); 2 titles are used twice. 1,492 titles are longer than 60 characters, which is expected for question-style FAQ titles.</li>
+<li><b>www llms.txt:</b> 117 links: 112 return 200, 3 docs links 301 to moved pages (e.g. /getting-started/install-cli/ → /getting-started/local-installation/), 1 302s to GitHub, and the MCP endpoint answers 401 as expected without a token.</li>
+<li><b>docs sitemap:</b> 891 of 891 pages return 200; 889 have a <span class="mono">/index.md</span> twin (misses: /search/ and the Helm reference).</li>
+<li><b>404 behaviour:</b> a made-up path returns 404 on both hosts.</li>
+<li><b>Passive headers:</b> www sends HSTS (preload), X-Frame-Options, Referrer-Policy, Permissions-Policy, nosniff, and a report-only CSP. docs sends HSTS and none of the others. No security.txt on either host.</li>
+<li><b>Dapr docs (docs.dapr.io):</b> 94 of 94 llms.txt links return 200; all 515 zh-hans hreflang alternates point at English URLs that are in the English sitemap.</li>
+</ul>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Export the links the site already renders.</h2>
+<p>Docusaurus has already resolved every one of these links once, when it built the HTML. The rewrite below reuses that work: for each relative <span class="mono">.md</span>/<span class="mono">.mdx</span> link in a page's markdown, it finds the link with the same text on the rendered page and swaps in that absolute URL plus <span class="mono">.md</span>, so agents stay on markdown. Anchors are kept.</p>
+<p>It leaves absolute links, images and code blocks alone. The Helm reference needs one more change: emit a <span class="mono">reference.md</span> twin and include the page in <span class="mono">llms-full.txt</span>. In a real build this would run inside the llms plugin using the doc metadata instead of HTML, but the mapping is the same.</p>
+<pre>#!/usr/bin/env python3
+&quot;&quot;&quot;Rewrite source-relative links in a docs markdown export to public URLs.
+
+Docusaurus already resolves `./access/access.md` and `../ingress-dns.mdx` to
+real permalinks when it renders HTML. The llms.txt/llms-full.txt export copies
+the raw source links instead. This maps each relative link to the href the
+rendered page uses for the same link text, then points agents at the .md twin.
+&quot;&quot;&quot;
+import html, re, sys, urllib.parse
+
+MD_LINK = re.compile(r&#x27;\[([^\]]+)\]\(((?:\./|\.\./)[^)\s#]*\.mdx?)(#[^)\s]*)?\)&#x27;)
+A_TAG = re.compile(r&#x27;&lt;a [^&gt;]*href=&quot;([^&quot;#]+)(#[^&quot;]*)?&quot;[^&gt;]*&gt;(.*?)&lt;/a&gt;&#x27;, re.S)
+
+def text_of(s):
+    return re.sub(r&#x27;\s+&#x27;, &#x27; &#x27;, html.unescape(re.sub(r&#x27;&lt;[^&gt;]+&gt;&#x27;, &#x27;&#x27;, s))).strip()
+
+def rendered_links(page_url, page_html):
+    out = {}
+    for href, _frag, inner in A_TAG.findall(page_html):
+        out.setdefault(text_of(inner), urllib.parse.urljoin(page_url, href))
+    return out
+
+def rewrite(markdown, page_url, page_html, twin_suffix=&#x27;.md&#x27;):
+    links = rendered_links(page_url, page_html)
+    unresolved = []
+    def sub(m):
+        label, frag = m.group(1), m.group(3) or &#x27;&#x27;
+        target = links.get(text_of(label))
+        if not target or not target.startswith(&#x27;https://docs.diagrid.io/&#x27;):
+            unresolved.append(m.group(2)); return m.group(0)
+        return f&#x27;[{label}]({target.rstrip(&quot;/&quot;)}{twin_suffix}{frag})&#x27;
+    return MD_LINK.sub(sub, markdown), unresolved
+
+if __name__ == &#x27;__main__&#x27;:
+    import urllib.request
+    url = sys.argv[1].rstrip(&#x27;/&#x27;)
+    get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers={&#x27;User-Agent&#x27;: &#x27;Mozilla/5.0&#x27;}), timeout=30).read().decode()
+    md, left = rewrite(get(url + &#x27;.md&#x27;), url + &#x27;/&#x27;, get(url + &#x27;/&#x27;))
+    sys.stdout.write(md)
+    if left: sys.stderr.write(f&#x27;unresolved: {left}\n&#x27;)
+</pre>
+<pre>$ python3 test_fix.py broken-final.csv
+pages 299  rewritten targets 190  pass 189  fail 1  unresolved links 11
+  FAIL 404 https://docs.diagrid.io/operate/hosting/byoc/self-managed/reference.md</pre>
+<p class="muted">The one fail is the missing Helm reference twin. The 11 unresolved links (Conductor/dod pages and 4 region CLI links on the upgrades page) have link text that differs from the rendered page and need a mapping by doc id.</p>
+<p>Proof after deploy, one line:</p>
+<pre>curl -s https://docs.diagrid.io/llms-full.txt | grep -cE '\]\(\.{1,2}/[^)]*\.mdx?'   # expect 0</pre>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>A Dapr Workflow replay playground.</h2>
+<p>The Dapr docs explain that a workflow is re-run from the start after each await, completed activities return their saved results from history, activities run at least once, and workflow code must be deterministic. Those three ideas trip up most newcomers. This playground lets you see them: crash the process mid-run, then press Run again to replay from history. Tick the box to use <span class="mono">Date.now()</span> inside the workflow and watch replay fail.</p>
+<div class="ctl">
+<label>Crash during <select id="wf-crash"><option value="-1">no crash</option><option value="0">fetch_ticket</option><option value="1" selected>call_llm</option><option value="2">check_policy</option><option value="3">send_reply</option></select></label>
+<label><input type="checkbox" id="wf-nondet"> use Date.now() in workflow code</label>
+<button class="btn acc" id="wf-run" type="button">Run</button><button class="btn ghost" id="wf-reset" type="button">Reset</button>
+</div>
+<div class="demo">
+<div class="card"><h3>Execution log</h3><div id="wf-log" aria-live="polite"></div><div id="wf-verdict"></div></div>
+<div class="card"><h3>History (event-sourced)</h3><ol id="wf-hist"></ol><p class="n" style="margin-top:.6rem">Activity side effects: <span id="wf-fx" class="mono"></span></p></div>
+</div>
+<p><b>How it works.</b> The page keeps an append-only history like the Dapr engine does. On each run the workflow function starts from the top; any activity with a <span class="mono">TaskCompleted</span> event is skipped and its stored result used. A crash after an activity ran but before its result was saved makes it run again on replay, which is why the docs ask for idempotent activities. With the box ticked, the branch label comes from the wall clock instead of <span class="mono">ctx.now</span>, so replay picks a different value and the run stops with a non-determinism error. Everything runs in your browser; nothing is sent anywhere.</p>
+</div></section>
+
+<section id="fit"><div class="wrap">
+<p class="kicker">Developer Advocate · India · remote</p>
+<h2>Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai who builds voice and LLM agent systems and writes about how they work.</p>
+<div class="fit">
+<div class="card"><h3>Build Diagrid demos and tools</h3><p>The playground above and the link rewrite are the kind of thing I'd ship weekly: small, runnable, tied to one idea from the docs, and tested.</p></div>
+<div class="card"><h3>Dapr + AI agents, workflows, state</h3><p>I built Human Graph, voice agents on Ollama with Playwright actions, human approvals and receipts for each step. Waiting on a human and recording each step are exactly what durable workflows handle.</p></div>
+<div class="card"><h3>Explain complex topics clearly</h3><p>My on-device speech-to-speech project streams 24 kHz PCM over WebSockets with interruption and session memory, and my Hindi voice LoRA lab reports WER, CER and timing so others can check the results.</p></div>
+<div class="card"><h3>Demos in Python and TypeScript</h3><p>At Taiuo Tech I build FastAPI + Next.js + Expo workflows for US clients, with structured response validation on model output.</p></div>
+<div class="card"><h3>Working hours</h3><p>Remote from Mumbai: can overlap with US/EU hours, including the 8:30 PM to 12:00 AM IST window, and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section id="cta"><div class="wrap">
+<h2>Want the export links fixed this week?</h2>
+<p>I can turn the rewrite into a change to your llms plugin, add the Helm reference twin, and add a CI check that fails the build on any relative link left in the export.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/KanishkThakar/yc-career-page-notes/tree/main/diagrid">code for this page</a></p>
+</div></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 December 2026 (IST). Not affiliated with Diagrid.</div></footer>
+<script>(function(){
+const $=s=>document.querySelector(s);
+const STEPS=[["fetch_ticket","Read the support ticket"],["call_llm","Ask the model for a draft reply"],["check_policy","Check the reply against policy"],["send_reply","Send the reply to the customer"]];
+let history=[],sideEffects={},log=[],crashAt=-1,nondet=false,run=0;
+function reset(){history=[];sideEffects={};log=[];run=0;render();}
+function hist(e){history.push(e);}
+function say(t,c){log.push([t,c||""]);}
+function startedAt(replay){return nondet?("t="+(Date.now()%100000)):"ctx.now="+(history.find(h=>h.type==="WorkflowStarted")||{ts:"t0"}).ts;}
+function execute(){
+  if(history.some(h=>h.type==="WorkflowCompleted")){say("Already completed. Press Reset to start a new instance.","skip");render();return;}
+  run++;
+  const replaying=history.length>0;
+  say("Run "+run+(replaying?" (replay from history, "+history.length+" events)":" (first run)"),"h");
+  if(!replaying){hist({type:"WorkflowStarted",ts:"t"+(1000+run)});}
+  // deterministic check: the workflow decides a branch label from the start time
+  const label=startedAt();
+  const prior=history.find(h=>h.type==="BranchChosen");
+  if(prior&&prior.label!==label){say("Non-determinism error: replay chose \""+label+"\" but history says \""+prior.label+"\". The engine stops this instance.","bad");render();return;}
+  if(!prior){hist({type:"BranchChosen",label:label});}
+  for(let i=0;i<STEPS.length;i++){
+    const [name,desc]=STEPS[i];
+    const done=history.find(h=>h.type==="TaskCompleted"&&h.name===name);
+    if(!done&&history.find(h=>h.type==="TaskScheduled"&&h.name===name)) say("  "+name+": scheduled earlier but no result in history, so it runs again","h");
+    if(done){say("  "+name+": result read from history, not run again","skip");continue;}
+    if(i===crashAt&&run===1){hist({type:"TaskScheduled",name:name});sideEffects[name]=(sideEffects[name]||0)+1;say("  "+name+": ran, then the process crashed before the result was saved","bad");render();return;}
+    hist({type:"TaskScheduled",name:name});
+    sideEffects[name]=(sideEffects[name]||0)+1;
+    hist({type:"TaskCompleted",name:name,result:desc});
+    say("  "+name+": ran ("+desc.toLowerCase()+")","ok");
+  }
+  hist({type:"WorkflowCompleted"});say("Workflow completed.","ok");render();
+}
+function render(){
+  $("#wf-hist").innerHTML=history.map((h,i)=>"<li><span>"+(i+1)+"</span> "+h.type+(h.name?" · "+h.name:"")+(h.label?" · "+h.label:"")+"</li>").join("")||"<li class=muted>empty</li>";
+  $("#wf-log").innerHTML=log.map(([t,c])=>"<div class='"+c+"'>"+t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</div>").join("");
+  $("#wf-fx").textContent=STEPS.map(([n])=>n+" × "+(sideEffects[n]||0)).join("   ");
+  const dup=STEPS.some(([n])=>(sideEffects[n]||0)>1);
+  $("#wf-verdict").textContent=history.some(h=>h.type==="WorkflowCompleted")?(dup?"Completed, but an activity ran twice. Make it idempotent.":"Completed. Each activity ran once."):(log.some(l=>l[0].startsWith("Non-determinism"))?"Stopped by a non-determinism error. Reset, untick the box, and run again.":(log.some(l=>l[1]==="bad")?"Stopped. Press Run again to resume from history.":""));
+}
+$("#wf-run").onclick=()=>{crashAt=parseInt($("#wf-crash").value,10);nondet=$("#wf-nondet").checked;if(log.some(l=>l[0].startsWith("Non-determinism"))) return;execute();};
+$("#wf-reset").onclick=reset;
+reset();
+})();
+</script>
+</body>
+</html>
