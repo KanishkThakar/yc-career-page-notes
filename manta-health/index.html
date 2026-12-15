@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Manta Health’s “Support” link opens an empty help center · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The footer “Support” link on all 40 manta.health pages goes to help.manta.health, an Intercom help center with no articles and the page title “Intercom”. A check script, and a prior-authorization request pre-check for the Software Engineer (Remote, India) contract.">
+<meta property="og:title" content="Manta Health’s “Support” link opens an empty help center">
+<meta property="og:description" content="40 of 40 pages link it. 0 articles. A check, and a prior-auth request pre-check demo.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/manta-health/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#002d4e;--teal:#2596be;--tealtext:#1b6f8d;--ink:#2f2b43;--gray:#475467;--border:#eceae1;--light:#f9fafb;--black:#090e12;--bad:#b42318;--good:#067647;--body:Inter,system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--r:12px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 var(--body);overflow-x:hidden}
+a{color:var(--tealtext);text-underline-offset:3px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+.bar{background:var(--navy);color:#cfe1ee;font:12px/1.5 var(--mono);padding:.6rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.2rem 0 2.8rem;background:var(--light);border-bottom:1px solid var(--border)}
+blockquote{margin:0 0 1.6rem;padding:.9rem 1.1rem;border-left:3px solid var(--teal);background:#fff;border-radius:8px;font:13px/1.65 var(--mono);overflow-wrap:anywhere}
+blockquote cite{display:block;font:normal 12px var(--body);margin-top:.45rem;color:var(--gray)}
+h1,h2{font-weight:700;letter-spacing:-.02em;color:var(--navy)}
+h1{font-size:clamp(1.9rem,5.2vw,3.1rem);line-height:1.1;margin:.2rem 0 1rem}
+h2{font-size:clamp(1.4rem,3.6vw,2.1rem);line-height:1.15;margin:0 0 .8rem}
+h3{font-size:1rem;margin:0 0 .35rem;color:var(--navy)}
+.lead{font-size:1.05rem;max-width:48rem;color:var(--gray)}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:8px;background:var(--navy);color:#fff;font:600 .9rem var(--body);text-decoration:none;border:1px solid var(--navy);cursor:pointer}
+.btn.ghost{background:#fff;color:var(--navy);border-color:var(--border)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+section{padding:2.8rem 0;border-top:1px solid var(--border)}
+.kicker{font:12px/1.4 var(--mono);color:var(--tealtext);letter-spacing:.06em;text-transform:uppercase;margin:0 0 .6rem;font-weight:600}
+.strip{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.1rem;background:#fff;min-width:0}
+.card .n{font:11px/1.4 var(--mono);color:var(--gray);text-transform:uppercase;letter-spacing:.05em}
+code,.mono{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+.shot{font:12.5px/1.6 var(--mono);background:var(--light);border-radius:6px;padding:.7rem;overflow-wrap:anywhere;margin:.5rem 0;white-space:pre-wrap}
+.bad{color:var(--bad);font-weight:700}.good{color:var(--good);font-weight:700}
+pre{background:var(--black);color:#e6edf3;border-radius:var(--r);padding:1rem;overflow-x:auto;font:12px/1.6 var(--mono);max-width:100%}
+.tbl{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r);margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:34rem}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--border);vertical-align:top}
+th{font:11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--gray);background:var(--light)}
+details{border:1px solid var(--border);border-radius:var(--r);padding:.75rem 1rem;margin:.8rem 0;background:var(--light)}
+summary{cursor:pointer;font-weight:600;color:var(--navy)}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.3rem 0}
+.demo{border:1px solid var(--border);border-radius:var(--r);padding:1.1rem;margin-top:1rem;background:var(--light)}
+.grid2{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.row2{display:grid;gap:.6rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+label{font:600 12px var(--mono);display:block;margin:.5rem 0 .3rem;color:var(--gray);text-transform:uppercase;letter-spacing:.05em}
+input,textarea,select{width:100%;padding:.55rem;border:1px solid #d0d5dd;border-radius:8px;font:13px/1.5 var(--mono);background:#fff;color:var(--ink)}
+textarea{min-height:4.5rem;resize:vertical}
+.out{font:12px/1.6 var(--mono);background:var(--black);color:#e6edf3;border-radius:8px;padding:.7rem;white-space:pre-wrap;overflow-wrap:anywhere;max-height:20rem;overflow:auto}
+.flag{border:1px solid var(--border);border-left:4px solid #d0d5dd;border-radius:6px;padding:.4rem .7rem;margin:.35rem 0;font-size:.9rem;background:#fff}
+.flag.ok{border-left-color:var(--good)}.flag.no{border-left-color:var(--bad)}.flag.warn{border-left-color:#dc6803}
+.verdict{font-weight:700;font-size:1.1rem;padding:.5rem .8rem;border-radius:8px;margin:.2rem 0 .5rem}
+.verdict.ok{background:#ecfdf3;color:var(--good)}.verdict.no{background:#fef3f2;color:var(--bad)}
+.cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+.cta{background:var(--navy);color:#cfe1ee}.cta h2{color:#fff}.cta a{color:#9fd8ee}.cta .btn{background:var(--teal);border-color:var(--teal)}.cta .btn.ghost{background:transparent;color:#fff;border-color:#5f7f99}
+footer{padding:1.6rem 0 2.4rem;font-size:.85rem;color:var(--gray)}
+@media (max-width:480px){.wrap{padding:0 1rem}.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Manta Health</span><span>Kanishk Thakar · 16 Dec 2026 · for Software Engineer (Remote, India)</span></div></div>
+<header class="hero"><div class="wrap">
+<p class="kicker">help.manta.health · the page behind your footer’s “Support” link</p>
+<blockquote>“This Help Center doesn’t have any articles or collections yet.”<cite>help.manta.health, read 16 Dec 2026. The browser tab says “Intercom”.</cite></blockquote>
+<h1>A practice manager clicks “Support” and finds an empty help center.</h1>
+<p class="lead">Every one of the 40 pages in your sitemap has a footer link called “Support” that goes to help.manta.health. That’s an Intercom help center with no articles, no collections, and the vendor’s name as its page title. Nothing else on the site is broken: all 40 pages return 200 with their own canonical, title, description and one &lt;h1&gt;. I wrote a check that fails until the link leads somewhere useful. For the contract itself I built a prior-authorization request pre-check: the validation a full-stack form needs before a PA goes out.</p>
+<div class="btns"><a class="btn" href="#demo">Try the PA pre-check</a><a class="btn ghost" href="#found">See the evidence</a></div>
+</div></header>
+
+<section id="evidence"><div class="wrap">
+<p class="kicker">Live evidence · 16 Dec 2026, ~03:05 IST · 40 of 40 pages link it</p>
+<div class="strip">
+<div class="card"><div class="n">Footer, every page · “Resources”</div><div class="shot">Careers · Support · Security · Trust Center
+Support → https://help.manta.health</div></div>
+<div class="card"><div class="n">help.manta.health/en/ · HTTP 200</div><div class="shot">&lt;title&gt;<span class="bad">Intercom</span>&lt;/title&gt;
+“Empty Help Center”
+articles: <span class="bad">0</span> · collections: <span class="bad">0</span></div></div>
+<div class="card"><div class="n">The rest of the site</div><div class="shot">sitemap URLs: 40 · status 200: <span class="good">40</span>
+self canonical: <span class="good">40</span> · one &lt;h1&gt;: <span class="good">40</span>
+JSON-LD parse errors: <span class="good">0</span></div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>40 pages. One Support link. Zero articles.</h2>
+<p>I started from the homepage the way a practice’s billing lead would: product pages, then pricing, then looking for help. The footer’s Resources column has Careers, Support, Security and Trust Center. Support opens Intercom’s default help-center page. The tab title is “Intercom”, the heading says the help center is empty, and there is no search result to find. I checked it twice from two clients, and checked that the link is on all 40 sitemap pages.</p>
+<p>It reads as a small thing, but this is the one place a customer looks when a prior authorization is stuck, and you sell to practices that are moving work off phone queues. Until there are articles, the link is better pointed at something that answers: the in-app chat, a support email, or the implementation page.</p>
+<div class="tbl"><table>
+<thead><tr><th>Checked 16 Dec 2026</th><th>Today</th><th>Should be</th></tr></thead>
+<tbody>
+<tr><td>Pages with the Support link</td><td>40 of 40</td><td>40 of 40</td></tr>
+<tr><td>Where it goes</td><td>help.manta.health (Intercom)</td><td>a page that answers</td></tr>
+<tr><td>Articles / collections</td><td class="bad">0 / 0</td><td>≥ 1</td></tr>
+<tr><td>Help center &lt;title&gt;</td><td class="bad">Intercom</td><td>Manta Health Help Center</td></tr>
+<tr><td>Status code</td><td>200</td><td>200</td></tr>
+</tbody></table></div>
+<details><summary>Full audit of manta.health (40 sitemap URLs, passive only)</summary>
+<ul>
+<li><b>Routing and metadata:</b> 40 of 40 sitemap URLs return 200 with a self-referencing canonical, a title, a description and one &lt;h1&gt;. Unknown paths return a real 404. A clean Webflow site.</li>
+<li><b>Links:</b> 65 unique absolute links across the 40 pages. The real failures are none: app.manta.health and two news sites answer 403 to scripts, and the font preconnect hosts return 404 by design. Two links on /allan-cutler have a space after <code>/blogs/</code> (<code>/blogs/ da-vinci-pas-…</code>), which the server tolerates (200), but the hrefs are worth cleaning.</li>
+<li><b>robots.txt:</b> welcomes AI crawlers by name “for AEO”. <code>/llms.txt</code> returns 404, a cheap addition for the same goal.</li>
+<li><b>Headers (passive):</b> Cloudflare, HSTS (1 year). CSP, X-Frame-Options and Referrer-Policy are absent on the marketing site. <code>/.well-known/security.txt</code> returns 404 (trust.manta.health exists).</li>
+</ul></details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Point Support at something that answers, and check it.</h2>
+<p>Short term, change the footer symbol in Webflow so “Support” opens the Intercom Messenger or a support address instead of the empty help center. When articles exist, point it back. Rename the help center in Intercom (Settings → Help Center → name and title) so the tab says Manta Health.</p>
+<p>Then add the check below to whatever runs after a site publish. It reads the live footer, follows the Support link, and fails while the help center is empty or still titled “Intercom”. It changes nothing on the site.</p>
+<pre>$ python3 check_support.py            # live, 16 Dec 2026
+pass  footer has a Support link: https://help.manta.health
+FAIL  help center has at least one article
+FAIL  help center &lt;title&gt; is the company's, not the vendor's: 'Intercom'
+pass 1, fail 2</pre>
+<p>One line after the fix: <code>curl -s https://help.manta.health/en/ | grep -c "doesn't have any articles"</code> should print 0. Today it prints 1. <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/manta-health">Code</a>.</p>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>A prior-auth request in. What’s wrong with it out, before it goes anywhere.</h2>
+<p>The contract is full-stack feature work on a platform whose product pages promise eligibility checks, prior authorization and appeals, and whose MCP page lists “CPT, HCPCS, and ICD-10 code lookup” among its tools. This is the form-side half of that: the checks a request should pass before it reaches a payer or an agent. Code formats, the NPI check digit, dates, and whether the diagnosis and procedure lists are filled at all. The sample uses the Eylea drug code your blog writes about, and has two mistakes on purpose. It runs in your browser and nothing is uploaded.</p>
+<div class="demo">
+<div class="grid2">
+<div>
+<div class="row2">
+<div><label for="npi">Ordering provider NPI</label><input id="npi" value="1234567890"></div>
+<div><label for="dos">Date of service</label><input id="dos" type="date"></div>
+</div>
+<label for="cpt">Procedure / drug codes (CPT or HCPCS, one per line)</label><textarea id="cpt">67028
+J0178
+6702</textarea>
+<label for="icd">Diagnosis codes (ICD-10-CM)</label><textarea id="icd">H35.3211</textarea>
+<label for="units">Units for J0178</label><input id="units" type="number" min="0" value="2">
+<div class="btns" style="margin-top:.7rem"><button class="btn" id="fixit" type="button">Fix the two mistakes</button><button class="btn ghost" id="reset" type="button">Reset sample</button></div>
+</div>
+<div>
+<label>Result</label><div id="verdict" class="verdict" aria-live="polite"></div>
+<div id="checks"></div>
+<label>Request body (what the form would POST)</label><div class="out" id="json"></div>
+</div>
+</div>
+</div>
+<p><b>How it works.</b> Each field is checked the way a NestJS DTO validator would: CPT is five digits (or four digits plus F or T for category II/III), HCPCS Level II is a letter and four digits, and ICD-10-CM is a letter, a digit, a letter or digit, then an optional dot and up to four more. The NPI’s last digit is checked with the Luhn formula over “80840” plus the first nine digits, as CMS specifies. The date of service can’t be in the past for a prior authorization. Drug codes need units. These are format rules only: whether a payer requires a PA for a code is the platform’s job, and the demo doesn’t pretend to know it.</p>
+</div></section>
+
+<section id="fit"><div class="wrap">
+<p class="kicker">Software Engineer · remote (India) · contract</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build full-stack features for US clients now, and documents-and-rules work is what I like most.</p>
+<div class="cards">
+<div class="card"><h3>Full-stack applications with Next.js / React</h3><p>At Taiuo Tech I build FastAPI + Next.js + Expo workflows for US clients, end to end, with validation of every model response before the app uses it.</p></div>
+<div class="card"><h3>Reliable, scalable APIs and data models</h3><p>I work in Python and TypeScript with PostgreSQL. NestJS and TypeORM are new to me as frameworks, not as ideas: typed DTOs, entities and migrations.</p></div>
+<div class="card"><h3>Healthcare data and documents</h3><p>NyayaLens is my OCR pipeline (PaddleOCR, OpenCV, FastAPI), the kind of step that turns payer letters and forms into fields.</p></div>
+<div class="card"><h3>Document features, APIs and workflows clearly</h3><p>This page is how I document: the evidence, the fix, the check, and how to prove it after deploy.</p></div>
+<div class="card"><h3>Remote from Mumbai, start immediately</h3><p>Can overlap with US hours and can start right away on a 1099 or contractor basis.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the Support link fixed this week?</h2>
+<p>I can repoint it, add the check to your publish step, and then start on product features. <a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a></p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar@gmail.com">Email Kanishk</a><a class="btn ghost" href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/manta-health">See the code</a></div>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Manta Health.</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const today=new Date();today.setHours(0,0,0,0);
+const iso=d=>d.toISOString().slice(0,10);
+function inDays(n){const d=new Date(today);d.setDate(d.getDate()+n);return iso(d)}
+const SAMPLE={npi:'1234567890',dos:inDays(7),cpt:'67028\nJ0178\n6702',icd:'H35.3211',units:'2'};
+const FIXED={npi:'1234567893',dos:inDays(7),cpt:'67028\nJ0178',icd:'H35.3211',units:'2'};
+function npiOk(n){if(!/^\d{10}$/.test(n))return false;const s='80840'+n.slice(0,9);let sum=0;
+ for(let i=0;i<s.length;i++){let d=+s[s.length-1-i];if(i%2===0){d*=2;if(d>9)d-=9}sum+=d}
+ return (10-sum%10)%10===+n[9]}
+const CPT=/^(\d{5}|\d{4}[FT])$/,HCPCS=/^[A-V]\d{4}$/,ICD=/^[A-TV-Z]\d[0-9A-Z](\.[0-9A-Z]{1,4})?$/;
+function run(){const out=[];const add=(lvl,msg)=>out.push({lvl,msg});
+ const npi=$('npi').value.trim();
+ if(!/^\d{10}$/.test(npi))add('no',`NPI “${npi}” must be 10 digits`);else if(!npiOk(npi))add('no',`NPI ${npi} fails the check digit (Luhn over 80840 + first 9 digits)`);else add('ok',`NPI ${npi} check digit OK`);
+ const dos=$('dos').value;if(!dos)add('no','Date of service missing');else if(dos<iso(today))add('no',`Date of service ${dos} is in the past; a PA is requested before the visit`);else add('ok',`Date of service ${dos}`);
+ const codes=$('cpt').value.split('\n').map(s=>s.trim().toUpperCase()).filter(Boolean);const proc=[];
+ if(!codes.length)add('no','No procedure or drug codes');
+ codes.forEach(c=>{if(CPT.test(c)){proc.push({system:'CPT',code:c});add('ok',`${c}: CPT format`)}else if(HCPCS.test(c)){proc.push({system:'HCPCS',code:c});add('ok',`${c}: HCPCS Level II format`)}else add('no',`${c}: not a valid CPT (5 digits) or HCPCS (letter + 4 digits) code`)});
+ const dx=$('icd').value.split('\n').map(s=>s.trim().toUpperCase()).filter(Boolean);
+ if(!dx.length)add('no','No diagnosis codes');dx.forEach(c=>ICD.test(c)?add('ok',`${c}: ICD-10-CM format`):add('no',`${c}: not ICD-10-CM format`));
+ const drugs=proc.filter(p=>p.system==='HCPCS'&&/^J/.test(p.code));const units=+$('units').value;
+ if(drugs.length&&!(units>0))add('no','Drug code present but units are 0 or empty');else if(drugs.length)add('ok',`${units} unit(s) for ${drugs.map(d=>d.code).join(', ')}`);
+ const bad=out.filter(o=>o.lvl==='no').length;const v=$('verdict');v.className='verdict '+(bad?'no':'ok');
+ v.textContent=bad?`${bad} problem${bad>1?'s':''} · hold the request`:'Ready to submit';
+ $('checks').innerHTML=out.sort((a,b)=>(a.lvl==='no'?0:1)-(b.lvl==='no'?0:1)).map(o=>`<div class="flag ${o.lvl}"><b>${o.lvl==='ok'?'OK':'FIX'}</b> ${o.msg.replace(/[<>&]/g,'')}</div>`).join('');
+ $('json').textContent=JSON.stringify({ordering_npi:npi,date_of_service:dos,procedures:proc.map(p=>p.system==='HCPCS'&&/^J/.test(p.code)?{...p,units}:p),diagnoses:dx.filter(c=>ICD.test(c)),valid:!bad},null,2);}
+function load(o){$('npi').value=o.npi;$('dos').value=o.dos;$('cpt').value=o.cpt;$('icd').value=o.icd;$('units').value=o.units;run()}
+['npi','dos','cpt','icd','units'].forEach(id=>$(id).addEventListener('input',run));
+$('fixit').onclick=()=>load(FIXED);$('reset').onclick=()=>load(SAMPLE);load(SAMPLE);
+</script>
+</body>
+</html>
