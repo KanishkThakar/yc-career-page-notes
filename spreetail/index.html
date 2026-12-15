@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A 2024 fee guide dated August 2026 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Every dated post on Spreetail's blog shows a 2026 date, and 54 share August 3, 2026. 93 of 137 posts were online before the date they show, some since 2022. A tested check and backfill plan, plus an in-browser ads incrementality explainer for the Ads team.">
+<meta property="og:title" content="54 Spreetail blog posts dated August 3, 2026">
+<meta property="og:description" content="93 of 137 posts were online before the date they show. A check, a backfill plan, and a demo that separates ROAS from incremental ROAS.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/spreetail/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root{--ink:#151a1c;--deep:#0d1016;--panel:#20262a;--teal:#028985;--mint:#09cca9;--line:#c8d1d9;--soft:#f5f7f8;--soft2:#f8f8f8;--dim:#3b4144;--grey:#aaadaf;--bad:#b42318;--ok:#027a63;--r:4px;
+--sans:Onest,Inter,"Segoe UI",system-ui,sans-serif;--mono:"Space Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 var(--sans);overflow-x:hidden}
+a{color:var(--teal);text-underline-offset:3px}
+.wrap{max-width:66rem;margin:0 auto;padding:0 1.25rem}
+.bar{background:var(--deep);color:var(--grey);font:12px/1.5 var(--mono);padding:.55rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.2rem 0 2.8rem;background:var(--ink);color:#fff}
+blockquote{margin:0 0 1.6rem;padding:.9rem 1.1rem;border-left:4px solid var(--mint);background:var(--panel);border-radius:var(--r);font:15px/1.65 var(--sans);overflow-wrap:anywhere}
+blockquote cite{display:block;font:normal 12px var(--mono);margin-top:.45rem;color:var(--grey)}
+h1,h2{font-weight:600;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,5.4vw,3.3rem);line-height:1.08;margin:.2rem 0 1rem}
+h2{font-size:clamp(1.5rem,3.8vw,2.3rem);line-height:1.15;margin:0 0 .8rem}
+h3{font-size:1.02rem;margin:0 0 .35rem;font-weight:600}
+.lead{font-size:1.08rem;max-width:48rem;color:#e6e9eb}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{display:inline-block;padding:.75rem 1.3rem;border-radius:var(--r);background:var(--mint);color:var(--deep);font:600 .95rem var(--sans);text-decoration:none;border:2px solid var(--mint);cursor:pointer}
+.btn.ghost{background:transparent;color:#fff;border-color:#fff}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+section{padding:2.8rem 0;border-top:1px solid var(--line)}
+.kicker{font:700 12px/1.4 var(--mono);color:var(--teal);letter-spacing:.06em;text-transform:uppercase;margin:0 0 .6rem}
+.hero .kicker{color:var(--mint)}
+.strip{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem;background:#fff;min-width:0}
+.card .n{font:700 11px/1.4 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+code,.mono{font-family:var(--mono);font-size:.84em;overflow-wrap:anywhere}
+.shot{font:12px/1.6 var(--mono);background:var(--soft);border-radius:var(--r);padding:.7rem;overflow-wrap:anywhere;margin:.5rem 0}
+.bad{color:var(--bad);font-weight:700}.good{color:var(--ok);font-weight:700}
+pre{background:var(--deep);color:#e8ebf2;border-radius:var(--r);padding:1rem;overflow-x:auto;font:12px/1.6 var(--mono);max-width:100%}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:36rem}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--dim);background:var(--soft)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:var(--r);padding:.75rem 1rem;margin:.8rem 0}
+summary{cursor:pointer;font-weight:600}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.35rem 0}
+.ev{max-height:28rem;overflow:auto}
+.demo{border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;margin-top:1rem;background:var(--soft2)}
+label.l{font:700 11px var(--mono);display:block;margin:.2rem 0 .35rem;color:var(--dim);text-transform:uppercase;letter-spacing:.04em}
+textarea{width:100%;min-height:12rem;padding:.7rem;border:1px solid var(--line);border-radius:var(--r);font:12px/1.55 var(--mono);background:#fff;color:var(--ink);resize:vertical}
+input[type=range]{width:100%}
+.row{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));align-items:end}
+.err{color:var(--bad);font-weight:600;min-height:1.4em}
+.camp{border:1px solid var(--line);border-radius:var(--r);background:#fff;padding:1rem;margin:.8rem 0}
+.camp h3{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.tag{font:700 11px var(--mono);padding:.2rem .5rem;border-radius:var(--r);background:var(--soft);color:var(--dim)}
+.tag.cut{background:#fde8e6;color:var(--bad)}.tag.grow{background:#dcf5ef;color:var(--ok)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.5rem;margin:.5rem 0}
+.kpi{background:var(--soft);border-radius:var(--r);padding:.5rem .6rem}
+.kpi b{display:block;font-size:1.2rem}
+.kpi span{font:700 10.5px var(--mono);color:var(--dim);text-transform:uppercase}
+svg{width:100%;max-width:34rem;height:auto;display:block;margin-top:.4rem}
+.fit{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+footer{padding:2rem 0 3rem;color:var(--dim);font-size:.9rem;border-top:1px solid var(--line)}
+.cta{background:var(--ink);color:#fff;border-radius:var(--r);padding:1.6rem}
+.cta a{color:var(--mint)}
+@media (max-width:420px){.btn{width:100%;text-align:center}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent work sample · not affiliated with Spreetail</span><span>Kanishk Thakar · 16 Dec 2026 · for Software Engineer II, Ads (India, remote)</span></div></div>
+
+<header class="hero"><div class="wrap">
+<p class="kicker">spreetail.com/blog · date check</p>
+<blockquote>“Inflated ROAS hiding true results”<cite>Spreetail, True Ads page, listing what's wrong with advertising today</cite></blockquote>
+<h1>Your 2024 FBA fee guide says it was published in August 2026.</h1>
+<p class="lead">Every dated post on spreetail.com/blog shows a 2026 date, and 54 of them share one day: August 3, 2026. For 93 of the 137 posts, the Wayback Machine has a copy older than the date the post shows today. "2024 Amazon FBA Fee Changes" was archived in March 2024 with the date December 8, 2023. I wrote a check that catches this, plus a plan to restore the real dates. For the Ads role, I built a small tool that separates the ROAS a platform reports from the incremental return your True Ads page talks about.</p>
+<div class="btns"><a class="btn" href="#demo">Try the incrementality explainer</a><a class="btn ghost" href="#evidence">See the 93 posts</a></div>
+</div></header>
+
+<main>
+<section><div class="wrap">
+<p class="kicker">Live evidence · checked 16 Dec 2026, IST</p>
+<div class="strip">
+<div class="card"><div class="n">Post 1 of 93</div><div class="shot">/blog/amazon-2024-fba-fee-changes<br>shown today: <span class="bad">August 3, 2026</span><br>"datePublished": "2026-08-03"<br>archived 2024-03-03: <span class="good">December 8, 2023</span></div></div>
+<div class="card"><div class="n">Post 2 of 93</div><div class="shot">/blog/2021-year-in-review<br>"Spreetail 2021: A Year in Review"<br>shown today: <span class="bad">August 3, 2026</span><br>first archived: <span class="good">2022-11-30</span></div></div>
+<div class="card"><div class="n">Post 3 of 93</div><div class="shot">/blog/spreetail-best-places-to-work-in-2019<br>shown today: <span class="bad">August 3, 2026</span><br>first archived: <span class="good">2022-11-30</span></div></div>
+</div>
+</div></section>
+
+<section id="evidence"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>137 posts. 54 dated the same day. 93 older than they say.</h2>
+<p>The sitemap lists 137 English blog posts. 134 show a date under the author line, and all 134 are in 2026: the earliest is August 3, 2026, and 54 posts carry that exact date. The BlogPosting JSON-LD says the same thing (datePublished matches the shown date on 126 of 134). It looks like the dates come from the CMS publish timestamp, and the posts were re-published together on August 3.</p>
+<p>For 93 of the 137 posts, the Wayback Machine's first capture is earlier than the date the post shows today. For 75 of them that capture is from before 2026, going back to November 2022. For readers this is confusing: a 2024 fee guide looks current. For search and for anyone reading the data, it's wrong publish dates on fee and policy content.</p>
+<div class="tbl"><table>
+<thead><tr><th>Checked 16 Dec 2026</th><th>What the blog shows</th><th>What the record shows</th></tr></thead>
+<tbody>
+<tr><td>Posts in sitemap</td><td>137 (134 with a date)</td><td>93 have an archived copy older than that date</td></tr>
+<tr><td>Year of shown date</td><td class="bad">2026 on 134 of 134</td><td>first archived in 2022 (15), 2023 (8), 2024 (27), 2025 (25), earlier in 2026 (18)</td></tr>
+<tr><td>Most common date</td><td class="bad">August 3, 2026 on 54 posts, September 4, 2026 on 16</td><td>first captures spread over 2022–2026</td></tr>
+<tr><td>Older than the shown date</td><td>n/a</td><td class="bad">93 of 137 posts</td></tr>
+<tr><td>JSON-LD datePublished</td><td>same as shown date on 126 of 134</td><td>e.g. FBA fee post: Dec 8, 2023 on the 2024 snapshot</td></tr>
+<tr><td>Chinese (/zh/) copy of the same post</td><td>e.g. May 28, 2026 for the incrementality post</td><td>en and zh dates differ on 60 of 135 pairs</td></tr>
+</tbody></table></div>
+<details><summary>All 93 posts: date shown vs first archived</summary><div class="tbl ev"><table><thead><tr><th>Post</th><th>Shown today</th><th>First archived</th></tr></thead><tbody id="evrows"></tbody></table></div></details>
+<details><summary>Full audit (passive, with denominators)</summary>
+<ul>
+<li><b>Routing:</b> 402 of 402 sitemap URLs return 200. 4 get there via a redirect (for example /blog/enhancing-communities and /blog/spreetail-for-good go to /blog). 8 sitemap URLs are noindex (privacy, terms, cookie and seller-suite pages in both languages). robots.txt only disallows /form-success. A made-up path returns 404. The bare domain 301s to www.</li>
+<li><b>Language copies:</b> 197 of the 402 URLs are /zh/ copies. All 197 have <code>lang="zh"</code> and a self-canonical, and none of the 402 pages has hreflang. Chinese is under 25% of the text on 189 of the 197; on most, only the navigation and date are translated. 175 of 197 zh titles match the English page exactly. That's why the crawl shows 355 duplicate titles and 392 duplicate descriptions.</li>
+<li><b>Accessibility (homepage):</b> <code>lang="en-US"</code> is set. 80 images, 0 without alt, 4 with empty alt. One h1.</li>
+<li><b>Performance (homepage):</b> 230 KB of HTML and 13 external scripts. Webflow, with fonts loaded via WebFont.load.</li>
+<li><b>Passive security headers:</b> HSTS (no preload), <code>frame-ancestors 'self'</code>, X-Frame-Options SAMEORIGIN and nosniff are present. No Referrer-Policy or Permissions-Policy. security.txt returns 404. Nothing beyond headers was tested.</li>
+</ul>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Give posts a real publish date, then check it.</h2>
+<p>In the Blog Posts CMS collection, add a Date field "Original publish date" and bind the post template's date line and the JSON-LD <code>datePublished</code> to it. Keep Webflow's own timestamp only for <code>dateModified</code>. Backfill the field: for 93 posts the first archived snapshot gives an upper bound on the real date, and in my first pass 45 of 67 of those snapshots still showed a date line. I put the candidates in a CSV for an editor to confirm. Posts with no archive keep their current date until someone checks them.</p>
+<p>Then run a check after each publish. It reads <code>datePublished</code> from every post in the sitemap, compares it with the first Wayback capture, and flags any post dated later than it was first seen, plus any day with 10 or more posts dated on it (a bulk re-publish).</p>
+<pre><code># blog_date_check.py (core)
+def check(posts, bulk_threshold=10):
+    late = [p for p in posts if p["published"] and p["first_seen"]
+            and p["first_seen"] &lt; p["published"]]
+    per_day = collections.Counter(p["published"] for p in posts if p["published"])
+    bulk = {d: n for d, n in per_day.items() if n &gt;= bulk_threshold}
+    return late, bulk</code></pre>
+<pre><code>$ python3 -m unittest -v test_blog_date_check
+test_bulk_day ... ok
+test_first_seen_none_when_not_archived ... ok
+test_first_seen_parses_cdx ... ok
+test_no_jsonld ... ok
+test_normal_cadence_no_bulk ... ok
+test_post_older_than_its_date_is_late ... ok
+test_post_seen_after_publish_is_fine ... ok
+test_reads_jsonld_date ... ok
+test_unarchived_post_not_flagged ... ok
+Ran 9 tests: pass 9, fail 0</code></pre>
+<p>Live run today: <code>posts 137, dated later than first seen 93, bulk days 2 (54 posts dated 2026-08-03, 16 dated 2026-09-04)</code></p>
+<p>After the backfill, one line proves it (expect <code>dated later than first seen 0, bulk days 0</code>):</p>
+<pre><code>python3 blog_date_check.py blog-urls.txt</code></pre>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>ROAS says one thing. Incremental ROAS says another.</h2>
+<p>The role is about Ads data Merchants and Brands can act on: auditing spend, explaining performance, and showing where more money pays off. Your True Ads page names the problem ("Inflated ROAS hiding true results") and the tools: incremental GMV, incremental margin, diminishing returns curves. This demo does a small version of that on weekly campaign data. It fits a diminishing-returns curve to spend vs total sales, estimates what each campaign actually added, compares that to platform-attributed ROAS, and says whether the next dollar earns its margin.</p>
+<div class="demo">
+<label class="l" for="csv">Weekly campaign data (CSV). The sample is made up, not Spreetail data.</label>
+<textarea id="csv" spellcheck="false"></textarea>
+<div class="row">
+<div><label class="l" for="mg">Contribution margin before ad spend: <span id="mgv"></span></label><input type="range" id="mg" min="0.1" max="0.8" step="0.01" value="0.45"></div>
+<div><button class="btn" id="reset" type="button">Reset sample</button></div>
+</div>
+<p class="err" id="err" role="alert"></p>
+<div id="out"></div>
+<p class="mono" id="selftest"></p>
+</div>
+<h3 style="margin-top:1.2rem">How it works</h3>
+<p>For each campaign it fits total weekly sales = base + a·ln(1 + spend/k) by least squares over a grid of k. The fitted lift a·ln(1 + spend/k) is the incremental sales, and summing it over the weeks and dividing by spend gives incremental ROAS. The marginal return at average spend is a/(k + spend), and spend is worth raising until that times margin falls to 1. Weeks with near-zero spend anchor the baseline, so if a campaign has none, it says the baseline is a guess. It runs in your browser and nothing is uploaded. Real incrementality work needs holdouts or geo tests, and this is the reporting layer you'd put on top of them. Tests: pass 13, fail 0 (node), and the page re-runs its checks on load.</p>
+</div></section>
+
+<section><div class="wrap">
+<p class="kicker">Software Engineer II, Ads · remote</p>
+<h2>Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai. I build full-stack data products with Python, FastAPI, React and Next.js.</p>
+<div class="fit">
+<div class="card"><h3>Full-stack: backend data services to clear front ends</h3><p>At Taiuo Tech I build FastAPI + Next.js workflows for US clients, from the API and validation layer to the screens people use.</p></div>
+<div class="card"><h3>Analytics that help users decide</h3><p>The demo above turns weekly spend and sales into a cut, hold or grow call per campaign, with the curve and numbers behind it.</p></div>
+<div class="card"><h3>Data quality checks</h3><p>This page's finding is a data-accuracy bug (134 of 134 posts dated 2026), with a tested check. My exam timetable generator ships with an independent validator, and I report models honestly: LeafScope scored 99.41% internal but 17.51% external accuracy.</p></div>
+<div class="card"><h3>Automated testing and maintainable design</h3><p>Both tools here ship with tests (9 for the date check, 13 for the model). I also built an 11-model forecasting benchmark with one shared evaluation.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>I can overlap with US hours and start immediately.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap"><div class="cta">
+<h2>Want the blog dates fixed this week?</h2>
+<p>I can add the CMS field, run the backfill with an editor, and put the date check in your publish routine.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/spreetail">code for this page</a></p>
+</div></div></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Spreetail. Spreetail did not commission or review it.</div></footer>
+
+<script>
+const EVID=[["/blog/2021-year-in-review", "Spreetail 2021: A Year in Review", "August 3, 2026", "2022-11-30"], ["/blog/a-letter-from-our-ceo", "A Letter from our CEO", "August 3, 2026", "2022-11-30"], ["/blog/a-message-from-global-ceo-brett-thome", "A Message from Global CEO, Brett Thome", "August 3, 2026", "2022-11-30"], ["/blog/better-product-descriptions", "How to Write Better Product Descriptions", "September 8, 2026", "2022-11-30"], ["/blog/covid-19-letter-from-ceo", "COVID-19 Letter from CEO", "August 3, 2026", "2022-11-30"], ["/blog/ecommerce-accelerators-vs-aggregators", "Ecommerce Growth Solutions: Accelerators vs. Aggregators", "July 27, 2026", "2022-11-30"], ["/blog/ecommerce-customer-service", "4 Ecommerce Customer Support Strategies for Repeat Customers", "August 3, 2026", "2022-11-30"], ["/blog/fulfillment-center-blitz", "Blitz Your Processes for Better Performance", "August 3, 2026", "2022-11-30"], ["/blog/new-channels", "2021 Channel Launches", "August 3, 2026", "2022-11-30"], ["/blog/opening-a-fulfillment-center", "Finding the Right Ecommerce Fulfillment Solution", "August 3, 2026", "2022-11-30"], ["/blog/sell-on-marketplaces", "Expanding Your Brand: An Ecommerce Growth Strategy Guide to Selling on Marketplaces", "October 8, 2026", "2022-11-30"], ["/blog/spreetail-best-places-to-work-in-2019", "Spreetail Best Places to Work in 2019", "August 3, 2026", "2022-11-30"], ["/blog/spreetails-biggest-moments-of-2018", "Spreetail's Biggest Moments of 2018", "September 23, 2026", "2022-11-30"], ["/blog/strong-ecommerce-brand", "4 Strategies to Create Strong Ecommerce Branding", "September 8, 2026", "2022-11-30"], ["/blog/when-should-you-advertise", "Maximizing Presence: Effective Strategies for Ecommerce Advertising", "September 4, 2026", "2022-11-30"], ["/blog/why-shipping-speed-matters", "Ecommerce Shipping: Fast Delivery and How to Achieve It", "August 3, 2026", "2023-02-04"], ["/blog/spreetail-secures-208m-in-capital", "Spreetail Secures $208M in Capital", "August 3, 2026", "2023-03-19"], ["/blog/2023-spreetail-business-update", "2023 Spreetail Business Update", "August 3, 2026", "2023-03-24"], ["/blog/fba-capacity-limits", "Amazon FBA Capacity Limits: What Sellers Should Know", "August 3, 2026", "2023-05-29"], ["/blog/protect-your-brand-on-marketplaces", "How to Protect Your Brand Across Marketplaces", "August 3, 2026", "2023-06-05"], ["/blog/6-important-ecommerce-strategies", "6 Important Ecommerce Strategies", "September 4, 2026", "2023-09-22"], ["/blog/spreetail-announces-new-ceo-of-retail-to-further-company-growth-and-offerings", "New CEO of Retail to Further Ecommerce Growth Strategy and Offerings", "August 3, 2026", "2023-09-22"], ["/blog/strategies-to-maintain-sales-profits-through-marketplace-expansion", "Strategies to Maintain Sales & Profits through Marketplace Expansion", "October 8, 2026", "2023-09-22"], ["/blog/3-ways-to-build-customer-trust-on-amazon", "3 Ways to Build Amazon Customer Trust", "September 4, 2026", "2024-03-03"], ["/blog/achieving-prime-level-customer-experience-across-all-marketplaces", "Achieving Prime-level Customer Experience Across All Marketplaces", "August 3, 2026", "2024-03-03"], ["/blog/amazon-2024-fba-fee-changes", "2024 Amazon FBA Fee Changes", "August 3, 2026", "2024-03-03"], ["/blog/ecommerces-hidden-gold-in-big-and-bulky", "Ecommerce’s Most Overlooked Opportunity", "December 2, 2026", "2024-03-03"], ["/blog/how-to-sell-on-amazon-and-other-marketplaces", "Know How to Get Products to Sell on Amazon with a Fulfillment Partner", "August 17, 2026", "2024-03-03"], ["/blog/international-marketplace-expansion-unlocking-global-markets", "International Market Expansion: Unlocking Global Markets", "October 14, 2026", "2024-03-03"], ["/blog/mobile-ecommerce-embracing-hand-held-marketplaces", "Mobile Ecommerce: Embracing Hand-Held Marketplaces", "September 4, 2026", "2024-03-03"], ["/blog/regaining-brand-control", "Regaining Branded Ecommerce Control: Has Your 3P Seller Policy Gotten Out of Control?", "October 8, 2026", "2024-03-03"], ["/blog/solving-the-shipping-challenge-solutions-to-reduce-costs-and-improve-efficiency", "Ecommerce Shipping Strategies: How to Reduce Costs and Improve Efficiency", "October 14, 2026", "2024-03-03"], ["/blog/spreetail-joins-tiktok-shops", "Spreetail Joins TikTok Shops to Support Omnichannel Marketplace Expansion Efforts", "September 4, 2026", "2024-03-03"], ["/blog/expanding-into-canada-international-ecommerce", "Expanding into Canada: International Ecommerce", "August 3, 2026", "2024-04-23"], ["/blog/launching-new-skus-timeline-and-cost", "Launching New SKUs: Timeline and Cost", "August 3, 2026", "2024-04-23"], ["/blog/marketplace-listings-deserve-customer-experience-obsession", "A Winning Strategy: Customer Experience and Marketplace Optimization", "August 3, 2026", "2024-04-23"], ["/blog/your-guide-to-the-amazon-algorithm", "How Amazon’s Algorithm Decides Who Wins the Buy Box", "September 4, 2026", "2024-04-23"], ["/blog/what-is-target-circle-week", "What is Target Circle Week?", "August 3, 2026", "2024-05-25"], ["/blog/influencer-marketing-on-marketplaces", "Influencer Marketing on Marketplaces: The Hidden High ROI Opportunity", "September 4, 2026", "2024-06-20"], ["/blog/multi-box-strategies-on-amazon", "Ecommerce Fulfillment Guide: Multi-Box Strategies on Amazon", "August 3, 2026", "2024-06-24"], ["/blog/ltl-shipping-on-amazon-a-cost-saving-guide", "LTL Shipping on Amazon: A Cost Saving Guide", "August 3, 2026", "2024-07-04"], ["/blog/spreetail-promotes-joshua-ketter-to-global-ceo", "Spreetail Promotes Joshua Ketter to Global CEO", "August 3, 2026", "2024-08-07"], ["/blog/echo-collective-selected-for-spreetail-foundations-grant", "ECHO Collective Selected for Spreetail Foundation’s Grant", "September 4, 2026", "2024-09-10"], ["/blog/ecommerce-ai", "Ecommerce AI: Uses for the Modern Marketplace Seller", "September 4, 2026", "2024-09-10"], ["/blog/multichannel-ecommerce-fulfillment-across-marketplaces", "Multi-channel Ecommerce: Fulfillment Across Marketplaces", "October 8, 2026", "2024-09-10"], ["/blog/win-the-buy-box-on-amazon", "Marketplace Strategies: How Do You Win the Buy Box on Amazon?", "August 3, 2026", "2024-09-10"], ["/blog/your-guide-to-ecommerce-holiday-readiness", "Your Guide to Ecommerce Holiday Readiness", "August 3, 2026", "2024-10-02"], ["/blog/optimize-amazon-storefront", "Optimize Your Brand’s Amazon Storefront", "August 3, 2026", "2024-11-04"], ["/blog/ecommerce-growth-strategy", "Ecommerce Growth Strategy: Where Your Brand Should Focus", "November 16, 2026", "2024-11-12"], ["/blog/black-friday-vs-cyber-monday", "Black Friday vs Cyber Monday: How to Drive Ecommerce Sales", "September 4, 2026", "2024-11-21"], ["/blog/5-proven-strategies-for-ecommerce", "5 Proven Strategies to Dominate a 2.3-Million-Competitor Ecommerce Market", "August 3, 2026", "2025-01-17"], ["/blog/work-your-way", "Work Your Way: Increasing Flexibility & Productivity", "August 3, 2026", "2025-01-18"], ["/blog/amazon-deal-days", "Amazon Deal Days: Highlights from Turkey12", "August 3, 2026", "2025-01-23"], ["/blog/amazon-prime-day-guide", "The Ultimate Ecommerce Amazon Prime Day Guide", "September 4, 2026", "2025-01-23"], ["/blog/ecommerce-accelerators-secret-weapon", "Is an Accelerator Model Right for You?", "August 3, 2026", "2025-01-23"], ["/blog/brand-control-maximizing-profitable-growth", "From Chaos to Brand Control: Maximizing Profitable Ecommerce Growth", "September 8, 2026", "2025-01-24"], ["/blog/spreetail-named-business-of-the-year-by-lincoln-homeless-coalition", "Spreetail Named Business of the Year by Lincoln Homeless Coalition", "September 8, 2026", "2025-01-24"], ["/blog/how-to-get-reviews-on-amazon", "How to Get (and Manage) Reviews on Amazon: 5 Proven Methods", "September 4, 2026", "2025-03-17"], ["/blog/conquer-tools-and-home-improvement", "How to Conquer the Tools & Home Improvement Category", "August 3, 2026", "2025-03-23"], ["/blog/the-future-of-amazon-advertising", "The Future of Amazon Advertising: Expert Insights from Joon Choi", "September 4, 2026", "2025-03-23"], ["/blog/spreetail-recognized-on-list-of-most-innovative-companies-of-2025", "Spreetail Recognized on List of Most Innovative Companies of 2025", "August 3, 2026", "2025-04-18"], ["/blog/the-ultimate-guide-to-amazon-content", "The Ultimate Guide to Amazon A+ Content", "September 4, 2026", "2025-04-18"], ["/blog/how-brands-are-impacted-by-the-tariff-landscape", "How US-Based Brands Are Being Impacted by the Tariff Landscape", "September 8, 2026", "2025-04-23"], ["/blog/what-a-tiktok-ban-means-for-the-future-of-social-commerce", "What a TikTok Ban Means for the Future of Social Commerce", "August 3, 2026", "2025-05-13"], ["/blog/ecommerce-supply-chain-strategies", "Essential Ecommerce Supply Chain Strategies for Long-Term Success", "August 3, 2026", "2025-05-23"], ["/blog/toys-and-tariffs", "Toys and Tariffs: Why Holiday Magic Faces a Harsh Economic Reality", "August 3, 2026", "2025-06-21"], ["/blog/introducing-listing-doctor-spreetails-listing-optimization-tool", "Introducing Listing Doctor: Spreetail’s Listing Optimization Tool", "August 3, 2026", "2025-07-12"], ["/blog/off-platform-ecommerce-optimization", "Beyond the Marketplace: Off-Platform Ecommerce Optimization", "August 3, 2026", "2025-07-12"], ["/blog/win-the-ecommerce-price-battle", "How Smart Brands Win the Ecommerce Price Battle", "September 4, 2026", "2025-07-12"], ["/blog/generative-ai-transforming-retail", "How Generative AI is Transforming Search in Retail", "August 3, 2026", "2025-07-21"], ["/blog/gamification-in-retail", "Gamification in Retail: How Brands Can Take Advantage", "August 3, 2026", "2025-08-28"], ["/blog/peak-season-strategy", "Setting Your Peak Season Strategy Up for Success", "August 3, 2026", "2025-09-28"], ["/blog/5-proven-strategies-to-create-a-great-ecommerce-experience", "5 Proven Strategies to Create a Great Ecommerce Experience", "August 3, 2026", "2025-10-09"], ["/blog/ways-to-survive-the-scary-side-of-ecommerce", "7 Ways to Survive the Scary Side of Ecommerce", "September 8, 2026", "2025-10-31"], ["/blog/spreetails-marketing-incrementality-tool", "Introducing True Ads: Spreetail’s Marketing Incrementality Tool", "October 29, 2026", "2025-12-27"], ["/blog/spreetails-dynamic-pricing-software", "Introducing Price Pulse: Spreetail's Dynamic Pricing Software", "August 3, 2026", "2026-01-29"], ["/blog/amazon-advertising-deep-dive", "CarrTalk: An Amazon Advertising Deep Dive", "October 29, 2026", "2026-02-16"], ["/blog/ecommerce-business-plan-aop-guide", "Ecommerce Executive Guide for AOP", "August 3, 2026", "2026-02-16"], ["/blog/spreetails-share-buyback-program", "Spreetail’s Share Buyback Program: A Brand-Centric Retail Model", "August 3, 2026", "2026-02-16"], ["/blog/challenges-of-advertising-incrementality", "CarrTalk: The Challenges of Advertising Incrementality", "August 3, 2026", "2026-03-05"], ["/blog/how-amazon-prime-enablement-drives-faster-shipping", "CarrTalk: How Amazon Prime Enablement Drives Faster Shipping", "August 3, 2026", "2026-03-05"], ["/blog/why-brands-must-expand-beyond-amazon", "Why Brands Must Expand Beyond Amazon (and How to Do It Right)", "October 8, 2026", "2026-03-05"], ["/blog/effective-inventory-management", "The Guide to Effective Inventory Management", "October 14, 2026", "2026-04-22"], ["/blog/the-digital-shelf-ecommerce-playbook", "The Digital Shelf Ecommerce Playbook", "September 4, 2026", "2026-04-22"], ["/blog/omnichannel-fulfillment-scale-without-breaking-operations", "Omnichannel Fulfillment: How to Scale Without Breaking Operations", "August 3, 2026", "2026-05-14"], ["/blog/spreetails-delivery-promise-tool", "Introducing Promise Pro: Spreetail’s Delivery Promise Tool", "October 7, 2026", "2026-05-14"], ["/blog/the-history-behind-spreetail", "Celebrating 20 Years: The History Behind Spreetail", "August 3, 2026", "2026-05-14"], ["/blog/carrtalk-the-art-of-winning-in-toy-retail", "CarrTalk: The Art of Winning in Toy Retail", "August 3, 2026", "2026-06-14"], ["/blog/ecommerce-profit-margins-across-marketplaces", "Increase & Protect Ecommerce Profit Margins Across Marketplaces", "August 3, 2026", "2026-06-14"], ["/blog/reverse-logistics-in-ecommerce", "Reverse Logistics in Ecommerce: The Hidden Cost Most Brands Ignore", "August 3, 2026", "2026-06-14"], ["/blog/marketplace-growth-potential", "Proof Your Brand Still Has Growth Potential", "August 3, 2026", "2026-07-18"], ["/blog/the-ecommerce-growth-playbook-is-broken", "The Ecommerce Growth Playbook is Broken", "August 3, 2026", "2026-07-18"], ["/blog/what-brands-get-wrong-about-amazon-fulfillment", "What Brands Get Wrong About Amazon Fulfillment", "October 14, 2026", "2026-07-18"]];
+// Weekly ads data -> diminishing-returns fit, incremental ROAS vs platform ROAS, spend recommendation.
+function parseCSV(text){
+  const lines=text.trim().split(/\r?\n/).filter(l=>l.trim());const head=lines.shift().split(',').map(s=>s.trim().toLowerCase());
+  const need=['campaign','week','spend','total_sales','attributed_sales'];const miss=need.filter(n=>!head.includes(n));
+  if(miss.length)throw new Error('missing column(s): '+miss.join(', '));
+  return lines.map((l,i)=>{const c=l.split(',').map(s=>s.trim());const o={};head.forEach((h,j)=>o[h]=c[j]);
+    for(const k of ['spend','total_sales','attributed_sales']){const v=Number(o[k]);if(!isFinite(v)||v<0)throw new Error('row '+(i+2)+': '+k+' must be a number ≥ 0');o[k]=v}
+    if(o.attributed_sales>o.total_sales)throw new Error('row '+(i+2)+': attributed_sales is larger than total_sales');return o})}
+function fit(rows){ // y = b + a*ln(1+s/k)
+  let best=null;const ys=rows.map(r=>r.total_sales),ss=rows.map(r=>r.spend);
+  for(let e=0;e<=60;e++){const k=10*Math.pow(1.15,e);const x=ss.map(s=>Math.log(1+s/k));const n=x.length;
+    const mx=x.reduce((a,b)=>a+b,0)/n,my=ys.reduce((a,b)=>a+b,0)/n;let sxy=0,sxx=0;x.forEach((xi,i)=>{sxy+=(xi-mx)*(ys[i]-my);sxx+=(xi-mx)**2});
+    if(sxx===0)continue;let a=sxy/sxx;if(a<0)a=0;const b=my-a*mx;const sse=x.reduce((t,xi,i)=>t+(ys[i]-b-a*xi)**2,0);
+    if(!best||sse<best.sse)best={a,b,k,sse}}
+  const my=ys.reduce((a,b)=>a+b,0)/ys.length,sst=ys.reduce((t,y)=>t+(y-my)**2,0);best.r2=sst?1-best.sse/sst:1;return best}
+function analyse(rows,margin){
+  const by={};rows.forEach(r=>(by[r.campaign]=by[r.campaign]||[]).push(r));
+  return Object.entries(by).map(([name,rs])=>{const f=fit(rs);const spend=rs.reduce((t,r)=>t+r.spend,0),attr=rs.reduce((t,r)=>t+r.attributed_sales,0);
+    const incr=rs.reduce((t,r)=>t+f.a*Math.log(1+r.spend/f.k),0);const avgS=spend/rs.length;const maxS=Math.max(...rs.map(r=>r.spend));
+    const lowWeek=rs.some(r=>r.spend<=0.1*maxS);
+    const roas=spend?attr/spend:0,iroas=spend?incr/spend:0,share=attr?incr/attr:0;const mroas=f.a/(f.k+avgS);
+    const target=Math.max(0,f.a*margin-f.k); // spend where marginal incremental margin = 1
+    const flags=[];if(!lowWeek)flags.push('no low-spend week: baseline is a guess');if(roas>=3&&share<0.35)flags.push('high ROAS, mostly non-incremental');
+    if(mroas*margin<1&&avgS>0)flags.push('next dollar loses money at this margin');
+    return {name,weeks:rs.length,spend,attr,incr,roas,iroas,share,mroas,avgS,target,fit:f,flags,profit:incr*margin-spend}})}
+
+
+// Synthetic weekly data (made up for the demo, not Spreetail's). 12 weeks per campaign, two near-zero weeks each.
+function makeSample(){const C=[['Branded: "acme grill"',4000,300,60,0.95],['Category: "pellet grill"',2500,6000,1500,0.55],['Conquest: competitor ASINs',1200,900,1400,0.40]];
+ const spends=[[900,950,20,1000,1100,0,980,1050,900,1200,1000,950],[700,800,0,900,1200,1500,30,1000,1100,600,1300,900],[400,500,600,0,700,800,900,20,1000,500,650,750]];
+ const noise=[1,-1,0.5,-0.5,0.8,-0.3,0,0.6,-0.8,0.2,-0.4,0.3];const out=['campaign,week,spend,total_sales,attributed_sales'];
+ C.forEach(([n,b,a,k,attrRatio],ci)=>spends[ci].forEach((s,w)=>{const inc=a*Math.log(1+s/k);const tot=Math.round(b+inc+noise[(w+ci)%12]*40);const roasAttr=ci===0?7.5:ci===1?3.4:2.0;const at=Math.min(tot,Math.round(s*roasAttr*(1+noise[w]*0.03)));out.push([n,'W'+(w+1),s,tot,at].join(','))}));return out.join('\n')}
+
+
+(function(){
+const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('evrows').innerHTML=EVID.map(e=>'<tr><td><a href="https://www.spreetail.com'+esc(e[0])+'">'+esc(e[1])+'</a></td><td class="bad">'+esc(e[2])+'</td><td>'+esc(e[3])+'</td></tr>').join('');
+const fm=n=>(n<0?'−$':'$')+Math.abs(Math.round(n)).toLocaleString('en-US');
+function chart(r){const rows=r.rows,W=320,H=150,P=28;const maxS=Math.max(...rows.map(x=>x.spend),r.target,1)*1.05;const ys=rows.map(x=>x.total_sales);const f=r.fit;
+ const curve=[];for(let i=0;i<=40;i++){const s=maxS*i/40;curve.push([s,f.b+f.a*Math.log(1+s/f.k)])}
+ const minY=Math.min(...ys,f.b)*0.95,maxY=Math.max(...ys,...curve.map(c=>c[1]))*1.03;const X=s=>P+(W-P-6)*s/maxS,Y=y=>H-P+((P-H+8)*(y-minY)/(maxY-minY||1));
+ return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Weekly spend vs total sales with fitted curve"><line x1="'+P+'" y1="'+(H-P)+'" x2="'+W+'" y2="'+(H-P)+'" stroke="#c8d1d9"/><line x1="'+P+'" y1="8" x2="'+P+'" y2="'+(H-P)+'" stroke="#c8d1d9"/>'+
+ '<polyline fill="none" stroke="#028985" stroke-width="2" points="'+curve.map(c=>X(c[0]).toFixed(1)+','+Y(c[1]).toFixed(1)).join(' ')+'"/>'+rows.map(x=>'<circle cx="'+X(x.spend).toFixed(1)+'" cy="'+Y(x.total_sales).toFixed(1)+'" r="3" fill="#151a1c"/>').join('')+
+ '<line x1="'+X(r.avgS).toFixed(1)+'" y1="8" x2="'+X(r.avgS).toFixed(1)+'" y2="'+(H-P)+'" stroke="#aaadaf" stroke-dasharray="3 3"/>'+(r.target>0?'<line x1="'+X(r.target).toFixed(1)+'" y1="8" x2="'+X(r.target).toFixed(1)+'" y2="'+(H-P)+'" stroke="#09cca9" stroke-dasharray="5 3"/>':'')+
+ '<text x="'+P+'" y="'+(H-8)+'" font-size="9" font-family="Space Mono,monospace" fill="#3b4144">weekly spend → (grey: now, green: break-even)</text></svg>'}
+function run(){const m=+$('mg').value;$('mgv').textContent=Math.round(m*100)+'%';$('err').textContent='';
+ let rows;try{rows=parseCSV($('csv').value)}catch(e){$('err').textContent=e.message;$('out').innerHTML='';return}
+ const R=analyse(rows,m);
+ $('out').innerHTML=R.map(r=>{r.rows=rows.filter(x=>x.campaign===r.name);const call=r.flags.some(f=>/loses money|non-incremental/.test(f))?['cut','Cut back: '+(r.target>0?'about '+fm(r.target)+'/week':'pause and re-test')]:r.target>r.avgS*1.1?['grow','Grow toward about '+fm(r.target)+'/week']:['','Hold'];
+  return '<div class="camp"><h3><span>'+esc(r.name)+'</span><span class="tag '+call[0]+'">'+esc(call[1])+'</span></h3><div class="kpis">'+
+  [['Platform ROAS',r.roas.toFixed(2)],['Incremental ROAS',r.iroas.toFixed(2)],['Attributed sales that are incremental',Math.round(r.share*100)+'%'],['Marginal iROAS now',r.mroas.toFixed(2)],['Incremental margin',fm(r.profit)],['Fit R²',r.fit.r2.toFixed(3)]].map(k=>'<div class="kpi"><b>'+k[1]+'</b><span>'+k[0]+'</span></div>').join('')+'</div>'+chart(r)+
+  (r.flags.length?'<p class="bad" style="margin:.5rem 0 0">'+r.flags.map(esc).join(' · ')+'</p>':'<p class="good" style="margin:.5rem 0 0">No flags at this margin.</p>')+'</div>'}).join('')}
+$('csv').value=makeSample();$('csv').addEventListener('input',run);$('mg').addEventListener('input',run);$('reset').onclick=()=>{$('csv').value=makeSample();$('mg').value=0.45;run()};run();
+const T=[];const t=(n,f)=>{try{T.push([n,!!f()])}catch(e){T.push([n,false])}};const S=analyse(parseCSV(makeSample()),0.45);
+t('3 campaigns',()=>S.length===3);t('branded flagged non-incremental',()=>S[0].flags.some(f=>/non-incremental/.test(f)));t('category grows',()=>S[1].target>S[1].avgS);
+t('conquest loses money at the margin',()=>S[2].flags.some(f=>/loses money/.test(f)));t('bad CSV rejected',()=>{try{parseCSV('a,b\n1,2');return false}catch(e){return true}});t('93 evidence rows',()=>EVID.length===93);
+const p=T.filter(x=>x[1]).length;$('selftest').textContent='Self-tests on load: pass '+p+', fail '+(T.length-p);
+})();
+</script>
+</body>
+</html>
