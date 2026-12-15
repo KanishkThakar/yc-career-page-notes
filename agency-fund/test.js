@@ -1,0 +1,36 @@
+const D = require('./datacheck.js');
+const { formatPlace } = require('./board-fix.js');
+let pass = 0, fail = 0;
+const t = (n, c) => { if (c) pass++; else { fail++; console.log('FAIL', n); } };
+// board fix, against the live Ashby fields (16 Dec 2026)
+const api = require('./ashby-board-2026-12-16.json').jobs;
+const by = (s) => formatPlace(api.find((j) => j.title.startsWith(s)));
+t('FDE shows India', by('Forward Deployed Engineer (India') === 'Remote · India');
+t('Talent Partner shows India', by('Technical Talent Partner') === 'Remote · India');
+t('PM Fellow shows region', by('Product Manager Fellow') === 'Remote · Sub-Saharan Africa & South Asia');
+t('Global stays Global', by('Lead Forward') === 'Global');
+t('plain remote stays Remote', formatPlace({ isRemote: true, location: 'Remote' }) === 'Remote');
+// data check
+t('phone +91', D.phone('+91 98765 43210') === '9876543210');
+t('phone leading 0', D.phone('09876543210') === '9876543210');
+t('landline-ish rejected', D.phone('2345678901') === null);
+t('name aliases', D.nameKey('Mohd. Irfan Shaikh') === D.nameKey('Mohammed Irfaan  Shaikh'));
+t('honorific dropped', D.nameKey('Smt. Sunita Devi') === D.nameKey('Sunita Devi'));
+t('DMY inferred', D.dateConvention(['13/02/2025', '03/04/2025']) === 'DMY');
+t('mixed detected', D.dateConvention(['13/02/2025', '02/13/2025']) === 'MIXED');
+t('ambiguous without evidence', D.toISO('03/04/2025', 'UNKNOWN').fmt === 'ambiguous');
+t('DMY applied', D.toISO('03/04/2025', 'DMY').iso === '2025-04-03');
+t('2-digit year', D.toISO('15-08-24', 'DMY').iso === '2024-08-15');
+const csv = 'id,name,phone,village,gender,age,enrolled_on\n1,Sunita Devi,+91 98765 43210,Rampur,F,34,13/02/2025\n2,Smt. Sunita Devi,9876543210,Rampur,female,34,03/04/2025\n3,"Mohd Irfan, Jr",98200 11111,Kheda,M,140,\n4,Ravi,12345,,x,20,2025-01-05';
+const r = D.check(D.parseCSV(csv));
+t('parses quoted comma', D.parseCSV(csv)[2].name === 'Mohd Irfan, Jr');
+t('one duplicate group', r.dupes.length === 1 && r.dupes[0].rows.join() === '2,3');
+t('bad phone flagged', r.issues.some((i) => i.row === 5 && i.kind === 'phone'));
+t('missing village flagged', r.issues.some((i) => i.row === 5 && /village is empty/.test(i.msg)));
+t('age out of range', r.issues.some((i) => i.row === 4 && /age 140/.test(i.msg)));
+t('gender normalised', r.cleaned[1].gender === 'F');
+t('unknown gender flagged', r.issues.some((i) => i.row === 5 && /gender/.test(i.msg)));
+t('dates normalised DMY', r.cleaned[1].enrolled_on === '2025-04-03');
+t('csv round trip keeps quotes', /"Mohd Irfan, Jr"/.test(D.toCSV(r.cleaned)));
+console.log(`pass ${pass}, fail ${fail}`);
+process.exitCode = fail ? 1 : 0;

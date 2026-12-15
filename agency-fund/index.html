@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Agency Fund’s careers board calls India-only roles “Remote” · a job sample by Kanishk Thakar</title>
+<meta name="description" content="On agency.fund/careers, 3 of 6 open roles lose their region: the board shows “Remote” for two India-only roles and one Sub-Saharan Africa & South Asia role. A 5-line fix with tests, and a partner-data health check demo for the Forward Deployed Engineer (India-based) role.">
+<meta property="og:title" content="The Agency Fund’s careers board calls India-only roles “Remote”">
+<meta property="og:description" content="3 of 6 roles lose their region on the board. Fix with tests, plus a partner-data health check demo.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/agency-fund/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#f1b505;--gold2:#f5cb50;--navy:#036;--sky:#69c;--violet:#473BCE;--ink:#1f1f1f;--text:#333;--dim:#5d6c7b;--edge:#dadada;--soft:#fafafa;--lav:#e8e5ff;--bad:#b42318;--good:#1f7a4d;--sans:Montserrat,Arial,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:16px/1.65 var(--sans);overflow-x:hidden}
+a{color:var(--violet);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+.bar{background:var(--navy);color:#fff;font-size:.78rem;padding:.55rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.4rem 0 3rem;background:var(--soft);border-bottom:1px solid var(--edge)}
+h1,h2,h3{font-family:var(--sans);color:var(--ink);margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,5.4vw,3.2rem);line-height:1.08;font-weight:800;margin:.3rem 0 1rem}
+h2{font-size:clamp(1.45rem,3.6vw,2.1rem);line-height:1.15;font-weight:700;margin:0 0 .8rem}
+h3{font-size:1rem;font-weight:700;margin:0 0 .35rem}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--violet);margin:0 0 .8rem;padding-bottom:6px;border-bottom:1px solid var(--lav);display:inline-block}
+blockquote{margin:0 0 1.4rem;padding:1rem 1.2rem;border-left:4px solid var(--gold);background:#fff;color:var(--ink);font-size:1.05rem}
+blockquote cite{display:block;font:normal .8rem var(--sans);color:var(--dim);margin-top:.4rem}
+.lead{font-size:1.06rem;max-width:48rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{display:inline-flex;align-items:center;padding:.75rem 1.5rem;background:var(--gold);color:#000;font:600 .95rem var(--sans);text-decoration:none;border:1px solid #000;cursor:pointer;border-radius:0}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:#fff}
+section{padding:3rem 0;border-top:1px solid var(--edge)}
+.strip{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{border:1px solid var(--edge);padding:1.05rem 1.15rem;background:#fff;min-width:0}
+.card .n{font-size:11px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.shot{font:12.5px/1.6 var(--mono);background:var(--soft);border:1px solid #eee;padding:.7rem;overflow-wrap:anywhere;margin:.55rem 0 0}
+.tag{display:inline-block;font-size:12px;color:#555;background:#f5f5f5;border-radius:4px;padding:1px 8px;margin-right:4px}
+.bad{color:var(--bad);font-weight:700}.good{color:var(--good);font-weight:700}
+code{font-family:var(--mono);font-size:.85em;overflow-wrap:anywhere}
+pre{background:#14213d;color:#e8eefc;padding:1rem;overflow-x:auto;font:12.5px/1.6 var(--mono);max-width:100%;margin:1rem 0}
+.tbl{overflow-x:auto;border:1px solid var(--edge);margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:38rem}
+th,td{text-align:left;padding:.6rem .75rem;border-bottom:1px solid #f0f0f0;vertical-align:top}
+th{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--violet);background:#fff;border-bottom:1px solid var(--lav)}
+details{border:1px solid var(--edge);padding:.8rem 1rem;margin:1rem 0;background:var(--soft)}
+summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details li{margin:.35rem 0}
+.grid2{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));margin-top:1rem}
+label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:0 0 .4rem}
+textarea{width:100%;min-height:15rem;padding:.75rem;border:1px solid var(--edge);background:#fff;color:var(--ink);font:12px/1.55 var(--mono);resize:vertical;border-radius:0}
+.sum{font-size:.95rem;color:var(--ink);padding:.75rem .9rem;background:var(--lav);border-left:4px solid var(--violet)}
+.iss{font-size:.88rem;border-bottom:1px solid #f0f0f0;padding:.4rem 0}
+.iss b{color:var(--navy)}
+.cards{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+.cta{background:var(--soft)}
+footer{padding:1.6rem 0 2.4rem;font-size:.85rem;color:var(--dim);border-top:1px solid var(--edge)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with The Agency Fund</span><span>Kanishk Thakar · 16 Dec 2026 · for Forward Deployed Engineer (India-based)</span></div></div>
+
+<header class="hero"><div class="wrap">
+<p class="kicker">agency.fund/careers · jobs board</p>
+<blockquote>“Can debug messy data and unfamiliar systems without a reference manual (duplicate records, inconsistent formats, misconfigured integrations)”<cite>Forward Deployed Engineer (India-based) post, read 16 Dec 2026</cite></blockquote>
+<h1>Your careers board calls the India-only engineer role just “Remote”.</h1>
+<p class="lead">The jobs board on agency.fund/careers pulls your 6 open roles from Ashby and tags each one. For 3 of them the tag drops the region Ashby holds: the Forward Deployed Engineer and the Technical Talent Partner are India-only, and the Product Manager Fellow is limited to Sub-Saharan Africa &amp; South Asia, but all three show “Remote”. Someone in Nairobi or Ohio reads “Remote” and applies. I wrote a 5-line fix with tests against your live Ashby data. For the role itself I built a partner-data health check: paste a field-collected CSV and it finds duplicates, mixed date formats and bad phone numbers, explains them in plain words, and gives back a cleaned file.</p>
+<div class="btns"><a class="btn" href="#demo">Try the data health check</a><a class="btn ghost" href="#found">See the board tags</a></div>
+</div></header>
+
+<section id="evidence"><div class="wrap">
+<p class="kicker">Live evidence · 16 Dec 2026, ~02:40 IST · 3 of 6 roles</p>
+<div class="strip">
+<div class="card"><div class="n">1 of 3 · Forward Deployed Engineer (India-based)</div><div class="shot">Ashby location: <b>India</b><br>board shows: <span class="tag">Remote</span><span class="tag">Full Time</span></div></div>
+<div class="card"><div class="n">2 of 3 · Technical Talent Partner</div><div class="shot">Ashby location: <b>India</b> (also India, APAC)<br>board shows: <span class="tag">Remote</span><span class="tag">Full Time</span></div></div>
+<div class="card"><div class="n">3 of 3 · Product Manager Fellow</div><div class="shot">Ashby location: <b>Remote | Sub-Saharan Africa &amp; South Asia</b><br>board shows: <span class="tag">Remote</span><span class="tag">Contract</span></div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>Six roles. Three lose their region.</h2>
+<p>The board script’s <code>formatPlace()</code> returns the word “Remote” as soon as Ashby marks a role remote, and only falls back to the location when it isn’t. So every remote role with a region loses it. The Technical Talent Partner title doesn’t say India anywhere, so on your page nothing tells a reader it’s India-only. Two smaller things sit next to it: “General Interest” appears twice (once from the board, once as the old static entry), and that static entry still says “Even if we do not have any specific openings at this time” below five open roles. And because the roles are added by script after load, the HTML that search engines and link previews read lists only the static General Interest entry: 0 of the 5 open roles.</p>
+<div class="tbl"><table>
+<thead><tr><th>Checked 16 Dec 2026</th><th>Ashby location</th><th>Board tag today</th><th>With the fix</th></tr></thead>
+<tbody>
+<tr><td>Forward Deployed Engineer (India-based)</td><td>India</td><td class="bad">Remote</td><td class="good">Remote · India</td></tr>
+<tr><td>Technical Talent Partner</td><td>India</td><td class="bad">Remote</td><td class="good">Remote · India</td></tr>
+<tr><td>Product Manager Fellow (1 year contract)</td><td>Remote | Sub-Saharan Africa &amp; South Asia</td><td class="bad">Remote</td><td class="good">Remote · Sub-Saharan Africa &amp; South Asia</td></tr>
+<tr><td>Lead / Senior Forward Deployed Engineer</td><td>Global</td><td>Global</td><td>Global</td></tr>
+<tr><td>General Interest</td><td>Global</td><td>Global, shown twice</td><td>once</td></tr>
+<tr><td><b>Count</b></td><td>6 roles</td><td>3 lose region</td><td>0 lose region</td></tr>
+</tbody></table></div>
+<p style="font-size:.9rem;color:var(--dim)">Checked twice: by running your board’s own <code>formatPlace()</code> on the live Ashby job-board API, and by loading agency.fund/careers in headless Chrome and reading the rendered tags (both ~02:40 IST). Same result.</p>
+<details><summary>Full audit of agency.fund (256 of 256 sitemap URLs, passive only)</summary>
+<ul>
+<li><b>Routing:</b> 256 of 256 sitemap URLs return 200 with no redirects. Unknown paths return a real 404. agency.fund → www is a 301. robots.txt allows all and names the sitemap.</li>
+<li><b>Metadata:</b> 0 of 256 pages have a canonical tag. 238 of 256 use the same site-wide description (15 of those with the ampersand double-escaped), and 2 have none. 98 pages share a title with another page, mostly grantee and project pages that reuse a grantee name (e.g. 6 pages titled “The Agency Fund | ConsiliumBots”). og:image on 29 of 256.</li>
+<li><b>Headings:</b> 252 of 256 have one h1; the home page, /approach, /join-us and /resources don’t.</li>
+<li><b>Accessibility basics:</b> <code>lang="en"</code> on 256 of 256.</li>
+<li><b>Performance:</b> median HTML 23 KB (max 118 KB). /careers loads jQuery, Webflow bundles, reCAPTCHA, luxy.js from a GitHub Pages URL and highlight.js on a page with no code.</li>
+<li><b>Headers (passive):</b> Cloudflare + Webflow. HSTS and X-Content-Type-Options are set; no Content-Security-Policy, X-Frame-Options or Referrer-Policy. No security.txt. The footer reads “© 2023 Global Development Incubator”.</li>
+</ul></details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Keep the region in the tag.</h2>
+<p>Replace <code>formatPlace()</code> in the /careers embed with this version. A remote role with a real region gets “Remote · India”; a role marked Global, Anywhere or plain Remote is unchanged; hybrid roles keep their city. Delete the static General Interest accordion item in Webflow, since the board already lists it.</p>
+<p>This leaves alone the rest of the board, Ashby, the apply links and the page design.</p>
+<pre>function formatPlace(j) {
+  var loc = (j.location || '').replace(/^Remote\s*\|\s*/i, '').trim();
+  var remote = j.isRemote || j.workplaceType === 'Remote';
+  if (remote) return loc &amp;&amp; !/^(remote|global|anywhere)$/i.test(loc) ? 'Remote · ' + loc : 'Remote';
+  if (j.workplaceType === 'Hybrid') return loc ? 'Hybrid · ' + loc : 'Hybrid';
+  return loc;
+}</pre>
+<pre>$ node test.js        # 5 board tests on your live Ashby data + 19 for the demo below
+pass 24, fail 0</pre>
+<p>One check after deploy: open agency.fund/careers; the Forward Deployed Engineer row should read “Remote · India”. Today it reads “Remote”. <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/agency-fund">Code and tests</a>.</p>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>A partner’s export in. A plain-language fix list and a clean file out.</h2>
+<p>Your post describes the first weeks inside a partner: work out how their data really looks, fix what breaks, and train staff to run it. This is the tool I’d want on day one with a KoboToolbox or CommCare export. Paste a CSV and it reports, row by row, what a programme officer needs to fix, and builds a cleaned copy. The sample rows are made up. It runs in your browser and nothing is uploaded, which matters with beneficiary data.</p>
+<div class="grid2">
+<div><label for="csv">Partner export (CSV)</label><textarea id="csv" spellcheck="false"></textarea>
+<div class="btns" style="margin-top:.7rem"><button class="btn ghost" id="reset" type="button">Reset sample</button><button class="btn ghost" id="dl" type="button">Copy cleaned CSV</button></div></div>
+<div><label>Health check</label><div id="sum" class="sum" aria-live="polite"></div><div id="out"></div></div>
+</div>
+<p><b>How it works.</b> Phone numbers are cut to the 10-digit Indian mobile (dropping +91 or a leading 0) and anything else is flagged. Each date column is read day-first or month-first based on the rows that can only be read one way; if a column has both, it says so instead of guessing, and 03/04 is never silently turned into a date. Names are compared after removing honorifics and common spelling variants (Mohd / Mohammed, doubled vowels), so “Smt. Sunita Devi” and “Sunita Devi” in the same village show up as one person, as do two rows with the same phone. Gender values are normalised to M/F and ages outside 0–110 are flagged. Every finding names the spreadsheet row, so staff can fix it at the source.</p>
+</div></section>
+
+<section id="fit"><div class="wrap">
+<p class="kicker">Forward Deployed Engineer (India-based) · remote</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build software that has to work with real, messy inputs and real users.</p>
+<div class="cards">
+<div class="card"><h3>Proficient in a backend language, APIs and SQL</h3><p>I build FastAPI + Next.js + Expo workflows for US clients at Taiuo Tech, with PostgreSQL behind them, and I write Python every day.</p></div>
+<div class="card"><h3>Debug messy data and unfamiliar systems</h3><p>My NMIMS exam timetable generator ingests the university’s own spreadsheets with an LLM-assisted reading plan, and an independent validator checks every result before anyone uses it.</p></div>
+<div class="card"><h3>How chatbots and LLM tools are put in front of users</h3><p>I built voice agents (Human Graph) on Ollama and Playwright with approvals and receipts, and a Hindi voice LoRA lab measured by WER and CER.</p></div>
+<div class="card"><h3>Deployed software in an environment it wasn’t designed for</h3><p>NyayaLens runs OCR on PaddleOCR and OpenCV over scanned documents, and my on-device speech-to-speech pipeline runs ASR, LLM and TTS locally with interruption handling.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Based in India, as the role asks. I can overlap with US and EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the board showing every region this week?</h2>
+<p>I can ship the formatPlace fix and the duplicate cleanup, and bring the data health check to your next partner deployment.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a><a class="btn ghost" href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/agency-fund">See the code</a></div>
+</div></section>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with The Agency Fund. The Agency Fund did not commission or review it.</div></footer>
+<script>
+// Partner data health check: find duplicates, mixed date formats, bad phone numbers
+// and missing fields in a field-collected CSV, explain them plainly, and emit a cleaned copy.
+(function (root) {
+  function parseCSV(text) {
+    const rows = [];
+    let row = [], cell = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+      else cell += c;
+    }
+    if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+    const clean = rows.filter((r) => r.some((x) => x.trim() !== ''));
+    const head = clean.shift().map((h) => h.trim().toLowerCase());
+    return clean.map((r) => Object.fromEntries(head.map((h, i) => [h, (r[i] || '').trim()])));
+  }
+
+  function phone(v) {
+    let d = (v || '').replace(/\D/g, '');
+    if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
+    if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
+    return /^[6-9]\d{9}$/.test(d) ? d : null;
+  }
+
+  const ALIAS = [[/\bmohd\.?\b|\bmohammad\b|\bmuhammad\b/g, 'mohammed'], [/\bsk\.?\b/g, 'shaikh'], [/\bkumari\b/g, ''], [/\b(smt|shri|sri|mr|mrs|ms)\.?\b/g, '']];
+  function nameKey(v) {
+    let s = (v || '').toLowerCase().replace(/[^a-z\s]/g, ' ');
+    for (const [re, to] of ALIAS) s = s.replace(re, to);
+    return s.replace(/([aeiou])\1+/g, '$1').replace(/\s+/g, ' ').trim();
+  }
+
+  // Dates: decide day-first vs month-first per column from rows that can only be read one way.
+  function dateConvention(values) {
+    let dayFirst = 0, monthFirst = 0;
+    for (const v of values) {
+      const m = (v || '').match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})$/);
+      if (!m) continue;
+      if (+m[1] > 12) dayFirst++;
+      if (+m[2] > 12) monthFirst++;
+    }
+    return dayFirst && !monthFirst ? 'DMY' : monthFirst && !dayFirst ? 'MDY' : dayFirst || monthFirst ? 'MIXED' : 'UNKNOWN';
+  }
+  function toISO(v, conv) {
+    const pad = (n) => String(n).padStart(2, '0');
+    let m = (v || '').match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    if (m) return { iso: `${m[1]}-${pad(m[2])}-${pad(m[3])}`, fmt: 'ISO' };
+    m = (v || '').match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})$/);
+    if (!m) return { iso: null, fmt: v ? 'unreadable' : 'empty' };
+    let [a, b, y] = [+m[1], +m[2], +m[3]];
+    if (y < 100) y += y < 50 ? 2000 : 1900;
+    let d, mo;
+    if (a > 12) { d = a; mo = b; } else if (b > 12) { d = b; mo = a; }
+    else if (a === b) { d = a; mo = b; }
+    else if (conv === 'DMY') { d = a; mo = b; } else if (conv === 'MDY') { d = b; mo = a; }
+    else return { iso: null, fmt: 'ambiguous' };
+    if (mo > 12 || d > 31) return { iso: null, fmt: 'unreadable' };
+    return { iso: `${y}-${pad(mo)}-${pad(d)}`, fmt: a > 12 || conv === 'DMY' ? 'DMY' : 'MDY' };
+  }
+
+  const GENDER = { m: 'M', male: 'M', man: 'M', boy: 'M', f: 'F', female: 'F', woman: 'F', girl: 'F' };
+
+  function check(rows, opts) {
+    const required = (opts && opts.required) || ['name', 'phone', 'village'];
+    const dateCols = Object.keys(rows[0] || {}).filter((k) => /date|dob|_on$/.test(k));
+    const conv = Object.fromEntries(dateCols.map((c) => [c, dateConvention(rows.map((r) => r[c]))]));
+    const issues = [], cleaned = [];
+    rows.forEach((r, i) => {
+      const n = i + 2; // spreadsheet row number (header is row 1)
+      const out = Object.assign({}, r);
+      for (const f of required) if (!r[f]) issues.push({ row: n, kind: 'missing', msg: `${f} is empty` });
+      if (r.phone) { const p = phone(r.phone); if (p) out.phone = p; else issues.push({ row: n, kind: 'phone', msg: `phone “${r.phone}” is not a 10-digit Indian mobile` }); }
+      for (const c of dateCols) {
+        if (!r[c]) continue;
+        const t = toISO(r[c], conv[c]);
+        if (t.iso) out[c] = t.iso; else issues.push({ row: n, kind: 'date', msg: `${c} “${r[c]}” is ${t.fmt}` });
+      }
+      if ('gender' in r && r.gender) { const g = GENDER[r.gender.toLowerCase()]; if (g) out.gender = g; else issues.push({ row: n, kind: 'value', msg: `gender “${r.gender}” not recognised` }); }
+      if ('age' in r && r.age !== '') { const a = +r.age; if (!(a >= 0 && a <= 110)) issues.push({ row: n, kind: 'value', msg: `age ${r.age} is out of range` }); }
+      cleaned.push(out);
+    });
+    // duplicates: same phone, or same normalised name in the same village
+    const groups = new Map();
+    cleaned.forEach((r, i) => {
+      const keys = [];
+      if (phone(r.phone)) keys.push('p:' + phone(r.phone));
+      if (r.name && r.village) keys.push('n:' + nameKey(r.name) + '|' + r.village.toLowerCase().trim());
+      for (const k of keys) { if (!groups.has(k)) groups.set(k, new Set()); groups.get(k).add(i); }
+    });
+    const seen = new Set(), dupes = [];
+    for (const [k, s] of groups) {
+      if (s.size < 2) continue;
+      const ids = [...s].sort((a, b) => a - b), sig = ids.join(',');
+      if (seen.has(sig)) continue; seen.add(sig);
+      dupes.push({ rows: ids.map((i) => i + 2), by: k.startsWith('p:') ? 'same phone' : 'same name and village', names: ids.map((i) => cleaned[i].name) });
+    }
+    for (const c of dateCols) if (conv[c] === 'MIXED') issues.push({ row: '—', kind: 'date', msg: `column ${c} mixes day-first and month-first dates` });
+    return { rows: rows.length, issues, dupes, conventions: conv, cleaned };
+  }
+
+  function toCSV(rows) {
+    if (!rows.length) return '';
+    const cols = Object.keys(rows[0]);
+    const esc = (v) => (/[",\n]/.test(v) ? '"' + String(v).replace(/"/g, '""') + '"' : v);
+    return [cols.join(',')].concat(rows.map((r) => cols.map((c) => esc(r[c] ?? '')).join(','))).join('\n');
+  }
+
+  root.DataCheck = { parseCSV, phone, nameKey, dateConvention, toISO, check, toCSV };
+  if (typeof module !== 'undefined') module.exports = root.DataCheck;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+(function(){
+var SAMPLE=['id,name,phone,village,gender,age,enrolled_on','1,Sunita Devi,+91 98765 43210,Rampur,F,34,13/02/2025','2,Smt. Sunita Devi,9876543210,Rampur,female,34,03/04/2025','3,Mohd Irfan Shaikh,98200 11111,Kheda,M,41,21/03/2025','4,Mohammed Irfaan Shaikh,09820011111,Kheda,male,41,21/03/2025','5,Ravi Kumar,12345,,x,20,2025-01-05','6,Anita Kumari,7012345678,Kheda,F,140,05/06/2025','7,Lakshmi Bai,8899001122,Rampur,F,52,','8,Pooja Yadav,9123456780,Sitapur,girl,17,31/12/2024'].join('\n');
+var ta=document.getElementById('csv'),out=document.getElementById('out'),sum=document.getElementById('sum'),last='';
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function run(){
+  try{
+    var rows=DataCheck.parseCSV(ta.value);
+    if(!rows.length){sum.textContent='Paste a CSV with a header row.';out.innerHTML='';return;}
+    var r=DataCheck.check(rows);last=DataCheck.toCSV(r.cleaned);
+    var conv=Object.keys(r.conventions).map(function(c){return c+' read as '+({DMY:'day-first',MDY:'month-first',MIXED:'mixed',UNKNOWN:'unclear'})[r.conventions[c]];}).join('; ');
+    sum.textContent=r.rows+' rows. '+r.dupes.length+' possible duplicate '+(r.dupes.length===1?'person':'people')+', '+r.issues.length+' other things to fix.'+(conv?' Dates: '+conv+'.':'');
+    out.innerHTML=r.dupes.map(function(d){return '<div class="iss"><b>Rows '+d.rows.join(' and ')+'</b> look like the same person ('+esc(d.by)+'): '+esc(d.names.join(' / '))+'</div>';}).join('')+
+      r.issues.map(function(i){return '<div class="iss"><b>Row '+esc(i.row)+'</b> · '+esc(i.msg)+'</div>';}).join('');
+  }catch(e){sum.textContent='Could not read that CSV: '+e.message;out.innerHTML='';}
+}
+ta.value=SAMPLE;ta.addEventListener('input',run);
+document.getElementById('reset').addEventListener('click',function(){ta.value=SAMPLE;run();});
+document.getElementById('dl').addEventListener('click',function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(last):Promise.reject()).then(function(){b.textContent='Copied';},function(){b.textContent='Copy failed';});setTimeout(function(){b.textContent='Copy cleaned CSV';},1500);});
+run();
+})();
+</script>
+</body>
+</html>
