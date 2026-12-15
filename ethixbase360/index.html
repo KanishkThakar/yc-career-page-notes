@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your vacancies page says there are no open positions, above six of them · a job sample by Kanishk Thakar</title>
+<meta name="description" content="ethixbase360.com/about-us/careers/vacancies/ tells visitors “we don’t have any open positions at the moment” directly above a BambooHR list of 6 open roles. A fix, a Playwright check that proves it, and an in-browser tool that turns a fragile recorded Playwright test into a robust one.">
+<meta property="og:title" content="“No open positions”, above six open positions">
+<meta property="og:description" content="The vacancies page contradicts its own job list. Fix, Playwright check (live: 2 fail; with fix: 3 pass), and a recorded-test hardening demo for the Integration Test Automation role.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/ethixbase360/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#164c6d;--deep:#003353;--cyan:#41b7dd;--sun:#facf57;--bg:#fff;--soft:#eef2f5;--paper:#f9f9f9;--ink:#0f2433;--text:#33414c;--dim:#66737d;--edge:#d6dee4;--bad:#b3261e;--good:#1d7a4a;--sans:Poppins,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15.5px/1.7 var(--sans);overflow-x:hidden}
+a{color:var(--navy);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+@media(min-width:700px){.wrap{padding:0 2.5rem}}
+.bar{background:var(--deep);color:#dbe8f0;font:12px/1.5 var(--sans);padding:.55rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{background:linear-gradient(160deg,var(--navy),var(--deep));color:#fff;padding:3.2rem 0 3.4rem;border-radius:0 0 28px 28px}
+h1,h2,h3{font-family:var(--sans);color:var(--ink);margin:0;letter-spacing:-.01em}
+header h1{color:#fff;font-size:clamp(1.9rem,5.4vw,3.1rem);line-height:1.12;font-weight:600;margin:.4rem 0 1.1rem}
+h2{font-size:clamp(1.5rem,3.8vw,2.2rem);line-height:1.18;font-weight:600;margin:0 0 .9rem}
+h3{font-size:1rem;font-weight:600;line-height:1.4;margin:0 0 .35rem}
+.tag{display:inline-block;background:rgba(65,183,221,.14);color:var(--navy);padding:3px 12px;border-radius:999px;font:600 11px/1.6 var(--sans);letter-spacing:.06em;text-transform:uppercase;margin:0 0 1rem}
+header .tag{background:rgba(255,255,255,.12);color:#cfeaf5}
+blockquote{margin:0 0 1.4rem;padding:1rem 1.2rem;border-left:4px solid var(--sun);background:rgba(255,255,255,.08);color:#fff;font-size:1.08rem;border-radius:0 14px 14px 0}
+blockquote cite{display:block;font:normal .78rem var(--sans);color:#b9d3e2;margin-top:.4rem}
+.lead{font-size:1.02rem;max-width:48rem;color:#e6f0f6}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;padding:.7rem 1.4rem;background:var(--sun);color:var(--deep);font:600 .92rem var(--sans);text-decoration:none;border:2px solid var(--sun);border-radius:999px;cursor:pointer}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.btn.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.line{background:#fff;border-color:var(--navy);color:var(--navy)}
+section{padding:3rem 0}
+section.alt{background:var(--soft)}
+.strip{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{background:#fff;border:1px solid var(--edge);border-radius:16px;padding:1.1rem 1.2rem;min-width:0}
+.card .n{font:600 11px/1.4 var(--sans);color:var(--dim);text-transform:uppercase;letter-spacing:.07em}
+.shot{font:12.5px/1.65 var(--mono);background:var(--paper);border:1px solid var(--edge);border-radius:10px;padding:.7rem .8rem;overflow-wrap:anywhere;margin:.55rem 0 0;color:var(--ink)}
+.bad{color:var(--bad);font-weight:600}.good{color:var(--good);font-weight:600}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+pre{background:#0d2231;color:#e3eef5;padding:1rem;overflow-x:auto;font:12.5px/1.6 var(--mono);border-radius:12px;max-width:100%;margin:1rem 0}
+.tbl{overflow-x:auto;border:1px solid var(--edge);border-radius:14px;margin:1rem 0;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:40rem}
+th,td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid var(--edge);vertical-align:top}
+th{font:600 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--dim);background:var(--paper)}
+details{border:1px solid var(--edge);border-radius:14px;padding:.8rem 1.1rem;margin:1rem 0;background:#fff}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details li{margin:.3rem 0}
+ol.ev,ul.ev{padding-left:1.2rem}ol.ev li,ul.ev li{margin:.35rem 0}
+.grid2{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));margin-top:1rem}
+label{display:block;font:600 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:0 0 .4rem}
+textarea{width:100%;min-height:22rem;padding:.8rem;border:1px solid var(--edge);border-radius:12px;background:var(--paper);color:var(--ink);font:12px/1.6 var(--mono);resize:vertical}
+.out{width:100%;min-height:22rem;margin:0;white-space:pre;overflow:auto}
+.ctrl{display:flex;flex-wrap:wrap;gap:.6rem;margin:.9rem 0}
+.issue{border:1px solid var(--edge);border-left:4px solid var(--bad);border-radius:10px;background:#fff;padding:.55rem .8rem;margin:.45rem 0;font-size:.9rem}
+.issue.warn{border-left-color:#c98a00}.issue.ok{border-left-color:var(--good)}
+.issue .meta{color:var(--dim);font:12px var(--mono)}
+.sum{font:13px/1.5 var(--mono);color:var(--ink);padding:.65rem .9rem;border-radius:10px;background:var(--soft);border:1px solid var(--edge)}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+.cta{background:var(--deep);color:#e6f0f6}.cta h2{color:#fff}.cta a{color:var(--sun)}
+footer{padding:1.6rem 0 2.6rem;font-size:12.5px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Ethixbase360</span><span>Kanishk Thakar · 16 Dec 2026 · for IN Integration Test Automation Software Engineer (India, Remote)</span></div></div>
+
+<header class="hero"><div class="wrap">
+<p class="tag">ethixbase360.com · careers · vacancies page</p>
+<blockquote>“We’re thrilled you’re interested in working with us! While we don’t have any open positions at the moment…”<cite>ethixbase360.com/about-us/careers/vacancies/, read 16 Dec 2026, 02:10 IST</cite></blockquote>
+<h1>Your vacancies page says there are no open positions. Six are listed right under it.</h1>
+<p class="lead">The text block at the top of your vacancies page still says you aren’t hiring. Under it, your BambooHR list renders six open roles, including the India Playwright role this page is for. Anyone who reads top to bottom is told to “check back soon” before they see the jobs, and crawlers that don’t run the BambooHR script only see the “no open positions” line. The Careers link in your site footer also carries a stray <code>&amp;quot;</code> and only works because of a redirect. I wrote the fix and a Playwright check that fails on the live page and passes with the fix. For the role itself I built a small tool that turns a fragile recorded Playwright test into a robust one, which is the practical exercise your posting describes.</p>
+<div class="btns"><a class="btn" href="#demo">Try the test hardener</a><a class="btn ghost" href="#found">See the evidence</a></div>
+</div></header>
+
+<section id="evidence"><div class="wrap">
+<p class="tag">Live evidence · 16 Dec 2026, 02:10–02:30 IST · checked in curl and in a real browser</p>
+<div class="strip">
+<div class="card"><div class="n">1 of 3 · page copy</div><div class="shot">GET /about-us/careers/vacancies/ → 200<br>text widget: “While we don’t have any <span class="bad">open positions at the moment</span>… Check back soon for updates”</div></div>
+<div class="card"><div class="n">2 of 3 · the list under it</div><div class="shot">#BambooHR embed → “Open Positions”<br>roles rendered: <span class="bad">6</span> (4 Remote, 2 London Hybrid)<br>incl. “IN Integration Test Automation Software Engineer (Playwright, TypeScript)”</div></div>
+<div class="card"><div class="n">3 of 3 · footer Careers link</div><div class="shot">&lt;a href="/careers/<span class="bad">&amp;quot;</span>"&gt;Careers&lt;/a&gt;<br>GET /careers/%22 → 301 → /careers/<br>found on <span class="bad">20 of 20</span> sampled pages</div></div>
+</div>
+</div></section>
+
+<section id="found" class="alt"><div class="wrap">
+<p class="tag">What I found</p>
+<h2>One page. One “not hiring” line. Six open roles.</h2>
+<p>Your careers page sends people to “Job Openings” at <code>/about-us/careers/vacancies/</code>. The heading there is “Current Vacancies at Ethixbase360”, and the first paragraph under it is an Elementor text block that says you have no open positions and asks people to check back later. The BambooHR embed further down then loads the real list. Both are on the page at the same time; nothing hides the old line when roles exist.</p>
+<p>The same block is all a non-JavaScript reader gets: in the raw HTML the job list is an empty <code>&lt;div id="BambooHR"&gt;</code> and a script tag, so the only hiring statement a crawler or link preview can read is “we don’t have any open positions at the moment”.</p>
+<ol class="ev">
+<li>Raw HTML of the vacancies page (curl, 02:12 IST): the “no open positions” paragraph is present; <code>#BambooHR</code> is empty until <code>embed.js</code> runs.</li>
+<li>Browser render (02:20 IST): the paragraph is visible, then “Open Positions” with 6 roles: Lead Product Manager; IN - Backend Test Automation Software Engineer (PHP); Backend Test Automation Software Engineer (PHP); IN Integration Test Automation Software Engineer (Playwright, TypeScript); Integration Test Automation Software Engineer (Playwright, TypeScript); Professional Services Director (Internal Opening).</li>
+<li>BambooHR’s public list API (<code>ethixbase360.bamboohr.com/careers/list</code>): <code>totalCount: 6</code>. The India role (id 121) was posted 11 Dec 2026.</li>
+<li>Footer: every page I sampled (20 of 20, one in every 39 sitemap URLs) links Careers to <code>/careers/&amp;quot;</code>, which works only through a 301.</li>
+<li>Playwright check below: on the live page, “no open positions is hidden while roles are listed” <span class="bad">fails</span> in 4 of 4 runs.</li>
+</ol>
+<div class="tbl"><table>
+<thead><tr><th>Checked 16 Dec 2026</th><th>What the page does now</th><th>What it should do</th></tr></thead>
+<tbody>
+<tr><td>Status of vacancies page</td><td>200</td><td>200</td></tr>
+<tr><td>Hiring statement in the HTML</td><td class="bad">“we don’t have any open positions at the moment”</td><td>A line that is true whether or not roles are open</td></tr>
+<tr><td>Roles in the BambooHR list</td><td>6 (API <code>totalCount: 6</code>)</td><td>6</td></tr>
+<tr><td>“No open positions” visible with roles listed</td><td class="bad">yes</td><td class="good">only when the list is empty</td></tr>
+<tr><td>India roles’ location on the list</td><td>“Remote”, same label as the UK versions</td><td>“India (Remote)”, as on the BambooHR job page</td></tr>
+<tr><td>Footer Careers href</td><td class="bad">/careers/&amp;quot; → 301</td><td class="good">/careers/ → 200</td></tr>
+</tbody></table></div>
+<details><summary>Full audit (777 sitemap URLs, home, careers and vacancies pages)</summary>
+<ul>
+<li><b>Sitemaps:</b> robots.txt points to 2 sitemap indexes (both 200). The main index has 5 child sitemaps with 777 URLs. 777 of 777 return 200 after redirects; <b>20 of 777</b> are listed at an address that redirects (8 take 2–3 hops; one leaves the site for a Storylane tour). <code>/company/contact-us-test/</code> (“Contact Us - [Test]”) is in the page sitemap and indexable.</li>
+<li><b>robots.txt:</b> <code>Crawl-delay: 10</code> sits above the first <code>User-agent</code> line, so it belongs to no group and most parsers ignore it.</li>
+<li><b>Meta:</b> 393 of 777 pages have no meta description in the HTML; 54 share a title with another page; 370 have no og:image; 381 do not have exactly one h1 (320 have none). 27 canonicals point somewhere other than the listed URL (mostly the redirected ones).</li>
+<li><b>Jobs data:</b> 0 JobPosting JSON-LD blocks on the vacancies page and on the BambooHR job page for the India role.</li>
+<li><b>404 behaviour:</b> a made-up path returns a real 404. http:// redirects to https:// with a 301.</li>
+<li><b>Accessibility basics:</b> <code>lang="en-US"</code> on all 3 key pages. Images without alt text: 17 of 29 on home, 2 of 2 on vacancies, 3 of 3 on careers. The BambooHR application form labels all its inputs.</li>
+<li><b>Performance basics:</b> home HTML is 238 KB with 47 stylesheet links and 24 external scripts; the vacancies page has 35 stylesheets and 22 scripts. The job list arrives only after <code>embed.js</code> loads (one test run waited 45 s for it).</li>
+<li><b>Passive security:</b> HSTS with preload is set. No Content-Security-Policy, X-Frame-Options, Referrer-Policy or Permissions-Policy header on the home page. No <code>/.well-known/security.txt</code> (404); a Trust Center is linked in the footer.</li>
+</ul>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="tag">The fix</p>
+<h2>Say what’s true, and let the list decide the rest.</h2>
+<p>Replace the copy in the Elementor text block with a line that is true either way, and show the “no openings” sentence only when the BambooHR list renders empty. That keeps the friendly fallback for weeks with no roles, and it stops contradicting the list on weeks like this one. The same snippet strips the stray quote from the footer Careers link until the menu item itself is fixed in the WordPress footer widget.</p>
+<p>It leaves the BambooHR embed, its styling and the application flow alone. The proper long-term fix for the footer is editing the link in the footer widget (one character); the script is only a guard.</p>
+<pre><code>&lt;!-- Elementor text block (d0d0a3b) on /about-us/careers/vacancies/ --&gt;
+&lt;p&gt;Our open roles are listed below. Each one links to its application form.&lt;/p&gt;
+&lt;p class="eb-none" hidden&gt;We don't have any open positions right now. You can still send us your CV.&lt;/p&gt;
+
+&lt;script&gt;
+(function () {
+  var tries = 0, t = setInterval(function () {
+    var list = document.getElementById('BambooHR');
+    var jobs = list ? list.querySelectorAll('a[href*="/careers/"]').length : 0;
+    if (jobs || ++tries &gt; 40) {            // stop after roles appear or ~10 s
+      clearInterval(t);
+      var none = document.querySelector('.eb-none');
+      if (none) none.hidden = jobs &gt; 0;    // only say "none" when the list is empty
+    }
+  }, 250);
+  document.querySelectorAll('a[href^="/careers/"]').forEach(function (a) {
+    a.setAttribute('href', a.getAttribute('href').replace(/"+$/, ''));
+  });
+})();
+&lt;/script&gt;</code></pre>
+<p>The check is a Playwright Test file in TypeScript. It runs the same three tests against the live page and against the page with the fix injected through <code>page.route</code>, so it proves the fix before anyone touches WordPress:</p>
+<pre><code>// tests/vacancies.spec.ts (excerpt)
+test('page does not say "no open positions" while roles are listed', async ({ page }) =&gt; {
+  await openListing(page);                       // waits for the BambooHR links
+  await expect(page.getByText(/don.t have any open positions/i)).toBeHidden({ timeout: 6000 });
+});</code></pre>
+<pre><code>$ npx playwright test           # 16 Dec 2026, 02:31 IST
+  ✓ live › BambooHR list shows open roles
+  ✘ live › page does not say "no open positions" while roles are listed
+  ✘ live › footer Careers link has no stray quote
+  ✓ with fix › BambooHR list shows open roles
+  ✓ with fix › page does not say "no open positions" while roles are listed
+  ✓ with fix › footer Careers link has no stray quote
+  live: pass 1, fail 2 · with fix: pass 3, fail 0</code></pre>
+<p>One of my four runs timed out after 45 s waiting for the BambooHR embed on the live page. I raised that wait to 60 s; in CI I’d stub the embed’s response so the copy test can’t flake on a slow third party.</p>
+<p>After deploy, one line proves it (expect <code>0</code>):</p>
+<pre><code>curl -s https://ethixbase360.com/about-us/careers/vacancies/ | grep -c "open positions at the moment"</code></pre>
+</div></section>
+
+<section id="demo" class="alt"><div class="wrap">
+<p class="tag">For the job itself</p>
+<h2>Make a fragile recorded test robust.</h2>
+<p>Your posting says the practical exercise is “making a fragile recorded test robust”. This tool does a first pass of that in the browser. Paste a test recorded with <code>npx playwright codegen</code> (or load the example) and it lists what will make it flaky or blind: fixed sleeps, positional and generated CSS selectors, XPath, non-retrying assertions, forced clicks, hard-coded test data, absolute URLs, steps with no assertion after them. Then it rewrites the mechanical parts. Nothing is uploaded.</p>
+<div class="ctrl">
+<button class="btn dark" id="loadEx" type="button">Load example (supplier onboarding)</button>
+<button class="btn line" id="run" type="button">Check and harden</button>
+<button class="btn line" id="selftest" type="button">Run the tool’s own tests</button>
+</div>
+<div class="grid2">
+<div><label for="src">Recorded test</label><textarea id="src" spellcheck="false" aria-describedby="srcnote"></textarea><p id="srcnote" style="font-size:.82rem;color:var(--dim)">The example is a made-up third-party onboarding flow I wrote for this page. It is not taken from EB360.</p></div>
+<div><label for="out">Hardened draft</label><pre class="out" id="out" tabindex="0" aria-live="polite">Load the example or paste a test, then press “Check and harden”.</pre></div>
+</div>
+<div id="sum" class="sum" aria-live="polite" style="margin-top:1rem">No test checked yet.</div>
+<div id="issues"></div>
+<h3 style="margin-top:1.6rem">How it works</h3>
+<p>Each line is matched against a set of rules taken from Playwright’s own guidance: prefer user-facing locators (<code>getByRole</code>, <code>getByLabel</code>, <code>getByText</code>) over DOM paths, use web-first assertions that retry (<code>await expect(locator).toBeVisible()</code>) instead of reading state once, never sleep, and set up data through the API so every run is independent. Mechanical fixes are applied in place: sleeps become comments that point to the assertion to wait on, <code>text=</code>, <code>role=</code> and <code>#id</code> selectors become user-facing locators where the selector says enough, one-shot <code>isVisible()</code> checks become <code>toBeVisible()</code>, absolute URLs become <code>baseURL</code>-relative, and hard-coded names get a per-run suffix. What it can’t decide (a positional selector with no text, a step with no assertion) is left in place with a <code>// TODO</code> so a person makes the call.</p>
+</div></section>
+
+<section id="fit"><div class="wrap">
+<p class="tag">IN Integration Test Automation Software Engineer · remote</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build and test web and voice products, and I’d rather show the work than describe it.</p>
+<div class="cards">
+<div class="card"><h3>Hands-on Playwright Test</h3><p>The check on this page is a Playwright Test suite in TypeScript that runs the live page and a route-patched copy side by side. I also drove browsers with Playwright in my Human Graph voice-agent project, where each action needed an approval and a receipt.</p></div>
+<div class="card"><h3>A disciplined approach to flaky tests</h3><p>When my own suite timed out once on your BambooHR embed, I wrote it down here instead of adding a retry, and said how I’d stub it in CI. The tool above is about removing flakiness at the source.</p></div>
+<div class="card"><h3>API testing and test-data management</h3><p>I build FastAPI backends with Next.js front ends for US clients at Taiuo Tech, with structured response validation on every model output. For my exam-timetable generator I wrote an independent validator that re-checks every solver result.</p></div>
+<div class="card"><h3>Testing Python services, and AI in testing</h3><p>Most of my backends are Python (FastAPI, OCR pipelines on PaddleOCR and OpenCV). You add AI features to EB360 from 2027; I evaluate model output for a living, e.g. WER/CER and timing for a Hindi voice model.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with UK hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the vacancies page fixed this week?</h2>
+<p>I can ship the copy change and the Playwright check into your GitLab pipeline, then start on the regression suite.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/ethixbase360">code for this page</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Ethixbase360.</div></footer>
+
+<script>
+(function(){
+var EX = [
+"import { test, expect } from '@playwright/test';",
+"",
+"test('onboard a new supplier', async ({ page }) => {",
+"  await page.goto('https://app.example-tprm.test/login');",
+"  await page.fill('#email', 'qa.user@example.test');",
+"  await page.fill('#password', process.env.QA_PASSWORD!);",
+"  await page.click('text=Sign in');",
+"  await page.waitForTimeout(5000);",
+"  await page.click('div.sidebar > ul > li:nth-child(3) > a');",
+"  await page.click('role=button[name=\"Add third party\"]');",
+"  await page.locator('#mat-input-7').fill('Acme Trading Ltd');",
+"  await page.locator('//div[@class=\"country-select\"]/input').fill('India');",
+"  await page.keyboard.press('Enter');",
+"  await page.click('.btn.btn-primary.mt-3', { force: true });",
+"  await page.waitForTimeout(3000);",
+"  expect(await page.locator('text=Acme Trading Ltd').isVisible()).toBe(true);",
+"  await page.click('text=Send questionnaire');",
+"});"
+].join('\n');
+
+function rules(){ return [
+ {id:'sleep', sev:'bad', re:/page\.waitForTimeout\(\s*(\d+)\s*\)/, msg:'Fixed sleep. It slows every run and still fails when the app is slower than the guess.', fix:function(l,m){return l.replace(/await\s+page\.waitForTimeout\(\s*\d+\s*\);?/,'// removed waitForTimeout('+m[1]+'): wait on the next assertion instead');}},
+ {id:'xpath', sev:'bad', re:/locator\(\s*['"](\/\/|xpath=)/, msg:'XPath tied to DOM structure and class names. Breaks on any markup change.', fix:null},
+ {id:'nth', sev:'bad', re:/nth-child|nth-of-type|:nth\(|\s>\s/, msg:'Positional CSS path. It depends on the order of elements, not on what the user sees.', fix:null},
+ {id:'genid', sev:'bad', re:/#(mat-input|react-select|ember|ext-gen|input)-?\d+/, msg:'Generated id (framework counter). It changes between builds.', fix:null},
+ {id:'classchain', sev:'warn', re:/['"]\.[\w-]+(\.[\w-]+){2,}['"]/, msg:'Chain of styling classes. Prefer a role and name, or a data-testid.', fix:null},
+ {id:'force', sev:'warn', re:/force:\s*true/, msg:'force: true skips actionability checks, so the test clicks things a user could not.', fix:function(l){return l.replace(/,?\s*\{\s*force:\s*true\s*\}/,'');}},
+ {id:'oneshot', sev:'bad', re:/expect\(\s*await\s+(.+?)\.(isVisible|isEnabled|isChecked|textContent|innerText)\(\)\s*\)\.(toBe|toEqual|toBeTruthy)\(([^)]*)\)/, msg:'One-shot check. It reads state once and does not retry; use a web-first assertion.', fix:function(l,m){var map={isVisible:'toBeVisible()',isEnabled:'toBeEnabled()',isChecked:'toBeChecked()'}; if(map[m[2]]) return l.replace(m[0],'await expect('+m[1]+').'+map[m[2]]); if(m[4]) return l.replace(m[0],'await expect('+m[1]+').toHaveText('+m[4]+')'); return l;}},
+ {id:'abs', sev:'warn', re:/page\.goto\(\s*['"]https?:\/\/[^'"\/]+(\/[^'"]*)?['"]/, msg:'Absolute URL. Set baseURL in playwright.config.ts so the suite runs against any environment.', fix:function(l,m){return l.replace(/(['"])https?:\/\/[^'"\/]+(\/[^'"]*)?\1/, function(_,q,p){return q+(p||'/')+q;});}},
+ {id:'legacy', sev:'warn', re:/page\.(click|fill|check|type)\(\s*['"]/, msg:'Page-level action with a selector string. Use a locator so the action auto-waits on one element.', fix:null},
+ {id:'data', sev:'warn', re:/\.fill\(\s*['"][^'"]*\b(Ltd|Limited|Inc|LLC|GmbH|Corp)\b[^'"]*['"]\s*\)/, msg:'Hard-coded record name. A second run or a parallel worker collides with it; create unique data per run (ideally via the API).', fix:function(l){return l.replace(/\.fill\(\s*(['"])([^'"]*)\1\s*\)/, '.fill(`$2 ${runId}`)');}},
+ {id:'only', sev:'bad', re:/(test|describe)\.only\(/, msg:'.only left in; CI would run just this test.', fix:function(l){return l.replace('.only(','(');}}
+];}
+
+function toLocator(sel){
+  var m;
+  if((m=sel.match(/^text=(.+)$/))) return "page.getByText('"+m[1].replace(/^["']|["']$/g,'')+"')";
+  if((m=sel.match(/^role=(\w+)\[name=\\?"([^"\\]+)\\?"\]$/))) return "page.getByRole('"+m[1]+"', { name: '"+m[2]+"' })";
+  if((m=sel.match(/^#(email|password|username|search|phone)$/i))) return "page.getByLabel(/"+m[1]+"/i)";
+  return null;
+}
+
+function harden(src){
+  var R=rules(), lines=src.split('\n'), issues=[], out=[], usesRunId=false, steps=0, lastAssert=-1;
+  lines.forEach(function(line,i){
+    var cur=line, hits=[];
+    R.forEach(function(r){ var m=cur.match(r.re); if(m){ hits.push(r.id); issues.push({line:i+1,id:r.id,sev:r.sev,msg:r.msg,code:line.trim(),fixed:!!r.fix}); if(r.fix){ cur=r.fix(cur,m); if(r.id==='data') usesRunId=true; } } });
+    // page.click('sel') / page.fill('sel', v) -> locator API when the selector says enough
+    cur=cur.replace(/page\.(click|fill|check)\(\s*'([^']+)'\s*(,\s*([^)]*))?\)/, function(all,act,sel,_,arg){
+      var loc=toLocator(sel); if(!loc) return all;
+      return loc+'.'+act+'('+(arg||'')+')';
+    });
+    cur=cur.replace(/page\.locator\('((?:text|role)=[^']+)'\)/, function(all,sel){ return toLocator(sel)||all; });
+    if(hits.indexOf('legacy')>=0 && !/page\.(click|fill|check|type)\(\s*['"]/.test(cur)){ issues.forEach(function(x){ if(x.line===i+1 && x.id==='legacy') x.fixed=true; }); }
+    if(hits.some(function(h){return h==='nth'||h==='xpath'||h==='genid'||h==='classchain';})) cur=cur+'  // TODO: replace with getByRole/getByLabel or a data-testid';
+    if(/await page\.(click|fill|press|goto)|\.click\(|\.fill\(|keyboard\.press/.test(line)) steps++;
+    if(/expect\(/.test(cur)) lastAssert=i;
+    out.push(cur);
+  });
+  // a test that ends with actions and no assertion after them
+  var lastAction=-1; lines.forEach(function(l,i){ if(/\.click\(|\.fill\(|keyboard\.press/.test(l)) lastAction=i; });
+  if(lastAction>lastAssert){ issues.push({line:lastAction+1,id:'noassert',sev:'bad',msg:'The test ends with an action and no assertion, so it passes even if that step does nothing.',code:lines[lastAction].trim(),fixed:false}); out[lastAction]=out[lastAction]+'\n  // TODO: assert the outcome, e.g. await expect(page.getByRole(\'status\')).toHaveText(/sent/i);'; }
+  if(usesRunId){ var at=out.findIndex(function(l){return /^test\(/.test(l.trim());}); if(at>=0) out.splice(at+1,0,'  const runId = `${Date.now().toString(36)}-${test.info().workerIndex}`;'); }
+  return {issues:issues, code:out.join('\n'), steps:steps};
+}
+
+function render(res){
+  var bad=res.issues.filter(function(x){return x.sev==='bad';}).length, warn=res.issues.length-bad, fixed=res.issues.filter(function(x){return x.fixed;}).length;
+  document.getElementById('sum').textContent = res.issues.length ? (res.issues.length+' issues ('+bad+' likely to flake or miss bugs, '+warn+' to tidy) · '+fixed+' fixed automatically · '+(res.issues.length-fixed)+' left as TODO for a person') : 'No issues found by these rules.';
+  var box=document.getElementById('issues'); box.innerHTML='';
+  res.issues.sort(function(a,b){return a.line-b.line;}).forEach(function(x){
+    var d=document.createElement('div'); d.className='issue'+(x.sev==='warn'?' warn':'');
+    var meta=document.createElement('div'); meta.className='meta'; meta.textContent='line '+x.line+' · '+x.id+(x.fixed?' · fixed':' · needs a person');
+    var p=document.createElement('div'); p.textContent=x.msg;
+    var c=document.createElement('code'); c.textContent=x.code;
+    d.appendChild(meta); d.appendChild(p); d.appendChild(c); box.appendChild(d);
+  });
+  document.getElementById('out').textContent=res.code;
+}
+
+document.getElementById('loadEx').onclick=function(){ document.getElementById('src').value=EX; };
+document.getElementById('run').onclick=function(){ var s=document.getElementById('src').value; if(!s.trim()){ s=EX; document.getElementById('src').value=EX; } render(harden(s)); };
+document.getElementById('selftest').onclick=function(){
+  var cases=[
+   ['await page.waitForTimeout(500);', function(r){return r.issues[0].id==='sleep' && /removed waitForTimeout/.test(r.code);}],
+   ["expect(await page.getByText('x').isVisible()).toBe(true);", function(r){return /await expect\(page\.getByText\('x'\)\)\.toBeVisible\(\)/.test(r.code);}],
+   ["await page.click('text=Sign in');\nawait expect(page).toHaveURL(/home/);", function(r){return /page\.getByText\('Sign in'\)\.click\(\)/.test(r.code);}],
+   ["await page.click('role=button[name=\"Save\"]');\nawait expect(page).toHaveURL(/x/);", function(r){return /getByRole\('button', \{ name: 'Save' \}\)\.click\(\)/.test(r.code);}],
+   ["await page.goto('https://app.example.test/login');", function(r){return /goto\('\/login'\)/.test(r.code);}],
+   ["await page.click('ul > li:nth-child(3) > a');\nawait expect(page).toHaveURL(/x/);", function(r){return r.issues.some(function(i){return i.id==='nth';}) && /TODO/.test(r.code);}],
+   ["await page.locator('#mat-input-7').fill('a');\nawait expect(page).toHaveURL(/x/);", function(r){return r.issues.some(function(i){return i.id==='genid';});}],
+   ["await page.locator('//div/input').fill('a');\nawait expect(page).toHaveURL(/x/);", function(r){return r.issues.some(function(i){return i.id==='xpath';});}],
+   ["await page.getByRole('button').click({ force: true });\nawait expect(page).toHaveURL(/x/);", function(r){return /click\(\)/.test(r.code) && !/force/.test(r.code);}],
+   ["test('t', async ({ page }) => {\n  await page.getByLabel('Name').fill('Acme Trading Ltd');\n  await expect(page).toHaveURL(/x/);\n});", function(r){return /runId/.test(r.code) && /`Acme Trading Ltd \$\{runId\}`/.test(r.code);}],
+   ["await page.getByRole('button', { name: 'Send' }).click();", function(r){return r.issues.some(function(i){return i.id==='noassert';});}],
+   ["await page.getByRole('button', { name: 'Send' }).click();\nawait expect(page.getByRole('status')).toHaveText(/sent/);", function(r){return r.issues.length===0;}],
+   ["test.only('t', async () => {});", function(r){return /test\('t'/.test(r.code);}],
+   ["await page.fill('#email', 'a@b.test');\nawait expect(page).toHaveURL(/x/);", function(r){return /getByLabel\(\/email\/i\)\.fill\('a@b\.test'\)/.test(r.code);}]
+  ];
+  var pass=0, fail=[];
+  cases.forEach(function(c,i){ var ok=false; try{ ok=c[1](harden(c[0])); }catch(e){} if(ok) pass++; else fail.push(i+1); });
+  document.getElementById('sum').textContent='Tool self-test: pass '+pass+', fail '+fail.length+(fail.length?' (cases '+fail.join(', ')+')':'');
+};
+})();
+</script>
+</body>
+</html>
