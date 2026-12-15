@@ -1,0 +1,22 @@
+import { budget, forkCost, LIMIT } from './forks.mjs';
+let pass = 0, fail = 0;
+const t = (n, ok) => { ok ? pass++ : (fail++, console.log('FAIL', n)); };
+t('limit is 4', LIMIT === 4);
+t('Stream default inbound = 1', forkCost('Stream') === 1);
+t('Stream both_tracks = 2', forkCost('Stream', 'both_tracks') === 2);
+t('Siprec default = 1', forkCost('Siprec') === 1);
+t('Siprec both_tracks = 2', forkCost('Siprec', 'both_tracks') === 2);
+t('Transcription default both = 2', forkCost('Transcription') === 2);
+t('Transcription inbound = 1', forkCost('Transcription', 'inbound_track') === 1);
+let threw = false; try { forkCost('Stream', 'both'); } catch { threw = true; }
+t('bad track throws', threw);
+const a = budget([{ noun: 'Transcription' }, { noun: 'Stream', track: 'both_tracks' }]);
+t('transcription(2) + stream both(2) = 4, both start', a.used === 4 && a.refused.length === 0);
+const b = budget([{ noun: 'Transcription' }, { noun: 'Stream', track: 'both_tracks' }], true);
+t('with async AMD the stream is refused', b.used === 3 && b.refused.length === 1 && b.refused[0].what.includes('Stream'));
+const c = budget([{ noun: 'Siprec' }, { noun: 'Siprec' }, { noun: 'Stream' }, { noun: 'Stream' }, { noun: 'Stream' }]);
+t('fifth single fork refused', c.used === 4 && c.refused.length === 1);
+const d = budget([], true);
+t('async AMD alone = 1', d.used === 1);
+console.log(`pass ${pass}, fail ${fail}`);
+process.exit(fail ? 1 : 0);

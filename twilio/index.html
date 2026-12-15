@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>“See Forked Audio Streams” leads to a 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Six Twilio Voice docs pages send readers to /docs/voice/programmable-voice-limits for the fork-budget breakdown. That URL returns 404. A link check with tests, and a fork budget checker for TwiML built from the docs' own rules.">
+<meta property="og:title" content="“See Forked Audio Streams” leads to a 404">
+<meta property="og:description" content="6 Voice docs pages link to a limits page that returns 404. Fix, tests, and an in-browser fork budget checker for TwiML.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/twilio/">
+<style>
+:root{--red:#f22f46;--red-dark:#c3102a;--ink:#121c2d;--deep:#000d25;--blue:#030b5d;--line:#e1e3ea;--soft:#f4f4f6;--dim:#606b85;--ok:#0f7a4a;--r:8px;
+--sans:"Twilio Sans Text",Inter,"Segoe UI",system-ui,-apple-system,sans-serif;--display:"Twilio Sans Display",Inter,"Segoe UI",system-ui,sans-serif;--mono:"Twilio Sans Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 var(--sans);overflow-x:hidden}
+a{color:#0263e0;text-underline-offset:3px}
+.wrap{max-width:66rem;margin:0 auto;padding:0 1.25rem}
+.bar{background:var(--deep);color:#d7dbe6;font:13px/1.5 var(--sans);padding:.55rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.2rem 0 2.6rem;background:linear-gradient(180deg,var(--deep),#0b1733);color:#fff}
+header.hero h1{color:#fff}
+blockquote{margin:0 0 1.6rem;padding:.9rem 1.1rem;border-left:4px solid var(--red);background:rgba(255,255,255,.07);border-radius:var(--r);font:14px/1.65 var(--sans);overflow-wrap:anywhere}
+blockquote cite{display:block;font:normal 13px var(--sans);margin-top:.45rem;color:#aeb4c6}
+h1,h2{font-family:var(--display);font-weight:700;letter-spacing:-.015em}
+h1{font-size:clamp(2rem,5.4vw,3.3rem);line-height:1.08;margin:.2rem 0 1rem}
+h2{font-size:clamp(1.5rem,3.8vw,2.3rem);line-height:1.15;margin:0 0 .8rem}
+h3{font-size:1.02rem;margin:0 0 .35rem}
+.lead{font-size:1.08rem;max-width:48rem;color:#e3e6ee}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:var(--r);background:var(--red);color:#fff;font:700 .95rem var(--sans);text-decoration:none;border:2px solid var(--red);cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+:focus-visible{outline:3px solid #0263e0;outline-offset:2px}
+section{padding:2.8rem 0;border-top:1px solid var(--line)}
+.kicker{font:700 12px/1.4 var(--sans);color:var(--red-dark);letter-spacing:.08em;text-transform:uppercase;margin:0 0 .6rem}
+.hero .kicker{color:#ff8a98}
+.strip{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem;background:#fff;min-width:0}
+.card .n{font:700 11px/1.4 var(--sans);color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+code,.mono{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+.shot{font:12.5px/1.6 var(--mono);background:var(--soft);border-radius:6px;padding:.7rem;overflow-wrap:anywhere;margin:.5rem 0}
+.bad{color:var(--red-dark);font-weight:700}.good{color:var(--ok);font-weight:700}
+pre{background:var(--deep);color:#e8ebf2;border-radius:var(--r);padding:1rem;overflow-x:auto;font:12px/1.6 var(--mono);max-width:100%}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:36rem}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--dim);background:var(--soft)}
+details{border:1px solid var(--line);border-radius:var(--r);padding:.75rem 1rem;margin:.8rem 0}
+summary{cursor:pointer;font-weight:700}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.35rem 0}
+.ev{list-style:none;padding:0;margin:1rem 0;font:12.5px/1.6 var(--mono)}
+.ev li{padding:.45rem .6rem;border-bottom:1px dashed var(--line);overflow-wrap:anywhere}
+.demo{border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;margin-top:1rem;background:var(--soft)}
+.grid2{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+label.l{font:700 11px var(--sans);display:block;margin:.2rem 0 .35rem;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+textarea{width:100%;min-height:19rem;padding:.7rem;border:1px solid #c9cdd8;border-radius:6px;font:12.5px/1.55 var(--mono);background:#fff;color:var(--ink);resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.chip{font:600 .8rem var(--sans);padding:.35rem .7rem;border-radius:99px;border:1px solid #c9cdd8;background:#fff;cursor:pointer;color:var(--ink)}
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:.4rem 0 .8rem}
+.slot{height:1.4rem;border-radius:4px;background:#dfe2ea}
+.slot.on{background:var(--blue)}.slot.over{background:var(--red)}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:.6rem;font:12.5px/1.5 var(--mono);padding:.35rem .5rem;border-bottom:1px solid var(--line);background:#fff}
+.note{border-left:4px solid var(--red);background:#fff;border-radius:6px;padding:.5rem .7rem;margin:.45rem 0;font-size:.9rem}
+.note.info{border-left-color:#0263e0}
+.note .q{display:block;color:var(--dim);font-size:.82rem;margin-top:.2rem}
+.cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+.cta{background:var(--deep);color:#fff}.cta h2{color:#fff}.cta .btn.ghost{color:#fff}
+footer{padding:1.6rem 0 2.4rem;font-size:.9rem;color:var(--dim)}
+@media (max-width:480px){.wrap{padding:0 1rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Twilio</span><span>Kanishk Thakar · 16 Dec 2026 · for Technical Support Engineer 2 (Voice, APJ · remote India)</span></div></div>
+
+<header class="hero"><div class="wrap">
+<p class="kicker">twilio.com/docs/voice/media-streams · on the four-fork limit</p>
+<blockquote>“This four-track limit is shared with other Twilio features that fork audio, including SIPREC, Real-Time Transcription, and Answering Machine Detection. Plan your fork budget across all active features on the call. See Forked Audio Streams for the full breakdown of fork costs and common combinations.”<cite>Twilio Media Streams docs, read 16 Dec 2026. The “Forked Audio Streams” link goes to /docs/voice/programmable-voice-limits, which returns 404.</cite></blockquote>
+<h1>Click “See Forked Audio Streams” in the Voice docs and you get a 404.</h1>
+<p class="lead">Six Voice docs pages link to <code>/docs/voice/programmable-voice-limits</code>, five of them for the fork-cost breakdown: Media Streams, Real-Time Transcription, both SIPREC pages and Answering Machine Detection. That URL returns 404 and isn’t in the docs sitemap. A developer whose stream won’t start can’t get to the explanation. I wrote a link check that catches it, with tests. For the job itself, I built a TwiML fork budget checker from the rules those five pages state.</p>
+<div class="btns"><a class="btn" href="#demo">Try the fork budget checker</a><a class="btn ghost" href="#found">See the 404 evidence</a></div>
+</div></header>
+
+<section id="evidence"><div class="wrap">
+<p class="kicker">Live evidence · 16 Dec 2026, 02:00–02:40 IST · 257 Voice docs pages crawled</p>
+<div class="strip">
+<div class="card"><div class="n">Broken link · source 1 of 6</div><div class="shot">/docs/voice/media-streams<br>“See <b>Forked Audio Streams</b> …” → <span class="bad">404</span></div></div>
+<div class="card"><div class="n">Broken link · source 2 of 6</div><div class="shot">/docs/voice/twiml/transcription<br>“See <b>Forked Audio Streams</b> for help planning your fork budget.” → <span class="bad">404</span></div></div>
+<div class="card"><div class="n">Broken link · source 6 of 6</div><div class="shot">/docs/voice/twilio-voice-scalability-reliability-availability<br>“<b>Programmable Voice limits</b>: Review the limits that apply …” → <span class="bad">404</span></div></div>
+<div class="card"><div class="n">Docs sitemap</div><div class="shot">8,164 URLs, 257 under /docs/voice<br>/docs/voice/programmable-voice-limits: <span class="bad">not listed</span></div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>257 pages. 769 links. One limits page that isn’t there.</h2>
+<p>I crawled every /docs/voice URL in the docs sitemap and checked each unique /docs link on those pages. 767 of 769 resolve: 755 directly and 12 through a 308 redirect. Two return 404. The one that matters is the limits page. Five pages explain the shared four-fork limit and then send readers to “Forked Audio Streams” for the per-feature costs and common combinations. A sixth, the scalability page, links to it as “Programmable Voice limits”. All six land on a 404.</p>
+<p>This is a support question waiting to happen. Media Streams says that if starting a Stream would exceed the limit, “Twilio doesn’t start it” and sends <code>stream-stopped</code> to the statusCallback. The page that would explain the arithmetic (for example, Real-Time Transcription defaults to both tracks and takes two forks) is the one that’s missing.</p>
+<ul class="ev">
+<li><span class="bad">404</span> ← /docs/voice/answering-machine-detection · “Forked Audio Streams”</li>
+<li><span class="bad">404</span> ← /docs/voice/api/siprec · “Forked Audio Streams”</li>
+<li><span class="bad">404</span> ← /docs/voice/media-streams · “Forked Audio Streams”</li>
+<li><span class="bad">404</span> ← /docs/voice/twiml/siprec · “Forked Audio Streams”</li>
+<li><span class="bad">404</span> ← /docs/voice/twiml/transcription · “Forked Audio Streams”</li>
+<li><span class="bad">404</span> ← /docs/voice/twilio-voice-scalability-reliability-availability · “Programmable Voice limits”</li>
+</ul>
+<div class="tbl"><table>
+<thead><tr><th>Checked 16 Dec 2026</th><th>/docs/voice/programmable-voice-limits</th><th>What a working target looks like</th></tr></thead>
+<tbody>
+<tr><td>HTTP status</td><td class="bad">404 (three separate runs)</td><td>200</td></tr>
+<tr><td>Linked from Voice pages</td><td>6</td><td>6</td></tr>
+<tr><td>In docs sitemap (8,164 URLs)</td><td class="bad">no</td><td>yes</td></tr>
+<tr><td>Fork costs per feature</td><td class="bad">scattered across 5 pages</td><td>one table: Stream, SIPREC, Transcription, Async AMD</td></tr>
+<tr><td>Other Voice links (767 of 769)</td><td class="good">resolve (12 via 308)</td><td>—</td></tr>
+</tbody></table></div>
+<p style="font-size:.95rem">Verified three ways: a Python crawler of all 257 pages, a plain <code>curl</code> status check, and the Node link check below run against the six source pages (<code>links 276, broken 1</code>).</p>
+<details><summary>Full audit (257 Voice docs URLs, 769 unique docs links, passive only)</summary>
+<ul>
+<li><b>Routing:</b> 257 of 257 /docs/voice sitemap URLs return 200 with no redirect, a self-canonical, one h1, and a description. This part of the docs is in very good shape.</li>
+<li><b>Links:</b> 769 unique /docs links. 755 return 200 directly, 12 go through a 308 to a 200, and 2 return 404: the limits page (6 sources) and <code>/docs/voice/branded-calling/api</code>, linked as “Branded Calling API” from /docs/voice/branded-calling. The Branded Calling docs do have API pages under /docs/trust-hub/… and /docs/voice/branded-calling/onboard-customers-using-api.</li>
+<li><b>Old paths still linked:</b> 2 links appear on all 257 pages and 308 to the JS Voice SDK page: /sdks/javascript/v1 and /migrating-to-js-voice-sdk-20. /docs/voice/api/sending-sip still links 5 legacy /docs/api/… paths, which all 308 correctly.</li>
+<li><b>Indexing:</b> 2 sitemap URLs carry <code>noindex</code>: the JS SDK v1 changelog and TwiML <code>&lt;Sms&gt;</code>. Listing noindex pages in a sitemap sends mixed signals. 2 pages share one description (the ConversationRelay noun pages).</li>
+<li><b>Sitemaps:</b> robots.txt has no Sitemap line. The /sitemap.xml index lists 7 locale sitemaps with lastmod dates of 2025-12-16, though their contents change daily, and it doesn’t include /docs/sitemap.xml.</li>
+<li><b>Headers (passive):</b> HSTS with includeSubDomains and preload. robots.txt sets <code>Content-Signal: ai-train=no, search=yes, ai-input=yes</code>.</li>
+</ul></details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Bring back the limits page, and fail the build on dead links.</h2>
+<p>Publish “Forked Audio Streams” at <code>/docs/voice/programmable-voice-limits</code>, or 301 that path to wherever the table now lives. The table only needs what the five pages already say: four forks per call; <code>&lt;Stream&gt;</code> and <code>&lt;Siprec&gt;</code> default to one fork (inbound) and take two for <code>both_tracks</code>; <code>&lt;Transcription&gt;</code> defaults to two; Async AMD holds one fork while it analyzes, and sync AMD holds none. One cost is missing and should be stated: whether a bidirectional <code>&lt;Connect&gt;&lt;Stream&gt;</code> counts toward the four.</p>
+<p>Then add a link check to the docs build so a renamed page can’t leave six dangling links. The fix leaves every existing URL and redirect alone.</p>
+<pre>// linkcheck.mjs (core): collect /docs links per page, HEAD each, fail on 404/410
+export async function check(pages, fetchImpl = fetch) {
+  const linkedFrom = new Map();
+  for (const p of pages) {
+    const html = await (await fetchImpl(p)).text();
+    for (const l of docsLinks(html, p)) linkedFrom.set(l, [...(linkedFrom.get(l) || []), p]);
+  }
+  const broken = [];
+  for (const [l, from] of linkedFrom) {
+    const r = await fetchImpl(l, { method: 'HEAD' });
+    if (r.status === 404 || r.status === 410) broken.push({ link: l, status: r.status, from });
+  }
+  return { links: linkedFrom.size, broken };
+}</pre>
+<pre>$ node test.mjs && node linkcheck.test.mjs
+pass 12, fail 0      # fork budget rules
+pass 4, fail 0       # link check
+
+$ node linkcheck.mjs …/media-streams …/twiml/transcription …(6 pages)   # today
+404 https://www.twilio.com/docs/voice/programmable-voice-limits
+    linked from …/answering-machine-detection, …/api/siprec, …/media-streams, …(6)
+links 276, broken 1</pre>
+<p>Check after deploy: <code>curl -s -o /dev/null -w '%{http_code}' https://www.twilio.com/docs/voice/programmable-voice-limits</code> should print 200 (or 301). Today it prints 404. <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/twilio">The code and tests are in the repo.</a></p>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>Paste a customer’s TwiML. See which fork fails, and why.</h2>
+<p>The posting says this team supports Voice customers on QoS, SIP and API issues, and asks for “developing workflows to increase troubleshooting efficiency”. A common Voice ticket is “my stream never started”. This checker reads the TwiML, applies the fork rules from the five docs pages, and shows which <code>&lt;Start&gt;</code> instruction Twilio would refuse. It also flags a few documented <code>&lt;Gather&gt;</code> and <code>&lt;Stream&gt;</code> pitfalls, each with the docs line it comes from.</p>
+<div class="demo">
+<div class="chips" role="group" aria-label="Examples">
+<button class="chip" type="button" data-ex="0">Transcription + stream both tracks + Async AMD</button>
+<button class="chip" type="button" data-ex="1">SIPREC both + stream both</button>
+<button class="chip" type="button" data-ex="2">IVR with Gather pitfalls</button>
+<button class="chip" type="button" data-ex="3">Within budget</button>
+</div>
+<div class="grid2">
+<div><label class="l" for="tw">TwiML</label><textarea id="tw" spellcheck="false"></textarea>
+<label style="display:flex;gap:.5rem;align-items:center;margin-top:.6rem;font-size:.9rem"><input type="checkbox" id="amd"> Call was created with <code>AsyncAmd=true</code> (set on the API request, not in TwiML)</label></div>
+<div><label class="l">Fork budget (limit 4 per call)</label><div class="meter" id="meter" aria-hidden="true"></div><div id="rows"></div><label class="l" style="margin-top:1rem">Findings</label><div id="notes" aria-live="polite"></div></div>
+</div>
+<p id="selftest" style="font:12px var(--mono);color:var(--dim);margin:.8rem 0 0"></p>
+</div>
+<p><b>How it works.</b> The checker parses the TwiML with the browser’s XML parser and walks the verbs in order. Each <code>&lt;Start&gt;&lt;Stream|Siprec|Transcription&gt;</code> costs one fork for <code>inbound_track</code> or <code>outbound_track</code> and two for <code>both_tracks</code>, using each noun’s documented default. Async AMD reserves one fork. If an instruction would push the call past four, it’s marked refused, which is what Media Streams says Twilio does. A bidirectional <code>&lt;Connect&gt;&lt;Stream&gt;</code> is shown as “cost not documented” rather than guessed. Everything runs in this page. Nothing is sent anywhere.</p>
+</div></section>
+
+<section id="fit"><div class="wrap">
+<p class="kicker">Technical Support Engineer 2 (Voice, APJ) · remote, India</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build voice pipelines, so I know these failure modes from the inside.</p>
+<div class="cards">
+<div class="card"><h3>Full-stack JavaScript, server and client</h3><p>At Taiuo Tech I build FastAPI + Next.js + Expo workflows for US clients, and I debug them across the server, the browser and the phone.</p></div>
+<div class="card"><h3>VoIP, real-time audio, WebRTC a plus</h3><p>My on-device speech-to-speech pipeline (ASR → LLM → TTS) streams 24 kHz PCM over WebSockets, with interruption handling and session memory. That’s the same shape as a bidirectional Media Stream.</p></div>
+<div class="card"><h3>APIs, HTTP and troubleshooting workflows</h3><p>My Human Graph voice agents run tool calls with approvals and receipts, so every step leaves evidence. I debug the same way: reproduce, isolate, write it down.</p></div>
+<div class="card"><h3>Turning feedback into product fixes</h3><p>This page is an example: a customer-facing gap in the docs, a check that stops it coming back, and a tool for the ticket it causes.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>I can work any of the listed IST shifts, including weekend rosters, and I can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the limits page back this week?</h2>
+<p>I can draft the Forked Audio Streams table from the five pages, wire the link check into the docs build, and turn the checker into an internal support tool.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a><a class="btn ghost" href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/twilio">See the code</a></div>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Twilio. Twilio did not commission or review it. TwiML is a trademark of Twilio.</div></footer>
+
+<script>
+(function(){
+"use strict";
+var LIMIT=4,COST={inbound_track:1,outbound_track:1,both_tracks:2},DEF={Stream:"inbound_track",Siprec:"inbound_track",Transcription:"both_tracks"};
+var Q={
+ limit:"“There are a maximum of four forked streams allowed per call.” (SIPREC docs)",
+ refuse:"“If starting a Stream would exceed the limit, Twilio doesn’t start it. Instead, Twilio sends a stream-stopped event to the Stream’s statusCallback URL.” (Media Streams docs)",
+ amd:"“While Async AMD (AsyncAmd=true) is analyzing a call, it consumes one forked audio stream” (AMD docs)",
+ bidi:"“A call can have only one bidirectional Stream active at a time.” (Media Streams docs)",
+ gatherNest:"“You can nest the following verbs within <Gather>: <Pause> <Play> <Say>” (<Gather> docs)",
+ gatherAction:"action defaults to the current document URL: “This might lead to unwanted looping behavior.” (<Gather> docs)",
+ streamLast:"“If no instruction follows, the Call disconnects.” (<Stream> docs)",
+ finish:"finishOnKey accepts “#, *, single digits 0-9, an empty string” (<Gather> docs)"
+};
+var EX=[
+'<?xml version="1.0" encoding="UTF-8"?>\n<Response>\n  <Start>\n    <Transcription statusCallbackUrl="https://example.com/rt" />\n  </Start>\n  <Start>\n    <Stream url="wss://example.com/audio" track="both_tracks"\n            statusCallback="https://example.com/stream-status" />\n  </Start>\n  <Dial>+15558675310</Dial>\n</Response>',
+'<?xml version="1.0" encoding="UTF-8"?>\n<Response>\n  <Start>\n    <Siprec connectorName="recorder" track="both_tracks" />\n  </Start>\n  <Start>\n    <Stream url="wss://example.com/qa" track="both_tracks" />\n  </Start>\n  <Start>\n    <Stream url="wss://example.com/coach" />\n  </Start>\n  <Say>Connecting you now.</Say>\n  <Dial>+15558675310</Dial>\n</Response>',
+'<?xml version="1.0" encoding="UTF-8"?>\n<Response>\n  <Gather input="dtmf speech" numDigits="1" finishOnKey="##">\n    <Say>Press 1 for sales or 2 for support.</Say>\n    <Dial>+15558675310</Dial>\n  </Gather>\n  <Start>\n    <Stream url="wss://example.com/audio" />\n  </Start>\n</Response>',
+'<?xml version="1.0" encoding="UTF-8"?>\n<Response>\n  <Start>\n    <Transcription track="inbound_track" statusCallbackUrl="https://example.com/rt" />\n  </Start>\n  <Start>\n    <Stream url="wss://example.com/audio" />\n  </Start>\n  <Gather action="/menu" numDigits="1">\n    <Say>Press 1 for sales.</Say>\n  </Gather>\n  <Redirect>/menu-timeout</Redirect>\n</Response>'
+];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+function analyze(xml,asyncAmd){
+  var notes=[],rows=[],used=0,bidi=0;
+  var doc=new DOMParser().parseFromString(xml,"application/xml");
+  if(doc.getElementsByTagName("parsererror").length)return{error:"The TwiML isn’t well-formed XML, so Twilio would reject it before any verb runs."};
+  var root=doc.documentElement;
+  if(root.nodeName!=="Response")notes.push({k:"bad",t:"The root element is <"+root.nodeName+">. TwiML documents start with <Response>."});
+  if(asyncAmd){used=1;rows.push({w:"Async AMD (while analyzing)",c:1,tot:1,ok:true});}
+  var verbs=[].slice.call(root.children);
+  verbs.forEach(function(v,i){
+    if(v.nodeName==="Start"){
+      [].slice.call(v.children).forEach(function(n){
+        if(!(n.nodeName in DEF)){notes.push({k:"info",t:"<Start><"+n.nodeName+"> isn’t one of the fork-using nouns this checker knows (Stream, Siprec, Transcription)."});return;}
+        var tr=n.getAttribute("track")||DEF[n.nodeName];
+        if(!(tr in COST)){notes.push({k:"bad",t:"<"+n.nodeName+" track=\""+tr+"\"> isn’t a valid track. Use inbound_track, outbound_track or both_tracks."});return;}
+        var c=COST[tr],ok=used+c<=LIMIT;if(ok)used+=c;
+        rows.push({w:"<Start><"+n.nodeName+(n.getAttribute("track")?" track=\""+tr+"\"":"")+">",c:c,tot:used,ok:ok});
+        if(!ok)notes.push({k:"bad",t:"<Start><"+n.nodeName+"> needs "+c+" fork"+(c>1?"s":"")+" but only "+(LIMIT-used)+" of "+LIMIT+" are left, so Twilio won’t start it.",q:Q.refuse});
+        if(n.nodeName==="Stream"&&i===verbs.length-1)notes.push({k:"bad",t:"<Start><Stream> is the last instruction. The call ends as soon as the stream is set up.",q:Q.streamLast});
+      });
+    }
+    if(v.nodeName==="Connect"){[].slice.call(v.children).forEach(function(n){if(n.nodeName==="Stream"){bidi++;rows.push({w:"<Connect><Stream> (bidirectional)",c:"?",tot:used,ok:true});}});}
+    if(v.nodeName==="Gather"){
+      [].slice.call(v.children).forEach(function(n){if(["Say","Play","Pause"].indexOf(n.nodeName)<0)notes.push({k:"bad",t:"<"+n.nodeName+"> is nested inside <Gather>. Only <Say>, <Play> and <Pause> can be.",q:Q.gatherNest});});
+      if(!v.hasAttribute("action"))notes.push({k:"info",t:"<Gather> has no action, so the result is posted back to this same document.",q:Q.gatherAction});
+      var f=v.getAttribute("finishOnKey");if(f!==null&&!/^([0-9#*]|)$/.test(f))notes.push({k:"bad",t:"finishOnKey=\""+f+"\" isn’t a single key.",q:Q.finish});
+      var inp=v.getAttribute("input");if(inp!==null&&["dtmf","speech","dtmf speech","speech dtmf"].indexOf(inp)<0)notes.push({k:"bad",t:"input=\""+inp+"\" isn’t dtmf, speech or both."});
+    }
+  });
+  if(bidi>1)notes.push({k:"bad",t:bidi+" bidirectional streams in one document.",q:Q.bidi});
+  if(bidi)notes.push({k:"info",t:"The docs pages I read don’t say whether a bidirectional <Connect><Stream> counts toward the four forks. The missing limits page is where that should be."});
+  if(asyncAmd)notes.unshift({k:"info",t:"Async AMD holds one fork until AsyncAmdStatusCallback fires. Starting forks after it finishes frees that slot.",q:Q.amd});
+  if(!notes.some(function(n){return n.k==="bad";}))notes.push({k:"ok",t:"No refused forks and no documented pitfalls found. "+used+" of "+LIMIT+" forks used."});
+  return{used:used,rows:rows,notes:notes,refused:rows.filter(function(r){return!r.ok;}).length};
+}
+var $=function(id){return document.getElementById(id);};
+function render(){
+  var r=analyze($("tw").value,$("amd").checked),m="",i;
+  if(r.error){$("meter").innerHTML="";$("rows").innerHTML="";$("notes").innerHTML='<div class="note">'+esc(r.error)+'</div>';return;}
+  for(i=0;i<LIMIT;i++)m+='<div class="slot'+(i<r.used?" on":"")+(r.refused&&i===LIMIT-1&&r.used===LIMIT?"":"")+'"></div>';
+  $("meter").innerHTML=m;
+  $("rows").innerHTML=r.rows.map(function(x){return'<div class="row"><span>'+esc(x.w)+'</span><span>+'+x.c+'</span><span class="'+(x.ok?"good":"bad")+'">'+(x.ok?"started · "+x.tot+"/4":"refused")+'</span></div>';}).join("")||'<div class="row"><span>No forks requested</span><span></span><span>0/4</span></div>';
+  $("notes").innerHTML=r.notes.map(function(n){return'<div class="note'+(n.k!=="bad"?" info":"")+'">'+esc(n.t)+(n.q?'<span class="q">'+esc(n.q)+'</span>':"")+'</div>';}).join("");
+}
+function load(i,amd){$("tw").value=EX[i];$("amd").checked=!!amd;render();}
+[].forEach.call(document.querySelectorAll("[data-ex]"),function(b){b.addEventListener("click",function(){var i=+b.getAttribute("data-ex");load(i,i===0);});});
+$("tw").addEventListener("input",render);$("amd").addEventListener("change",render);
+// Self-tests against the documented rules.
+var pass=0,fail=0;function t(c){c?pass++:fail++;}
+var a=analyze(EX[0],true);t(a.used===3&&a.refused===1);
+var a2=analyze(EX[0],false);t(a2.used===4&&a2.refused===0);
+var b=analyze(EX[1],false);t(b.used===4&&b.refused===1);
+var c=analyze(EX[2],false);t(c.notes.filter(function(n){return n.k==="bad";}).length===3);
+var d=analyze(EX[3],false);t(d.used===2&&d.refused===0&&d.notes[d.notes.length-1].k==="ok");
+t(!!analyze("<Response><Say>hi</Response>",false).error);
+$("selftest").textContent="self-test on load: pass "+pass+", fail "+fail+" (4 examples + malformed XML)";
+load(0,true);
+})();
+</script>
+</body>
+</html>

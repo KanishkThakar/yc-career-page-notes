@@ -1,0 +1,16 @@
+import { docsLinks, check } from './linkcheck.mjs';
+let pass = 0, fail = 0;
+const t = (n, ok) => { ok ? pass++ : (fail++, console.log('FAIL', n)); };
+const base = 'https://x.test/docs/voice/media-streams';
+const html = '<a href="/docs/voice/programmable-voice-limits">Forked Audio Streams</a><a href="/docs/voice/twiml/stream#track">s</a><a href="https://other.test/docs/a">o</a><a href="/blog/x">b</a>';
+const l = docsLinks(html, base);
+t('keeps /docs links only, drops fragments', l.length === 3 && l.includes('https://x.test/docs/voice/twiml/stream'));
+const site = { [base]: [200, html], 'https://x.test/docs/voice/programmable-voice-limits': [404, ''], 'https://x.test/docs/voice/twiml/stream': [200, ''], 'https://other.test/docs/a': [200, ''] };
+const fake = async u => ({ status: site[u][0], text: async () => site[u][1] });
+const r = await check([base], fake);
+t('finds the 404', r.broken.length === 1 && r.broken[0].link.endsWith('programmable-voice-limits'));
+t('reports where it is linked from', r.broken[0].from[0] === base);
+site['https://x.test/docs/voice/programmable-voice-limits'][0] = 200;
+t('passes once the page exists', (await check([base], fake)).broken.length === 0);
+console.log(`pass ${pass}, fail ${fail}`);
+process.exit(fail ? 1 : 0);
