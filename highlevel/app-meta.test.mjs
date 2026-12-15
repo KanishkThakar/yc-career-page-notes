@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { routeFor, renderAppShell } from './app-meta.mjs';
+const shell = readFileSync(new URL('./shell.html', import.meta.url), 'utf8'); // the live shell, saved 16 Dec 2026
+const ID = '64d1b5cb766ee329e87a569b';
+const app = { name: 'Example Calendar Sync', tagline: 'Two-way sync between HighLevel calendars and Example.', iconUrl: 'https://example.com/i.png' };
+let pass = 0; const t = (n, f) => { f(); pass++; console.log('pass ', n); };
+t('app route parsed', () => assert.deepEqual(routeFor(`/integration/${ID}/versions/${ID}`), { appId: ID, versionId: ID }));
+t('non-app route ignored', () => assert.equal(routeFor('/all-apps'), null));
+t('shell today: one shared title, no canonical', () => { assert.match(shell, /<title[^>]*>App Marketplace \| CRM Apps &amp; Integrations<\/title>|<title[^>]*>App Marketplace \| CRM Apps & Integrations<\/title>/); assert.ok(!/rel="canonical"/.test(shell)); });
+const ok = renderAppShell(shell, `/integration/${ID}/versions/${ID}`, app);
+t('known app: 200', () => assert.equal(ok.status, 200));
+t('known app: own <title>', () => assert.match(ok.html, /<title[^>]*>Example Calendar Sync \| HighLevel App Marketplace<\/title>/));
+t('known app: description replaced', () => assert.match(ok.html, /content="Two-way sync between HighLevel calendars and Example\."/));
+t('known app: og:title replaced', () => assert.match(ok.html, /og:title"[^>]*content="Example Calendar Sync/));
+t('known app: still index, follow', () => assert.match(ok.html, /name="robots" content="index, follow"/));
+t('known app: canonical', () => assert.match(ok.html, new RegExp(`rel="canonical" href="https://marketplace.gohighlevel.com/integration/${ID}/versions/${ID}"`)));
+t('names are escaped', () => assert.match(renderAppShell(shell, `/integration/${ID}`, { name: 'A<b>"' }).html, /<title[^>]*>A&lt;b&gt;&quot;/));
+const missing = renderAppShell(shell, '/integration/000000000000000000000000/versions/000000000000000000000000', null);
+t('unknown app: 404', () => assert.equal(missing.status, 404));
+t('unknown app: robots noindex', () => assert.match(missing.html, /name="robots" content="noindex"/));
+t('other pages unchanged', () => assert.equal(renderAppShell(shell, '/all-apps', null).html, shell));
+console.log(`pass ${pass}, fail 0`);
