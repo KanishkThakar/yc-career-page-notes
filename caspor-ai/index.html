@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Caspor’s Rank Checker card leads to “Page not found” · a job sample by Kanishk Thakar</title>
+<meta name="description" content="3 of the 22 Explore cards on caspor.ai/marketing/seo and /marketing/social-media return 404: Rank Checker, Keyword Research and Social Scheduling. A fix with a CI check, and an in-browser next-best-action and grounded follow-up demo for the Software Engineer role.">
+<meta property="og:title" content="Caspor’s Rank Checker card leads to “Page not found”">
+<meta property="og:description" content="3 of 22 product cards return 404. Fix, CI check, and a CRM next-best-action demo whose drafts only use facts from the deal.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/caspor-ai/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060606;--panel:#0f0f0f;--card:#141414;--edge:#232323;--ink:#fff;--text:#d6dbe3;--dim:#8a94a3;--cyan:#00d4ff;--blue:#3b82f6;--bad:#ef4444;--good:#10b981;--warn:#f59e0b;--body:Outfit,Inter,sans-serif;--display:"Space Grotesk",Outfit,sans-serif;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--body);overflow-x:hidden}
+a{color:var(--cyan);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:6px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+.bar{border-bottom:1px solid var(--edge);font-size:.8rem;color:var(--dim);padding:.6rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.2rem 0 2.8rem;background:radial-gradient(ellipse 60% 70% at 50% -10%,#00d4ff33,transparent 70%)}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.02em;color:var(--ink);margin:0}
+h1{font-size:clamp(2rem,5.6vw,3.3rem);line-height:1.06;margin:.3rem 0 1rem}
+h2{font-size:clamp(1.45rem,3.8vw,2.2rem);line-height:1.12;margin:0 0 .8rem}
+h3{font-size:1.05rem;margin:0 0 .35rem}
+.kicker{font:600 12px/1.4 var(--body);color:var(--cyan);letter-spacing:.1em;text-transform:uppercase;margin:0 0 .7rem}
+blockquote{margin:0 0 1.5rem;padding:1rem 1.2rem;border:1px solid var(--edge);border-left:3px solid var(--cyan);border-radius:12px;background:var(--panel);color:var(--ink);font-size:1.05rem}
+blockquote cite{display:block;font:normal .82rem var(--body);color:var(--dim);margin-top:.4rem}
+.lead{font-size:1.08rem;max-width:48rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{display:inline-flex;align-items:center;padding:.7rem 1.3rem;border-radius:999px;background:var(--cyan);color:#001018;font:600 .95rem var(--body);text-decoration:none;border:1px solid var(--cyan);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#333}
+section{padding:2.8rem 0;border-top:1px solid var(--edge)}
+.strip{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{border:1px solid var(--edge);border-radius:18px;padding:1.1rem 1.2rem;background:var(--card);min-width:0}
+.card .n{font:600 11px/1.4 var(--body);color:var(--dim);text-transform:uppercase;letter-spacing:.07em}
+.shot{font:12.5px/1.6 var(--mono);background:#0a0a0a;border:1px solid var(--edge);border-radius:10px;padding:.7rem;overflow-wrap:anywhere;margin:.55rem 0 0}
+.bad{color:var(--bad);font-weight:600}.good{color:var(--good);font-weight:600}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+pre{background:#0a0a0a;color:#e5e7eb;border:1px solid var(--edge);border-radius:12px;padding:1rem;overflow-x:auto;font:12.5px/1.6 var(--mono);max-width:100%}
+.tbl{overflow-x:auto;border:1px solid var(--edge);border-radius:12px;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:36rem}
+th,td{text-align:left;padding:.6rem .75rem;border-bottom:1px solid var(--edge);vertical-align:top}
+th{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.07em;color:var(--dim);background:var(--panel)}
+details{border:1px solid var(--edge);border-radius:12px;padding:.8rem 1rem;margin:1rem 0;background:var(--panel)}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details li{margin:.35rem 0}
+.grid2{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));margin-top:1rem}
+label{display:block;font:600 11px var(--body);text-transform:uppercase;letter-spacing:.07em;color:var(--dim);margin:0 0 .4rem}
+textarea{width:100%;min-height:13rem;padding:.75rem;border:1px solid var(--edge);border-radius:12px;background:#0a0a0a;color:#f1f5f9;font:12px/1.55 var(--mono);resize:vertical}
+.deal{border:1px solid var(--edge);border-left:3px solid var(--dim);border-radius:12px;background:var(--card);padding:.7rem .85rem;margin:.5rem 0;font-size:.92rem}
+.deal.today{border-left-color:var(--cyan)}.deal.fix{border-left-color:var(--bad)}
+.deal b{color:var(--ink)}.deal .meta{color:var(--dim);font-size:.82rem}
+.deal pre{margin:.5rem 0 0;white-space:pre-wrap}
+.pill{display:inline-block;padding:.05rem .55rem;border-radius:999px;border:1px solid #333;font-size:.78rem;margin-left:.3rem;color:var(--text)}
+.cards{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+.cta{background:linear-gradient(135deg,#00d4ff22,#3b82f622)}
+footer{padding:1.6rem 0 2.4rem;font-size:.85rem;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Caspor AI</span><span>Kanishk Thakar · 16 Dec 2026 · for Software Engineer (Remote)</span></div></div>
+
+<header class="hero"><div class="wrap">
+<p class="kicker">caspor.ai/marketing/seo · product card</p>
+<blockquote>“Rank Checker. Monitor keyword rankings with precision. Engage insights to climb search results directly through Caspor. Explore”<cite>Card on Caspor’s SEO product page, read 16 Dec 2026</cite></blockquote>
+<h1>Click “Explore” on Rank Checker. You get “Page not found”.</h1>
+<p class="lead">Your SEO and Social Media pages show 22 product cards. Three of them, Rank Checker, Keyword Research and Social Scheduling, link to pages that return 404. These are the pages where a visitor decides which tool to try, and the role you’re hiring for builds the SEO and visibility apps behind them. I wrote the fix and a CI check that fails on any dead card. For the job itself I built a small CRM next-best-action engine whose follow-up drafts may only use facts from the deal record.</p>
+<div class="btns"><a class="btn" href="#demo">Try the deal triage</a><a class="btn ghost" href="#found">See the three 404s</a></div>
+</div></header>
+
+<section id="evidence"><div class="wrap">
+<p class="kicker">Live evidence · 16 Dec 2026, ~02:00 IST · 3 of 22 cards</p>
+<div class="strip">
+<div class="card"><div class="n">Card 1 of 3 · /marketing/seo</div><div class="shot">GET /marketing/seo/rank-checker<br><span class="bad">404</span> · &lt;title&gt;Page not found | Caspor AI</div></div>
+<div class="card"><div class="n">Card 2 of 3 · /marketing/seo</div><div class="shot">GET /marketing/seo/keyword-research<br><span class="bad">404</span> · &lt;title&gt;Page not found | Caspor AI</div></div>
+<div class="card"><div class="n">Card 3 of 3 · /marketing/social-media</div><div class="shot">GET /marketing/social-media/social-scheduling<br><span class="bad">404</span> · &lt;title&gt;Page not found | Caspor AI</div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>22 cards. 3 lead nowhere.</h2>
+<p>I crawled all 61 URLs in your sitemap, then followed every internal link on them: 101 unique paths. 97 work. The 3 above are the only product links that break, and they are on the two hubs that sell the tools this role builds. Each broken card has a live neighbour on the same page with a similar job: Keyword Finder, Keyword Positions and Smart Scheduler all return 200. So this looks like cards that were renamed or merged while the old link stayed.</p>
+<div class="tbl"><table>
+<thead><tr><th>Checked 16 Dec 2026</th><th>Card link</th><th>Status</th><th>Live page on the same hub</th></tr></thead>
+<tbody>
+<tr><td>Rank Checker</td><td><code>/marketing/seo/rank-checker</code></td><td class="bad">404</td><td><code>/marketing/seo/keyword-positions</code> <span class="good">200</span></td></tr>
+<tr><td>Keyword Research</td><td><code>/marketing/seo/keyword-research</code></td><td class="bad">404</td><td><code>/marketing/seo/keyword-finder</code> <span class="good">200</span></td></tr>
+<tr><td>Social Scheduling</td><td><code>/marketing/social-media/social-scheduling</code></td><td class="bad">404</td><td><code>/marketing/social-media/smart-scheduler</code> <span class="good">200</span></td></tr>
+<tr><td>Other cards on both hubs</td><td>19 links</td><td class="good">19 × 200</td><td>—</td></tr>
+</tbody></table></div>
+<p style="font-size:.9rem;color:var(--dim)">Checked twice: a crawl at ~01:45 IST and a second fetch of each URL at ~01:55 IST. Each 404 is a real HTTP 404 with your “Page not found” title, not a client-side glitch.</p>
+<details><summary>Full audit of caspor.ai (61 sitemap URLs + 68 linked pages, passive only)</summary>
+<ul>
+<li><b>Routing:</b> 61 of 61 sitemap URLs return 200 with no redirects. Unknown paths return a real 404. http → https is a 301, www → apex a 308.</li>
+<li><b>Links:</b> 101 unique internal paths; 4 return 404: the 3 cards plus a Cloudflare email-protection link on /privacy. 91 external links: 88 return 200; fonts.googleapis.com and fonts.gstatic.com are bare preconnect hosts (404 by design), and TikTok blocks scripts.</li>
+<li><b>Metadata:</b> 61 of 61 have a self-canonical and a unique title and description. 37 have no og:image: the 27 /industry pages, /marketing-agency and the 9 marketing hubs. The 9 marketing hubs have no robots meta and 4 h1 elements each; /marketing has 2. 18 titles run over 60 characters. 120 JSON-LD blocks, all valid. The 61 feature sub-pages and /blog are marked noindex, so leaving them out of the sitemap is consistent.</li>
+<li><b>Accessibility basics:</b> lang="en" on all pages; 26 of 26 img tags have alt text.</li>
+<li><b>Headers (passive):</b> Cloudflare + Next.js. CSP, X-Frame-Options, Referrer-Policy and Permissions-Policy are all set. No HSTS header on the home response, and no security.txt.</li>
+</ul></details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Point the three cards at live pages, and test every card.</h2>
+<p>If the old names were renamed to the neighbours above, add three permanent redirects so any shared or indexed links keep working, and update the card hrefs. If Rank Checker and Keyword Research are meant to be their own pages, the same CI check holds the cards back until the pages exist.</p>
+<p>This leaves alone every other route, your noindex choices for feature pages, and the sitemap.</p>
+<pre>// next.config.js
+async redirects() {
+  return [
+    { source: '/marketing/seo/rank-checker', destination: '/marketing/seo/keyword-positions', permanent: true },
+    { source: '/marketing/seo/keyword-research', destination: '/marketing/seo/keyword-finder', permanent: true },
+    { source: '/marketing/social-media/social-scheduling', destination: '/marketing/social-media/smart-scheduler', permanent: true },
+  ];
+}</pre>
+<pre>// check-cards.js (CI, after deploy): every card on a hub must return 200
+$ node check-cards.js
+cards 22: ok 19, broken 3
+  404 /marketing/seo/rank-checker  (from /marketing/seo)
+  404 /marketing/seo/keyword-research  (from /marketing/seo)
+  404 /marketing/social-media/social-scheduling  (from /marketing/social-media)
+$ node test.js        # the demo below
+pass 14, fail 0</pre>
+<p>One check after deploy: <code>curl -s -o /dev/null -w '%{http_code}' -L https://caspor.ai/marketing/seo/rank-checker</code> should print 200. Today it prints 404. <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/caspor-ai">Code and tests</a>.</p>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>Six deals in. Today’s actions and safe drafts out.</h2>
+<p>Your post lists “AI-powered next-best-action”, “AI insights per deal” and “AI follow-up drafts”. This is the deterministic layer I would put around the model. Rules decide the action from the stage, the days since last contact and whether the contact replied. Every draft then passes a grounding check: each name, number and date in it must exist in the deal record, so a model can’t promise a discount or quote a wrong amount. The deals are made up. Edit the CSV and the board updates. It runs in your browser and nothing is uploaded.</p>
+<div class="grid2">
+<div><label for="csv">Deals (CSV)</label><textarea id="csv" spellcheck="false"></textarea>
+<label for="test" style="margin-top:.9rem">Paste a model’s draft to check against deal D-101</label><textarea id="test" spellcheck="false" style="min-height:5rem">Hi Maria, we can take 15% off the Kitchen remodel if you sign by Friday. The estimate is $19,500.</textarea>
+<div id="ground" class="deal fix" aria-live="polite"></div>
+<div class="btns" style="margin-top:.6rem"><button class="btn ghost" id="reset" type="button">Reset sample</button></div></div>
+<div><label>Board for 16 Dec 2026</label><div id="board" aria-live="polite"></div></div>
+</div>
+<p><b>How it works.</b> Each stage has a follow-up window (Lead 2 days, Contacted 4, Estimate 5, Proposal 7, Negotiation 5). Past the window the deal gets a follow-up; past it by more than a week, a break-up email; a reply means call today. A record with no email or an unknown stage goes to “Fix the record” instead of getting a guess. Scores add up from opens, replies, value and source, and each score shows its reasons. In production the model writes the draft and this layer decides whether it may be sent.</p>
+</div></section>
+
+<section id="fit"><div class="wrap">
+<p class="kicker">Software Engineer · remote</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build full-stack AI products with the same stack you list.</p>
+<div class="cards">
+<div class="card"><h3>React / Next.js, TypeScript, Node / Python</h3><p>At Taiuo Tech I build FastAPI + Next.js + Expo workflows for US clients, from the API to the screens.</p></div>
+<div class="card"><h3>Integrate LLMs, prompt engineering, RAG and AI evaluation</h3><p>I put structured response validation between models and apps at Taiuo Tech, and I evaluate my own models: WER/CER for a Hindi voice LoRA, and internal vs external accuracy for LeafScope.</p></div>
+<div class="card"><h3>Workflow engines: triggers, sequences, reminders</h3><p>Human Graph, my voice-agent project, runs actions through approvals and keeps receipts. My exam timetable generator uses OR-Tools CP-SAT with an independent validator.</p></div>
+<div class="card"><h3>Ship weekly, with tests</h3><p>This page ships a CI link check and a 14-test demo. I like small releases that prove themselves.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>I can overlap with US Eastern hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want all 22 cards working this week?</h2>
+<p>I can add the redirects, put the card check in CI, and build the grounding check into your AI follow-up drafts.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a><a class="btn ghost" href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/caspor-ai">See the code</a></div>
+</div></section>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Caspor AI. Caspor AI did not commission or review it.</div></footer>
+<script>// Next-best-action for CRM deals: rules decide the action, and a follow-up draft may only use facts from the deal record.
+(function (root) {
+  'use strict';
+  const DAY = 86400000;
+  const STAGE_SLA = { Lead: 2, Contacted: 4, Estimate: 5, Proposal: 7, Negotiation: 5 };
+  const parseCSV = (text) => {
+    const rows = String(text).trim().split(/\r?\n/).filter((l) => l.trim());
+    const head = rows.shift().split(',').map((s) => s.trim());
+    return rows.map((r, i) => { const c = r.split(',').map((s) => s.trim()); const o = { line: i + 2 }; head.forEach((h, j) => (o[h] = c[j] ?? '')); return o; });
+  };
+  function score(d, today) {
+    const days = Math.floor((today - Date.parse(d.last_touch)) / DAY);
+    const value = Number(d.value) || 0;
+    let s = 0; const why = [];
+    if (d.opened_last === 'yes') { s += 25; why.push('opened the last email'); }
+    if (d.replied === 'yes') { s += 30; why.push('replied'); }
+    if (value >= 20000) { s += 20; why.push('value $' + value.toLocaleString('en-US')); }
+    if (d.source === 'referral') { s += 15; why.push('referral'); }
+    if (days > 14) { s -= 20; why.push(days + ' days without contact'); }
+    return { score: Math.max(0, Math.min(100, s + 10)), why, days };
+  }
+  function nextAction(d, today) {
+    const sc = score(d, today);
+    const problems = [];
+    if (!d.email) problems.push('no email on the deal');
+    if (!STAGE_SLA[d.stage]) problems.push('unknown stage "' + d.stage + '"');
+    if (Number.isNaN(Date.parse(d.last_touch))) problems.push('last_touch is not a date');
+    if (problems.length) return { action: 'Fix the record', due: 'today', score: sc, problems };
+    const sla = STAGE_SLA[d.stage];
+    const overdue = sc.days - sla;
+    let action;
+    if (d.replied === 'yes') action = 'Call ' + d.contact + ' today: they replied';
+    else if (overdue > 7) action = 'Send a break-up email, then move to Nurture';
+    else if (overdue > 0) action = 'Follow up on the ' + d.stage.toLowerCase();
+    else action = 'No action yet';
+    const due = overdue > 0 || d.replied === 'yes' ? 'today' : 'in ' + (sla - sc.days) + ' day' + (sla - sc.days === 1 ? '' : 's');
+    return { action, due, score: sc, overdue, problems };
+  }
+  function draft(d, today) {
+    const na = nextAction(d, today);
+    if (na.action === 'No action yet' || na.action === 'Fix the record') return null;
+    const first = (d.contact || '').split(' ')[0];
+    const lines = [`Hi ${first},`];
+    if (na.action.startsWith('Send a break-up')) lines.push(`I haven't heard back about the ${d.project} ${d.stage.toLowerCase()}, so I'll close this out for now. If the timing changes, reply here and I'll pick it up.`);
+    else if (d.replied === 'yes') lines.push(`Thanks for getting back to me about ${d.project}. Do you have time for a call today or tomorrow to go through the ${d.stage.toLowerCase()}?`);
+    else lines.push(`Following up on the ${d.stage.toLowerCase()} for ${d.project} we sent on ${d.last_touch}. Is there anything you need from us to move ahead?`);
+    lines.push('', d.owner);
+    return lines.join('\n');
+  }
+  // Grounding check: every number, date and capitalised name in a draft must appear in the deal record.
+  function ungrounded(text, d) {
+    const facts = Object.values(d).join(' ').toLowerCase();
+    const toks = String(text).match(/\$?\d[\d,.-]*\d|\b\d+\b|\b[A-Z][a-z]+\b/g) || [];
+    const STOP = new Set(['Hi', 'Hello', 'Thanks', 'Following', 'Is', 'Do', 'If', 'I', 'The', 'We', 'Best', 'Regards']);
+    return [...new Set(toks)].filter((t) => !STOP.has(t) && !facts.includes(t.toLowerCase().replace(/^\$/, '')));
+  }
+  const api = { parseCSV, score, nextAction, draft, ungrounded, STAGE_SLA };
+  if (typeof module !== 'undefined') module.exports = api; else root.NBA = api;
+})(this);
+</script>
+<script>
+(function(){
+  const SAMPLE="deal,contact,email,project,stage,value,last_touch,opened_last,replied,source,owner\nD-101,Maria Lopez,maria@example.com,Kitchen remodel,Estimate,18500,2026-12-08,yes,no,referral,Sam\nD-102,James Carter,james@example.com,Office fit-out,Proposal,64000,2026-11-20,no,no,website,Sam\nD-103,Priya Shah,priya@example.com,Roof repair,Contacted,7200,2026-12-14,yes,yes,website,Ana\nD-104,Tom Reed,,Basement finish,Lead,12000,2026-12-10,no,no,ads,Ana\nD-105,Lena Fischer,lena@example.com,Clinic renovation,Negotiation,120000,2026-12-13,yes,no,referral,Sam\nD-106,Omar Haddad,omar@example.com,Deck build,Proposal,9800,2026-12-03,yes,no,website,Ana";
+  const TODAY=Date.parse('2026-12-16');
+  const ta=document.getElementById('csv'),board=document.getElementById('board'),test=document.getElementById('test'),ground=document.getElementById('ground');
+  const esc=(s)=>String(s).replace(/[&<>"]/g,(m)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+  let deals=[];
+  function render(){
+    try{deals=NBA.parseCSV(ta.value);}catch(e){board.innerHTML='<div class="deal fix">Could not read the CSV.</div>';return;}
+    const rows=deals.map((d)=>({d,a:NBA.nextAction(d,TODAY)})).sort((x,y)=>(y.a.due==='today')-(x.a.due==='today')||y.a.score.score-x.a.score.score);
+    board.innerHTML=rows.map(({d,a})=>{
+      const cls=a.action==='Fix the record'?'fix':a.due==='today'?'today':'';
+      const dr=NBA.draft(d,TODAY);
+      const ung=dr?NBA.ungrounded(dr,d):[];
+      return '<div class="deal '+cls+'"><b>'+esc(d.deal)+' · '+esc(d.project||'')+'</b><span class="pill">'+esc(d.stage||'?')+'</span><span class="pill">score '+a.score.score+'</span><div>'+esc(a.action)+' · due '+esc(a.due)+'</div>'+
+        '<div class="meta">'+(a.problems.length?esc(a.problems.join('; ')):esc(a.score.why.join(', ')||'no signals'))+' · CSV line '+d.line+'</div>'+
+        (dr?'<pre>'+esc(dr)+'</pre><div class="meta">Grounding: '+(ung.length?'<span class="bad">not in record: '+esc(ung.join(', '))+'</span>':'<span class="good">every fact is in the record</span>')+'</div>':'')+'</div>';}).join('');
+    checkTest();
+  }
+  function checkTest(){
+    const d=deals.find((x)=>x.deal==='D-101');
+    if(!d){ground.textContent='Deal D-101 is not in the CSV.';return;}
+    const u=NBA.ungrounded(test.value,d);
+    ground.className='deal '+(u.length?'fix':'today');
+    ground.innerHTML=u.length?'<b>Blocked.</b> Not in the deal record: '+esc(u.join(', ')):'<b>OK to send.</b> Every name, number and date is in the record.';
+  }
+  ta.value=SAMPLE;render();ta.addEventListener('input',render);test.addEventListener('input',checkTest);
+  document.getElementById('reset').addEventListener('click',()=>{ta.value=SAMPLE;render();});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+deal,contact,email,project,stage,value,last_touch,opened_last,replied,source,owner
+D-101,Maria Lopez,maria@example.com,Kitchen remodel,Estimate,18500,2026-12-08,yes,no,referral,Sam
+D-102,James Carter,james@example.com,Office fit-out,Proposal,64000,2026-11-20,no,no,website,Sam
+D-103,Priya Shah,priya@example.com,Roof repair,Contacted,7200,2026-12-14,yes,yes,website,Ana
+D-104,Tom Reed,,Basement finish,Lead,12000,2026-12-10,no,no,ads,Ana
+D-105,Lena Fischer,lena@example.com,Clinic renovation,Negotiation,120000,2026-12-13,yes,no,referral,Sam
+D-106,Omar Haddad,omar@example.com,Deck build,Proposal,9800,2026-12-03,yes,no,website,Ana
