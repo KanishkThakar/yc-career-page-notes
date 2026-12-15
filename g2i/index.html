@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Developer Health Fund link on 27 of G2i’s 28 pages doesn’t open · a job sample by Kanishk Thakar</title>
+<meta name="description" content="g2i.co’s footer links “Developer Health Fund” to https://www.developerhealth.org/, which fails the TLS handshake; the bare domain returns 403. A CI link check that catches it, and an Expo/EAS OTA-or-store-build decider for the DevOps Engineer (Mobile & Web) contract.">
+<meta property="og:title" content="G2i’s Developer Health Fund link doesn’t open">
+<meta property="og:description" content="27 of 28 pages, one dead footer link. A GitHub Actions link check, and an EAS release decider.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/g2i/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f0f0f;--char:#111827;--g7:#374151;--g5:#4b5563;--g3:#d1d5db;--g2:#e5e7eb;--paper:#fff;--mint:#31ee89;--mintd:#0d7a3e;--red:#ff513f;--redd:#b42318;--body:Inter,system-ui,sans-serif;--display:'Inter Tight',Inter,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--r:10px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--body);overflow-x:hidden}
+a{color:var(--mintd);text-underline-offset:3px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+.bar{background:var(--ink);color:#c0bcbc;font:12px/1.5 var(--mono);padding:.6rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.2rem 0 2.8rem;background:var(--ink);color:#f3f4f6}
+header.hero a{color:var(--mint)}
+blockquote{margin:0 0 1.6rem;padding:.9rem 1.1rem;border-left:3px solid var(--mint);background:#1a1a1a;border-radius:6px;font:13px/1.65 var(--mono);color:#fff;overflow-wrap:anywhere}
+blockquote cite{display:block;font:normal 12px var(--body);margin-top:.45rem;color:#a6a2a2}
+h1,h2{font-family:var(--display);font-weight:700;letter-spacing:-.025em}
+h1{font-size:clamp(2rem,5.6vw,3.3rem);line-height:1.05;margin:.2rem 0 1rem;color:#fff}
+h1 .m{color:var(--mint)}
+h2{font-size:clamp(1.45rem,3.8vw,2.2rem);line-height:1.12;margin:0 0 .8rem;color:var(--char)}
+h3{font:700 1rem var(--display);margin:0 0 .35rem;color:var(--char)}
+.lead{font-size:1.05rem;max-width:48rem;color:#d1d5db}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:999px;background:var(--mint);color:var(--ink);font:700 .9rem var(--body);text-decoration:none;border:1px solid var(--mint);cursor:pointer}
+.btn.ghost{background:transparent;color:#fff;border-color:#4b5563}
+.light .btn.ghost{color:var(--ink);border-color:var(--g3)}
+:focus-visible{outline:3px solid var(--mintd);outline-offset:2px}
+section{padding:2.8rem 0;border-top:1px solid var(--g2)}
+.kicker{font:12px/1.4 var(--mono);color:var(--mintd);letter-spacing:.06em;text-transform:uppercase;margin:0 0 .6rem;font-weight:600}
+.hero .kicker{color:var(--mint)}
+.strip{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{border:1px solid var(--g2);border-radius:var(--r);padding:1rem 1.1rem;background:#fff;min-width:0}
+.card .n{font:11px/1.4 var(--mono);color:var(--g5);text-transform:uppercase;letter-spacing:.05em}
+code,.mono{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+.shot{font:12.5px/1.6 var(--mono);background:#f6f6f6;border-radius:6px;padding:.7rem;overflow-wrap:anywhere;margin:.5rem 0;white-space:pre-wrap}
+.bad{color:var(--redd);font-weight:700}.good{color:var(--mintd);font-weight:700}
+pre{background:var(--ink);color:#e5e7eb;border-radius:var(--r);padding:1rem;overflow-x:auto;font:12px/1.6 var(--mono);max-width:100%}
+.tbl{overflow-x:auto;border:1px solid var(--g2);border-radius:var(--r);margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:34rem}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--g2);vertical-align:top}
+th{font:11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--g5);background:#fafafa}
+details{border:1px solid var(--g2);border-radius:var(--r);padding:.75rem 1rem;margin:.8rem 0;background:#fafafa}
+summary{cursor:pointer;font-weight:700}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.3rem 0}
+.demo{border:1px solid var(--g2);border-radius:var(--r);padding:1.1rem;margin-top:1rem;background:#fafafa}
+.grid2{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+label{font:600 12px var(--mono);display:block;margin:.2rem 0 .35rem;color:var(--g5);text-transform:uppercase;letter-spacing:.05em}
+textarea,select{width:100%;padding:.6rem;border:1px solid var(--g3);border-radius:6px;font:12px/1.55 var(--mono);background:#fff;color:var(--ink)}
+textarea{min-height:11rem;resize:vertical}
+.out{font:12px/1.6 var(--mono);background:var(--ink);color:#e5e7eb;border-radius:6px;padding:.7rem;white-space:pre-wrap;overflow-wrap:anywhere;max-height:22rem;overflow:auto}
+.verdict{font:700 1.15rem var(--display);padding:.6rem .8rem;border-radius:8px;margin:.2rem 0 .6rem}
+.verdict.ota{background:#e7fdf0;color:var(--mintd);border:1px solid #9ff5c6}.verdict.build{background:#fff0ee;color:var(--redd);border:1px solid #ffc4bd}
+.flag{border:1px solid var(--g2);border-left:3px solid var(--g3);border-radius:6px;padding:.45rem .7rem;margin:.35rem 0;font-size:.9rem;background:#fff}
+.flag.native{border-left-color:var(--red)}.flag.js{border-left-color:var(--mint)}.flag.check{border-left-color:#f5b400}
+.flag .src{font:12px var(--mono);color:var(--g5)}
+.cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+.cta{background:var(--ink);color:#d1d5db}.cta h2{color:#fff}.cta a{color:var(--mint)}.cta .btn{color:var(--ink)}
+footer{padding:1.6rem 0 2.4rem;font-size:.85rem;color:var(--g5)}
+@media (max-width:480px){.wrap{padding:0 1rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with G2i</span><span>Kanishk Thakar · 16 Dec 2026 · for DevOps Engineer (Mobile &amp; Web, React Native / Expo)</span></div></div>
+<header class="hero"><div class="wrap">
+<p class="kicker">g2i.co footer · column “Developers Looking”</p>
+<blockquote>&lt;a href="https://www.developerhealth.org/"&gt;Developer Health Fund&lt;/a&gt;<cite>The footer link on g2i.co, read 16 Dec 2026 on 28 pages</cite></blockquote>
+<h1>Click “Developer Health Fund” and the page <span class="m">never opens</span>.</h1>
+<p class="lead">The link is in the footer of 27 of the 28 pages I checked on g2i.co, under the column for developers. <code>https://www.developerhealth.org/</code> fails the TLS handshake, so a browser shows a connection error. The bare domain answers with “403 Forbidden”. Nothing in a deploy would notice, because the site itself builds fine. I wrote a link check that runs in GitHub Actions and fails on exactly this. For the contract itself I built a small release tool: paste what changed in the Expo app and it tells you whether it can ship as an EAS Update or needs a store build.</p>
+<div class="btns"><a class="btn" href="#demo">Try the release decider</a><a class="btn ghost" href="#found">See the link evidence</a></div>
+</div></header>
+
+<section id="evidence" class="light"><div class="wrap">
+<p class="kicker">Live evidence · 16 Dec 2026, ~01:35 IST · 1 link, 27 pages</p>
+<div class="strip">
+<div class="card"><div class="n">https://www.developerhealth.org/ · curl (LibreSSL)</div><div class="shot">error:1404B410:SSL routines:
+ST_CONNECT:<span class="bad">sslv3 alert handshake failure</span></div></div>
+<div class="card"><div class="n">Same URL · openssl s_client and Python (OpenSSL 3)</div><div class="shot">tls alert handshake failure
+SSL alert number <span class="bad">40</span></div><p style="margin:.3rem 0 0;font-size:.88rem;color:var(--g5)">DNS points www at <code>proxy-ssl.webflow.com</code>: the hostname has no certificate there.</p></div>
+<div class="card"><div class="n">https://developerhealth.org/ (no www)</div><div class="shot">HTTP/1.1 <span class="bad">403 Forbidden</span>
+openresty</div><p style="margin:.3rem 0 0;font-size:.88rem;color:var(--g5)">And <code>http://www…</code> 301s straight back to the failing https URL.</p></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>28 pages. 47 links. One footer link dead on 27 of them.</h2>
+<p>I started where a developer would: the homepage, then the talent and role pages, then the footer. I collected every absolute link on the 28 g2i.co pages the homepage links to and fetched each one, four at a time. 44 of 47 load. The Developer Health Fund link fails on every page that has it, from three different TLS clients. The “DevHealth OS” link next to it works (200), so the footer has one good and one dead link to what looks like the same program.</p>
+<p>The other two failures are smaller. A case study links an invisible anchor to <code>g2i.netlify.app/hire</code>, an old host that returns 404. One image on basehub.earth reset the connection once and loaded on retry, so I don’t count it.</p>
+<div class="tbl"><table>
+<thead><tr><th>Checked 16 Dec 2026</th><th>Developer Health Fund (footer)</th><th>DevHealth OS (next to it)</th></tr></thead>
+<tbody>
+<tr><td>URL</td><td><code>https://www.developerhealth.org/</code></td><td><code>https://www.devhealthos.com/</code></td></tr>
+<tr><td>Result</td><td class="bad">TLS handshake failure (alert 40)</td><td class="good">200</td></tr>
+<tr><td>Without www</td><td class="bad">403 Forbidden</td><td>—</td></tr>
+<tr><td>Pages that link it</td><td>27 of 28</td><td>27 of 28</td></tr>
+<tr><td>Caught by a normal build</td><td class="bad">no</td><td>—</td></tr>
+</tbody></table></div>
+<details><summary>Full audit of g2i.co (28 pages, passive only)</summary>
+<ul>
+<li><b>Routing:</b> 28 of 28 pages return 200. <code>g2i.co</code> 308s to <code>www.g2i.co</code>. Unknown paths return a real 404 with <code>noindex</code>.</li>
+<li><b>Crawl files:</b> <code>/robots.txt</code> and <code>/sitemap.xml</code> both return 404, so search engines get no sitemap.</li>
+<li><b>Metadata:</b> 0 of 28 pages have a canonical tag. The privacy policy and both terms pages reuse the homepage’s title and description (“G2i | Hire World Class Engineers”), so 4 pages share one title. 4 case studies and /hire have no meta description. /hire has no &lt;h1&gt;. og:title is just “G2i” on 27 of 28 pages.</li>
+<li><b>Homepage:</b> 161 KB of HTML, 1 &lt;h1&gt;, 39 of 39 images have alt text. <code>lang="en"</code> is set.</li>
+<li><b>Headers (passive):</b> Vercel. HSTS (2 years) is present. CSP, X-Frame-Options and Referrer-Policy are absent.</li>
+</ul></details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Fix the link, then make CI check every link.</h2>
+<p>Right now: either reconnect <code>www.developerhealth.org</code> in its Webflow project so a certificate is issued, or point the footer at a URL that loads. Then add a scheduled GitHub Actions job that fetches every page linked from the homepage and fails if any link on them doesn’t return 200. It runs after deploy and once a day, because the links that break are usually other people’s sites.</p>
+<p>This leaves the site, the build and the deploy alone. It only reads pages and reports. It takes about a minute for 28 pages at four requests at a time.</p>
+<pre># .github/workflows/link-check.yml
+name: link-check
+on:
+  deployment_status:
+  schedule: [{ cron: "30 3 * * *" }]
+jobs:
+  links:
+    if: github.event_name == 'schedule' || github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python3 scripts/check_links.py $(cat scripts/pages.txt)</pre>
+<pre>$ python3 check_links.py $(cat pages.txt)        # 28 g2i.co pages, today
+FAIL  https://www.developerhealth.org/  ->  URLError: [SSL: TLS_ALERT_HANDSHAKE_FAILURE]  (on 27 of 28 pages)
+FAIL  https://g2i.netlify.app/hire?__hstc=…  ->  404  (on 1 of 28 pages)
+checked 47 links on 28 pages: pass 44, fail 3     # third was a one-off reset, passed on retry
+exit 1</pre>
+<p>One line after the fix: <code>curl -sI https://www.developerhealth.org/ | head -1</code> should print a 200 or a 301, not a TLS error. <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/g2i">Code</a>.</p>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>What changed in. EAS Update or store build out.</h2>
+<p>The role owns Expo/EAS releases, OTA updates and versioning for a React Native app that talks to sensors. The question that comes up every release is simple and easy to get wrong: can this go out as an update, or does it need a new binary through App Store Connect and Google Play? Paste the changed files and dependency diff. The tool sorts each line into JS-only or native, picks the answer under your runtimeVersion policy, and writes the commands. The sample adds a Bluetooth package on purpose. It runs in your browser and nothing is uploaded.</p>
+<div class="demo">
+<div class="grid2">
+<div>
+<label for="files">Changed files (git diff --name-only)</label><textarea id="files" spellcheck="false"></textarea>
+<label for="deps" style="margin-top:.7rem">package.json dependency diff</label><textarea id="deps" spellcheck="false" style="min-height:7rem"></textarea>
+<label for="policy" style="margin-top:.7rem">runtimeVersion policy</label>
+<select id="policy"><option value="appVersion">appVersion</option><option value="fingerprint">fingerprint</option><option value="nativeVersion">nativeVersion</option></select>
+<div class="btns" style="margin-top:.6rem"><button class="btn" id="jsonly" type="button">Drop the native change</button><button class="btn ghost" id="reset" type="button" style="color:var(--ink);border-color:var(--g3)">Reset sample</button></div>
+</div>
+<div>
+<label>Verdict</label><div id="verdict" class="verdict" aria-live="polite"></div>
+<label>Why</label><div id="why"></div>
+<label style="margin-top:.8rem">Commands</label><div class="out" id="cmds"></div>
+</div>
+</div>
+</div>
+<p><b>How it works.</b> Each changed path is matched against what goes into the native binary: <code>ios/</code>, <code>android/</code>, <code>app.json</code> or <code>app.config.*</code> (plugins, permissions, infoPlist), <code>eas.json</code> build profiles, Podfiles and Gradle files. Everything else under the JS bundle and assets is update-safe. Added, removed or upgraded packages are native if they are <code>expo-*</code> or <code>react-native-*</code> modules, or on a short list of known native SDKs. A package it doesn’t recognise is marked “check”, never assumed safe. With <code>appVersion</code> or <code>nativeVersion</code>, a native change means bumping the version yourself. With <code>fingerprint</code> the runtime changes on its own, and the tool warns that old binaries will stop receiving updates.</p>
+</div></section>
+
+<section id="fit"><div class="wrap">
+<p class="kicker">DevOps Engineer (Mobile &amp; Web) · remote</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. The stack in this post is mostly the one I already work in.</p>
+<div class="cards">
+<div class="card"><h3>Expo, React Native, Next.js</h3><p>At Taiuo Tech I build FastAPI + Next.js + Expo skin-analysis workflows for US clients, including the photo-quality gates that run before an image is accepted.</p></div>
+<div class="card"><h3>GitHub Actions, automated testing and release checks</h3><p>This page’s link check is the kind of job I write: one script, a clear pass/fail count, and an exit code CI can act on.</p></div>
+<div class="card"><h3>Troubleshoot build and deployment failures</h3><p>I debug real-time pipelines end to end. My on-device speech-to-speech system streams 24 kHz PCM over WebSockets with interruption handling, so I’m used to failures that only show up in production.</p></div>
+<div class="card"><h3>Sensor systems connected to apps</h3><p>I come from electronics (Diploma in EEC) and now study Data Science, so devices feeding an app is familiar ground.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US/EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the link check running this week?</h2>
+<p>I can ship the workflow, fix the footer link, and then take over the EAS release checklist. <a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a></p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar@gmail.com">Email Kanishk</a><a class="btn ghost" href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/g2i">See the code</a></div>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with G2i.</div></footer>
+
+<script>
+const FILES=`src/screens/Leaderboard.tsx
+src/hooks/useDrillTimer.ts
+assets/badges/streak-7.png
+app.json
+src/ble/sensorClient.ts`;
+const DEPS=`+ "react-native-ble-plx": "^3.2.1"
+~ "date-fns": "3.6.0" -> "4.1.0"`;
+const NATIVE_SDK=/^(react-native-[\w.-]+|expo-[\w.-]+|@react-native-[\w-]+\/.+|@react-native-firebase\/.+|@sentry\/react-native|@shopify\/react-native-skia|@stripe\/stripe-react-native|lottie-react-native|onesignal-expo-plugin)$/;
+const JS_ONLY=/^(date-fns|lodash|zod|axios|dayjs|zustand|jotai|@tanstack\/react-query|react-hook-form|clsx|uuid|immer)$/;
+const $=id=>document.getElementById(id);
+function classifyFile(p){
+ if(/^(ios|android)\//.test(p))return['native',`${p}: native project file`];
+ if(/^app\.(json|config\.(js|ts))$/.test(p))return['native',`${p}: plugins, permissions and infoPlist live here; treat as native unless only JS-read fields changed`];
+ if(/(^|\/)(Podfile(\.lock)?|build\.gradle|gradle\.properties|AndroidManifest\.xml|Info\.plist)$/.test(p))return['native',`${p}: native build config`];
+ if(/^eas\.json$/.test(p))return['check',`${p}: build profiles; doesn't change JS, but check channel/runtime settings`];
+ if(/\.(tsx?|jsx?|json|png|jpe?g|svg|ttf|otf|lottie|mp3|wav)$/.test(p))return['js',`${p}: bundle or asset, update-safe`];
+ return['check',`${p}: unknown type, check by hand`];
+}
+function classifyDep(line){
+ const m=line.match(/^\s*([+\-~])\s*"([^"]+)"/);if(!m)return null;
+ const [_,op,name]=m;const verb={'+':'added','-':'removed','~':'changed'}[op];
+ if(NATIVE_SDK.test(name))return['native',`${name} ${verb}: has native code`];
+ if(JS_ONLY.test(name))return['js',`${name} ${verb}: pure JS`];
+ return['check',`${name} ${verb}: not on either list, check for ios/ or android/ folders in the package`];
+}
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function run(){
+ const items=[];
+ $('files').value.split('\n').map(s=>s.trim()).filter(Boolean).forEach(p=>items.push(classifyFile(p)));
+ $('deps').value.split('\n').map(classifyDep).filter(Boolean).forEach(x=>items.push(x));
+ const nat=items.filter(i=>i[0]==='native'),chk=items.filter(i=>i[0]==='check');const pol=$('policy').value;
+ const v=$('verdict');let cmds;
+ if(nat.length){
+  v.className='verdict build';v.textContent=`Store build needed · ${nat.length} native change${nat.length>1?'s':''}`;
+  cmds=(pol==='fingerprint'?`# fingerprint policy: runtime hash changes on its own.\n# Binaries already in the stores stop getting updates on this channel.\n`:`# ${pol} policy: bump it, or old binaries get a bundle they can't run\n# app.json → "version": "1.4.0" (was 1.3.x)\n`)+
+  `eas build --platform all --profile production   # autoIncrement buildNumber / versionCode\neas submit --platform ios --latest\neas submit --platform android --latest\n# after both are approved:\neas update --channel production --message "first update on the new runtime"`;
+ }else{
+  v.className='verdict ota';v.textContent=chk.length?`EAS Update OK · ${chk.length} line${chk.length>1?'s':''} to check first`:'EAS Update OK · JS and assets only';
+  cmds=`eas update --channel production --message "Leaderboard + drill timer"\n# same runtimeVersion as the live binaries, so they pick it up on next launch\n# roll out gradually if your plan supports it:\n# eas update --channel production --rollout-percentage 10`;
+ }
+ const order={native:0,check:1,js:2};
+ $('why').innerHTML=items.sort((a,b)=>order[a[0]]-order[b[0]]).map(i=>`<div class="flag ${i[0]}"><b>${i[0]==='native'?'NATIVE':i[0]==='check'?'CHECK':'JS'}</b> ${esc(i[1])}</div>`).join('');
+ $('cmds').textContent=cmds;
+}
+function reset(){$('files').value=FILES;$('deps').value=DEPS;run()}
+$('jsonly').onclick=()=>{$('files').value=FILES.split('\n').filter(l=>!/^app\.json$|ble/.test(l)).join('\n');$('deps').value=DEPS.split('\n').filter(l=>!/ble-plx/.test(l)).join('\n');run()};
+$('reset').onclick=reset;['files','deps','policy'].forEach(id=>$(id).addEventListener('input',run));reset();
+</script>
+</body>
+</html>
