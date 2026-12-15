@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sherlock’s India engineer role is missing from its own sitemap · a job sample by Kanishk Thakar</title>
+<meta name="description" content="sherlockforwork.com/sitemap.xml lists 2 pages. The 3 role pages, the general application and the fellowship are not in it, 0 of 3 role pages carry JobPosting data and 0 of 7 pages have og tags. A fix with a CI check, and an in-browser de-identification and release-check demo for the Software Engineer role.">
+<meta property="og:title" content="Sherlock’s India engineer role is missing from its own sitemap">
+<meta property="og:description" content="2 URLs in the sitemap, 7 live pages. Fix, CI check, and a data-room de-identification demo.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/sherlock/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--paper:#f7f6f0;--hero:#eaebf1;--ink:#141518;--text:#2f2f2f;--dim:#727272;--edge:#d4d4d4;--edge2:#c9cfd4;--slate:#526a7a;--green:#1b302a;--bad:#a1261b;--good:#1f6b45;--sans:Geist,system-ui,sans-serif;--serif:Newsreader,Georgia,serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);overflow-x:hidden}
+a{color:var(--ink);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.frame{max-width:72rem;margin:0 auto;border-left:1px dashed var(--edge);border-right:1px dashed var(--edge)}
+.wrap{padding:0 1.25rem;max-width:62rem}
+@media(min-width:640px){.wrap{padding:0 3rem}}
+.bar{border-bottom:1px dashed var(--edge);font:12px/1.5 var(--mono);color:var(--dim);padding:.6rem 0;text-transform:uppercase;letter-spacing:.06em}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap;max-width:none}
+header.hero{background:var(--hero);border-bottom:1px dashed var(--edge2);padding:3.5rem 0 3rem}
+h1,h2{font-family:var(--serif);font-weight:400;color:#000;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2.2rem,6vw,3.9rem);line-height:1.02;margin:.4rem 0 1.1rem}
+h2{font-size:clamp(1.7rem,4.4vw,2.6rem);line-height:1.06;margin:0 0 .9rem}
+h3{font:600 1rem/1.35 var(--sans);color:var(--ink);margin:0 0 .35rem}
+.tag{display:inline-block;border:1px dashed rgba(0,0,0,.25);padding:4px 8px;font:10.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(0,0,0,.6);margin:0 0 1rem}
+blockquote{margin:0 0 1.4rem;padding:1rem 1.2rem;border:1px dashed var(--edge2);background:#fff;color:var(--ink);font:1.15rem/1.45 var(--serif)}
+blockquote cite{display:block;font:normal .8rem var(--mono);color:var(--dim);margin-top:.45rem}
+.lead{font-size:1.08rem;max-width:46rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{display:inline-flex;align-items:center;padding:.7rem 1.2rem;background:var(--ink);color:#fff;font:500 .92rem var(--sans);text-decoration:none;border:1px solid var(--ink);cursor:pointer;border-radius:0}
+.btn.ghost{background:transparent;color:var(--ink)}
+section{padding:3rem 0;border-top:1px dashed var(--edge)}
+.strip{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{border:1px dashed var(--edge2);padding:1rem 1.1rem;background:#fff;min-width:0}
+.card .n{font:11px/1.4 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.07em}
+.shot{font:12.5px/1.6 var(--mono);background:var(--paper);border:1px solid var(--edge);padding:.7rem;overflow-wrap:anywhere;margin:.55rem 0 0}
+.bad{color:var(--bad);font-weight:600}.good{color:var(--good);font-weight:600}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+pre{background:#141518;color:#e9e9e4;padding:1rem;overflow-x:auto;font:12.5px/1.6 var(--mono);max-width:100%;margin:1rem 0}
+.tbl{overflow-x:auto;border:1px dashed var(--edge2);margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:38rem}
+th,td{text-align:left;padding:.6rem .75rem;border-bottom:1px dashed var(--edge);vertical-align:top}
+th{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--dim);background:var(--paper)}
+details{border:1px dashed var(--edge2);padding:.8rem 1rem;margin:1rem 0;background:var(--paper)}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details li{margin:.35rem 0}
+.grid2{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));margin-top:1rem}
+label{display:block;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--dim);margin:0 0 .4rem}
+textarea,input[type=text]{width:100%;padding:.7rem;border:1px solid var(--edge);background:var(--paper);color:var(--ink);font:12px/1.55 var(--mono);border-radius:0}
+textarea{min-height:20rem;resize:vertical}
+.rec{border:1px dashed var(--edge2);border-left:3px solid var(--good);background:#fff;padding:.7rem .85rem;margin:.55rem 0;font-size:.92rem}
+.rec.hold{border-left-color:var(--bad)}
+.rec pre{margin:.5rem 0 0;white-space:pre-wrap;background:var(--paper);color:var(--ink);border:1px solid var(--edge)}
+.rec .meta{color:var(--dim);font:12px var(--mono)}
+.sum{font:13px/1.5 var(--mono);color:var(--ink);padding:.6rem .8rem;border:1px solid var(--edge);background:var(--hero)}
+.cards{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+.cta{background:var(--hero)}
+footer{padding:1.6rem 0 2.4rem;font:12.5px/1.6 var(--mono);color:var(--dim);border-top:1px dashed var(--edge)}
+</style>
+</head>
+<body>
+<div class="frame">
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Sherlock</span><span>Kanishk Thakar · 16 Dec 2026 · for Software Engineer, Generalist (Remote, India)</span></div></div>
+
+<header class="hero"><div class="wrap">
+<p class="tag">sherlockforwork.com/careers · hiring pages</p>
+<blockquote>“We hire on ability and past work, not titles or years of experience.”<cite>Sherlock careers page, read 16 Dec 2026</cite></blockquote>
+<h1>Your India engineer role isn’t in your sitemap. Google can’t read it as a job.</h1>
+<p class="lead">Your sitemap lists 2 pages: the home page and /careers. The 3 role pages, the general application and the fellowship page are not in it. None of the 3 role pages carries JobPosting data, so Google’s job results have nothing to show, and none of your 7 pages has og tags, so a shared role link has no title card. The Wellfound post for this role also sends people to <code>/careers#apply</code>, an anchor that doesn’t exist on that page. I wrote the fix and a CI check that fails until all of it is in place. For the job itself I built a small data-room tool that de-identifies records with consistent tokens and holds anything not ready to release.</p>
+<div class="btns"><a class="btn" href="#demo">Try the release check</a><a class="btn ghost" href="#found">See the sitemap gap</a></div>
+</div></header>
+
+<section id="evidence"><div class="wrap">
+<p class="tag">Live evidence · 16 Dec 2026, ~02:15 IST · checked twice</p>
+<div class="strip">
+<div class="card"><div class="n">1 of 3 · sitemap</div><div class="shot">GET /sitemap.xml → 200<br>&lt;loc&gt; entries: <span class="bad">2</span><br>/ · /careers</div></div>
+<div class="card"><div class="n">2 of 3 · the role page</div><div class="shot">GET /careers/software-engineer → 200<br>in sitemap: <span class="bad">no</span><br>ld+json blocks: <span class="bad">0</span> · og: tags: <span class="bad">0</span></div></div>
+<div class="card"><div class="n">3 of 3 · Wellfound apply link</div><div class="shot">“To apply: sherlockforwork.com/careers#apply”<br>ids on /careers: careers, roles, why-title…<br>id="apply": <span class="bad">not on /careers</span> (it’s on the role page)</div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="tag">What I found</p>
+<h2>Seven pages. Two in the sitemap. Zero job records.</h2>
+<p>I followed every internal link from your home page and /careers: 7 pages, all 200. Your robots.txt points search engines at a sitemap that lists only 2 of them. The pages that do the hiring, the Software Engineer (India), Forward Deployed Engineer and Founding Go-to-Market roles, plus the general application and the Data Markets Fellowship, are reachable by link but never declared. Google’s job search reads a JobPosting block on the page itself; none of the 3 role pages has one, so “software engineer remote India contract” has nothing from Sherlock to show. The pay, contract type and “Remote (India)” rule are already written on the page. They only need to be in a form machines read.</p>
+<div class="tbl"><table>
+<thead><tr><th>Checked 16 Dec 2026</th><th>In sitemap</th><th>JobPosting</th><th>og:title / og:url</th></tr></thead>
+<tbody>
+<tr><td><code>/</code></td><td class="good">yes</td><td>—</td><td class="bad">no</td></tr>
+<tr><td><code>/careers</code></td><td class="good">yes</td><td>—</td><td class="bad">no</td></tr>
+<tr><td><code>/careers/software-engineer</code></td><td class="bad">no</td><td class="bad">none</td><td class="bad">no</td></tr>
+<tr><td><code>/careers/forward-deployed-engineer</code></td><td class="bad">no</td><td class="bad">none</td><td class="bad">no</td></tr>
+<tr><td><code>/careers/founding-go-to-market</code></td><td class="bad">no</td><td class="bad">none</td><td class="bad">no</td></tr>
+<tr><td><code>/careers/general</code></td><td class="bad">no</td><td>—</td><td class="bad">no</td></tr>
+<tr><td><code>/fellowship</code></td><td class="bad">no</td><td>—</td><td class="bad">no</td></tr>
+<tr><td><b>Count</b></td><td>2 of 7</td><td>0 of 3</td><td>0 of 7</td></tr>
+</tbody></table></div>
+<p style="font-size:.9rem;color:var(--dim)">Checked twice: a link crawl at ~02:05 IST and a second run of the check script below at ~02:14 IST, both from a plain HTTP client. The role pages are static HTML on Vercel (last-modified 8 Dec 2026), so what a crawler sees is what I saw.</p>
+<details><summary>Full audit of sherlockforwork.com (7 of 7 reachable pages, passive only)</summary>
+<ul>
+<li><b>Routing:</b> 7 of 7 pages return 200. An unknown path returns a real 404. http → https is a 308. <code>www.sherlockforwork.com</code> serves the home page with a 200 instead of redirecting, and the home page has no canonical tag (the other 6 have a self-canonical), so the www copy has nothing pointing it home.</li>
+<li><b>Sitemap and robots:</b> robots.txt allows everything except <code>/api/</code> and names the sitemap. The sitemap has 2 of 7 pages.</li>
+<li><b>Metadata:</b> 7 of 7 have a unique title and a description. 0 of 7 have og:title, og:url or og:image. 0 JSON-LD blocks on any page.</li>
+<li><b>Links:</b> every internal link resolves (7 unique pages). The “Email Sherlock” and partnership links open <code>mailto:</code> to an address on a sibling domain, which I left alone.</li>
+<li><b>Accessibility basics:</b> <code>lang="en"</code> on 7 of 7; 177 of 177 img tags have alt text; every form input sits inside or is tied to a label; one h1 per page.</li>
+<li><b>Performance:</b> home page is 137 KB of HTML (18 KB compressed) with 3 external scripts; role pages are 33–37 KB.</li>
+<li><b>Headers (passive):</b> Vercel. HSTS is set (2 years). No Content-Security-Policy, X-Frame-Options, Referrer-Policy or Permissions-Policy headers on the pages I fetched, and no security.txt.</li>
+<li><b>Apply form (read, not submitted):</b> 8 required inputs, a hidden honeypot field, a 4 MB résumé limit, and a clear “Received” state.</li>
+</ul></details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="tag">The fix</p>
+<h2>List every hiring page, and tag each role as a job.</h2>
+<p>Add the 5 missing URLs to the sitemap, put a JobPosting block and four og tags in the head of each role page, and point the Wellfound post at <code>/careers/software-engineer#apply</code>, where the form actually lives. The JobPosting uses only facts already on your page: Remote (India), contract, $15 per hour, any experience level.</p>
+<p>This leaves alone your page design, the apply form, robots.txt and the home page content. It adds no tracking.</p>
+<pre>&lt;!-- /careers/software-engineer: inside &lt;head&gt; --&gt;
+&lt;meta property="og:title" content="Software Engineer, Generalist · Remote (India) · Sherlock"&gt;
+&lt;meta property="og:url" content="https://sherlockforwork.com/careers/software-engineer"&gt;
+&lt;script type="application/ld+json"&gt;
+{ "@context": "https://schema.org", "@type": "JobPosting",
+  "title": "Software Engineer, Generalist", "datePosted": "2026-12-08",
+  "employmentType": "CONTRACTOR", "jobLocationType": "TELECOMMUTE",
+  "applicantLocationRequirements": { "@type": "Country", "name": "India" },
+  "baseSalary": { "@type": "MonetaryAmount", "currency": "USD",
+    "value": { "@type": "QuantitativeValue", "value": 15, "unitText": "HOUR" } },
+  "hiringOrganization": { "@type": "Organization", "name": "Sherlock",
+    "sameAs": "https://sherlockforwork.com" },
+  "description": "&lt;p&gt;Document ingestion, data rooms, validation …&lt;/p&gt;",
+  "directApply": true }
+&lt;/script&gt;</pre>
+<pre>$ node check-hiring-pages.mjs https://sherlockforwork.com     # today
+FAIL /careers  (no og:title, no og:url)
+FAIL /careers/software-engineer  (not in sitemap, no og:title, no og:url, no JobPosting JSON-LD)
+FAIL /careers/forward-deployed-engineer  (not in sitemap, no og:title, no og:url, no JobPosting JSON-LD)
+FAIL /careers/founding-go-to-market  (not in sitemap, no og:title, no og:url, no JobPosting JSON-LD)
+FAIL /fellowship  (not in sitemap, no og:title, no og:url)
+FAIL /careers/general  (not in sitemap, no og:title, no og:url)
+sitemap urls 2 · hiring pages 6: ok 0, fail 6
+$ node test.js                                                # the demo below
+pass 18, fail 0</pre>
+<p>One check after deploy: <code>curl -s https://sherlockforwork.com/sitemap.xml | grep -c '&lt;loc&gt;'</code> should print 7. Today it prints 2. Full <a href="https://github.com/kanishkthakar/yc-career-page-notes/blob/main/sherlock/sitemap.xml">sitemap</a>, <a href="https://github.com/kanishkthakar/yc-career-page-notes/blob/main/sherlock/software-engineer-head.html">head block</a> and <a href="https://github.com/kanishkthakar/yc-career-page-notes/blob/main/sherlock/check-hiring-pages.mjs">CI check</a>.</p>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="tag">For the job itself</p>
+<h2>A data room in. Redacted records and a release verdict out.</h2>
+<p>Your role page lists the work: ingest documents, turn files into structured data rooms, check records are complete, and remove personal and confidential details while keeping the data useful. This is a small version of that pipeline. Paste records separated by <code>---</code>, list the client names and codenames that must not leave, and each record gets redacted and either released or held with a reason. The records are made up. It runs in your browser and nothing is uploaded.</p>
+<div class="grid2">
+<div><label for="room">Data room (records separated by ---)</label><textarea id="room" spellcheck="false"></textarea>
+<label for="terms" style="margin-top:.9rem">Confidential terms (comma-separated)</label><input type="text" id="terms" value="Northwind, Project Larkspur">
+<div class="btns" style="margin-top:.7rem"><button class="btn ghost" id="reset" type="button">Reset sample</button></div></div>
+<div><label>Release check</label><div id="sum" class="sum" aria-live="polite"></div><div id="out"></div></div>
+</div>
+<p><b>How it works.</b> Structured identifiers go first: emails, card numbers (only if they pass the Luhn check, so an order number survives), Aadhaar, PAN, SSN, IBAN, phone numbers and IPs. Then your confidential terms, then people named after a title (Mr, Dr) or on a From/To/Owner line. The same value always gets the same token across the whole room, so [PERSON_1] in a memo is still [PERSON_1] in the ticket and the record keeps its meaning. Amounts and dates stay. Each record is then checked against its type (a memo needs a date and subject, an invoice a date and amount, a ticket a status and date), and the redacted text is scanned again. Anything with a gap, an unknown type or a leftover identifier is held, not guessed.</p>
+</div></section>
+
+<section id="fit"><div class="wrap">
+<p class="tag">Software Engineer, Generalist · remote</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. Most of what I build turns messy documents and model output into records someone can trust.</p>
+<div class="cards">
+<div class="card"><h3>Document ingestion and parsing</h3><p>I built NyayaLens, OCR pipelines on PaddleOCR, OpenCV and FastAPI that pull text and structure out of scanned documents.</p></div>
+<div class="card"><h3>Use LLMs to classify, tag and organize records</h3><p>At Taiuo Tech I put structured response validation between models and the app, so a reply that doesn’t fit the schema never reaches a user.</p></div>
+<div class="card"><h3>Quality and validation</h3><p>My exam timetable generator reads spreadsheets with an LLM-assisted reading plan, then an independent validator checks every result before it’s used. This page ships an 18-test demo and a CI check.</p></div>
+<div class="card"><h3>Python or TypeScript, across the stack</h3><p>I build FastAPI + Next.js + Expo workflows for US clients at Taiuo Tech, from the API to the screens.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>I can overlap with US Pacific hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want every hiring page listed and tagged this week?</h2>
+<p>I can ship the sitemap and JobPosting blocks, put the check in CI, and start on the ingestion and release pipeline.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a><a class="btn ghost" href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/sherlock">See the code</a></div>
+</div></section>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Sherlock. Sherlock did not commission or review it.</div></footer>
+</div>
+<script>
+// De-identify a small data room and decide which records are ready to release.
+// Same value -> same token across the whole room, so who-said-what survives redaction.
+(function (root) {
+  function luhn(d) {
+    let s = 0, alt = false;
+    for (let i = d.length - 1; i >= 0; i--) {
+      let n = +d[i];
+      if (alt) { n *= 2; if (n > 9) n -= 9; }
+      s += n; alt = !alt;
+    }
+    return s % 10 === 0;
+  }
+  const RULES = [
+    { kind: 'EMAIL', re: /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g },
+    { kind: 'CARD', re: /\b(?:\d[ -]?){13,19}\b/g, ok: (v) => luhn(v.replace(/\D/g, '')) },
+    { kind: 'AADHAAR', re: /(?<!\d[ -]?)\d{4}[ -]\d{4}[ -]\d{4}(?![ -]?\d)/g },
+    { kind: 'PAN', re: /\b[A-Z]{5}\d{4}[A-Z]\b/g },
+    { kind: 'SSN', re: /\b\d{3}-\d{2}-\d{4}\b/g },
+    { kind: 'IBAN', re: /\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}(?: ?[A-Z0-9]{1,3})?\b/g },
+    { kind: 'PHONE', re: /(?<!\d[ -]?)(?:\+\d{1,3}[ -]?)?(?:\(\d{3}\)[ -]?|\d{3,5}[ -])\d{3,4}[ -]?\d{3,4}(?![ -]?\d)|\+\d{1,3}[ -]?\d{10}\b/g, ok: (v) => v.replace(/\D/g, '').length >= 10 },
+    { kind: 'IP', re: /\b(?:\d{1,3}\.){3}\d{1,3}\b/g },
+    { kind: 'PERSON', re: /\b(?:Mr|Ms|Mrs|Dr)\.? [A-Z][a-z]+(?: [A-Z][a-z]+)?/g },
+    { kind: 'PERSON', re: /^(?:From|To|Cc|Signed|Owner|Reviewer|Contact):[ \t]*([A-Z][a-z]+(?: [A-Z][a-z]+)+)/gm, group: 1 }
+  ];
+  const REQUIRED = {
+    memo: [['date', /\b\d{4}-\d{2}-\d{2}\b/], ['subject', /^subject:/im]],
+    invoice: [['date', /\b\d{4}-\d{2}-\d{2}\b/], ['amount', /(?:USD|\$|INR|₹|EUR|€)\s?\d/]],
+    ticket: [['status', /^status:\s*(open|closed|resolved)/im], ['date', /\b\d{4}-\d{2}-\d{2}\b/]]
+  };
+
+  function parseRoom(text) {
+    return text.split(/^-{3,}\s*$/m).map((b) => b.trim()).filter(Boolean).map((b, i) => {
+      const type = ((b.match(/^type:\s*(\w+)/im) || [])[1] || '').toLowerCase();
+      const id = (b.match(/^id:\s*(\S+)/im) || [])[1] || 'R' + (i + 1);
+      return { id, type, text: b };
+    });
+  }
+
+  function deidentify(records, terms) {
+    const tokens = new Map(), counters = {}, log = [];
+    const tok = (kind, value) => {
+      const key = kind + '|' + value.toLowerCase();
+      if (!tokens.has(key)) { counters[kind] = (counters[kind] || 0) + 1; tokens.set(key, `[${kind}_${counters[kind]}]`); }
+      return tokens.get(key);
+    };
+    const confidential = (terms || []).map((t) => t.trim()).filter(Boolean)
+      .sort((a, b) => b.length - a.length)
+      .map((t) => ({ kind: 'CONFIDENTIAL', re: new RegExp('\\b' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'gi') }));
+    const names = RULES.filter((x) => x.kind === 'PERSON');
+    const rules = RULES.filter((x) => x.kind !== 'PERSON').concat(confidential, names);
+    const out = records.map((r) => {
+      let text = r.text;
+      const found = [];
+      for (const rule of rules) {
+        text = text.replace(rule.re, (m, g1) => {
+          const value = rule.group ? g1 : m;
+          if (/^\[[A-Z]+_\d+\]$/.test(value)) return m;
+          if (rule.ok && !rule.ok(value)) return m;
+          const t = tok(rule.kind, value);
+          found.push({ kind: rule.kind, token: t });
+          return rule.group ? m.replace(value, t) : t;
+        });
+      }
+      const missing = (REQUIRED[r.type] || []).filter(([, re]) => !re.test(r.text)).map(([n]) => n);
+      const reasons = [];
+      if (!REQUIRED[r.type]) reasons.push('unknown record type “' + (r.type || 'none') + '”');
+      if (missing.length) reasons.push('missing ' + missing.join(', '));
+      const leaks = rescan(text);
+      if (leaks.length) reasons.push('re-scan still finds ' + leaks.join(', '));
+      log.push(...found.map((f) => ({ id: r.id, ...f })));
+      return { id: r.id, type: r.type, redacted: text, removed: found.length, verdict: reasons.length ? 'hold' : 'release', reasons };
+    });
+    return { records: out, log, tokenCount: tokens.size };
+  }
+
+  function rescan(text) {
+    const hits = [];
+    for (const rule of RULES) {
+      for (const m of text.matchAll(rule.re)) {
+        const v = rule.group ? m[1] : m[0];
+        if (/\[[A-Z]+_\d+\]/.test(v)) continue;
+        if (rule.ok && !rule.ok(v)) continue;
+        hits.push(rule.kind);
+      }
+    }
+    return [...new Set(hits)];
+  }
+
+  root.Deid = { parseRoom, deidentify, rescan, luhn };
+  if (typeof module !== 'undefined') module.exports = root.Deid;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+(function(){
+var SAMPLE=["id: M-104","type: memo","date: 2026-11-03","subject: Pricing review for Northwind","From: Priya Raman","Mr. Daniel Ortiz wants the Project Larkspur model by Friday.","Reach him at d.ortiz@northwind.example or +1 415 555 0134.","Order 9999 0000 1111 2222 is unrelated and should stay.","---","id: I-207","type: invoice","date: 2026-10-30","Amount: USD 12,400 billed to Northwind.","Card on file 4111 1111 1111 1111, PAN ABCDE1234F.","---","id: T-311","type: ticket","Status: open","d.ortiz@northwind.example reports login errors from 10.2.3.4.","Owner: Priya Raman","---","id: S-012","type: spreadsheet","date: 2026-11-01","Vendor KYC sheet. Aadhaar 1234 5678 9012 on row 4."].join("\n");
+var room=document.getElementById('room'),terms=document.getElementById('terms'),out=document.getElementById('out'),sum=document.getElementById('sum');
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function run(){
+  var recs=Deid.parseRoom(room.value);
+  var r=Deid.deidentify(recs,terms.value.split(','));
+  var rel=r.records.filter(function(x){return x.verdict==='release';}).length;
+  var kinds={};r.log.forEach(function(l){kinds[l.kind]=(kinds[l.kind]||0)+1;});
+  sum.textContent=r.records.length+' records · '+rel+' release · '+(r.records.length-rel)+' hold · '+r.log.length+' values removed as '+r.tokenCount+' tokens ('+Object.keys(kinds).map(function(k){return k.toLowerCase()+' '+kinds[k];}).join(', ')+')';
+  out.innerHTML=r.records.map(function(x){
+    return '<div class="rec '+x.verdict+'"><b>'+esc(x.id)+'</b> <span class="meta">'+esc(x.type||'no type')+' · '+x.removed+' removed</span> · <span class="'+(x.verdict==='release'?'good':'bad')+'">'+x.verdict+'</span>'+(x.reasons.length?'<div class="meta">'+esc(x.reasons.join('; '))+'</div>':'')+'<pre>'+esc(x.redacted)+'</pre></div>';
+  }).join('');
+}
+room.value=SAMPLE;room.addEventListener('input',run);terms.addEventListener('input',run);
+document.getElementById('reset').addEventListener('click',function(){room.value=SAMPLE;terms.value='Northwind, Project Larkspur';run();});
+run();
+})();
+</script>
+</body>
+</html>
