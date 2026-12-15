@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>13 of 25 USDG reserve reports are mostly pictures · a job sample by Kanishk Thakar</title>
+<meta name="description" content="paxos.com/transparency links 335 attestation PDFs. 13 of the 25 USDG reports are mostly scanned images, 6 with no text at all, so their reserve figures cannot be searched, read aloud or loaded into a pipeline. A check, a fix, and a reserve-report reader demo.">
+<meta property="og:title" content="13 of 25 USDG reserve reports are mostly pictures">
+<meta property="og:description" content="335 attestation links checked. 321 pass. 13 USDG reports are mostly images and one PYUSD month has two links with the same label. Fix, check and a reserve-report reader.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/paxos/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1f2013;--blue:#0099ff;--blue2:#0094d8;--band:#f5f6f3;--line:#e2e2e4;--muted:#585855;--soft:#a0a29d;--green:#1f8a4c;--red:#c4321f;--r:12px;--sans:'Geist',Inter,Arial,sans-serif;--mono:'Geist Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 var(--sans);overflow-x:hidden}
+a{color:var(--ink);text-underline-offset:3px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+.bar{background:var(--band);border-bottom:1px solid var(--line);font:12px/1.5 var(--mono);padding:.55rem 0;color:var(--muted)}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{background:var(--ink);color:#fff;padding:3rem 0}
+header .lead{color:#d6d7d1}
+blockquote{margin:0 0 1.5rem;padding:.9rem 1.1rem;border-left:3px solid var(--blue);background:#2a2b1e;border-radius:8px;font:13px/1.65 var(--mono);color:#e9ebe3;overflow-wrap:anywhere}
+blockquote cite{display:block;font:normal 12px var(--sans);margin-top:.45rem;color:var(--soft)}
+h1,h2{font-weight:500;letter-spacing:-.03em}
+h1{font-size:clamp(2rem,5.6vw,3.3rem);line-height:1.05;margin:.2rem 0 1rem}
+h2{font-size:clamp(1.5rem,3.8vw,2.3rem);line-height:1.1;margin:0 0 .8rem}
+h3{font-size:1rem;margin:0 0 .35rem;font-weight:600}
+.lead{font-size:1.05rem;max-width:48rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:999px;background:var(--blue);color:#fff;font:600 .9rem var(--sans);text-decoration:none;border:1px solid var(--blue);cursor:pointer}
+.btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+section{padding:2.8rem 0;border-top:1px solid var(--line)}
+section.band{background:var(--band)}
+.kicker{font:12px/1.4 var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:0 0 .6rem}
+header .kicker{color:#9fd6ff}
+.strip{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem;background:#fff;min-width:0}
+.card .n{font:11px/1.4 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+code,.mono{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+.shot{font:12.5px/1.6 var(--mono);background:var(--band);border-radius:8px;padding:.7rem;overflow-wrap:anywhere;margin:.5rem 0}
+.bad{color:var(--red);font-weight:600}.good{color:var(--green);font-weight:600}
+pre{background:var(--ink);color:#ecede6;border-radius:var(--r);padding:1rem;overflow-x:auto;font:12px/1.6 var(--mono);max-width:100%}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);margin:1rem 0;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:34rem}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--band)}
+td.num{text-align:right;font-family:var(--mono);font-size:.82rem}
+details{border:1px solid var(--line);border-radius:var(--r);padding:.75rem 1rem;margin:.8rem 0;background:#fff}
+summary{cursor:pointer;font-weight:600}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.3rem 0}
+.demo{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;margin-top:1rem}
+.grid2{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+label{font:500 12px var(--mono);display:block;margin:.6rem 0 .25rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+textarea,select{width:100%;padding:.55rem;border:1px solid var(--line);border-radius:8px;font:12px/1.5 var(--mono);background:var(--band);color:var(--ink)}
+textarea{min-height:13rem;resize:vertical;white-space:pre;overflow-x:auto}
+.out{font:12px/1.6 var(--mono);background:var(--band);border-radius:8px;padding:.7rem;white-space:pre-wrap;overflow-wrap:anywhere;min-height:6rem}
+.flag{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;padding:.55rem .8rem;margin:.45rem 0;background:#fff;font-size:.92rem}
+.flag.warn{border-left-color:var(--red)}
+.chart{width:100%;height:auto;display:block;margin-top:.6rem}
+.cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+.cta{background:var(--ink);color:#fff}.cta a{color:#fff}
+.cta .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+footer{padding:1.6rem 0 2.4rem;font-size:.85rem;color:var(--muted)}
+@media (max-width:480px){.wrap{padding:0 1rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Paxos</span><span>Kanishk Thakar · 16 Dec 2026 · for Data Platform Engineer (Remote - India)</span></div></div>
+<header class="hero"><div class="wrap">
+<p class="kicker">paxos.com/transparency · your own words</p>
+<blockquote>“Reserves for each asset are published and attested monthly by leading auditors to ensure full transparency on that backing.”<br>“We make every report available because your money matters.”<cite>paxos.com/transparency and paxos.com/transparency/usdg, read 16 Dec 2026.</cite></blockquote>
+<h1>13 of your 25 USDG reserve reports<br>are mostly pictures of text.</h1>
+<p class="lead">I followed every month link on the five transparency pages: 335 attestation PDFs. 321 open, have text, and are dated the month they sit under. But 13 of the 25 USDG reports are mostly scanned images, and 6 of them (Jan, Feb, Apr, Jun, Jul, Aug 2025) have no text at all. Their reserve figures can’t be searched, read by a screen reader, or loaded by anyone’s pipeline. I wrote a check that finds this, the fix, and a small reserve-report reader for the Data Platform role.</p>
+<div class="btns"><a class="btn" href="#demo">Try the reserve-report reader</a><a class="btn alt" href="#found">See the 14 failing links</a></div>
+</div></header>
+
+<section class="band" id="evidence"><div class="wrap">
+<p class="kicker">Live evidence · two runs on 16 Dec 2026 (01:35 IST, all 335 files; 01:38 IST, fresh downloads of all 65 USDG and PYUSD files), plus OCR</p>
+<div class="strip">
+<div class="card"><div class="n">USDG · Jan 2025 · result 1 of 6 with no text</div><div class="shot">pdftotext → <span class="bad">0 characters</span><br>pages: 7 · images: <span class="bad">7 of 7</span><br>OCR of page 1 → “January 2025”</div><p style="margin:.3rem 0 0;font-size:.88rem">The link is right. The file is a scan, so the numbers inside are invisible to software.</p></div>
+<div class="card"><div class="n">USDG · Jan 2026 · result 1 of 7 “mostly images”</div><div class="shot">pages with text: 1–4 (auditor letter)<br>pages 5–14: <span class="bad">images</span><br>incl. Management’s Assertion and Exhibits A–C</div><p style="margin:.3rem 0 0;font-size:.88rem">The token and asset totals sit on the image pages.</p></div>
+<div class="card"><div class="n">USDP · Oct 2026 · one that works</div><div class="shot">“Total USDP natively minted tokens <span class="good">22,498,494</span><br>Total redemption assets <span class="good">$22,536,743</span>”<br>text layer on 14 of 14 pages</div><p style="margin:.3rem 0 0;font-size:.88rem">USDP, PYUSD, PAXG and BUSD reports from 2025–26 all parse.</p></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>335 links. 321 pass. 13 are scans.</h2>
+<p>I read the month links on /transparency/usdg, /pyusd, /usdp, /paxg and /busd, downloaded every PDF (concurrency 4), and ran <code>pdftotext</code> on each. For each file I checked three things: it has a text layer, the report date inside matches the year row and month label it is linked from, and no month is linked twice.</p>
+<p>Every label is correct. I confirmed the 6 text-less files by OCR: each first page says the month its link says. The problem is format. 13 of 25 USDG reports, all from the Oct 2024 – Feb 2026 period, are more than half image pages. The other four assets have no report like that. Separately, the PYUSD 2025 row has two links both labelled “Oct”: the Oct 15, 2025 special report and the regular Oct 10 / Oct 31 report. A reader can’t tell which is which without opening both.</p>
+<div class="tbl"><table>
+<thead><tr><th>Checked 16 Dec 2026</th><th>Now</th><th>Should be</th></tr></thead>
+<tbody>
+<tr><td>Attestation links on the 5 pages</td><td>335 (all download)</td><td>335</td></tr>
+<tr><td>Label matches the date inside the PDF</td><td class="good">335 of 335 (6 by OCR)</td><td>335 of 335</td></tr>
+<tr><td>USDG reports with no text at all</td><td class="bad">6 of 25</td><td>0</td></tr>
+<tr><td>USDG reports where most pages are images</td><td class="bad">13 of 25</td><td>0</td></tr>
+<tr><td>Same reports for PYUSD, USDP, PAXG, BUSD</td><td class="good">0 of 310</td><td>0</td></tr>
+<tr><td>Months with two links and one label</td><td class="bad">1 (PYUSD Oct 2025)</td><td>0 (label it “Oct 15”)</td></tr>
+<tr><td>check_attestations.py</td><td class="bad">321 pass, 14 fail</td><td>335 pass, 0 fail</td></tr>
+</tbody></table></div>
+<details><summary>The 14 failing links</summary>
+<ul class="mono">
+<li>usdg Jan 2025, Feb 2025, Apr 2025, Jun 2025, Jul 2025, Aug 2025: no text layer, 7 of 7 pages are images</li>
+<li>usdg Jan 2026, Feb 2026: 10 of 14 pages have no text</li>
+<li>usdg Dec 2024: 6 of 7 · Oct 2024, Oct 2025, Dec 2025: 5 of 7 · Mar 2025: 4 of 7</li>
+<li>pyusd Oct 2025: second link labelled Oct 2025 (…/FIRoNy0wNu5FRSkscDtTTQtYFlo.pdf)</li>
+</ul></details>
+<details><summary>Full audit of paxos.com (passive only)</summary>
+<ul>
+<li><b>Routing:</b> 492 of 492 URLs in sitemap.xml return 200. robots.txt allows everything and points at the sitemap. paxos.com 308-redirects to www. A made-up path returns a real 404.</li>
+<li><b>Copy:</b> 4 of 5 asset transparency pages (USDP, PYUSD, PAXG, BUSD) say “the New York <b>Statement</b> Department of Financial Services”. It should be “State”.</li>
+<li><b>Careers:</b> /careers loads its job list from Ashby in the browser. The served HTML has 0 job titles and no JobPosting JSON-LD, so search engines see no openings on the page your Ashby posts call the only careers site.</li>
+<li><b>Accessibility:</b> lang="en" is set. 18 of 18 images on /careers and 12 of 12 on /transparency/usdp have no alt text. /transparency/usdp has 3 h1 elements. The image-only PDFs above are the larger issue for screen-reader users.</li>
+<li><b>Performance:</b> /careers HTML is 564 kB with 12 script tags. /transparency/usdp is 498 kB.</li>
+<li><b>Headers (passive):</b> Framer hosting. HSTS is set (max-age 31536000). No CSP, X-Frame-Options, Referrer-Policy or Permissions-Policy on the homepage response. /.well-known/security.txt returns 404.</li>
+</ul></details>
+</div></section>
+
+<section class="band" id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Put a text layer on the 13 files and check every upload.</h2>
+<p>Run OCR on the 13 USDG files, or ask the examiner for the text-based originals, and replace them. <code>ocrmypdf --skip-text</code> adds a searchable text layer under each image and leaves pages that already have text alone, so the signed auditor pages stay as they are. Rename the second PYUSD October link to “Oct 15”.</p>
+<p>Then run the check below whenever a report is added. It reads the live pages, so it also catches a wrong month, a wrong year row or a duplicate label before a reader does. It doesn’t judge the numbers. That stays with the examiner.</p>
+<pre># once, for the 13 files listed above
+ocrmypdf --skip-text --output-type pdfa in.pdf out.pdf
+
+# check_attestations.py (core loop; full file linked below)
+text = subprocess.run(["pdftotext", path, "-"], capture_output=True, text=True).stdout
+pages = text.split("\f")[:-1] or [text]
+image_pages = sum(1 for p in pages if len(p.strip()) &lt; 40)
+if image_pages == len(pages):
+    problems.append(f"no text layer: {image_pages} of {len(pages)} pages are images")
+elif image_pages * 2 &gt; len(pages):
+    problems.append(f"mostly images: {image_pages} of {len(pages)} pages have no text")
+elif report_month(text) != (year, label):
+    problems.append(f"PDF is dated {report_month(text)}, link says {label} {year}")
+if seen[(year, label)] &gt; 1:
+    problems.append(f"second link labelled {label} {year}")</pre>
+<pre>$ python3 test_check.py
+pass 6, fail 0
+
+$ python3 check_attestations.py usdg pyusd usdp paxg busd
+FAIL usdg Jan 2026: mostly images: 10 of 14 pages have no text
+FAIL usdg Jan 2025: no text layer: 7 of 7 pages are images
+… (14 lines)
+335 links, 321 pass, 14 fail</pre>
+<p>After the files are replaced, one command proves it: <code>python3 check_attestations.py</code> prints “335 links, 335 pass, 0 fail” and exits 0. It needs Python 3 and poppler’s pdftotext. <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/paxos">Code and tests</a>.</p>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>A reserve-report reader: PDF text in, clean rows out.</h2>
+<p>Your post describes owning data pipelines “from design through production operation” and incorporating governance into the platform. Monthly attestations are a small, real example: a document comes in, and the platform should turn it into rows, check them and refuse quietly bad input. Below are 82 report-date rows I parsed from 41 USDP and BUSD reports (Feb 2025 – Oct 2026), and a parser you can run on any report’s text.</p>
+<div class="demo">
+<div class="grid2">
+<div style="min-width:0">
+<label for="asset">Series</label>
+<select id="asset"><option>USDP</option><option>BUSD</option></select>
+<svg id="chart" class="chart" viewBox="0 0 520 220" role="img" aria-label="Redemption assets minus tokens outstanding, by report date"></svg>
+<p class="mono" id="stats" style="margin:.4rem 0 0;color:var(--muted)"></p>
+</div>
+<div style="min-width:0">
+<label for="txt">Report text (paste <code>pdftotext -layout</code> output)</label>
+<textarea id="txt" spellcheck="false"></textarea>
+<div class="btns" style="margin-top:.7rem"><button class="btn" id="go" type="button">Parse this report</button><button class="btn ghost" id="scan" type="button">Try a scanned one</button><button class="btn ghost" id="reset" type="button">Reset</button></div>
+</div>
+</div>
+<div class="grid2" style="margin-top:1rem">
+<div style="min-width:0"><h3>Checks</h3><div id="flags" aria-live="polite"></div></div>
+<div style="min-width:0"><h3>Rows for the warehouse</h3><div id="rows" class="out"></div></div>
+</div>
+</div>
+<p><b>How it works.</b> The parser looks for the Summary block every 2025–26 USDP, PYUSD and BUSD report shares: the two report dates, then the “natively minted tokens” and “total redemption assets” lines. It emits one row per date with the cushion (assets minus tokens) and the coverage ratio, and it refuses to emit anything when a value is missing, a date doesn’t parse, or the text is empty. Empty text is what a scanned report gives you, so it goes to an OCR queue instead of loading zeros. The chart uses the 82 rows I parsed the same way. Everything runs in your browser and nothing is uploaded.</p>
+</div></section>
+
+<section class="band" id="fit"><div class="wrap">
+<p class="kicker">Data Platform Engineer · Remote - India</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build pipelines that read messy documents and refuse to pass along numbers they can’t check.</p>
+<div class="cards">
+<div class="card"><h3>Own projects from design through operation</h3><p>For the NMIMS exam timetable I built the whole path: spreadsheet ingestion with an LLM-assisted reading plan, an OR-Tools CP-SAT solver, and an independent validator that checks the output before anyone sees it.</p></div>
+<div class="card"><h3>Data pipelines and ingestion</h3><p>NyayaLens is an OCR pipeline (PaddleOCR, OpenCV, FastAPI) that turns scanned documents into structured text. That is the exact gap in the 13 USDG files.</p></div>
+<div class="card"><h3>Proficiency in a general-purpose language, production code</h3><p>Python, SQL and TypeScript day to day. At Taiuo Tech I ship FastAPI + Next.js workflows for US clients with structured validation between the model and the UI. PostgreSQL and Docker are in my regular stack.</p></div>
+<div class="card"><h3>Responsible use of AI tools, with validation</h3><p>My LeafScope project reports 99.41% internal but 17.51% external accuracy, because I tested it on data it hadn’t seen. I check what tools give me, as this page’s OCR cross-check shows.</p></div>
+<div class="card"><h3>Across US and India time zones</h3><p>Remote from Mumbai: I can overlap with US hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the 13 reports made searchable this week?</h2>
+<p>I can OCR and re-check the USDG files, wire check_attestations.py into your publishing step, and fix the “Statement Department” copy.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a><a class="btn ghost" href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/paxos">See the code</a></div>
+</div></section>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Paxos. Paxos did not commission or review it. Figures are copied from Paxos’s published reports; nothing here is financial advice or an opinion on reserves.</div></footer>
+<script>
+const DATA = [["USDP","January 16, 2026",45557425,47748238],["USDP","January 30, 2026",45557425,47608970],["USDP","February 10, 2026",44499729,47717984],["USDP","February 27, 2026",37709193,40603453],["USDP","March 10, 2026",37709193,40698890],["USDP","March 31, 2026",37709193,40590082],["USDP","April 8, 2026",37709193,40574564],["USDP","April 30, 2026",37709193,40588300],["USDP","May 11, 2026",37709193,40576470],["USDP","May 29, 2026",29650135,31972770],["USDP","June 17, 2026",29650135,31967573],["USDP","June 30, 2026",29650135,31977534],["USDP","July 21, 2026",29650135,31968670],["USDP","July 31, 2026",29650135,31975703],["USDP","August 6, 2026",29650135,31958274],["USDP","August 31, 2026",27473280,29189905],["USDP","September 17, 2026",26389327,28096652],["USDP","September 30, 2026",24389326,26113649],["USDP","October 22, 2026",23498500,23526487],["USDP","October 30, 2026",22498494,22536743],["USDP","February 13, 2025",78625835,79478246],["USDP","February 28, 2025",79418755,80829428],["USDP","March 18, 2025",78072820,79257419],["USDP","March 31, 2025",78283539,79487100],["USDP","May 8, 2025",70111880,71322792],["USDP","May 30, 2025",71561431,73238801],["USDP","June 9, 2025",71561431,73478260],["USDP","June 30, 2025",65941431,67967318],["USDP","July 8, 2025",67941431,70194024],["USDP","July 31, 2025",62941431,64963877],["USDP","August 7, 2025",64941431,67194304],["USDP","August 29, 2025",64941431,66968807],["USDP","September 8, 2025",65941431,68189857],["USDP","September 30, 2025",61252531,63284396],["USDP","October 10, 2025",61252531,63488535],["USDP","October 31, 2025",53699426,55732558],["USDP","November 10, 2025",55699426,57718883],["USDP","November 28, 2025",55557425,57598157],["USDP","December 17, 2025",49557425,51599097],["USDP","December 31, 2025",45557425,47623184],["BUSD","January 16, 2026",54645311,54901423],["BUSD","January 30, 2026",40026297,40183687],["BUSD","February 10, 2026",40026297,40226685],["BUSD","February 27, 2026",40026297,40127842],["BUSD","March 10, 2026",40026297,40171034],["BUSD","March 31, 2026",40026297,40151108],["BUSD","April 8, 2026",40026297,40057519],["BUSD","April 30, 2026",40026297,40142945],["BUSD","May 11, 2026",40026297,40068820],["BUSD","May 29, 2026",37842488,37950073],["BUSD","June 17, 2026",37842488,37912103],["BUSD","June 30, 2026",37842488,37959457],["BUSD","July 21, 2026",37842488,37912549],["BUSD","July 31, 2026",34415904,34517937],["BUSD","August 6, 2026",34415904,34433132],["BUSD","August 31, 2026",34415904,34504393],["BUSD","September 17, 2026",34415904,34464834],["BUSD","September 30, 2026",34415904,34511296],["BUSD","October 22, 2026",34415904,34494709],["BUSD","October 30, 2026",34415904,34523668],["BUSD","February 13, 2025",60490548,60576432],["BUSD","February 28, 2025",60490548,60683253],["BUSD","March 18, 2025",60490548,60611598],["BUSD","March 31, 2025",57893556,58102725],["BUSD","April 10, 2025",57893556,58171381],["BUSD","April 30, 2025",57792684,57990387],["BUSD","May 8, 2025",57792684,57840503],["BUSD","May 30, 2025",57792684,57988535],["BUSD","June 9, 2025",57792684,58056335],["BUSD","June 30, 2025",57792684,57995798],["BUSD","July 8, 2025",57792684,58050739],["BUSD","July 31, 2025",55026240,55225562],["BUSD","August 7, 2025",55026240,55270880],["BUSD","August 29, 2025",55026240,55207377],["BUSD","September 8, 2025",55026240,55272729],["BUSD","September 30, 2025",55026240,55211257],["BUSD","October 10, 2025",55026240,55273239],["BUSD","October 31, 2025",55026240,55213237],["BUSD","November 10, 2025",55026240,55080133],["BUSD","November 28, 2025",55026240,55186137],["BUSD","December 17, 2025",55026240,55117875],["BUSD","December 31, 2025",55026240,55194830]];
+const SAMPLE = `         Summary1
+
+         The following summarizes the total USDP natively minted tokens and total redemption assets as of the Report
+         Dates, which are disclosed in Exhibits A and B.
+            Report Dates                                       October 22, 2026                      October 30, 2026
+
+            Total USDP natively minted tokens                        23,498,500                           22,498,494
+            (Exhibit A line a)
+            Total redemption assets in United                       $23,526,487                          $22,536,743
+            States Dollar (Exhibit B)`;
+const num = (s) => Number(String(s).replace(/[$,]/g, ''));
+const fmt = (n) => n.toLocaleString('en-US');
+function parseReport(text) {
+  const flags = [];
+  const t = String(text || '');
+  if (t.replace(/\s/g, '').length < 40) {
+    return { rows: [], flags: [{ warn: true, msg: 'No readable text. This is what a scanned report gives a pipeline: send it to the OCR queue, load nothing.' }] };
+  }
+  const D = '([A-Z][a-z]+ \\d{1,2}, 20\\d\\d)';
+  const dates = t.match(new RegExp('Report Dates\\s+' + D + '\\s+' + D));
+  const asset = (t.match(/Total (\w+) natively minted/) || [])[1] || '?';
+  const tok = t.match(/natively minted\s*(?:\n\s*)?tokens[^\n\d$]*?\s+\$?([\d,]{4,})\s+\$?([\d,]{4,})/) || t.match(/natively minted tokens\s+\$?([\d,]{4,})\s+\$?([\d,]{4,})/);
+  const ast = t.match(/Total redemption assets[^\n]*?\s+\$?([\d,]{4,})\s+\$?([\d,]{4,})/);
+  if (!dates) flags.push({ warn: true, msg: 'Report dates not found.' });
+  if (!tok) flags.push({ warn: true, msg: 'Token totals not found.' });
+  if (!ast) flags.push({ warn: true, msg: 'Redemption asset totals not found.' });
+  if (flags.length) return { rows: [], flags };
+  const rows = [0, 1].map((i) => {
+    const tokens = num(tok[i + 1]), assets = num(ast[i + 1]);
+    const d = new Date(dates[i + 1] + ' UTC');
+    if (isNaN(d)) flags.push({ warn: true, msg: 'Date does not parse: ' + dates[i + 1] });
+    if (assets < tokens) flags.push({ warn: true, msg: dates[i + 1] + ': assets below tokens outstanding. Hold the row for review.' });
+    return { asset, report_date: isNaN(d) ? null : d.toISOString().slice(0, 10), tokens_outstanding: tokens, redemption_assets_usd: assets, cushion_usd: assets - tokens, coverage: +(assets / tokens).toFixed(6) };
+  });
+  if (!flags.length) flags.push({ warn: false, msg: '2 dates, 2 token totals, 2 asset totals found. Assets ≥ tokens on both dates.' });
+  return { rows, flags };
+}
+function show(res) {
+  document.getElementById('flags').innerHTML = res.flags.map((f) => `<div class="flag${f.warn ? ' warn' : ''}">${f.msg}</div>`).join('');
+  document.getElementById('rows').textContent = res.rows.length ? res.rows.map((r) => JSON.stringify(r)).join('\n') : '(nothing loaded)';
+}
+function chart() {
+  const a = document.getElementById('asset').value;
+  const rows = DATA.filter((r) => r[0] === a).map((r) => ({ d: new Date(r[1] + ' UTC'), c: r[3] - r[2], tok: r[2], as: r[3] })).sort((x, y) => x.d - y.d);
+  const W = 520, H = 220, L = 58, R = 10, T = 12, B = 28;
+  const xs = rows.map((r) => +r.d), ys = rows.map((r) => r.c);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y1 = Math.max(...ys) * 1.1, y0 = Math.min(0, Math.min(...ys));
+  const X = (v) => L + (W - L - R) * (v - x0) / (x1 - x0), Y = (v) => T + (H - T - B) * (1 - (v - y0) / (y1 - y0));
+  let s = '';
+  for (let k = 0; k <= 4; k++) { const v = y0 + (y1 - y0) * k / 4; s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e2e2e4"/><text x="${L - 6}" y="${Y(v) + 4}" font-size="10" text-anchor="end" fill="#585855" font-family="Geist Mono,monospace">$${(v / 1e6).toFixed(1)}M</text>`; }
+  s += `<polyline fill="none" stroke="#0099ff" stroke-width="2" points="${rows.map((r) => X(+r.d) + ',' + Y(r.c)).join(' ')}"/>`;
+  s += rows.map((r) => `<circle cx="${X(+r.d)}" cy="${Y(r.c)}" r="2.6" fill="#1f2013"><title>${r.d.toISOString().slice(0, 10)}: tokens ${fmt(r.tok)}, assets $${fmt(r.as)}, cushion $${fmt(r.c)}</title></circle>`).join('');
+  s += `<text x="${L}" y="${H - 8}" font-size="10" fill="#585855" font-family="Geist Mono,monospace">${rows[0].d.toISOString().slice(0, 7)}</text><text x="${W - R}" y="${H - 8}" font-size="10" text-anchor="end" fill="#585855" font-family="Geist Mono,monospace">${rows[rows.length - 1].d.toISOString().slice(0, 7)}</text>`;
+  document.getElementById('chart').innerHTML = s;
+  const min = rows.reduce((m, r) => (r.c / r.tok < m.c / m.tok ? r : m));
+  document.getElementById('stats').textContent = `${rows.length} report dates · assets ≥ tokens on ${rows.filter((r) => r.c >= 0).length} of ${rows.length} · thinnest cushion ${(100 * min.c / min.tok).toFixed(2)}% on ${min.d.toISOString().slice(0, 10)}`;
+}
+const txt = document.getElementById('txt');
+document.getElementById('go').onclick = () => show(parseReport(txt.value));
+document.getElementById('scan').onclick = () => { txt.value = ''; show(parseReport('')); };
+document.getElementById('reset').onclick = () => { txt.value = SAMPLE; show(parseReport(SAMPLE)); };
+document.getElementById('asset').onchange = chart;
+txt.value = SAMPLE; show(parseReport(SAMPLE)); chart();
+</script>
+</body>
+</html>
