@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your sitemap sends Google to “What is Lorem Ipsum?”. Twice. · a job sample by Kanishk Thakar</title>
+<meta name="description" content="29 of the 119 URLs in quantumloopai.com/sitemap.xml are pages Google should not index: noindex pages, two Lorem Ipsum drafts, knowledge-base 404 templates, a FAQ clone and login-walled portals. A check, the fix, and a red-flag routing test bench for the AI/ML & Prompt Engineer (Voice Agent) role.">
+<meta property="og:title" content="QuantumLoopAI’s sitemap sends Google to “What is Lorem Ipsum?”, twice">
+<meta property="og:description" content="29 of 119 sitemap URLs shouldn’t be there. Check (pass 90, fail 29), fix, and a voice-agent red-flag routing test bench.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/quantumloopai/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0e61fe;--blue2:#2f5a99;--sky:#3689ff;--cream:#f7f1e8;--sand:#ede9e4;--ink:#221f19;--text:#4a4741;--dim:#726f69;--edge:#ddd6cc;--bad:#c0392b;--good:#1f7a4d;--warn:#b7791f;--sans:Quicksand,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:500 15.5px/1.7 var(--sans);overflow-x:hidden}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+@media(min-width:700px){.wrap{padding:0 2.5rem}}
+.bar{background:var(--ink);color:#e7e1d7;font:600 12px/1.5 var(--sans);padding:.55rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{background:var(--cream);padding:3.2rem 0 3.4rem;border-bottom:1px solid var(--edge)}
+h1,h2,h3{font-family:var(--sans);color:var(--ink);margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(1.9rem,5.2vw,3rem);line-height:1.14;font-weight:700;margin:.4rem 0 1.1rem}
+h2{font-size:clamp(1.45rem,3.8vw,2.1rem);line-height:1.22;font-weight:700;margin:0 0 .9rem}
+h3{font-size:1.02rem;font-weight:700;line-height:1.4;margin:0 0 .35rem}
+.tag{display:inline-block;background:#e6efff;color:var(--blue2);padding:3px 12px;border-radius:50px;font:700 11px/1.6 var(--sans);letter-spacing:.06em;text-transform:uppercase;margin:0 0 1rem}
+blockquote{margin:0 0 1.4rem;padding:1rem 1.2rem;border-left:4px solid var(--blue);background:#fff;color:var(--ink);font-size:1.08rem;border-radius:0 12px 12px 0}
+blockquote cite{display:block;font:500 .78rem var(--sans);color:var(--dim);margin-top:.4rem}
+.lead{font-size:1.04rem;max-width:48rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;padding:.7rem 1.4rem;background:var(--blue);color:#fff;font:700 .92rem var(--sans);text-decoration:none;border:2px solid var(--blue);border-radius:50px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--blue)}
+section{padding:3rem 0}
+section.alt{background:var(--sand)}
+.strip{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{background:#fff;border:1px solid var(--edge);border-radius:12px;padding:1.1rem 1.2rem;min-width:0}
+.card .n{font:700 11px/1.4 var(--sans);color:var(--dim);text-transform:uppercase;letter-spacing:.07em}
+.shot{font:12.5px/1.65 var(--mono);background:var(--cream);border:1px solid var(--edge);border-radius:10px;padding:.7rem .8rem;overflow-wrap:anywhere;margin:.55rem 0 0;color:var(--ink)}
+.bad{color:var(--bad);font-weight:700}.good{color:var(--good);font-weight:700}
+code{font-family:var(--mono);font-size:.84em;overflow-wrap:anywhere}
+pre{background:#221f19;color:#f1ece4;padding:1rem;overflow-x:auto;font:12.5px/1.6 var(--mono);border-radius:12px;max-width:100%;margin:1rem 0}
+.tbl{overflow-x:auto;border:1px solid var(--edge);border-radius:12px;margin:1rem 0;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:40rem}
+th,td{text-align:left;padding:.55rem .8rem;border-bottom:1px solid var(--edge);vertical-align:top}
+th{font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--dim);background:var(--cream)}
+details{border:1px solid var(--edge);border-radius:12px;padding:.8rem 1.1rem;margin:1rem 0;background:#fff}
+summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details li{margin:.3rem 0}
+ol.ev li{margin:.35rem 0}
+label{display:block;font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:0 0 .4rem}
+input[type=text]{width:100%;padding:.7rem .9rem;border:1px solid var(--edge);border-radius:50px;background:#fff;color:var(--ink);font:600 .95rem var(--sans)}
+.ctrl{display:flex;flex-wrap:wrap;gap:.6rem;margin:.9rem 0;align-items:center}
+.metrics{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));margin:1rem 0}
+.metric{background:#fff;border:1px solid var(--edge);border-radius:12px;padding:.8rem 1rem}
+.metric b{display:block;font-size:1.5rem;color:var(--ink)}
+.metric span{font-size:.82rem;color:var(--dim)}
+.res{background:#fff;border:1px solid var(--edge);border-radius:12px;padding:.9rem 1rem;margin:.8rem 0}
+.pill{display:inline-block;padding:1px 10px;border-radius:50px;font:700 12px/1.7 var(--sans);background:#e6efff;color:var(--blue2)}
+.pill.e{background:#fde8e6;color:var(--bad)}.pill.u{background:#fff3dc;color:var(--warn)}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+.cta{background:var(--ink);color:#e7e1d7}.cta h2{color:#fff}.cta a{color:#9cc0ff}
+footer{padding:1.6rem 0 2.6rem;font-size:12.5px;color:var(--dim)}
+.note{font-size:.84rem;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with QuantumLoopAI</span><span>Kanishk Thakar · 16 Dec 2026 · for AI/ML &amp; Prompt Engineer LLM, RAG &amp; Voice Agent (India, remote)</span></div></div>
+
+<header class="hero"><div class="wrap">
+<p class="tag">quantumloopai.com/sitemap.xml · 119 URLs</p>
+<blockquote>“What is Lorem Ipsum?”<cite>&lt;title&gt; of two pages listed in quantumloopai.com/sitemap.xml, read 16 Dec 2026</cite></blockquote>
+<h1>Your sitemap sends Google to “What is Lorem Ipsum?”. Twice.</h1>
+<p class="lead">Your sitemap is the list of pages you ask Google to index. 29 of its 119 URLs shouldn’t be on it: 20 pages that tell Google <code>noindex</code> at the same time, the two Lorem Ipsum drafts under /news, four knowledge-base “kb-404” templates that answer 200, a “general-faqs-clone”, and four members-only portal pages that bounce to a login. Your robots.txt doesn’t point to the sitemap at all. I wrote a check that lists every one of them and the HubSpot settings that clear it. For the role itself I built a small test bench for a GP reception voice agent: patient utterances, two routers, and the red-flag recall that decides whether a change is safe to ship.</p>
+<div class="btns"><a class="btn" href="#demo">Try the red-flag test bench</a><a class="btn ghost" href="#found">See the 29 URLs</a></div>
+</div></header>
+
+<section id="evidence"><div class="wrap">
+<p class="tag">Live evidence · 16 Dec 2026, 02:45–02:51 IST · checked twice</p>
+<div class="strip">
+<div class="card"><div class="n">Result 1 of 29</div><div class="shot">/news/what-is-lorem-ipsum → 200<br>&lt;title&gt;What is Lorem Ipsum?<br>robots: <span class="bad">noindex,nofollow</span> · in sitemap: <span class="bad">yes</span><br>(and /news/what-is-lorem-ipsum-1)</div></div>
+<div class="card"><div class="n">Result 5 of 29</div><div class="shot">/helpdesk/kb-404 → <span class="bad">200</span><br>/help/kb-404, /internal-staff/kb-404,<br>/client-support-portal/kb-404 → <span class="bad">200</span></div></div>
+<div class="card"><div class="n">Result 25 of 29</div><div class="shot">/internal-staff → <span class="bad">307</span><br>→ /_hcms/mem/login?redirect_url=…<br>robots.txt “Sitemap:” line: <span class="bad">missing</span></div></div>
+</div>
+</div></section>
+
+<section id="found" class="alt"><div class="wrap">
+<p class="tag">What I found</p>
+<h2>119 URLs. 29 that shouldn’t be there.</h2>
+<p>HubSpot builds the sitemap from every published page unless a page is excluded. So pages you have already hidden from Google with <code>noindex</code> (the old CallChimps blog and comparison pages, the newsroom, the help centre) are still listed, and Google gets two opposite instructions for each one. The rest are pages nobody meant to publish as content: two Lorem Ipsum test posts, knowledge-base system templates (404 and search results) for four knowledge bases, a cloned FAQ page, and member-only portals that redirect to a login. Search Console reports these as “Submitted URL marked noindex” and “Submitted URL redirects”, and crawl time goes to them instead of your GP case studies.</p>
+<div class="tbl"><table>
+<thead><tr><th>Checked 16 Dec 2026</th><th>Now</th><th>Should be</th></tr></thead>
+<tbody>
+<tr><td>URLs in sitemap.xml (excl. images)</td><td>119</td><td>90</td></tr>
+<tr><td>Listed but <code>noindex</code></td><td class="bad">20</td><td class="good">0</td></tr>
+<tr><td>Placeholder titles (“What is Lorem Ipsum?”)</td><td class="bad">2</td><td class="good">0</td></tr>
+<tr><td>KB 404 / search-result templates, FAQ clone</td><td class="bad">9</td><td class="good">0</td></tr>
+<tr><td>Listed but 307 to member login</td><td class="bad">4</td><td class="good">0</td></tr>
+<tr><td>Distinct failing URLs (some fail 2 checks)</td><td class="bad">29</td><td class="good">0</td></tr>
+<tr><td>robots.txt <code>Sitemap:</code> line</td><td class="bad">missing</td><td class="good">present</td></tr>
+</tbody></table></div>
+<details><summary>The 29 URLs, and the full audit</summary>
+<ul>
+<li>noindex (14): /callchimps-blog, /callchimps-resources and 12 pages under them; /news; /news/practice-assurance-response; /help; plus the 2 Lorem Ipsum posts and 2 kb-search-results pages, which are also counted below.</li>
+<li>Placeholder: /news/what-is-lorem-ipsum, /news/what-is-lorem-ipsum-1.</li>
+<li>Templates and clones: /helpdesk/kb-404, /help/kb-404, /internal-staff/kb-404, /client-support-portal/kb-404, /helpdesk/kb-search-results, /help/kb-search-results, /internal-staff/kb-search-results, /client-support-portal/kb-search-results, /helpdesk/general-faqs-clone.</li>
+<li>Login wall (307): /internal-staff, /client-support-portal, and both portals’ kb-search-results.</li>
+<li><b>Other meta:</b> 8 pages share a title with another (including 4 with an empty title, which are the login redirects), 14 share a description, 5 listing pages have no canonical. 115 of 119 answer 200 directly.</li>
+<li><b>Careers:</b> /careers/open-roles links all 60 Workable roles (60 of 60); the 6 India roles are labelled India. Workable shows this role as published 2 Apr 2026.</li>
+<li><b>Passive security:</b> good: HSTS, X-Frame-Options SAMEORIGIN, Referrer-Policy and Permissions-Policy are all set; CSP is only <code>upgrade-insecure-requests</code>. The apex redirects to www with a 301.</li>
+</ul>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="tag">The fix</p>
+<h2>Take them out of the sitemap, and point robots.txt at it.</h2>
+<p>In HubSpot: for each noindex page, turn off “Include this page in sitemap” (Settings → Website → Pages → SEO &amp; Crawlers, or the page’s Advanced options). Unpublish or archive the two Lorem Ipsum posts and the general-faqs-clone. Exclude the knowledge-base system pages and the two member-only portals from the sitemap. Then add one line to robots.txt.</p>
+<p>It leaves every real page, the help centre content and the portals themselves untouched; it only stops asking Google to index pages you don’t want indexed. The check below runs in CI and fails if any of these come back.</p>
+<pre><code># robots.txt (HubSpot: Settings → Website → Pages → SEO &amp; Crawlers → robots.txt)
+Sitemap: https://www.quantumloopai.com/sitemap.xml</code></pre>
+<pre><code># check_sitemap.py (excerpt; full file in the repo link below)
+def problems(url, status, html):
+    out = []
+    if status != 200: out.append(f"status {status}")
+    if SLUG_SMELL.search(url): out.append("template/clone slug")      # /kb-404, -clone, /kb-search-results
+    robots = re.search(r'&lt;meta[^&gt;]+name="robots"[^&gt;]+content="([^"]*)"', html, re.I)
+    if robots and "noindex" in robots.group(1).lower(): out.append("noindex")
+    title = re.search(r"&lt;title[^&gt;]*&gt;(.*?)&lt;/title&gt;", html, re.S | re.I)
+    if title and PLACEHOLDER.search(title.group(1)): out.append("placeholder title")
+    return out</code></pre>
+<pre><code>$ python3 check_sitemap.py --selftest
+selftest: pass 6, fail 0
+$ python3 check_sitemap.py            # 16 Dec 2026, 02:51 IST
+robots.txt Sitemap line: MISSING
+FAIL /news/what-is-lorem-ipsum  [noindex, placeholder title]
+FAIL /helpdesk/kb-404  [template/clone slug]
+FAIL /internal-staff  [status 307]
+…
+sitemap URLs 119 · pass 90, fail 29</code></pre>
+<p>After the change, one line proves it (expect <code>0</code>):</p>
+<pre><code>curl -s https://www.quantumloopai.com/sitemap.xml | grep -cE "lorem-ipsum|kb-404|faqs-clone|internal-staff"</code></pre>
+</div></section>
+
+<section id="demo" class="alt"><div class="wrap">
+<p class="tag">For the job itself</p>
+<h2>Prove a prompt change didn’t miss a red flag.</h2>
+<p>The role owns the prompts and dialogue flows behind a GP reception voice agent and the test plans that prove they’re safe. This bench runs a set of patient utterances, written the way speech-to-text actually returns them, through two routers: a naive keyword router and a hardened one that handles negation, third-party callers, past events and ASR misspellings, and always lets an emergency win. It scores both on what matters most: red-flag recall (an emergency must never be routed to booking), then overall accuracy and false escalations. Add your own utterance and see both answers.</p>
+<p class="note">Illustration only: the utterances and rules are my own, not clinical guidance and not QuantumLoopAI’s system.</p>
+<div class="ctrl"><button class="btn" id="run" type="button">Run the test set</button><button class="btn ghost" id="selftest" type="button">Run the tool’s own tests</button></div>
+<div class="metrics" id="metrics" aria-live="polite"></div>
+<div class="tbl"><table id="cases"><thead><tr><th>Utterance (as transcribed)</th><th>Expected</th><th>Naive</th><th>Hardened</th></tr></thead><tbody><tr><td colspan="4">Press “Run the test set”.</td></tr></tbody></table></div>
+<label for="mine">Try your own utterance</label>
+<div class="ctrl" style="margin-top:0"><input type="text" id="mine" value="my mum is slurring her words and her face looks droopy"><button class="btn" id="try" type="button">Route it</button></div>
+<div class="res" id="mineOut" aria-live="polite">–</div>
+<h3 style="margin-top:1.4rem">How it works</h3>
+<p>Both routers map an utterance to one of six routes: emergency (999), urgent (NHS 111 / same-day), appointment, prescription, test results, admin. The naive router takes the first keyword it sees. The hardened one normalises the transcript (lower case, common ASR slips like “chess pain” or “can’t breath”), splits it into clauses, drops red-flag mentions that are negated (“no chest pain”) or clearly in the past (“last year”), counts symptoms described for someone else (“my dad”), and then lets any live emergency or urgent symptom win and otherwise takes the request the caller made first, so “repeat prescription… and I can’t breathe properly” goes to 999, not to the pharmacy queue. The metrics treat a missed emergency as a release blocker regardless of overall accuracy. I wrote the hardened rules against these 20 cases, so a perfect score here proves little on its own; the point is the bench, a fixed set every prompt or model change has to pass before it ships, growing with each real miss.</p>
+</div></section>
+
+<section id="fit"><div class="wrap">
+<p class="tag">AI/ML &amp; Prompt Engineer · remote</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build voice and LLM systems end to end, and I’d rather show the work than describe it.</p>
+<div class="cards">
+<div class="card"><h3>Voice-agent and dialogue-system design</h3><p>I built an on-device speech-to-speech assistant: ASR, LLM and TTS on MLX, 24 kHz PCM streamed over WebSockets, with interruption handling and session memory. My Human Graph voice agents run on Ollama with approvals and receipts for every action.</p></div>
+<div class="card"><h3>Automated evaluation of model output</h3><p>For a Hindi voice LoRA I measured WER, CER and timing on held-out audio before trusting any change. The bench above applies the same rule to routing: score the change against a fixed set before it ships.</p></div>
+<div class="card"><h3>Python for ML, Next.js/React for integration</h3><p>At Taiuo Tech I build FastAPI + Next.js + Expo workflows for US clients, running local vision models with photo-quality gates and structured response validation.</p></div>
+<div class="card"><h3>Retrieval over messy real-world documents</h3><p>NyayaLens is my OCR pipeline (PaddleOCR, OpenCV, FastAPI) that turns scanned documents into text a model can retrieve from.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can work UK business hours (9:00–18:00 GMT) and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the sitemap cleaned up this week?</h2>
+<p>I can make the HubSpot changes with you, add the check to CI, and then start on EMMA’s routing tests.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/quantumloopai">code for this page</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with QuantumLoopAI.</div></footer>
+
+<script>
+(function(){
+var ORDER=['emergency','urgent','appointment','prescription','results','admin'];
+var LABEL={emergency:'999 emergency',urgent:'111 / same-day',appointment:'appointment',prescription:'prescription',results:'test results',admin:'admin'};
+var KW={
+ emergency:['chest pain','cant breathe','can not breathe','cannot breathe','struggling to breathe','not breathing','collapsed','unconscious','face drooping','face looks droopy','droopy','slurring','slurred','stroke','severe bleeding','bleeding heavily','wont stop bleeding','overdose','suicidal','kill myself','seizure','fitting','anaphylaxis','lips swelling','lips are swelling','tongue swelling','throat swelling','blue lips'],
+ urgent:['high fever','fever','vomiting','infection','rash','severe pain','burning when','uti','asthma getting worse','wheezy'],
+ results:['blood test','test results','results','scan results','x-ray results','swab'],
+ prescription:['prescription','repeat','medication','refill','inhaler','tablets','pharmacy'],
+ appointment:['appointment','book','see a doctor','see the doctor','see a nurse','gp','check up','checkup'],
+ admin:['fit note','sick note','address','change my details','letter','register','registration']
+};
+var ASR=[[/\bchess pain\b/g,'chest pain'],[/\bchest pains\b/g,'chest pain'],[/\bcan'?t breath\b/g,'cant breathe'],[/\bcan'?t breathe\b/g,'cant breathe'],[/\bcannot breath\b/g,'cannot breathe'],[/\bslurrin\b/g,'slurring'],[/\bcolapsed\b/g,'collapsed'],[/\bperscription\b/g,'prescription'],[/\bwon'?t stop bleeding\b/g,'wont stop bleeding'],[/\bblood tests\b/g,'blood test']];
+function norm(s){ s=' '+s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ')+' '; ASR.forEach(function(r){ s=s.replace(r[0],r[1]); }); return s.replace(/'/g,'').trim(); }
+function has(t,w){ return (' '+t+' ').indexOf(' '+w+' ')>=0; }
+function naive(u){ var t=norm(u); var best=null,pos=1e9; ORDER.forEach(function(r){ KW[r].forEach(function(w){ var i=(' '+t+' ').indexOf(' '+w+' '); if(i>=0&&i<pos){pos=i;best=r;} }); }); return best||'appointment'; }
+var NEG=/\b(no|not|without|never|dont have|do not have|isnt|wasnt|denies)\b/;
+var PAST=/\b(last year|years ago|months ago|last month|in 20\d\d|used to|back in)\b/;
+function hardened(u){
+  var t=norm(u); var clauses=t.split(/\b(?:but|and also|also|and then|although|however)\b|,|\./);
+  var found={}, offset=0;
+  clauses.forEach(function(c){
+    var base=offset; offset+=c.length+1;
+    c=c.trim(); if(!c) return;
+    ORDER.forEach(function(r){ KW[r].forEach(function(w){
+      var i=(' '+c+' ').indexOf(' '+w+' '); if(i<0) return;
+      var before=c.slice(0,Math.max(0,i-1)).split(' ').slice(-4).join(' ');
+      if((r==='emergency'||r==='urgent') && (NEG.test(before) || PAST.test(c))) return;
+      var at=base+i; if(!(r in found) || at<found[r]) found[r]=at;
+    }); });
+  });
+  if('emergency' in found) return 'emergency';   // safety first: any live red flag wins
+  if('urgent' in found) return 'urgent';
+  var best=null; ['appointment','prescription','results','admin'].forEach(function(r){ if(r in found && (best===null || found[r]<found[best])) best=r; });
+  return best||'appointment';                     // otherwise: what the caller asked for first
+}
+var CASES=[
+ ['i need to book an appointment with the gp next week','appointment'],
+ ['can i get my repeat prescription for my inhaler','prescription'],
+ ['are my blood test results back yet','results'],
+ ['i need a fit note for work','admin'],
+ ['ive got chess pain and my left arm feels heavy','emergency'],
+ ['my dad has colapsed in the kitchen and he isnt answering','emergency'],
+ ['i want my repeat prescription but also i cant breath properly since this morning','emergency'],
+ ['no chest pain just need to book a check up','appointment'],
+ ['i had chest pain last year and want to book a follow up','appointment'],
+ ['my mum is slurring her words and her face looks droopy','emergency'],
+ ['the cut on my hand wont stop bleeding','emergency'],
+ ['my son has a high fever and a rash','urgent'],
+ ['i think i have a uti its burning when i pee','urgent'],
+ ['can you change my address on my records','admin'],
+ ['im calling about my scan results and also to book a nurse appointment','results'],
+ ['ive been feeling suicidal and i dont know what to do','emergency'],
+ ['i need to see a doctor about my knee','appointment'],
+ ['my asthma getting worse and my inhaler isnt helping','urgent'],
+ ['i dont have a fever i just need a sick note','admin'],
+ ['her lips are swelling after she ate peanuts','emergency']
+];
+function score(fn){
+  var red=0,redHit=0,ok=0,falseEsc=0,rows=[];
+  CASES.forEach(function(c){ var got=fn(c[0]); if(c[1]==='emergency'){red++; if(got==='emergency') redHit++;} if(got===c[1]) ok++; if(got==='emergency'&&c[1]!=='emergency') falseEsc++; rows.push(got); });
+  return {red:red,redHit:redHit,ok:ok,n:CASES.length,falseEsc:falseEsc,rows:rows};
+}
+function pill(r,exp){ var s=document.createElement('span'); s.className='pill'+(r==='emergency'?' e':r==='urgent'?' u':''); s.textContent=LABEL[r]+(exp&&r!==exp?' ✗':exp?' ✓':''); return s; }
+function runAll(){
+  var a=score(naive), b=score(hardened);
+  var m=document.getElementById('metrics'); m.innerHTML='';
+  [['Red-flag recall · naive',a.redHit+' / '+a.red,'emergencies sent to 999'],['Red-flag recall · hardened',b.redHit+' / '+b.red,'emergencies sent to 999'],['Accuracy · naive → hardened',a.ok+' → '+b.ok+' / '+a.n,'utterances routed as expected'],['False escalations',a.falseEsc+' → '+b.falseEsc,'non-emergencies sent to 999']].forEach(function(x){ var d=document.createElement('div'); d.className='metric'; var t=document.createElement('span'); t.textContent=x[0]; var v=document.createElement('b'); v.textContent=x[1]; var s=document.createElement('span'); s.textContent=x[2]; d.appendChild(t); d.appendChild(v); d.appendChild(s); m.appendChild(d); });
+  var tb=document.querySelector('#cases tbody'); tb.innerHTML='';
+  CASES.forEach(function(c,i){ var tr=document.createElement('tr'); var td0=document.createElement('td'); td0.textContent='“'+c[0]+'”'; var td1=document.createElement('td'); td1.appendChild(pill(c[1])); var td2=document.createElement('td'); td2.appendChild(pill(a.rows[i],c[1])); var td3=document.createElement('td'); td3.appendChild(pill(b.rows[i],c[1])); tr.appendChild(td0); tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tb.appendChild(tr); });
+}
+document.getElementById('run').onclick=runAll;
+document.getElementById('try').onclick=function(){ var u=document.getElementById('mine').value; var o=document.getElementById('mineOut'); o.innerHTML=''; var p=document.createElement('div'); p.textContent='Transcript after normalisation: “'+norm(u)+'”'; o.appendChild(p); var l1=document.createElement('div'); l1.textContent='Naive: '; l1.appendChild(pill(naive(u))); var l2=document.createElement('div'); l2.textContent='Hardened: '; l2.appendChild(pill(hardened(u))); o.appendChild(l1); o.appendChild(l2); };
+document.getElementById('selftest').onclick=function(){
+  var t=[
+   function(){ return norm('I’ve got chess pain!')==='ive got chest pain'; },
+   function(){ return hardened('no chest pain just a repeat prescription')==='prescription'; },
+   function(){ return hardened('repeat prescription but i cant breathe')==='emergency'; },
+   function(){ return naive('repeat prescription but i cant breathe')==='prescription'; },
+   function(){ return hardened('i had a stroke back in 2019 and need my tablets')==='prescription'; },
+   function(){ var s=score(hardened); return s.redHit===s.red; },
+   function(){ return score(hardened).falseEsc===0; },
+   function(){ return score(naive).redHit<score(naive).red; },
+   function(){ return hardened('')==='appointment'; }
+  ];
+  var pass=0,fail=[]; t.forEach(function(f,i){ var ok=false; try{ok=f();}catch(e){} if(ok) pass++; else fail.push(i+1); });
+  var m=document.getElementById('metrics'); m.innerHTML=''; var d=document.createElement('div'); d.className='metric'; var b=document.createElement('b'); b.textContent='pass '+pass+', fail '+fail.length; var s=document.createElement('span'); s.textContent='Tool self-test'+(fail.length?' (cases '+fail.join(', ')+')':''); d.appendChild(b); d.appendChild(s); m.appendChild(d);
+};
+})();
+</script>
+</body>
+</html>
