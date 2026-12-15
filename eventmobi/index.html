@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Two sitemaps that come back as the event app · a job sample by Kanishk Thakar</title>
+<meta name="description" content="robots.txt on eventmobi.com lists five sitemaps. Two redirect to the event app, which answers HTTP 200 with an HTML “Page not found” screen. An edge route fix with tests, and an offline-first check-in demo for the Front End Engineer role.">
+<meta property="og:title" content="Two sitemaps that come back as the event app">
+<meta property="og:description" content="2 of 5 sitemaps in robots.txt resolve to a 200 HTML “Page not found”. Fix, tests, and an offline check-in sync demo.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/eventmobi/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--slate:#2d3540;--slate-d:#1e252e;--grey:#576165;--mist:#e4e9ec;--soft:#f7f7f7;--sun:#ffb00c;--orange:#ff8100;--coral:#f5644c;--mint:#58d7a1;--r:5px;
+--sans:Lato,"Helvetica Neue",Helvetica,sans-serif;--head:"proxima-soft",Nunito,"Helvetica Neue",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--slate);font:16px/1.6 var(--sans);overflow-x:hidden}
+a{color:#c25e00;text-underline-offset:3px}
+.wrap{max-width:66rem;margin:0 auto;padding:0 1.25rem}
+.bar{background:var(--slate-d);color:#dfe5e8;font:13px/1.5 var(--sans);padding:.55rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.2rem 0 2.6rem;background:var(--slate);color:#fff}
+header.hero h1{color:#fff}.hero .lead{color:#e4e9ec}
+blockquote{margin:0 0 1.6rem;padding:.9rem 1.1rem;border-left:4px solid var(--sun);background:rgba(255,255,255,.08);border-radius:var(--r);font:13px/1.65 var(--mono);overflow-wrap:anywhere;white-space:pre-line}
+blockquote cite{display:block;font:normal 13px var(--sans);margin-top:.45rem;color:#a3afb4;white-space:normal}
+h1,h2{font-family:var(--head);font-weight:800;letter-spacing:-.01em;color:var(--slate-d)}
+h1{font-size:clamp(2rem,5.2vw,3.2rem);line-height:1.1;margin:.2rem 0 1rem}
+h2{font-size:clamp(1.5rem,3.8vw,2.2rem);line-height:1.15;margin:0 0 .8rem}
+h3{font:800 1.02rem var(--head);margin:0 0 .35rem;color:var(--slate-d)}
+.lead{font-size:1.08rem;max-width:48rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{display:inline-block;padding:.7rem 1.3rem;border-radius:var(--r);background:var(--sun);color:var(--slate-d);font:800 .95rem var(--head);text-decoration:none;border:2px solid var(--sun);cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.small{padding:.4rem .8rem;font-size:.85rem}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+section{padding:2.8rem 0;border-top:1px solid var(--mist)}
+.kicker{font:800 12px/1.4 var(--head);color:#c25e00;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .6rem}
+.hero .kicker{color:var(--sun)}
+.strip{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{border:1px solid var(--mist);border-radius:var(--r);padding:1rem 1.1rem;background:#fff;min-width:0}
+.card .n{font:800 11px/1.4 var(--head);color:var(--grey);text-transform:uppercase;letter-spacing:.06em}
+code,.mono{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+.shot{font:12.5px/1.6 var(--mono);background:var(--soft);border-radius:var(--r);padding:.7rem;overflow-wrap:anywhere;margin:.5rem 0}
+.bad{color:#c0392b;font-weight:700}.good{color:#1f8a5b;font-weight:700}
+pre{background:var(--slate-d);color:#e9eef1;border-radius:var(--r);padding:1rem;overflow-x:auto;font:12px/1.6 var(--mono);max-width:100%}
+.tbl{overflow-x:auto;border:1px solid var(--mist);border-radius:var(--r);margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:36rem}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--mist);vertical-align:top}
+th{font:800 11px var(--head);text-transform:uppercase;letter-spacing:.06em;color:var(--grey);background:var(--soft)}
+details{border:1px solid var(--mist);border-radius:var(--r);padding:.75rem 1rem;margin:.8rem 0}
+summary{cursor:pointer;font-weight:700}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.35rem 0}
+.demo{border:1px solid var(--mist);border-radius:var(--r);padding:1rem;margin-top:1rem;background:var(--soft)}
+.devs{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.dev{background:#fff;border:1px solid var(--mist);border-radius:var(--r);padding:.8rem;min-width:0}
+.dev header{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.pill{font:800 11px var(--head);padding:.2rem .55rem;border-radius:99px;background:var(--mint);color:var(--slate-d)}
+.pill.off{background:var(--coral);color:#fff}
+.dev input[type=search]{width:100%;padding:.45rem .6rem;border:1px solid var(--mist);border-radius:var(--r);font:inherit;margin-bottom:.4rem}
+.list{height:13rem;overflow:auto;position:relative;border:1px solid var(--mist);border-radius:var(--r)}
+.row{position:absolute;left:0;right:0;height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 .5rem;border-bottom:1px solid var(--soft);font-size:.88rem}
+.row button{font:700 .78rem var(--head);border:1px solid var(--slate);background:#fff;border-radius:var(--r);padding:.15rem .5rem;cursor:pointer}
+.row.in button{background:var(--mint);border-color:var(--mint)}
+.meta{font:12px var(--mono);color:var(--grey);margin-top:.4rem}
+.stats{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));margin:.8rem 0}
+.stat{background:#fff;border-radius:var(--r);padding:.6rem .8rem;border:1px solid var(--mist)}
+.stat b{display:block;font:800 1.5rem/1.1 var(--head);color:var(--slate-d)}
+.stat span{font-size:.8rem;color:var(--grey)}
+.log{font:11.5px/1.5 var(--mono);background:var(--slate-d);color:#e9eef1;border-radius:var(--r);padding:.6rem;height:8rem;overflow:auto;white-space:pre-wrap}
+.controls{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;font-size:.9rem}
+.cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+.cta{background:var(--slate);color:#fff}.cta h2{color:#fff}.cta .btn.ghost{color:#fff}
+footer{padding:1.6rem 0 2.4rem;font-size:.9rem;color:var(--grey)}
+@media (max-width:480px){.wrap{padding:0 1rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with EventMobi</span><span>Kanishk Thakar · 16 Dec 2026 · for Front End Engineer (remote, India)</span></div></div>
+
+<header class="hero"><div class="wrap">
+<p class="kicker">www.eventmobi.com/robots.txt · last two lines</p>
+<blockquote>Sitemap: https://www.eventmobi.com/events-sitemap.xml
+Sitemap: https://www.eventmobi.com/reviews-sitemap.xml<cite>EventMobi’s robots.txt, read 16 Dec 2026. Both URLs 302 to eventmobi.com, where the event app answers 200 with an HTML “Oops! Page not found.” screen.</cite></blockquote>
+<h1>Two of the sitemaps you give search engines come back as the event app’s “Page not found”.</h1>
+<p class="lead">robots.txt lists five sitemaps. Three work and list 397 URLs, all of them healthy. The other two redirect from www to the event app’s host, which serves its app shell with HTTP 200 and then shows “Oops! Page not found.” Any unknown top-level path does the same, so crawlers see a soft 404 rather than a 404. I wrote an edge route that keeps the friendly screen but returns an honest 404, with tests. For the role itself, I built an offline-first check-in demo: two devices, a flaky network, and one badge per attendee.</p>
+<div class="btns"><a class="btn" href="#demo">Try the offline check-in</a><a class="btn ghost" href="#found">See the redirect evidence</a></div>
+</div></header>
+
+<section id="evidence"><div class="wrap">
+<p class="kicker">Live evidence · 16 Dec 2026, 02:15–02:40 IST · 5 sitemaps, 397 URLs, 148 links checked</p>
+<div class="strip">
+<div class="card"><div class="n">Sitemap 4 of 5</div><div class="shot">/events-sitemap.xml<br>302 → eventmobi.com/events-sitemap.xml<br><span class="bad">200 text/html</span> (app shell, 4,065 bytes)</div></div>
+<div class="card"><div class="n">Sitemap 5 of 5</div><div class="shot">/reviews-sitemap.xml<br>302 → eventmobi.com/reviews-sitemap.xml<br><span class="bad">200 text/html</span></div></div>
+<div class="card"><div class="n">Unknown path, in a browser</div><div class="shot">www.eventmobi.com/this-path-does-not-exist-aq<br>→ eventmobi.com/… “Oops! Page not found.”<br>HTTP status: <span class="bad">200</span></div></div>
+<div class="card"><div class="n">The other 3 sitemaps</div><div class="shot">post 222 · page 159 · press 26<br><span class="good">397 of 397</span> URLs 200, self-canonical</div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>Five sitemaps. Two land on the app. One status code is off.</h2>
+<p>The marketing site sends any top-level path it doesn’t know to eventmobi.com. That makes sense: event links like <code>eventmobi.com/yourevent</code> should open the app. But the rule also catches the two retired sitemaps that robots.txt still lists. The app shell then loads for <code>/events-sitemap.xml</code>, finds no event called that, and shows “Page not found”, all on an HTTP 200 HTML response. A crawler asking for a sitemap gets a web page, and a mistyped event link looks like a working page to anything that reads status codes.</p>
+<p>Everything else checks out. The three live sitemaps list 397 URLs, all 200 with a self-canonical, unique titles and descriptions. Deeper unknown paths like <code>/blog/foo/</code> get a proper 404 from WordPress.</p>
+<div class="tbl"><table>
+<thead><tr><th>Checked 16 Dec 2026</th><th>events-sitemap.xml / unknown event</th><th>What it should be</th></tr></thead>
+<tbody>
+<tr><td>Listed in robots.txt</td><td class="bad">yes (2 of 5 Sitemap lines)</td><td>removed, or a real XML sitemap</td></tr>
+<tr><td>First response</td><td>302 → eventmobi.com</td><td>404 for files on the app host</td></tr>
+<tr><td>Final status</td><td class="bad">200</td><td>404</td></tr>
+<tr><td>Content-Type</td><td class="bad">text/html (app shell)</td><td>application/xml, or none</td></tr>
+<tr><td>What a person sees</td><td>“Oops! Page not found.”</td><td>the same screen, now with an honest status</td></tr>
+</tbody></table></div>
+<p style="font-size:.95rem">Verified twice: with curl, following redirects (twice, 15 minutes apart), and in a browser, where the unknown path rendered the app’s “Oops! Page not found.” card.</p>
+<details><summary>Full audit (5 sitemaps, 397 URLs, 148 links on 5 key pages, passive only)</summary>
+<ul>
+<li><b>Routing:</b> 397 of 397 URLs in the post, page and press sitemaps return 200 with no redirect and a self-canonical. robots.txt disallows <code>/es/</code> and <code>/pt-br/</code>, and both 301 to the homepage. <code>/contact/</code> 301s to <code>http://www.eventmobi.com/contact-us/</code>, an http hop before https.</li>
+<li><b>Metadata:</b> 0 duplicate titles, 0 empty or duplicate descriptions, 4 pages without exactly one h1. hreflang declares en, de and x-default.</li>
+<li><b>Links:</b> 148 unique links on the home, pricing, careers, blog and badge-printing pages. 143 return 200. 4 are third-party pages that refuse bots (G2, Capterra, Facebook, trust.eventmobi.com). 1 is a template bug on /badge-printing-checkin/: an <code>href</code> that literally contains <code>' + DEMO_PAGE_URL + '</code>.</li>
+<li><b>Headers (passive):</b> HSTS with includeSubDomains, a CSP with frame-ancestors, base-uri and object-src 'none', on Cloudflare in front of WP Engine.</li>
+<li><b>Careers:</b> the Front End Engineer – Remote role is on BambooHR (eventmobi.bamboohr.com/careers/460), posted 29 Sep 2026, CAD 40k–65k.</li>
+</ul></details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Drop the two Sitemap lines, and let unknown events return 404.</h2>
+<p>First, remove the two retired Sitemap lines from robots.txt, or restore them as real XML. Second, on the app host, never serve the shell for file-like paths, and look up the event code before choosing the status. A real event gets 200 and the app. An unknown one gets the same friendly “Page not found” screen with a 404 and <code>noindex</code>.</p>
+<p>The marketing site’s forwarding rule and the app itself stay as they are. Short event links keep working.</p>
+<pre>// edge-route.mjs: run at the edge or in the app server, before the shell is sent
+export async function route(url, lookup) {
+  const path = new URL(url).pathname;
+  if (/\.(xml|txt|json)$/i.test(path)) return { status: 404, body: 'not found' };
+  const code = decodeURIComponent(path.split('/')[1] || '');
+  if (!code) return { status: 301, location: 'https://www.eventmobi.com/' };
+  if (await lookup(code)) return { status: 200, shell: true };
+  return { status: 404, shell: true, headers: { 'X-Robots-Tag': 'noindex' } };
+}</pre>
+<pre>$ node edge-route.test.mjs
+pass 8, fail 0
+$ node checkin.test.js          # the demo's sync engine
+pass 9, fail 0</pre>
+<p>Check after deploy: <code>curl -sL -o /dev/null -w '%{http_code} %{content_type}' https://www.eventmobi.com/events-sitemap.xml</code> should no longer print <code>200 text/html</code>. Today it does. <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/eventmobi">The code and tests are in the repo.</a></p>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>Check in attendees with the Wi-Fi down. Print one badge each.</h2>
+<p>The post describes a React/TypeScript PWA with “offline capabilities, cross-device support, and performance-sensitive rendering”, and onsite and registration flows. This demo is the hard part of onsite check-in. Two devices work the same door, either can go offline, and the network drops or loses acknowledgements. Each device queues check-ins locally and syncs when it can. The server applies every operation once by its ID and keeps the earliest check-in, so an attendee checked in on both devices still gets one badge. Each list scrolls through 2,000 attendees but only renders the rows on screen.</p>
+<div class="demo">
+<div class="controls">
+<label>Network loss <input type="range" id="loss" min="0" max="80" value="30"> <span id="lossv">30</span>%</label>
+<label>Lost acks <input type="range" id="ack" min="0" max="60" value="20"> <span id="ackv">20</span>%</label>
+<button class="btn small" id="rush" type="button">Simulate a door rush (60 check-ins)</button>
+<button class="btn small ghost" id="reset" type="button" style="color:var(--slate)">Reset</button>
+</div>
+<div class="stats" aria-live="polite">
+<div class="stat"><b id="sBadges">0</b><span>badges printed (server)</span></div>
+<div class="stat"><b id="sNaive">0</b><span>badges if each device printed its own</span></div>
+<div class="stat"><b id="sQueued">0</b><span>check-ins waiting to sync</span></div>
+<div class="stat"><b id="sDup">0</b><span>re-sent ops ignored by ID</span></div>
+</div>
+<div class="devs" id="devs"></div>
+<p style="margin:.8rem 0 .3rem;font:800 11px var(--head);text-transform:uppercase;letter-spacing:.06em;color:var(--grey)">Sync log</p>
+<div class="log" id="log"></div>
+<p id="selftest" style="font:12px var(--mono);color:var(--grey);margin:.6rem 0 0"></p>
+</div>
+<p><b>How it works.</b> A check-in writes to the device’s local state at once (the attendee turns green) and adds an operation with a unique ID to an outbox. Every 700 ms each online device flushes its outbox. A dropped request stays queued. A lost acknowledgement also stays queued, even though the server applied it, and the resend is ignored because the server has already seen that ID. When two devices check in the same person, the server keeps the earlier timestamp and doesn’t print a second badge. The list keeps 2,000 rows in memory but only puts about ten in the DOM. On load, 200 random sessions with devices dropping offline are checked: one badge per attendee, nothing lost, every outbox drained.</p>
+</div></section>
+
+<section id="fit"><div class="wrap">
+<p class="kicker">Front End Engineer · remote, India</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build React front ends that have to keep working when the network or the device doesn’t.</p>
+<div class="cards">
+<div class="card"><h3>React and JavaScript/TypeScript</h3><p>At Taiuo Tech I build Next.js and Expo front ends on FastAPI for US clients, including a phone-camera flow with a photo-quality gate before upload.</p></div>
+<div class="card"><h3>Working with APIs and backend services</h3><p>Those flows validate every model response against a schema before the UI uses it, so a bad response becomes a retry instead of a broken screen.</p></div>
+<div class="card"><h3>Reliable across devices and networks</h3><p>My on-device speech pipeline streams 24 kHz audio over WebSockets with interruption handling. The check-in demo above uses the same thinking: queue, retry, dedupe.</p></div>
+<div class="card"><h3>Testing, unit and end-to-end</h3><p>I use Playwright in my Human Graph agents. Every piece on this page ships with tests: 8 for the route fix, 9 for the sync engine.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>I can work EST hours, write clearly in an async-first team, and start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want honest 404s on eventmobi.com this week?</h2>
+<p>I can clean up robots.txt, add the event lookup at the edge, and fix the <code>DEMO_PAGE_URL</code> link while I’m there.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a><a class="btn ghost" href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/eventmobi">See the code</a></div>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with EventMobi. EventMobi did not commission or review it.</div></footer>
+
+<script>
+(function(){
+"use strict";
+function Server(){this.seen=new Set();this.state=new Map();this.badges=0;this.dups=0;}
+Server.prototype.apply=function(op){
+  if(this.seen.has(op.opId)){this.dups++;return{status:"duplicate",state:this.state.get(op.attendeeId)};}
+  this.seen.add(op.opId);var cur=this.state.get(op.attendeeId),res;
+  if(!cur||!cur.in){this.state.set(op.attendeeId,{in:true,at:op.clientTs,device:op.device});this.badges++;res="checked_in";}
+  else if(op.clientTs<cur.at){cur.device=op.device;cur.at=op.clientTs;res="earlier_wins";}
+  else res="already_in";
+  return{status:res,state:this.state.get(op.attendeeId)};
+};
+var seq=0;
+function Device(name){this.name=name;this.outbox=[];this.local=new Map();this.online=true;this.localBadges=0;}
+Device.prototype.checkin=function(id,ts){if(this.local.get(id))return null;this.local.set(id,true);this.localBadges++;var op={opId:this.name+"-"+(++seq),attendeeId:id,type:"checkin",clientTs:ts,device:this.name};this.outbox.push(op);return op;};
+Device.prototype.flush=function(server,net,log){
+  if(!this.online)return 0;var keep=[],acked=0,self=this;
+  this.outbox.forEach(function(op){var n=net(op);
+    if(!n.delivered){keep.push(op);log&&log(self.name+" "+op.opId+" dropped, will retry");return;}
+    var r=server.apply(op);
+    if(n.ackLost){keep.push(op);log&&log(self.name+" "+op.opId+" "+r.status+" on server, ack lost, will resend");return;}
+    acked++;log&&log(self.name+" "+op.opId+" "+r.status);});
+  this.outbox=keep;return acked;
+};
+function rng(s){return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+// self-test
+var pass=0,fail=0;
+for(var k=0;k<200;k++){var r=rng(k+7),srv=new Server(),devs=[new Device("A"),new Device("B")],want=new Set();
+  for(var i=0;i<300;i++){var d=devs[r()<.5?0:1],id="a"+Math.floor(r()*200);if(r()<.1)d.online=!d.online;if(d.checkin(id,i))want.add(id);d.flush(srv,function(){return{delivered:r()>.3,ackLost:r()<.2};});}
+  devs.forEach(function(d){d.online=true;});for(var j=0;j<60;j++)devs.forEach(function(d){d.flush(srv,function(){return{delivered:r()>.3,ackLost:r()<.2};});});
+  devs.forEach(function(d){d.flush(srv,function(){return{delivered:true,ackLost:false};});});
+  var ok=srv.badges===want.size&&devs.every(function(d){return d.outbox.length===0;});ok?pass++:fail++;}
+document.getElementById("selftest").textContent="self-test on load: pass "+pass+", fail "+fail+" (200 random sessions, 2 devices, lossy network)";
+// UI
+var FIRST="Aarav Ana Ben Chen Divya Elena Farah Gabriel Hana Ishaan Jonas Kavya Leo Maya Nikhil Olga Pedro Quinn Riya Sofia Tomas Uma Vikram Wen Yusuf Zara".split(" ");
+var LAST="Alvarez Bose Costa Dubois Eze Fischer Gupta Haddad Ito Joshi Kowalski Lopez Mehta Nguyen Okafor Park Rossi Silva Tanaka Usman Varga Wagner Yilmaz Zhou".split(" ");
+var PEOPLE=[];for(var p=0;p<2000;p++)PEOPLE.push({id:"a"+p,name:FIRST[p%FIRST.length]+" "+LAST[(p*7)%LAST.length],reg:"R-"+String(10000+p*37)});
+var server,devices,logLines,tick=0,$=function(id){return document.getElementById(id);};
+var ROW=34;
+function log(s){logLines.push(s);if(logLines.length>200)logLines.shift();}
+function net(){var loss=$("loss").value/100,ack=$("ack").value/100;return function(){return{delivered:Math.random()>loss,ackLost:Math.random()<ack};};}
+function build(){
+  $("devs").innerHTML="";
+  devices.forEach(function(d,ix){
+    var el=document.createElement("div");el.className="dev";
+    el.innerHTML='<header><h3>'+(ix?"Device B · session door":"Device A · front desk")+'</h3><button class="btn small ghost" type="button" style="color:var(--slate)">Go offline</button></header><input type="search" placeholder="Search 2,000 attendees" aria-label="Search attendees on device '+d.name+'"><div class="list" tabindex="0"><div class="spacer"></div></div><div class="meta"></div>';
+    $("devs").appendChild(el);
+    var btn=el.querySelector("button"),q=el.querySelector("input"),list=el.querySelector(".list"),spacer=el.querySelector(".spacer");
+    d.ui={el:el,btn:btn,q:q,list:list,spacer:spacer,meta:el.querySelector(".meta"),rows:[]};
+    btn.addEventListener("click",function(){d.online=!d.online;log(d.name+(d.online?" back online":" went offline"));paint();});
+    q.addEventListener("input",function(){list.scrollTop=0;renderList(d);});
+    list.addEventListener("scroll",function(){renderList(d);});
+    list.addEventListener("click",function(e){var b=e.target.closest("button[data-id]");if(!b)return;var op=d.checkin(b.getAttribute("data-id"),Date.now());if(op)log(d.name+" queued "+op.opId+" for "+b.getAttribute("data-name"));paint();});
+  });
+}
+function filtered(d){var s=d.ui.q.value.trim().toLowerCase();return s?PEOPLE.filter(function(p){return p.name.toLowerCase().indexOf(s)>=0||p.reg.toLowerCase().indexOf(s)>=0;}):PEOPLE;}
+function renderList(d){
+  var u=d.ui,items=filtered(d),top=u.list.scrollTop,h=u.list.clientHeight||208,start=Math.max(0,Math.floor(top/ROW)-2),end=Math.min(items.length,Math.ceil((top+h)/ROW)+2),html="";
+  u.spacer.style.height=(items.length*ROW)+"px";
+  for(var i=start;i<end;i++){var p=items[i],inn=d.local.get(p.id);html+='<div class="row'+(inn?" in":"")+'" style="top:'+(i*ROW)+'px"><span>'+p.name+' <span style="color:var(--grey);font-size:.8em">'+p.reg+'</span></span><button type="button" data-id="'+p.id+'" data-name="'+p.name+'">'+(inn?"Checked in":"Check in")+'</button></div>';}
+  [].slice.call(u.list.querySelectorAll(".row")).forEach(function(n){n.remove();});
+  u.list.insertAdjacentHTML("beforeend",html);
+  u.meta.textContent=items.length+" attendees · "+u.list.querySelectorAll(".row").length+" rows in the DOM · outbox "+d.outbox.length;
+}
+function paint(){
+  devices.forEach(function(d){d.ui.btn.textContent=d.online?"Go offline":"Go online";var pill=d.ui.el.querySelector(".pill");if(!pill){pill=document.createElement("span");d.ui.el.querySelector("h3").appendChild(document.createTextNode(" "));d.ui.el.querySelector("h3").appendChild(pill);}pill.className="pill"+(d.online?"":" off");pill.textContent=d.online?"online":"offline";renderList(d);});
+  $("sBadges").textContent=server.badges;$("sNaive").textContent=devices[0].localBadges+devices[1].localBadges;
+  $("sQueued").textContent=devices[0].outbox.length+devices[1].outbox.length;$("sDup").textContent=server.dups;
+  $("log").textContent=logLines.slice(-60).join("\n");$("log").scrollTop=1e9;
+}
+function reset(){server=new Server();devices=[new Device("A"),new Device("B")];logLines=["Two devices, 2,000 attendees. Check people in, take a device offline, then bring it back."];build();paint();}
+$("rush").addEventListener("click",function(){
+  for(var i=0;i<60;i++){var d=devices[Math.random()<.5?0:1],p=PEOPLE[Math.floor(Math.random()*40)];var op=d.checkin(p.id,Date.now()+i);if(op)log(d.name+" queued "+op.opId+" for "+p.name);}
+  paint();
+});
+$("reset").addEventListener("click",reset);
+$("loss").addEventListener("input",function(){$("lossv").textContent=this.value;});$("ack").addEventListener("input",function(){$("ackv").textContent=this.value;});
+reset();
+setInterval(function(){var n=net(),moved=false;devices.forEach(function(d){if(d.online&&d.outbox.length){d.flush(server,n,log);moved=true;}});if(moved)paint();},700);
+})();
+</script>
+</body>
+</html>

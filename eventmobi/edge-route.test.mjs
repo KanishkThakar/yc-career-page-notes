@@ -1,0 +1,14 @@
+import { route } from './edge-route.mjs';
+let pass = 0, fail = 0; const t = (n, ok) => ok ? pass++ : (fail++, console.log('FAIL', n));
+const events = new Set(['techconf26', 'agm-2027']);
+const lookup = async c => events.has(c);
+const A = 'https://eventmobi.com';
+t('known event serves shell 200', (await route(A + '/techconf26', lookup)).status === 200);
+t('known event deep link 200', (await route(A + '/techconf26/agenda', lookup)).status === 200);
+t('unknown event is 404', (await route(A + '/this-path-does-not-exist', lookup)).status === 404);
+t('unknown event keeps the friendly shell', (await route(A + '/features', lookup)).shell === true);
+t('unknown event is noindex', (await route(A + '/features', lookup)).headers['X-Robots-Tag'] === 'noindex');
+t('events-sitemap.xml is 404, not HTML', (await route(A + '/events-sitemap.xml', lookup)).status === 404);
+t('reviews-sitemap.xml is 404', (await route(A + '/reviews-sitemap.xml', lookup)).body === 'not found');
+t('bare host goes to the website', (await route(A + '/', lookup)).status === 301);
+console.log(`pass ${pass}, fail ${fail}`); process.exit(fail ? 1 : 0);
