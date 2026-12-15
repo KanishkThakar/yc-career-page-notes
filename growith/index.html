@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Every growith.io page ships 1.5–2.3 MB of HTML · a job sample by Kanishk Thakar</title>
+<meta name="description" content="91–95% of each growith.io page is inline website-builder data, and any made-up URL answers 200 with the homepage. A fix with a CI budget check, and an in-browser booking-request validator for the AI Application Engineer role.">
+<meta property="og:title" content="Every growith.io page ships 1.5–2.3 MB of HTML">
+<meta property="og:description" content="91–95% of it is website-builder data. Fix, CI check, and a booking-request validator demo.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/growith/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--cream:#FFF7ED;--mint:#E9F8EC;--orange:#F97A34;--green:#39B54A;--green2:#2E8F3A;--ink:#161616;--text:#374151;--dim:#5C646D;--edge:#e7e2da;--bad:#c2410c;--sans:"Google Sans Flex","General Sans",system-ui,sans-serif;--mono:"Space Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);overflow-x:hidden}
+a{color:var(--green2);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px;border-radius:8px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+.bar{background:var(--ink);color:#e5e7eb;font:12px/1.5 var(--mono);padding:.55rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{background:var(--cream);padding:3.2rem 0 3rem}
+h1,h2{font-family:var(--sans);font-weight:700;color:var(--ink);margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,5.6vw,3.4rem);line-height:1.06;margin:.3rem 0 1rem}
+h2{font-size:clamp(1.5rem,3.8vw,2.3rem);line-height:1.12;margin:0 0 .8rem}
+h3{font-size:1.05rem;color:var(--ink);margin:0 0 .35rem}
+.kicker{display:inline-block;font:700 11px/1.4 var(--mono);color:var(--orange);letter-spacing:.08em;text-transform:uppercase;margin:0 0 .8rem}
+blockquote{margin:0 0 1.4rem;padding:1rem 1.2rem;border-left:4px solid var(--orange);border-radius:14px;background:#fff;color:var(--ink);font-size:1.05rem;box-shadow:0 1px 2px #0000000d}
+blockquote cite{display:block;font:normal .8rem var(--mono);color:var(--dim);margin-top:.4rem}
+.lead{font-size:1.08rem;max-width:48rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{display:inline-flex;align-items:center;padding:.7rem 1.35rem;border-radius:999px;background:var(--orange);color:#fff;font:600 .95rem var(--sans);text-decoration:none;border:1px solid var(--orange);cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border-color:#d6d3d1}
+section{padding:3rem 0;border-top:1px solid var(--edge)}
+.strip{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{border:1px solid var(--edge);border-radius:18px;padding:1.1rem 1.2rem;background:#fff;min-width:0}
+.card .n{font:700 11px/1.4 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.shot{font:12.5px/1.6 var(--mono);background:var(--cream);border-radius:12px;padding:.7rem;overflow-wrap:anywhere;margin:.55rem 0 0}
+.bad{color:var(--bad);font-weight:700}.good{color:var(--green2);font-weight:700}
+code{font-family:var(--mono);font-size:.84em;overflow-wrap:anywhere}
+pre{background:var(--ink);color:#e5e7eb;border-radius:14px;padding:1rem;overflow-x:auto;font:12px/1.6 var(--mono);max-width:100%;margin:1rem 0}
+.tbl{overflow-x:auto;border:1px solid var(--edge);border-radius:14px;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:36rem}
+th,td{text-align:left;padding:.6rem .75rem;border-bottom:1px solid var(--edge);vertical-align:top}
+th{font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--dim);background:var(--cream)}
+details{border:1px solid var(--edge);border-radius:14px;padding:.8rem 1rem;margin:1rem 0;background:#fafaf9}
+summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details li{margin:.35rem 0}
+.grid2{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));margin-top:1rem}
+label{display:block;font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:0 0 .4rem}
+textarea{width:100%;min-height:15rem;padding:.75rem;border:1px solid #d6d3d1;border-radius:14px;background:#fff;color:var(--ink);font:12px/1.55 var(--mono);resize:vertical}
+.req{border:1px solid var(--edge);border-left:4px solid var(--green);border-radius:14px;background:#fff;padding:.7rem .85rem;margin:.55rem 0;font-size:.92rem}
+.req.offer{border-left-color:var(--orange)}.req.reply{border-left-color:var(--bad)}
+.req .q{color:var(--dim);font-size:.85rem}
+.req pre{margin:.45rem 0 0;white-space:pre-wrap;background:var(--mint);color:var(--ink);font-size:11.5px}
+.pill{display:inline-block;padding:.05rem .6rem;border-radius:999px;font:700 11px var(--mono);text-transform:uppercase;background:var(--mint);color:var(--green2)}
+.offer .pill{background:var(--cream);color:var(--bad)}.reply .pill{background:#fee2e2;color:#991b1b}
+.sum{font:12.5px/1.5 var(--mono);color:var(--ink);padding:.6rem .8rem;border-radius:12px;background:var(--mint)}
+.cards{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+.cta{background:var(--mint)}
+footer{padding:1.6rem 0 2.4rem;font-size:.85rem;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Growith</span><span>Kanishk Thakar · 16 Dec 2026 · for AI Application Engineer (Remote, India)</span></div></div>
+
+<header class="hero"><div class="wrap">
+<p class="kicker">growith.io · every page</p>
+<blockquote>“Maintain high standards of code quality, security, and application performance.”<cite>Growith’s AI Application Engineer post on Wellfound, read 16 Dec 2026</cite></blockquote>
+<h1>Your homepage is 1.49 MB of HTML. 91% of it is website-builder data.</h1>
+<p class="lead">Every page on growith.io carries the site builder’s cached data inline: the whole site definition, the privacy policy and terms on every page, and a builder account record with an admin email and a list of 42 site domains. A feature page reaches 2.29 MB. A phone on a slow connection downloads all of it before your local-business customer sees a price. Separately, any made-up address answers 200 with your homepage and “index, follow”. I wrote the fix and a CI check that fails on both. For the job itself I built a booking-request validator: the layer that decides whether an AI-extracted booking may touch the calendar.</p>
+<div class="btns"><a class="btn" href="#demo">Try the booking validator</a><a class="btn ghost" href="#found">See the page weights</a></div>
+</div></header>
+
+<section id="evidence"><div class="wrap">
+<p class="kicker">Live evidence · 16 Dec 2026, ~02:25 IST · 4 pages + 1 made-up URL</p>
+<div class="strip">
+<div class="card"><div class="n">1 of 5 · /</div><div class="shot">200 · 1,493,892 bytes HTML<br>largest inline &lt;script&gt;: <span class="bad">91%</span><br>gzip on the wire: 522,578 bytes</div></div>
+<div class="card"><div class="n">2 of 5 · online booking feature</div><div class="shot">200 · 2,285,541 bytes HTML<br>largest inline &lt;script&gt;: <span class="bad">95%</span><br>gzip on the wire: 767,093 bytes</div></div>
+<div class="card"><div class="n">3 of 5 · /this-page-does-not-exist-2026</div><div class="shot"><span class="bad">200</span> · title “AI Growth Platform for Local Businesses”<br>robots: index, follow</div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>267 pages. Every one over 1.4 MB.</h2>
+<p>I fetched all 267 URLs in your sitemap. Each one returns 200, and the smallest HTML document is 1.48 MB; the median is 2.29 MB. Crawling the whole site once costs 605 MB of HTML. Almost all of it is one inline JSON block: the server-side renderer copies the builder’s fetched data into the page so the browser can hydrate without asking again. That data is the full site definition and page content, so the privacy policy and DMCA text ship on every page, plus an account record from the builder that visitors never need. The visible markup without scripts and styles is about 122 KB.</p>
+<div class="tbl"><table>
+<thead><tr><th>Checked 16 Dec 2026</th><th>HTML</th><th>Inline data</th><th>Expected</th></tr></thead>
+<tbody>
+<tr><td><code>/</code></td><td class="bad">1.49 MB</td><td class="bad">91%</td><td>under 300 KB</td></tr>
+<tr><td><code>/contact-us</code></td><td class="bad">1.48 MB</td><td class="bad">92%</td><td>under 300 KB</td></tr>
+<tr><td><code>/pricing</code></td><td class="bad">1.57 MB</td><td class="bad">91%</td><td>under 300 KB</td></tr>
+<tr><td><code>/features/…/online-booking-platform/…</code></td><td class="bad">2.29 MB</td><td class="bad">95%</td><td>under 300 KB</td></tr>
+<tr><td>Made-up URL</td><td class="bad">200, homepage, index</td><td>—</td><td>404</td></tr>
+<tr><td><b>All 267 sitemap URLs</b></td><td>min 1.48 MB · median 2.29 MB · max 2.67 MB</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<p style="font-size:.9rem;color:var(--dim)">Checked twice: a full sitemap crawl at ~02:10 IST and a second fetch of these pages at ~02:25 IST, same sizes to within a few bytes. I am not publishing the account email or domain list; they are in your page source for anyone to read.</p>
+<details><summary>Full audit of growith.io (267 of 267 sitemap URLs, passive only)</summary>
+<ul>
+<li><b>Routing:</b> 267 of 267 return 200 after one redirect, because every sitemap entry is written as <code>http://</code>; the robots.txt Sitemap line is http too. http → https and apex → www are 301s. Unknown paths return 200 with the homepage (soft 404), including <code>/.well-known/security.txt</code>.</li>
+<li><b>Metadata:</b> 267 of 267 have <code>&lt;link rel="canonical" href&gt;</code> with an empty href. 259 unique titles; 8 titles are shared by 2 pages each (e.g. Barber Shops, Nail Salons, Ai Receptionist). 23 pages share the generic homepage description. og:image on 267 of 267. Robots meta “index, follow” everywhere.</li>
+<li><b>Headings:</b> 247 pages have one h1, 13 have three, 1 has two, and 6 have none (/contact-us, /become-a-partner, /refer-a-business, /privacy, /terms, /onboarding-form).</li>
+<li><b>Accessibility basics:</b> <code>lang="en"</code> on 267 of 267; 8 of 8 homepage images have alt text.</li>
+<li><b>Performance:</b> beyond the HTML weight, the page loads <code>cdn.tailwindcss.com</code>, the Tailwind development build, as a blocking script, plus 4 app bundles.</li>
+<li><b>Headers (passive):</b> Express behind CloudFront. No HSTS, Content-Security-Policy, X-Frame-Options, Referrer-Policy or Permissions-Policy on the homepage.</li>
+</ul></details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Stop inlining the builder’s data. Answer 404 when there’s no page.</h2>
+<p>Your stack is Angular server-side rendering (the <code>__nghData__</code> hydration key is in every page). Its HTTP transfer cache is what copies each fetched JSON file into the HTML. Excluding the builder’s content and account requests keeps the rendered markup and lets the browser fetch those files from your CDN only if it needs them. The account record should not be requested on public pages at all.</p>
+<p>This leaves alone your routes, page content, design and the sitemap. The 404 change only affects paths that match no page.</p>
+<pre>// app.config.ts
+provideClientHydration(
+  withHttpTransferCacheOptions({
+    filter: (req) => !/assets\.scocu\.net\/content|venus-scocu-assets/.test(req.url),
+  }),
+),
+
+// server.ts (Express): when the builder has no page for the path
+if (!page) { res.status(404); }   // render your 404 view with a 404 status, not 200</pre>
+<pre>$ node check-weight.mjs https://www.growith.io 300     # today
+FAIL /  (html 1.49 MB &gt; 300 KB, inline state 91% of html)
+FAIL /contact-us  (html 1.48 MB &gt; 300 KB, inline state 92% of html)
+FAIL /pricing  (html 1.57 MB &gt; 300 KB, inline state 91% of html)
+FAIL /features/growith-features/online-booking-platform/3908671491251063  (html 2.29 MB &gt; 300 KB, inline state 95% of html)
+FAIL /no-such-page-1797368212798  (answers 200, want 404)
+checks 5: ok 0, fail 5
+$ node test.js                                          # the demo below
+pass 19, fail 0</pre>
+<p>One check after deploy: <code>curl -s https://www.growith.io/ | wc -c</code> should print well under 300000. Today it prints 1493892. <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/growith">Code and tests</a>.</p>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>Booking texts in. Only valid bookings reach the calendar.</h2>
+<p>Your Online Booking Platform page says availability is managed automatically. Your post asks for “structured outputs and intelligent data processing” inside complete apps, not chatbots. This is that layer for a salon on Growith. Each customer message becomes a structured booking (a model would fill it in production; here a small parser stands in). The booking is then checked against a schema, the service list, opening hours and the live calendar. It is booked, offered the nearest free slot, or sent back with the exact thing missing. Edit the messages and it re-runs. It runs in your browser and nothing is uploaded.</p>
+<div class="grid2">
+<div><label for="msgs">Customer messages (one per line) · today is Wed 16 Dec 2026</label><textarea id="msgs" spellcheck="false"></textarea>
+<p style="font-size:.85rem;color:var(--dim);margin:.6rem 0 0">Salon: Haircut 30 min, Color 90 min, Beard trim 15 min. Open Tue–Thu 9–18, Fri 9–19, Sat 9–16. Already booked: Thu 17 Dec 15:00 haircut.</p>
+<div class="btns" style="margin-top:.7rem"><button class="btn ghost" id="reset" type="button">Reset sample</button></div></div>
+<div><label>Result</label><div id="sum" class="sum" aria-live="polite"></div><div id="out"></div></div>
+</div>
+<p><b>How it works.</b> The extracted booking has five required fields: service, date, time, name and phone, each with a format. A missing or vague field (“tomorrow morning”) becomes a reply asking for exactly that, never a guess. A known service is mapped from what people actually type (“highlights” is Color). The slot check uses the service length, so a 90-minute color at 15:30 on a Saturday that closes at 16:00 is offered an earlier slot. Bookings are placed in order, so two people asking for the same slot can’t both get it. 19 tests cover these rules.</p>
+</div></section>
+
+<section id="fit"><div class="wrap">
+<p class="kicker">AI Application Engineer · remote</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build complete apps with AI inside them, and I check the AI’s output before the app trusts it.</p>
+<div class="cards">
+<div class="card"><h3>Full-stack application engineering</h3><p>At Taiuo Tech I build FastAPI + Next.js + Expo skin-analysis workflows for US clients, from the API to the screens, with photo-quality gates before anything is analysed.</p></div>
+<div class="card"><h3>Structured outputs and intelligent data processing</h3><p>I put structured response validation between models and the app at Taiuo Tech. My exam timetable generator reads spreadsheets with an LLM-assisted plan and an independent validator checks every result.</p></div>
+<div class="card"><h3>Document processing and information extraction</h3><p>NyayaLens is my OCR pipeline on PaddleOCR, OpenCV and FastAPI that turns scanned documents into structured text.</p></div>
+<div class="card"><h3>Speed without dropping quality</h3><p>This page went from first fetch to a tested fix, a CI check and a 19-test demo in one sitting, using AI tools and checking what they wrote.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>I can work your 9:00–18:30 Central hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want growith.io under 300 KB a page this week?</h2>
+<p>I can trim the transfer cache, return real 404s, put the budget check in CI, and build the booking validator into your Online Booking Platform.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a><a class="btn ghost" href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/growith">See the code</a></div>
+</div></section>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Growith. Growith did not commission or review it.</div></footer>
+<script>
+// Booking requests in, validated bookings out.
+// extract() stands in for the model's structured output; validate() and place()
+// are the layer that decides whether that output may touch the calendar.
+(function (root) {
+  const DAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+  const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+  const pad = (n) => String(n).padStart(2, '0');
+  const iso = (d) => `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+  const addDays = (d, n) => new Date(d.getTime() + n * 86400000);
+  const toMin = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
+  const toHHMM = (m) => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+
+  function extract(text, biz, todayISO) {
+    const t = text.toLowerCase();
+    const today = new Date(todayISO + 'T00:00:00Z');
+    const out = { service: null, date: null, time: null, name: null, phone: null, notes: [] };
+    const hits = biz.services.filter((s) => [s.name].concat(s.aka || []).some((w) => t.includes(w.toLowerCase())));
+    if (hits.length === 1) out.service = hits[0].name;
+    else if (hits.length > 1) out.notes.push('more than one service: ' + hits.map((s) => s.name).join(' + '));
+    let m;
+    if (/\btoday\b/.test(t)) out.date = iso(today);
+    else if (/\btomorrow\b/.test(t)) out.date = iso(addDays(today, 1));
+    else if ((m = t.match(new RegExp('\\b(' + MONTHS.join('|') + ')[a-z]*\\.? (\\d{1,2})\\b'))) || (m = t.match(new RegExp('\\b(\\d{1,2}) (' + MONTHS.join('|') + ')')))) {
+      const mon = isNaN(m[1]) ? m[1] : m[2], day = isNaN(m[1]) ? m[2] : m[1];
+      let d = new Date(Date.UTC(today.getUTCFullYear(), MONTHS.indexOf(mon), +day));
+      if (d < today) d = new Date(Date.UTC(today.getUTCFullYear() + 1, MONTHS.indexOf(mon), +day));
+      out.date = iso(d);
+    } else if ((m = t.match(new RegExp('\\b(next )?(' + DAYS.join('|') + ')\\b')))) {
+      let diff = (DAYS.indexOf(m[2]) - today.getUTCDay() + 7) % 7 || 7;
+      if (m[1] && diff < 7) diff += 7;
+      out.date = iso(addDays(today, diff));
+    }
+    if ((m = t.match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/))) {
+      let h = +m[1] % 12; if (m[3] === 'pm') h += 12;
+      out.time = `${pad(h)}:${m[2] || '00'}`;
+    } else if ((m = t.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/))) out.time = `${pad(+m[1])}:${m[2]}`;
+    else if (/\b(morning|afternoon|evening|anytime|whenever)\b/.test(t)) out.notes.push('time is vague');
+    if ((m = text.match(/\b(?:this is|i'm|i am|name is|it's)\s+([A-Z][a-z]+(?: [A-Z][a-z]+)?)/i))) out.name = m[1].replace(/\b\w/g, (c) => c.toUpperCase());
+    if ((m = text.match(/\+?\d[\d ()-]{8,}\d/))) out.phone = m[0].replace(/[^\d+]/g, '');
+    return out;
+  }
+
+  const SCHEMA = { service: 'string', date: 'date', time: 'time', name: 'string', phone: 'phone' };
+  function validate(b, biz) {
+    const errors = [];
+    for (const [k, type] of Object.entries(SCHEMA)) {
+      const v = b[k];
+      if (v == null || v === '') { errors.push('missing ' + k); continue; }
+      if (type === 'date' && !/^\d{4}-\d{2}-\d{2}$/.test(v)) errors.push('bad date');
+      if (type === 'time' && !/^([01]\d|2[0-3]):[0-5]\d$/.test(v)) errors.push('bad time');
+      if (type === 'phone' && !/^\+?\d{10,15}$/.test(v)) errors.push('bad phone');
+    }
+    if (b.service && !biz.services.some((s) => s.name === b.service)) errors.push('unknown service “' + b.service + '”');
+    return errors;
+  }
+
+  function place(b, biz, booked, todayISO) {
+    const svc = biz.services.find((s) => s.name === b.service);
+    const dow = new Date(b.date + 'T00:00:00Z').getUTCDay();
+    const hours = biz.hours[DAYS[dow]];
+    if (b.date < todayISO) return { status: 'reply', reason: 'date is in the past' };
+    if (!hours) return { status: 'reply', reason: `closed on ${DAYS[dow][0].toUpperCase() + DAYS[dow].slice(1)}` };
+    const [open, close] = hours.map(toMin);
+    const clash = (start) => booked.some((x) => x.date === b.date && start < toMin(x.time) + x.minutes && toMin(x.time) < start + svc.minutes);
+    const fits = (start) => start >= open && start + svc.minutes <= close && !clash(start);
+    const start = toMin(b.time);
+    if (fits(start)) return { status: 'booked', slot: `${b.date} ${b.time}–${toHHMM(start + svc.minutes)}` };
+    const why = start < open || start + svc.minutes > close ? 'outside opening hours' : 'slot taken';
+    const slots = [];
+    for (let s = open; s + svc.minutes <= close; s += 15) if (fits(s)) slots.push(s);
+    const best = slots.find((s) => s >= start) ?? slots[slots.length - 1];
+    if (best != null) return { status: 'offer', reason: why, slot: `${b.date} ${toHHMM(best)}–${toHHMM(best + svc.minutes)}` };
+    return { status: 'reply', reason: 'no free slot that day' };
+  }
+
+  function run(messages, biz, booked, todayISO) {
+    const cal = booked.slice();
+    return messages.map((text) => {
+      const b = extract(text, biz, todayISO);
+      const errors = validate(b, biz).concat(b.notes);
+      if (errors.length) return { text, booking: b, status: 'reply', reason: errors.join('; ') };
+      const r = place(b, biz, cal, todayISO);
+      if (r.status === 'booked') cal.push({ date: b.date, time: b.time, minutes: biz.services.find((s) => s.name === b.service).minutes });
+      return Object.assign({ text, booking: b }, r);
+    });
+  }
+
+  root.Booking = { extract, validate, place, run };
+  if (typeof module !== 'undefined') module.exports = root.Booking;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+(function(){
+var BIZ={services:[{name:'Haircut',minutes:30,aka:['cut','trim my hair']},{name:'Color',minutes:90,aka:['colour','highlights','dye']},{name:'Beard trim',minutes:15,aka:['beard']}],hours:{tuesday:['09:00','18:00'],wednesday:['09:00','18:00'],thursday:['09:00','18:00'],friday:['09:00','19:00'],saturday:['09:00','16:00']}};
+var BOOKED=[{date:'2026-12-17',time:'15:00',minutes:30}],TODAY='2026-12-16';
+var SAMPLE=["Hi, this is Maria Lopez, can I get a haircut tomorrow at 3pm? 214-555-0199","I'm Dev. Highlights on Friday 10:30 please, +1 469 555 0142","This is Sam, beard tomorrow morning? 972 555 0101","This is Ann, color Saturday 3:30pm 972 555 0103","Haircut Monday 11am, this is Lee 972 555 0105","This is Kim, haircut Dec 23 at 11am"].join("\n");
+var ta=document.getElementById('msgs'),out=document.getElementById('out'),sum=document.getElementById('sum');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function run(){
+  var msgs=ta.value.split('\n').map(function(s){return s.trim();}).filter(Boolean);
+  var r=Booking.run(msgs,BIZ,BOOKED,TODAY),c={booked:0,offer:0,reply:0};
+  r.forEach(function(x){c[x.status]++;});
+  sum.textContent=msgs.length+' messages · '+c.booked+' booked · '+c.offer+' offered another slot · '+c.reply+' need a reply';
+  out.innerHTML=r.map(function(x){var b=x.booking;var label={booked:'booked',offer:'offer slot',reply:'ask customer'}[x.status];
+    return '<div class="req '+x.status+'"><span class="pill">'+label+'</span> '+(x.slot?'<b>'+esc(x.slot)+'</b> ':'')+(x.reason?'<span>'+esc(x.reason)+'</span>':'')+'<div class="q">“'+esc(x.text)+'”</div><pre>'+esc(JSON.stringify({service:b.service,date:b.date,time:b.time,name:b.name,phone:b.phone}))+'</pre></div>';}).join('');
+}
+ta.value=SAMPLE;ta.addEventListener('input',run);
+document.getElementById('reset').addEventListener('click',function(){ta.value=SAMPLE;run();});
+run();
+})();
+</script>
+</body>
+</html>
