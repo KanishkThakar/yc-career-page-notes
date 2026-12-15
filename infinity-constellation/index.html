@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Without JavaScript, the careers page lists 5 jobs that 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="infinityconstellation.com/careers serves 5 design-template roles (all 404) and a count of 5 in its HTML; the 13 real Ashby openings appear only after JavaScript runs. A tested edge fix, plus an intake-routing prototype with its own eval.">
+<meta property="og:title" content="Without JavaScript, the Infinity careers page lists 5 jobs that 404">
+<meta property="og:description" content="The HTML has 5 template roles and a count of 5. Browsers show 13 Ashby openings. A tested Cloudflare Worker fix and a routing prototype with an eval.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/infinity-constellation/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0c0d;--panel:#141517;--line:#2e3236;--ui:#5e6266;--fg:#f3f1ec;--dim:#a5a29a;--brand:#5993db;--brand2:#77afe3;--bad:#e5735f;--ok:#7cc59a;--sans:'IBM Plex Sans',Arial,sans-serif;--head:'Alliance No 2',Arial,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--r:.75rem}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);overflow-x:hidden}
+a{color:var(--brand2);text-underline-offset:3px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+.bar{border-bottom:1px solid var(--line);font:12px/1.5 var(--mono);padding:.6rem 0;color:var(--dim);text-transform:uppercase;letter-spacing:.04em}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.4rem 0 2.6rem}
+blockquote{margin:0 0 1.6rem;padding:.9rem 1.1rem;border-left:3px solid var(--brand);background:var(--panel);border-radius:.5rem;font:13px/1.65 var(--mono);overflow-wrap:anywhere}
+blockquote cite{display:block;font:normal 12px var(--sans);margin-top:.45rem;color:var(--dim)}
+h1,h2{font-family:var(--head);font-weight:500;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,5.6vw,3.4rem);line-height:1.05;margin:.2rem 0 1rem}
+h2{font-size:clamp(1.45rem,3.8vw,2.2rem);line-height:1.12;margin:0 0 .8rem}
+h3{font-size:1rem;margin:0 0 .35rem;font-weight:600}
+.lead{font-size:1.06rem;max-width:48rem;color:var(--dim)}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{display:inline-block;padding:.65rem 1.15rem;border-radius:.375rem;background:var(--fg);color:var(--bg);font:500 .9rem var(--sans);text-decoration:none;border:1px solid var(--fg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--ui)}
+.btn.brand{background:var(--brand);border-color:var(--brand);color:var(--bg)}
+:focus-visible{outline:2px solid var(--brand2);outline-offset:2px}
+section{padding:2.8rem 0;border-top:1px solid var(--line)}
+.kicker{font:12px/1.4 var(--mono);color:var(--brand2);letter-spacing:.08em;text-transform:uppercase;margin:0 0 .6rem}
+.strip{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem;background:var(--panel);min-width:0}
+.card .n{font:11px/1.4 var(--mono);color:var(--dim);text-transform:uppercase}
+.mono,code{font:12.5px/1.5 var(--mono);overflow-wrap:anywhere}
+.s404{color:var(--bad);font:600 12px var(--mono)}.s200{color:var(--ok);font:600 12px var(--mono)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px var(--mono);color:var(--dim);text-transform:uppercase}
+.tbl{overflow-x:auto}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:.5rem;padding:1rem;overflow-x:auto;font:12px/1.55 var(--mono);color:#dfdcd4;max-height:30rem}
+ul.ev{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+ul.ev li{background:var(--panel);border:1px solid var(--line);border-radius:.375rem;padding:.5rem .7rem;font:12.5px/1.5 var(--mono);overflow-wrap:anywhere}
+details{border:1px solid var(--line);border-radius:var(--r);padding:.8rem 1rem;background:var(--panel);margin-top:1.2rem}
+summary{cursor:pointer;font-weight:600}
+textarea{width:100%;min-height:5.5rem;background:#0f1012;color:var(--fg);border:1px solid var(--ui);border-radius:.5rem;padding:.7rem;font:15px/1.5 var(--sans);resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.chip{background:transparent;border:1px solid var(--ui);color:var(--dim);border-radius:999px;padding:.25rem .7rem;font:12px var(--sans);cursor:pointer}
+.chip:hover{color:var(--fg);border-color:var(--fg)}
+.demo{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));margin-top:1rem}
+.barrow{display:grid;grid-template-columns:8.5rem 1fr 2.2rem;gap:.5rem;align-items:center;font:12.5px var(--mono);margin:.25rem 0}
+.track{height:.55rem;background:#22252a;border-radius:999px;overflow:hidden}.fill{height:100%;background:var(--brand)}
+.verdict{font-size:1.15rem;font-weight:600;margin:.2rem 0 .4rem}
+.hum{color:#e8c26a}
+.res td{font-size:.85rem}.res .p{color:var(--ok)}.res .f{color:var(--bad)}
+input[type=range]{accent-color:var(--brand);width:100%}
+.fit{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.muted{color:var(--dim)}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--dim);font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent work sample · not affiliated with Infinity Constellation</span><span>Kanishk Thakar · 16 Dec 2026 · for Full Stack AI Engineer</span></div></div>
+<main>
+<header class="hero"><div class="wrap">
+<blockquote>/* CMS entries are design templates; live jobs come from Ashby. */<cite>A comment in the &lt;style&gt; block of infinityconstellation.com/careers, 16 Dec 2026</cite></blockquote>
+<h1>Read your careers page without JavaScript. It lists 5 jobs, and all 5 links 404.</h1>
+<p class="lead">In a browser, /careers is right: a script fetches Ashby and shows 13 real openings. But the HTML the server sends still holds the five design-template roles (a power electronics engineer, a Houston production supervisor) and a headline count of 5. That is the version crawlers, link previews and no-JS readers get, and none of the 13 real roles is in it. I wrote a small edge fix that renders the Ashby list into the HTML, with tests. For the role itself, I built an intake router for the Constellation's seven companies, with its own eval and a confidence interval.</p>
+<div class="btns"><a class="btn brand" href="#demo">Try the intake router</a><a class="btn ghost" href="#found">See the 404s</a></div>
+</div></header>
+
+<section id="evidence"><div class="wrap">
+<p class="kicker">Live evidence · checked 16 Dec 2026, 01:50 IST</p>
+<div class="strip">
+<div class="card"><div class="n">role 1 of 5 in the HTML</div><code>/role/principal-power-electronics-engineer</code><br><span class="s404">404</span> <span class="muted">"Principal power electronics engineer · remote · Hardware"</span></div>
+<div class="card"><div class="n">role 5 of 5 in the HTML</div><code>/role/production-supervisor-module-assembly</code><br><span class="s404">404</span> <span class="muted">"Production supervisor, module assembly · Houston, TX"</span></div>
+<div class="card"><div class="n">count in the HTML</div><code>&lt;h2 data-total-jobs="true" class="roles_num"&gt;5&lt;/h2&gt;</code><br><span class="muted">Ashby's public board lists</span> <span class="s200">13</span></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>Thirteen real jobs. Five fake ones. Only the fakes are in the HTML.</h2>
+<p>The careers page is a Webflow collection list with five template items, grouped as "Company 1" and "Company 2". A stylesheet hides that list, and a script replaces it with the Ashby board once the page runs. Browsers never see the templates. Anything that reads the HTML does: it gets a count of 5, five links to <span class="mono">/role/…</span> pages that return 404, and zero links to Ashby. A reader without JavaScript sees "5 jobs" and then "Loading current openings…", which never finishes.</p>
+<p>Google renders JavaScript, so this matters less for search than for everything else that reads HTML: link unfurls in Slack and LinkedIn, archive snapshots, simple crawlers and job aggregators. The Ashby job pages themselves are fine; each one carries its own JobPosting markup.</p>
+<div class="tbl"><table>
+<tr><th>Checked 16 Dec 2026</th><th>HTML from the server</th><th>Browser, after the script</th></tr>
+<tr><td>Job count shown</td><td>5</td><td>13</td></tr>
+<tr><td>Job links</td><td>5 to <span class="mono">/role/…</span>, <span class="s404">5 of 5 return 404</span></td><td>13 to jobs.ashbyhq.com, <span class="s200">13 of 13 return 200</span></td></tr>
+<tr><td>Full Stack AI Engineer listed</td><td>no</td><td>yes</td></tr>
+<tr><td>Houston production supervisor listed</td><td>yes (hidden by CSS)</td><td>no</td></tr>
+<tr><td><span class="mono">/role/</span> pages in sitemap.xml</td><td>0 of 5</td><td>n/a</td></tr>
+</table></div>
+<details><summary>Full evidence: the five template roles in the HTML</summary>
+<ul class="ev">
+<li>Company 1 · /role/principal-power-electronics-engineer · "remote · Hardware" → 404</li>
+<li>Company 1 · /role/dispatch-operator-24-7-desk · "remote · Operations" → 404</li>
+<li>Company 1 · /role/controls-engineer-dispatch-platform · "remote · Control" → 404</li>
+<li>Company 2 · /role/commissioning-engineer-medium-voltage · "remote · Field" → 404</li>
+<li>Company 2 · /role/production-supervisor-module-assembly · "Houston, TX · Manufacturing" → 404</li>
+</ul>
+<p class="muted">Each was fetched twice with curl (01:46 and 01:50 IST); the browser check used the page's own script and counted 13 Ashby links with <span class="mono">data-ashby-state="ready"</span>.</p>
+</details>
+<details><summary>Full audit (all 9 sitemap URLs)</summary>
+<ul>
+<li><b>Routing:</b> 9 of 9 sitemap URLs return 200. The apex domain 301s to www. A made-up path returns 404. robots.txt only names the sitemap.</li>
+<li><b>Links:</b> 31 unique links across the 9 pages. 6 internal links return 404: the 5 template roles on /careers, and <span class="mono">/case-studies</span>, linked from both case-study pages. One external link (aboutads.info) answered 429, which is rate limiting, not a broken link.</li>
+<li><b>Metadata:</b> 9 of 9 have a title, one h1, og:title and lang="en". The "$17M raise" post has the title "- Infinity Constellation" (no headline), an empty description and an empty og:image. Both case-study pages have empty meta descriptions. 0 of 9 pages have a canonical tag or og:url. JSON-LD is on 4 pages (home, customers, founders, culture), not on /careers.</li>
+<li><b>Accessibility basics:</b> 28 images, 0 without alt. Headings start with one h1 per page.</li>
+<li><b>Performance basics:</b> home HTML is 230 KB with 15 external scripts; other pages are 58–86 KB with 9–16 scripts.</li>
+<li><b>Passive headers:</b> HSTS and nosniff on every page. No CSP, X-Frame-Options, Referrer-Policy or Permissions-Policy. No security.txt.</li>
+</ul>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Render the Ashby list at the edge.</h2>
+<p>The site already runs behind Cloudflare, so a Worker on <span class="mono">/careers</span> can fetch the same Ashby board, apply the same filter the page script uses (listed, has a title, URL on jobs.ashbyhq.com), and write the cards and the count into the HTML before it leaves the edge. The markup copies the page's own classes, so the existing script still finds a <span class="mono">.career_item</span> and a <span class="mono">.matrix_row</span> to clone and keeps refreshing the list in the browser.</p>
+<p>It leaves the rest of the page alone, caches the board for 5 minutes, and if Ashby is down it serves the page exactly as today. Separately, the five template items can be unpublished in the Webflow CMS once the script clones from the server-rendered cards.</p>
+<pre>// Render the Ashby openings into /careers on the server, so the HTML that
+// crawlers, link previews and no-JS readers get matches what browsers show.
+// Markup mirrors the page&#x27;s own client script, which keeps working unchanged:
+// it still finds a .career_item and a .matrix_row to clone.
+const BOARD = &#x27;https://api.ashbyhq.com/posting-api/job-board/infinity-constellation&#x27;;
+const EMPLOYMENT = { FullTime: &#x27;Full time&#x27;, PartTime: &#x27;Part time&#x27;, Intern: &#x27;Internship&#x27;, Contract: &#x27;Contract&#x27;, Temporary: &#x27;Temporary&#x27; };
+const ARROW = &#x27;&lt;div data-link-action=&quot;list-item-arrow&quot; class=&quot;career_card-arrow w-embed&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M3 12h17.4&quot;/&gt;&lt;path d=&quot;m15.2 6.8 5.2 5.2-5.2 5.2&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;&#x27;;
+const esc = (s) =&gt; String(s).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g, (c) =&gt; ({ &#x27;&amp;&#x27;: &#x27;&amp;amp;&#x27;, &#x27;&lt;&#x27;: &#x27;&amp;lt;&#x27;, &#x27;&gt;&#x27;: &#x27;&amp;gt;&#x27;, &#x27;&quot;&#x27;: &#x27;&amp;quot;&#x27;, &quot;&#x27;&quot;: &#x27;&amp;#39;&#x27; }[c]));
+
+export function pickJobs(data) {
+  if (!data || !Array.isArray(data.jobs)) return null;
+  return data.jobs.filter((job) =&gt; {
+    if (job.isListed !== true || !job.title) return false;
+    try { return new URL(job.jobUrl).origin === &#x27;https://jobs.ashbyhq.com&#x27;; } catch { return false; }
+  });
+}
+
+export function renderRolesHtml(jobs, now = Date.now()) {
+  if (!jobs.length) return &#x27;&lt;p role=&quot;status&quot;&gt;There are no open positions right now. Please check back soon.&lt;/p&gt;&#x27;;
+  const groups = new Map();
+  for (const job of jobs) {
+    const name = job.department || job.team || &#x27;Infinity Constellation&#x27;;
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name).push(job);
+  }
+  let out = &#x27;&lt;div role=&quot;list&quot; class=&quot;careers_list new w-dyn-items&quot;&gt;&#x27;;
+  for (const [name, openings] of [...groups.entries()].sort(([a], [b]) =&gt; a.localeCompare(b))) {
+    out += `&lt;div data-company-jobs=&quot;true&quot; role=&quot;listitem&quot; class=&quot;w-dyn-item&quot;&gt;&lt;div class=&quot;matrix_row is-first is-2col&quot;&gt;&lt;div class=&quot;matrix-cell&quot;&gt;&lt;div class=&quot;matrix_row-title&quot;&gt;${esc(name)}&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;matrix-cell align-x-right&quot;&gt;&lt;div data-company-count=&quot;true&quot; class=&quot;matrix_row-title&quot;&gt;${openings.length} OPEN&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`;
+    for (const job of openings) {
+      const locs = [...new Set([job.location, ...(job.secondaryLocations || []).map((x) =&gt; x.location)].filter(Boolean))].join(&#x27; · &#x27;) || (job.isRemote ? &#x27;Remote&#x27; : &#x27;&#x27;);
+      const age = now - Date.parse(job.publishedAt);
+      const badge = age &gt;= 0 &amp;&amp; age &lt; 14 * 86400000 ? &#x27;&lt;div class=&quot;career_card-badge&quot;&gt;&lt;div class=&quot;career_card-badge-text&quot;&gt;new&lt;/div&gt;&lt;/div&gt;&#x27; : &#x27;&#x27;;
+      out += `&lt;div data-job=&quot;true&quot; role=&quot;listitem&quot; class=&quot;career_item w-dyn-item&quot;&gt;&lt;a href=&quot;${esc(job.jobUrl)}&quot; class=&quot;career_card w-inline-block&quot;&gt;&lt;div class=&quot;career_card-name-box&quot;&gt;&lt;div class=&quot;career_card-name&quot;&gt;${esc(job.title.trim())}&lt;/div&gt;${badge}&lt;/div&gt;&lt;div class=&quot;career_card-detail-row is-for-roles&quot;&gt;&lt;div class=&quot;career_location&quot;&gt;&lt;div class=&quot;text-style-eyebrow&quot;&gt;${esc(locs)}&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;career_type&quot;&gt;&lt;div class=&quot;text-style-eyebrow&quot;&gt;${esc(EMPLOYMENT[job.employmentType] || job.employmentType || &#x27;&#x27;)}&lt;/div&gt;&lt;/div&gt;${ARROW}&lt;/div&gt;&lt;/a&gt;&lt;/div&gt;`;
+    }
+    out += &#x27;&lt;/div&gt;&#x27;;
+  }
+  return out + &#x27;&lt;/div&gt;&#x27;;
+}
+
+// String-level patch (used in tests and by any static host / build step).
+export function patchCareersHtml(html, jobs, now = Date.now()) {
+  const open = html.indexOf(&#x27;&lt;div class=&quot;roles_list&quot;&gt;&#x27;);
+  if (open &lt; 0) return html;
+  let i = open, depth = 0;
+  const tag = /&lt;(\/?)div\b[^&gt;]*&gt;/g;
+  tag.lastIndex = open;
+  for (let m; (m = tag.exec(html));) {
+    depth += m[1] ? -1 : 1;
+    if (depth === 0) { i = tag.lastIndex; break; }
+  }
+  const list = `&lt;div class=&quot;roles_list&quot; data-ssr-jobs=&quot;${jobs.length}&quot;&gt;${renderRolesHtml(jobs, now)}&lt;/div&gt;`;
+  return (html.slice(0, open) + list + html.slice(i))
+    .replace(/(&lt;h2 data-total-jobs=&quot;true&quot;[^&gt;]*&gt;)[^&lt;]*(&lt;\/h2&gt;)/, `$1${jobs.length}$2`);
+}
+
+// Cloudflare Worker (the site is already behind Cloudflare). Route: www.infinityconstellation.com/careers*
+export default {
+  async fetch(request, env, ctx) {
+    const page = await fetch(request);
+    const url = new URL(request.url);
+    if (url.pathname.replace(/\/$/, &#x27;&#x27;) !== &#x27;/careers&#x27; || !(page.headers.get(&#x27;content-type&#x27;) || &#x27;&#x27;).includes(&#x27;text/html&#x27;)) return page;
+    let jobs;
+    try {
+      const r = await fetch(BOARD, { cf: { cacheTtl: 300, cacheEverything: true } });
+      jobs = r.ok ? pickJobs(await r.json()) : null;
+    } catch { jobs = null; }
+    if (!jobs) return page; // board down: serve the page exactly as today
+    const now = Date.now();
+    return new HTMLRewriter()
+      .on(&#x27;.roles_list&#x27;, { element(el) { el.setInnerContent(renderRolesHtml(jobs, now), { html: true }); el.setAttribute(&#x27;data-ssr-jobs&#x27;, String(jobs.length)); } })
+      .on(&#x27;[data-total-jobs]&#x27;, { element(el) { el.setInnerContent(String(jobs.length)); } })
+      .transform(page);
+  },
+};
+</pre>
+<p class="muted">Tests (Node, run against the live /careers HTML and the live Ashby board saved on 16 Dec):</p>
+<pre>$ node test.mjs careers.html board.json
+pass 27, fail 0
+# before: count 5, 5 /role/ links, 0 Ashby links
+# after:  count 13, 0 /role/ links, 13 Ashby links, rest of page byte-identical
+# also: titles are escaped, "new" badge only under 14 days, unlisted and
+# non-Ashby jobs dropped, empty board shows the page's own status text</pre>
+<p>After deploy, one line proves it (expect <span class="mono">0</span> and <span class="mono">13</span>):</p>
+<pre>curl -s https://www.infinityconstellation.com/careers | grep -c 'href="/role/'; curl -s https://www.infinityconstellation.com/careers | grep -o 'data-total-jobs="true" class="roles_num">[0-9]*' | grep -o '[0-9]*$'</pre>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>An intake router for seven companies, with its own eval.</h2>
+<p>The role builds prototypes of agentic apps on Gravity and asks you to "show the impact of your work with statistical significance". So here is a one-hour prototype held to that bar. Paste a customer request. It scores it against the seven Constellation companies, built from each one's own line on /for-customers, shows the words that decided it, and hands the request to a human strategist when the top match is weak or close. Below it, the same router runs against 24 labelled requests, and the result comes with a 95% interval, not just a percentage.</p>
+<div class="chips" id="chips"></div>
+<label for="req" class="muted">Customer request</label>
+<textarea id="req">Our private equity fund needs one dashboard of KPIs across the portfolio companies</textarea>
+<div class="demo">
+<div class="card"><div class="n">Routing</div><div class="verdict" id="verdict"></div><div class="muted" id="why"></div><div id="bars" style="margin-top:.7rem"></div></div>
+<div class="card"><div class="n">Eval · 24 labelled requests</div>
+<label class="muted" for="th">Hand-off threshold (top company's share of score): <b id="thv"></b></label>
+<input type="range" id="th" min="0.2" max="0.8" step="0.02" value="0.34">
+<div class="verdict" id="acc"></div><div class="muted" id="ci"></div>
+<div class="tbl" style="max-height:16rem;overflow:auto;margin-top:.6rem"><table class="res" id="res"></table></div></div>
+</div>
+<p class="muted" style="margin-top:1rem"><b>How it works.</b> Each company gets weighted keywords taken from its own one-line description plus close synonyms. A request is lower-cased and matched word by word; the top company wins unless its score is under 3, under the threshold share of all points, or less than 2 points ahead of the runner-up, in which case it goes to a person. The eval set has 3 requests per company and 3 that should go to a human. At the default threshold it gets 22 of 24 right; the 95% Wilson interval is roughly 74% to 98%, which is the honest way to say "24 cases is not many". It misses the hand-typed invoice request (no keyword hit) and routes "marketing our new logo and brand" to Radiance instead of asking a person. Everything runs in this page; nothing is sent anywhere.</p>
+</div></section>
+
+<section id="fit"><div class="wrap">
+<p class="kicker">Full Stack AI Engineer · remote</p>
+<h2>Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai. I build small AI products end to end, and I check them before I trust them.</p>
+<div class="fit">
+<div class="card"><h3>Fluency in Python and AI toolkits and APIs</h3><p class="muted">I built an on-device speech-to-speech assistant (ASR, LLM and TTS on MLX, 24 kHz PCM over WebSockets, interruption and session memory) and FastAPI OCR pipelines with PaddleOCR and OpenCV.</p></div>
+<div class="card"><h3>Rapidly building proof-of-concepts and MVPs</h3><p class="muted">At Taiuo Tech I build client projects for US clients: FastAPI + Next.js + Expo skin-analysis workflows with local vision models, photo-quality gates and validated responses.</p></div>
+<div class="card"><h3>AI agents that work in production</h3><p class="muted">My Human Graph voice agents run on Ollama and Playwright with an approval step and a receipt for every action, so a person can see and undo what the agent did.</p></div>
+<div class="card"><h3>Showing impact with statistical significance</h3><p class="muted">I'm doing a B.Tech in Data Science. On LeafScope I reported 99.41% internal accuracy next to 17.51% on outside images, because the second number is the one that matters. The router above is held to the same rule.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p class="muted">Can overlap with US/EU hours, including EST, and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section id="cta"><div class="wrap">
+<h2>Want the careers HTML fixed this week?</h2>
+<p class="muted">I can ship the Worker, unpublish the template roles, and add the missing canonical tags and the case-studies route while I'm in there.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="#fix">the fix and tests</a></p>
+</div></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Infinity Constellation.</div></footer>
+<script>
+const COS=[
+ {id:'Supernal',desc:'Business transformation that automates existing workflows and scales operations.',kw:{automate:3,automation:3,workflow:3,workflows:3,operations:2,ops:2,process:2,manual:2,spreadsheet:2,spreadsheets:2,backlog:1,'ai employee':3,agent:2,agents:2,integrate:1,crm:1,tickets:1,invoices:1,'data entry':3,repetitive:2,scale:1}},
+ {id:'Labrynth',desc:'Regulatory intelligence that streamlines permitting, compliance, and approvals.',kw:{permit:3,permits:3,permitting:3,compliance:3,regulatory:3,regulation:2,regulations:2,approval:2,approvals:2,license:2,licensing:2,zoning:3,inspection:2,audit:2,filing:2,fda:3,epa:3,'city council':2,variance:3}},
+ {id:'Radiance',desc:'Brand strategy, design, and creative production.',kw:{brand:3,branding:3,logo:3,design:2,designer:1,creative:2,rebrand:3,identity:2,packaging:2,illustration:2,video:1,production:1,'pitch deck':2,website:1,visual:2,typography:2}},
+ {id:'Sentient Motion',desc:'Sales and marketing execution that drives measurable growth for B2B companies.',kw:{sales:3,marketing:3,leads:3,lead:2,pipeline:2,outbound:3,campaign:2,campaigns:2,seo:2,growth:2,b2b:2,demand:2,prospects:2,prospecting:3,email:1,linkedin:1,conversion:2,meetings:1}},
+ {id:'Everest',desc:'AI-augmented executive and personal support for high-performing leaders.',kw:{assistant:3,ea:3,calendar:3,schedule:2,scheduling:3,inbox:3,travel:2,errands:2,executive:2,personal:2,founder:1,ceo:1,booking:2,reminders:2,'chief of staff':2}},
+ {id:'Zero Hiring',desc:'Recruiting that fills roles faster and keeps multi-location businesses staffed.',kw:{hire:3,hiring:3,recruit:3,recruiting:3,recruiter:3,staff:2,staffing:3,candidates:3,candidate:2,roles:1,turnover:2,applicants:3,interview:2,interviews:2,shifts:2,locations:1,technicians:1,nurses:1,drivers:1}},
+ {id:'Paradox Machines',desc:'Data infrastructure for investment portfolios and the businesses they own.',kw:{data:2,portfolio:3,portfolios:3,dashboard:2,dashboards:2,warehouse:2,reporting:2,kpi:2,kpis:2,'private equity':3,fund:2,investors:2,etl:3,pipeline:1,metrics:2,quarterly:1,'board pack':3,snowflake:2,analytics:2}}
+];
+function tokens(t){return (' '+t.toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ')+' ')}
+function route(text,threshold=0.34){
+ const s=tokens(text);const scored=COS.map(c=>{let score=0,hits=[];for(const [k,w] of Object.entries(c.kw)){if(s.includes(' '+k+' ')){score+=w;hits.push(k)}}return {id:c.id,score,hits}}).sort((a,b)=>b.score-a.score);
+ const top=scored[0],second=scored[1];const total=scored.reduce((a,b)=>a+b.score,0);
+ const share= total? top.score/total:0; const margin=top.score-second.score;
+ const human= top.score<3 || share<threshold || margin<2;
+ return {top:top.id,human,share,margin,scored};
+}
+const CASES=[
+ ['Our team re-types every supplier invoice into the ERP by hand and it takes three people all week','Supernal'],
+ ['We want AI agents to handle the repetitive ticket triage our ops team does each morning','Supernal'],
+ ['Automate the onboarding workflow that lives in five spreadsheets','Supernal'],
+ ['We need a building permit and zoning variance for a new clinic','Labrynth'],
+ ['Help us prepare the FDA filing and keep compliance documents current','Labrynth'],
+ ['Our restaurant chain keeps failing health inspection approvals in new cities','Labrynth'],
+ ['We need a full rebrand: new logo, typography and packaging','Radiance'],
+ ['Design a pitch deck and visual identity before our launch','Radiance'],
+ ['Produce a creative video series for our product launch','Radiance'],
+ ['Our B2B sales pipeline is empty, we need outbound prospecting and more qualified leads','Sentient Motion'],
+ ['Run our LinkedIn and email campaigns and improve conversion','Sentient Motion'],
+ ['We need demand generation and SEO for a B2B SaaS product','Sentient Motion'],
+ ['I am a CEO drowning in my inbox and calendar, I need an executive assistant','Everest'],
+ ['Book my travel and handle scheduling across three time zones','Everest'],
+ ['Personal assistant for errands and reminders for our founder','Everest'],
+ ['We are hiring 40 technicians across 12 locations and turnover is high','Zero Hiring'],
+ ['Our recruiter cannot keep up with applicants for nurse shifts','Zero Hiring'],
+ ['Find candidates and run first interviews for our drivers','Zero Hiring'],
+ ['Our private equity fund needs one dashboard of KPIs across the portfolio companies','Paradox Machines'],
+ ['Build an ETL pipeline from our portfolio companies into Snowflake for quarterly reporting','Paradox Machines'],
+ ['Investors want a monthly board pack with metrics from every company we own','Paradox Machines'],
+ ['Can you help us figure out what to do with AI','HUMAN'],
+ ['We need help with marketing our new logo and brand','HUMAN'],
+ ['Hello, interested in learning more','HUMAN']
+];
+function wilson(k,n,z=1.96){if(!n)return[0,0];const p=k/n,d=1+z*z/n,c=p+z*z/(2*n),r=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n));return[(c-r)/d,(c+r)/d]}
+function evalAll(th){let ok=0;const rows=CASES.map(([t,exp])=>{const r=route(t,th);const got=r.human?'HUMAN':r.top;const pass=got===exp;if(pass)ok++;return {t,exp,got,pass}});return {ok,n:CASES.length,ci:wilson(ok,CASES.length),rows}}
+
+
+const $=id=>document.getElementById(id);
+const EX=['We need a building permit and a zoning variance for a new warehouse','Our recruiters cannot keep up with applicants for 30 store locations','I need an executive assistant for my calendar and travel','Can you help us figure out what to do with AI'];
+EX.forEach(t=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=t.length>46?t.slice(0,44)+'…':t;b.onclick=()=>{$('req').value=t;run()};$('chips').append(b)});
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function run(){const th=+$('th').value;$('thv').textContent=Math.round(th*100)+'%';
+ const r=route($('req').value,th);const max=Math.max(1,...r.scored.map(s=>s.score));
+ $('verdict').innerHTML=r.human?'<span class="hum">Hand to a human strategist</span>':esc(r.top);
+ const t=r.scored[0];$('why').textContent=t.score?('Top: '+t.id+' ('+t.hits.join(', ')+') · share '+Math.round(r.share*100)+'% · lead '+r.margin+' pts'):'No company keywords matched.';
+ $('bars').innerHTML=r.scored.map(s=>'<div class="barrow"><span>'+esc(s.id)+'</span><div class="track"><div class="fill" style="width:'+(100*s.score/max)+'%"></div></div><span>'+s.score+'</span></div>').join('');
+ const e=evalAll(th);$('acc').textContent=e.ok+' of '+e.n+' correct';$('ci').textContent='95% Wilson interval: '+Math.round(e.ci[0]*100)+'% to '+Math.round(e.ci[1]*100)+'%';
+ $('res').innerHTML='<tr><th>Request</th><th>Expected</th><th>Got</th></tr>'+e.rows.map(x=>'<tr><td>'+esc(x.t)+'</td><td>'+esc(x.exp)+'</td><td class="'+(x.pass?'p':'f')+'">'+esc(x.got)+'</td></tr>').join('');}
+$('req').addEventListener('input',run);$('th').addEventListener('input',run);run();
+</script>
+</body>
+</html>
