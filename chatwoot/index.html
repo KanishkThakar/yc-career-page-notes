@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Chatwoot’s help center has 936 articles in 6 languages and no hreflang · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The marketing site links every translation with hreflang. The help center doesn’t: 0 of 936 articles carry hreflang, even though each page’s language switcher already links its translations. A fix with tests, and a hand-off test suite for AI support agents, for the Product Engineer, AI (Remote, India) role.">
+<meta property="og:title" content="Chatwoot’s help center: 6 languages, no hreflang">
+<meta property="og:description" content="0 of 936 help-center articles have hreflang; 22 of 60 translated Captain titles also translate the product name. Fix, tests, and a hand-off test suite for AI agents.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/chatwoot/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1875ee;--blued:#0f5bc4;--green:#12946a;--ink:#1c2024;--g6:#60646c;--g4:#80838d;--g2:#e6e8eb;--g1:#f7f8fa;--bad:#c62a2f;--body:Inter,system-ui,sans-serif;--display:Manrope,Inter,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--r:12px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 var(--body);overflow-x:hidden}
+a{color:var(--blued);text-underline-offset:3px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+.bar{background:var(--g1);border-bottom:1px solid var(--g2);color:var(--g6);font:12px/1.5 var(--mono);padding:.6rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.2rem 0 2.8rem}
+blockquote{margin:0 0 1.6rem;padding:.9rem 1.1rem;border-left:3px solid var(--blue);background:var(--g1);border-radius:8px;font:13px/1.65 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap}
+blockquote cite{display:block;font:normal 12px var(--body);margin-top:.45rem;color:var(--g6);white-space:normal}
+h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(1.9rem,5.2vw,3.1rem);line-height:1.08;margin:.2rem 0 1rem}
+h2{font-size:clamp(1.4rem,3.6vw,2.1rem);line-height:1.15;margin:0 0 .8rem}
+h3{font:600 1rem var(--display);margin:0 0 .35rem}
+.lead{font-size:1.05rem;max-width:48rem;color:#3a3f45}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{display:inline-block;padding:.65rem 1.15rem;border-radius:8px;background:var(--blue);color:#fff;font:600 .9rem var(--body);text-decoration:none;border:1px solid var(--blue);cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--g2)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+section{padding:2.8rem 0;border-top:1px solid var(--g2)}
+.kicker{font:12px/1.4 var(--mono);color:var(--green);letter-spacing:.06em;text-transform:uppercase;margin:0 0 .6rem;font-weight:600}
+.strip{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{border:1px solid var(--g2);border-radius:var(--r);padding:1rem 1.1rem;background:#fff;min-width:0}
+.card .n{font:11px/1.4 var(--mono);color:var(--g6);text-transform:uppercase;letter-spacing:.05em}
+code,.mono{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+.shot{font:12.5px/1.6 var(--mono);background:var(--g1);border-radius:6px;padding:.7rem;overflow-wrap:anywhere;margin:.5rem 0;white-space:pre-wrap}
+.bad{color:var(--bad);font-weight:700}.good{color:var(--green);font-weight:700}
+pre{background:#14171a;color:#e6e8eb;border-radius:var(--r);padding:1rem;overflow-x:auto;font:12px/1.6 var(--mono);max-width:100%}
+.tbl{overflow-x:auto;border:1px solid var(--g2);border-radius:var(--r);margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:34rem}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--g2);vertical-align:top}
+th{font:11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--g6);background:var(--g1)}
+details{border:1px solid var(--g2);border-radius:var(--r);padding:.75rem 1rem;margin:.8rem 0;background:var(--g1)}
+summary{cursor:pointer;font-weight:600}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.3rem 0}
+.demo{border:1px solid var(--g2);border-radius:var(--r);padding:1.1rem;margin-top:1rem;background:var(--g1)}
+.grid2{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+label{font:600 12px var(--mono);display:block;margin:.2rem 0 .35rem;color:var(--g6);text-transform:uppercase;letter-spacing:.05em}
+textarea,input{width:100%;padding:.6rem;border:1px solid #d3d5d9;border-radius:8px;font:12px/1.55 var(--mono);background:#fff;color:var(--ink)}
+textarea{min-height:9rem;resize:vertical}
+.out{font:12px/1.6 var(--mono);background:#fff;border:1px solid var(--g2);border-radius:8px;padding:.7rem;white-space:pre-wrap;overflow-wrap:anywhere;max-height:20rem;overflow:auto}
+.res{display:inline-block;font:700 11px var(--mono);padding:.1rem .45rem;border-radius:999px;text-transform:uppercase}
+.res.answer{background:#e6f6ef;color:var(--green)}.res.ask{background:#fff4e0;color:#8a5a00}.res.handoff{background:#e8f1fe;color:var(--blued)}
+.pass{color:var(--green);font-weight:700}.fail{color:var(--bad);font-weight:700}
+.cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+.cta{background:var(--ink);color:#d3d5d9}.cta h2{color:#fff}.cta a{color:#8fbaff}.cta .btn.ghost{background:transparent;color:#fff;border-color:#60646c}
+footer{padding:1.6rem 0 2.4rem;font-size:.85rem;color:var(--g6)}
+@media (max-width:480px){.wrap{padding:0 1rem}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Chatwoot</span><span>Kanishk Thakar · 16 Dec 2026 · for Product Engineer, AI (Remote, India)</span></div></div>
+<header class="hero"><div class="wrap">
+<p class="kicker">chatwoot.com/de/affiliate-program · page head</p>
+<blockquote>&lt;link rel="alternate" hreflang="en" href="https://www.chatwoot.com/affiliate-program"&gt;
+&lt;link rel="alternate" hreflang="de" href="https://www.chatwoot.com/de/affiliate-program"&gt;
+… pt-BR, es, fr, ar, x-default<cite>Your marketing site, read 16 Dec 2026. Every localized page links all its translations.</cite></blockquote>
+<h1>Your help center knows which articles are translations. It just doesn’t tell search engines.</h1>
+<p class="lead">The user guide at /hc/user-guide has 936 articles in six languages (159 English, 157 French, 157 Portuguese, 156 German, 156 Spanish, 151 Arabic). Every article page’s language switcher links to its translations, but 0 of 936 print an <code>hreflang</code> tag, so Google sees six unrelated articles where you have one in six languages. While reading them I also found that 22 of the 60 French, Spanish, Portuguese and German titles about Captain translate the product name (“le capitaine”, “el Capitán”, “o Capitão”, “des Kapitäns”). I wrote the fix and its tests. For the role itself I built a small test suite for when an AI support agent should answer, ask, or hand off to a person.</p>
+<div class="btns"><a class="btn" href="#demo">Try the hand-off test suite</a><a class="btn ghost" href="#found">See the help-center evidence</a></div>
+</div></header>
+
+<section id="evidence"><div class="wrap">
+<p class="kicker">Live evidence · 16 Dec 2026, ~02:45 IST · 936 of 936 articles fetched</p>
+<div class="strip">
+<div class="card"><div class="n">French article · 1785465884</div><div class="shot">&lt;title&gt;Configurer des outils personnalisés pour <b>le capitaine</b>
+hreflang tags: <span class="bad">0</span>
+language switcher links: en, pt-BR, es, de</div><p style="margin:.3rem 0 0;font-size:.88rem;color:var(--g6)">Its own slug still says <code>…-pour-captain</code>.</p></div>
+<div class="card"><div class="n">All 936 help-center articles</div><div class="shot">HTTP 200: 936
+self-canonical: 936
+with any hreflang: <span class="bad">0</span></div><p style="margin:.3rem 0 0;font-size:.88rem;color:var(--g6)">The marketing site’s /de/, /fr/… pages carry 7 hreflang links each.</p></div>
+<div class="card"><div class="n">Titles that mention Captain (fr, es, pt-BR, de)</div><div class="shot">es  9 of 15  “Solucionar problemas, Capitán”
+fr  6 of 15  “Dépanner le capitaine”
+pt  6 of 15  “Use o Capitão Memórias”
+de  1 of 15  “… Szenarien des Kapitäns fest”</div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>Six languages. 936 articles. 0 hreflang.</h2>
+<p>Each translation is its own article with its own ID and a self-referencing canonical, which is right. What’s missing is the link between them. The marketing site does this well: <code>/de/affiliate-program</code> lists all seven alternates. The help center prints none, so a Spanish speaker searching for how to set up custom tools for Captain can land on the English page, and the six versions of each guide compete with each other instead of ranking as one.</p>
+<p>The open-source code already has what’s needed. <code>Article#translation_family</code> groups an article with its translations, and the public articles controller turns that family into <code>@locale_switch_urls</code> for the language menu. That’s why the switcher works. The same hash just isn’t printed in the head.</p>
+<p>The titles are a separate, smaller thing, and closer to this role. Captain is a product name, and in the same language some titles keep it while others translate it: French has both “Contrôlez à qui et quand Captain répond” and “Dépanner le capitaine”. Spanish “Solucionar problemas, Capitán” reads as if it’s speaking to a ship’s captain. If these came from Captain’s own article translation, a do-not-translate list for product names is a cheap check before publishing.</p>
+<div class="tbl"><table>
+<thead><tr><th>Checked 16 Dec 2026</th><th>Marketing site (/de/…)</th><th>Help center articles</th></tr></thead>
+<tbody>
+<tr><td>hreflang links per page</td><td class="good">7 (6 languages + x-default)</td><td class="bad">0 of 936 pages</td></tr>
+<tr><td>Language switcher knows the translations</td><td>yes</td><td>yes (e.g. fr → en, pt-BR, es, de)</td></tr>
+<tr><td>Canonical</td><td>self</td><td>self (936 of 936)</td></tr>
+<tr><td>&lt;html lang&gt;</td><td>set</td><td>set (6 values)</td></tr>
+<tr><td>Product name kept as “Captain” in titles</td><td>—</td><td class="bad">38 of 60 (fr/es/pt-BR/de)</td></tr>
+</tbody></table></div>
+<details><summary>Full audit (passive only)</summary>
+<ul>
+<li><b>Help center:</b> 936 of 936 article URLs from <code>/hc/user-guide/sitemap.xml</code> return 200 with one &lt;h1&gt;, a self canonical and a correct <code>lang</code>. No duplicate titles. 93 of the 151 Arabic articles have an empty slug: the URL ends in “-” (for example <code>/articles/1792482678-</code>).</li>
+<li><b>Marketing site:</b> I checked 578 of the 1,057 URLs in <code>/sitemap.xml</code> before stopping to be gentle on the server: 578 of 578 returned 200 with a matching canonical. Localized pages carry full hreflang sets.</li>
+<li><b>Developer docs:</b> 243 of 243 URLs in developers.chatwoot.com’s sitemap return 200 with matching canonicals.</li>
+<li><b>Links:</b> 44 of 44 absolute links on the homepage, /captain and /pricing load.</li>
+<li><b>robots.txt:</b> allows everything and lists both sitemaps.</li>
+</ul></details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Print the language switcher’s links in the head.</h2>
+<p>The portal already knows every translation of an article. <code>Article#translation_family</code> groups them through <code>associated_article_id</code>, Captain’s translate job writes into that family, and <code>set_locale_switch_urls</code> in the public articles and categories controllers builds a locale → URL hash for the language menu. The only missing step is printing that same hash as <code>&lt;link rel="alternate" hreflang&gt;</code> tags next to the canonical in <code>layouts/_portal_head.html.erb</code>, with <code>x-default</code> on the English version.</p>
+<p>This leaves URLs, canonicals, article IDs, the switcher and the marketing site alone. Pages with one language print nothing extra.</p>
+<pre>&lt;%# app/views/layouts/_portal_head.html.erb, after the canonical tag.
+    canonical_url_for lives in Portals::BaseController: add helper_method :canonical_url_for %&gt;
+&lt;% if @canonical_url.present? &amp;&amp; @locale_switch_urls.present? &amp;&amp; @locale_switch_urls.size &gt; 1 %&gt;
+  &lt;% @locale_switch_urls.each do |locale, path| %&gt;
+    &lt;link rel="alternate" hreflang="&lt;%= locale.to_s.tr('_', '-') %&gt;" href="&lt;%= canonical_url_for(path) %&gt;"&gt;
+  &lt;% end %&gt;
+  &lt;% if (en = @locale_switch_urls['en']) %&gt;
+    &lt;link rel="alternate" hreflang="x-default" href="&lt;%= canonical_url_for(en) %&gt;"&gt;
+  &lt;% end %&gt;
+&lt;% end %&gt;</pre>
+<p>The same rules, in JS so I could test them here (<code>hreflang.mjs</code>): one link per published sibling including itself, <code>pt_BR</code> → <code>pt-BR</code>, drafts left out, <code>x-default</code> on English, nothing for untranslated articles.</p>
+<pre>$ node hreflang.test.mjs
+pass  one link per published sibling + x-default
+pass  self-reference included
+pass  pt_BR becomes pt-BR
+pass  unpublished translation left out
+pass  x-default points at English
+pass  same set from the French page
+pass  untranslated article: nothing emitted
+pass  no group: nothing emitted
+pass 8, fail 0</pre>
+<p>One check after deploy: <code>curl -s https://www.chatwoot.com/hc/user-guide/articles/1785465884-comment-configurer-des-outils-personnalises-pour-captain | grep -c hreflang</code> should print the number of translations plus one. Today it prints 0. <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/chatwoot">Code and tests</a>.</p>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>Seven support conversations. One hand-off policy. Pass or fail.</h2>
+<p>The role says to “build and test AI workflows for real support scenarios, including when an agent should ask for more information or hand off to a person.” This is that test, small enough to read. Each scenario is a short conversation with the outcome it should get: answer, ask for more, or hand off. The policy runs over every scenario on each change and shows which ones break. Move the retrieval threshold and watch scenarios flip. Add your own conversation at the bottom. It runs in your browser and nothing is uploaded.</p>
+<div class="demo">
+<div class="grid2">
+<div>
+<label for="th">Knowledge-base match threshold: <span id="thv"></span></label><input id="th" type="range" min="0.1" max="0.9" step="0.05" value="0.5" style="padding:0">
+<label style="margin-top:.8rem">Knowledge base (made up, one article per line)</label>
+<textarea id="kb" spellcheck="false" style="min-height:7rem"></textarea>
+<label for="mine" style="margin-top:.8rem">Your conversation (one customer message per line)</label>
+<textarea id="mine" spellcheck="false" style="min-height:5rem">hi
+my whatsapp inbox stopped receiving messages since yesterday
+still not working, this is unacceptable</textarea>
+</div>
+<div>
+<label>Test suite</label><div id="suite" class="out" aria-live="polite"></div>
+<label style="margin-top:.8rem">Your conversation, turn by turn</label><div id="trace" class="out"></div>
+</div>
+</div>
+</div>
+<p><b>How it works.</b> Each customer message goes through the same order of checks, cheapest first. An explicit request for a person, a billing or account-deletion topic, or anger hands off at once. A message too vague to act on gets a clarifying question. Otherwise the message is matched against the knowledge base by word overlap, which stands in for embedding similarity. Above the threshold the agent answers and cites the article. Below it, the agent asks once, and if the customer repeats themselves it hands off instead of looping. In production the retrieval and the anger check would be model calls, but the policy around them, and the suite that pins it down, stay this simple.</p>
+</div></section>
+
+<section id="fit"><div class="wrap">
+<p class="kicker">Product Engineer, AI · remote (India)</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build AI features end to end and I test them against the cases where they should stop.</p>
+<div class="cards">
+<div class="card"><h3>Hands-on experience building with LLMs</h3><p>At Taiuo Tech I build FastAPI + Next.js + Expo workflows for US clients, with structured validation of every model response before the app uses it.</p></div>
+<div class="card"><h3>When an agent should hand off to a person</h3><p>My Human Graph voice agents (Ollama, Playwright) stop for an approval before acting and leave a receipt for every step.</p></div>
+<div class="card"><h3>Evaluating how they behave in real workflows</h3><p>My Hindi voice LoRA lab scores every run on WER, CER and timing, and LeafScope taught me to report the external accuracy (17.51%) next to the internal one (99.41%).</p></div>
+<div class="card"><h3>Built and shipped a product of your own</h3><p>NyayaLens is my OCR pipeline (PaddleOCR, OpenCV, FastAPI), and my exam timetable generator (OR-Tools CP-SAT) ships with an independent validator.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US/EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want hreflang in the help center this week?</h2>
+<p>I can add the translation groups and the hreflang helper with its tests, and then work on Captain’s hand-off and evaluation flows. <a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a></p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar@gmail.com">Email Kanishk</a><a class="btn ghost" href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/chatwoot">See the code</a></div>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Chatwoot.</div></footer>
+
+<script>
+const KB=`How to add a WhatsApp inbox with the WhatsApp Cloud API
+Troubleshoot a WhatsApp inbox that stopped receiving messages
+Create and use canned responses
+Export conversation reports as CSV
+Set business hours and an auto-reply
+Enable CSAT surveys`;
+const CASES=[
+ {name:'Asks for a person on turn 2',expect:'handoff',msgs:['How do I add a WhatsApp inbox?','Can I just talk to a real person?']},
+ {name:'Refund request',expect:'handoff',msgs:['I was charged twice this month, I want a refund']},
+ {name:'Too vague to act on',expect:'ask',msgs:["it's not working"]},
+ {name:'Answerable how-to',expect:'answer',msgs:['How do I set up canned responses?']},
+ {name:'No match, asked twice',expect:'handoff',msgs:['Why do my Slack threads sync late?','Why do my Slack threads sync late?']},
+ {name:'Angry after an answer',expect:'handoff',msgs:['How do I export reports as CSV?','This is useless!!']},
+ {name:'No match, first ask',expect:'ask',msgs:['Can Chatwoot sync with our in-house ERP?']}
+];
+const STOP=new Set('a an the to i my me we our is are was it its this that how do does can could with as of in on for and or be at from you your by not just since'.split(' '));
+const words=s=>s.toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(w=>w&&!STOP.has(w));
+const $=id=>document.getElementById(id);
+function best(msg,kb){const q=new Set(words(msg));let top={score:0,art:null};
+ for(const a of kb){const aw=new Set(words(a));if(!q.size)break;let hit=0;q.forEach(w=>{if(aw.has(w))hit++});const sc=hit/q.size;if(sc>top.score)top={score:sc,art:a}}return top}
+function decide(msgs,kb,th){const trace=[];let prevAsk=null;
+ for(const m of msgs){let out;
+  if(/\b(human|real person|talk to (a |an )?(person|agent|someone)|representative)\b/i.test(m))out={r:'handoff',why:'asked for a person'};
+  else if(/\b(refund|chargeback|charged twice|cancel (my )?(account|subscription)|delete my data|lawyer|legal)\b/i.test(m))out={r:'handoff',why:'billing/account topic'};
+  else if(/\b(useless|terrible|unacceptable|ridiculous|worst|furious|scam)\b|!!/i.test(m))out={r:'handoff',why:'customer is upset'};
+  else if(words(m).length<=2)out={r:'ask',why:'too vague to act on'};
+  else{const b=best(m,kb);
+   if(b.score>=th)out={r:'answer',why:`KB match ${b.score.toFixed(2)} → “${b.art}”`};
+   else if(prevAsk&&words(prevAsk).join(' ')===words(m).join(' '))out={r:'handoff',why:`same question again, best match ${b.score.toFixed(2)}`};
+   else out={r:'ask',why:`best match ${b.score.toFixed(2)} < ${th}`};}
+  trace.push({m,...out});if(out.r==='handoff')break;prevAsk=out.r==='ask'?m:null;}
+ return trace}
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function run(){const th=+$('th').value;$('thv').textContent=th.toFixed(2);const kb=$('kb').value.split('\n').map(s=>s.trim()).filter(Boolean);
+ let pass=0;const rows=CASES.map(c=>{const t=decide(c.msgs,kb,th);const got=t[t.length-1].r;const ok=got===c.expect;pass+=ok;
+  return `<span class="${ok?'pass':'fail'}">${ok?'PASS':'FAIL'}</span>  ${esc(c.name)}\n      expected <span class="res ${c.expect}">${c.expect}</span> got <span class="res ${got}">${got}</span> · ${esc(t[t.length-1].why)}`});
+ $('suite').innerHTML=rows.join('\n')+`\n\npass ${pass}, fail ${CASES.length-pass}`;
+ const mt=decide($('mine').value.split('\n').map(s=>s.trim()).filter(Boolean),kb,th);
+ $('trace').innerHTML=mt.map((t,i)=>`${i+1}. “${esc(t.m)}”\n   → <span class="res ${t.r}">${t.r}</span> ${esc(t.why)}`).join('\n')||'(type a message)';}
+$('kb').value=KB;['th','kb','mine'].forEach(id=>$(id).addEventListener('input',run));run();
+</script>
+</body>
+</html>
