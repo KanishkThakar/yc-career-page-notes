@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Every role is remote. The careers page shows a city. · a job sample by Kanishk Thakar</title>
+<meta name="description" content="ClearDemand's careers page labels 6 of 6 remote roles with a city, so the ML Engineer role reads as Chennai. A two-line fix, plus an in-browser product-match evaluator with precision, recall and error analysis.">
+<meta property="og:title" content="Every role is remote. The careers page shows a city. · a job sample by Kanishk Thakar">
+<meta property="og:description" content="6 of 6 ClearDemand roles have isRemote: true. 0 of 6 cards say Remote. The fix, and a product-match evaluator built for the ML Engineer – ML Systems role.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/cleardemand/">
+<style>
+:root{--ink:#09090b;--ink2:#3f3f46;--muted:#71717b;--bg:#fafafa;--card:#fff;--line:#00000026;--line2:#00000014;--blue:#4087ef;--blue8:#2b59b1;--blue9:#23447c;--blue50:#f0f9ff;--green:#51a57c;--green50:#eefbf5;--orange:#ca7545;--orange50:#fcf6f3;--bad:#b42318;--r:1.25rem;--r2:1rem}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Satoshi Variable",Satoshi,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Merriweather 120 Pt",Merriweather,Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.01em}
+a{color:var(--blue8)}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.flag{background:var(--ink);color:#d4d4d8;font-size:.8rem;padding:.45rem 0;text-align:center}
+.flag b{color:#fff}
+header.hero{background:var(--orange50);border-bottom:1px solid var(--line2);padding:3.2rem 0 2.8rem}
+.byline{font-size:.85rem;color:var(--muted);margin:0 0 1.4rem}
+blockquote{margin:0 0 1.5rem;padding:1rem 1.2rem;background:#fff;border:1px solid var(--line2);border-left:4px solid var(--orange);border-radius:0 var(--r2) var(--r2) 0;color:var(--ink2);font-size:1rem}
+blockquote cite{display:block;font-size:.8rem;color:var(--muted);margin-top:.4rem;font-style:normal}
+h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.15;margin:.2rem 0 1rem}
+.lede{max-width:46rem;color:var(--ink2)}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-block;padding:.75rem 1.25rem;border-radius:100px;font-weight:600;text-decoration:none;font-size:.95rem}
+.btn.p{background:#27272a;color:#fff}
+.btn.s{border:1px solid var(--line);color:var(--ink);background:#fff}
+section{padding:2.8rem 0;border-bottom:1px solid var(--line2)}
+h2{font-size:clamp(1.45rem,3.6vw,2.1rem);line-height:1.25;margin:0 0 .9rem}
+h3{font-size:1.08rem;margin:1.3rem 0 .4rem}
+.kicker{font-family:"Barlow Condensed",Barlowcondensed,"Arial Narrow",Arial,sans-serif;font-size:.85rem;text-transform:uppercase;letter-spacing:.1em;color:var(--orange);font-weight:700;margin:0 0 .4rem}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.9rem}
+.jc{background:var(--card);border:1px solid var(--line2);border-radius:var(--r2);padding:1rem 1.1rem;min-width:0}
+.jc .n{font-size:.75rem;color:var(--muted)}
+.jc .t{font-weight:700;margin:.2rem 0}
+.jc .loc{display:inline-block;font-size:.85rem;background:var(--orange50);border:1px solid #edd3ba;border-radius:100px;padding:.1rem .6rem;margin-right:.3rem}
+.jc .api{font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink2);margin-top:.5rem;word-break:break-word}
+pre{background:#162746;color:#e8f1ff;padding:1rem 1.1rem;border-radius:var(--r2);overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;margin:.7rem 0;max-width:100%}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em}
+p code,li code,td code{background:#f4f4f5;padding:.05em .3em;border-radius:4px;word-break:break-word}
+.del{color:#ffb4a8}.add{color:#9ce3c0}.cm{color:#9ed6fb}
+.tbl{overflow-x:auto;border:1px solid var(--line2);border-radius:var(--r2);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid var(--line2);vertical-align:top}
+th{background:#f4f4f5;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+.bad{color:var(--bad);font-weight:600}.ok{color:#367359;font-weight:600}
+ol.list li,ul.list li{margin:.35rem 0}
+details{background:var(--card);border:1px solid var(--line2);border-radius:var(--r2);padding:.9rem 1.1rem;margin-top:1.1rem}
+summary{cursor:pointer;font-weight:700}
+.panel{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:1.1rem}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;margin-bottom:.8rem}
+.ctl label{font-size:.88rem;font-weight:600;color:var(--ink2)}
+input[type=range]{width:min(18rem,100%);accent-color:var(--blue)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.7rem;margin:.6rem 0 1rem}
+.m{background:var(--blue50);border-radius:var(--r2);padding:.7rem .9rem}
+.m b{display:block;font-size:1.5rem;font-family:"Merriweather 120 Pt",Merriweather,Georgia,serif}
+.m span{font-size:.8rem;color:var(--ink2)}
+.pairs{width:100%;font-size:.86rem}
+.pairs td{padding:.45rem .5rem}
+.v{font-weight:700;font-size:.75rem;border-radius:100px;padding:.08rem .5rem;white-space:nowrap}
+.v.tp{background:var(--green50);color:#275442}.v.tn{background:#f4f4f5;color:#3f3f46}.v.fp{background:#fde8e6;color:var(--bad)}.v.fn{background:var(--orange50);color:#9a4a1f}
+.why{color:var(--muted);font-size:.8rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.9rem}
+.card{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:1.1rem 1.2rem}
+.card h3{margin:0 0 .35rem;font-size:1rem}
+.cta{background:#23447c;color:#f0f9ff;border-bottom:0}
+.cta a{color:#c4e5fd}
+footer{padding:1.6rem 0 2.4rem;color:var(--muted);font-size:.85rem}
+.small{font-size:.86rem;color:var(--muted)}
+button{font:600 .9rem inherit;font-family:inherit;border:1px solid var(--line);border-radius:100px;padding:.5rem .95rem;background:#fff;color:var(--ink);cursor:pointer}
+button.on{background:#27272a;color:#fff;border-color:#27272a}
+</style>
+</head>
+<body>
+<div class="flag"><b>Independent engineering work sample</b> · not affiliated with ClearDemand</div>
+
+<header class="hero"><div class="wrap">
+<p class="byline">Kanishk Thakar · 16 December 2026 · for Machine Learning Engineer – ML Systems (India, remote)</p>
+<blockquote>"ClearDemand is a remote company. Our Scottsdale headquarters is where the mail goes. Where you work is your decision."<cite>cleardemand.com/careers, "Where and how we work"</cite></blockquote>
+<h1>Every open role is remote. The careers page labels each one with a city.</h1>
+<p class="lede">The jobs feed behind cleardemand.com/careers marks all 6 open roles <code>isRemote: true</code> and supplies the label <code>"Remote"</code>. The page's <code>getLocation()</code> prefers the BambooHR city, so the ML Engineer card reads "Chennai, Tamil Nadu, India" and the Location filter lists three cities and no "Remote". I wrote the two-line fix. For the role itself, I built a product-match evaluator with a threshold slider, live precision/recall/F1 and an explained verdict for every pair. It runs in your browser.</p>
+<div class="btns"><a class="btn p" href="#demo">Try the match evaluator</a><a class="btn s" href="#found">See the evidence</a></div>
+</div></header>
+
+<main>
+<section><div class="wrap">
+<p class="kicker">Live evidence · ops.clearcrew.net/api/careers · 16 Dec 2026, 14:14 UTC</p>
+<div class="strip" id="ev"></div>
+<p class="small">What a visitor sees on each card is the <code>location</code> field. The <code>displayLocation</code> field sits in the same JSON object and says "Remote" 6 times out of 6.</p>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>Six roles. Six "Remote" labels in the data. None on the page.</h2>
+<p>The careers page doesn't use the BambooHR widget. It fetches <code>https://ops.clearcrew.net/api/careers</code> and renders the cards itself. Each job in that feed has two location fields: <code>location</code> (the BambooHR office city) and <code>displayLocation</code> (<code>"Remote"</code> for every job). The page picks the city first:</p>
+<pre>function getLocation(job) {
+  if (job.location &amp;&amp; job.location !== 'Not specified') return job.location;
+  return job.displayLocation || job.location || '';
+}</pre>
+<p>A comment in the same script says it plainly: "in this data every job is Remote". So the copy and the data agree that the company is remote, and the cards say otherwise. For the ML Engineer role, a candidate in Pune or Kolkata reads "Chennai, Tamil Nadu, India" and may decide it is an office job. A candidate in Texas sees the VP role listed in "Phoenix, Arizona". The Location filter offers Chennai, Charlotte and Phoenix, so filtering by your own city returns nothing.</p>
+<div class="tbl"><table>
+<thead><tr><th>Checked 16 Dec 2026</th><th>What the page shows</th><th>What the data says</th></tr></thead>
+<tbody>
+<tr><td>Roles with <code>isRemote: true</code></td><td class="bad">0 of 6 cards say Remote</td><td class="ok">6 of 6</td></tr>
+<tr><td>ML Engineer – ML Systems (id 31)</td><td class="bad">Chennai, Tamil Nadu, India</td><td class="ok">displayLocation: "Remote", country: India</td></tr>
+<tr><td>Location filter options</td><td class="bad">3 cities, no "Remote"</td><td class="ok">One work mode: Remote (US, Canada, India)</td></tr>
+<tr><td>Department of the ML role</td><td class="bad">"Other"</td><td class="ok">Engineering / R&amp;D (BambooHR department is blank)</td></tr>
+<tr><td>BambooHR posting data (careers/31/detail), location</td><td class="bad">city, state and country all null</td><td class="ok">Remote, India</td></tr>
+</tbody></table></div>
+
+<details><summary>Full audit (what else I checked, with denominators)</summary>
+<h3>Routing and SEO: 167 of 167 sitemap URLs</h3>
+<ul class="list">
+<li>167 of 167 return 200 with no redirects. 167 of 167 have a self-referencing canonical, a meta description, an og:title and an og:image. 0 duplicate titles, 0 duplicate descriptions.</li>
+<li>Length: 5 titles over 60 characters (careers is 77) and 4 descriptions over 160 (pricing is 173). Minor.</li>
+<li>robots.txt contains only the Sitemap line. A made-up path returns a real 404. http:// redirects to https:// with a 301.</li>
+<li>Sitemap mix: 140 of 167 URLs are /resources articles, 8 /solutions, 4 /case-studies.</li>
+</ul>
+<h3>Accessibility basics</h3>
+<ul class="list">
+<li>Every page sets <code>lang</code>. 0 of 10,399 <code>&lt;img&gt;</code> tags across the 167 pages lack an alt attribute (most decorative images use <code>alt=""</code>).</li>
+</ul>
+<h3>Performance basics</h3>
+<ul class="list">
+<li>Average HTML size is 140 KB per page (the home page is 262 KB). The careers page loads 15 third-party or framework scripts, including both Swiper and Splide carousels, plus jQuery.</li>
+</ul>
+<h3>Passive security hygiene</h3>
+<ul class="list">
+<li>Home page: HSTS (max-age 1 year) and <code>nosniff</code> are present. No Content-Security-Policy, X-Frame-Options/frame-ancestors, Referrer-Policy or Permissions-Policy headers. /.well-known/security.txt returns 404.</li>
+<li>The careers feed sends <code>access-control-allow-origin: *</code> and sets a session cookie (<code>connect.sid</code>) on an anonymous GET. The feed holds only public job data, so this is tidiness, not a leak.</li>
+</ul>
+<h3>Functional test: careers search and filters</h3>
+<ul class="list">
+<li>Searching "remote" matches 0 of 6 jobs, because the search text is built from <code>getLocation()</code>. With the fix it matches 6 of 6. Searching "machine" finds the ML role.</li>
+<li>The production script still has a debug <code>console.log('BambooHR jobs:', …)</code>.</li>
+</ul>
+<p class="small">All checks were passive GETs at concurrency ≤4. No forms were submitted.</p>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Lead with "Remote", keep the country.</h2>
+<p>The fix changes one function. A remote job shows "Remote · India" (or "Remote · United States"), which matches the careers copy and still tells a candidate which country's payroll and benefits apply. Search and the Location filter both read from the same function, so "remote" becomes searchable and the filter offers countries instead of cities.</p>
+<p>Office jobs, if any are added later, still show their city. The feed, BambooHR and the card markup don't change.</p>
+<pre><span class="cm">// careers page script</span>
+ function getLocation(job) {
+<span class="del">-  if (job.location &amp;&amp; job.location !== 'Not specified') return job.location;
+-  return job.displayLocation || job.location || '';</span>
+<span class="add">+  if (job.isRemote) return job.country ? `Remote · ${job.country}` : 'Remote';
++  return (job.location &amp;&amp; job.location !== 'Not specified') ? job.location : (job.displayLocation || '');</span>
+ }
+<span class="del">-            console.log('BambooHR jobs:', allJobs);</span></pre>
+<p>Test run against today's feed (the same 6 jobs, embedded on this page and checked on load):</p>
+<pre id="fixtest">running…</pre>
+<p class="small">One command to check after deploy: <code>curl -s https://cleardemand.com/careers | grep -c "job.isRemote"</code> should print 1.</p>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>A product-match evaluator: see why a match is wrong.</h2>
+<p>The role covers product matching, match verdicts, thresholds, precision/recall trade-offs and explainability. This demo shows that loop on 24 hand-labelled grocery pairs (mine, not ClearDemand's data). Each pair gets a score from brand, normalized size and pack count, and token overlap. Move the threshold to watch precision and recall trade off. Every verdict lists the signals behind it, so a false match like Original vs Honey Nut Cheerios explains itself.</p>
+<div class="panel">
+<div class="ctl">
+<label for="th">Match threshold: <span id="thv">0.70</span></label>
+<input id="th" type="range" min="0.30" max="0.95" step="0.01" value="0.70">
+<label><input type="checkbox" id="hard" checked> Size, pack or variant conflict is a hard no-match</label>
+</div>
+<div class="metrics">
+<div class="m"><b id="mp">–</b><span>Precision</span></div>
+<div class="m"><b id="mr">–</b><span>Recall</span></div>
+<div class="m"><b id="mf">–</b><span>F1</span></div>
+<div class="m"><b id="mc">–</b><span>TP / FP / FN / TN</span></div>
+</div>
+<div class="ctl"><span class="small">Show:</span><button data-f="all" class="on">All 24</button><button data-f="err">Errors only</button><button data-f="fp">False positives</button><button data-f="fn">False negatives</button></div>
+<div class="tbl"><table class="pairs"><thead><tr><th>Retailer item</th><th>Competitor item</th><th>Score</th><th>Verdict</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+<p class="small"><b>How it works.</b> Titles are lower-cased and tokenized. Sizes are parsed and converted to a base unit (oz→g, fl oz→ml, lb→g, l→ml; "92oz" and "92 fl oz" count as the same listing), pack counts are read from "6 pk", "12 ct" and "x 4" forms, and a short variant list (Honey Nut, Barbecue, Sensitive, Decaf…) is checked on both sides. The score is 0.45 × brand match + 0.35 × size/pack agreement + 0.20 × Jaccard of the remaining tokens. With the hard rule on, any size, pack or variant conflict forces a no-match, however similar the text is. Turn it off and you'll see the three false matches it prevents (Honey Nut vs Original Cheerios, Barbecue vs Classic Lay's, Sensitive vs regular Dove). Metrics are recomputed on every change. With the hard rule on, these 24 hand-made pairs score 1.00/1.00, which shows the code paths work, not that the matcher is ready for a real catalog. Nothing leaves the page. Self-tests: <span id="st">running…</span></p>
+</div></section>
+
+<section><div class="wrap">
+<p class="kicker">Machine Learning Engineer – ML Systems · remote</p>
+<h2>Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai who builds ML pipelines and then measures where they fail.</p>
+<div class="cards">
+<div class="card"><h3>Model evaluation, error analysis, metric-driven evaluation</h3><p>On LeafScope I measured 99.41% accuracy on the internal split and 17.51% on external data, and reported the gap instead of the headline number. For a Hindi voice LoRA lab I tracked WER, CER and timing for every checkpoint.</p></div>
+<div class="card"><h3>Inference pipelines and production ML workflows</h3><p>At Taiuo Tech I built FastAPI + Next.js + Expo skin-analysis workflows on local vision models, with photo-quality gates in front and structured response validation behind.</p></div>
+<div class="card"><h3>LLMs, structured output and agentic workflows</h3><p>My NMIMS timetable generator uses an LLM-assisted reading plan for spreadsheet ingestion, then an OR-Tools CP-SAT solver and an independent validator that re-checks every result.</p></div>
+<div class="card"><h3>Explainability: surface the signals</h3><p>The evaluator on this page gives a reason with every verdict. That's how I'd want match decisions to reach a pricing analyst.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>I can overlap with Chennai and US hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the careers labels fixed this week?</h2>
+<p>I can send the <code>getLocation()</code> patch with a small test, and I'd like to bring the same evaluation habits to your match-verdict pipeline.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/KanishkThakar">github.com/KanishkThakar</a> · <a href="https://cleardemand.com/careers">cleardemand.com/careers</a></p>
+</div></section>
+</main>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 December 2026. Not affiliated with ClearDemand. ClearDemand did not commission or review it.</div></footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+// ---------- Feed snapshot (ops.clearcrew.net/api/careers, 16 Dec 2026 14:14 UTC) ----------
+const FEED=[
+{id:'31',title:'Machine Learning Engineer - ML Systems',department:'Other',employmentType:'Full-Time',city:'Chennai',country:'India',isRemote:true,displayLocation:'Remote',location:'Chennai, Tamil Nadu, India'},
+{id:'35',title:'Senior Product Manager - Data Platform & Analytics',department:'R&D',employmentType:'Full-Time',city:'Phoenix',country:'United States',isRemote:true,displayLocation:'Remote',location:'Phoenix, Arizona, United States'},
+{id:'36',title:'Senior Product Manager – Competitive Intelligence',department:'R&D',employmentType:'Full-Time',city:'Phoenix',country:'United States',isRemote:true,displayLocation:'Remote',location:'Phoenix, Arizona, United States'},
+{id:'37',title:'Senior Product Manager – Trade Fund Optimization & Vendor Portal',department:'R&D',employmentType:'Full-Time',city:'Phoenix',country:'United States',isRemote:true,displayLocation:'Remote',location:'Phoenix, Arizona, United States'},
+{id:'38',title:'Associate Account Executive',department:'Sales',employmentType:'Full-Time',city:'Charlotte',country:'United States',isRemote:true,displayLocation:'Remote',location:'Charlotte, North Carolina, United States'},
+{id:'39',title:'VP - Sales',department:'Marketing',employmentType:'Full-Time',city:'Phoenix',country:'United States',isRemote:true,displayLocation:'Remote',location:'Phoenix, Arizona, United States'}];
+function oldLoc(job){if(job.location&&job.location!=='Not specified')return job.location;return job.displayLocation||job.location||''}
+function newLoc(job){if(job.isRemote)return job.country?'Remote · '+job.country:'Remote';return(job.location&&job.location!=='Not specified')?job.location:(job.displayLocation||'')}
+const search=(f,q)=>FEED.filter(j=>(j.title+' '+j.department+' '+f(j)+' '+j.employmentType).toLowerCase().includes(q)).length;
+const uniq=f=>[...new Set(FEED.map(f))].sort();
+$('ev').innerHTML=FEED.map((j,i)=>'<div class="jc"><div class="n">role '+(i+1)+' of 6 · id '+j.id+'</div><div class="t">'+esc(j.title)+'</div><span class="loc">card shows: '+esc(oldLoc(j))+'</span><div class="api">isRemote: '+j.isRemote+' · displayLocation: "'+j.displayLocation+'"</div></div>').join('');
+const FT=[];const ft=(n,o)=>FT.push([n,!!o]);
+ft('old: 0 of 6 cards show "Remote"',FEED.filter(j=>/Remote/.test(oldLoc(j))).length===0);
+ft('new: 6 of 6 cards show "Remote"',FEED.filter(j=>/^Remote/.test(newLoc(j))).length===6);
+ft('new: ML role reads "Remote · India"',newLoc(FEED[0])==='Remote · India');
+ft('old: search "remote" matches 0',search(oldLoc,'remote')===0);
+ft('new: search "remote" matches 6',search(newLoc,'remote')===6);
+ft('new: Location filter = 2 options (India, United States)',uniq(newLoc).length===2);
+ft('new: an on-site job still shows its city',newLoc({isRemote:false,location:'Scottsdale, Arizona, United States',displayLocation:''})==='Scottsdale, Arizona, United States');
+ft('new: remote job with no country shows "Remote"',newLoc({isRemote:true,location:'Not specified'})==='Remote');
+const fp=FT.filter(x=>x[1]).length;$('fixtest').textContent=FT.map(([n,o])=>(o?'pass ':'FAIL ')+n).join('\n')+'\n\npass '+fp+', fail '+(FT.length-fp);
+
+// ---------- Product-match evaluator ----------
+const PAIRS=[
+['Heinz Tomato Ketchup 32 oz','HEINZ Ketchup, 32oz bottle',1],
+['Heinz Tomato Ketchup 32 oz','Heinz Tomato Ketchup 20 oz',0],
+['Coca-Cola Classic 12 pk 12 fl oz cans','Coca Cola Original Taste 12 x 12 fl oz',1],
+['Coca-Cola Classic 12 pk 12 fl oz cans','Coca-Cola Classic 6 pk 12 fl oz',0],
+['Cheerios Original Cereal 18 oz','General Mills Cheerios 18oz',1],
+['Cheerios Original Cereal 18 oz','Honey Nut Cheerios 18 oz',0],
+['Barilla Spaghetti No. 5 1 lb','Barilla Spaghetti 16 oz box',1],
+['Barilla Spaghetti No. 5 1 lb','De Cecco Spaghetti 1 lb',0],
+['Tide Original Liquid Detergent 92 fl oz','Tide Liquid Laundry Detergent Original 92oz',1],
+['Tide Original Liquid Detergent 92 fl oz','Tide Pods Original 42 ct',0],
+['Kraft Mac & Cheese 7.25 oz 5 pk','Kraft Macaroni and Cheese Dinner 5 x 7.25 oz',1],
+['Kraft Mac & Cheese 7.25 oz 5 pk','Kraft Mac & Cheese 7.25 oz',0],
+['Chobani Greek Yogurt Plain 32 oz','Chobani Plain Non-Fat Greek Yogurt 32oz tub',1],
+['Chobani Greek Yogurt Plain 32 oz','Fage Total 0% Plain Greek Yogurt 32 oz',0],
+['Bounty Paper Towels 6 Double Rolls','Bounty Select-A-Size 6 Double Rolls',1],
+['Bounty Paper Towels 6 Double Rolls','Bounty Paper Towels 12 Double Rolls',0],
+['Lays Classic Potato Chips 8 oz','Lay\'s Classic Chips 8oz bag',1],
+['Lays Classic Potato Chips 8 oz','Lays Barbecue Potato Chips 8 oz',0],
+['Starbucks Pike Place Ground Coffee 12 oz','Starbucks Medium Roast Pike Place 12oz ground',1],
+['Starbucks Pike Place Ground Coffee 12 oz','Starbucks Pike Place K-Cup 22 ct',0],
+['Pepsi 2 L bottle','Pepsi Cola 2 liter',1],
+['Pepsi 2 L bottle','Pepsi 1 L bottle',0],
+['Dove Beauty Bar 4 ct 3.75 oz','Dove Original Beauty Bar Soap 3.75oz 4 pack',1],
+['Dove Beauty Bar 4 ct 3.75 oz','Dove Sensitive Skin Beauty Bar 3.75 oz 4 ct',0]];
+const BRANDS=['heinz','coca-cola','cheerios','barilla','de cecco','tide','kraft','chobani','fage','bounty','lays','starbucks','pepsi','dove'];
+function norm(s){return s.toLowerCase().replace(/coca[\s-]?cola/g,'coca-cola').replace(/lay'?s/g,'lays').replace(/general mills /,'').replace(/(\d)\s*(oz|fl oz|lb|l|liter|ct|pk|pack)\b/g,'$1 $2')}
+function brand(s){const n=norm(s);return BRANDS.find(b=>n.includes(b))||''}
+function size(s){const n=norm(s);let m;
+  if((m=n.match(/(\d+(?:\.\d+)?)\s*fl oz/)))return{q:+m[1]*29.57,u:'ml',oz:+m[1]};
+  if((m=n.match(/(\d+(?:\.\d+)?)\s*(?:l|liter)\b/)))return{q:+m[1]*1000,u:'ml'};
+  if((m=n.match(/(\d+(?:\.\d+)?)\s*lb\b/)))return{q:+m[1]*453.6,u:'g'};
+  if((m=n.match(/(\d+(?:\.\d+)?)\s*oz/)))return{q:+m[1]*28.35,u:'g',oz:+m[1]};
+  return null}
+function pack(s){const n=norm(s);let m;
+  if((m=n.match(/(\d+)\s*(?:pk|pack|ct)\b/)))return +m[1];
+  if((m=n.match(/(\d+)\s*x\s*\d/)))return +m[1];
+  if((m=n.match(/(\d+)\s*double rolls/)))return +m[1];
+  return 1}
+const VARIANTS=['honey nut','barbecue','bbq','sensitive','decaf','diet','zero sugar','unscented','spicy','light','pods','k-cup'];
+const STOP=new Set(['oz','fl','lb','l','liter','ct','pk','pack','x','bottle','box','bag','tub','cans','the','and','&','no.','original','classic']);
+function toks(s){return new Set(norm(s).replace(/[^a-z0-9 .-]/g,' ').split(/\s+/).filter(t=>t&&!STOP.has(t)&&!/^\d/.test(t)&&!BRANDS.includes(t)))}
+function jacc(a,b){const A=toks(a),B=toks(b);const i=[...A].filter(x=>B.has(x)).length;const u=new Set([...A,...B]).size;return u?i/u:0}
+function score(a,b){
+  const ba=brand(a),bb=brand(b);const bm=ba&&ba===bb?1:0;
+  const sa=size(a),sb=size(b);let sm=0.5,sizeNote='size unknown';
+  if(sa&&sb){const r=Math.abs(sa.q-sb.q)/Math.max(sa.q,sb.q);const ok=(sa.u===sb.u&&r<0.03)||(sa.oz&&sa.oz===sb.oz);sm=ok?1:0;sizeNote=ok?'size equal':'size differs ('+Math.round(sa.q)+' vs '+Math.round(sb.q)+' '+sa.u+')'}
+  const pa=pack(a),pb=pack(b);const pm=pa===pb;
+  const sizePack=(sm===1&&pm)?1:(sm===0.5&&pm?0.5:0);
+  const j=jacc(a,b);
+  const va=VARIANTS.filter(v=>norm(a).includes(v)),vb=VARIANTS.filter(v=>norm(b).includes(v));
+  const vdiff=[...va.filter(v=>!vb.includes(v)),...vb.filter(v=>!va.includes(v))];
+  const s=0.45*bm+0.35*sizePack+0.20*j;
+  const why=[bm?'brand match':'brand differs',sizeNote,pm?'pack '+pa:'pack differs ('+pa+' vs '+pb+')',vdiff.length?'variant differs ('+vdiff.join(', ')+')':'no variant conflict','tokens '+j.toFixed(2)];
+  return{s:s,conflict:(sm===0)||!pm||vdiff.length>0,why:why}}
+let filter='all';
+function evaluate(th,hard){let tp=0,fp=0,fn=0,tn=0;const rows=PAIRS.map(([a,b,y])=>{const r=score(a,b);const pred=(r.s>=th)&&!(hard&&r.conflict)?1:0;const k=pred&&y?'tp':pred&&!y?'fp':!pred&&y?'fn':'tn';if(k==='tp')tp++;if(k==='fp')fp++;if(k==='fn')fn++;if(k==='tn')tn++;return{a,b,y,r,k}});
+  const P=tp+fp?tp/(tp+fp):0,R=tp+fn?tp/(tp+fn):0,F=P+R?2*P*R/(P+R):0;return{rows,tp,fp,fn,tn,P,R,F}}
+function render(){const th=+$('th').value,hard=$('hard').checked;$('thv').textContent=th.toFixed(2);const e=evaluate(th,hard);
+  $('mp').textContent=e.P.toFixed(2);$('mr').textContent=e.R.toFixed(2);$('mf').textContent=e.F.toFixed(2);$('mc').textContent=e.tp+' / '+e.fp+' / '+e.fn+' / '+e.tn;
+  const L={tp:'match ✓',tn:'no match ✓',fp:'false match',fn:'missed match'};
+  $('rows').innerHTML=e.rows.filter(x=>filter==='all'||(filter==='err'&&(x.k==='fp'||x.k==='fn'))||x.k===filter).map(x=>'<tr><td>'+esc(x.a)+'</td><td>'+esc(x.b)+'<div class="why">'+esc(x.r.why.join(' · '))+'</div></td><td>'+x.r.s.toFixed(2)+'</td><td><span class="v '+x.k+'">'+L[x.k]+'</span></td></tr>').join('')||'<tr><td colspan="4" class="small">No pairs in this view.</td></tr>'}
+$('th').addEventListener('input',render);$('hard').addEventListener('change',render);
+document.querySelectorAll('button[data-f]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;document.querySelectorAll('button[data-f]').forEach(x=>x.classList.toggle('on',x===b));render()}));
+render();
+// self-tests
+const T=[];const t=(n,o)=>T.push([n,!!o]);
+t('32 oz = 32oz',Math.abs(size('32 oz').q-size('32oz').q)<1);
+t('1 lb ≈ 16 oz',Math.abs(size('Barilla 1 lb').q-size('Barilla 16 oz').q)/size('Barilla 16 oz').q<0.03);
+t('2 L = 2 liter',size('Pepsi 2 L bottle').q===size('Pepsi Cola 2 liter').q);
+t('pack parse: 12 x 12 fl oz -> 12',pack('Coca Cola 12 x 12 fl oz')===12);
+t('12 oz vs 20 oz is a conflict',score('Heinz Ketchup 32 oz','Heinz Ketchup 20 oz').conflict);
+const hard=evaluate(0.7,true),soft=evaluate(0.7,false);
+t('hard rule removes false positives',hard.fp<soft.fp);
+t('hard rule at 0.70: precision 1.00',hard.P===1);
+t('recall at 0.70 with hard rule ≥ 0.9',hard.R>=0.9);
+const st=T.filter(x=>x[1]).length;$('st').textContent='pass '+st+', fail '+(T.length-st);
+window.__selftest={fix:[fp,FT.length-fp],demo:[st,T.length-st],hard:hard,soft:soft};
+})();
+</script>
+</body>
+</html>
