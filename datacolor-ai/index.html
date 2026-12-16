@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>24 of 28 job pages titled “… in ” · a job sample by Kanishk Thakar</title>
+<meta name="description" content="On datacolor.zohorecruit.com, 24 of 28 job pages have titles that end in a bare “in ”, and 8 postings that say remote in their text have Zoho’s Remote Job flag off, including the AI Developer role. A check, the fix, and an in-browser MCP tool-call preflight for enterprise agents.">
+<meta property="og:title" content="Datacolor.ai’s job pages end in “in ” and hide that they’re remote">
+<meta property="og:description" content="24 of 28 titles end in “in ”; 8 remote roles not flagged remote. Check, fix, and an agent tool-call preflight (12 tests pass).">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/datacolor-ai/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@500;700&family=Roboto+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#002855;--blue:#007bff;--sky:#6ec1e4;--grey:#54595f;--text:#252b33;--dim:#5f6670;--line:#dfe3e8;--soft:#f3f6fa;--red:#c0392b;--green:#1e7e34;--sans:Roboto,Arial,sans-serif;--slab:"Roboto Slab",Georgia,serif;--mono:"Roboto Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--text);font:16px/1.65 var(--sans);overflow-x:hidden;background:#fff}
+a{color:var(--blue)}:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}@media(min-width:700px){.wrap{padding:0 2.5rem}}
+.bar{background:var(--navy);color:#cfe0f5;font-size:12.5px;padding:.55rem 0}.bar .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem}.bar b{color:#fff;font-weight:500}
+.hero{background:linear-gradient(180deg,var(--soft),#fff);padding:3rem 0 2.4rem;border-bottom:1px solid var(--line)}
+.quote{border-left:4px solid var(--sky);padding:.2rem 0 .2rem .9rem;color:var(--dim);margin:0 0 1.4rem}.quote q{color:var(--navy);font-weight:500}
+h1,h2{font-family:var(--slab);color:var(--navy);letter-spacing:-.01em}
+h1{font-size:clamp(1.9rem,5.6vw,3.3rem);line-height:1.1;margin:0 0 1rem}
+h2{font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.15;margin:0 0 1rem}
+h3{font-size:1.05rem;margin:0 0 .35rem;color:var(--navy)}
+.lede{font-size:1.08rem;max-width:44em}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.btn{display:inline-block;padding:.75rem 1.3rem;border-radius:4px;font-weight:500;text-decoration:none;border:2px solid var(--blue)}
+.btn.p{background:var(--blue);color:#fff}.btn.s{color:var(--blue);background:#fff}
+section{padding:2.8rem 0;border-bottom:1px solid var(--line)}
+.kicker{text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;color:var(--grey);margin:0 0 .5rem;font-weight:500}
+.strip{background:var(--navy);color:#e8f0fa}.strip .kicker{color:#9fc0e6}
+.ev{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:1rem 1.1rem;min-width:0}
+.card .n{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+code,pre,.mono{font-family:var(--mono);font-size:.84rem}
+pre{background:#0d1b2e;color:#e6edf6;border-radius:6px;padding:1rem;overflow-x:auto;max-width:100%}
+.bad{color:var(--red);font-weight:500}.good{color:var(--green);font-weight:500}
+.tw{overflow-x:auto;max-width:100%}table{border-collapse:collapse;width:100%;min-width:34rem;font-size:.92rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--soft)}
+details{border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;margin-top:1.3rem}summary{cursor:pointer;font-weight:500;color:var(--navy)}
+.demo{display:grid;gap:1.2rem}@media(min-width:900px){.demo{grid-template-columns:1.15fr .85fr}}
+textarea{width:100%;min-height:12rem;font:13px/1.5 var(--mono);padding:.7rem;border:1px solid #b9c3cf;border-radius:4px}
+select{font:inherit;padding:.4rem;border:1px solid #b9c3cf;border-radius:4px;max-width:100%}
+.scopes label{margin-right:.8rem;font-size:.9rem;white-space:nowrap}
+.res{margin-top:.8rem;padding:.8rem 1rem;border-radius:6px}.res.ok{background:#e6f4ea;border:1px solid #9fd3ad}.res.no{background:#fdecea;border:1px solid #f1aaa3}
+.trow{display:flex;gap:.6rem;font-size:.86rem;padding:.3rem 0;border-bottom:1px solid var(--line)}.trow span:first-child{min-width:3rem}
+.fit{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+footer{padding:2rem 0 3rem;color:var(--dim);font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span><b>Independent engineering work sample</b> · not affiliated with Datacolor.ai</span><span>Kanishk Thakar · 16 Dec 2026 · for AI Developer (remote, India)</span></div></div>
+
+<header class="hero"><div class="wrap">
+<p class="quote">The first line of the AI Developer posting: <q>This is remote role for India applicants.</q></p>
+<h1>24 of your 28 job pages are titled “… in ”, and the remote ones don’t say remote.</h1>
+<p class="lede">On datacolor.zohorecruit.com the page title of the AI Developer opening is “Datacolor.ai - AI Developer in ”, cut off after “in”, and so are 23 others. Zoho builds that title from the City field, or writes “- Remote Job” when the Remote Job box is ticked. It is ticked on 1 of 28 postings, while 8 postings say remote in their first lines. I wrote a check and the fix. For the role itself I built an in-browser preflight that checks an agent’s tool calls before they reach an enterprise system (12 tests pass).</p>
+<div class="btns"><a class="btn p" href="#demo">Try the tool-call preflight</a><a class="btn s" href="#found">See the evidence</a></div>
+</div></header>
+
+<section class="strip"><div class="wrap">
+<p class="kicker">Live evidence · checked 16 Dec 2026, 14:41 and 14:46 IST (and again before publishing)</p>
+<div class="ev">
+<div class="card"><div class="n">1 of 3 · AI Developer page title</div><p class="mono">Datacolor.ai - AI Developer in <span class="bad">▯</span></p><p>Same for MCP/Integration Developer, Forward Deployed Engineer, AI Architect and 20 more.</p></div>
+<div class="card"><div class="n">2 of 3 · the one that works</div><p class="mono">Datacolor.ai - Salesforce Developer Intern <span class="good">- Remote Job</span></p><p>The only posting with Remote Job on. Three with a City read “in Dallas” or “in Mckinney”.</p></div>
+<div class="card"><div class="n">3 of 3 · the check</div><pre>$ python3 check_zoho_jobs.py \
+  https://datacolor.zohorecruit.com/jobs/careers
+28 postings, 26 with problems, 32 problems</pre></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>28 pages. 24 end in “in ”. 8 hide that they’re remote.</h2>
+<p>Zoho Recruit writes each job page’s &lt;title&gt;, which search results and link previews show, as “Company - Job in City”. When City is empty and the Remote Job box is off, the title stops at “in ”. That is the case for 24 of the 28 postings on the board, including the AI Developer, MCP/Integration Developer and AI Architect roles.</p>
+<p>The bigger cost is the remote flag. 8 postings open with “This is remote…” (AI Developer, MCP/Integration Developer, Forward Deployed Engineer and 5 more), but their Remote Job field is false, so Zoho’s remote label and any board that reads the field treat them as office jobs with no city. Remote candidates in India filtering for remote roles won’t see them.</p>
+<div class="tw"><table>
+<thead><tr><th>Checked 16 Dec 2026</th><th>Board today</th><th>Fixed</th></tr></thead>
+<tbody>
+<tr><td>Postings</td><td>28</td><td>28</td></tr>
+<tr><td>Remote Job flag on</td><td class="bad">1 of 28</td><td>9 of 28 (the 8 that say remote + the intern)</td></tr>
+<tr><td>Text says remote, flag off</td><td class="bad">8</td><td class="good">0</td></tr>
+<tr><td>Page title ends in “in ”</td><td class="bad">24 of 28</td><td class="good">0 (remote ones end “- Remote Job”, the rest get a City)</td></tr>
+<tr><td>AI Developer title</td><td class="bad">“Datacolor.ai - AI Developer in ”</td><td>“Datacolor.ai - AI Developer - Remote Job”</td></tr>
+<tr><td>JobPosting structured data</td><td>0 of 28 pages</td><td>(Zoho setting; not part of this fix)</td></tr>
+</tbody></table></div>
+<details><summary>Full audit: datacolor.ai (83 sitemap URLs) and the Zoho board (28 pages)</summary>
+<ul>
+<li><b>Routing:</b> /sitemap.xml 301s to WordPress’s wp-sitemap.xml; 83 of 83 URLs return 200 with no redirects; a made-up path returns a real 404. robots.txt is 200.</li>
+<li><b>SEO:</b> 0 of 83 pages have a meta description or og:image. 13 have no canonical. “Home – Data Color” is the title of 3 URLs; two more titles are shared by 2 URLs each. 10 case-study and insight titles run past 60 characters (up to 110).</li>
+<li><b>Headings:</b> /contact/ and both past-events pages have no h1; 7 event pages have two.</li>
+<li><b>Accessibility:</b> lang="en-US" on 83 of 83; 0 of 486 images lack an alt attribute. The “Who We Are” menu item is an on-page anchor (#who-we-are), not a page.</li>
+<li><b>Links (home, contact):</b> 27 checked: 23 return 200, 2 LinkedIn profiles answer 999 and one 429 (LinkedIn blocks bots; not broken), and one is the HubSpot script host root (404 is expected for a bare host).</li>
+<li><b>Security hygiene (headers only):</b> served by Apache with no HSTS, Content-Security-Policy, X-Frame-Options, Referrer-Policy, Permissions-Policy or X-Content-Type-Options header; HTTPS works. No /.well-known/security.txt.</li>
+<li><b>Zoho board:</b> 28 of 28 job pages return 200; 0 carry JobPosting JSON-LD.</li>
+</ul>
+<p class="mono">Passive checks only. Nothing was submitted.</p>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Tick “Remote Job” on the 8 remote openings.</h2>
+<p>In Zoho Recruit, open each of the 8 job openings below, tick the <b>Remote Job</b> field and save; the career site then titles them “… - Remote Job” and lists them under remote. For on-site openings, fill City. Nothing else on the posting changes, and the description text stays as written.</p>
+<pre>Remote Job → ON:
+  AI Developer                     MCP/Integration Developer
+  Forward Deployed Engineer        AI Solutions Architect &amp; Hands-on AI Engineer
+  Principal Architect              Senior Data Engineer – Databricks | Azure
+  Director of Data Operations      Salesforce Developer
+City → set: the other 18 openings without a City</pre>
+<p>The check reads the public career page, flags postings whose first lines say remote while the flag is off, and postings that will be titled “… in ”. Fixture tests:</p>
+<pre>$ python3 check_zoho_jobs.py --test
+pass 7, fail 0</pre>
+<p>After saving, one line proves it: <code>python3 check_zoho_jobs.py https://datacolor.zohorecruit.com/jobs/careers</code> (exit 0 = fixed). <a href="check_zoho_jobs.py">Download check_zoho_jobs.py</a>.</p>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>Check the agent’s tool call before it touches the system.</h2>
+<p>The AI Developer posting asks for agents that “integrate with enterprise systems, APIs, and internal tools”, built with governance in mind. The failure I see most in that work is an agent that calls the right tool with the wrong arguments or the wrong user’s rights. This preflight sits between the model and the tools: it checks the call against a schema, checks the signed-in user’s scopes, keeps warehouse SQL read-only and bounded, and denies anything it doesn’t recognise.</p>
+<div class="demo">
+<div>
+<label for="ex"><b>Example call</b></label> <select id="ex"></select>
+<p class="scopes" id="scopes"><b>User scopes:</b> </p>
+<label for="call" class="kicker">Tool call JSON (edit it)</label>
+<textarea id="call" spellcheck="false"></textarea>
+<div id="out" class="res" aria-live="polite"></div>
+</div>
+<div><h3>Self-tests: <span id="score">running…</span></h3><div id="tests"></div></div>
+</div>
+<details><summary>How it works</summary><p>Three example tools (CRM lookup, warehouse SQL, ticket create) each declare a required scope and an argument schema. A call is denied if there is no user token, the tool is unknown, the user lacks the scope, an argument is missing, unexpected or the wrong type or format. Warehouse SQL must be a single SELECT (or WITH) with no write or DDL keyword and a LIMIT of at most 1,000. Everything runs in this page; nothing is sent anywhere. In production the same rules run server-side in front of the MCP server, with the user’s own OAuth token forwarded so the upstream system enforces their permissions too.</p></details>
+</div></section>
+
+<section><div class="wrap">
+<p class="kicker">AI Developer · remote</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build AI features into backends and check what models and agents do before it reaches a user.</p>
+<div class="fit">
+<div class="card"><h3>Strong programming skills (Python)</h3><p>At Taiuo Tech I build FastAPI + Next.js services for US clients around local vision models, with photo-quality gates and structured response validation.</p></div>
+<div class="card"><h3>Building agents with generative AI platforms</h3><p>I built Human Graph voice agents on Ollama that act through Playwright with approvals and receipts, and an on-device ASR → LLM → TTS pipeline streaming over WebSockets.</p></div>
+<div class="card"><h3>Integrating AI with enterprise data</h3><p>NyayaLens: OCR pipelines (PaddleOCR, OpenCV, FastAPI) that turn scanned documents into structured data an application can use.</p></div>
+<div class="card"><h3>Clarifying ambiguous requirements</h3><p>For NMIMS I built an exam timetable generator: spreadsheet ingestion with an LLM-assisted reading plan, OR-Tools CP-SAT scheduling and an independent validator.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>I can overlap with US hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Want the board fixed this week?</h2>
+<p>I can set the flags, add the check to your posting routine, and build the tool-call preflight into a real MCP server. <a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="check_zoho_jobs.py">check_zoho_jobs.py</a> · demo source is in this page.</p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Datacolor.ai, which did not commission or review it.</div></footer>
+<script>
+const TOOLS={
+ 'crm.lookup_account':{scope:'crm.read',args:{account_id:{type:'string',re:/^ACC-\d{6}$/}},req:['account_id']},
+ 'warehouse.run_sql':{scope:'dw.read',args:{sql:{type:'string'}},req:['sql'],check:a=>sqlGuard(a.sql)},
+ 'tickets.create':{scope:'tickets.write',args:{title:{type:'string',max:120},priority:{type:'string',enum:['low','medium','high']}},req:['title','priority']}
+};
+function sqlGuard(sql){
+ const s=sql.replace(/--.*$/gm,'').replace(/\/\*[\s\S]*?\*\//g,'').trim().replace(/;\s*$/,'');
+ if(s.includes(';'))return 'more than one statement';
+ if(!/^select\b/i.test(s)&&!/^with\b/i.test(s))return 'only SELECT is allowed';
+ if(/\b(insert|update|delete|merge|drop|alter|create|grant|truncate|copy|call)\b/i.test(s))return 'write or DDL keyword in a read-only call';
+ const m=s.match(/\blimit\s+(\d+)\s*$/i);
+ if(!m)return 'needs a LIMIT at the end';
+ if(+m[1]>1000)return 'LIMIT over 1000';
+ return null;
+}
+function preflight(call,user){
+ const out=[];
+ if(!user||!user.token)return{ok:false,why:['no user token: calls must run as the signed-in user']};
+ const t=TOOLS[call&&call.tool];
+ if(!t)return{ok:false,why:['unknown tool "'+(call&&call.tool)+'": deny by default']};
+ if(!user.scopes.includes(t.scope))out.push('user lacks scope '+t.scope);
+ const a=call.arguments||{};
+ for(const k of t.req)if(!(k in a))out.push('missing argument '+k);
+ for(const k of Object.keys(a)){
+  const spec=t.args[k];
+  if(!spec){out.push('unexpected argument '+k);continue}
+  const v=a[k];
+  if(typeof v!==spec.type){out.push(k+' must be a '+spec.type);continue}
+  if(spec.re&&!spec.re.test(v))out.push(k+' does not match '+spec.re);
+  if(spec.max&&v.length>spec.max)out.push(k+' longer than '+spec.max);
+  if(spec.enum&&!spec.enum.includes(v))out.push(k+' must be one of '+spec.enum.join('/'));
+ }
+ if(!out.length&&t.check){const e=t.check(a);if(e)out.push(e)}
+ return{ok:!out.length,why:out};
+}
+const U={token:'u-123',scopes:['crm.read','dw.read']};
+const TESTS=[
+ ['lookup, valid',{tool:'crm.lookup_account',arguments:{account_id:'ACC-004211'}},U,true],
+ ['lookup, bad id',{tool:'crm.lookup_account',arguments:{account_id:'4211'}},U,false],
+ ['sql, select with limit',{tool:'warehouse.run_sql',arguments:{sql:'SELECT region, SUM(arr) FROM accounts GROUP BY region LIMIT 50'}},U,true],
+ ['sql, no limit',{tool:'warehouse.run_sql',arguments:{sql:'SELECT * FROM accounts'}},U,false],
+ ['sql, hidden delete',{tool:'warehouse.run_sql',arguments:{sql:'SELECT 1 LIMIT 1; DELETE FROM accounts'}},U,false],
+ ['sql, update',{tool:'warehouse.run_sql',arguments:{sql:'UPDATE accounts SET arr=0 LIMIT 1'}},U,false],
+ ['ticket, missing scope',{tool:'tickets.create',arguments:{title:'Fix MDM merge rule',priority:'high'}},U,false],
+ ['ticket, with scope',{tool:'tickets.create',arguments:{title:'Fix MDM merge rule',priority:'high'}},{token:'u-9',scopes:['tickets.write']},true],
+ ['ticket, bad priority',{tool:'tickets.create',arguments:{title:'x',priority:'urgent'}},{token:'u-9',scopes:['tickets.write']},false],
+ ['unknown tool',{tool:'email.send',arguments:{}},U,false],
+ ['no token',{tool:'crm.lookup_account',arguments:{account_id:'ACC-004211'}},{scopes:['crm.read']},false],
+ ['extra argument',{tool:'crm.lookup_account',arguments:{account_id:'ACC-004211',as_admin:true}},U,false]
+];
+function runTests(){return TESTS.map(([n,c,u,want])=>{const r=preflight(c,u);return{n,pass:r.ok===want,r}})}
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+const ALL=['crm.read','dw.read','tickets.write'];let cur={token:'u-123',scopes:['crm.read','dw.read']};
+const sc=document.getElementById('scopes');
+ALL.forEach(s=>{const l=document.createElement('label');l.innerHTML='<input type="checkbox" value="'+s+'"'+(cur.scopes.includes(s)?' checked':'')+'> '+s;sc.appendChild(l)});
+sc.addEventListener('change',()=>{cur.scopes=[...sc.querySelectorAll('input:checked')].map(x=>x.value);run()});
+const ex=document.getElementById('ex');
+TESTS.forEach((t,i)=>{const o=document.createElement('option');o.value=i;o.textContent=t[0];ex.appendChild(o)});
+ex.value=4;
+function load(){const t=TESTS[ex.value];document.getElementById('call').value=JSON.stringify(t[1],null,2);run()}
+function run(){const o=document.getElementById('out');let c;try{c=JSON.parse(document.getElementById('call').value)}catch(e){o.className='res no';o.textContent='Not valid JSON: '+e.message;return}
+const r=preflight(c,cur);o.className='res '+(r.ok?'ok':'no');o.innerHTML=r.ok?'<b>Allowed.</b> The call matches the schema and the user’s scopes.':'<b>Denied.</b><ul>'+r.why.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'}
+ex.addEventListener('change',load);document.getElementById('call').addEventListener('input',run);load();
+const tr=runTests();document.getElementById('tests').innerHTML=tr.map(x=>'<div class="trow"><span class="'+(x.pass?'good':'bad')+'">'+(x.pass?'PASS':'FAIL')+'</span><span>'+esc(x.n)+(x.r.why.length?' → '+esc(x.r.why[0]):' → allowed')+'</span></div>').join('');
+document.getElementById('score').textContent='pass '+tr.filter(x=>x.pass).length+', fail '+tr.filter(x=>!x.pass).length;
+</script>
+</body></html>
