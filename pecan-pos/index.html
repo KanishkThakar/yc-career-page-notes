@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your four NEW products aren't in your sitemap · a job sample by Kanishk Thakar</title>
+<meta name="description" content="pecanpos.com's sitemap leaves out 7 pages the homepage links to, including all four NEW products (AI Order Taking, Instant Funding, QuickBooks Online, Como Loyalty) and Kiosk, and lists /blog, which answers 200 with “Post Not Found”. A check, the fix, and a CI flaky-test analyzer for the QA Automation Engineer role.">
+<meta property="og:title" content="Pecan POS: 7 linked pages missing from the sitemap, 1 soft 404 in it">
+<meta property="og:description" content="The NEW products aren't in sitemap.xml and /blog says Post Not Found. Check, fix, and a flaky-test analyzer.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/pecan-pos/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#091922;--ink2:#1b2d36;--blue:#2c6c93;--blue2:#1f5373;--soft:#eef0f2;--bg:#f8fafc;--line:#e2e8f0;--dim:#5b6b75;--bad:#b42318;--ok:#067647;--sans:Poppins,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:15.5px/1.7 var(--sans);overflow-x:hidden}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid #8fc0dd;outline-offset:2px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+@media(min-width:700px){.wrap{padding:0 2.5rem}}
+.bar{background:var(--ink);color:#b9c7cf;font:12.5px/1.5 var(--sans);padding:.55rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{background:linear-gradient(160deg,var(--ink) 0%,var(--ink2) 70%,#24465a 100%);color:#fff;padding:3.2rem 0 3.3rem}
+h1,h2{font-weight:600;margin:0;letter-spacing:-.015em;color:var(--ink)}
+header h1{color:#fff;font-size:clamp(1.85rem,5vw,2.9rem);line-height:1.15;margin:.4rem 0 1.1rem}
+h2{font-size:clamp(1.4rem,3.6vw,2.05rem);line-height:1.25;margin:0 0 .9rem}
+h3{font:600 1rem/1.4 var(--sans);margin:0 0 .35rem}
+.tag{display:inline-block;background:#e3eef5;color:var(--blue2);padding:3px 12px;border-radius:999px;font:500 11px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;margin:0 0 1rem}
+header .tag{background:rgba(255,255,255,.1);color:#cfe3ef}
+blockquote{margin:0 0 1.4rem;padding:1rem 1.2rem;border-left:4px solid #6fa8cb;background:rgba(255,255,255,.07);color:#fff;font:13px/1.6 var(--mono);border-radius:0 12px 12px 0;overflow-wrap:anywhere}
+blockquote cite{display:block;font:normal .8rem var(--sans);color:#b9c7cf;margin-top:.4rem}
+.lead{font-size:1.02rem;max-width:48rem;color:#dbe6ec}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;padding:.65rem 1.3rem;background:var(--blue);color:#fff;font:600 .9rem var(--sans);text-decoration:none;border:1px solid var(--blue);border-radius:8px;cursor:pointer}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.45)}
+.btn.line{background:#fff;color:var(--blue2);border-color:var(--line)}
+section{padding:3rem 0}
+section.alt{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.strip{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem;min-width:0}
+.card .n{font:500 11px/1.4 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.04em}
+.shot{font:12.5px/1.65 var(--mono);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:.7rem .8rem;overflow-wrap:anywhere;margin:.55rem 0 0}
+.bad{color:var(--bad);font-weight:600}.good{color:var(--ok);font-weight:600}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+pre{background:var(--ink);color:#e6eef3;padding:1rem;overflow-x:auto;font:12.5px/1.6 var(--mono);border-radius:10px;max-width:100%;margin:1rem 0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:1rem 0;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:34rem}
+th,td{text-align:left;padding:.55rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--dim);background:var(--bg)}
+details{border:1px solid var(--line);border-radius:12px;padding:.8rem 1.1rem;margin:1rem 0;background:#fff}
+summary{cursor:pointer;font-weight:600}
+details li{margin:.3rem 0}
+.grid2{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));margin-top:1rem}
+.grid2>div{min-width:0}
+.cap{display:block;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--dim);margin:0 0 .4rem}
+textarea{width:100%;min-height:17rem;padding:.8rem;border:1px solid #cbd5e1;border-radius:10px;background:#fff;resize:vertical;font:12.5px/1.55 var(--mono);color:var(--ink)}
+.ctrl{display:flex;flex-wrap:wrap;gap:.7rem;margin:.8rem 0;align-items:center}
+.out{font:12.5px/1.6 var(--mono);background:#fff;border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;white-space:pre-wrap;overflow-wrap:anywhere;min-height:17rem}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+.muted{color:var(--dim);font-size:.9rem}
+footer{background:var(--ink);color:#b9c7cf;padding:2rem 0;font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Pecan POS</span><span>Kanishk Thakar · 16 Dec 2026 · for QA Automation Engineer</span></div></div>
+
+<header class="hero"><div class="wrap">
+<span class="tag">pecanpos.com · sitemap.xml</span>
+<blockquote>AI Order Taking NEW · QuickBooks Online NEW · Como Loyalty NEW · Instant Funding NEW<cite>The "NEW" labels in pecanpos.com's main menu, read 16 Dec 2026. None of these four pages is in sitemap.xml.</cite></blockquote>
+<h1>Your four newest products aren't in your sitemap. /blog, which is, says “Post Not Found”.</h1>
+<p class="lead">sitemap.xml lists 24 URLs. The homepage links to 30 pages on the site; 7 of them are missing from the sitemap, including every product marked NEW, Kiosk and Get a Demo. And the sitemap's /blog entry answers 200 with a page titled "Post Not Found | Pecan POS Blog", while the menu's Blog link goes to blog.pecanpos.com. I wrote a check, the fix, and for the QA role a flaky-test analyzer for CI history that runs in this page.</p>
+<div class="btns"><a class="btn" href="#demo">Try the flaky-test analyzer</a><a class="btn ghost" href="#found">See the evidence</a></div>
+</div></header>
+
+<section class="alt"><div class="wrap">
+<span class="tag">Live evidence · 16 Dec 2026, 20:34 IST and re-checked the same evening</span>
+<div class="strip">
+<div class="card"><span class="n">linked from home, missing from sitemap · 7</span><h3>All four NEW products</h3><div class="shot">/ai-order-taking <span class="good">200</span> · <span class="bad">not in sitemap</span><br>/instant-funding <span class="good">200</span> · <span class="bad">not in sitemap</span><br>/quickbooks-online-integration <span class="good">200</span> · <span class="bad">not in sitemap</span><br>/como-loyalty-integration <span class="good">200</span> · <span class="bad">not in sitemap</span></div></div>
+<div class="card"><span class="n">also missing</span><h3>Kiosk, Get a Demo, Privacy</h3><div class="shot">/kiosk <span class="good">200</span><br>/get-demo <span class="good">200</span><br>/privacy-policy <span class="good">200</span><br>all <span class="bad">not in sitemap</span></div></div>
+<div class="card"><span class="n">in the sitemap · soft 404</span><h3>pecanpos.com/blog</h3><div class="shot">HTTP <span class="good">200</span><br>&lt;title&gt; <span class="bad">Post Not Found | Pecan POS Blog</span><br>&lt;h1&gt;: none · canonical → blog.pecanpos.com</div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<span class="tag">What I found</span>
+<h2>30 pages in the menu. 24 in the sitemap. 7 don't match, 1 is broken.</h2>
+<p>A sitemap is the list you hand search engines of pages you want found. pecanpos.com's was last built before the newest products shipped: the four pages the menu flags NEW — including AI Order Taking, the AI phone-answering product — plus Kiosk, Get a Demo and the privacy policy are linked from every page but not listed. Search engines can still find them by crawling, but the sitemap is where you tell them a page is new and important.</p>
+<p>The one blog entry it does list, <code>/blog</code>, is a soft 404: the status is 200, the page says "Post Not Found", and it has no h1. The real blog lives at <code>blog.pecanpos.com</code>, which is what the menu links to.</p>
+<div class="tbl"><table>
+<thead><tr><th>Checked 16 Dec 2026</th><th>Count</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td>URLs in sitemap.xml</td><td>24</td><td>All return 200</td></tr>
+<tr><td>Same-site pages linked from the homepage</td><td>30</td><td>Menu, footer, CTAs (query strings ignored)</td></tr>
+<tr><td>Linked but not in sitemap</td><td class="bad">7</td><td>4 NEW products, /kiosk, /get-demo, /privacy-policy</td></tr>
+<tr><td>In sitemap but a "not found" page</td><td class="bad">1</td><td>/blog (200, "Post Not Found")</td></tr>
+<tr><td>Product/restaurant pages with a title and description</td><td class="good">23 of 23</td><td>Titles are specific; 22 of 23 end in "| Pecan POS" (/kds doesn't)</td></tr>
+</tbody></table></div>
+<p class="muted">Same result on both runs.</p>
+
+<details><summary>Full audit (24 sitemap URLs, 38 home links, headers)</summary>
+<ul>
+<li><b>Status:</b> 24 of 24 sitemap URLs return 200; 38 of 38 links on the homepage (internal and social) return 200.</li>
+<li><b>Metadata:</b> 23 of 24 sitemap pages have a specific title, a description and one h1 (/blog is the exception). No canonical tags on the marketing pages.</li>
+<li><b>Slugs:</b> <code>/restaurant-finedinning</code> is misspelled (double n); fine to keep with a redirect if it ever changes.</li>
+<li><b>robots.txt</b> allows everything and declares the sitemap.</li>
+<li><b>Headers (home):</b> HSTS with preload and Referrer-Policy set; no CSP or X-Frame-Options; <code>/.well-known/security.txt</code> 404.</li>
+<li><b>Job post domain:</b> the Dover posting lists the company domain as poscomputing.com, which resolves but didn't answer HTTP on 16 Dec; the product site is pecanpos.com (Pecan Solutions Inc., a New York corporation, per its footer).</li>
+</ul>
+<p class="muted">Raw files kept privately. Passive checks only: plain GET requests, no form submitted.</p>
+</details>
+</div></section>
+
+<section class="alt" id="fix"><div class="wrap">
+<span class="tag">The fix</span>
+<h2>Generate the sitemap from the menu, not by hand.</h2>
+<p>Add the seven pages to sitemap.xml and drop <code>/blog</code> (or make it a 301 to blog.pecanpos.com). Better, build the sitemap from the same route list that renders the menu, so the next NEW product is listed the day it ships. The check below runs in CI and fails if they drift apart again.</p>
+<p>No page content, URL or design changes.</p>
+<pre>&lt;!-- sitemap.xml additions --&gt;
+&lt;url&gt;&lt;loc&gt;https://pecanpos.com/ai-order-taking&lt;/loc&gt;&lt;/url&gt;
+&lt;url&gt;&lt;loc&gt;https://pecanpos.com/instant-funding&lt;/loc&gt;&lt;/url&gt;
+&lt;url&gt;&lt;loc&gt;https://pecanpos.com/quickbooks-online-integration&lt;/loc&gt;&lt;/url&gt;
+&lt;url&gt;&lt;loc&gt;https://pecanpos.com/como-loyalty-integration&lt;/loc&gt;&lt;/url&gt;
+&lt;url&gt;&lt;loc&gt;https://pecanpos.com/kiosk&lt;/loc&gt;&lt;/url&gt;
+&lt;url&gt;&lt;loc&gt;https://pecanpos.com/get-demo&lt;/loc&gt;&lt;/url&gt;
+&lt;url&gt;&lt;loc&gt;https://pecanpos.com/privacy-policy&lt;/loc&gt;&lt;/url&gt;
+-&lt;url&gt;&lt;loc&gt;https://pecanpos.com/blog&lt;/loc&gt;&lt;/url&gt;          &lt;!-- or: 301 /blog → https://blog.pecanpos.com --&gt;</pre>
+<p>A stdlib check compares the sitemap with the homepage's links and looks for soft 404s. Tests and today's run:</p>
+<pre>$ python3 check_sitemap.py --test
+pass 5, fail 0
+
+$ python3 check_sitemap.py
+NOT IN SITEMAP  /ai-order-taking
+NOT IN SITEMAP  /como-loyalty-integration
+…
+SOFT 404        /blog  (200, title says not found)
+24 sitemap URLs, 30 pages linked from home, 8 problems      (exit 1)</pre>
+<p>After deploy: <code>python3 check_sitemap.py &amp;&amp; echo clean</code>. Script: <a href="check_sitemap.py">check_sitemap.py</a>.</p>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<span class="tag">For the job itself</span>
+<h2>Which tests are flaky, and what is it costing?</h2>
+<p>The role asks for "quality metrics (e.g., coverage, flake rate, defect escape rate)" and "reducing flaky tests in CI". Paste CI history (one line per test result: run, commit, test, result, seconds) and this finds tests that both passed and failed on the same commit, computes each one's flake rate and the reruns it caused, suggests what to quarantine, and works out the escape rate from bug counts. The sample history is invented and mimics a POS checkout suite. Nothing leaves your browser.</p>
+<div class="grid2">
+<div><span class="cap">CI results: run, commit, test, pass|fail, seconds</span><textarea id="ci" aria-label="CI results"></textarea></div>
+<div><span class="cap">Flake report</span><div class="out" id="out" aria-live="polite"></div></div>
+</div>
+<div class="ctrl"><label for="pre">Bugs found before release</label><input id="pre" type="number" value="18" min="0" style="width:5rem;padding:.35rem;border:1px solid #cbd5e1;border-radius:6px"><label for="post">after release</label><input id="post" type="number" value="3" min="0" style="width:5rem;padding:.35rem;border:1px solid #cbd5e1;border-radius:6px"><button class="btn" id="go">Analyze</button><button class="btn line" id="t">Run self-tests</button></div>
+<p class="muted"><b>How it works.</b> A test is flaky on a commit when it has both a pass and a fail for that commit (same code, different outcome). Flake rate = flaky commits ÷ commits the test ran on. A test failing on every run of a commit is a real failure, not a flake. Wasted time sums the duration of failed attempts that later passed on the same commit. Tests flaky on 2 or more commits are suggested for quarantine with an owner. Defect escape rate = bugs found after release ÷ all bugs. Self-tests check each rule on small hand-made histories.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<span class="tag">QA Automation Engineer · remote (international)</span>
+<h2>Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai who builds checks into everything I ship.</p>
+<div class="cards">
+<div class="card"><h3>Automated test suites for web applications and APIs</h3><p>I've automated browsers with Playwright in Human Graph and built FastAPI services with structured response validation for US clients at Taiuo Tech; every check on this page ships with its own tests.</p></div>
+<div class="card"><h3>Clear bug reports with reproduction steps and evidence</h3><p>This page is one: dated evidence, counts, expected vs observed, a fix and a one-line verify command. NyayaLens keeps image-region evidence for every OCR decision so reviewers can reproduce it.</p></div>
+<div class="card"><h3>Quality metrics and release confidence</h3><p>I measure what I ship: held-out WER/CER and timing in my Hindi voice lab, internal vs external accuracy (99.41% vs 17.51%) in the LeafScope study. The analyzer above turns CI history into flake rate and escape rate.</p></div>
+<div class="card"><h3>Systems where correctness is critical</h3><p>My exam timetable generator pairs an OR-Tools CP-SAT solver with an independent validator, so a wrong schedule can't ship silently — the same idea as a quality gate on transaction flows.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with New York hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap"><div class="card" style="padding:2rem 1.5rem">
+<h2>Want the sitemap fixed and guarded this week?</h2>
+<p class="muted">I can add the missing pages, fix /blog, generate the sitemap from the menu routes and add the check to CI. <a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="check_sitemap.py">the check script</a></p>
+</div></div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Pecan POS. Pecan POS did not commission or review it.</div></footer>
+
+<script>
+const CI=`1,a1f,checkout.applies_tip,pass,4.1
+1,a1f,checkout.splits_bill,pass,6.0
+1,a1f,kds.ticket_appears,fail,12.2
+2,a1f,kds.ticket_appears,pass,11.8
+2,a1f,checkout.applies_tip,pass,4.0
+2,a1f,checkout.splits_bill,pass,6.2
+3,b20,checkout.applies_tip,pass,4.2
+3,b20,checkout.splits_bill,fail,6.1
+3,b20,kds.ticket_appears,pass,11.9
+3,b20,giftcard.redeem_partial,fail,3.3
+4,b20,checkout.splits_bill,fail,6.0
+4,b20,giftcard.redeem_partial,pass,3.4
+5,c33,checkout.applies_tip,pass,4.1
+5,c33,checkout.splits_bill,pass,6.1
+5,c33,kds.ticket_appears,fail,12.4
+5,c33,giftcard.redeem_partial,pass,3.2
+6,c33,kds.ticket_appears,pass,12.0
+7,d47,checkout.applies_tip,pass,4.0
+7,d47,checkout.splits_bill,pass,6.0
+7,d47,kds.ticket_appears,pass,12.1
+7,d47,giftcard.redeem_partial,fail,3.3
+8,d47,giftcard.redeem_partial,pass,3.5`;
+function parse(t){return t.split("\n").map(l=>l.split(",").map(x=>x.trim())).filter(r=>r.length>=5&&r[0]).map(([run,commit,test,res,s])=>({run:+run,commit,test,pass:res.toLowerCase()==="pass",s:+s}))}
+function analyze(rows){
+ const by={};rows.forEach(r=>{const k=r.test;(by[k]=by[k]||{});(by[k][r.commit]=by[k][r.commit]||[]).push(r)});
+ const out=[];for(const t in by){const commits=Object.keys(by[t]);let flaky=0,broken=0,waste=0;
+  commits.forEach(c=>{const rs=by[t][c],p=rs.some(r=>r.pass),f=rs.some(r=>!r.pass);if(p&&f){flaky++;waste+=rs.filter(r=>!r.pass).reduce((a,r)=>a+r.s,0)}else if(f)broken++});
+  out.push({test:t,commits:commits.length,flaky,broken,rate:flaky/commits.length,waste})}
+ return out.sort((a,b)=>b.rate-a.rate||b.waste-a.waste)}
+function escape(pre,post){return pre+post?post/(pre+post):0}
+function run(){
+ const res=analyze(parse(document.getElementById("ci").value));const pre=+document.getElementById("pre").value,post=+document.getElementById("post").value;
+ let s="test                       commits flaky broken  flake%  wasted s\n";
+ res.forEach(r=>{s+=`${r.test.padEnd(27)}${String(r.commits).padStart(5)}${String(r.flaky).padStart(6)}${String(r.broken).padStart(7)}${(r.rate*100).toFixed(0).padStart(7)}%${r.waste.toFixed(1).padStart(9)}\n`});
+ const q=res.filter(r=>r.flaky>=2);const real=res.filter(r=>r.broken);
+ s+=`\nQuarantine (flaky on ≥2 commits): ${q.length?q.map(r=>r.test).join(", "):"none"}`;
+ s+=`\nReal failures to fix (failed every run on a commit): ${real.length?real.map(r=>r.test+" ×"+r.broken).join(", "):"none"}`;
+ s+=`\nCI time lost to flaky retries: ${res.reduce((a,r)=>a+r.waste,0).toFixed(1)} s`;
+ s+=`\nDefect escape rate: ${post} of ${pre+post} bugs found after release = ${(escape(pre,post)*100).toFixed(1)}%`;
+ document.getElementById("out").textContent=s}
+function selftest(){
+ const A=analyze(parse("1,c1,t,fail,2\n2,c1,t,pass,2"))[0],B=analyze(parse("1,c1,t,fail,2\n2,c1,t,fail,2"))[0],C=analyze(parse("1,c1,t,pass,1\n2,c2,t,fail,5\n3,c2,t,pass,1\n4,c3,t,pass,1"))[0];
+ const cases=[["pass+fail on one commit is flaky",A.flaky===1&&A.broken===0],["fail on every run is broken, not flaky",B.flaky===0&&B.broken===1],["flake rate = flaky commits / commits (1/3)",Math.abs(C.rate-1/3)<1e-9],["wasted time counts failed attempts on flaky commits",C.waste===5],["escape rate 3/(18+3)",Math.abs(escape(18,3)-3/21)<1e-9],["no bugs gives 0, not NaN",escape(0,0)===0]];
+ document.getElementById("out").textContent=cases.map(([n,ok])=>(ok?"pass ":"FAIL ")+n).join("\n")+`\npass ${cases.filter(c=>c[1]).length}, fail ${cases.filter(c=>!c[1]).length}`}
+document.getElementById("ci").value=CI;document.getElementById("go").onclick=run;document.getElementById("t").onclick=selftest;run();
+</script>
+</body>
+</html>
