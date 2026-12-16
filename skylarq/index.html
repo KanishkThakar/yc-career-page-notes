@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>15 of your Solutions pages are empty without JavaScript · a job sample by Kanishk Thakar</title>
+<meta name="description" content="All 15 skylarq.ai Solutions pages serve 0 visible words and no h1 to crawlers that don't run JavaScript, and the Terms page shows {{ s.body }}. A check over 42 sitemap pages, the fix, and an event-attendee to target-account matcher with evals for the Founding Full-Stack Engineer role.">
+<meta property="og:title" content="Skylarq: 15 of 42 sitemap pages are empty as served">
+<meta property="og:description" content="The Solutions pages keep their copy inside a script. Check, pre-render fix, and an attendee-to-account matcher with evals.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/skylarq/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10201a;--ink7:#33423b;--ink5:#5c6b63;--paper:#fcfbf8;--paper1:#f6f4ee;--line:#e5e2d9;--green:#196449;--green7:#14523b;--green9:#0c2b1f;--gsoft:#edf5ef;--blue:#225689;--red:#a8321f;--ok:#196449;--sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:hidden}
+a{color:var(--green);text-underline-offset:3px}
+:focus-visible{outline:3px solid #8cc5a8;outline-offset:2px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+@media(min-width:700px){.wrap{padding:0 2.5rem}}
+.bar{background:var(--green9);color:#cfe0d6;font:12.5px/1.5 var(--sans);padding:.55rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.2rem 0 3rem;border-bottom:1px solid var(--line)}
+h1,h2{font-weight:500;color:var(--ink);margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.12;margin:.4rem 0 1.1rem}
+h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--green)}
+h2{font-size:clamp(1.45rem,3.6vw,2.2rem);line-height:1.2;margin:0 0 .9rem}
+h3{font:600 1rem/1.4 var(--sans);margin:0 0 .35rem}
+.tag{display:inline-block;background:var(--gsoft);color:var(--green7);padding:3px 12px;border-radius:999px;font:500 11px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;margin:0 0 1rem}
+blockquote{margin:0 0 1.4rem;padding:1rem 1.2rem;border-left:3px solid var(--green);background:#fff;border-radius:0 12px 12px 0;font:13px/1.6 var(--mono);color:var(--ink7);overflow-wrap:anywhere}
+blockquote cite{display:block;font:normal .8rem var(--sans);color:var(--ink5);margin-top:.4rem}
+.lead{font-size:1.05rem;max-width:48rem;color:var(--ink7)}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;padding:.65rem 1.25rem;background:var(--green);color:#f3f7f1;font:600 .92rem var(--sans);text-decoration:none;border:1px solid var(--green);border-radius:999px;cursor:pointer}
+.btn:hover{background:var(--green7)}
+.btn.line{background:#fff;color:var(--green);border-color:var(--line)}
+section{padding:3rem 0}
+section.alt{background:var(--paper1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.strip{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;min-width:0}
+.card .n{font:500 11px/1.4 var(--mono);color:var(--ink5);text-transform:uppercase;letter-spacing:.04em}
+.shot{font:12.5px/1.65 var(--mono);background:var(--paper1);border:1px solid var(--line);border-radius:10px;padding:.7rem .8rem;overflow-wrap:anywhere;margin:.55rem 0 0}
+.bad{color:var(--red);font-weight:600}.good{color:var(--ok);font-weight:600}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+pre{background:var(--green9);color:#e8f1ea;padding:1rem;overflow-x:auto;font:12.5px/1.6 var(--mono);border-radius:12px;max-width:100%;margin:1rem 0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:16px;margin:1rem 0;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:34rem}
+th,td{text-align:left;padding:.55rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--ink5);background:var(--paper1)}
+details{border:1px solid var(--line);border-radius:16px;padding:.8rem 1.1rem;margin:1rem 0;background:#fff}
+summary{cursor:pointer;font-weight:600}
+details li{margin:.3rem 0}
+.grid2{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));margin-top:1rem}
+.grid2>div{min-width:0}
+.cap{display:block;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--ink5);margin:0 0 .4rem}
+textarea{width:100%;min-height:15rem;padding:.8rem;border:1px solid var(--line);border-radius:12px;background:#fff;resize:vertical;font:12.5px/1.55 var(--mono);color:var(--ink)}
+.ctrl{display:flex;flex-wrap:wrap;gap:.8rem;margin:.8rem 0;align-items:center}
+input[type=range]{accent-color:var(--green);width:12rem;max-width:100%}
+.out{font:12.5px/1.6 var(--mono);background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;white-space:pre-wrap;overflow-wrap:anywhere;min-height:8rem}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+.muted{color:var(--ink5);font-size:.9rem}
+footer{background:var(--green9);color:#cfe0d6;padding:2rem 0;font-size:.88rem}
+.cta{background:#fff;border:1px solid var(--line);border-radius:24px;padding:2rem 1.5rem}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Skylarq</span><span>Kanishk Thakar · 16 Dec 2026 · for Founding Full-Stack Engineer</span></div></div>
+
+<header class="hero"><div class="wrap">
+<span class="tag">skylarq.ai · Solutions pages as served</span>
+<blockquote>h1pre: 'Law firms hire people their partners', h1accent: 'know', h1post: '.'<cite>Skylarq's own words for its legal page, from skylarq.ai/Solutions%20Legal.dc.html, 16 Dec 2026. They sit inside a &lt;script&gt;. The HTML the server sends has no heading and no visible text at all.</cite></blockquote>
+<h1>Fetch your Legal page without JavaScript. <em>You'll get a blank page.</em></h1>
+<p class="lead">All 15 Solutions pages in your sitemap (Founders, Sales Leaders, Fintech, Legal, Trade Shows…) serve 0 visible words and no h1 until a script runs, and the Terms page reads <code>{{ s.heading }} … {{ s.body }}</code>. AI answer engines and link previews read that served HTML. I wrote a check for all 42 sitemap pages and a pre-render fix, and for the role itself built an event-attendee to target-account matcher with evals that runs in this page.</p>
+<div class="btns"><a class="btn" href="#demo">Try the account matcher</a><a class="btn line" href="#found">See the evidence</a></div>
+</div></header>
+
+<section class="alt"><div class="wrap">
+<span class="tag">Live evidence · 16 Dec 2026, 19:58 IST, re-checked the same evening</span>
+<div class="strip">
+<div class="card"><span class="n">page 1 of 15</span><h3>/Solutions Legal.dc.html</h3><div class="shot">HTTP 200 · 7,554 bytes<br>&lt;title&gt; Skylarq for legal · relationship selling<br>visible words in &lt;body&gt;: <span class="bad">0</span><br>&lt;h1&gt;: <span class="bad">none</span><br>&lt;dc-import name="SolutionPage" data="{{ data }}"&gt;</div></div>
+<div class="card"><span class="n">legal page</span><h3>/Terms.dc.html</h3><div class="shot">"Terms of service · Effective July 2026 · … operated by Allston Labs, Inc. … <span class="bad">{{ s.heading }} In plain language: {{ s.summary }} {{ s.body }}</span>"<br>60 words in total</div></div>
+<div class="card"><span class="n">for comparison</span><h3>/Playbook VIP Dinners.dc.html</h3><div class="shot">visible words: <span class="good">3,406</span><br>&lt;h1&gt;: <span class="good">1</span><br>The playbook and article pages are fine.</div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<span class="tag">What I found</span>
+<h2>42 sitemap pages. <em>15 are empty</em> as served.</h2>
+<p>The site is built from design-canvas components (<code>&lt;x-dc&gt;</code>). Most pages ship their text in the HTML. The Solutions pages don't: each is a <code>&lt;dc-import name="SolutionPage" data="{{ data }}"&gt;</code> shell, and the copy (headline, pains, stats, quote) lives in a <code>renderVals()</code> object inside a script. A browser renders it. A crawler that reads HTML gets the title and meta description, then nothing.</p>
+<p>That matters for a company selling to people who research vendors with ChatGPT, Claude and Perplexity: those crawlers fetch HTML and don't run scripts, and your robots.txt lets every bot in. The 15 pages are your industry and event-type pages, the ones meant to answer "who helps fintech companies with Money20/20?". Three more pages leak template placeholders into the text: Terms (<code>{{ s.heading }}</code>, <code>{{ s.summary }}</code>, <code>{{ s.body }}</code>), Pricing (<code>{{ faq.q }}</code>, <code>{{ faq.a }}</code>) and Blog (<code>{{ cat.label }}</code>).</p>
+<div class="tbl"><table>
+<thead><tr><th>Checked 16 Dec 2026</th><th>Solutions pages (15)</th><th>Playbook + Article pages (15)</th></tr></thead>
+<tbody>
+<tr><td>HTTP status</td><td>200</td><td>200</td></tr>
+<tr><td>Visible words in served HTML</td><td class="bad">0 on all 15</td><td class="good">1,420 – 3,406</td></tr>
+<tr><td>&lt;h1&gt;</td><td class="bad">none</td><td class="good">1 each</td></tr>
+<tr><td>&lt;title&gt; and meta description</td><td>present</td><td>present</td></tr>
+<tr><td>Canonical</td><td>self (the .dc.html URL)</td><td>self</td></tr>
+<tr><td>&lt;html lang&gt;</td><td class="bad">missing</td><td>—</td></tr>
+</tbody></table></div>
+<p class="muted">The 15: Founders, Sales Leaders, Marketing Leaders, Cybersecurity, Medtech, Fintech, Healthcare, Legal, Insurance, Conferences, Executive Dinners, Summits, Trade Shows, Field Events, Sponsorships. Total: 18 of 42 sitemap pages flagged (15 empty + 3 with placeholders). Same result on both runs.</p>
+
+<details><summary>Full audit (42 sitemap URLs, clean paths, headers)</summary>
+<ul>
+<li><b>Sitemap URLs are file names.</b> 41 of 42 entries are <code>.dc.html</code> files with spaces (<code>Solutions%20Legal.dc.html</code>). 7 of them also exist at a clean path with the same title (/pricing, /security, /blog, /book-a-demo, /playbook, /solutions, /how-it-works), so those pages are served at two URLs; 38 of the 41 canonicalize to the <code>.dc.html</code> file.</li>
+<li><b>Canonical loop on legal pages.</b> /Privacy.dc.html and /Terms.dc.html declare canonicals /privacy and /terms, which 301 back to the <code>.dc.html</code> files.</li>
+<li><b>Two About pages.</b> /about (172 KB, "About Skylarq") and /About.dc.html (22 KB, "About · Skylarq") are different pages; the sitemap lists only the second.</li>
+<li><b>404 page</b> is titled "Page not found | Customer OS by Skylarq", an older product name. <code>/Pricing</code> (capital P) is a 404 while <code>/pricing</code> works.</li>
+<li><b>Accessibility:</b> home has <code>lang</code>, the Solutions pages don't. 0 of 81 images on home lack alt; 0 of 23 on About.</li>
+<li><b>Headers (home):</b> HTTPS with 308 from http; HSTS (2 years), X-Frame-Options SAMEORIGIN, nosniff, Referrer-Policy and Permissions-Policy set. No CSP. <code>/.well-known/security.txt</code> 404.</li>
+<li><b>Contact:</b> no email address published on the pages checked; demos go through cal.com.</li>
+</ul>
+<p class="muted">Raw files kept privately. Passive checks only: plain GET requests.</p>
+</details>
+</div></section>
+
+<section class="alt" id="fix"><div class="wrap">
+<span class="tag">The fix</span>
+<h2>Pre-render the pages <em>at build time.</em></h2>
+<p>Render each page once in a headless browser when the site is built, and deploy the rendered HTML in place of the shell. Visitors get the same page and the same scripts; crawlers get the headline, pains and stats as text. The same pass fills the Terms, Pricing and Blog placeholders.</p>
+<p>It leaves the design system, the components and the URLs alone. If you also want clean URLs, list them in the sitemap and point canonicals at them; that's a separate, smaller change.</p>
+<pre>// prerender.mjs — run after the build, before deploy (Playwright)
+import { chromium } from "playwright";
+import { writeFile } from "node:fs/promises";
+const urls = [...(await (await fetch("https://skylarq.ai/sitemap.xml")).text())
+  .matchAll(/&lt;loc&gt;([^&lt;]+)&lt;\/loc&gt;/g)].map(m =&gt; m[1]);
+const browser = await chromium.launch();
+const page = await browser.newPage();
+for (const url of urls) {
+  await page.goto(url.replace("https://skylarq.ai", "http://localhost:4173"), { waitUntil: "networkidle" });
+  await page.waitForSelector("h1");                       // component has rendered
+  const html = "&lt;!DOCTYPE html&gt;" + await page.evaluate(() =&gt; document.documentElement.outerHTML);
+  await writeFile("dist/" + decodeURIComponent(new URL(url).pathname.slice(1) || "index.html"), html);
+}
+await browser.close();</pre>
+<p>A stdlib check reads every sitemap URL the way a crawler does. Tests and today's run:</p>
+<pre>$ python3 check_served_text.py --test
+pass 7, fail 0
+
+$ python3 check_served_text.py
+FAIL /Terms.dc.html  placeholders {{ s.body }} {{ s.heading }} {{ s.summary }}
+FAIL /Solutions Legal.dc.html  0 visible words; no &lt;h1&gt;
+…
+42 pages checked, 18 with problems      (exit 1)</pre>
+<p>After deploy: <code>python3 check_served_text.py &amp;&amp; echo clean</code>. Script: <a href="check_served_text.py">check_served_text.py</a>.</p>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<span class="tag">For the job itself</span>
+<h2>Who on this list is <em>one of your buyers?</em></h2>
+<p>Skylarq's agents "find which of your target buyers are attending" an event. The hard part is entity resolution: the attendee list says "Northwind Pay Ltd", the CRM says "Northwind Payments". This demo matches an attendee list against a target-account list using email domains first, then TF-IDF over character trigrams of normalized company names, ranks matched people by account tier and seniority, and scores the matcher against hand-labelled pairs. All names and companies are invented. Nothing leaves your browser.</p>
+<div class="grid2">
+<div><span class="cap">Target accounts (name, domain, tier)</span><textarea id="acc" aria-label="Target accounts"></textarea></div>
+<div><span class="cap">Event attendees (name, title, company, email)</span><textarea id="att" aria-label="Event attendees"></textarea></div>
+</div>
+<div class="ctrl"><button class="btn" id="go">Match</button><label for="thr">Name-match threshold <b id="thrv">0.55</b></label><input type="range" id="thr" min="0.30" max="0.90" step="0.05" value="0.55"></div>
+<span class="cap">Meetings to book first</span><div class="out" id="out" aria-live="polite"></div>
+<span class="cap" style="margin-top:1rem">Eval against labels</span><div class="out" id="ev" aria-live="polite" style="min-height:0"></div>
+<p class="muted"><b>How it works.</b> Company strings are lower-cased and stripped of legal suffixes and filler (Inc, Ltd, LLC, GmbH, Technologies, Group, "the"). A work-email domain that equals an account domain is a match at score 1.0; free-mail domains are ignored. Otherwise the name is compared with every account by cosine similarity of TF-IDF character-trigram vectors; at or above the threshold it matches, within 0.15 below it goes to a review list instead of being guessed. Matched people are ranked by tier, then by title (C-level and VP above Director above Manager). Move the slider to see precision trade against recall on the 14 labelled attendees; the labels were written with the data, so treat it as a harness, not a benchmark.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<span class="tag">Founding Full-Stack Engineer · remote</span>
+<h2>Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai who ships full-stack AI features end to end.</p>
+<div class="cards">
+<div class="card"><h3>Python with FastAPI, plus React/Next.js</h3><p>At Taiuo Tech I built skin-analysis workflows for US clients across FastAPI, Next.js and Expo, with local vision models and structured response validation.</p></div>
+<div class="card"><h3>LLMs and agents in production-style systems</h3><p>Human Graph connects speech recognition, LLM planning and speech synthesis to browser and file actions, with action-bound approvals and receipts — the same "you approve every send" idea Skylarq runs on.</p></div>
+<div class="card"><h3>Data pipelines and data quality</h3><p>My timetable generator ingests inconsistent spreadsheets through an LLM-assisted reading plan and checks every output with an independent validator; NyayaLens routes conflicting OCR readings to review instead of guessing, like the matcher above.</p></div>
+<div class="card"><h3>Measure outcomes</h3><p>I evaluate what I ship: held-out WER/CER and timing for my Hindi voice adapters, and internal vs external accuracy (99.41% vs 17.51%) in the LeafScope study I co-authored.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap"><div class="cta">
+<h2>Want the Solutions pages <em>readable by crawlers</em> this week?</h2>
+<p>I can add the pre-render step, clear the placeholders, tidy the sitemap and canonicals, and put the check in CI. <a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="check_served_text.py">the check script</a></p>
+</div></div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Skylarq. Skylarq did not commission or review it.</div></footer>
+
+<script>
+const ACC=`Northwind Payments, northwindpay.com, A
+Halcyon Health Systems, halcyonhealth.io, A
+Brightline Legal Cloud, brightlinelegal.com, B
+Cobalt Freight Technologies, cobaltfreight.com, B
+Larkspur Insurance Group, larkspur-ins.com, A
+Meridian Ledger, meridianledger.com, C
+Quillfeather Security, quillfeather.io, B`;
+const ATT=`Ana Ruiz, VP Payments, Northwind Pay Ltd, ana.ruiz@northwindpay.com
+Tom Becker, Head of Partnerships, North Wind Payments, tom.b@gmail.com
+Priya Nair, Chief Information Officer, Halcyon Health, priya@halcyonhealth.io
+Sam Cole, Product Manager, Halcyon Hotels, sam@halcyonhotels.com
+Jo Park, Director of Legal Ops, Brightline Legal, jo.park@outlook.com
+Lee Wong, Software Engineer, Brightline Labs, lee@brightlinelabs.dev
+Mia Laurent, COO, Cobalt Freight, mia@cobaltfreight.com
+Raj Mehta, Senior Manager, Cobalt Robotics, raj@cobaltrobotics.com
+Kate Odum, SVP Claims, Larkspur Insurance, kate.odum@larkspur-ins.com
+Ben Ito, Analyst, Larkspur Capital, ben@larkspurcap.com
+Nora Sved, CFO, Meridian Ledger Inc., nora@meridianledger.com
+Eli Grant, Founder, Meridian Studio, eli@gmail.com
+Ola Berg, CISO, Quillfeather Security GmbH, ola@quillfeather.io
+Dan Moss, Account Executive, Featherquill Media, dan@featherquill.tv`;
+// gold: attendee index -> account name or "" (not a target)
+const GOLD=["Northwind Payments","Northwind Payments","Halcyon Health Systems","","Brightline Legal Cloud","","Cobalt Freight Technologies","","Larkspur Insurance Group","","Meridian Ledger","","Quillfeather Security",""];
+const FREE=new Set(["gmail.com","outlook.com","yahoo.com","hotmail.com","icloud.com","proton.me"]);
+const STOP=/\b(inc|ltd|llc|gmbh|corp|corporation|co|company|technologies|technology|group|systems|cloud|the|plc|sa|ag)\b/g;
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(STOP," ").replace(/\s+/g," ").trim();
+function grams(s){s=" "+norm(s).replace(/ /g,"")+" ";const g={};for(let i=0;i<s.length-2;i++){const k=s.slice(i,i+3);g[k]=(g[k]||0)+1}return g}
+function parse(t,n){return t.split("\n").map(l=>l.split(",").map(x=>x.trim())).filter(r=>r.length>=n&&r[0])}
+function build(accs){const G=accs.map(a=>grams(a.name)),DF={};G.forEach(g=>Object.keys(g).forEach(k=>DF[k]=(DF[k]||0)+1));const idf=k=>Math.log((accs.length+1)/((DF[k]||0)+1))+1;const vec=g=>{const v={};let n=0;for(const k in g){v[k]=g[k]*idf(k);n+=v[k]*v[k]}n=Math.sqrt(n)||1;for(const k in v)v[k]/=n;return v};return{V:G.map(vec),vec}}
+function match(accs,att,thr){
+ const M=build(accs);
+ return att.map(p=>{const dom=(p.email.split("@")[1]||"").toLowerCase();
+  const byDom=!FREE.has(dom)&&accs.findIndex(a=>a.domain===dom);
+  if(byDom!==false&&byDom>=0)return{...p,acc:accs[byDom],score:1,how:"email domain"};
+  const q=M.vec(grams(p.company));let best=0,bi=-1;M.V.forEach((v,i)=>{let s=0;for(const k in q)if(v[k])s+=q[k]*v[k];if(s>best){best=s;bi=i}});
+  if(best>=thr)return{...p,acc:accs[bi],score:best,how:"name"};
+  if(best>=thr-0.15)return{...p,acc:null,review:accs[bi],score:best,how:"review"};
+  return{...p,acc:null,score:best,how:"none"}})}
+const SEN=t=>/\b(chief|ceo|cfo|coo|cio|ciso|cto|founder|president)\b/i.test(t)?3:/\b(vp|svp|evp|vice president|head)\b/i.test(t)?2:/\bdirector\b/i.test(t)?1:0;
+function run(){
+ const thr=+document.getElementById("thr").value;document.getElementById("thrv").textContent=thr.toFixed(2);
+ const accs=parse(document.getElementById("acc").value,3).map(r=>({name:r[0],domain:r[1].toLowerCase(),tier:r[2]}));
+ const att=parse(document.getElementById("att").value,4).map(r=>({name:r[0],title:r[1],company:r[2],email:r[3]}));
+ const res=match(accs,att,thr);
+ const hit=res.filter(r=>r.acc).sort((a,b)=>a.acc.tier.localeCompare(b.acc.tier)||SEN(b.title)-SEN(a.title));
+ const rev=res.filter(r=>r.how==="review");
+ let s=hit.map((r,i)=>`${String(i+1).padStart(2)}. ${r.name} · ${r.title}\n    ${r.company} → ${r.acc.name} (tier ${r.acc.tier}, ${r.how} ${r.score.toFixed(2)})`).join("\n")||"no matches";
+ if(rev.length)s+="\n\nReview (close, not matched):\n"+rev.map(r=>`  ${r.company} ≈ ${r.review.name}? ${r.score.toFixed(2)}`).join("\n");
+ s+=`\n\n${hit.length} of ${att.length} attendees matched to ${new Set(hit.map(r=>r.acc.name)).size} target accounts`;
+ document.getElementById("out").textContent=s;
+ // eval (only when the lists are the original labelled ones)
+ if(att.length!==GOLD.length){document.getElementById("ev").textContent="Edited lists: labels apply only to the original 14 attendees.";return}
+ let tp=0,fp=0,fn=0;const errs=[];res.forEach((r,i)=>{const got=r.acc?r.acc.name:"",want=GOLD[i];if(got&&got===want)tp++;else{if(got){fp++;errs.push(`✗ ${r.company} → ${got} (should be ${want||"no match"})`)}if(want&&got!==want){fn++;if(!got)errs.push(`✗ ${r.company} missed (${want})`)}}});
+ const P=tp+fp?tp/(tp+fp):1,R=tp+fn?tp/(tp+fn):1;
+ document.getElementById("ev").textContent=`threshold ${thr.toFixed(2)}: precision ${(P*100).toFixed(0)}% (${tp}/${tp+fp}), recall ${(R*100).toFixed(0)}% (${tp}/${tp+fn}) on 14 labelled attendees`+(errs.length?"\n"+errs.join("\n"):"\nno errors");
+}
+document.getElementById("acc").value=ACC;document.getElementById("att").value=ATT;
+document.getElementById("go").onclick=run;document.getElementById("thr").oninput=run;run();
+</script>
+</body>
+</html>
