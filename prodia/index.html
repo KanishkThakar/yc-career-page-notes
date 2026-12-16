@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your docs name 28 job types that have no reference page · a job sample by Kanishk Thakar</title>
+<meta name="description" content="docs.prodia.com names 28 inference job types that have no job-type reference page and no schema alias: the Generating Videos guide and the Async API reference send inference.veo.fast.txt2vid.v1, and the pricing page prices 24 of the 28. A CI check, the fix, and an in-browser job pre-flight for Prodia's Software Engineer role.">
+<meta property="og:title" content="Prodia’s docs name 28 job types that have no reference page">
+<meta property="og:description" content="Checked across all 311 docs pages: 28 job-type ids with no reference page, 24 of them on the pricing page. Check, fix, and a job pre-flight demo.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/prodia/">
+<style>
+:root{--bg:#0a0a0a;--panel:#111;--panel2:#151515;--line:#262626;--line2:#333;--text:#f2f2f2;--muted:#a6a6a6;--dim:#8c8c8c;--accent:#fcdc2e;--error:#ff8a80;--ok:#9be29b;--sans:"Helvetica Neue",Arial,system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--sans);overflow-x:hidden}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+@media(min-width:700px){.wrap{padding:0 2.5rem}}
+.bar{border-bottom:1px solid var(--line);color:var(--muted);font:12.5px/1.5 var(--mono);padding:.6rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.4rem 0 3.2rem;border-bottom:1px solid var(--line)}
+h1,h2{font-weight:700;letter-spacing:-.02em;margin:0;color:var(--text)}
+header h1{font-size:clamp(1.9rem,5.2vw,3.2rem);line-height:1.08;margin:.5rem 0 1.2rem}
+h2{font-size:clamp(1.45rem,3.6vw,2.2rem);line-height:1.15;margin:0 0 .9rem}
+h3{font:700 1rem/1.4 var(--sans);margin:0 0 .35rem}
+.tag{display:inline-block;color:var(--accent);font:600 12px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;margin:0 0 1rem}
+blockquote{margin:0 0 1.4rem;padding:.9rem 1.1rem;border-left:2px solid var(--accent);background:var(--panel);font-size:1.05rem;border-radius:0 8px 8px 0}
+blockquote cite{display:block;font:normal .78rem var(--mono);color:var(--dim);margin-top:.4rem}
+.lead{font-size:1.04rem;max-width:48rem;color:#d9d9d9}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;padding:.65rem 1.2rem;background:var(--accent);color:#0a0a0a;font:700 .92rem var(--sans);text-decoration:none;border:1px solid var(--accent);border-radius:8px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line2)}
+section{padding:3rem 0;border-bottom:1px solid var(--line)}
+section.alt{background:#0e0e0e}
+.strip{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;min-width:0}
+.card .n{font:600 11px/1.4 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.shot{font:12.5px/1.65 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.7rem .8rem;overflow-wrap:anywhere;margin:.55rem 0 0}
+.bad{color:var(--error);font-weight:700}.good{color:var(--ok);font-weight:700}.warn{color:var(--accent);font-weight:700}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+pre{background:var(--panel);border:1px solid var(--line);color:#e6e6e6;padding:1rem;overflow-x:auto;font:12.5px/1.6 var(--mono);border-radius:8px;max-width:100%;margin:1rem 0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:1rem 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:38rem}
+th,td{text-align:left;padding:.55rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--dim);background:var(--panel2)}
+details{border:1px solid var(--line);border-radius:8px;padding:.8rem 1.1rem;margin:1rem 0;background:var(--panel)}
+summary{cursor:pointer;font-weight:700}
+details li{margin:.3rem 0}
+ol.ev li{margin:.35rem 0}
+.grid2{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));margin-top:1rem}
+.grid2>div{min-width:0}
+label.cap{display:block;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--dim);margin:0 0 .4rem}
+textarea{width:100%;min-height:17rem;padding:.8rem;border:1px solid var(--line2);border-radius:8px;background:var(--panel);color:var(--text);font:12.5px/1.55 var(--mono);resize:vertical}
+select,input[type=number]{font:600 .9rem var(--sans);padding:.5rem .7rem;border-radius:8px;border:1px solid var(--line2);background:var(--panel);color:var(--text)}
+input[type=number]{width:5.5rem}
+.ctrl{display:flex;flex-wrap:wrap;gap:.6rem;margin:.9rem 0;align-items:center}
+.out{font:12.5px/1.6 var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;white-space:pre-wrap;overflow-wrap:anywhere;min-height:17rem}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+.cta h2{color:var(--accent)}
+footer{padding:1.6rem 0 2.6rem;font-size:12.5px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Prodia</span><span>Kanishk Thakar · 16 Dec 2026 · for Software Engineer, remote</span></div></div>
+
+<header class="hero"><div class="wrap">
+<p class="tag">docs.prodia.com · 311 pages · llms.txt + llms-full.txt</p>
+<blockquote>“Building the best APIs for developers: clean ergonomics, great docs, predictable behaviour”<cite>Prodia, Software Engineer job post, read 16 Dec 2026</cite></blockquote>
+<h1>Your docs name 28 job types that have no reference page.</h1>
+<p class="lead">Your Generating Videos guide and your Async API reference both send <code>inference.veo.fast.txt2vid.v1</code>. The job-type reference only has <code>v2</code>. Your pricing page prices LTX 2.5, Wan 2.6, FLUX.1 Dev v2 and Qwen Image Edit Plus under ids that have no reference page at all; 24 of the 28 ids are on that page. I checked all 311 docs pages against the 269 job-type reference pages and the aliases your own schemas accept. I wrote a CI check that fails on this today and passes once each id has a page or an alias. For the job itself I built a job pre-flight: paste a job, and it tells you whether the type is documented, validates the config against the published schema, and prices it from the published tables, before any GPU time is spent.</p>
+<div class="btns"><a class="btn" href="#demo">Try the job pre-flight</a><a class="btn ghost" href="#found">See the 28 ids</a></div>
+</div></header>
+
+<section id="evidence"><div class="wrap">
+<p class="tag">Live evidence · 16 Dec 2026, 07:10 and 07:27 IST · checked twice</p>
+<div class="strip">
+<div class="card"><div class="n">Async API reference · /reference/async/</div><div class="shot">type: "<span class="bad">inference.veo.fast.txt2vid.v1</span>"<br>reference pages for Veo Fast: <span class="good">…txt2vid.v2</span>, <span class="good">…img2vid.v2</span><br>/job-types/inference-veo-fast-txt2vid-v1/ → <span class="bad">404</span></div></div>
+<div class="card"><div class="n">Pricing · /reference/pricing/</div><div class="shot">“Wan 2.6 job types: <span class="bad">inference.wan2-6.txt2vid.v1</span> …”<br>reference has only <span class="good">inference.partner.wan2-6.txt2vid.v1</span><br>LTX 2.5: 8 priced ids, <span class="bad">0 reference pages</span></div></div>
+<div class="card"><div class="n">Restoring Faces guide · /guides/restoring-faces/</div><div class="shot">type: "<span class="bad">inference.facerestore.upscale.v1</span>"<br>reference has <span class="good">inference.facerestore.v1</span><br>/job-types/inference-facerestore-upscale-v1/ → <span class="bad">404</span></div></div>
+</div>
+</div></section>
+
+<section id="found" class="alt"><div class="wrap">
+<p class="tag">What I found</p>
+<h2>311 pages. 269 reference pages. 28 ids in between.</h2>
+<p>Your docs have a clean contract: every job type gets a page at <code>/job-types/&lt;id&gt;/</code> with a JSON Schema, and llms.txt lists all 269 of them for agents. Some schemas also accept older ids in their <code>type</code> enum (MiniMax H3 accepts its v0 names, for example); I count those 11 as documented too. That leaves 28 ids that a guide, a model page, the API reference or the pricing page tells a developer to use, but that no reference page or schema mentions. A developer who copies one can’t look up its parameters, and an agent reading llms.txt can’t either.</p>
+<p>Some of these are probably live aliases: the pricing page says Veo’s <code>v1</code> ids are “equivalents” of <code>v2</code>, and Wan 2.6, Kling and Recraft img2vec have <code>partner.</code> pages. The docs don’t say so, though, and LTX 2.5 (8 ids), FLUX.1 Dev v2 (3) and the Qwen Image Edit Plus v1 pair have no page under any name. I could not call the API without a key, so this is about the docs, not about what the API accepts.</p>
+<ol class="ev">
+<li><code>/guides/generating-videos/</code>: the text-to-video and image-to-video examples use <code>inference.veo.fast.txt2vid.v1</code> and <code>inference.veo.fast.img2vid.v1</code>; only the v2 pages exist.</li>
+<li><code>/reference/async/</code>: the async example uses <code>inference.veo.fast.txt2vid.v1</code>.</li>
+<li><code>/guides/restoring-faces/</code>: uses <code>inference.facerestore.upscale.v1</code>; the reference has <code>inference.facerestore.v1</code>.</li>
+<li><code>/workflows/generating-and-vectorizing-logos/</code> and <code>/models/recraft-v4/</code>: use <code>inference.recraft.img2vec.v1</code>; the reference has <code>inference.partner.recraft.img2vec.v1</code>.</li>
+<li><code>/models/flux-2-klein/</code> and pricing: the four <code>klein.base-4b</code> / <code>base-9b</code> ids have no page.</li>
+<li><code>/models/kling/</code> and pricing: <code>inference.kling.img2vid.v1</code>; the reference has the <code>partner.</code> id.</li>
+<li><code>/reference/pricing/</code> only: 8 LTX 2.5 ids, 4 Wan 2.6 ids, 3 FLUX.1 Dev v2 ids, 2 Qwen Image Edit Plus v1 ids, <code>inference.flux-fast.dev.kontext.img2img.v1</code> (the reference spells it <code>dev-kontext</code>).</li>
+<li><code>/reference/inference/</code>: the deprecation example names <code>inference.flux-fast.schnell.txt2img.v3</code> (illustrative; counted, but harmless).</li>
+</ol>
+<div class="tbl"><table>
+<thead><tr><th>Checked 16 Dec 2026</th><th>What the page says</th><th>What the reference has</th></tr></thead>
+<tbody>
+<tr><td>Async API example</td><td class="bad">inference.veo.fast.txt2vid.v1</td><td>inference.veo.fast.txt2vid.v2</td></tr>
+<tr><td>Restoring Faces guide</td><td class="bad">inference.facerestore.upscale.v1</td><td>inference.facerestore.v1</td></tr>
+<tr><td>Logo workflow</td><td class="bad">inference.recraft.img2vec.v1</td><td>inference.partner.recraft.img2vec.v1</td></tr>
+<tr><td>Wan 2.6 pricing</td><td class="bad">inference.wan2-6.* (4 ids)</td><td>inference.partner.wan2-6.* (4 pages)</td></tr>
+<tr><td>LTX 2.5 pricing</td><td class="bad">inference.ltx-2.5.* (8 ids)</td><td>none</td></tr>
+<tr><td>Reference URL for each of the 28</td><td class="bad">404</td><td>200 for all 269 listed pages</td></tr>
+<tr><td><b>Count</b></td><td colspan="2" class="bad">28 undocumented ids on 9 pages; 24 of them on the pricing page</td></tr>
+</tbody></table></div>
+<details><summary>Full audit (311 docs URLs, 16 prodia.com URLs, llms.txt, headers)</summary>
+<ul>
+<li><b>Routing:</b> 311 of 311 docs sitemap URLs and 16 of 16 prodia.com sitemap URLs return 200 with no redirects. <code>http://prodia.com</code> 301s to https. A made-up path on docs.prodia.com returns a real 404; on prodia.com it 302s to the homepage (a soft 404).</li>
+<li><b>llms.txt:</b> 314 of 314 links in docs.prodia.com/llms.txt return 200. prodia.com/llms.txt: 38 links, all fine apart from the API endpoint (401 without a key, expected) and two third-party sites that refuse bots.</li>
+<li><b>Metadata (prodia.com):</b> 16 of 16 pages have a self-canonical, matching og:url, one h1, a title under 60 characters; 1 description is over 160 characters (/models/moss-image, 215).</li>
+<li><b>Accessibility (home):</b> <code>lang="en"</code>; 11 images, 0 without alt; headings go h1 → h2 → h3 in order; no form inputs.</li>
+<li><b>Performance (home):</b> 26 KB of HTML, 4 scripts (0 render-blocking), 2 stylesheets, one self-hosted font.</li>
+<li><b>Passive security:</b> prodia.com sends a strict Content-Security-Policy (frame-ancestors 'none'), nosniff and a referrer policy. Neither prodia.com nor docs.prodia.com sends HSTS; docs.prodia.com has no CSP. No <code>/.well-known/security.txt</code>. No source maps referenced from the HTML.</li>
+<li><b>Application form for this role (Gem):</b> First name, Last name, Email and Resume required; LinkedIn optional. No custom questions.</li>
+</ul>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="tag">The fix</p>
+<h2>Give every id a page, or say it’s an alias.</h2>
+<p>For ids that are live aliases (Veo v1, the non-<code>partner</code> Wan 2.6, Kling and Recraft ids, the Klein base variants if they route to a documented schema), add them to the schema’s <code>type</code> enum, the same way the MiniMax H3 pages already list their v0 names. That makes them documented in one line each and the reference page answers the question. For ids that are real job types (LTX 2.5, FLUX.1 Dev v2, Qwen Image Edit Plus v1), generate their pages the same way the other 269 are generated. Then update the two guide examples to the current Veo ids.</p>
+<p>It leaves everything else alone: no URLs change, no prices change, and pages that are already consistent are untouched. The check below runs on the two files you already publish for agents, so it can sit in the docs build and fail a PR that adds a new id without a page.</p>
+<pre><code>ID = re.compile(r"\binference\.[a-z0-9][a-z0-9.-]*\.v\d+(?![\w-])(?!\.\w)")
+
+def unknown_ids(llms_txt, llms_full):
+    ref = reference_ids(llms_txt) | schema_aliases(llms_full)   # 269 pages + 11 enum aliases
+    found = {}
+    for url, text in pages(llms_full):                          # split on "Source: &lt;url&gt;"
+        for jid in set(ID.findall(text)):
+            if jid not in ref:
+                found.setdefault(jid, set()).add(url)
+    return ref, found</code></pre>
+<pre><code>$ python3 check_job_types.py --test
+pass reads only the Job Types section
+pass flags a priced id with no page
+pass flags an id used in a guide
+pass keeps documented ids
+pass schema enum aliases count as documented
+pass reads a dotted name like recraft.v4 whole
+pass exact count
+pass clean docs pass
+pass ignores ids without a version
+pass 9, fail 0
+
+$ python3 check_job_types.py        # against the live docs, 16 Dec 2026
+documented job types (reference pages + schema aliases): 280
+ids mentioned in the docs with no reference page: 28      (exit 1)</code></pre>
+<p>After the fix ships, this should print 0 and exit 0:</p>
+<pre><code>curl -sO https://kanishkthakar.github.io/yc-career-page-notes/prodia/check_job_types.py &amp;&amp; python3 check_job_types.py</code></pre>
+<p><a href="check_job_types.py">check_job_types.py</a> (standard library only).</p>
+</div></section>
+
+<section id="demo" class="alt"><div class="wrap">
+<p class="tag">For the job itself</p>
+<h2>A job pre-flight: is this job documented, valid, and what will it cost?</h2>
+<p>The role is about predictable behaviour and great docs. This runs entirely in your browser and sends nothing. Paste a job the way you would POST it to <code>/v2/job</code>. It checks the type against the 280 documented ids (and explains the 28 that aren’t), validates <code>config</code> against the published schemas for FLUX.2 Klein 4B text-to-image, Klein 9B image-to-image and Wan 2.6 text-to-video, and prices it from the published Klein and Wan 2.6 tables with the expected <code>product</code> code.</p>
+<div class="ctrl">
+<label for="ex">Example</label>
+<select id="ex">
+<option value="0">Klein 4B, 1920×1080</option>
+<option value="1">Klein 9B edit, 3 inputs</option>
+<option value="2">Wan 2.6 partner, 1080p 10 s</option>
+<option value="3">Wan 2.6 as the pricing page spells it</option>
+<option value="4">Async guide’s Veo v1</option>
+<option value="5">Invalid config</option>
+</select>
+<label for="nin">Input images</label><input id="nin" type="number" min="0" max="4" value="0">
+<button class="btn" id="run" type="button">Run pre-flight</button>
+<button class="btn ghost" id="selftest" type="button">Run self-tests</button>
+</div>
+<div class="grid2">
+<div><label class="cap" for="job">Job JSON</label><textarea id="job" spellcheck="false"></textarea></div>
+<div><span class="cap">Result</span><div class="out" id="out" role="status" aria-live="polite"></div></div>
+</div>
+<h3 style="margin-top:1.4rem">How it works</h3>
+<p>The id list is the “## Job Types” section of your llms.txt plus every id in a schema <code>type</code> enum, taken from llms-full.txt on 16 Dec 2026. For an unknown id it suggests the documented id with the same model and task (another version, or the <code>partner.</code> spelling). The three schemas are copied from their reference pages (required fields, min/max, enums, no extra properties). Prices follow /reference/pricing/: Klein by megapixel bucket (≤1,048,576 / ≤2,096,704 / ≤3,140,784 / above) and input count; Wan 2.6 at $0.084/s up to 1 MP and $0.14/s above. Where the pricing page names an id the reference doesn’t, the pre-flight says so rather than guess.</p>
+</div></section>
+
+<section><div class="wrap">
+<p class="tag">Software Engineer · remote</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai who builds ML features end to end: models, the API in front of them, and the checks that keep them honest.</p>
+<div class="cards">
+<div class="card"><h3>Building the best APIs for developers</h3><p>For US clients at Taiuo Tech I built FastAPI + Next.js + Expo skin-analysis workflows with structured response validation, so a bad model output is caught at the API, not in the app. This page’s pre-flight is the same idea for Prodia jobs.</p></div>
+<div class="card"><h3>Shipping models into production</h3><p>I run local vision models behind photo-quality gates, and I built an on-device speech-to-speech pipeline (MLX ASR → LLM → TTS) streaming 24 kHz PCM over WebSockets with interruption handling.</p></div>
+<div class="card"><h3>Designing evals</h3><p>My Hindi voice LoRA lab scores WER, CER and timing for every run, and LeafScope taught me why evals matter: 99.41% on the internal split, 17.51% on external data.</p></div>
+<div class="card"><h3>Using AI tooling to move faster</h3><p>I build agent workflows with Ollama and Playwright, with approval steps and receipts, and I used the same habits to check 311 docs pages for this sample.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US/EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want every job id documented this week?</h2>
+<p>I can add the missing pages or schema aliases, update the two Veo examples, and wire the check into the docs build. <a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="check_job_types.py">the check’s code</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Prodia.</div></footer>
+
+<script>
+const IDS={"ref":["inference.birefnet.segment.v1","inference.facerestore.v1","inference.flux-2.dev.img2img.v1","inference.flux-2.dev.txt2img.v1","inference.flux-2.flex.img2img.v1","inference.flux-2.flex.txt2img.v1","inference.flux-2.klein.4b.img2img.v1","inference.flux-2.klein.4b.txt2img.v1","inference.flux-2.klein.9b.img2img.v1","inference.flux-2.klein.9b.txt2img.v1","inference.flux-2.klein.img2img.v1","inference.flux-2.klein.txt2img.v1","inference.flux-2.max.img2img.v1","inference.flux-2.max.txt2img.v1","inference.flux-2.pro.img2img.v1","inference.flux-2.pro.txt2img.v1","inference.flux-fast.dev-kontext.img2img.v1","inference.flux-fast.dev.txt2img.v1","inference.flux-fast.schnell.txt2img.v1","inference.flux-fast.schnell.txt2img.v2","inference.flux-fill.dev.v1","inference.flux-kontext.max.img2img.v1","inference.flux-kontext.max.img2img.v2","inference.flux-kontext.max.txt2img.v1","inference.flux-kontext.max.txt2img.v2","inference.flux-kontext.pro.img2img.v1","inference.flux-kontext.pro.img2img.v2","inference.flux-kontext.pro.txt2img.v1","inference.flux-kontext.pro.txt2img.v2","inference.flux.dev.img2img.v1","inference.flux.dev.inpainting.v1","inference.flux.dev.txt2img.v1","inference.flux.pro11.txt2img.v1","inference.flux.pro11ultra.img2img.v1","inference.flux.pro11ultra.txt2img.v1","inference.flux.schnell.img2img.v1","inference.flux.schnell.img2img.v2","inference.flux.schnell.inpainting.v1","inference.flux.schnell.inpainting.v2","inference.flux.schnell.txt2img.v1","inference.flux.schnell.txt2img.v2","inference.gemini-3-1-flash.img2img.v1","inference.gemini-3-1-flash.txt2img.v1","inference.gemini-3-pro.img2img.v1","inference.gemini-3-pro.txt2img.v1","inference.gemini-omni-flash.txt2vid.v1","inference.grok-imagine.img2vid.v1","inference.grok-imagine.txt2vid.v1","inference.happyhorse-1-1.img2vid.v1","inference.hypir.upscale.v1","inference.kling.txt2vid.v1","inference.krea-2.base.txt2img.v1","inference.krea-2.fast.txt2img.v1","inference.krea-2.habanero.txt2img.v1","inference.krea-2.turbo.txt2img.v1","inference.ltx-2-pro.img2vid.v1","inference.ltx-2-pro.txt2vid.v1","inference.mask-background.v1","inference.minimax.h3.base.img2vid.v1","inference.minimax.h3.base.ref2vid.v1","inference.minimax.h3.base.txt2vid.v1","inference.minimax.h3.chili.img2vid.v0","inference.minimax.h3.chili.ref2vid.v0","inference.minimax.h3.chili.txt2vid.v0","inference.minimax.h3.fast.img2vid.v1","inference.minimax.h3.fast.ref2vid.v1","inference.minimax.h3.fast.txt2vid.v1","inference.minimax.h3.hyper.img2vid.v0","inference.minimax.h3.hyper.ref2vid.v0","inference.minimax.h3.hyper.txt2vid.v0","inference.minimax.h3.img2vid.v1","inference.minimax.h3.ref2vid.v1","inference.minimax.h3.turbo.img2vid.v0","inference.minimax.h3.turbo.ref2vid.v0","inference.minimax.h3.turbo.txt2vid.v0","inference.minimax.h3.txt2vid.v1","inference.moss-image.sft.flow.img2img.v1","inference.moss-image.sft.flow.txt2img.v1","inference.moss-image.sft.txt2img.v1","inference.nano-banana.img2img.v1","inference.nano-banana.img2img.v2","inference.nano-banana.txt2img.v2","inference.partner.flux-2.flex.img2img.v1","inference.partner.flux-2.flex.txt2img.v1","inference.partner.flux-2.max.img2img.v1","inference.partner.flux-2.max.txt2img.v1","inference.partner.flux-2.pro.img2img.v1","inference.partner.flux-2.pro.txt2img.v1","inference.partner.flux-kontext.max.img2img.v1","inference.partner.flux-kontext.max.img2img.v2","inference.partner.flux-kontext.max.txt2img.v1","inference.partner.flux-kontext.max.txt2img.v2","inference.partner.flux-kontext.pro.img2img.v1","inference.partner.flux-kontext.pro.img2img.v2","inference.partner.flux-kontext.pro.txt2img.v1","inference.partner.flux-kontext.pro.txt2img.v2","inference.partner.flux.pro11.txt2img.v1","inference.partner.flux.pro11ultra.img2img.v1","inference.partner.flux.pro11ultra.txt2img.v1","inference.partner.gemini-3-1-flash.img2img.v1","inference.partner.gemini-3-1-flash.txt2img.v1","inference.partner.gemini-3-pro.img2img.v1","inference.partner.gemini-3-pro.txt2img.v1","inference.partner.gemini-omni-flash.txt2vid.v1","inference.partner.grok-imagine.img2vid.v1","inference.partner.grok-imagine.txt2vid.v1","inference.partner.happyhorse-1-1.img2vid.v1","inference.partner.kling.img2vid.v1","inference.partner.kling.token.v1","inference.partner.kling.txt2vid.v1","inference.partner.ltx-2-pro.img2vid.v1","inference.partner.ltx-2-pro.txt2vid.v1","inference.partner.minimax.h3.img2vid.v1","inference.partner.minimax.h3.ref2vid.v1","inference.partner.minimax.h3.txt2vid.v1","inference.partner.nano-banana.img2img.v1","inference.partner.nano-banana.img2img.v2","inference.partner.nano-banana.txt2img.v2","inference.partner.pruna.p-image-ideogram.txt2img.v1","inference.partner.pruna.p-video.aud2vid.v1","inference.partner.pruna.p-video.img2vid.v1","inference.partner.pruna.p-video.txt2vid.v1","inference.partner.recraft.img2img.v1","inference.partner.recraft.img2vec.v1","inference.partner.recraft.txt2img.v1","inference.partner.recraft.v4.pro.txt2img.v1","inference.partner.recraft.v4.pro.txt2vec.v1","inference.partner.recraft.v4.txt2img.v1","inference.partner.recraft.v4.txt2vec.v1","inference.partner.runway.gen4.vid2vid.v1","inference.partner.seedance-2-5.img2vid.v1","inference.partner.seedance-2-5.img2vid.v2","inference.partner.seedance-2-5.ref2vid.v2","inference.partner.seedance-2-5.txt2vid.v1","inference.partner.seedance-2-5.txt2vid.v2","inference.partner.seedance-2.fast.img2vid.v1","inference.partner.seedance-2.fast.img2vid.v2","inference.partner.seedance-2.fast.ref2vid.v2","inference.partner.seedance-2.fast.txt2vid.v1","inference.partner.seedance-2.fast.txt2vid.v2","inference.partner.seedance-2.img2vid.v1","inference.partner.seedance-2.img2vid.v2","inference.partner.seedance-2.mini.img2vid.v1","inference.partner.seedance-2.mini.ref2vid.v1","inference.partner.seedance-2.mini.txt2vid.v1","inference.partner.seedance-2.ref2vid.v2","inference.partner.seedance-2.txt2vid.v1","inference.partner.seedance-2.txt2vid.v2","inference.partner.seedance.lite.img2vid.v1","inference.partner.seedance.lite.txt2vid.v1","inference.partner.seedance.pro.img2vid.v1","inference.partner.seedance.pro.txt2vid.v1","inference.partner.seedance.proturbo.img2vid.v1","inference.partner.seedance.proturbo.txt2vid.v1","inference.partner.seedream-4-5.img2img.v1","inference.partner.seedream-4-5.img2img.v2","inference.partner.seedream-4-5.txt2img.v1","inference.partner.seedream-4-5.txt2img.v2","inference.partner.seedream-4.img2img.v1","inference.partner.seedream-4.img2img.v2","inference.partner.seedream-4.txt2img.v1","inference.partner.seedream-4.txt2img.v2","inference.partner.seedream-5-0.flash.img2img.v1","inference.partner.seedream-5-0.flash.txt2img.v1","inference.partner.seedream-5-0.lite.img2img.v1","inference.partner.seedream-5-0.lite.img2img.v2","inference.partner.seedream-5-0.lite.txt2img.v1","inference.partner.seedream-5-0.lite.txt2img.v2","inference.partner.seedream-5-0.pro.img2img.v1","inference.partner.seedream-5-0.pro.txt2img.v1","inference.partner.seedream.txt2img.v1","inference.partner.sora-2.img2vid.v1","inference.partner.sora-2.pro.img2vid.v1","inference.partner.sora-2.pro.txt2vid.v1","inference.partner.sora-2.txt2vid.v1","inference.partner.tenstorrent.wan2-2-lightning.img2vid.v1","inference.partner.topaz.gigapixel-standard-2.upscale.v1","inference.partner.topaz.proteus.upscale.v1","inference.partner.veo.fast.img2vid.v2","inference.partner.veo.fast.txt2vid.v2","inference.partner.veo.img2vid.v2","inference.partner.veo.lite.img2vid.v2","inference.partner.veo.lite.txt2vid.v2","inference.partner.veo.txt2vid.v2","inference.partner.vidu-q3-pro.img2vid.v1","inference.partner.vidu-q3-pro.txt2vid.v1","inference.partner.wan2-6.img2img.v1","inference.partner.wan2-6.img2vid.v1","inference.partner.wan2-6.txt2img.v1","inference.partner.wan2-6.txt2vid.v1","inference.partner.wan2-7.img2img.v1","inference.partner.wan2-7.img2vid.v1","inference.partner.wan2-7.txt2img.v1","inference.partner.wan2-7.txt2vid.v1","inference.partner.wan2-7.vid2vid.v1","inference.partner.wan3-0.img2vid.v1","inference.partner.wan3-0.txt2vid.v1","inference.ping.v1","inference.pruna.p-image-ideogram.txt2img.v1","inference.pruna.p-video.aud2vid.v1","inference.pruna.p-video.img2vid.v1","inference.pruna.p-video.txt2vid.v1","inference.qwen.image-edit.plus.lightning.img2img.v2","inference.recraft.img2img.v1","inference.recraft.txt2img.v1","inference.recraft.v4.pro.txt2img.v1","inference.recraft.v4.pro.txt2vec.v1","inference.recraft.v4.txt2img.v1","inference.recraft.v4.txt2vec.v1","inference.remove-background.v1","inference.runway.gen4.vid2vid.v1","inference.sam2.segment.v1","inference.sam3.segment.v1","inference.sam3.segment.video.v1","inference.sdxl.img2img.v1","inference.sdxl.inpainting.v1","inference.sdxl.txt2img.v1","inference.seedance-2-5.img2vid.v1","inference.seedance-2-5.txt2vid.v1","inference.seedance-2.fast.img2vid.v1","inference.seedance-2.fast.txt2vid.v1","inference.seedance-2.img2vid.v1","inference.seedance-2.txt2vid.v1","inference.seedance.lite.img2vid.v1","inference.seedance.lite.txt2vid.v1","inference.seedance.pro.img2vid.v1","inference.seedance.pro.txt2vid.v1","inference.seedance.proturbo.img2vid.v1","inference.seedance.proturbo.txt2vid.v1","inference.seedream-4-5.img2img.v1","inference.seedream-4-5.txt2img.v1","inference.seedream-4.img2img.v1","inference.seedream-4.txt2img.v1","inference.seedream-5-0.lite.img2img.v1","inference.seedream-5-0.lite.txt2img.v1","inference.seedream.txt2img.v1","inference.segment.v1","inference.segment.v2","inference.sora-2.img2vid.v1","inference.sora-2.pro.img2vid.v1","inference.sora-2.pro.txt2vid.v1","inference.sora-2.txt2vid.v1","inference.tenstorrent.wan2-2-lightning.img2vid.v1","inference.topaz.gigapixel-standard-2.upscale.v1","inference.topaz.proteus.upscale.v1","inference.upscale.v1","inference.veo.fast.img2vid.v2","inference.veo.fast.txt2vid.v2","inference.veo.img2vid.v2","inference.veo.lite.img2vid.v2","inference.veo.lite.txt2vid.v2","inference.veo.txt2vid.v2","inference.vidu-q3-pro.img2vid.v1","inference.vidu-q3-pro.txt2vid.v1","inference.vit.img2label.v1","inference.vit.img2label.v2","inference.wan2-1.img2img.v1","inference.wan2-1.lightning.img2img.v1","inference.wan2-1.lightning.txt2img.v1","inference.wan2-1.txt2img.v1","inference.wan2-2.lightning.img2vid.v0","inference.wan2-2.lightning.txt2vid.v0","inference.wan2-7.img2img.v1","inference.wan2-7.img2vid.v1","inference.wan2-7.txt2img.v1","inference.wan2-7.txt2vid.v1","inference.wan2-7.vid2vid.v1","inference.wan3-0.img2vid.v1","inference.wan3-0.txt2vid.v1"],"alias":["inference.flux-2.dev.img2img.v0","inference.flux-2.dev.txt2img.v0","inference.minimax.h3.base.img2vid.v0","inference.minimax.h3.base.ref2vid.v0","inference.minimax.h3.base.txt2vid.v0","inference.minimax.h3.chili.img2vid.v1","inference.minimax.h3.chili.ref2vid.v1","inference.minimax.h3.chili.txt2vid.v1","inference.minimax.h3.fast.img2vid.v0","inference.minimax.h3.fast.ref2vid.v0","inference.minimax.h3.fast.txt2vid.v0"],"und":{"inference.veo.fast.txt2vid.v1":["https://docs.prodia.com/guides/generating-videos/","https://docs.prodia.com/reference/async/"],"inference.veo.fast.img2vid.v1":["https://docs.prodia.com/guides/generating-videos/"],"inference.facerestore.upscale.v1":["https://docs.prodia.com/guides/restoring-faces/"],"inference.recraft.img2vec.v1":["https://docs.prodia.com/models/recraft-v4/","https://docs.prodia.com/reference/pricing/","https://docs.prodia.com/workflows/generating-and-vectorizing-logos/"],"inference.flux-2.klein.base-9b.img2img.v1":["https://docs.prodia.com/models/flux-2-klein/","https://docs.prodia.com/reference/pricing/"],"inference.flux-2.klein.base-4b.txt2img.v1":["https://docs.prodia.com/models/flux-2-klein/","https://docs.prodia.com/reference/pricing/"],"inference.flux-2.klein.base-4b.img2img.v1":["https://docs.prodia.com/models/flux-2-klein/","https://docs.prodia.com/reference/pricing/"],"inference.flux-2.klein.base-9b.txt2img.v1":["https://docs.prodia.com/models/flux-2-klein/","https://docs.prodia.com/reference/pricing/"],"inference.kling.img2vid.v1":["https://docs.prodia.com/models/kling/","https://docs.prodia.com/reference/pricing/"],"inference.flux-fast.schnell.txt2img.v3":["https://docs.prodia.com/reference/inference/"],"inference.ltx-2.5.base.txt2vid.v0":["https://docs.prodia.com/reference/pricing/"],"inference.ltx-2.5.bonbon.img2vid.v0":["https://docs.prodia.com/reference/pricing/"],"inference.flux.dev.inpainting.v2":["https://docs.prodia.com/reference/pricing/"],"inference.ltx-2.5.hq.txt2vid.v0":["https://docs.prodia.com/reference/pricing/"],"inference.wan2-6.img2vid.v1":["https://docs.prodia.com/reference/pricing/"],"inference.ltx-2.5.bonbon.txt2vid.v0":["https://docs.prodia.com/reference/pricing/"],"inference.qwen.image-edit.plus.lightning.img2img.v1":["https://docs.prodia.com/reference/pricing/"],"inference.wan2-6.img2img.v1":["https://docs.prodia.com/reference/pricing/"],"inference.flux-fast.dev.kontext.img2img.v1":["https://docs.prodia.com/reference/pricing/"],"inference.flux.dev.txt2img.v2":["https://docs.prodia.com/reference/pricing/"],"inference.wan2-6.txt2img.v1":["https://docs.prodia.com/reference/pricing/"],"inference.ltx-2.5.hq.img2vid.v0":["https://docs.prodia.com/reference/pricing/"],"inference.ltx-2.5.fast.img2vid.v0":["https://docs.prodia.com/reference/pricing/"],"inference.ltx-2.5.fast.txt2vid.v0":["https://docs.prodia.com/reference/pricing/"],"inference.wan2-6.txt2vid.v1":["https://docs.prodia.com/reference/pricing/"],"inference.qwen.image-edit.plus.img2img.v1":["https://docs.prodia.com/reference/pricing/"],"inference.flux.dev.img2img.v2":["https://docs.prodia.com/reference/pricing/"],"inference.ltx-2.5.base.img2vid.v0":["https://docs.prodia.com/reference/pricing/"]}};
+const DOC=new Set(IDS.ref.concat(IDS.alias));
+const STYLES=['3d-model','analog-film','anime','cinematic','comic-book','digital-art','enhance','fantasy-art','isometric','line-art','low-poly','neon-punk','origami','photographic','pixel-art','texture','craft-clay'];
+const SEED64={type:'integer',minimum:0,maximum:18446744073709551615};
+const SCHEMAS={
+ 'inference.flux-2.klein.4b.txt2img.v1':{required:['prompt'],props:{prompt:{type:'string',minLength:1,maxLength:32768},width:{type:'integer',minimum:512,maximum:2048,default:1024},height:{type:'integer',minimum:512,maximum:2048,default:1024},steps:{type:'integer',minimum:1,maximum:4,default:4},style_preset:{type:'string',enum:STYLES},seed:SEED64}},
+ 'inference.flux-2.klein.9b.img2img.v1':{required:['prompt'],props:{prompt:{type:'string',minLength:1,maxLength:32768},width:{type:'integer',minimum:512,maximum:2048},height:{type:'integer',minimum:512,maximum:2048},steps:{type:'integer',minimum:1,maximum:4,default:4},style_preset:{type:'string',enum:STYLES},seed:SEED64},inputs:[1,4]},
+ 'inference.partner.wan2-6.txt2vid.v1':{required:['prompt'],props:{prompt:{type:'string',minLength:1,maxLength:1500},negative_prompt:{type:'string',maxLength:500},size:{type:'string',default:'1280*720',enum:['1920*1080','1080*1920','1440*1440','1632*1248','1248*1632','1280*720','720*1280','960*960','1088*832','832*1088']},duration:{type:'integer',minimum:2,maximum:15,default:5},seed:{type:'integer',minimum:0,maximum:2147483647},prompt_extend:{type:'boolean',default:true}}}
+};
+const EX=[
+ [{type:'inference.flux-2.klein.4b.txt2img.v1',config:{prompt:'a lighthouse on a cliff at dusk, cinematic',width:1920,height:1080}},0],
+ [{type:'inference.flux-2.klein.9b.img2img.v1',config:{prompt:'put the three products on one marble table',width:1024,height:1024}},3],
+ [{type:'inference.partner.wan2-6.txt2vid.v1',config:{prompt:'a kitten running in the moonlight',size:'1920*1080',duration:10}},0],
+ [{type:'inference.wan2-6.txt2vid.v1',config:{prompt:'a kitten running in the moonlight',size:'1280*720',duration:5}},0],
+ [{type:'inference.veo.fast.txt2vid.v1',config:{prompt:'A sweeping mountain landscape at sunrise'}},0],
+ [{type:'inference.flux-2.klein.4b.txt2img.v1',config:{prompt:'',width:4096,steps:8,style_preset:'watercolor',guidance:3}},0]
+];
+function parts(id){const m=id.match(/^inference\.(partner\.)?(.*)\.v(\d+)$/);return m?{partner:!!m[1],core:m[2],v:+m[3]}:null}
+function suggest(id){
+ const p=parts(id);if(!p)return[];const out=[];
+ for(const d of DOC){const q=parts(d);if(!q)continue;
+  if(q.core===p.core&&(q.v!==p.v||q.partner!==p.partner))out.push(d);}
+ if(!out.length){const fam=p.core.split('.').slice(0,2).join('.');for(const d of IDS.ref){if(d.includes('.'+fam+'.')||d.startsWith('inference.'+fam))out.push(d);}}
+ return out.sort().slice(0,6);
+}
+function mpBucket(w,h){const px=w*h;return px<=1048576?1:px<=2096704?2:px<=3140784?3:4}
+function validate(type,cfg,nin){
+ const s=SCHEMAS[type];if(!s)return null;const errs=[];
+ if(typeof cfg!=='object'||cfg===null||Array.isArray(cfg))return['config must be an object'];
+ for(const r of s.required)if(!(r in cfg))errs.push('config.'+r+' is required');
+ for(const k of Object.keys(cfg)){const d=s.props[k];const v=cfg[k];
+  if(!d){errs.push('config.'+k+' is not allowed (additionalProperties: false)');continue}
+  if(d.type==='string'&&typeof v!=='string'){errs.push('config.'+k+' must be a string');continue}
+  if(d.type==='integer'&&!Number.isInteger(v)){errs.push('config.'+k+' must be an integer');continue}
+  if(d.type==='boolean'&&typeof v!=='boolean'){errs.push('config.'+k+' must be a boolean');continue}
+  if(d.minLength!=null&&v.length<d.minLength)errs.push('config.'+k+' must have at least '+d.minLength+' character(s)');
+  if(d.maxLength!=null&&v.length>d.maxLength)errs.push('config.'+k+' is longer than '+d.maxLength);
+  if(d.minimum!=null&&v<d.minimum)errs.push('config.'+k+' = '+v+' is below '+d.minimum);
+  if(d.maximum!=null&&v>d.maximum)errs.push('config.'+k+' = '+v+' is above '+d.maximum);
+  if(d.enum&&!d.enum.includes(v))errs.push('config.'+k+' = "'+v+'" is not one of '+d.enum.length+' allowed values');
+ }
+ if(s.inputs&&(nin<s.inputs[0]||nin>s.inputs[1]))errs.push('needs '+s.inputs[0]+'–'+s.inputs[1]+' input images, got '+nin);
+ if(!s.inputs&&nin>0&&type.includes('txt2'))errs.push('text-to-'+(type.includes('vid')?'video':'image')+' takes no input images, got '+nin);
+ return errs;
+}
+function price(type,cfg,nin){
+ const c=Object.assign({},cfg);
+ if(/^inference\.flux-2\.klein\.(4b|9b)\.(txt2img|img2img)\.v1$/.test(type)){
+  const nine=type.includes('.9b.');const w=c.width||1024,h=c.height||1024;const b=mpBucket(w,h);
+  const assumed=!(c.width&&c.height);
+  let usd=nine?0.003*b+0.002*Math.min(nin,3):0.003+[0,0.0015,0.003,0.004][b-1]+0.001*nin;
+  const prod='inference-flux-2-klein'+(nine?'-9b':'')+(nin?'-'+nin+'-in':'')+'-'+b+'-mp';
+  return {usd,prod,note:(nine?'Klein 9B table':'standard Klein table')+', '+w+'×'+h+' = '+(w*h).toLocaleString('en-US')+' px → '+b+' MP bucket'+(assumed?' (size not set; priced at 1024×1024)':'')};
+ }
+ if(/^inference\.(partner\.)?wan2-6\.txt2vid\.v1$/.test(type)){
+  const size=c.size||'1280*720';const [w,h]=size.split('*').map(Number);const hi=w*h>1048576;const d=Math.ceil(c.duration||5);
+  const usd=(hi?0.14:0.084)*d;const note='Wan 2.6, '+size+' → '+(hi?'1080p':'720p')+', '+d+' s';
+  return {usd,prod:'inference-wan2-6-'+(hi?'1080p':'720p')+'-duration-'+d,note:type.includes('partner')?note+'. The pricing page prices inference.wan2-6.*, not the partner. id: assumed to bill the same':note};
+ }
+ return null;
+}
+function preflight(text,nin){
+ const L=[];let job;
+ try{job=JSON.parse(text)}catch(e){return{lines:['✗ not valid JSON: '+e.message],ok:false}}
+ const type=job&&job.type;let ok=true;
+ if(typeof type!=='string'){return{lines:['✗ "type" is missing'],ok:false}}
+ if(IDS.ref.includes(type))L.push('✓ type is documented: docs.prodia.com/job-types/'+type.replace(/\./g,'-')+'/');
+ else if(IDS.alias.includes(type))L.push('✓ type is a documented alias (listed in another job type’s schema enum)');
+ else{ok=false;L.push('✗ type has no reference page and no schema alias');
+  const where=IDS.und[type];if(where)L.push('  named on: '+where.map(u=>u.replace('https://docs.prodia.com','')).join(', '));
+  const sg=suggest(type);if(sg.length)L.push('  documented ids for the same model: '+sg.join(', '));}
+ const sch=SCHEMAS[type]||(type.startsWith('inference.wan2-6.txt2vid')?SCHEMAS['inference.partner.wan2-6.txt2vid.v1']:null);
+ const errs=SCHEMAS[type]?validate(type,job.config,nin):(sch?validate('inference.partner.wan2-6.txt2vid.v1',job.config,nin):null);
+ if(errs===null)L.push('· config: schema not bundled in this demo (3 schemas are)');
+ else if(!errs.length)L.push('✓ config matches the published schema'+(SCHEMAS[type]?'':' (checked against the partner. schema)'));
+ else{ok=false;L.push('✗ config: '+errs.length+' problem(s)');errs.forEach(e=>L.push('  - '+e))}
+ const extra=Object.keys(job).filter(k=>k!=='type'&&k!=='config');if(extra.length){ok=false;L.push('✗ top-level keys not allowed: '+extra.join(', '))}
+ const p=(errs&&errs.length)?null:price(type,job.config||{},nin);
+ if(p)L.push('$ '+p.usd.toFixed(4).replace(/0+$/,'').replace(/\.$/,'')+' per job · product '+p.prod,'  '+p.note);
+ else if(!errs||!errs.length)L.push('· price: not in this demo’s tables');
+ return{lines:L,ok,price:p,errs};
+}
+const $=id=>document.getElementById(id);
+function load(i){$('job').value=JSON.stringify(EX[i][0],null,2);$('nin').value=EX[i][1];run()}
+function run(){const r=preflight($('job').value,+$('nin').value||0);$('out').textContent=(r.ok?'READY':'NOT READY')+'\n\n'+r.lines.join('\n')}
+function selftest(){
+ const T=[];const t=(n,c)=>T.push([n,!!c]);
+ let r=preflight(JSON.stringify(EX[0][0]),0);t('Klein 4B 1920×1080 → 2 MP bucket, $0.0045',r.ok&&r.price.prod==='inference-flux-2-klein-2-mp'&&Math.abs(r.price.usd-0.0045)<1e-9);
+ r=preflight(JSON.stringify(EX[1][0]),3);t('Klein 9B, 3 inputs, 1 MP → $0.009',r.ok&&r.price.prod==='inference-flux-2-klein-9b-3-in-1-mp'&&Math.abs(r.price.usd-0.009)<1e-9);
+ r=preflight(JSON.stringify({type:'inference.flux-2.klein.9b.img2img.v1',config:{prompt:'x',width:2048,height:2048}}),4);t('Klein 9B charges at most 3 inputs: 4 MP, 4 inputs → $0.018',Math.abs(r.price.usd-0.018)<1e-9);
+ r=preflight(JSON.stringify(EX[2][0]),0);t('Wan 2.6 1920*1080 10 s → $1.40, 1080p',r.ok&&r.price.prod==='inference-wan2-6-1080p-duration-10'&&Math.abs(r.price.usd-1.4)<1e-9);
+ r=preflight(JSON.stringify(EX[3][0]),0);t('pricing-page Wan id is flagged, partner id suggested',!r.ok&&r.lines.join(' ').includes('inference.partner.wan2-6.txt2vid.v1'));
+ r=preflight(JSON.stringify(EX[4][0]),0);t('Veo v1 flagged, v2 suggested, source pages listed',!r.ok&&r.lines.join(' ').includes('inference.veo.fast.txt2vid.v2')&&r.lines.join(' ').includes('/reference/async/'));
+ r=preflight(JSON.stringify(EX[5][0]),0);t('invalid config: 5 problems found',!r.ok&&r.errs.length===5);
+ r=preflight(JSON.stringify({type:'inference.minimax.h3.fast.txt2vid.v0',config:{prompt:'x'}}),0);t('schema-enum alias counts as documented',r.lines[0].startsWith('✓'));
+ r=preflight('{"type":',0);t('broken JSON is reported, not thrown',!r.ok);
+ t('280 documented ids, 28 undocumented',DOC.size===280&&Object.keys(IDS.und).length===28);
+ const ok=T.filter(x=>x[1]).length;
+ $('out').textContent=T.map(x=>(x[1]?'pass ':'FAIL ')+x[0]).join('\n')+'\n\npass '+ok+', fail '+(T.length-ok);
+}
+$('ex').addEventListener('change',e=>load(+e.target.value));
+$('run').addEventListener('click',run);$('selftest').addEventListener('click',selftest);
+load(0);
+</script>
+</body>
+</html>
