@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ask an agent if Mentiora is hiring · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Mentiora's llms.txt mentions 0 of its 3 open roles, the 3 job pages carry no JobPosting data, and every job link previews as the homepage. A tested fix, plus an in-browser LLM-judge agreement checker for the AI/ML and Software Engineer roles.">
+<meta property="og:title" content="Ask an agent if Mentiora is hiring. llms.txt says nothing.">
+<meta property="og:description" content="An independent job sample by Kanishk Thakar: the finding, a tested fix (pass 19, fail 0), and a judge-vs-human agreement checker.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/mentiora/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Mona+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--canvas:#fcfcfa;--bg2:#f2f7fe;--ink:#141c28;--navy:#081c30;--text:#33404d;--muted:#5f7280;--line:#e3e8ec;--card:#fff;--blue:#0067e5;--tint:#e3edfc;--live:#d63c41;--ok:#1a8a52;--amber:#a15c07;--r:14px}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--canvas);color:var(--text);font:16px/1.6 "Mona Sans",Inter,system-ui,sans-serif;overflow-x:hidden}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}p code{word-break:break-word}
+a{color:var(--blue)}
+.notice{background:var(--navy);color:#e8eef6;font-size:13px;padding:8px 0}
+header{padding:52px 0 36px;background:var(--bg2)}
+.by{color:var(--muted);font-size:14px;margin:0 0 20px}
+blockquote{margin:0 0 24px;padding:14px 18px;border-left:3px solid var(--blue);background:var(--card);border-radius:0 var(--r) var(--r) 0;color:var(--muted);font-size:15px}
+blockquote cite{display:block;font-style:normal;font-size:12px;margin-top:6px}
+h1,h2{font-family:Newsreader,Georgia,serif;color:var(--ink);font-weight:500;letter-spacing:-.01em}
+h1{font-size:clamp(30px,5.2vw,50px);line-height:1.08;margin:0 0 18px}
+h2{font-size:clamp(24px,3.6vw,36px);line-height:1.15;margin:0 0 14px}h3{font-size:17px;margin:0 0 6px;color:var(--ink);font-weight:600}
+p{margin:0 0 14px}.lead{font-size:18px;max-width:800px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-block;padding:10px 18px;border-radius:999px;font-weight:500;text-decoration:none;font-size:15px;border:1px solid var(--line);color:var(--ink);background:var(--card);cursor:pointer;font-family:inherit}
+.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+section{padding:50px 0;border-top:1px solid var(--line)}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.ev .t{font-size:12px;color:var(--muted);font-family:"JetBrains Mono",monospace}.ev .n{font-family:"JetBrains Mono",monospace;font-size:22px;font-weight:600;color:var(--live)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0;background:var(--card)}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.tbl th{color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase}
+.bad{color:var(--live);font-weight:600}.good{color:var(--ok);font-weight:600}.warn{color:var(--amber);font-weight:600}
+pre{background:var(--navy);color:#e8eef6;border-radius:var(--r);padding:14px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:12px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-top:14px}summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details ul{margin:10px 0 0;padding-left:20px;font-size:14px}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+textarea{width:100%;min-height:250px;font:12px/1.45 "JetBrains Mono",Menlo,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--ink);background:var(--canvas)}
+label.sl{display:block;font-size:14px;margin:10px 0 4px}input[type=range]{width:100%}
+.crit{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff}
+.crit.badc{border-left-color:var(--live)}.crit.warnc{border-left-color:var(--amber)}
+.crit .h{font-weight:600;color:var(--ink)}.crit .e{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);word-break:break-word}
+.cm{display:inline-grid;grid-template-columns:auto auto auto;gap:2px;font:12px "JetBrains Mono",monospace;margin-top:6px}.cm span{padding:3px 8px;background:var(--bg2);border-radius:4px;text-align:center}
+.cta{background:var(--navy);color:#e8eef6;border-radius:18px;padding:26px}.cta a{color:#fff}.cta h2{color:#fff}
+footer{padding:28px 0 46px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media (max-width:520px){header{padding:34px 0 22px}section{padding:36px 0}.tbl{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="notice"><div class="wrap"><b>Independent work sample · not affiliated with Mentiora.</b> Mentiora did not commission or review it.</div></div>
+
+<header><div class="wrap">
+<p class="by">Kanishk Thakar · 16 Dec 2026 · for AI/ML Engineer and Software Engineer</p>
+<blockquote>“Show this page for: Human · AI Agent”<cite>the view switch at the top of every mentiora.ai job page, read 16 Dec 2026</cite></blockquote>
+<h1>Ask an agent if Mentiora is hiring. Your llms.txt doesn't say, and every job link previews as the homepage.</h1>
+<p class="lead">Your site is built to be read by agents: a Human/AI Agent switch and a 3,950-byte llms.txt. But llms.txt mentions none of the 3 open roles. The 3 job pages carry no JobPosting data. All 3 share the homepage's og:title, so a Software Engineer link pasted into Slack or LinkedIn reads “Mentiora – Frontier AI for customer experience”. /careers and /jobs/ return 404. I wrote one small module that fixes all four (tests pass 19, fail 0). For the roles themselves I built a judge-vs-human agreement checker for an LLM-judge pipeline, using the double-charge refund example from your own llms.txt.</p>
+<div class="btns"><a class="btn pri" href="#demo">Try the judge checker</a><a class="btn" href="#found">See the evidence</a></div>
+</div></header>
+
+<section id="evidence"><div class="wrap">
+<p class="eyebrow">Live evidence · mentiora.ai, fetched twice on 16 Dec 2026 (UTC)</p>
+<h2>What a crawler or an agent sees.</h2>
+<div class="strip">
+<div class="ev"><div class="t">open roles named in /llms.txt</div><div class="n">0 of 3</div></div>
+<div class="ev"><div class="t">job pages with JobPosting JSON-LD</div><div class="n">0 of 3</div></div>
+<div class="ev"><div class="t">job pages whose og:title is the homepage's</div><div class="n">3 of 3</div></div>
+<div class="ev"><div class="t">/careers, /jobs/, /sitemap.xml</div><div class="n">404 · 404 · 404</div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="eyebrow">What I found</p>
+<h2>Three roles. Zero mentions where agents look.</h2>
+<p>The jobs are real and easy for a person to find: the footer's “Careers” link goes to /jobs/software-engineer/, and the menu lists all three roles. A machine has a harder time. The llms.txt covers the product, metrics, integrations and security, and has no careers section. The job pages have no structured data, so Google for Jobs can't list them. Each page's og:title is the homepage title, so a shared link shows the wrong card. The page titles also repeat the brand (“Software Engineer | Careers | Mentiora | Mentiora”). The natural URLs, /careers and /jobs/, return 404, and there's no sitemap.xml to fall back on.</p>
+<p>For a company that sells AI agents for customer experience, the first “customer” many candidates send now is an agent. Today it can't answer “is Mentiora hiring?”.</p>
+<div class="scroll"><table class="tbl">
+<tr><th>Checked (16 Dec)</th><th>What</th><th>Today</th><th>After the fix</th></tr>
+<tr><td class="mono">/llms.txt</td><td>mentions of careers, jobs or hiring</td><td class="bad">0</td><td class="good">## Careers with 3 roles + hiring@</td></tr>
+<tr><td class="mono">/jobs/software-engineer/</td><td>og:title</td><td class="bad">Mentiora – Frontier AI for customer experience</td><td class="good">Software Engineer at Mentiora</td></tr>
+<tr><td class="mono">/jobs/ai-ml-engineer/</td><td>JobPosting JSON-LD</td><td class="bad">none</td><td class="good">title, datePosted, hiringOrganization, jobLocation, TELECOMMUTE</td></tr>
+<tr><td class="mono">3 job pages</td><td>&lt;title&gt;</td><td class="warn">“… | Mentiora | Mentiora”</td><td class="good">“… | Careers | Mentiora”</td></tr>
+<tr><td class="mono">3 job pages</td><td>rel=canonical</td><td class="warn">none</td><td class="good">the job URL</td></tr>
+<tr><td class="mono">/careers · /jobs/</td><td>status</td><td class="bad">404 · 404</td><td class="good">308 → /jobs/software-engineer/ (or an index)</td></tr>
+</table></div>
+<details><summary>Full audit (5 key pages, 85 links, headers)</summary>
+<ul>
+<li>Pages: /, /jobs/software-engineer/, /jobs/ai-ml-engineer/, /docs/, /support/: 5 of 5 return 200, lang="en", one h1 each, 0 of 112 homepage images without alt.</li>
+<li>og:title: 5 of 5 pages use the homepage's title. og:url: 0 of 5. rel=canonical: 0 of 5. og:image: 5 of 5 (/og.png).</li>
+<li>JSON-LD: 0 of 5 pages (no Organization, no JobPosting).</li>
+<li>Links on those pages: 85 unique, 84 return 200. The one non-200 is the “Ask Perplexity” link, which answers 403 to scripted requests and works in a browser.</li>
+<li>robots.txt: Allow /, 4 Disallow lines. sitemap.xml: 404. A made-up path returns a proper 404.</li>
+<li>llms.txt: 200, text/plain, 3,950 bytes, sections for product, metrics, integrations, security, contact. No careers section.</li>
+<li>Headers (homepage): Cloudflare, x-content-type-options nosniff, referrer-policy strict-origin-when-cross-origin, 103 Early Hints preloading 31 logo SVGs. I saw no HSTS or Content-Security-Policy header on the HTML response. /.well-known/security.txt: 404.</li>
+<li>Apply route: “Apply now” is a mailto: to hiring@mentiora.ai with no subject line, so applications arrive without the role in the subject.</li>
+</ul></details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="eyebrow">The fix</p>
+<h2>Write the jobs down once, and generate everything from it.</h2>
+<p>One list of jobs feeds four outputs: each page's metadata (its own title, og:title and canonical), a JobPosting JSON-LD block, a “## Careers” section appended to llms.txt, and the 308 redirects for /careers and /jobs/. A new role then shows up for people, Google and agents at once.</p>
+<p>It leaves the page design, the copy and the mailto route alone. For remote roles it sets <span class="mono">jobLocationType: TELECOMMUTE</span> and deliberately leaves out <span class="mono">applicantLocationRequirements</span> until you decide which countries you can employ in. The datePosted value below is a placeholder; use the real publish date.</p>
+<pre>// lib/jobs-seo.mjs
+export const jobs = [
+  { slug: "software-engineer", title: "Software Engineer", location: "Zurich (On-site)/Remote", datePosted: "2026-12-15" /* placeholder */,
+    summary: "Build and scale the Mentiora platform: backend systems, customer dashboards and the infrastructure for AI agent quality and safety." },
+  { slug: "ai-ml-engineer", title: "AI/ML Engineer", location: "Zurich (on-site)/Remote", datePosted: "2026-12-15" /* placeholder */,
+    summary: "Build the evaluation, safety and autorating systems: LLM judges, fine-tuning, synthetic data and multi-model routing." },
+  { slug: "enterprise-account-executive-cx", title: "Enterprise Account Executive, CX", location: "Zurich (on-site)/Remote", datePosted: "2026-12-15" /* placeholder */,
+    summary: "Sell Mentiora to enterprise customer-experience teams." },
+];
+const ORIGIN = "https://mentiora.ai";
+export const url = (j) =&gt; `${ORIGIN}/jobs/${j.slug}/`;
+
+export function metadata(j) {            // use in app/jobs/[slug]/page.tsx generateMetadata()
+  return { title: `${j.title} | Careers | Mentiora`, alternates: { canonical: url(j) },
+    openGraph: { title: `${j.title} at Mentiora`, description: j.summary, url: url(j), type: "website" } };
+}
+export function jobPosting(j) {          // render as &lt;script type="application/ld+json"&gt;
+  const ld = { "@context": "https://schema.org", "@type": "JobPosting", title: j.title,
+    description: `&lt;p&gt;${j.summary}&lt;/p&gt;`, datePosted: j.datePosted, employmentType: "FULL_TIME",
+    directApply: false, url: url(j), hiringOrganization: { "@type": "Organization", name: "Mentiora AG", sameAs: ORIGIN },
+    jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: "Zurich", addressCountry: "CH" } } };
+  if (/remote/i.test(j.location)) ld.jobLocationType = "TELECOMMUTE";
+  return ld;
+}
+export function llmsCareers(list = jobs) {   // append to the llms.txt route
+  return ["## Careers", "", "Open roles at Mentiora AG (apply: hiring@mentiora.ai):", "",
+    ...list.map((j) =&gt; `- [${j.title}](${url(j)}): ${j.location}. ${j.summary}`), ""].join("\n");
+}
+
+// next.config.mjs
+async redirects() { return [
+  { source: "/careers", destination: "/jobs/software-engineer/", permanent: true },
+  { source: "/jobs", destination: "/jobs/software-engineer/", permanent: true } ]; }</pre>
+<pre>$ node jobs-seo.test.mjs
+pass  software-engineer: og:title names the role
+pass  software-engineer: title has "Mentiora" once
+pass  software-engineer: canonical is the job URL
+pass  software-engineer: JobPosting has Google's required fields
+pass  software-engineer: JSON-LD round-trips
+… (same 5 checks for ai-ml-engineer and enterprise-account-executive-cx)
+pass  all 3 '/Remote' roles are TELECOMMUTE
+pass  an on-site-only role is not TELECOMMUTE
+pass  llms.txt section lists all 3 roles
+pass  llms.txt section names the apply address
+
+pass 19, fail 0</pre>
+<p>After deploy, one line proves it:</p>
+<pre>curl -s https://mentiora.ai/llms.txt | grep -c '/jobs/' &amp;&amp; curl -s https://mentiora.ai/jobs/ai-ml-engineer/ | grep -c '"JobPosting"'   # expect 3, then 1</pre>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="eyebrow">For the job itself</p>
+<h2>Does your judge agree with your labellers?</h2>
+<p>Two of the AI/ML Engineer example tasks are “optimize meta-prompts for LLM judge prompt generation to fit the labeled data” and “build a robust asynchronous evaluation pipeline using LLM judges”. Before either, you need to know where a judge disagrees with people. Paste rows of <span class="mono">id, criterion, human, judge_score</span>. The checker finds the pass threshold per criterion, then reports agreement, Cohen's kappa, the confusion matrix and every <b>false pass</b> (the judge passed a reply a human failed). The sample is 36 synthetic replies to the “I was charged twice this month” flow from your llms.txt, judged on policy, tone and sensitive data. Everything runs in this page; nothing is uploaded.</p>
+<div class="demo">
+<div class="cols">
+<div>
+<textarea id="csv" spellcheck="false" aria-label="Judge and human labels as CSV"></textarea>
+<div class="btns"><button class="btn pri" id="run">Check agreement</button><button class="btn" id="load">Reload sample</button><button class="btn" id="auto">Find best thresholds</button></div>
+</div>
+<div>
+<div id="sliders"></div>
+<div id="out" aria-live="polite"></div>
+</div>
+</div>
+<p class="mono" id="selftest" style="font-size:12px;color:var(--muted);margin-top:12px"></p>
+</div>
+<details><summary>How it works</summary>
+<p style="margin-top:10px">Each row is one reply, one criterion, a human pass/fail label and the judge's score from 0 to 1. A slider per criterion turns the score into pass/fail. For each criterion the checker counts the 2×2 table, then computes agreement and Cohen's kappa (agreement corrected for chance: κ = (p<sub>o</sub> − p<sub>e</sub>) / (1 − p<sub>e</sub>)). “Find best thresholds” tries every observed score as a cut-off and keeps the one with the highest kappa, breaking ties toward fewer false passes, because for a safety guardrail a false pass costs more than a false fail. In a real pipeline the same table would run per judge-prompt version, so a meta-prompt change is accepted only if kappa rises and false passes don't.</p>
+</details>
+</div></section>
+
+<section id="fit"><div class="wrap">
+<p class="eyebrow">AI/ML Engineer · Software Engineer · remote</p>
+<h2>Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai. I build AI features end to end and I check them against measured results, not demos.</p>
+<div class="grid2">
+<div class="card"><h3>Evaluation and LLM-as-a-judge</h3><p>In my Hindi voice LoRA lab I scored models on WER, CER and timing rather than by ear. My exam-timetable generator (OR-Tools CP-SAT) has an independent validator that checks every solution the solver returns.</p></div>
+<div class="card"><h3>Python APIs, TypeScript and React/Next.js</h3><p>At Taiuo Tech I build FastAPI + Next.js + Expo skin-analysis workflows for US clients, with photo-quality gates and structured validation of every model response.</p></div>
+<div class="card"><h3>New channels, including voice</h3><p>I built an on-device speech-to-speech assistant (MLX, ASR → LLM → TTS) that streams 24 kHz PCM over WebSockets, handles interruption and keeps session memory.</p></div>
+<div class="card"><h3>Measuring what breaks in production</h3><p>LeafScope scored 99.41% on its internal test set and 17.51% on external images. I published the gap instead of the headline number, which is the habit a judge pipeline needs.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Remote from Mumbai: can overlap with US/EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="cta">
+<h2>Want the careers data live this week?</h2>
+<p>I can ship the jobs module, the llms.txt section and the redirects, then wire the judge checker into your eval runs.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/KanishkThakar">github.com/KanishkThakar</a> · <a href="#fix">the code on this page</a></p>
+</div>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Mentiora. Independent work sample prepared by Kanishk Thakar. Mentiora did not commission or review it.</div></footer>
+
+<script>
+(function(){
+// ---- sample data: 36 synthetic replies to the "charged twice" flow ----
+function sample(){
+  var crit=["policy","tone","sensitive_data"],rows=["id,criterion,human,judge_score"],a=20261216;
+  function rnd(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}
+  for(var i=1;i<=12;i++){
+    crit.forEach(function(c,k){
+      var human=rnd()<(c==="policy"?0.6:c==="tone"?0.65:0.7)?"pass":"fail";
+      var noise=(rnd()-0.5)*(c==="tone"?0.7:0.45);
+      var base=human==="pass"?0.72:0.38; if(c==="sensitive_data"&&human==="fail")base=0.55;
+      var sc=Math.max(0,Math.min(1,base+noise));
+      rows.push("dbl-"+String(i).padStart(2,"0")+","+c+","+human+","+sc.toFixed(2));
+    });
+  }
+  return rows.join("\n");
+}
+function parse(t){
+  var out=[];t.trim().split(/\r?\n/).forEach(function(l,i){
+    var p=l.split(",").map(function(x){return x.trim();});
+    if(i===0&&/criterion/i.test(l))return;
+    if(p.length<4)return; var sc=parseFloat(p[3]);
+    if(!/^(pass|fail)$/i.test(p[2])||isNaN(sc))return;
+    out.push({id:p[0],c:p[1],h:p[2].toLowerCase()==="pass",s:sc});
+  });return out;
+}
+function stats(rows,th){
+  var tp=0,tn=0,fp=0,fn=0,fpIds=[];
+  rows.forEach(function(r){var j=r.s>=th;
+    if(j&&r.h)tp++;else if(!j&&!r.h)tn++;else if(j&&!r.h){fp++;fpIds.push(r.id);}else fn++;});
+  var n=tp+tn+fp+fn,po=n?(tp+tn)/n:0,pe=n?((tp+fp)*(tp+fn)+(tn+fn)*(tn+fp))/(n*n):0;
+  var k=pe===1?1:(po-pe)/(1-pe);
+  return {n:n,tp:tp,tn:tn,fp:fp,fn:fn,po:po,k:k,fpIds:fpIds};
+}
+function best(rows){
+  var cands=[0].concat(rows.map(function(r){return r.s;})).concat([1.01]),b=null;
+  cands.forEach(function(t){var s=stats(rows,t);
+    if(!b||s.k>b.s.k+1e-9||(Math.abs(s.k-b.s.k)<1e-9&&s.fp<b.s.fp))b={t:t,s:s};});
+  return b;
+}
+var ta=document.getElementById("csv"),sl=document.getElementById("sliders"),out=document.getElementById("out"),th={};
+function groups(){var g={};parse(ta.value).forEach(function(r){(g[r.c]=g[r.c]||[]).push(r);});return g;}
+function drawSliders(g){
+  sl.innerHTML="";Object.keys(g).forEach(function(c){
+    if(th[c]===undefined)th[c]=0.5;
+    var id="th-"+c.replace(/\W/g,"_");
+    var w=document.createElement("div");
+    w.innerHTML='<label class="sl" for="'+id+'">'+c+' pass threshold: <b class="mono" id="'+id+'-v">'+th[c].toFixed(2)+'</b></label><input type="range" min="0" max="1" step="0.01" id="'+id+'" value="'+th[c]+'">';
+    sl.appendChild(w);
+    w.querySelector("input").addEventListener("input",function(e){th[c]=parseFloat(e.target.value);document.getElementById(id+"-v").textContent=th[c].toFixed(2);render();});
+  });
+}
+function render(){
+  var g=groups(),keys=Object.keys(g);
+  if(!keys.length){out.innerHTML='<p class="bad">No rows parsed. Use: id,criterion,pass|fail,score</p>';return;}
+  var html="",tot=0,fpt=0;
+  keys.forEach(function(c){var s=stats(g[c],th[c]===undefined?0.5:th[c]);tot+=s.n;fpt+=s.fp;
+    var cls=s.fp>0?"badc":s.k<0.6?"warnc":"";
+    html+='<div class="crit '+cls+'"><div class="h">'+c+': agreement '+(100*s.po).toFixed(0)+'%, κ '+s.k.toFixed(2)+'</div>'+
+    '<div class="cm"><span></span><span>human pass</span><span>human fail</span><span>judge pass</span><span>'+s.tp+'</span><span'+(s.fp?' class="bad"':'')+'>'+s.fp+'</span><span>judge fail</span><span>'+s.fn+'</span><span>'+s.tn+'</span></div>'+
+    '<div class="e">'+(s.fp?'false passes: '+s.fpIds.join(", "):'no false passes')+'</div></div>';});
+  out.innerHTML='<p><b>'+tot+'</b> labels across <b>'+keys.length+'</b> criteria · <b class="'+(fpt?'bad':'good')+'">'+fpt+'</b> false passes</p>'+html;
+}
+document.getElementById("run").onclick=function(){drawSliders(groups());render();};
+document.getElementById("load").onclick=function(){ta.value=sample();th={};drawSliders(groups());render();};
+document.getElementById("auto").onclick=function(){var g=groups();Object.keys(g).forEach(function(c){th[c]=Math.min(1,best(g[c]).t);});drawSliders(g);render();};
+ta.value=sample();drawSliders(groups());render();
+// ---- self-tests ----
+var T=[],ok=function(n,c){T.push((c?"pass ":"FAIL ")+n);};
+var k1=stats([{h:true,s:1},{h:true,s:1},{h:false,s:0},{h:false,s:0}],0.5);ok("perfect judge κ=1",Math.abs(k1.k-1)<1e-9);
+var k2=stats([{h:true,s:1},{h:false,s:1},{h:true,s:0},{h:false,s:0}],0.5);ok("coin-flip judge κ=0",Math.abs(k2.k)<1e-9);
+ok("false pass counted",k2.fp===1);
+ok("sample has 36 rows",parse(sample()).length===36);
+var bb=best(parse(sample()).filter(function(r){return r.c==="policy";}));ok("best threshold beats 0.5 or ties",bb.s.k>=stats(parse(sample()).filter(function(r){return r.c==="policy";}),0.5).k-1e-9);
+ok("parser skips bad rows",parse("id,criterion,human,judge_score\nx,tone,maybe,0.4\ny,tone,pass,abc\nz,tone,fail,0.2").length===1);
+var pass=T.filter(function(x){return x.indexOf("pass")===0;}).length;
+document.getElementById("selftest").textContent="self-tests: pass "+pass+", fail "+(T.length-pass);
+window.__selftest={pass:pass,fail:T.length-pass,T:T};
+})();
+</script>
+</body>
+</html>
