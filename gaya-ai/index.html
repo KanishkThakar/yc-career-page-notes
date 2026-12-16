@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Google is told your International roles are USA-only · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Seven Gaya job pages tell Google applicants must live in the USA, while the Dover postings they link to say International. A check over 9 pages, the fix, and an insurance-document extractor with field-level evals for the AI Software Engineer role.">
+<meta property="og:title" content="Gaya: 7 of 9 job pages say USA-only; Dover says International">
+<meta property="og:description" content="The JobPosting data on gaya.ai/careers disagrees with the Dover posting for 7 roles. Check, fix, and a dec-page extractor with evals.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/gaya-ai/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2928;--grey:#656565;--purple:#521184;--purple2:#3b0c60;--lav:#f3ecfa;--bg:#f8f7fa;--line:#e7e7e7;--red:#b42318;--green:#067647;--sans:Manrope,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 var(--sans);overflow-x:hidden}
+a{color:var(--purple);text-underline-offset:3px}
+:focus-visible{outline:3px solid #b993dc;outline-offset:2px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+@media(min-width:700px){.wrap{padding:0 2.5rem}}
+.bar{background:#1d1b1a;color:#d6d3d1;font:12.5px/1.5 var(--sans);padding:.55rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{background:linear-gradient(160deg,#2a0a45 0%,var(--purple) 70%,#6c1fa8 100%);color:#fff;padding:3.2rem 0 3.4rem}
+h1,h2{font-weight:800;color:var(--ink);margin:0;letter-spacing:-.02em}
+header h1{color:#fff;font-size:clamp(1.9rem,5vw,3rem);line-height:1.12;margin:.4rem 0 1.1rem}
+h2{font-size:clamp(1.45rem,3.6vw,2.15rem);line-height:1.2;margin:0 0 .9rem}
+h3{font:700 1rem/1.4 var(--sans);color:var(--ink);margin:0 0 .35rem}
+.tag{display:inline-block;background:var(--lav);color:var(--purple);padding:3px 12px;border-radius:25px;font:600 11px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;margin:0 0 1rem}
+header .tag{background:rgba(255,255,255,.12);color:#ead8fb}
+blockquote{margin:0 0 1.4rem;padding:1rem 1.2rem;border-left:4px solid #c9a2ee;background:rgba(255,255,255,.08);color:#fff;font:500 .95rem/1.6 var(--mono);border-radius:0 12px 12px 0;overflow-wrap:anywhere}
+blockquote cite{display:block;font:normal .78rem var(--sans);color:#dccbee;margin-top:.4rem}
+.lead{font-size:1.03rem;max-width:48rem;color:#f1e9f9}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;padding:.7rem 1.3rem;background:#fff;color:var(--purple);font:700 .92rem var(--sans);text-decoration:none;border:1px solid #fff;border-radius:25px;cursor:pointer}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.btn.solid{background:var(--purple);color:#fff;border-color:var(--purple)}
+.btn.line{background:#fff;color:var(--purple);border-color:var(--line)}
+section{padding:3rem 0}
+section.alt{background:var(--bg)}
+.strip{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;min-width:0}
+.card .n{font:500 11px/1.4 var(--mono);color:var(--grey);text-transform:uppercase;letter-spacing:.04em}
+.shot{font:12.5px/1.65 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.7rem .8rem;overflow-wrap:anywhere;margin:.55rem 0 0}
+.bad{color:var(--red);font-weight:700}.good{color:var(--green);font-weight:700}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+pre{background:#1d1b1a;color:#f0eee9;padding:1rem;overflow-x:auto;font:12.5px/1.6 var(--mono);border-radius:12px;max-width:100%;margin:1rem 0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:16px;margin:1rem 0;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:36rem}
+th,td{text-align:left;padding:.55rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--grey);background:var(--bg)}
+details{border:1px solid var(--line);border-radius:16px;padding:.8rem 1.1rem;margin:1rem 0;background:#fff}
+summary{cursor:pointer;font-weight:700}
+details li{margin:.3rem 0}
+.grid2{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));margin-top:1rem}
+.grid2>div{min-width:0}
+.cap{display:block;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--grey);margin:0 0 .4rem}
+textarea,select{font:12.5px/1.55 var(--mono);color:var(--ink)}
+textarea{width:100%;min-height:17rem;padding:.8rem;border:1px solid #d4d0d8;border-radius:10px;background:#fff;resize:vertical;margin-bottom:.6rem}
+select{padding:.45rem .6rem;border:1px solid #d4d0d8;border-radius:8px;background:#fff;max-width:100%}
+.ctrl{display:flex;flex-wrap:wrap;gap:.6rem;margin:.7rem 0;align-items:center}
+.out{font:12.5px/1.6 var(--mono);background:#fff;border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;white-space:pre-wrap;overflow-wrap:anywhere;min-height:17rem}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+.muted{color:var(--grey);font-size:.9rem}
+footer{background:#1d1b1a;color:#d6d3d1;padding:2rem 0;font-size:.88rem}
+footer a{color:#e4c9fb}
+.cta{background:var(--lav);border-radius:20px;padding:2rem 1.5rem}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Gaya</span><span>Kanishk Thakar · 16 Dec 2026 · for AI Software Engineer</span></div></div>
+
+<header class="hero"><div class="wrap">
+<span class="tag">gaya.ai/careers · JobPosting data</span>
+<blockquote>"applicantLocationRequirements": {"@type": "Country", "name": "USA"}<cite>From the JSON-LD on gaya.ai/careers/ai-software-engineer/, read 16 Dec 2026. The Dover posting for the same role lists one location: International (remote).</cite></blockquote>
+<h1>Google is told seven of your job pages are USA-only. Your Dover postings say International.</h1>
+<p class="lead">Every gaya.ai/careers page carries JobPosting data, which is what Google for Jobs reads. On the 7 roles Dover lists as International remote, including the AI Software Engineer role, that data says applicants must live in the USA, and all 9 descriptions are raw Markdown. I wrote a check that compares each page with its Dover posting, the fix, and, for the role itself, an insurance-document extractor with field-level evals that runs in this page.</p>
+<div class="btns"><a class="btn" href="#demo">Try the dec-page extractor</a><a class="btn ghost" href="#found">See the evidence</a></div>
+</div></header>
+
+<section class="alt"><div class="wrap">
+<span class="tag">Live evidence · 16 Dec 2026, 19:52 IST and re-checked later the same evening</span>
+<div class="strip">
+<div class="card"><span class="n">gaya.ai · page 1 of 9</span><h3>/careers/ai-software-engineer/</h3><div class="shot">jobLocationType: TELECOMMUTE<br>applicantLocationRequirements: <span class="bad">Country "USA"</span><br>description: <span class="bad">"## About the Role\n\nWe're…"</span></div></div>
+<div class="card"><span class="n">Dover · same role</span><h3>app.dover.com/apply/gayafi/…</h3><div class="shot">title: AI Software Engineer<br>workplace_type: REMOTE<br>locations: <span class="good">[International (REMOTE)]</span></div></div>
+<div class="card"><span class="n">Dover · how it differs</span><h3>Sales roles really are US-only</h3><div class="shot">Account Executive, SDR:<br>Illinois, Iowa, Kansas … Wisconsin, USA<br><span class="muted">So "International" on the engineering roles is a deliberate choice, not a default.</span></div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<span class="tag">What I found</span>
+<h2>Nine job pages. Seven tell Google the wrong country.</h2>
+<p>gaya.ai pre-renders a page for each open role and adds a schema.org <code>JobPosting</code> block. Google for Jobs uses <code>applicantLocationRequirements</code> to decide who sees a remote role. On every page it is <code>{"@type":"Country","name":"USA"}</code>. That is right for the two sales roles, which Dover limits to 12 US states. It is wrong for the 7 roles Dover lists as International remote: a candidate outside the US searching Google is unlikely to see them, and the page and the application form say different things.</p>
+<p>The <code>description</code> field is also raw Markdown on all 9 pages (<code>## Role Summary\n\n…</code>). Google asks for HTML there, so the job panel can show literal <code>##</code> and <code>**</code>. Three engineering pages also carry <code>datePosted: 2024-01-01</code>.</p>
+<div class="tbl"><table>
+<thead><tr><th>Page (gaya.ai/careers/…/)</th><th>JSON-LD says</th><th>Dover says</th><th>datePosted</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td>ai-software-engineer</td><td class="bad">USA</td><td>International</td><td>2026-07-27</td><td class="bad">Markdown</td></tr>
+<tr><td>backend-engineer</td><td class="bad">USA</td><td>International</td><td>2026-07-27</td><td class="bad">Markdown</td></tr>
+<tr><td>frontend-engineer</td><td class="bad">USA</td><td>International</td><td>2024-01-01</td><td class="bad">Markdown</td></tr>
+<tr><td>lead-engineer</td><td class="bad">USA</td><td>International</td><td>2024-01-01</td><td class="bad">Markdown</td></tr>
+<tr><td>senior-backend-engineer</td><td class="bad">USA</td><td>International</td><td>2024-01-01</td><td class="bad">Markdown</td></tr>
+<tr><td>product-manager-onboarding-product-analytics</td><td class="bad">USA</td><td>International</td><td>2026-07-27</td><td class="bad">Markdown</td></tr>
+<tr><td>customer-onboarding-specialist</td><td class="bad">USA</td><td>International</td><td>2026-07-20</td><td class="bad">Markdown</td></tr>
+<tr><td>account-executive</td><td class="good">USA</td><td>12 US states</td><td>2026-04-14</td><td class="bad">Markdown</td></tr>
+<tr><td>sales-development-representative</td><td class="good">USA</td><td>12 US states</td><td>2025-03-20</td><td class="bad">Markdown</td></tr>
+</tbody></table></div>
+<p class="muted">Count: 7 of 9 location mismatches, 9 of 9 Markdown descriptions. Same result on both runs.</p>
+
+<details><summary>Full audit (25 sitemap URLs, 3 key pages, headers)</summary>
+<ul>
+<li><b>Sitemap vs. canonical:</b> sitemap.xml lists 25 URLs; 22 have no trailing slash. Fetched without a slash, all 22 return the same 170,295-byte homepage HTML with <code>og:url</code> and <code>twitter:url</code> = <code>https://gaya.ai/</code>; a script then redirects to the slash URL. The slash pages are the real pre-rendered ones, but their canonicals point back to the no-slash URL. A crawler that does not run JS sees 22 copies of the homepage. Fix: list the slash URLs in the sitemap and canonicals, or serve a 301 from the edge.</li>
+<li><b>Unknown paths:</b> <code>/no-such-page-bj-check</code> returns 200 with homepage HTML (soft 404).</li>
+<li><b>/gaya-mcp/:</b> 200, has a title and h1 but no canonical or og:url. <b>/high-net-worth-insurance/:</b> 2,350 bytes, no h1 in the HTML.</li>
+<li><b>Accessibility (3 pages):</b> <code>lang="en"</code> set; 1 image without alt on each of home (of 56), /careers/ (of 9) and the AI Software Engineer page (of 5). Headings start at h1; the job page jumps h1 → h3.</li>
+<li><b>Headers (home):</b> HTTPS with 301 from http; <code>x-content-type-options: nosniff</code>. No HSTS, CSP, Referrer-Policy or Permissions-Policy header. <code>/.well-known/security.txt</code> is 404. robots.txt allows all crawlers and welcomes AI bots by name.</li>
+<li><b>Contact:</b> the only published address is hey@gaya.ai (footer and Organization JSON-LD).</li>
+</ul>
+<p class="muted">Raw CSV and page copies kept privately. Passive checks only: normal GET requests, nothing submitted.</p>
+</details>
+</div></section>
+
+<section class="alt" id="fix"><div class="wrap">
+<span class="tag">The fix</span>
+<h2>Build the JobPosting from the Dover posting.</h2>
+<p>The page generator already knows each role's Dover ID. Take the locations from Dover instead of a hard-coded country: US states become <code>Country: USA</code>; Dover's International region becomes the list of countries you actually hire from (or the field is left out, which stops the US-only signal). Render the Markdown once to HTML before it goes into <code>description</code>, and use Dover's <code>created</code> date for <code>datePosted</code>.</p>
+<p>This leaves the visible pages, the design and the Dover form alone. Only the JSON-LD block changes.</p>
+<pre>// in the careers pre-render step (TypeScript)
+function applicantLocations(dover: { name: string }[], hireCountries: string[]) {
+  if (dover.some(l =&gt; l.name === "International"))
+    return hireCountries.length                         // e.g. ["USA","India","Brazil"]
+      ? hireCountries.map(name =&gt; ({ "@type": "Country", name }))
+      : undefined;                                       // omit, don't claim USA
+  const c = [...new Set(dover.map(l =&gt; l.name.endsWith(", USA") ? "USA" : l.name))];
+  return c.map(name =&gt; ({ "@type": "Country", name }));
+}
+
+jobPosting.applicantLocationRequirements = applicantLocations(job.locations, HIRE_COUNTRIES);
+jobPosting.description = marked.parse(job.descriptionMarkdown);   // HTML, not "## …"
+jobPosting.datePosted  = job.created.slice(0, 10);</pre>
+<p>A stdlib check compares every page with its Dover posting. Tests and today's run:</p>
+<pre>$ python3 check_jobposting.py --test
+pass 8, fail 0
+
+$ python3 check_jobposting.py
+FAIL ai-software-engineer       applicantLocationRequirements ['USA'], Dover says International; description is raw Markdown, not HTML
+FAIL backend-engineer           applicantLocationRequirements ['USA'], Dover says International; description is raw Markdown, not HTML
+…
+9 pages checked, 9 with problems      (exit 1)</pre>
+<p>After deploy, one line proves it: <code>python3 check_jobposting.py &amp;&amp; echo clean</code>. Script: <a href="check_jobposting.py">check_jobposting.py</a>.</p>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<span class="tag">For the job itself</span>
+<h2>Dec page in, validated fields out, scored.</h2>
+<p>The role owns "LLM pipelines, document processing" and "evaluation frameworks", with retrieval and fuzzy matching as a plus. This is a small version of that loop in plain JavaScript: extract fields from a policy declarations page, match the carrier name against a carrier list with TF-IDF over character trigrams, validate each field against a schema, and score the extractor against hand-labelled examples. The six documents are synthetic, written for this demo. Nothing leaves your browser.</p>
+<div class="ctrl"><label for="doc">Example:</label><select id="doc"></select><button class="btn solid" id="run">Extract</button><button class="btn line" id="evalbtn">Run evals on all 6</button></div>
+<div class="grid2">
+<div><span class="cap">Document text (edit it)</span><textarea id="src" aria-label="Document text"></textarea></div>
+<div><span class="cap">Extracted fields · validation · evidence</span><div class="out" id="out" aria-live="polite"></div></div>
+</div>
+<div class="out" id="evalout" style="min-height:0;margin-top:1rem" aria-live="polite">Press "Run evals on all 6" for per-field precision and recall.</div>
+<p class="muted"><b>How it works.</b> Each field has a pattern plus a validator (policy number shape, ISO dates with expiration after effective, premium as a positive amount, 17-character VINs with no I/O/Q, a line of business from a fixed list). The carrier string found on the page is matched to the closest name in the list by cosine similarity of character-trigram TF-IDF vectors, so "Progresive Ins. Co" still resolves, and a match under 0.35 is sent to review instead of guessed. Every value keeps the line it came from. In production the regex step would be the LLM call; the validators, matcher and eval harness stay the same, which is the part that keeps an extraction pipeline honest. The six labels were written alongside the rules, so 100% here is a smoke test that the harness and validators work (including the three cases that must be rejected), not a benchmark.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<span class="tag">AI Software Engineer · remote</span>
+<h2>Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai who builds document and AI pipelines behind validated APIs.</p>
+<div class="cards">
+<div class="card"><h3>LLM-powered applications in production</h3><p>At Taiuo Tech I built skin-analysis workflows for US clients across FastAPI, Next.js and Expo, with local vision models, photo-quality gates and structured response validation.</p></div>
+<div class="card"><h3>Document processing</h3><p>NyayaLens: package-label screening with PaddleOCR, Tesseract and OpenCV behind FastAPI, keeping confidence and image regions as evidence and routing conflicting OCR readings to human review.</p></div>
+<div class="card"><h3>Evaluation frameworks</h3><p>My Hindi voice LoRA lab scored adapters on held-out WER, CER and timing; my LeafScope co-authored study reported 99.41% internal vs 17.51% external accuracy to expose domain shift. The demo above has the same habit: score every field.</p></div>
+<div class="card"><h3>Python, then beyond it</h3><p>Python, TypeScript, SQL, PostgreSQL, Docker; my timetable generator pairs OR-Tools CP-SAT with an independent validator and an LLM-assisted spreadsheet reading plan.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap"><div class="cta">
+<h2>Want the JobPosting fix shipped this week?</h2>
+<p>I can make the pre-render step read Dover's locations, emit HTML descriptions, fix the sitemap's trailing slashes, and add the check to CI. <a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="check_jobposting.py">the check script</a></p>
+</div></div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Gaya. Gaya did not commission or review it.</div></footer>
+
+<script>
+const CARRIERS=["Progressive","Travelers","Chubb","PURE Insurance","AIG","Liberty Mutual","Nationwide","Safeco","Hartford","Erie Insurance","Allstate","State Auto","Openly","Branch Insurance","Westfield"];
+const LOB=["Personal Auto","Homeowners","Umbrella","Commercial Auto","BOP","Dwelling Fire"];
+const DOCS=[
+{name:"Auto dec page (clean)",text:`PERSONAL AUTO POLICY DECLARATIONS
+Progressive Insurance Company
+Named Insured: Maria L. Ortega
+Policy Number: PA-48210937
+Policy Period: 2026-03-01 to 2026-09-01
+Line of Business: Personal Auto
+Vehicle 1: 2021 Toyota Camry VIN 4T1G11AK5MU512345
+Total Premium: $1,284.00`,gold:{insured:"Maria L. Ortega",policy:"PA-48210937",eff:"2026-03-01",exp:"2026-09-01",lob:"Personal Auto",carrier:"Progressive",premium:"1284.00",vin:"4T1G11AK5MU512345"}},
+{name:"Home dec page, misspelled carrier",text:`HOMEOWNERS DECLARATIONS PAGE
+Insurer: Travellers Property Casualty
+Insured: Daniel & Priya Shah
+Policy No. HO3-7719-2045
+Effective 2026-05-15   Expires 2027-05-15
+Coverage Form: Homeowners
+Annual Premium  $2,940.50`,gold:{insured:"Daniel & Priya Shah",policy:"HO3-7719-2045",eff:"2026-05-15",exp:"2027-05-15",lob:"Homeowners",carrier:"Travelers",premium:"2940.50",vin:""}},
+{name:"Umbrella, high net worth",text:`Personal Excess Liability (Umbrella) Declarations
+Company: PURE Insurance
+Named Insured: The Whitmore Family Trust
+Policy Number: PX-002918
+Policy Period: 2026-01-10 to 2027-01-10
+Line of Business: Umbrella
+Premium: $1,150`,gold:{insured:"The Whitmore Family Trust",policy:"PX-002918",eff:"2026-01-10",exp:"2027-01-10",lob:"Umbrella",carrier:"PURE Insurance",premium:"1150.00",vin:""}},
+{name:"Commercial auto, bad VIN",text:`COMMERCIAL AUTO DECLARATIONS
+Carrier: Liberty Mutal Fire Ins Co
+Named Insured: Ridgeline Hauling LLC
+Policy Number: CA 5523 9081
+Policy Period: 2026-07-01 to 2027-07-01
+Line of Business: Commercial Auto
+Unit 1: 2019 Freightliner Cascadia VIN 3AKJHHDR7KSKQ1234
+Total Premium: $18,420.00`,gold:{insured:"Ridgeline Hauling LLC",policy:"CA 5523 9081",eff:"2026-07-01",exp:"2027-07-01",lob:"Commercial Auto",carrier:"Liberty Mutual",premium:"18420.00",vin:""}},
+{name:"Dates reversed (should fail validation)",text:`AUTO POLICY DECLARATIONS
+Safeco Insurance
+Named Insured: Kevin O'Brien
+Policy Number: SA-66120044
+Policy Period: 2026-12-01 to 2026-06-01
+Line of Business: Personal Auto
+Vehicle 1: 2018 Honda Civic VIN 2HGFC2F59JH512346
+Total Premium: $990.00`,gold:{insured:"Kevin O'Brien",policy:"SA-66120044",eff:"",exp:"",lob:"Personal Auto",carrier:"Safeco",premium:"990.00",vin:"2HGFC2F59JH512346"}},
+{name:"Scanned intake, unknown carrier",text:`client intake sheet (scan)
+insured name: Lena Fischer
+current carrier: Acme Mutual of Somewhere
+policy #: none yet
+coverage wanted: Dwelling Fire
+target premium: $700`,gold:{insured:"Lena Fischer",policy:"",eff:"",exp:"",lob:"Dwelling Fire",carrier:"",premium:"700.00",vin:""}}
+];
+const FIELDS=["insured","policy","eff","exp","lob","carrier","premium","vin"];
+// --- TF-IDF over character trigrams for the carrier matcher
+function grams(s){s=" "+s.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\b(ins|insurance|co|company|fire|property|casualty|mutal)\b/g,m=>m==="mutal"?"mutual":"").replace(/\s+/g," ").trim()+" ";const g={};for(let i=0;i<s.length-2;i++){const k=s.slice(i,i+3);g[k]=(g[k]||0)+1}return g}
+const CG=CARRIERS.map(grams),DF={};CG.forEach(g=>Object.keys(g).forEach(k=>DF[k]=(DF[k]||0)+1));
+const idf=k=>Math.log((CARRIERS.length+1)/((DF[k]||0)+1))+1;
+function vec(g){const v={};let n=0;for(const k in g){v[k]=g[k]*idf(k);n+=v[k]*v[k]}n=Math.sqrt(n)||1;for(const k in v)v[k]/=n;return v}
+const CV=CG.map(vec);
+function matchCarrier(raw){if(!raw)return{name:"",score:0};const q=vec(grams(raw));let best=-1,bi=-1;CV.forEach((v,i)=>{let s=0;for(const k in q)if(v[k])s+=q[k]*v[k];if(s>best){best=s;bi=i}});return best>=0.35?{name:CARRIERS[bi],score:best}:{name:"",score:best,review:CARRIERS[bi]}}
+// --- extraction with evidence lines
+function line(text,re){for(const l of text.split("\n")){const m=l.match(re);if(m)return{v:m[1].trim(),src:l.trim()}}return{v:"",src:""}}
+function extract(text){
+ const r={};
+ r.insured=line(text,/^\s*(?:named\s+)?insured(?:\s+name)?\s*:\s*(.+)$/i);
+ r.policy=line(text,/policy\s*(?:number|no\.?|#)\s*:?\s*([A-Z0-9][A-Z0-9 -]{3,}[0-9])\s*$/i);
+ const per=line(text,/(\d{4}-\d{2}-\d{2})\s*(?:to|-|–)\s*(\d{4}-\d{2}-\d{2})/);
+ let eff="",exp="",dsrc=per.src;
+ if(per.src){const m=per.src.match(/(\d{4}-\d{2}-\d{2})\s*(?:to|-|–)\s*(\d{4}-\d{2}-\d{2})/);eff=m[1];exp=m[2]}
+ else{const e=line(text,/effective\s*:?\s*(\d{4}-\d{2}-\d{2})/i),x=line(text,/expires?\s*:?\s*(\d{4}-\d{2}-\d{2})/i);eff=e.v;exp=x.v;dsrc=e.src}
+ r.eff={v:eff,src:dsrc};r.exp={v:exp,src:dsrc};
+ const lobl=line(text,/(?:line of business|coverage form|coverage wanted)\s*:\s*(.+)$/i);
+ r.lob={v:LOB.find(l=>lobl.v.toLowerCase().includes(l.toLowerCase()))||"",src:lobl.src};
+ let cl=line(text,/^\s*(?:insurer|company|carrier|current carrier)\s*:\s*(.+)$/i);
+ if(!cl.v){const first=text.split("\n").slice(0,3).find(l=>/insurance|company|mutual/i.test(l)&&!/declarations/i.test(l));if(first)cl={v:first.trim(),src:first.trim()}}
+ const cm=matchCarrier(cl.v);r.carrier={v:cm.name,src:cl.src,score:cm.score,review:cm.review,raw:cl.v};
+ const p=line(text,/premium\s*:?\s*\$\s*([\d,]+(?:\.\d{1,2})?)/i);r.premium={v:p.v?Number(p.v.replace(/,/g,"")).toFixed(2):"",src:p.src};
+ const vn=line(text,/VIN\s*:?\s*([A-Z0-9]{11,17})/i);r.vin={v:vn.v.toUpperCase(),src:vn.src};
+ return validate(r);
+}
+function validate(r){
+ const err={};
+ if(r.policy.v&&!/^[A-Z0-9][A-Z0-9 -]{4,}$/.test(r.policy.v))err.policy="bad shape";
+ const d=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(Date.parse(s));
+ if(r.eff.v||r.exp.v){if(!d(r.eff.v)||!d(r.exp.v))err.eff="bad date";else if(r.exp.v<=r.eff.v){err.eff=err.exp="expiration is not after effective"}}
+ if(r.premium.v&&!(Number(r.premium.v)>0))err.premium="not a positive amount";
+ if(r.vin.v&&!/^[A-HJ-NPR-Z0-9]{17}$/.test(r.vin.v))err.vin="VIN must be 17 chars, no I/O/Q";
+ if(r.carrier.raw&&!r.carrier.v)err.carrier="no confident match → review";
+ for(const k in err){r[k].err=err[k];r[k].v=""}
+ return r;
+}
+function render(r){return FIELDS.map(k=>{const f=r[k];let s=k.padEnd(8)+" "+(f.v?JSON.stringify(f.v):"—");if(k==="carrier"&&f.raw)s+=`   (found "${f.raw}", match ${f.score.toFixed(2)}${f.review?", closest "+f.review:""})`;if(f.err)s+="   ✗ "+f.err;else if(f.v)s+="   ✓";if(f.src)s+="\n         ↳ "+f.src;return s}).join("\n")}
+const sel=document.getElementById("doc"),src=document.getElementById("src"),out=document.getElementById("out"),ev=document.getElementById("evalout");
+DOCS.forEach((d,i)=>{const o=document.createElement("option");o.value=i;o.textContent=(i+1)+". "+d.name;sel.appendChild(o)});
+function load(){src.value=DOCS[sel.value].text;run()}
+function run(){out.textContent=render(extract(src.value))}
+function evals(){
+ const tp={},fp={},fn={};FIELDS.forEach(k=>tp[k]=fp[k]=fn[k]=0);let lines=[];
+ DOCS.forEach((d,i)=>{const r=extract(d.text);const miss=[];FIELDS.forEach(k=>{const got=r[k].v,want=d.gold[k];if(got&&got===want)tp[k]++;else{if(got){fp[k]++;miss.push(k+"="+JSON.stringify(got))}if(want){fn[k]++;if(!got)miss.push(k+" missing")}}});lines.push(`doc ${i+1}: ${miss.length?"✗ "+miss.join(", "):"all fields correct"}`)});
+ let P=0,R=0;const rows=FIELDS.map(k=>{const p=tp[k]+fp[k]?tp[k]/(tp[k]+fp[k]):1,rc=tp[k]+fn[k]?tp[k]/(tp[k]+fn[k]):1;P+=p;R+=rc;return k.padEnd(8)+" precision "+(p*100).toFixed(0).padStart(3)+"%  recall "+(rc*100).toFixed(0).padStart(3)+"%"});
+ ev.textContent=lines.join("\n")+"\n\n"+rows.join("\n")+`\n\nmacro precision ${(P/FIELDS.length*100).toFixed(1)}%, macro recall ${(R/FIELDS.length*100).toFixed(1)}% over 6 labelled synthetic docs`;
+}
+sel.onchange=load;document.getElementById("run").onclick=run;document.getElementById("evalbtn").onclick=evals;load();
+</script>
+</body>
+</html>
