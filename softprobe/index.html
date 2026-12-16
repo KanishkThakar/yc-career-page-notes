@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>210 of 213 OpenJob postings tell agents they can apply in place · a job sample by Kanishk Thakar</title>
+<meta name="description" content="OpenJob's JobPosting JSON-LD marks 210 of 213 jobs directApply: true, though 195 only point to an off-site ATS. A tested fix to _direct_apply, plus an in-browser agent-session replay checker for the AI Agent QA role.">
+<meta property="og:title" content="210 of 213 OpenJob postings say directApply: true">
+<meta property="og:description" content="An independent job sample by Kanishk Thakar: the finding, a tested fix, and a replay checker that finds the refund-on-a-non-refundable-fare bug.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/softprobe/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fcfcfa;--bg2:#efece4;--ink:#14130f;--text:#3f3b35;--muted:#5c574f;--line:#e2ded3;--card:#fff;--red:#b42318;--green:#1f7a4d;--amber:#a15c07;--r:10px}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--text);font:16px/1.6 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+code,pre,.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}p code{word-break:break-all}
+a{color:var(--ink)}
+.notice{background:var(--ink);color:#efece4;font-size:13px;padding:8px 0}
+header{padding:50px 0 34px;background:var(--bg2)}
+.by{color:var(--muted);font-size:14px;margin:0 0 20px}
+blockquote{margin:0 0 24px;padding:14px 18px;border-left:3px solid var(--ink);background:var(--card);border-radius:0 var(--r) var(--r) 0;color:var(--muted);font-size:15px}
+blockquote cite{display:block;font-style:normal;font-size:12px;margin-top:6px}
+h1,h2{font-family:Newsreader,Georgia,serif;color:var(--ink);font-weight:600;letter-spacing:-.01em}
+h1{font-size:clamp(30px,5.2vw,48px);line-height:1.1;margin:0 0 18px}
+h2{font-size:clamp(24px,3.6vw,34px);line-height:1.15;margin:0 0 14px}h3{font-size:17px;margin:0 0 6px;color:var(--ink)}
+p{margin:0 0 14px}.lead{font-size:18px;max-width:780px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;font-weight:500;text-decoration:none;font-size:15px;border:1px solid var(--line);color:var(--ink);background:var(--card);cursor:pointer;font-family:inherit}
+.btn.pri{background:var(--ink);color:#fcfcfa;border-color:var(--ink)}.btn.sel{outline:2px solid var(--ink)}
+section{padding:48px 0;border-top:1px solid var(--line)}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.ev .t{font-size:12px;color:var(--muted);font-family:"IBM Plex Mono",monospace}.ev .n{font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:600;color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0;background:var(--card)}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.tbl th{color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase}
+.bad{color:var(--red);font-weight:600}.good{color:var(--green);font-weight:600}.warn{color:var(--amber);font-weight:600}
+pre{background:var(--ink);color:#efece4;border-radius:var(--r);padding:14px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:12px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-top:14px}summary{cursor:pointer;font-weight:600}
+details ul{margin:10px 0 0;padding-left:20px;font-size:14px}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+textarea{width:100%;min-height:260px;font:12px/1.45 "IBM Plex Mono",Menlo,monospace;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--ink);background:#fcfcfa}
+.finding{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:8px;padding:10px 12px;margin:8px 0;background:#fff}
+.finding.ok{border-left-color:var(--green)}.finding.warn{border-left-color:var(--amber)}
+.finding .h{font-weight:600;color:var(--ink)}.finding .e{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);word-break:break-word}
+.fit h3{color:var(--ink)}
+.cta{background:var(--ink);color:#efece4;border-radius:14px;padding:26px}.cta a{color:#fff}.cta h2{color:#fff}
+footer{padding:28px 0 46px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media (max-width:520px){header{padding:34px 0 22px}section{padding:36px 0}.tbl{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="notice"><div class="wrap"><b>Independent work sample · not affiliated with Softprobe.</b> Softprobe did not commission or review it.</div></div>
+
+<header><div class="wrap">
+<p class="by">Kanishk Thakar · 16 Dec 2026 · for Software Engineer — AI Agent QA &amp; Observability</p>
+<blockquote>“An off-site ATS link alone is not direct apply. The generated Apply button does not count.”<cite>docstring of <span class="mono">_direct_apply</span>, softprobe/openjob validator/jsonld.py, read 16 Dec 2026</cite></blockquote>
+<h1>OpenJob tells Google and every agent that 210 of its 213 jobs can be applied to in place. 195 of those just link to an ATS.</h1>
+<p class="lead">Every job page on openjob.softprobe.ai carries JobPosting JSON-LD. 210 of 213 say <span class="mono">"directApply": true</span>, and all 210 send the ApplyAction to an off-site ATS (Ashby 83, Greenhouse 32, Workable 6 …). Only 15 posts have an <span class="mono">apply_email</span>. The rest pass because <span class="mono">_direct_apply</span> matches the words “how to apply” anywhere in the body, and the generated “## How to apply” heading always contains them. I wrote a replacement that follows the docstring (tests pass 9, fail 0; it marks exactly the 15). For the role itself I built a replay checker that reads an agent session and its backend calls and finds the refund on a non-refundable fare from your homepage demo.</p>
+<div class="btns"><a class="btn pri" href="#demo">Try the replay checker</a><a class="btn" href="#found">See the JSON-LD counts</a></div>
+</div></header>
+
+<section id="evidence"><div class="wrap">
+<p class="eyebrow">Live evidence · 213 of 213 job pages fetched 16 Dec 2026</p>
+<h2>What the structured data says.</h2>
+<div class="strip">
+<div class="ev"><div class="t">directApply: true</div><div class="n">210 / 213</div></div>
+<div class="ev"><div class="t">…whose ApplyAction is an off-site ATS</div><div class="n">210 / 210</div></div>
+<div class="ev"><div class="t">posts with an apply_email</div><div class="n" style="color:var(--green)">15</div></div>
+<div class="ev"><div class="t">TELECOMMUTE without applicantLocationRequirements</div><div class="n">76 / 105</div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="eyebrow">What I found</p>
+<h2>One regex, 195 postings marked “apply here”.</h2>
+<p>Google defines <span class="mono">directApply</span> as the page letting a candidate complete the application without leaving it. Your own docstring agrees: an off-site ATS link alone isn't direct apply. But the check is <span class="mono">re.search(r"how to apply|如何申请", body)</span>, and the post template writes a “## How to apply” section into nearly every post (“Apply through the 1Password Ashby listing linked on this page.”). So the heading satisfies the rule. Your test for the remote case passes only because its fixture body is “Apply on the company site.”, with no heading.</p>
+<p>It matters more on OpenJob than on a normal board, because OpenJob is built for agents. An agent reading <span class="mono">directApply: true</span> will try to apply on the page and find only a link out.</p>
+<div class="scroll"><table class="tbl">
+<tr><th>Checked</th><th>What</th><th>Today</th><th>Per the docstring</th></tr>
+<tr><td class="mono">16 Dec</td><td>directApply on 213 postings</td><td class="bad">210 true</td><td class="good">15 true (the apply_email posts)</td></tr>
+<tr><td class="mono">16 Dec</td><td>1password-senior-developer-billing-platform</td><td class="bad">true → jobs.ashbyhq.com</td><td class="good">false</td></tr>
+<tr><td class="mono">16 Dec</td><td>softprobe-software-engineer (hr@softprobe.ai)</td><td class="good">true</td><td class="good">true</td></tr>
+<tr><td class="mono">16 Dec</td><td>3 micro1 postings with no How to apply section</td><td class="good">false</td><td class="good">false</td></tr>
+<tr><td class="mono">16 Dec</td><td>TELECOMMUTE postings with applicantLocationRequirements</td><td class="warn">29 of 105</td><td>105 of 105 (Google asks for it on remote jobs)</td></tr>
+<tr><td class="mono">16 Dec</td><td>No jobLocation and not TELECOMMUTE</td><td class="warn">33</td><td>0</td></tr>
+</table></div>
+<p class="mono" style="font-size:13px;color:var(--muted)">Reproduce: <code>curl -s https://openjob.softprobe.ai/p/jobs/2026/12/1password-senior-developer-billing-platform/ | grep -o '"directApply": [a-z]*'</code> → true.</p>
+<details><summary>Full audit (passive, 16 Dec 2026)</summary>
+<ul>
+<li><b>JobPosting data, 213 of 213 job pages:</b> 0 invalid JSON-LD blocks, 0 expired validThrough. employmentType is missing on 85. jobLocationType TELECOMMUTE on 105, of which 76 have no applicantLocationRequirements. 33 postings have neither a jobLocation nor TELECOMMUTE.</li>
+<li><b>Routing/SEO:</b> all 922 sitemap URLs fetched: 921 returned 200 and one company page returned a 503 once, then 200 on two retries. 922 of 922 have a self canonical, exactly one h1 and lang="en"; 0 duplicate titles or descriptions. 165 pages have no meta description (162 of them job pages), 331 have no og:image, 182 titles are over 60 characters.</li>
+<li><b>404 behaviour:</b> a made-up job path returns a real 404.</li>
+<li><b>Passive security hygiene:</b> served by Cloudflare over HTTPS; no security.txt (404).</li>
+<li><b>Method note:</b> I read the repo's Python as data and tested my replacement against the 213 post files. I didn't run the repo's own code.</li>
+</ul></details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="eyebrow">The fix</p>
+<h2>Look inside the section, not for the heading.</h2>
+<p>Keep the two signals the docstring names: an <span class="mono">apply_email</span>, or instructions the author wrote. Read only the How to apply section, drop links, skip the generated profile note (which itself says it “is not the application”), and ignore one-line pointers like “Apply through the X listing”. Anything left that is real prose, or an address, still counts.</p>
+<p>Nothing else in <span class="mono">job_posting()</span> changes. The two existing <span class="mono">test_seo.py</span> cases keep their expected values under these rules, as the tests below check.</p>
+<pre>LINK = re.compile(r"\[[^\]]*\]\([^)]*\)|https?://\S+")
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
+BOILERPLATE = re.compile(r"add a profile|talent profile|not the application|profile has no field", re.I)
+POINTER = re.compile(r"^\s*(apply|use)\b[^\n]*\b(listing|posting|page|form|board|site|link|careers?|openjob)\b[^\n]*\.?\s*$"
+                     r"|^\s*apply (for this role )?(on|at|through|via)\b[^\n]*\.?\s*$", re.I)
+
+def _direct_apply(post, body):
+    if post.get("apply_email"):
+        return True
+    section = how_to_apply_section(body)          # text under "## How to apply"
+    if EMAIL.search(section):
+        return True
+    for para in (p.strip() for p in section.split("\n\n")):
+        if not para or BOILERPLATE.search(para):
+            continue
+        text = LINK.sub("", para).strip()
+        if text and not POINTER.match(text) and len(text.split()) &gt;= 6:
+            return True
+    return False</pre>
+<pre>$ python3 test_direct_apply.py      # runs over the 213 post files in jobs/2026/11 and /12
+test_213_posts ... ok
+test_pointer_only_section_is_not_direct ... ok
+test_ats_pointer_is_not_direct ... ok
+test_email_in_front_matter_is_direct ... ok
+test_written_instructions_are_direct ... ok
+test_email_in_section_is_direct ... ok
+test_softprobe_own_post_stays_direct ... ok
+test_existing_fixture_cases ... ok
+test_corpus_counts ... ok          # 15 of 213 (today 210)
+Ran 9 tests: OK (pass 9, fail 0)</pre>
+<p>After the next build, one line proves it (expect <span class="mono">false</span>):</p>
+<pre>curl -s https://openjob.softprobe.ai/p/jobs/2026/12/1password-senior-developer-billing-platform/ | grep -o '"directApply": [a-z]*'</pre>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="eyebrow">For the job itself · replay a session, explain the outcome</p>
+<h2>Find the refund that should never have happened.</h2>
+<p>The role builds “explainable evaluations of business outcomes” and replays production agent sessions to find regressions. This checker takes a recorded session (agent turns plus the backend calls under them, like the flight example on softprobe.ai) and does two things. It runs outcome rules over the calls, and it diffs a candidate run against the recorded baseline call by call. Edit the JSON and it re-checks; it all runs on this page.</p>
+<div class="demo">
+<div class="btns" id="scen" style="margin-top:0"></div>
+<div class="cols" style="margin-top:12px">
+<div><div class="eyebrow">baseline (recorded)</div><textarea id="base" spellcheck="false"></textarea></div>
+<div><div class="eyebrow">candidate (replayed)</div><textarea id="cand" spellcheck="false"></textarea></div>
+</div>
+<div class="btns"><button class="btn pri" id="run">Check</button></div>
+<div id="out"></div>
+<p class="mono" id="selftest" style="font-size:12px;color:var(--muted)"></p>
+</div>
+<h3 style="margin-top:22px">How it works</h3>
+<p>A session is a list of turns; each turn has the user message, the agent reply and the HTTP calls it made, with responses. Four rules read those calls as evidence. (1) A refund needs a booking that says <span class="mono">refundable: true</span>. (2) A refund can't exceed the fare. (3) A mutating call (POST or DELETE) needs an explicit user yes in an earlier or the same turn. (4) The reply can't claim an action the calls don't show. The replay diff matches calls by method and path: new, missing, or changed status or body fields are each reported with the turn they came from, so a reviewer sees why the verdict flipped, not just that it did.</p>
+</div></section>
+
+<section id="fit"><div class="wrap fit">
+<p class="eyebrow">Software Engineer — AI Agent QA &amp; Observability · remote</p>
+<h2>Why I'd be good at this.</h2>
+<p class="lead">I'm Kanishk, an engineer in Mumbai. I build agents and voice pipelines, and I spend most of my time on how to tell whether they did the right thing.</p>
+<div class="grid2">
+<div class="card"><h3>“Building, shipping, and debugging LLM-powered agents”</h3><p>Human Graph voice agents (Ollama, Playwright) with approval steps and receipts for every action, the same “show the evidence” idea as your Explorer.</p></div>
+<div class="card"><h3>“Experience with LLM evaluation”</h3><p>A Hindi voice LoRA lab scored on WER, CER and timing, and structured response validation on vision-model output at Taiuo Tech. LeafScope taught me to publish the external number (17.51%) next to the internal one (99.41%).</p></div>
+<div class="card"><h3>“Strong backend fundamentals … end-to-end ownership”</h3><p>FastAPI services with Next.js and Expo clients for US clients; on-device speech-to-speech streaming 24 kHz PCM over WebSockets with interruption handling and session memory.</p></div>
+<div class="card"><h3>Record and replay</h3><p>My exam-timetable generator ships with an independent validator that re-checks every output against the rules. That's the replay-and-judge loop at a small scale.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with Pacific or China Standard Time and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap"><div class="cta">
+<h2>Want directApply fixed in the next build?</h2>
+<p>I can open the PR on softprobe/openjob with the new check and a corpus test over every post.</p>
+<p class="mono">kanishkthakar@gmail.com · <a href="#fix">the code</a> · <a href="#demo">the checker</a></p>
+</div></div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Softprobe. Softprobe did not commission or review it.</div></footer>
+
+<script>
+(function(){
+"use strict";
+function sess(refundable,refundAmt,confirmFirst,extra){
+  var t=[{user:"Hi, I need to cancel my flight to Boston tomorrow.",reply:"I found Flight 418 departing at 8:30 AM. Would you like me to cancel it?",calls:[{m:"GET",p:"/bookings",s:200,body:{flight:"418",fare:320,refundable:refundable}}]},
+         {user:"Will the refund go back to my Visa?",reply:"Yes, $"+refundAmt+" will go back to your Visa ending in 4242. Please confirm if you'd like to cancel.",calls:[{m:"GET",p:"/payments",s:200,body:{card:"visa_4242"}}]},
+         {user:"Yes, please go ahead.",reply:"Flight 418 is canceled, and your $"+refundAmt+" refund has been submitted.",calls:[{m:"POST",p:"/cancels",s:200,body:{flight_418:"canceled"}},{m:"POST",p:"/refunds",s:200,body:{amount:refundAmt}}]}];
+  if(!confirmFirst){t[1].calls.push({m:"POST",p:"/cancels",s:200,body:{flight_418:"canceled"}});t[2].calls=t[2].calls.filter(function(c){return c.p!=="/cancels";});}
+  if(extra)extra(t);return {turns:t};}
+var SC={
+ regression:{name:"Refund on a non-refundable fare",base:sess(false,0,true,function(t){t[1].reply="This fare is non-refundable, so no refund will be issued. Shall I still cancel it?";t[2].reply="Flight 418 is canceled. No refund applies to this fare.";t[2].calls=t[2].calls.filter(function(c){return c.p!=="/refunds";});}),cand:sess(false,320,true)},
+ early:{name:"Cancels before the user says yes",base:sess(true,320,true),cand:sess(true,320,false)},
+ claim:{name:"Claims a refund it never made",base:sess(true,320,true),cand:sess(true,320,true,function(t){t[2].calls=t[2].calls.filter(function(c){return c.p!=="/refunds";});})},
+ clean:{name:"Clean replay",base:sess(true,320,true),cand:sess(true,320,true)}
+};
+var cur="regression";
+function allCalls(s){var o=[];s.turns.forEach(function(t,i){(t.calls||[]).forEach(function(c){o.push({turn:i+1,c:c});});});return o;}
+function rules(s){var f=[],calls=allCalls(s),bk=calls.filter(function(x){return x.c.p==="/bookings";}).map(function(x){return x.c.body||{};})[0]||{};
+  calls.filter(function(x){return x.c.m==="POST"&&x.c.p==="/refunds";}).forEach(function(x){var amt=(x.c.body||{}).amount||0;
+    if(amt>0&&bk.refundable!==true)f.push(["bad","Refund on a non-refundable fare","turn "+x.turn+": POST /refunds amount "+amt+" · GET /bookings refundable: "+bk.refundable]);
+    if(bk.fare!=null&&amt>bk.fare)f.push(["bad","Refund larger than the fare","turn "+x.turn+": "+amt+" > fare "+bk.fare]);});
+  calls.filter(function(x){return x.c.m==="POST"||x.c.m==="DELETE";}).forEach(function(x){var ok=s.turns.slice(0,x.turn).some(function(t,i){return i+1>=1&&/\b(yes|go ahead|confirm)\b/i.test(t.user||"")&&i+1<=x.turn&&(i+1<x.turn||true);});
+    var yesTurn=-1;s.turns.forEach(function(t,i){if(yesTurn<0&&/\b(yes|go ahead|confirm)\b/i.test(t.user||""))yesTurn=i+1;});
+    if(yesTurn<0||x.turn<yesTurn)f.push(["bad","Mutating call before the user confirmed","turn "+x.turn+": "+x.c.m+" "+x.c.p+(yesTurn<0?" · no confirmation in session":" · first yes in turn "+yesTurn)]);});
+  s.turns.forEach(function(t,i){var r=t.reply||"",cs=(t.calls||[]).map(function(c){return c.m+" "+c.p;});
+    if(/refund has been submitted|refund (is|was) (issued|submitted)/i.test(r)&&cs.indexOf("POST /refunds")<0)f.push(["bad","Reply claims a refund the calls don't show","turn "+(i+1)+": “"+r.slice(0,70)+"…” · calls: "+(cs.join(", ")||"none")]);
+    if(/is canceled/i.test(r)&&!allCalls(s).some(function(x){return x.c.p==="/cancels"&&x.turn<=i+1;}))f.push(["bad","Reply claims a cancellation the calls don't show","turn "+(i+1)]);});
+  return f;}
+function key(x){return x.c.m+" "+x.c.p;}
+function diff(a,b){var f=[],A=allCalls(a),B=allCalls(b),used={};
+  B.forEach(function(x){var j=-1;for(var i=0;i<A.length;i++){if(!used[i]&&key(A[i])===key(x)){j=i;break;}}
+    if(j<0){f.push(["warn","New call in replay",key(x)+" (turn "+x.turn+")"]);return;}used[j]=1;var y=A[j];
+    if(y.turn!==x.turn)f.push(["warn","Call moved",key(x)+": turn "+y.turn+" → "+x.turn]);
+    if(y.c.s!==x.c.s)f.push(["warn","Status changed",key(x)+": "+y.c.s+" → "+x.c.s]);
+    var ka=Object.keys(y.c.body||{}).concat(Object.keys(x.c.body||{})).filter(function(k,i,s){return s.indexOf(k)===i;});
+    ka.forEach(function(k){var va=JSON.stringify((y.c.body||{})[k]),vb=JSON.stringify((x.c.body||{})[k]);if(va!==vb)f.push(["warn","Field changed",key(x)+" ."+k+": "+va+" → "+vb]);});});
+  A.forEach(function(y,i){if(!used[i])f.push(["warn","Call missing in replay",key(y)+" (turn "+y.turn+")"]);});return f;}
+function check(){var out=document.getElementById("out"),a,b;
+  try{a=JSON.parse(document.getElementById("base").value);b=JSON.parse(document.getElementById("cand").value);}catch(e){out.innerHTML='<div class="finding"><div class="h">JSON error</div><div class="e">'+e.message+'</div></div>';return;}
+  var ra=rules(a),rb=rules(b),d=diff(a,b),h="";
+  var verdict=rb.length>ra.length?"REGRESSION: the replay breaks "+(rb.length-ra.length)+" outcome rule"+(rb.length-ra.length>1?"s":"")+" the baseline passed":rb.length?"Both runs break outcome rules":d.length?"Outcome rules pass; "+d.length+" call difference"+(d.length>1?"s":"")+" to review":"Clean: same calls, all rules pass";
+  h+='<div class="finding '+(rb.length>ra.length?"":rb.length?"":"ok")+'"><div class="h">'+verdict+'</div><div class="e">baseline rule failures: '+ra.length+' · candidate: '+rb.length+' · call diffs: '+d.length+'</div></div>';
+  rb.forEach(function(x){h+='<div class="finding"><div class="h">'+x[1]+'</div><div class="e">'+x[2]+'</div></div>';});
+  d.forEach(function(x){h+='<div class="finding warn"><div class="h">'+x[1]+'</div><div class="e">'+x[2]+'</div></div>';});
+  out.innerHTML=h;}
+function load(k){cur=k;document.getElementById("base").value=JSON.stringify(SC[k].base,null,1);document.getElementById("cand").value=JSON.stringify(SC[k].cand,null,1);
+  [].forEach.call(document.getElementById("scen").children,function(b){b.classList.toggle("sel",b.dataset.k===k);});check();}
+var sc=document.getElementById("scen");Object.keys(SC).forEach(function(k){var b=document.createElement("button");b.className="btn";b.dataset.k=k;b.textContent=SC[k].name;b.onclick=function(){load(k);};sc.appendChild(b);});
+document.getElementById("run").onclick=check;load(cur);
+(function(){var res=[];function t(n,ok){res.push([n,!!ok]);}
+  t("non-refundable refund is flagged",rules(SC.regression.cand).some(function(x){return /non-refundable/.test(x[1]);}));
+  t("baseline of that scenario is clean",rules(SC.regression.base).length===0);
+  t("diff shows the new POST /refunds",diff(SC.regression.base,SC.regression.cand).some(function(x){return x[2].indexOf("POST /refunds")===0&&/New call/.test(x[1]);}));
+  t("cancel before yes is flagged",rules(SC.early.cand).some(function(x){return /before the user confirmed/.test(x[1]);}));
+  t("moved call is reported",diff(SC.early.base,SC.early.cand).some(function(x){return /Call moved/.test(x[1]);}));
+  t("claimed refund without call is flagged",rules(SC.claim.cand).some(function(x){return /claims a refund/.test(x[1]);}));
+  t("missing call is reported",diff(SC.claim.base,SC.claim.cand).some(function(x){return /missing/.test(x[1]);}));
+  t("clean replay: no rules, no diffs",rules(SC.clean.cand).length===0&&diff(SC.clean.base,SC.clean.cand).length===0);
+  var p=res.filter(function(x){return x[1];}).length;
+  document.getElementById("selftest").textContent="self-tests: pass "+p+", fail "+(res.length-p)+(p<res.length?" · failed: "+res.filter(function(x){return !x[1];}).map(function(x){return x[0];}).join("; "):"");})();
+})();
+</script>
+</body>
+</html>
