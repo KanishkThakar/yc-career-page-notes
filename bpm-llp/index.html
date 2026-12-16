@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BPM’s UK homepage points its canonical at the US homepage · a job sample by Kanishk Thakar</title>
+<meta name="description" content="bpm.com/en-uk/uk/ sets rel=canonical to “/”, the US homepage, and all 21 pages in BPM’s US/UK hreflang pairs use “en-uk”, a region code Google ignores. A check with tests, a Rank Math fix, and an in-browser revenue schedule builder for the Full Stack Developer role.">
+<meta property="og:title" content="BPM’s UK homepage tells search engines it is the US homepage">
+<meta property="og:description" content="1 UK homepage with canonical “/”. 21 of 21 hreflang pages using “en-uk”. Check, fix, and a revenue schedule builder demo.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/bpm-llp/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#002589;--navy-d:#001a60;--cyan:#00A5E2;--cyan-l:#CDF2FF;--plum:#923384;--ink:#313131;--dim:#4D4D4D;--line:#ECECEC;--soft:#f5f8fc;--green:#0e7a4f;--red:#b3261e;--amber:#8a5a00;--head:Poppins,"Helvetica Neue",Helvetica,Roboto,Arial,sans-serif;--sans:Inter,"Helvetica Neue",Helvetica,Roboto,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 var(--sans);overflow-x:hidden}
+a{color:var(--navy);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+@media(min-width:700px){.wrap{padding:0 2.5rem}}
+.bar{background:var(--navy-d);color:#cfe0ff;font-size:12.5px;padding:.55rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}.bar b{color:#fff}
+header.hero{padding:3.4rem 0 2.8rem;background:var(--navy);color:#e8efff}
+.quote{font-size:.95rem;color:#cfe0ff;border-left:3px solid var(--cyan);padding:.2rem 0 .2rem .9rem;margin:0 0 1.6rem;max-width:46em}
+.quote q{color:#fff;font-weight:600}
+h1,h2,h3{font-family:var(--head)}
+h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.08;letter-spacing:-.02em;font-weight:700;color:#fff;margin:0 0 1.2rem;max-width:17em}
+h2{font-size:clamp(1.55rem,4.2vw,2.4rem);line-height:1.15;letter-spacing:-.01em;font-weight:700;color:var(--navy);margin:0 0 1rem}
+h3{font-size:1.05rem;font-weight:600;margin:0 0 .4rem;color:var(--navy)}
+.lede{font-size:1.08rem;max-width:45em;margin:0 0 1.6rem}
+.lede code{background:rgba(255,255,255,.12);color:#fff;padding:0 .25rem;border-radius:3px}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-flex;border-radius:9999px;padding:.75rem 1.5rem;font:600 .95rem var(--head);text-decoration:none;border:2px solid var(--cyan)}
+.btn.dark{background:var(--cyan);color:var(--navy-d)}.btn.light{background:transparent;color:#fff}
+.btn:hover{background:#fff;border-color:#fff;color:var(--navy)}
+section{padding:3rem 0;border-bottom:1px solid var(--line)}
+.kicker{text-transform:uppercase;font-size:.75rem;letter-spacing:.08em;color:var(--plum);font-weight:600;margin:0 0 .6rem}
+.ev{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:1rem 1.1rem;min-width:0}
+.card .n{font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.mono,code,pre{font-family:var(--mono);font-size:.84rem}code{overflow-wrap:anywhere}
+pre{background:#0b1736;color:#eef3ff;border-radius:.6rem;padding:1rem;overflow-x:auto;white-space:pre;max-width:100%}
+.bad{color:var(--red);font-weight:700}.good{color:var(--green);font-weight:700}.warn{color:var(--amber);font-weight:700}
+.tablewrap{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.9rem}.wide{min-width:36rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-weight:600;color:var(--navy)}
+details{border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;margin-top:1.4rem}
+summary{cursor:pointer;font-weight:600;color:var(--navy)}
+ul.tight{padding-left:1.2rem}ul.tight li{margin:.25rem 0}
+.demo{display:grid;gap:1.2rem}@media(min-width:900px){.demo{grid-template-columns:20rem 1fr}}
+.form{background:var(--soft);border-radius:.6rem;padding:1rem}
+label.f{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin:.7rem 0 .3rem;color:var(--navy)}
+input,select{width:100%;font:inherit;font-size:.95rem;border:1px solid #b9c6e6;border-radius:.4rem;padding:.5rem .6rem;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .6rem}
+.chip{font:inherit;font-size:.82rem;border:1px solid #b9c6e6;background:#fff;border-radius:9999px;padding:.3rem .8rem;cursor:pointer}
+.chip:hover{border-color:var(--navy)}
+.b2{font:600 .92rem var(--head);border:0;background:var(--navy);color:#fff;border-radius:9999px;padding:.6rem 1.2rem;cursor:pointer;margin-top:1rem}
+.b2:hover{background:var(--cyan);color:var(--navy-d)}
+.err{background:#fde8e7;color:var(--red);border-radius:.4rem;padding:.6rem .8rem;font-weight:600;margin:.4rem 0}
+.tests{font-family:var(--mono);font-size:.8rem;background:var(--soft);border-radius:.5rem;padding:.7rem .9rem}
+.sum{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));margin-bottom:.8rem}
+.sum .card b{display:block;font:600 1.15rem var(--head);color:var(--navy)}
+.fit{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.fit .card{border-top:3px solid var(--cyan)}
+.cta{background:var(--navy);color:#e8efff}.cta h2{color:#fff}.cta a{color:#fff}
+footer{padding:2rem 0 3rem;color:var(--dim);font-size:.88rem}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span><b>Independent engineering work sample</b> · not affiliated with BPM LLP</span><span>Kanishk Thakar · 16 Dec 2026 · for Full Stack Developer (Bengaluru / Remote)</span></div></div>
+
+<header class="hero"><div class="wrap">
+<p class="quote">The title of BPM’s UK homepage: <q>BPM UK | Tax, Audit, and Accounting Services in the UK</q>. The canonical tag in the same page’s head: <q>&lt;link rel="canonical" href="/" /&gt;</q></p>
+<h1>Your UK homepage tells search engines it is the US homepage.</h1>
+<p class="lede"><code>bpm.com/en-uk/uk/</code> sets its canonical URL to <code>/</code>, which resolves to <code>https://www.bpm.com/</code>, the US homepage. Every US/UK page pair on the site also labels the UK version <code>hreflang="en-uk"</code>. Google says it ignores “UK” in hreflang, because the ISO code for the United Kingdom is GB. I checked all 21 pages that carry hreflang, wrote a small checker with tests, and wrote the fix. For the role itself, I built a revenue schedule builder of the kind a NetSuite ARM / SuiteBilling client app needs: contract in, monthly schedule and deferred balance out, with checks that it ties out.</p>
+<div class="btns"><a class="btn dark" href="#demo">Try the revenue schedule builder</a><a class="btn light" href="#found">See the evidence</a></div>
+</div></header>
+
+<section aria-label="Live evidence"><div class="wrap">
+<p class="kicker">Live evidence · checked 16 Dec 2026, 19:55 and 20:10 IST</p>
+<div class="ev">
+<div class="card"><div class="n">1 of 4 · the UK homepage’s head</div><pre>GET https://www.bpm.com/en-uk/uk/ → 200
+&lt;html lang="en-uk"&gt;
+&lt;title&gt;BPM UK | Tax, Audit, and
+  Accounting Services in the UK
+&lt;link rel="canonical" href="/" /&gt;
+&lt;meta property="og:url" content="/" /&gt;</pre></div>
+<div class="card"><div class="n">2 of 4 · its hreflang pair</div><pre>&lt;link rel="alternate"
+  href="https://www.bpm.com/"
+  hreflang="en-us" /&gt;
+&lt;link rel="alternate"
+  href="https://www.bpm.com/en-uk/uk/"
+  hreflang="en-uk" /&gt;</pre></div>
+<div class="card"><div class="n">3 of 4 · count</div><p><span class="bad">21 of 21</span> pages that carry hreflang use <code>en-uk</code>. <span class="bad">1</span> UK page canonicalises to the US homepage, <span class="warn">1</span> (UK careers) has no canonical, <span class="warn">1</span> pair has no return link. The UK homepage and UK careers page are not in the sitemap (0 of 2,089 sitemap URLs).</p></div>
+<div class="card"><div class="n">4 of 4 · the check</div><pre>$ python3 check_hreflang.py &lt;18 seeds&gt;
+FAIL /en-uk/uk/: canonical points to
+  https://www.bpm.com/, but hreflang
+  lists this page as an alternate
+FAIL /en-uk/careers/: no canonical
+FAIL …payroll-audit/: no return link
+FAIL ×21 hreflang="en-uk" (use GB)
+21 pages checked, 24 problem(s)</pre></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>Twenty-one pages. One code Google ignores. One UK homepage pointing home to the US.</h2>
+<p>BPM’s site is in good shape. Every one of the 2,089 URLs in the sitemap returned 200 (10 through a redirect), all of them have a canonical, a meta description, one <code>h1</code>, an <code>og:image</code> and a <code>lang</code> attribute, and none of 11,577 images is missing an <code>alt</code> attribute. The security headers are solid too. The problem sits in the small part of the site that serves two countries.</p>
+<p>BPM has 11 US/UK page pairs (Rank Math on WordPress). The pairs are marked with hreflang so search engines can show UK readers the UK page and US readers the US page. Two things break that. First, every UK annotation says <code>en-uk</code>. Google’s hreflang guide says that using <q>EU, UN, or UK in hreflang annotations doesn’t have an effect on Google Search</q>; the code for the United Kingdom is <code>GB</code>. Second, the UK homepage at <code>/en-uk/uk/</code> declares <code>rel="canonical" href="/"</code> and <code>og:url "/"</code>, so it tells crawlers and link previews that the real page is the US homepage. Link previews that trust <code>og:url</code> can show it as the US homepage.</p>
+<p>The fix is small and doesn’t touch content: correct one canonical field, add one canonical, and change the code in the hreflang output from <code>en-uk</code> to <code>en-gb</code>.</p>
+<div class="tablewrap"><table class="wide">
+<thead><tr><th>Checked 16 Dec 2026</th><th>What the site serves</th><th>What it should serve</th></tr></thead>
+<tbody>
+<tr><td>Canonical on <code>/en-uk/uk/</code></td><td class="bad"><code>/</code> (US homepage)</td><td class="good"><code>https://www.bpm.com/en-uk/uk/</code></td></tr>
+<tr><td><code>og:url</code> on <code>/en-uk/uk/</code></td><td class="bad"><code>/</code></td><td class="good">same as canonical</td></tr>
+<tr><td>Canonical on <code>/en-uk/careers/</code></td><td class="warn">none</td><td class="good"><code>https://www.bpm.com/en-uk/careers/</code></td></tr>
+<tr><td>hreflang code for UK pages</td><td class="bad"><code>en-uk</code> on 21 of 21 pages</td><td class="good"><code>en-gb</code></td></tr>
+<tr><td><code>&lt;html lang&gt;</code> on UK pages</td><td class="warn"><code>en-uk</code> on 21 UK pages</td><td class="good"><code>en-GB</code></td></tr>
+<tr><td>Return link: US payroll-audit → UK payroll</td><td class="warn">UK payroll links back to US payroll-services instead</td><td class="good">one US partner per UK page, linked both ways</td></tr>
+<tr><td>UK homepage and UK careers in sitemap</td><td class="warn">0 of 2</td><td class="good">2 of 2</td></tr>
+<tr><td>Status of every page involved</td><td class="good">21 of 21 return 200</td><td class="good">no change</td></tr>
+</tbody></table></div>
+
+<details><summary>Full audit (all numbers, 16 Dec 2026)</summary>
+<ul class="tight">
+<li><b>Sitemaps:</b> robots.txt → <code>sitemap_index.xml</code>, 20 child sitemaps, 2,089 unique URLs fetched (concurrency 4). 2,089 of 2,089 ended in 200. 10 sitemap URLs redirect (8 old <code>/insights/…</code> posts → the <code>/resources/insights/</code> listing, 1 → a renamed post, 1 team profile → <code>/who-we-are/our-people/</code>). Sitemaps should list final URLs, so those 10 can be dropped or updated.</li>
+<li><b>Metadata:</b> 0 pages missing a canonical, 0 missing a description, 0 with an <code>h1</code> count other than 1, 0 missing <code>og:image</code>, 0 with <code>noindex</code>. Duplicate titles: 3 groups (“Trending Insights | BPM” on 9 URLs, 2 others on 2 URLs each). Duplicate descriptions: the same 3 groups.</li>
+<li><b>hreflang:</b> 18 sitemap pages plus 3 linked alternates = 21 pages; problems listed above. No <code>x-default</code> (optional; Google recommends one for language pickers).</li>
+<li><b>404 behaviour:</b> a made-up path returns a real 404. <code>/sitemap.xml</code> 301s to the index.</li>
+<li><b>Links:</b> 353 unique links on the home, careers, experienced-hires and contact pages. 341 return 200. The other 12 are preconnect origins (e.g. <code>fonts.gstatic.com</code> as a bare origin) or social sites that block scripts (Facebook 400, LinkedIn 503). No broken content links.</li>
+<li><b>Accessibility basics:</b> <code>lang</code> present on 2,089 of 2,089 pages; 0 of 11,577 images missing <code>alt</code> (some may be empty by design).</li>
+<li><b>Performance basics (home):</b> 326 KB HTML, 5 stylesheets, 28 script tags, 13 external scripts without <code>async</code>/<code>defer</code>. One stylesheet requests Barlow / Barlow Condensed from Google Fonts with an over-encoded URL (only Barlow 400 comes back), and no CSS rule on the page uses Barlow, so it is a render-blocking request that can be removed.</li>
+<li><b>Passive security headers:</b> HSTS with preload, <code>frame-ancestors 'self'</code>, X-Frame-Options SAMEORIGIN, Referrer-Policy, Permissions-Policy and nosniff are all set. No <code>/.well-known/security.txt</code> (404).</li>
+</ul>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Point the UK homepage at itself, and say GB.</h2>
+<p>For the canonical: in WordPress, open the UK homepage, go to Rank Math → Advanced, and clear the “Canonical URL” field that currently holds <code>/</code>. Rank Math then outputs the page’s own URL. Do the same check on <code>/en-uk/careers/</code>, which outputs no canonical at all. If the field is set from code, the filter below forces a self-canonical on the UK pages only.</p>
+<p>For the code: wherever the theme prints the alternates, change the UK value to <code>en-gb</code> and the <code>&lt;html lang&gt;</code> to <code>en-GB</code>. The snippet below does it at output time, so it works whatever plugin prints the tags. It leaves the US pages, the URLs and all content alone.</p>
+<pre>&lt;?php
+// mu-plugins/bpm-uk-locale.php
+// 1) UK pages: canonical and og:url must be the page itself.
+add_filter( 'rank_math/frontend/canonical', function ( $canonical ) {
+    $path = wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ) ?: '';
+    if ( str_starts_with( $path, '/en-uk/' ) ) {
+        return home_url( trailingslashit( $path ) );
+    }
+    return $canonical;
+} );
+add_filter( 'rank_math/opengraph/url', function ( $url ) {
+    return apply_filters( 'rank_math/frontend/canonical', $url );
+} );
+
+// 2) "UK" is not an ISO 3166-1 code. Use GB in hreflang and lang.
+add_filter( 'language_attributes', function ( $attrs ) {
+    return str_ireplace( 'lang="en-uk"', 'lang="en-GB"', $attrs );
+} );
+add_action( 'template_redirect', function () {
+    ob_start( function ( $html ) {
+        return str_ireplace( 'hreflang="en-uk"', 'hreflang="en-gb"', $html );
+    } );
+} );</pre>
+<p>Test run of the checker against fixtures that mimic each case:</p>
+<div class="tests">pass bad code en-uk flagged<br>pass en-gb passes<br>pass canonical to other page flagged<br>pass missing canonical flagged<br>pass missing return link flagged<br>pass x-default allowed<br>pass sitemap gap flagged<br><b>pass 7, fail 0</b></div>
+<p>After deploy, one command proves it (exit code 0 means clean):</p>
+<pre>python3 check_hreflang.py https://www.bpm.com/ https://www.bpm.com/careers/ https://www.bpm.com/services/tax/</pre>
+<p>Also worth doing while you are in there: add <code>/en-uk/uk/</code> and <code>/en-uk/careers/</code> to the sitemap, and make <code>/en-uk/services/payroll/</code> and the US payroll-audit page agree on one partner each.</p>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>A revenue schedule builder for a subscription contract.</h2>
+<p>The posting lists “ERP, financial applications, workflow automation, or NetSuite integrations” as a plus, and BPM’s NetSuite team is hiring for ARM and SuiteBilling work. This is the kind of small, testable piece a full-stack developer would build into a client tool: enter a contract, get the month-by-month revenue, the invoices, and the deferred revenue balance, with checks that it all ties out. It runs in your browser; nothing is sent anywhere.</p>
+<div class="demo">
+<form class="form" id="f" onsubmit="return false">
+<label class="f">Quick examples</label>
+<div class="chips">
+<button type="button" class="chip" data-ex="0">12-month SaaS, billed annually</button>
+<button type="button" class="chip" data-ex="1">Mid-month start, quarterly</button>
+<button type="button" class="chip" data-ex="2">Leap-year February</button>
+<button type="button" class="chip" data-ex="3">Bad input</button>
+</div>
+<label class="f" for="amt">Contract value (USD)</label><input id="amt" type="number" step="0.01" value="12000">
+<label class="f" for="st">Service start</label><input id="st" type="date" value="2026-01-01">
+<label class="f" for="en">Service end (inclusive)</label><input id="en" type="date" value="2026-12-31">
+<label class="f" for="bf">Billing</label>
+<select id="bf"><option value="upfront">Upfront</option><option value="annual" selected>Annual</option><option value="quarterly">Quarterly</option><option value="monthly">Monthly</option></select>
+<button class="b2" id="go" type="button">Build schedule</button>
+</form>
+<div>
+<div id="errs"></div>
+<div class="sum" id="sum"></div>
+<div class="tablewrap"><table id="tbl"><thead><tr><th>Period</th><th class="num">Days</th><th class="num">Revenue</th><th class="num">Invoiced</th><th class="num">Deferred balance</th></tr></thead><tbody></tbody></table></div>
+<div class="tests" id="chk" style="margin-top:.8rem"></div>
+</div>
+</div>
+<h3 style="margin-top:1.6rem">How it works</h3>
+<p>Revenue is recognised straight-line by day over the service period, so a contract that starts on the 15th gets a partial first month. Each month gets the rounded cumulative amount minus what was already recognised, so cents never drift and the total always equals the contract value. Invoices are dated from the service start every 1, 3 or 12 months (so a 12-month contract billed quarterly gets 4 invoices even when it spans 13 calendar months), with the last one absorbing any rounding. The deferred balance is invoiced minus recognised, month by month. Four checks run on every schedule, and a self-test suite (button below) runs 19 assertions, including leap-year February and invalid dates.</p>
+<button class="b2" id="selftest" type="button">Run self-tests</button>
+<div class="tests" id="st-out" style="margin-top:.6rem">Not run yet.</div>
+</div></section>
+
+<section><div class="wrap">
+<p class="kicker">Full Stack Developer · remote</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk Thakar, an engineer in Mumbai. I build full-stack products for US clients and like work where the output has to add up.</p>
+<div class="fit">
+<div class="card"><h3>React, TypeScript, Next.js, Node.js</h3><p>At Taiuo Tech I build client projects for US clients on FastAPI + Next.js + Expo, including skin-analysis workflows with photo-quality gates and structured response validation.</p></div>
+<div class="card"><h3>Unit, integration and end-to-end tests</h3><p>The checker on this page ships with fixture tests (pass 7, fail 0) and the demo with 19 self-tests. My NMIMS exam timetable generator (OR-Tools CP-SAT) has an independent validator that re-checks every schedule.</p></div>
+<div class="card"><h3>Databases and APIs</h3><p>PostgreSQL, SQL and FastAPI are my day-to-day stack. I design the schema and the API together and validate what comes back before it reaches the UI.</p></div>
+<div class="card"><h3>Workflow automation and financial data</h3><p>I built voice-agent workflows with approval steps and receipts (Human Graph), and spreadsheet ingestion for the timetable generator. The revenue schedule above is the same habit: totals must tie out.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>I can overlap with US or UK hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the UK canonical and hreflang fix shipped this week?</h2>
+<p>I can apply the fix, add the checker to your deploy, and clean up the 10 redirecting sitemap URLs.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/KanishkThakar">github.com/KanishkThakar</a></p>
+</div></section>
+
+<footer><div class="wrap">
+<p>Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with BPM LLP. BPM did not commission or review it.</p>
+</div></footer>
+
+<script>
+function days(a,b){return Math.round((b-a)/864e5)}
+function addMonths(d,n){return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+n,1))}
+function parse(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return new Date(NaN);const p=s.split('-').map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2]))}
+function iso(d){return d.toISOString().slice(0,10)}
+function build(c){
+  const errs=[];const start=parse(c.start),end=parse(c.end);
+  if(!(c.amount>0))errs.push('Contract value must be greater than 0.');
+  if(isNaN(start)||isNaN(end))errs.push('Dates must be valid (YYYY-MM-DD).');
+  else if(end<start)errs.push('Service end is before service start.');
+  if(errs.length)return{errs,rows:[]};
+  const endX=new Date(end.getTime()+864e5),total=days(start,endX),cents=Math.round(c.amount*100);
+  const rows=[];let cur=new Date(Date.UTC(start.getUTCFullYear(),start.getUTCMonth(),1)),done=0,alloc=0;
+  while(cur<endX){const nx=addMonths(cur,1),a=cur<start?start:cur,b=nx>endX?endX:nx,d=days(a,b);done+=d;const upto=Math.round(cents*done/total);rows.push({period:iso(cur).slice(0,7),days:d,rev:upto-alloc});alloc=upto;cur=nx}
+  const bills={},per={annual:12,quarterly:3,monthly:1}[c.billing]||0;
+  const dates=[];if(!per){dates.push(start)}else{for(let k=0;;k++){const d=new Date(Date.UTC(start.getUTCFullYear(),start.getUTCMonth()+k*per,start.getUTCDate()));if(d>end)break;dates.push(d)}}
+  {const n=dates.length;let g=0;dates.forEach((d,i)=>{const s=i===n-1?cents-g:Math.round(cents/n);g+=s;const p=iso(d).slice(0,7);bills[p]=(bills[p]||0)+s})}
+  let billed=0,rec=0;rows.forEach(r=>{r.bill=bills[r.period]||0;billed+=r.bill;rec+=r.rev;r.deferred=billed-rec});
+  return{errs,rows,total:cents,days:total};
+}
+function check(res){const s=res.rows.reduce((t,r)=>t+r.rev,0),b=res.rows.reduce((t,r)=>t+r.bill,0);
+  return[['Revenue sums to contract value',s===res.total],['Invoices sum to contract value',b===res.total],['Deferred balance ends at 0',res.rows.length>0&&res.rows[res.rows.length-1].deferred===0],['No negative revenue month',res.rows.every(r=>r.rev>=0)]]}
+const $=id=>document.getElementById(id);
+const fmt=c=>(c<0?'−':'')+'$'+(Math.abs(c)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const EX=[{amount:12000,start:'2026-01-01',end:'2026-12-31',billing:'annual'},{amount:10000,start:'2026-01-15',end:'2027-01-14',billing:'quarterly'},{amount:100,start:'2028-02-01',end:'2028-02-29',billing:'upfront'},{amount:5000,start:'2026-03-01',end:'2026-02-01',billing:'monthly'}];
+function render(){
+  const c={amount:parseFloat($('amt').value),start:$('st').value,end:$('en').value,billing:$('bf').value};
+  const r=build(c);const tb=document.querySelector('#tbl tbody');tb.innerHTML='';$('sum').innerHTML='';$('chk').innerHTML='';
+  $('errs').innerHTML=r.errs.map(e=>'<div class="err">'+e+'</div>').join('');
+  if(r.errs.length)return;
+  r.rows.forEach(x=>{const tr=document.createElement('tr');tr.innerHTML='<td>'+x.period+'</td><td class="num">'+x.days+'</td><td class="num">'+fmt(x.rev)+'</td><td class="num">'+(x.bill?fmt(x.bill):'')+'</td><td class="num">'+fmt(x.deferred)+'</td>';tb.appendChild(tr)});
+  $('sum').innerHTML='<div class="card"><span class="n">Service days</span><b>'+r.days+'</b></div><div class="card"><span class="n">Periods</span><b>'+r.rows.length+'</b></div><div class="card"><span class="n">Contract value</span><b>'+fmt(r.total)+'</b></div>';
+  $('chk').innerHTML=check(r).map(([n,ok])=>'<span class="'+(ok?'good':'bad')+'">'+(ok?'✓':'✗')+'</span> '+n).join('<br>');
+}
+document.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>{const e=EX[+b.dataset.ex];$('amt').value=e.amount;$('st').value=e.start;$('en').value=e.end;$('bf').value=e.billing;render()}));
+$('go').addEventListener('click',render);
+$('selftest').addEventListener('click',()=>{let p=0,f=0,out=[];const t=(n,c)=>{c?p++:(f++,out.push('FAIL '+n))};
+  let r=build(EX[0]);t('12 months',r.rows.length===12);t('Jan = 1019.18',r.rows[0].rev===101918);check(r).forEach(([n,ok])=>t(n,ok));
+  r=build(EX[1]);t('13 periods',r.rows.length===13);t('4 quarterly invoices',r.rows.filter(x=>x.bill>0).length===4);check(r).forEach(([n,ok])=>t(n,ok));
+  r=build({amount:999.99,start:'2026-02-10',end:'2026-03-09',billing:'monthly'});check(r).forEach(([n,ok])=>t(n,ok));
+  t('end before start rejected',build(EX[3]).errs.length===1);t('zero value rejected',build({amount:0,start:'2026-03-01',end:'2026-04-01',billing:'annual'}).errs.length===1);
+  r=build(EX[2]);t('leap Feb has 29 days',r.rows[0].days===29&&r.rows[0].rev===10000);
+  $('st-out').innerHTML=out.join('<br>')+(out.length?'<br>':'')+'<b>pass '+p+', fail '+f+'</b>'});
+render();
+</script>
+</body>
+</html>
