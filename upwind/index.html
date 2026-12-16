@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The README says "dry". The action reads "dry_run". · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Upwind's create-image-build-event-action documents a dry-run input the action does not have, prints the bearer token when dry run does work, and treats a failed login as a token. A fix, and an in-browser workflow validator.">
+<meta property="og:title" content="The README says &quot;dry&quot;. The action reads &quot;dry_run&quot;. · a job sample by Kanishk Thakar">
+<meta property="og:description" content="Three validation gaps in one Upwind GitHub Action, the patch, and a workflow input validator that runs in the browser.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/upwind/">
+<style>
+:root{--ink:#0b1026;--ink2:#3a4160;--muted:#6b7190;--bg:#f6f7fb;--card:#fff;--line:#dfe2ee;--brand:#4356f4;--brand2:#2b3bd1;--bad:#c4314b;--ok:#13805a;--warn:#a3620a;--code:#0f1430;--r:12px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+a{color:var(--brand2)}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.1rem}
+.flag{background:var(--ink);color:#c9cef0;font-size:.8rem;padding:.45rem 0;text-align:center}
+.flag b{color:#fff}
+header.hero{background:linear-gradient(160deg,#0b1026 0%,#18215a 70%,#2b3bd1 140%);color:#eef0ff;padding:3.2rem 0 2.6rem}
+.byline{font-size:.85rem;color:#aab1e6;margin:0 0 1.4rem}
+blockquote{margin:0 0 1.4rem;padding:.8rem 1rem;border-left:3px solid var(--brand);background:rgba(255,255,255,.06);border-radius:0 8px 8px 0;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#dfe3ff;overflow-x:auto}
+blockquote cite{display:block;font:12px/1.4 Inter,system-ui,sans-serif;color:#aab1e6;margin-top:.4rem;font-style:normal}
+h1{font-size:clamp(1.8rem,5vw,2.9rem);line-height:1.12;margin:.2rem 0 1rem;letter-spacing:-.02em}
+h1 code{font-size:.9em;color:#9fb0ff}
+.lede{max-width:46rem;color:#d6daf6}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{display:inline-block;padding:.7rem 1.15rem;border-radius:999px;font-weight:600;text-decoration:none;font-size:.95rem}
+.btn.p{background:var(--brand);color:#fff}
+.btn.s{border:1px solid #6f7be8;color:#e6e9ff}
+section{padding:2.6rem 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(1.4rem,3.6vw,2rem);line-height:1.2;margin:0 0 .8rem;letter-spacing:-.01em}
+h3{font-size:1.05rem;margin:1.4rem 0 .4rem}
+.kicker{font-size:.78rem;text-transform:uppercase;letter-spacing:.09em;color:var(--brand2);font-weight:700;margin:0 0 .4rem}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:.9rem 1rem;min-width:0}
+.ev .n{font-size:.75rem;color:var(--muted)}
+.ev pre{margin:.4rem 0 0}
+pre{background:var(--code);color:#e3e7ff;padding:.9rem 1rem;border-radius:10px;overflow-x:auto;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;margin:.6rem 0;max-width:100%}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em}
+p code,li code,td code{background:#e8ebfa;padding:.05em .3em;border-radius:4px;word-break:break-word}
+.del{color:#ff8fa3}.add{color:#7be0b0}.cm{color:#8b93c4}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:.6rem .75rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#eef0fb;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+.bad{color:var(--bad);font-weight:600}.ok{color:var(--ok);font-weight:600}.warn{color:var(--warn);font-weight:600}
+ol.list li,ul.list li{margin:.35rem 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:.8rem 1rem;margin-top:1rem}
+summary{cursor:pointer;font-weight:600}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+label{font-size:.82rem;font-weight:600;color:var(--ink2);display:block;margin-bottom:.25rem}
+textarea{width:100%;min-height:15rem;font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:10px;padding:.7rem;background:#fff;color:var(--ink);resize:vertical}
+.controls{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
+button{font:600 .9rem Inter,system-ui,sans-serif;border:0;border-radius:999px;padding:.6rem 1rem;background:var(--brand);color:#fff;cursor:pointer}
+button.s{background:#e8ebfa;color:var(--ink)}
+#out{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:.8rem 1rem;min-height:4rem}
+#out .row{padding:.35rem 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+#out .row:last-child{border-bottom:0}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;border-radius:4px;padding:.05rem .4rem;margin-right:.4rem;color:#fff}
+.tag.e{background:var(--bad)}.tag.w{background:var(--warn)}.tag.i{background:var(--ok)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem}
+.card h3{margin:0 0 .35rem}
+.cta{background:var(--ink);color:#eef0ff;border-bottom:0}
+.cta a{color:#a9b5ff}
+footer{padding:1.6rem 0 2.4rem;color:var(--muted);font-size:.85rem}
+.small{font-size:.86rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="flag"><b>Independent engineering work sample</b> · not affiliated with Upwind Security</div>
+
+<header class="hero"><div class="wrap">
+<p class="byline">Kanishk Thakar · 16 December 2026 · for Junior Cloud Security Validation Engineer (India, remote)</p>
+<blockquote>| `dry` | The execution mode of the action. Setting it to `'true'` simulates event creation without executing it. | `'false'` | `false` |<cite>README.md, line 11, upwindsecurity/create-image-build-event-action at tag v3</cite></blockquote>
+<h1>Set <code>dry: 'true'</code> like the README says. The event still gets created.</h1>
+<p class="lede">The README of Upwind's <code>create-image-build-event-action</code> documents an input called <code>dry</code>. The action only reads <code>dry_run</code>. When dry run does work, it prints the full curl command, bearer token included, to the job log. And a failed login is not caught, because <code>jq -r</code> turns a missing token into the word <code>null</code>. I wrote the patch for all three, and for the role itself I built a workflow validator that checks a <code>with:</code> block against an <code>action.yml</code> and scans a job log for tokens. It runs in your browser.</p>
+<div class="btns"><a class="btn p" href="#demo">Try the workflow validator</a><a class="btn s" href="#found">See the evidence</a></div>
+</div></header>
+
+<main>
+<section><div class="wrap">
+<p class="kicker">Live evidence · checked 16 Dec 2026, tag v3 = commit 3099fc1</p>
+<div class="strip">
+<div class="ev"><div class="n">1 of 3 · README.md line 11</div><pre>| `dry` | ...simulates event creation... | `'false'`</pre></div>
+<div class="ev"><div class="n">1 of 3 · action.yml lines 4–7, 51–52</div><pre>inputs:
+  dry_run:
+    default: 'false'
+...
+    DRY_RUN: ${{ inputs.dry_run }}</pre></div>
+<div class="ev"><div class="n">2 of 3 · entrypoint.sh lines 66, 70–72</div><pre>--header \"Authorization: Bearer $ACCESS_TOKEN\"
+if [ "${DRY_RUN}" == "true" ]; then
+    echo "[DRY_RUN]: The cURL command is:"
+    echo "${CURL_CMD}"</pre></div>
+<div class="ev"><div class="n">3 of 3 · entrypoint.sh lines 20–21</div><pre>ACCESS_TOKEN=$(echo "$response" | jq -r '.access_token')
+if [ -z "$ACCESS_TOKEN" ]; then
+
+$ echo '{"error":"access_denied"}' | jq -r .access_token
+null</pre></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>One README, one action.yml, one 90-line script. Three gaps.</h2>
+<p>I started where a customer starts: the README's Inputs table and Usage block, then the tag it tells you to pin (<code>@v3</code>). I compared every documented input with the inputs <code>action.yml</code> declares, then read <code>entrypoint.sh</code> to see what each one does.</p>
+<ol class="list">
+<li><b>The dry-run switch has two names.</b> The README table lists <code>dry</code>. <code>action.yml</code> declares <code>dry_run</code> and maps only that to <code>DRY_RUN</code>. GitHub Actions does not pass undeclared inputs to the action; it logs a warning ("Unexpected input(s) 'dry'") and moves on. So <code>DRY_RUN</code> stays <code>'false'</code> and the step POSTs a real <code>image_build</code> event to <code>/v1/organizations/&lt;org&gt;/events</code>. 9 of the 10 documented inputs match. This is the one that is meant to make the action safe to try.</li>
+<li><b>Dry run prints the bearer token.</b> When <code>dry_run: 'true'</code> is used, the script still fetches a real OAuth token first, then echoes the whole curl command, including <code>Authorization: Bearer $ACCESS_TOKEN</code>. GitHub masks values stored as secrets, but this token is created at run time and never passed to <code>::add-mask::</code>, so it appears in plain text in the job log. On a public repository, anyone can read that log until the token expires.</li>
+<li><b>A failed login is treated as a token.</b> If the auth endpoint answers with an error body, <code>jq -r '.access_token'</code> prints the string <code>null</code>, which is not empty. The <code>-z</code> check passes, the script logs "Successfully obtained access token." and sends <code>Authorization: Bearer null</code>. The user then sees a curl failure from the events call, not the real cause.</li>
+</ol>
+<p class="small">Smaller things from the same read: the payload is built by pasting values into a JSON string and then run through <code>eval</code> inside single quotes, so an image name or username that contains <code>'</code> or <code>"</code> breaks the request. The README says "build even" twice where it means "build event". The two shift-left action READMEs pin <code>docker/setup-buildx-action@v1</code> and tell users to pin Upwind's actions to <code>@main</code>.</p>
+
+<div class="tbl"><table>
+<thead><tr><th>Checked 16 Dec 2026</th><th>What the docs say / what you get</th><th>What it should be</th></tr></thead>
+<tbody>
+<tr><td>Dry-run input name</td><td class="bad"><code>dry</code> in README; <code>dry_run</code> in action.yml</td><td class="ok">One name, plus an alias for the old one</td></tr>
+<tr><td><code>dry: 'true'</code> from the README</td><td class="bad">Ignored with a warning; real event created</td><td class="ok">No request sent</td></tr>
+<tr><td>Dry-run log output</td><td class="bad">Full bearer token in the log</td><td class="ok"><code>Bearer ***</code>; token masked</td></tr>
+<tr><td>Auth endpoint returns an error</td><td class="bad">"Successfully obtained access token." then <code>Bearer null</code></td><td class="ok">Fails at once with the auth error</td></tr>
+<tr><td>Image or user name with <code>'</code></td><td class="warn">Shell quoting breaks</td><td class="ok">JSON built by <code>jq --arg</code>, no <code>eval</code></td></tr>
+<tr><td>Documented inputs that match action.yml</td><td>9 of 10</td><td>10 of 10</td></tr>
+</tbody></table></div>
+
+<details><summary>Full audit (what else I checked, with denominators)</summary>
+<h3>GitHub Actions (upwindsecurity org, public repos)</h3>
+<ul class="list">
+<li>3 of 3 Upwind GitHub Actions read: <code>create-image-build-event-action</code>, <code>shiftleft-create-image-scan-event-action</code>, <code>shiftleft-create-image-publish-event-action</code>.</li>
+<li>Documented inputs vs declared inputs: build-event 9 of 10 match (<code>dry</code>/<code>dry_run</code>); scan-event 29 of 30 declared inputs documented (<code>debug</code> is declared but not in the table); publish-event 9 of 9.</li>
+<li>Pins in README examples: <code>@main</code> used 10 times across the two shift-left READMEs; <code>docker/setup-buildx-action@v1</code> in 2 of 3 READMEs, while the scan README's own multi-arch example already uses <code>@v3</code>.</li>
+<li>Tags on build-event: v1, v2, v3; v3 points at the latest commit (3099fc1, 26 Nov 2024).</li>
+</ul>
+<h3>docs.upwind.io</h3>
+<ul class="list">
+<li>Sitemap lists 868 URLs. The docs are behind an Auth0 sign-in (the bundle includes auth0-spa-js), so I did not try to read them.</li>
+<li>5 of 5 paths I fetched (two sitemap pages, <code>/robots.txt</code>, <code>/404.html</code>, a made-up path) returned the same 1,287-byte HTML shell with status 200, an empty <code>&lt;title&gt;</code> and <code>x-cache: Error from cloudfront</code>. That means there is no real robots.txt and unknown paths do not return 404. With docs that are private by design, the public sitemap of 868 URLs is the only thing crawlers see.</li>
+<li>Headers on that shell are solid: HSTS with preload, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy: no-referrer</code>, <code>nosniff</code>. No Content-Security-Policy header.</li>
+</ul>
+<h3>www.upwind.io and the job post</h3>
+<ul class="list">
+<li>www.upwind.io answers non-browser clients with a Vercel security checkpoint (HTTP 429), so I did not audit the marketing site.</li>
+<li>Job post (Comeet A9.F58): updated 16 Dec 2026 09:55 UTC, location India, <code>is_remote: true</code>, workplace type Remote. The listing loads from Comeet's public careers widget.</li>
+</ul>
+<p class="small">All checks were passive reads of public files and public pages. I did not send requests to Upwind's API or auth endpoints.</p>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Accept both names, mask the token, fail on <code>null</code>.</h2>
+<p>The patch keeps <code>dry_run</code> as the real input and adds <code>dry</code> as a deprecated alias, so workflows written from the README start doing what they say. The README row is renamed. The token is masked the moment it exists, and dry run prints a redacted command.</p>
+<p>It leaves the API call, the payload fields and the defaults alone. The JSON is now built with <code>jq -n --arg</code>, so quotes in names are escaped, and curl is called directly instead of through <code>eval</code>.</p>
+<pre><span class="cm"># action.yml</span>
+inputs:
+  dry_run:
+    default: 'false'
+<span class="add">+ dry:
++   description: Deprecated alias for dry_run (the name the README used).
++   required: false</span>
+...
+  env:
+<span class="del">-   DRY_RUN: ${{ inputs.dry_run }}</span>
+<span class="add">+   DRY_RUN: ${{ inputs.dry == 'true' &amp;&amp; 'true' || inputs.dry_run }}</span>
+
+<span class="cm"># entrypoint.sh</span>
+<span class="del">-   ACCESS_TOKEN=$(echo "$response" | jq -r '.access_token')
+-   if [ -z "$ACCESS_TOKEN" ]; then</span>
+<span class="add">+   ACCESS_TOKEN=$(printf '%s' "$response" | jq -r '.access_token // empty')
++   if [ -z "$ACCESS_TOKEN" ]; then
++       echo "Error: Unable to obtain access token: $(printf '%s' "$response" | jq -r '.error_description // .error // "no access_token in response"')"
++       exit 1
++   fi
++   echo "::add-mask::${ACCESS_TOKEN}"</span>
+
+<span class="add">+   JSON_PAYLOAD=$(jq -n --arg image "$IMAGE" --arg sha "$GITHUB_SHA" \
++     --arg repo "https://github.com/${GITHUB_REPOSITORY}.git" --arg branch "$GITHUB_REF_NAME" \
++     --arg image_sha "$IMAGE_SHA" --arg user "${USERNAME:-}" --arg pr "${PULL_REQUEST_ID:-}" \
++     --arg t "$(date -u +'%Y-%m-%dT%H:%M:%SZ')" '
++     {type:"image_build",reporter:"github_actions",data:({image:$image,commit_sha:$sha,
++       repository:$repo,branch:$branch,image_sha:$image_sha,build_time:$t}
++       + (if $pr  != "" then {pull_request_ids:[($pr|tonumber)]} else {} end)
++       + (if $user != "" then {user:$user} else {} end))}')
++   URL="${UPWIND_API_ENDPOINT}/v1/organizations/${UPWIND_ORGANIZATION_ID}/events"
++   if [ "${DRY_RUN:-false}" = "true" ]; then
++       echo "[DRY_RUN] POST $URL"
++       echo "[DRY_RUN] Authorization: Bearer ***"
++       printf '%s\n' "$JSON_PAYLOAD"
++   else
++       response=$(curl -fsSL "$URL" -X POST -w '\n%{http_code}' \
++         -H "Content-Type: application/json" -H "Authorization: Bearer ${ACCESS_TOKEN}" \
++         --data "$JSON_PAYLOAD")</span>
+       ...
+
+<span class="cm"># README.md</span>
+<span class="del">- | `dry`     | The execution mode of the action. ...</span>
+<span class="add">+ | `dry_run` | The execution mode of the action. ... (`dry` still works, deprecated)</span></pre>
+<p>The validator below runs the same checks a CI job would: it reads <code>action.yml</code> and a workflow step, then reports unknown inputs, missing required inputs and loose pins. Its self-tests run when the page loads:</p>
+<pre id="selftest">running…</pre>
+<p class="small">One command to prove the README fix after release: <code>curl -s https://raw.githubusercontent.com/upwindsecurity/create-image-build-event-action/main/README.md | grep -c '`dry_run`'</code> should print 1 or more.</p>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>A workflow validator for Upwind's actions.</h2>
+<p>The role is about writing and validating Python automation for cloud and container security tests, and adding validation to CI/CD. This tool covers a small slice of that: paste an <code>action.yml</code> and a workflow step, and it lists unknown inputs, missing required inputs, mutable pins and outdated majors. Paste a job log and it finds bearer tokens, JWTs and client secrets before you share the log. It starts loaded with Upwind's own build-event action and the README's dry-run example.</p>
+<div class="demo">
+<div><label for="act">action.yml</label><textarea id="act" spellcheck="false"></textarea></div>
+<div><label for="wf">Workflow step (the <code>uses:</code> / <code>with:</code> block)</label><textarea id="wf" spellcheck="false"></textarea></div>
+</div>
+<div style="margin-top:.9rem"><label for="log">Job log to scan (optional)</label><textarea id="log" spellcheck="false" style="min-height:7rem"></textarea></div>
+<div class="controls"><button id="run">Validate</button><button class="s" id="ex2">Load the scan action example</button><button class="s" id="clr">Clear</button></div>
+<div id="out" aria-live="polite"></div>
+<p class="small"><b>How it works.</b> A small YAML reader (enough for action manifests and step blocks: maps, scalars, quoted strings, block scalars) builds the list of declared inputs with their <code>required</code> and <code>default</code> values. The step's <code>with:</code> keys are compared with it, and the <code>uses:</code> refs are checked for <code>@main</code>/<code>@master</code> and known old majors. The log scanner matches <code>Bearer</code> headers, JWT-shaped strings and <code>client_secret=</code> pairs, and prints them redacted. Nothing leaves the page.</p>
+</div></section>
+
+<section><div class="wrap">
+<p class="kicker">Junior Cloud Security Validation Engineer · remote</p>
+<h2>Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai. Most of what I build is automation that checks its own output before anyone relies on it.</p>
+<div class="cards">
+<div class="card"><h3>Develop and validate automation scripts in Python</h3><p>My NMIMS exam timetable generator uses OR-Tools CP-SAT, and I wrote a separate validator that re-checks every schedule it produces, because the solver passing is not proof the timetable is right.</p></div>
+<div class="card"><h3>Contribute to CI/CD pipelines for validation</h3><p>At Taiuo Tech I built the photo-quality gates and structured response validation for skin-analysis workflows (FastAPI + Next.js + Expo), so bad inputs and malformed model output are rejected before they reach a user.</p></div>
+<div class="card"><h3>Linux, networking, Docker</h3><p>Python, Docker and FastAPI services are my daily tools, and my on-device voice pipeline streams 24 kHz PCM over WebSockets, which taught me to debug at the socket and byte level. Kubernetes and eBPF I'd be learning on the job.</p></div>
+<div class="card"><h3>Read the code, not just the docs</h3><p>This page is an example: the bugs above came from comparing what the README promises with what the script does, line by line, and writing down the exact lines.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>I can overlap with Israel, EU or US hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the <code>dry_run</code> fix shipped this week?</h2>
+<p>I can open the pull request for the build-event action (alias, token masking, <code>jq</code> payload, README), and add an input-drift check to the other two actions' CI.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/KanishkThakar">github.com/KanishkThakar</a> · <a href="https://github.com/upwindsecurity/create-image-build-event-action">the action on GitHub</a></p>
+</div></section>
+</main>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 December 2026. Not affiliated with Upwind Security. Upwind Security did not commission or review it.</div></footer>
+
+<script>
+(function(){
+// ---------- tiny YAML reader (maps, scalars, quotes, block scalars, simple lists) ----------
+function stripComment(s){let q=null;for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c===q)q=null;continue}if(c==='"'||c==="'"){q=c;continue}if(c==='#'&&(i===0||/\s/.test(s[i-1])))return s.slice(0,i)}return s}
+function scalar(v){v=v.trim();if(v==='')return null;if((v[0]==='"'&&v.endsWith('"'))||(v[0]==="'"&&v.endsWith("'")))return v.slice(1,-1);if(v==='true')return true;if(v==='false')return false;return v}
+function parseYAML(text){
+  const lines=text.replace(/\t/g,'  ').split(/\r?\n/);
+  const root={};const stack=[{ind:-1,obj:root}];
+  for(let i=0;i<lines.length;i++){
+    const raw=stripComment(lines[i]);if(!raw.trim())continue;
+    const ind=raw.match(/^ */)[0].length;let line=raw.trim();
+    while(stack.length>1&&ind<=stack[stack.length-1].ind)stack.pop();
+    let parent=stack[stack.length-1].obj;
+    if(line.startsWith('- ')){ // list item
+      if(!Array.isArray(parent.__list))parent.__list=[];
+      const rest=line.slice(2);const m=rest.match(/^([\w.\/-]+):\s*(.*)$/);
+      if(m){const o={};o[m[1]]=scalar(m[2]);parent.__list.push(o);stack.push({ind:ind,obj:o})}
+      else parent.__list.push(scalar(rest));
+      continue}
+    const m=line.match(/^([\w.\/-]+)\s*:\s*(.*)$/);if(!m)continue;
+    const k=m[1],v=m[2];
+    if(v===''){const o={};parent[k]=o;stack.push({ind:ind,obj:o})}
+    else if(v==='|'||v==='>'||v==='>-'||v==='|-'){let buf=[];while(i+1<lines.length&&(lines[i+1].trim()===''||lines[i+1].match(/^ */)[0].length>ind)){buf.push(lines[++i].trim())}parent[k]=buf.join(v[0]==='>'?' ':'\n').trim()}
+    else parent[k]=scalar(v);
+  }
+  return root}
+// find every step (anything with "uses") in a parsed workflow / fragment
+function findSteps(o,acc){acc=acc||[];if(!o||typeof o!=='object')return acc;if(o.uses)acc.push(o);for(const k in o){const v=o[k];if(Array.isArray(v))v.forEach(x=>findSteps(x,acc));else if(v&&typeof v==='object')findSteps(v,acc)}return acc}
+const OLD={'docker/setup-buildx-action':3,'docker/setup-qemu-action':3,'actions/checkout':4,'github/codeql-action/upload-sarif':3,'docker/login-action':3,'docker/build-push-action':5};
+function validate(actionText,wfText){
+  const out=[];const a=parseYAML(actionText);const inputs=a.inputs||{};const names=Object.keys(inputs);
+  if(!names.length)out.push(['w','No inputs found in action.yml.']);
+  const steps=findSteps(parseYAML(wfText));
+  if(!steps.length){out.push(['e','No step with "uses:" found in the workflow text.']);return out}
+  steps.forEach(st=>{
+    const uses=String(st.uses);const ref=uses.split('@')[1]||'';const repo=uses.split('@')[0];
+    if(!ref)out.push(['e',uses+': no ref. Pin a tag or a commit SHA.']);
+    else if(/^(main|master|HEAD)$/.test(ref))out.push(['w',uses+': pinned to a moving branch. Use a release tag or a full commit SHA.']);
+    const mj=(ref.match(/^v(\d+)/)||[])[1];if(OLD[repo]&&mj&&+mj<OLD[repo])out.push(['w',uses+': v'+mj+' is old; v'+OLD[repo]+' or newer exists.']);
+    const isTarget=names.length&&!/^(actions|docker|github)\//.test(repo);
+    if(!isTarget)return;
+    const w=st.with||{};const keys=Object.keys(w).filter(k=>k!=='__list');
+    keys.forEach(k=>{if(!names.includes(k)){const near=names.find(n=>n.startsWith(k)||k.startsWith(n)||lev(n,k)<=2);out.push(['e',uses+': input "'+k+'" is not declared in action.yml, so GitHub ignores it'+(near?' (did you mean "'+near+'"?)':'')+'.'])}});
+    names.forEach(n=>{const d=inputs[n]||{};if((d.required===true||d.required==='true')&&d.default==null&&!keys.includes(n))out.push(['e',uses+': required input "'+n+'" is missing.'])});
+    keys.forEach(k=>{if(/secret|password|token/i.test(k)&&w[k]&&!/\$\{\{\s*secrets\./.test(String(w[k])))out.push(['w',uses+': "'+k+'" is a literal value. Use ${{ secrets.* }}.'])});
+    if(!out.some(r=>r[1].startsWith(uses)))out.push(['i',uses+': '+keys.length+' inputs, all declared; required inputs present.']);
+  });
+  return out}
+function lev(a,b){const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];for(let j=1;j<=b.length;j++)m[i][j]=i?Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1)):j}return m[a.length][b.length]}
+function scanLog(t){const hits=[];const res=[
+  [/Bearer\s+([A-Za-z0-9._~+\/=-]{8,})/g,'Bearer token'],
+  [/\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{6,}/g,'JWT'],
+  [/client_secret=([^&\s"']{6,})/g,'client_secret value']];
+  res.forEach(([re,name])=>{let m;re.lastIndex=0;while((m=re.exec(t))){const v=m[1]||m[0];if(v==='***'||v==='null')continue;hits.push(name+' on line '+(t.slice(0,m.index).split('\n').length)+': '+v.slice(0,4)+'…'+v.slice(-2)+' ('+v.length+' chars)')}});
+  return hits}
+// ---------- examples ----------
+const ACTION=`name: Upwind Create Image Build Event
+description: Create an image build event in Upwind.
+inputs:
+  dry_run:
+    description: The execution mode of the action. Setting it to 'true' simulates event creation without executing it.
+    default: 'false'
+    required: false
+  image:
+    description: The image associated with the build event.
+    required: true
+  image_sha:
+    description: The image SHA associated with the build event.
+    required: true
+  pull_request_id:
+    required: false
+  username:
+    required: false
+  upwind_api_endpoint:
+    default: https://api.upwind.io
+    required: false
+  upwind_auth_endpoint:
+    default: https://auth.upwind.io
+    required: false
+  upwind_client_id:
+    required: true
+  upwind_client_secret:
+    required: true
+  upwind_organization_id:
+    required: true
+runs:
+  using: docker
+  image: Dockerfile`;
+const STEP=`steps:
+  - name: Create Image Build Event (dry run, as the README describes)
+    uses: upwindsecurity/create-image-build-event-action@v3
+    with:
+      dry: 'true'
+      image: "my-org/api:1.4.2"
+      image_sha: "sha256:5f1c"
+      upwind_client_id: \${{ secrets.UPWIND_CLIENT_ID }}
+      upwind_client_secret: \${{ secrets.UPWIND_CLIENT_SECRET }}
+      upwind_organization_id: \${{ secrets.UPWIND_ORGANIZATION_ID }}`;
+const LOG=`Warning: Unexpected input(s) 'dry', valid inputs are ['dry_run', 'image', 'image_sha', ...]
+Successfully obtained access token.
+[DRY_RUN]: The cURL command is:
+curl -fsSL "https://api.upwind.io/v1/organizations/org-123/events" --request POST --header "Authorization: Bearer EXAMPLEtokenNOTREAL0123456789abcdef"`;
+const SCAN_ACTION=`name: Upwind Security Image Scanning
+inputs:
+  upwind_client_id:
+    required: true
+  upwind_client_secret:
+    required: true
+  docker_image:
+    required: true
+  pull_image:
+    default: true
+  output_json:
+    default: "output.json"
+  debug:
+    required: false`;
+const SCAN_STEP=`steps:
+  - uses: docker/setup-buildx-action@v1
+  - uses: upwindsecurity/shiftleft-create-image-scan-event-action@main
+    with:
+      upwind_client_id: \${{ secrets.UPWIND_CLIENT_ID }}
+      upwind_client_secret: \${{ secrets.UPWIND_CLIENT_SECRET }}
+      docker_image: my-org/api:1.4.2`;
+// ---------- UI ----------
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function run(){const r=validate($('act').value,$('wf').value);const L=$('log').value.trim()?scanLog($('log').value):[];
+  let h=r.map(([t,m])=>'<div class="row"><span class="tag '+t+'">'+({e:'ERROR',w:'WARN',i:'OK'}[t])+'</span>'+esc(m)+'</div>').join('');
+  if($('log').value.trim())h+=L.length?L.map(x=>'<div class="row"><span class="tag e">LEAK</span>'+esc(x)+'</div>').join(''):'<div class="row"><span class="tag i">LOG</span>No tokens found in the log.</div>';
+  $('out').innerHTML=h}
+$('act').value=ACTION;$('wf').value=STEP;$('log').value=LOG;
+$('run').onclick=run;
+$('ex2').onclick=()=>{$('act').value=SCAN_ACTION;$('wf').value=SCAN_STEP;$('log').value='';run()};
+$('clr').onclick=()=>{$('act').value='';$('wf').value='';$('log').value='';$('out').innerHTML=''};
+run();
+// ---------- self-tests ----------
+const T=[];function t(name,ok){T.push([name,!!ok])}
+const r1=validate(ACTION,STEP);
+t('README dry-run example: "dry" flagged as undeclared',r1.some(x=>x[0]==='e'&&/"dry" is not declared/.test(x[1])));
+t('suggests "dry_run"',r1.some(x=>/did you mean "dry_run"/.test(x[1])));
+const r2=validate(ACTION,STEP.replace("dry: 'true'","dry_run: 'true'"));
+t('dry_run accepted, no errors',!r2.some(x=>x[0]==='e'));
+const r3=validate(ACTION,STEP.replace(/\n\s+image_sha:.*$/m,''));
+t('missing required image_sha reported',r3.some(x=>/required input "image_sha"/.test(x[1])));
+const r4=validate(SCAN_ACTION,SCAN_STEP);
+t('@main pin warned',r4.some(x=>/moving branch/.test(x[1])));
+t('setup-buildx-action@v1 warned as old',r4.some(x=>/v1 is old/.test(x[1])));
+const r5=validate(ACTION,STEP.replace('${{ secrets.UPWIND_CLIENT_SECRET }}','abc123literal'));
+t('literal client secret warned',r5.some(x=>/literal value/.test(x[1])));
+t('bearer token found in log',scanLog(LOG).some(x=>/Bearer token/.test(x)));
+t('redacted log is clean',scanLog('Authorization: Bearer ***\nBearer null').length===0);
+t('JWT found',scanLog('x eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U').length===1);
+const pass=T.filter(x=>x[1]).length;
+$('selftest').textContent=T.map(([n,o])=>(o?'pass ':'FAIL ')+n).join('\n')+'\n\npass '+pass+', fail '+(T.length-pass);
+window.__selftest={pass:pass,fail:T.length-pass};
+})();
+</script>
+</body>
+</html>
