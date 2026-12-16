@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Add DeepReel to a home screen and the icon is a 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="12 of 17 icon and manifest references on deepreel.com return 404, including the apple-touch-icon on every page and all four PNG app icons. A check, the fix, and a validator for LLM-generated video scene plans for the Software Engineer role.">
+<meta property="og:title" content="DeepReel: 12 of 17 icon and manifest references are 404">
+<meta property="og:description" content="The web manifest and the head point at icons, screenshots and a shortcut that don't exist. Check, fix, and a scene-plan validator.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/deepreel/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0b;--card:#171717;--card2:#212121;--fg:#fafafa;--dim:#a3a3a3;--line:#262626;--orange:#ff6a2f;--orange2:#ff8a5c;--ok:#4ade80;--bad:#ff7a6b;--sans:Inter,system-ui,sans-serif;--disp:"Inter Tight",Inter,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 var(--sans);overflow-x:hidden}
+a{color:var(--orange2);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+@media(min-width:700px){.wrap{padding:0 2.5rem}}
+.bar{border-bottom:1px solid var(--line);color:var(--dim);font:12.5px/1.5 var(--sans);padding:.6rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.4rem 0 3rem;background:radial-gradient(60rem 22rem at 80% -10%,rgba(255,106,47,.18),transparent)}
+h1,h2{font-family:var(--disp);font-weight:700;margin:0;letter-spacing:-.025em}
+h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.1;margin:.4rem 0 1.1rem}
+h2{font-size:clamp(1.45rem,3.6vw,2.15rem);line-height:1.2;margin:0 0 .9rem}
+h3{font:600 1rem/1.4 var(--sans);margin:0 0 .35rem}
+.tag{display:inline-block;background:rgba(255,106,47,.12);color:var(--orange2);padding:3px 12px;border-radius:999px;font:500 11px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;margin:0 0 1rem}
+blockquote{margin:0 0 1.4rem;padding:1rem 1.2rem;border-left:3px solid var(--orange);background:var(--card);border-radius:0 16px 16px 0;font:13px/1.6 var(--mono);overflow-wrap:anywhere}
+blockquote cite{display:block;font:normal .8rem var(--sans);color:var(--dim);margin-top:.4rem}
+.lead{font-size:1.05rem;max-width:48rem;color:#d4d4d4}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;padding:.7rem 1.3rem;background:var(--orange);color:#111;font:600 .92rem var(--sans);text-decoration:none;border:1px solid var(--orange);border-radius:999px;cursor:pointer}
+.btn.line{background:transparent;color:var(--fg);border-color:#404040}
+section{padding:3rem 0;border-top:1px solid var(--line)}
+.strip{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;min-width:0}
+.card .n{font:500 11px/1.4 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.04em}
+.shot{font:12.5px/1.65 var(--mono);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:.7rem .8rem;overflow-wrap:anywhere;margin:.55rem 0 0}
+.bad{color:var(--bad);font-weight:600}.good{color:var(--ok);font-weight:600}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+pre{background:var(--card);border:1px solid var(--line);color:var(--fg);padding:1rem;overflow-x:auto;font:12.5px/1.6 var(--mono);border-radius:12px;max-width:100%;margin:1rem 0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:16px;margin:1rem 0;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:34rem}
+th,td{text-align:left;padding:.55rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--dim)}
+details{border:1px solid var(--line);border-radius:16px;padding:.8rem 1.1rem;margin:1rem 0;background:var(--card)}
+summary{cursor:pointer;font-weight:600}
+details li{margin:.3rem 0}
+.grid2{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));margin-top:1rem}
+.grid2>div{min-width:0}
+.cap{display:block;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--dim);margin:0 0 .4rem}
+textarea,select{font:12.5px/1.55 var(--mono);color:var(--fg)}
+textarea{width:100%;min-height:17rem;padding:.8rem;border:1px solid #404040;border-radius:12px;background:var(--card);resize:vertical}
+select{padding:.45rem .6rem;border:1px solid #404040;border-radius:8px;background:var(--card);max-width:100%}
+.ctrl{display:flex;flex-wrap:wrap;gap:.7rem;margin:.8rem 0;align-items:center}
+.out{font:12.5px/1.6 var(--mono);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;white-space:pre-wrap;overflow-wrap:anywhere;min-height:17rem}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+.muted{color:var(--dim);font-size:.9rem}
+footer{border-top:1px solid var(--line);color:var(--dim);padding:2rem 0;font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with DeepReel</span><span>Kanishk Thakar · 16 Dec 2026 · for Software Engineer</span></div></div>
+
+<header class="hero"><div class="wrap">
+<span class="tag">deepreel.com · icons and web manifest</span>
+<blockquote>"name": "DeepReel - AI Video Agent", "display": "standalone", "theme_color": "#FF6B35"<cite>From deepreel.com/manifest.json, read 16 Dec 2026. It asks browsers to install DeepReel as an app, then lists icons, screenshots and a shortcut that return 404.</cite></blockquote>
+<h1>Add deepreel.com to a phone's home screen. The icon it asks for is a 404.</h1>
+<p class="lead">Every page's &lt;head&gt; links <code>/images/apple-touch-icon.png</code>, <code>icon-192.png</code> and <code>icon-512.png</code>, and the web manifest adds two maskable icons, two install screenshots and a "Create" shortcut. 12 of the 17 references (10 distinct files) return 404; only the favicons work. I wrote a check, the fix, and for the backend role itself a validator for LLM-generated video scene plans that runs in this page.</p>
+<div class="btns"><a class="btn" href="#demo">Try the scene-plan validator</a><a class="btn line" href="#found">See the evidence</a></div>
+</div></header>
+
+<section><div class="wrap">
+<span class="tag">Live evidence · 16 Dec 2026, 20:16 IST and re-checked the same evening</span>
+<div class="strip">
+<div class="card"><span class="n">&lt;head&gt; on all 5 pages sampled</span><h3>apple-touch-icon</h3><div class="shot">&lt;link rel="apple-touch-icon" href="/images/apple-touch-icon.png"&gt;<br>GET → <span class="bad">404 text/html</span></div></div>
+<div class="card"><span class="n">/manifest.json · icons</span><h3>4 of 5 PNG/maskable icons</h3><div class="shot">/images/icon-192.png <span class="bad">404</span><br>/images/icon-512.png <span class="bad">404</span><br>/images/icon-maskable-192.png <span class="bad">404</span><br>/images/icon-maskable-512.png <span class="bad">404</span><br>/favicon.svg <span class="good">200</span></div></div>
+<div class="card"><span class="n">/manifest.json · install UI</span><h3>Screenshots and shortcuts</h3><div class="shot">screenshot-desktop.png <span class="bad">404</span><br>screenshot-mobile.png <span class="bad">404</span><br>shortcut url /create <span class="bad">404</span><br>shortcut-create.png, shortcut-blog.png <span class="bad">404</span></div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<span class="tag">What I found</span>
+<h2>17 icon and manifest references. 12 are 404.</h2>
+<p>When someone on an iPhone taps "Add to Home Screen", Safari uses the apple-touch-icon; it is missing, so iOS falls back to a page screenshot. Chrome on Android reads the manifest for its install prompt: the 192 and 512 PNGs and both maskable icons are missing, the SVG is the only usable icon, the richer install sheet has no screenshots, and the long-press "Create" shortcut opens a 404. For a product whose users make content on their phones, the installed app is the one surface they see every day.</p>
+<div class="tbl"><table>
+<thead><tr><th>Reference</th><th>Where</th><th>Status</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td>/images/apple-touch-icon.png</td><td>&lt;head&gt;, every page</td><td class="bad">404</td><td>iOS home-screen icon falls back to a screenshot</td></tr>
+<tr><td>/images/icon-192.png, icon-512.png</td><td>&lt;head&gt; + manifest</td><td class="bad">404</td><td>Android install / splash icons missing</td></tr>
+<tr><td>/images/icon-maskable-192.png, -512.png</td><td>manifest</td><td class="bad">404</td><td>No adaptive icon on Android</td></tr>
+<tr><td>/images/screenshot-desktop.png, -mobile.png</td><td>manifest</td><td class="bad">404</td><td>Plain install prompt instead of the rich one</td></tr>
+<tr><td>/create + /images/shortcut-create.png</td><td>manifest shortcut</td><td class="bad">404 + 404</td><td>Long-press "Create" opens a 404 page</td></tr>
+<tr><td>/images/shortcut-blog.png</td><td>manifest shortcut</td><td class="bad">404</td><td>Shortcut without an icon (its URL /features/blog-to-video works)</td></tr>
+<tr><td>/favicon.ico, /favicon.svg, /manifest.json</td><td>&lt;head&gt;</td><td class="good">200</td><td>Browser-tab icon is fine</td></tr>
+</tbody></table></div>
+<p class="muted">Count: 17 references checked, 12 broken (10 distinct files plus /create). Same result on both runs. All 404s return the site's HTML 404 page, so nothing errors loudly.</p>
+
+<details><summary>Full audit (87 sitemap URLs, 119 links on 5 key pages, headers)</summary>
+<ul>
+<li><b>Sitemap:</b> 87 of 87 URLs return 200 with no redirects; each has a title; robots meta is "index, follow". 2 feature pages (/features/blog-to-video, /features/prompt-to-video) have no h1; 8 blog posts have two h1s.</li>
+<li><b>Links:</b> 119 unique links on /, /pricing, /terms, /blog and /features/custom-avatar. Broken: the 3 icon files above (linked from every page). External 403/timeout from Canva, TikTok and theresanaiforthat.com are bot blocks, not real breaks.</li>
+<li><b>Missing pages:</b> /about, /careers and /privacy return 404 (the Terms page refers to "the DeepReel Privacy Policy"; I did not find which URL it lives at). A made-up path returns a proper 404.</li>
+<li><b>Headers (home):</b> HSTS with preload, X-Frame-Options DENY, nosniff, Referrer-Policy and a broad Permissions-Policy. CSP is sent as <code>content-security-policy-report-only</code>, so it is not enforced yet. <code>/.well-known/security.txt</code> 404.</li>
+<li><b>Contact:</b> info@deepreel.com in the homepage HTML; support@deepreel.com in the Terms.</li>
+</ul>
+<p class="muted">Raw files kept privately. Passive checks only: plain GET requests.</p>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<span class="tag">The fix</span>
+<h2>Ship the five PNGs, and point the shortcut at a real page.</h2>
+<p>Generate the icons from the existing <code>favicon.svg</code> (192, 512, maskable 192/512 with 20% safe-zone padding, and a 180×180 apple-touch-icon on #111111) into <code>public/images/</code>, add the two screenshots, and change the "Create" shortcut to a URL that exists. If the screenshots aren't ready, drop the key rather than ship 404s.</p>
+<p>Nothing else in the head, the Next.js app or the manifest's colours changes.</p>
+<pre># from the repo root, one time (sharp-cli)
+npx sharp-cli -i public/favicon.svg -o public/images/icon-192.png resize 192 192
+npx sharp-cli -i public/favicon.svg -o public/images/icon-512.png resize 512 512
+npx sharp-cli -i public/favicon.svg -o public/images/apple-touch-icon.png resize 180 180 --background "#111111" flatten
+# maskable: same SVG on a #111111 square with 20% padding (or maskable.app)
+
+// public/manifest.json
+-  { "name": "Create Video", "url": "/create", ... }
++  { "name": "Create Video", "url": "/features/prompt-to-video", ... }</pre>
+<p>A stdlib check reads the head and the manifest and fetches every asset. Tests and today's run:</p>
+<pre>$ python3 check_icons.py --test
+pass 6, fail 0
+
+$ python3 check_icons.py
+FAIL apple-touch-icon         404 /images/apple-touch-icon.png
+FAIL manifest icon            404 /images/icon-maskable-512.png
+FAIL manifest shortcut url    404 /create
+…
+17 assets checked, 12 broken      (exit 1)</pre>
+<p>After deploy: <code>python3 check_icons.py &amp;&amp; echo clean</code>. Script: <a href="check_icons.py">check_icons.py</a>.</p>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<span class="tag">For the job itself</span>
+<h2>Validate the LLM's scene plan before it renders.</h2>
+<p>The role builds "new product features &amp; internal tools using LLMs and third-party AI APIs" behind Django APIs, and the Video Genie turns a prompt or blog into script, visuals and captions. The expensive failure is a malformed plan that reaches the renderer. This is the guard that sits between the LLM call and the render queue: parse the JSON plan, check it against a schema and timing rules, re-time captions from word counts, and return errors the API can send back to the model for a retry. Six sample model outputs, four of them broken on purpose. Nothing leaves your browser.</p>
+<div class="ctrl"><label for="ex">Model output:</label><select id="ex"></select><button class="btn" id="run">Validate</button><button class="btn line" id="all">Run all 6</button></div>
+<div class="grid2">
+<div><span class="cap">Scene plan JSON (edit it)</span><textarea id="src" aria-label="Scene plan JSON"></textarea></div>
+<div><span class="cap">Validator result · retry message</span><div class="out" id="out" aria-live="polite"></div></div>
+</div>
+<div class="out" id="sum" style="min-height:0;margin-top:1rem" aria-live="polite">Press "Run all 6" to score the validator against the expected verdicts.</div>
+<p class="muted"><b>How it works.</b> Rules: total duration within ±10% of the requested length; every scene 2–12 s with a non-empty <code>visual_query</code>; voiceover pace at most 3.2 words per second (about 190 wpm) so the TTS fits; caption lines at most 42 characters and two lines per card; aspect ratio one of 9:16, 1:1, 16:9; scene ids unique and in order. Caption cards are re-timed in proportion to word count so they never outlast their scene. Errors are written as short instructions the API can hand back to the model ("scene 2: 31 words in 8 s is 3.9 w/s; shorten to ≤25 words or extend to ≥10 s"). In production this is a Pydantic model and a Django service; the rules are the same.</p>
+</div></section>
+
+<section><div class="wrap">
+<span class="tag">Software Engineer · remote (India)</span>
+<h2>Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai who builds Python backends for AI features.</p>
+<div class="cards">
+<div class="card"><h3>Strong experience with Python, Postgres and APIs</h3><p>Python, SQL and PostgreSQL; my backends are FastAPI and Flask (Django is the same request/ORM/migration model, which I'd pick up quickly). Taiuo Tech skin-analysis workflows run FastAPI behind Next.js and Expo clients for US customers.</p></div>
+<div class="card"><h3>Building AI applications with LLM models</h3><p>Human Graph turns spoken requests into structured, observable agent actions (local ASR, LLM planning, TTS), with approvals and receipts; the validator above is the same structured-output discipline.</p></div>
+<div class="card"><h3>Video, voice and captions</h3><p>My on-device speech-to-speech system streams 24 kHz PCM with interruption handling, and my Hindi voice LoRA lab measured WER, CER and synthesis timing — useful for avatar voiceover and caption timing.</p></div>
+<div class="card"><h3>AI agentic workflows (a big plus)</h3><p>Agent loops with action-bound approvals, cancellation and artifact receipts in Human Graph; an LLM-assisted spreadsheet reading plan checked by an independent validator in my timetable generator.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Based in India as the role requires, and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap"><div class="card" style="padding:2rem 1.5rem">
+<h2>Want the install icons fixed this week?</h2>
+<p class="muted">I can generate the icon set, fix the manifest, add the check to CI, and move the CSP from report-only to enforced once its reports are clean. <a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="check_icons.py">the check script</a></p>
+</div></div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with DeepReel. DeepReel did not commission or review it.</div></footer>
+
+<script>
+const REQ={duration_s:30,aspect:"9:16"};
+const EX=[
+{name:"1. Valid 30 s plan",expect:"pass",plan:{aspect:"9:16",scenes:[
+{id:1,duration_s:7,visual_query:"barista pouring latte art, close up",voiceover:"Your café makes great coffee. Your Instagram doesn't show it.",captions:["Your café makes great coffee.","Your Instagram doesn't show it."]},
+{id:2,duration_s:8,visual_query:"phone screen scrolling short videos",voiceover:"Paste your menu or a blog post, and get a thirty second video in minutes.",captions:["Paste your menu or a blog post","get a 30 second video in minutes"]},
+{id:3,duration_s:8,visual_query:"friendly AI avatar presenter in a café",voiceover:"An avatar presents it, captions included, in the format each app wants.",captions:["An avatar presents it,","captions included, in every format"]},
+{id:4,duration_s:7,visual_query:"queue of customers at counter, morning light",voiceover:"Post it today. Watch the morning queue grow.",captions:["Post it today.","Watch the morning queue grow."]}]}},
+{name:"2. Voiceover too fast",expect:"fail",plan:{aspect:"9:16",scenes:[
+{id:1,duration_s:10,visual_query:"city skyline timelapse",voiceover:"Short intro line for the video.",captions:["Short intro line for the video."]},
+{id:2,duration_s:8,visual_query:"team meeting whiteboard",voiceover:"Here we try to squeeze every single feature of the product, every benefit, every testimonial and every pricing detail into one breathless scene that no voice could ever read in time.",captions:["Every feature, every benefit"]},
+{id:3,duration_s:12,visual_query:"logo reveal on dark background",voiceover:"Try it free today.",captions:["Try it free today."]}]}},
+{name:"3. Durations don't add up",expect:"fail",plan:{aspect:"9:16",scenes:[
+{id:1,duration_s:6,visual_query:"runner tying shoes at dawn",voiceover:"Every run starts with one step.",captions:["Every run starts with one step."]},
+{id:2,duration_s:6,visual_query:"runner on bridge",voiceover:"Track it without thinking.",captions:["Track it without thinking."]}]}},
+{name:"4. Caption line too long, empty visual",expect:"fail",plan:{aspect:"9:16",scenes:[
+{id:1,duration_s:10,visual_query:"",voiceover:"Meet the new way to write proposals.",captions:["Meet the new way to write proposals that actually win deals for small agencies"]},
+{id:2,duration_s:10,visual_query:"designer at laptop smiling",voiceover:"Drafts in minutes, in your voice.",captions:["Drafts in minutes,","in your voice."]},
+{id:3,duration_s:10,visual_query:"handshake in office",voiceover:"Send it before lunch.",captions:["Send it before lunch."]}]}},
+{name:"5. Not valid JSON",expect:"fail",raw:`{"aspect": "9:16", "scenes": [ {"id": 1, "duration_s": 10, "visual_query": "sunrise", } ]`},
+{name:"6. Valid 1:1, five scenes",expect:"pass",plan:{aspect:"1:1",scenes:[
+{id:1,duration_s:5,visual_query:"open notebook with handwritten title",voiceover:"Three ways to repurpose one blog post.",captions:["Three ways to repurpose","one blog post."]},
+{id:2,duration_s:6,visual_query:"short vertical video on phone",voiceover:"One. Turn the headline into a hook.",captions:["One: turn the headline","into a hook."]},
+{id:3,duration_s:6,visual_query:"quote card graphic",voiceover:"Two. Pull the best line into a quote.",captions:["Two: pull the best line","into a quote."]},
+{id:4,duration_s:7,visual_query:"avatar explaining at a desk",voiceover:"Three. Let an avatar explain the main idea.",captions:["Three: let an avatar","explain the main idea."]},
+{id:5,duration_s:6,visual_query:"calendar with posts scheduled",voiceover:"Schedule all three for the week.",captions:["Schedule all three","for the week."]}]}}
+];
+function words(s){return (s||"").trim().split(/\s+/).filter(Boolean).length}
+function validate(text){
+ let p;const E=[];try{p=JSON.parse(text)}catch(e){return{ok:false,errors:["plan is not valid JSON ("+e.message.split("\n")[0]+"); return only the JSON object"],cards:[]}}
+ if(!["9:16","1:1","16:9"].includes(p.aspect))E.push(`aspect "${p.aspect}" must be one of 9:16, 1:1, 16:9`);
+ const sc=Array.isArray(p.scenes)?p.scenes:[];if(!sc.length)E.push("scenes must be a non-empty array");
+ let total=0,cards=[],t=0;
+ sc.forEach((s,i)=>{const n=i+1;if(s.id!==n)E.push(`scene ${n}: id is ${s.id}, expected ${n}`);
+  const d=+s.duration_s;total+=d||0;if(!(d>=2&&d<=12))E.push(`scene ${n}: duration ${s.duration_s}s must be 2–12 s`);
+  if(!s.visual_query||!s.visual_query.trim())E.push(`scene ${n}: visual_query is empty; describe the shot`);
+  const w=words(s.voiceover);if(d>0&&w/d>3.2)E.push(`scene ${n}: ${w} words in ${d} s is ${(w/d).toFixed(1)} w/s; shorten to ≤${Math.floor(3.2*d)} words or extend to ≥${Math.ceil(w/3.2)} s`);
+  const caps=s.captions||[];caps.forEach(c=>{if(c.length>42)E.push(`scene ${n}: caption "${c.slice(0,24)}…" is ${c.length} chars; split at ≤42`)});
+  const cw=caps.map(words),sum=cw.reduce((a,b)=>a+b,0)||1;let ct=t;caps.forEach((c,k)=>{const len=d*cw[k]/sum;cards.push(`${ct.toFixed(1).padStart(5)}–${(ct+len).toFixed(1).padStart(5)} s  ${c}`);ct+=len});t+=d||0});
+ const lo=REQ.duration_s*.9,hi=REQ.duration_s*1.1;if(sc.length&&(total<lo||total>hi))E.push(`total ${total} s is outside ${lo}–${hi} s for a ${REQ.duration_s} s video; adjust scene durations`);
+ return{ok:!E.length,errors:E,cards,total};
+}
+const sel=document.getElementById("ex"),src=document.getElementById("src"),out=document.getElementById("out"),sum=document.getElementById("sum");
+EX.forEach((e,i)=>{const o=document.createElement("option");o.value=i;o.textContent=e.name;sel.appendChild(o)});
+function load(){const e=EX[sel.value];src.value=e.raw||JSON.stringify(e.plan,null,2);run()}
+function run(){const r=validate(src.value);out.textContent=(r.ok?`PASS · ${r.total} s, ready for the render queue\n\nCaption cards (re-timed by word count):\n`+r.cards.join("\n"):`FAIL · ${r.errors.length} problem(s). Retry message for the model:\n\n`+r.errors.map(e=>"- "+e).join("\n"))}
+function all(){let right=0;const lines=EX.map(e=>{const r=validate(e.raw||JSON.stringify(e.plan));const got=r.ok?"pass":"fail";right+=got===e.expect;return`${got===e.expect?"✓":"✗"} ${e.name}: ${got} (expected ${e.expect})${r.ok?"":" · "+r.errors.length+" error(s)"}`});sum.textContent=lines.join("\n")+`\n\n${right} of ${EX.length} verdicts as expected`}
+sel.onchange=load;document.getElementById("run").onclick=run;document.getElementById("all").onclick=all;load();
+</script>
+</body>
+</html>
