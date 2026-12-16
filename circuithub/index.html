@@ -92,11 +92,11 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:13px;border-top:1px soli
 </table></div>
 <details><summary>Full audit (3 key pages, 45 links, headers)</summary>
 <ul>
-<li>Pages: /, /careers, /pricing: 3 of 3 return 200, one h1 each, 0 of 51 images without alt, Corporation JSON-LD on all 3. No rel=canonical and no og:title on any of the 3.</li>
+<li>Pages: /, /careers, /pricing: 3 of 3 return 200, one h1 each, 0 of 51 images without alt, Corporation JSON-LD on all 3. / and /pricing have a rel=canonical, og:title and meta description; /careers has none of the three.</li>
 <li>Links: 45 unique. The mobile menu's logo links to <span class="mono">/deprecate/old-home</span>, which returns 404 (on every page that uses the nav). The other non-200s are expected: app login/signup redirects, and bare font/CDN hostnames.</li>
 <li>Ashby board: 13 postings, 8 of them remote. The Applied AI form asks only for name, email, résumé and (optionally) location.</li>
 <li>Careers page JSON-LD has no JobPosting entries; the live roles are rendered client-side only, so crawlers that don't run JS see the 2 old cards instead of the 13 real ones.</li>
-<li>Headers (homepage, Webflow/Cloudflare): I saw no HSTS, CSP or X-Frame-Options header on the HTML response.</li>
+<li>Headers (homepage, Webflow/Cloudflare): HSTS with includeSubDomains and preload. I saw no Content-Security-Policy or X-Frame-Options header on the HTML response.</li>
 </ul></details>
 </div></section>
 
