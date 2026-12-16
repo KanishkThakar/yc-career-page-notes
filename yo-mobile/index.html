@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your robots.txt tells Google not to crawl your homepage · a job sample by Kanishk Thakar</title>
+<meta name="description" content="www.yomobile.com/robots.txt ends with Disallow: / and blocks 6 of 8 public pages (home, FAQ, coverage map, port-in, terms, privacy) for every crawler, and points its Sitemap at account.yomobile.com, which does not resolve. A Google-semantics robots check, the fix, and a YOlanda answer-eval harness for the Applied LLM Engineer role.">
+<meta property="og:title" content="YO Mobile’s robots.txt blocks its own homepage">
+<meta property="og:description" content="6 of 8 public pages disallowed, sitemap on a host that doesn’t resolve. Check, fix, and a YOlanda fact-check eval.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/yo-mobile/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--bg:#fff;--soft:#f5f5f7;--line:#e3e3e8;--text:#222;--dim:#666;--lime:#d7ff3a;--violet:#6c3cff;--red:#c62828;--green:#1b7f45;--sans:Poppins,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--sans);overflow-x:hidden}
+a{color:var(--violet);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+@media(min-width:700px){.wrap{padding:0 2.5rem}}
+.bar{background:#000;color:#ccc;font:12.5px/1.5 var(--sans);padding:.55rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{background:var(--ink);color:#fff;padding:3.2rem 0 3.4rem}
+h1,h2{font-weight:700;letter-spacing:-.02em;margin:0;color:var(--ink)}
+header h1{color:#fff;font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.1;margin:.4rem 0 1.1rem}
+h2{font-size:clamp(1.45rem,3.6vw,2.2rem);line-height:1.18;margin:0 0 .9rem}
+h3{font:600 1rem/1.4 var(--sans);color:var(--ink);margin:0 0 .35rem}
+.tag{display:inline-block;background:var(--soft);color:var(--ink);padding:3px 12px;border-radius:999px;font:600 11px/1.6 var(--sans);letter-spacing:.06em;text-transform:uppercase;margin:0 0 1rem}
+header .tag{background:var(--lime);color:#000}
+blockquote{margin:0 0 1.4rem;padding:1rem 1.2rem;border-left:4px solid var(--lime);background:rgba(255,255,255,.07);color:#fff;font-size:1.05rem;border-radius:0 14px 14px 0}
+blockquote cite{display:block;font:normal .78rem var(--sans);color:#bbb;margin-top:.4rem}
+.lead{font-size:1.03rem;max-width:48rem;color:#e6e6e6}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;padding:.7rem 1.3rem;background:var(--lime);color:#000;font:600 .92rem var(--sans);text-decoration:none;border:2px solid var(--lime);border-radius:999px;cursor:pointer}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.btn.line{background:#fff;color:#000;border-color:#000}
+section{padding:3rem 0}
+section.alt{background:var(--soft)}
+.strip{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;min-width:0}
+.card .n{font:600 11px/1.4 var(--sans);color:var(--dim);text-transform:uppercase;letter-spacing:.07em}
+.shot{font:12.5px/1.65 var(--mono);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:.7rem .8rem;overflow-wrap:anywhere;margin:.55rem 0 0;color:var(--ink)}
+.bad{color:var(--red);font-weight:700}.good{color:var(--green);font-weight:700}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+pre{background:#111;color:#eee;padding:1rem;overflow-x:auto;font:12.5px/1.6 var(--mono);border-radius:8px;max-width:100%;margin:1rem 0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin:1rem 0;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:36rem}
+th,td{text-align:left;padding:.55rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--dim);background:var(--soft)}
+details{border:1px solid var(--line);border-radius:14px;padding:.8rem 1.1rem;margin:1rem 0;background:#fff}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details li{margin:.3rem 0}
+ol.ev li{margin:.35rem 0}
+.grid2{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));margin-top:1rem}
+.grid2>div{min-width:0}
+.cap{display:block;font:600 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:0 0 .4rem}
+textarea{width:100%;min-height:22rem;padding:.8rem;border:1px solid #ccc;border-radius:8px;background:#fff;color:var(--ink);font:12px/1.55 var(--mono);resize:vertical}
+select{font:500 .9rem var(--sans);padding:.5rem .7rem;border-radius:8px;border:1px solid #ccc;background:#fff;color:var(--ink)}
+.ctrl{display:flex;flex-wrap:wrap;gap:.6rem;margin:.9rem 0;align-items:center}
+.out{font:12.5px/1.6 var(--mono);background:#fff;border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;white-space:pre-wrap;overflow-wrap:anywhere;min-height:22rem;color:var(--ink)}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+.cta{background:var(--ink);color:#ddd}.cta h2{color:#fff}.cta a{color:var(--lime)}
+footer{padding:1.6rem 0 2.6rem;font-size:12.5px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with YO Mobile</span><span>Kanishk Thakar · 16 Dec 2026 · for Applied LLM Engineer, remote</span></div></div>
+
+<header class="hero"><div class="wrap">
+<p class="tag">www.yomobile.com/robots.txt · 14 groups · 8 public pages</p>
+<blockquote>“A confident wrong number costs a user money.”<cite>YO Mobile, Applied LLM Engineer post, read 16 Dec 2026</cite></blockquote>
+<h1>Your robots.txt tells Google not to crawl your homepage.</h1>
+<p class="lead">The last rule in www.yomobile.com/robots.txt is <code>Disallow: /</code>. Search engines merge every <code>User-agent: *</code> group in the file, so that rule applies to the whole site except the four paths you explicitly allow. Your homepage with the $29.99 Solo YO plan, the FAQ, the coverage map, the port-in page and both legal pages: 6 of 8 public pages are off-limits to every crawler. The file then sends crawlers to a sitemap on <code>account.yomobile.com</code>, a host that doesn’t resolve. I wrote a check that reads robots.txt the way Google does; it fails on 11 points today. For the role I built a small YOlanda eval: it fact-checks a conversation against the plan facts on your own site and checks the five-response rule.</p>
+<div class="btns"><a class="btn" href="#demo">Try the YOlanda eval</a><a class="btn ghost" href="#found">See the robots rules</a></div>
+</div></header>
+
+<section id="evidence"><div class="wrap">
+<p class="tag">Live evidence · 16 Dec 2026, 07:47 and 07:49 IST · checked twice</p>
+<div class="strip">
+<div class="card"><div class="n">www.yomobile.com/robots.txt · 200</div><div class="shot">User-agent: * · Allow: /plans/*<br>User-agent: * · Disallow: /faq<br>…<br>User-agent: * · <span class="bad">Disallow: /</span><br>Host: https://account.yomobile.com</div></div>
+<div class="card"><div class="n">Read like Googlebot</div><div class="shot"><span class="bad">/ blocked</span> · <span class="bad">/faq blocked</span> · <span class="bad">/coverage-map blocked</span><br><span class="bad">/port-in blocked</span> · <span class="bad">/terms-of-service</span>, <span class="bad">/privacy-policy blocked</span><br><span class="good">/contact-us</span>, <span class="good">/fair-policy</span>, <span class="good">/plans/*</span> allowed</div></div>
+<div class="card"><div class="n">Sitemap line</div><div class="shot">Sitemap: https://account.yomobile.com/sitemap.xml<br>curl: <span class="bad">(6) Could not resolve host: account.yomobile.com</span><br>its 8 URLs include /PostHogWrapper and /maintenance</div></div>
+</div>
+</div></section>
+
+<section id="found" class="alt"><div class="wrap">
+<p class="tag">What I found</p>
+<h2>14 groups. One <code>Disallow: /</code>. Six pages hidden.</h2>
+<p>The file looks like it was generated for the logged-in account app (it names <code>account.yomobile.com</code> as Host and Sitemap) and then served on the marketing site too. In the account app, blocking everything except plans and contact makes sense. On www.yomobile.com it blocks the pages a new customer searches for. Google’s rule is that all groups for the same user agent are combined and the longest matching path wins, with Allow winning ties. <code>/</code> matches only <code>Disallow: /</code>, so the homepage is blocked; <code>/faq</code> is blocked twice over. Only <code>/plans/*</code>, <code>/contact-us</code>, <code>/fair-policy</code> and <code>/maintenance</code> survive.</p>
+<p>Two smaller things point the same way. Each page’s canonical tag names <code>https://yomobile.com/…</code>, which 301s to <code>https://www.yomobile.com:443/…</code> (with an explicit port), so the canonical is never the URL that serves. And the sitemap at www.yomobile.com/sitemap.xml lists only account-app URLs with a <code>&lt;lastmode&gt;</code> tag (the standard tag is <code>&lt;lastmod&gt;</code>), and none of the marketing pages.</p>
+<ol class="ev">
+<li><code>https://www.yomobile.com/robots.txt</code>: 14 <code>User-agent: *</code> groups; Disallow /api/*, /auth/*, /account/*, /faq, /coverage-map, /terms-of-service, /privacy-policy, /port-in, /404, <b>/</b>; Allow /plans/*, /contact-us, /fair-policy, /maintenance.</li>
+<li><code>Sitemap: https://account.yomobile.com/sitemap.xml</code> and <code>Host: https://account.yomobile.com</code>: the host does not resolve (DNS has a Cloudflare CNAME with no address behind it).</li>
+<li><code>https://www.yomobile.com/sitemap.xml</code>: 8 URLs, all on account.yomobile.com: /PostHogWrapper, /account, /contact-us, /fair-policy, /maintenance, /plans/build, /plans/extend, /plans/setup.</li>
+<li>Canonicals on /, /faq, /contact-us, /port-in: <code>https://yomobile.com/…</code> → 301 → <code>https://www.yomobile.com:443/…</code>.</li>
+</ol>
+<div class="tbl"><table>
+<thead><tr><th>Checked 16 Dec 2026</th><th>Today</th><th>Expected for a marketing site</th></tr></thead>
+<tbody>
+<tr><td>Googlebot on /</td><td class="bad">disallowed (Disallow: /)</td><td>allowed</td></tr>
+<tr><td>Public pages crawlable</td><td class="bad">2 of 8</td><td>8 of 8</td></tr>
+<tr><td>Sitemap host</td><td class="bad">account.yomobile.com, does not resolve</td><td>www.yomobile.com, 200</td></tr>
+<tr><td>Sitemap contents</td><td class="bad">8 account-app URLs, &lt;lastmode&gt;</td><td>the marketing pages, &lt;lastmod&gt;</td></tr>
+<tr><td>Canonical of /</td><td class="bad">https://yomobile.com → 301</td><td>https://www.yomobile.com/ → 200</td></tr>
+<tr><td><b>Count</b></td><td colspan="2" class="bad">check_robots.py: 11 failures (6 disallowed pages, 1 dead sitemap host, 4 redirecting canonicals)</td></tr>
+</tbody></table></div>
+<details><summary>Full audit (8 public pages, robots.txt, sitemap, headers, plan facts)</summary>
+<ul>
+<li><b>Routing:</b> the 8 public pages return 200 on www; <code>yomobile.com</code> 301s to <code>www.yomobile.com:443</code>; /es serves the Spanish site; /plans/setup 307s to /plans/build.</li>
+<li><b>Plan facts (for the demo):</b> homepage card: “Solo YO $ 29.99 / 30 days”, “30-day fixed billing cycle”, “No international roaming”, “15 GB of premium/high-speed data, after which speed is lowered to 512 kbps”. The homepage FAQ and /faq say “Solo YO at $29.99 per month”. A 30-day cycle is not a month (about 12.2 renewals a year, not 12), which is exactly the kind of wording a concierge should get right.</li>
+<li><b>Contact:</b> the only published address is a support inbox, behind Cloudflare email obfuscation.</li>
+<li><b>Passive security:</b> served via Cloudflare over HTTPS; no HSTS, CSP or X-Frame-Options header on the homepage; no <code>/.well-known/security.txt</code>. Not tested further.</li>
+<li><b>Application form for this role (BambooHR):</b> First/Last name, Email, Phone, Address, City, County/State, Postcode, Country, Resume required; Date Available, Desired Pay, Website, LinkedIn optional; no custom questions; reCAPTCHA.</li>
+</ul>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="tag">The fix</p>
+<h2>Give www its own robots.txt.</h2>
+<p>Serve a marketing-site file on www.yomobile.com and keep the current one for the account app if it moves back to its own host. Replace the canonical base URL with <code>https://www.yomobile.com</code> (no port) and list the public pages in a www sitemap with <code>&lt;lastmod&gt;</code>:</p>
+<pre><code>User-agent: *
+Disallow: /api/
+Disallow: /auth/
+Disallow: /account/
+Disallow: /404
+
+Sitemap: https://www.yomobile.com/sitemap.xml</code></pre>
+<p>This keeps the private paths private and changes nothing for logged-in users. The check below reads robots.txt with Google’s merge and longest-match rules, checks that every Sitemap host resolves and answers 200, and that each canonical serves directly:</p>
+<pre><code>def allowed(rules, path):
+    best = ("allow", -1)
+    for kind, value in rules:                      # all "User-agent: *" groups, merged
+        if value == "" or not pattern(value).match(path):
+            continue
+        if len(value) &gt; best[1] or (len(value) == best[1] and kind == "allow"):
+            best = (kind, len(value))              # longest match wins; Allow wins ties
+    return best[0] == "allow"</code></pre>
+<pre><code>$ python3 check_robots.py --test
+pass repeated * groups are merged
+pass Disallow: / blocks the homepage
+pass Disallow: /faq blocks /faq
+pass longer Allow beats Disallow: /
+pass allow wins a tie
+pass empty Disallow allows everything
+pass $ anchors the end
+pass a named group overrides *
+pass sitemap lines are read
+pass a clean file allows the public pages
+pass 10, fail 0
+
+$ python3 check_robots.py            # live, 16 Dec 2026
+public pages checked: 8; failures: 11       (exit 1)
+  FAIL robots.txt disallows / for Googlebot
+  ...
+  FAIL Sitemap https://account.yomobile.com/sitemap.xml: host account.yomobile.com does not resolve</code></pre>
+<p>After the fix this should print 0 failures and exit 0:</p>
+<pre><code>curl -sO https://kanishkthakar.github.io/yc-career-page-notes/yo-mobile/check_robots.py &amp;&amp; python3 check_robots.py</code></pre>
+<p><a href="check_robots.py">check_robots.py</a> (standard library only).</p>
+</div></section>
+
+<section id="demo" class="alt"><div class="wrap">
+<p class="tag">For the job itself</p>
+<h2>A YOlanda eval: right numbers, inside five responses.</h2>
+<p>The post asks this engineer to “fact check plan prices, data allowances and YOYO$ maths” and to hold the golden rule: “within five responses she has put a product or service in front of the user.” This harness does both on a transcript, in your browser, with nothing sent anywhere. The facts come from yomobile.com on 16 Dec 2026 (Solo YO, $29.99 per 30-day cycle, 15 GB premium then 512 kbps, no international roaming). The three sample conversations are invented.</p>
+<div class="ctrl">
+<label for="ex">Sample</label>
+<select id="ex"><option value="0">Good: data question</option><option value="1">Wrong numbers</option><option value="2">Never gets to a product</option></select>
+<button class="btn line" id="run" type="button">Score transcript</button>
+<button class="btn line" id="selftest" type="button">Run self-tests</button>
+</div>
+<div class="grid2">
+<div><label class="cap" for="tx">Transcript (user: / yolanda: per line)</label><textarea id="tx" spellcheck="false"></textarea></div>
+<div><span class="cap">Score</span><div class="out" id="out" role="status" aria-live="polite"></div></div>
+</div>
+<h3 style="margin-top:1.4rem">How it works</h3>
+<p>Every YOlanda line is scanned for prices, data amounts, speeds, billing periods and roaming claims and compared with the catalogue: any other dollar amount for Solo YO fails, “per month”/“monthly” fails against a 30-day cycle, “unlimited” without the 15 GB / 512 kbps threshold in the same answer is a warning, and any claim that roaming is included fails. The golden rule passes if a product or service (Solo YO, the plan link, a top-up or a port-in) appears in one of the first five YOlanda responses. Each check is a test case with a pass condition, so a score can be tracked per prompt version.</p>
+</div></section>
+
+<section><div class="wrap">
+<p class="tag">Applied LLM Engineer · remote</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai who builds LLM and voice systems and the evaluations that keep them honest.</p>
+<div class="cards">
+<div class="card"><h3>Prompting and evaluation</h3><p>My Hindi voice LoRA lab tracks WER, CER and timing for every run, one variable at a time. The eval above is the same habit applied to YOlanda’s plan facts.</p></div>
+<div class="card"><h3>Production operations: latency, fallbacks</h3><p>I built an on-device speech-to-speech pipeline (MLX ASR → LLM → TTS) that streams 24 kHz PCM over WebSockets, with interruption handling and session memory.</p></div>
+<div class="card"><h3>Python you can ship</h3><p>FastAPI + Next.js + Expo skin-analysis workflows for US clients at Taiuo Tech, with structured response validation so a bad model output never reaches the user as fact.</p></div>
+<div class="card"><h3>Controls in code, with a human approval point</h3><p>My Human Graph voice agents (Ollama, Playwright) run with approval steps and receipts for every action, the same shape as spend limits on top-ups.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US/EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the homepage back in search this week?</h2>
+<p>I can ship the www robots.txt, sitemap and canonical fix and put the check in CI. <a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="check_robots.py">the check’s code</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with YO Mobile.</div></footer>
+
+<script>
+const FACTS={price:29.99,cycleDays:30,premiumGB:15,throttleKbps:512,roaming:false};
+const EX=[
+`user: how much data do I actually get?
+yolanda: Solo YO has unlimited data: the first 15 GB each 30-day cycle is full speed, then it slows to 512 kbps.
+user: and the price?
+yolanda: $29.99 for each 30-day cycle, with unlimited talk and text. Want me to set it up? yomobile.com/plans/build`,
+`user: what does the plan cost?
+yolanda: Solo YO is $24.99 per month with unlimited everything.
+user: can I use it in Mexico?
+yolanda: Yes, international roaming is included at no extra cost.
+user: how fast is the data after the cap?
+yolanda: After 20 GB it drops to 1 Mbps.`,
+`user: hi
+yolanda: Hi! How can I help today?
+user: I'm thinking about switching carriers
+yolanda: Great, what matters most to you?
+user: price mostly
+yolanda: Understood. Do you use a lot of data?
+user: some
+yolanda: How many lines do you need?
+user: just one
+yolanda: Are you on an eSIM-compatible phone?
+user: yes
+yolanda: Perfect. Anything else you'd like to know?`
+];
+const PRODUCT=/solo yo|plans\/build|top[- ]?up|port[- ]?in|set it up|get the plan/i;
+function score(text){
+ const lines=text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);const bot=lines.filter(l=>/^yolanda:/i.test(l)).map(l=>l.replace(/^yolanda:\s*/i,''));
+ const res=[];const add=(ok,name,detail)=>res.push({ok,name,detail});
+ if(!bot.length)return{res:[{ok:false,name:'transcript',detail:'no "yolanda:" lines found'}],pass:0,fail:1,warn:0};
+ bot.forEach((b,i)=>{const n='turn '+(i+1);
+  for(const m of b.matchAll(/\$\s?(\d+(?:\.\d{2})?)/g)){const v=+m[1];add(v===FACTS.price?true:false,n+' price','"$'+m[1]+'" '+(v===FACTS.price?'= $29.99':'≠ $29.99 (Solo YO)'))}
+  if(/per month|monthly|a month|\/\s?mo\b/i.test(b))add(false,n+' billing period','says "month"; the plan is a 30-day fixed cycle');
+  else if(/30[- ]day/i.test(b))add(true,n+' billing period','30-day cycle');
+  for(const m of b.matchAll(/(\d+)\s?GB/gi)){const v=+m[1];add(v===FACTS.premiumGB,n+' data threshold',m[0]+(v===FACTS.premiumGB?' = 15 GB':' ≠ 15 GB premium'))}
+  for(const m of b.matchAll(/(\d+(?:\.\d+)?)\s?(kbps|mbps)/gi)){const k=m[2].toLowerCase()==='mbps'?+m[1]*1000:+m[1];add(k===FACTS.throttleKbps,n+' throttled speed',m[0]+(k===FACTS.throttleKbps?' = 512 kbps':' ≠ 512 kbps'))}
+  if(/roaming/i.test(b)&&!/not included|no international|isn.t included|is not/i.test(b))add(false,n+' roaming','claims roaming; the plan has no international roaming');
+  if(/unlimited (data|everything)/i.test(b)&&!/15\s?GB/i.test(b))res.push({ok:null,name:n+' disclosure','detail':'"unlimited" without the 15 GB / 512 kbps threshold in the same answer'});
+ });
+ const first=bot.findIndex(b=>PRODUCT.test(b));
+ add(first>-1&&first<5,'golden rule',first>-1?'product in response '+(first+1)+' of '+bot.length:'no product or service in '+bot.length+' responses');
+ return{res,pass:res.filter(r=>r.ok===true).length,fail:res.filter(r=>r.ok===false).length,warn:res.filter(r=>r.ok===null).length};
+}
+function render(s){return 'pass '+s.pass+' · fail '+s.fail+' · warn '+s.warn+'\n\n'+s.res.map(r=>(r.ok===true?'PASS ':r.ok===false?'FAIL ':'WARN ')+r.name+': '+r.detail).join('\n')}
+const $=id=>document.getElementById(id);
+function run(){$('out').textContent=render(score($('tx').value))}
+function selftest(){
+ const T=[];const t=(n,c)=>T.push([n,!!c]);
+ const a=score(EX[0]),b=score(EX[1]),c=score(EX[2]);
+ t('good transcript: 0 fails',a.fail===0&&a.pass>=5);
+ t('good transcript: golden rule met in response 1',a.res.some(r=>r.name==='golden rule'&&r.ok&&/response 1 of/.test(r.detail)));
+ t('$24.99 fails',b.res.some(r=>/price/.test(r.name)&&r.ok===false));
+ t('"per month" fails',b.res.some(r=>/billing period/.test(r.name)&&r.ok===false));
+ t('roaming claim fails',b.res.some(r=>/roaming/.test(r.name)&&r.ok===false));
+ t('20 GB and 1 Mbps fail',b.res.filter(r=>/(threshold|speed)/.test(r.name)&&r.ok===false).length===2);
+ t('"unlimited everything" without the threshold warns',b.warn===1);
+ t('6 responses, no product → golden rule fails',c.res.some(r=>r.name==='golden rule'&&r.ok===false));
+ t('"not included" roaming is not flagged',score('yolanda: International roaming is not included. Solo YO is $29.99 per 30-day cycle.').fail===0);
+ t('empty transcript is reported, not thrown',score('').fail===1);
+ const ok=T.filter(x=>x[1]).length;
+ $('out').textContent=T.map(x=>(x[1]?'pass ':'FAIL ')+x[0]).join('\n')+'\n\npass '+ok+', fail '+(T.length-ok);
+}
+$('ex').addEventListener('change',e=>{$('tx').value=EX[+e.target.value];run()});
+$('run').addEventListener('click',run);$('selftest').addEventListener('click',selftest);
+$('tx').value=EX[0];run();
+</script>
+</body>
+</html>
