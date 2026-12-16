@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Karat’s Interview Engineer link sends engineers to the page for interviewees · a job sample by Kanishk Thakar</title>
+<meta name="description" content="All 18 Interview Engineer postings link “Interview Engineer” to a URL that now redirects to Karat’s page for people being interviewed, and the “Become an IVE” button points at a closed job. A link check with tests, and an evidence-first interview scorecard for the Interview Engineer (India) role.">
+<meta property="og:title" content="Karat’s Interview Engineer link sends engineers to the page for interviewees">
+<meta property="og:description" content="18 of 18 postings. One redirect. Plus a closed job behind “Become an IVE”. A check, and an interview scorecard demo.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/karat/">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#06101C;--deep:#02414c;--teal:#00BCC2;--tealtext:#00757a;--violet:#5751F9;--violet-l:#efeeff;--mint:#d8efef;--light:#f3f9fa;--gray:#4a5662;--border:#d8e4e6;--bad:#b42318;--good:#067647;--warn:#9a5b00;--body:Satoshi,system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--r:14px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 var(--body);overflow-x:hidden}
+a{color:var(--violet);text-underline-offset:3px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+.bar{background:var(--ink);color:#c7d3d9;font:12px/1.5 var(--mono);padding:.6rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.2rem 0 2.8rem;background:var(--light);border-bottom:1px solid var(--border)}
+blockquote{margin:0 0 1.6rem;padding:.9rem 1.1rem;border-left:4px solid var(--teal);background:#fff;border-radius:10px;font:13px/1.65 var(--mono);overflow-wrap:anywhere}
+blockquote cite{display:block;font:normal 12px var(--body);margin-top:.45rem;color:var(--gray)}
+h1,h2{font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+h1{font-size:clamp(1.9rem,5.2vw,3rem);line-height:1.1;margin:.2rem 0 1rem}
+h2{font-size:clamp(1.4rem,3.6vw,2.05rem);line-height:1.15;margin:0 0 .8rem}
+h3{font-size:1.02rem;margin:0 0 .35rem;color:var(--deep)}
+.lead{font-size:1.07rem;max-width:48rem;color:var(--gray)}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{display:inline-block;padding:.7rem 1.3rem;border-radius:99px;background:var(--ink);color:#fff;font:700 .92rem var(--body);text-decoration:none;border:1px solid var(--ink);cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--border)}
+.btn.small{padding:.45rem .9rem;font-size:.85rem}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+section{padding:2.8rem 0;border-top:1px solid var(--border)}
+.kicker{font:12px/1.4 var(--mono);color:var(--tealtext);letter-spacing:.06em;text-transform:uppercase;margin:0 0 .6rem;font-weight:700}
+.strip{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.1rem;background:#fff;min-width:0}
+.card .n{font:11px/1.4 var(--mono);color:var(--gray);text-transform:uppercase;letter-spacing:.05em}
+code,.mono{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+.shot{font:12.5px/1.6 var(--mono);background:var(--light);border-radius:10px;padding:.7rem;overflow-wrap:anywhere;margin:.5rem 0;white-space:pre-wrap}
+.bad{color:var(--bad);font-weight:700}.good{color:var(--good);font-weight:700}
+pre{background:var(--ink);color:#e6edf3;border-radius:var(--r);padding:1rem;overflow-x:auto;font:12px/1.6 var(--mono);max-width:100%}
+.tbl{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r);margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:34rem}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--border);vertical-align:top}
+th{font:11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--gray);background:var(--light)}
+details{border:1px solid var(--border);border-radius:var(--r);padding:.75rem 1rem;margin:.8rem 0;background:var(--light)}
+summary{cursor:pointer;font-weight:700;color:var(--deep)}
+details ul{padding-left:1.1rem;margin:.6rem 0 0}details li{margin:.3rem 0}
+.demo{border:1px solid var(--border);border-radius:var(--r);padding:1.1rem;margin-top:1rem;background:var(--light)}
+.grid2{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+label{font:700 12px var(--mono);display:block;margin:.6rem 0 .3rem;color:var(--gray);text-transform:uppercase;letter-spacing:.05em}
+input,textarea,select{width:100%;padding:.55rem;border:1px solid #c3d3d6;border-radius:10px;font:12.5px/1.5 var(--mono);background:#fff;color:var(--ink)}
+textarea{min-height:10rem;resize:vertical}
+.out{font:12px/1.6 var(--mono);background:var(--ink);color:#e6edf3;border-radius:10px;padding:.7rem;white-space:pre-wrap;overflow-wrap:anywhere;max-height:22rem;overflow:auto}
+.flag{border:1px solid var(--border);border-left:4px solid #c3d3d6;border-radius:8px;padding:.45rem .7rem;margin:.35rem 0;font-size:.92rem;background:#fff}
+.flag.ok{border-left-color:var(--good)}.flag.no{border-left-color:var(--bad)}.flag.warn{border-left-color:#d08700}
+.segs{display:flex;gap:.3rem;margin:.4rem 0}.seg{flex:1;border-radius:8px;padding:.35rem .5rem;font:12px var(--mono);background:#fff;border:1px solid var(--border)}
+.seg.on{background:var(--violet-l);border-color:var(--violet);color:var(--violet);font-weight:700}
+.clock{font:700 1.6rem var(--mono);color:var(--deep)}
+.rub{display:grid;grid-template-columns:minmax(0,1fr) 5.5rem;gap:.4rem .6rem;align-items:start}
+.rub textarea{min-height:3.2rem}
+.verdict{font-weight:700;font-size:1.05rem;padding:.5rem .8rem;border-radius:10px;margin:.2rem 0 .5rem}
+.verdict.ok{background:#ecfdf3;color:var(--good)}.verdict.no{background:#fef3f2;color:var(--bad)}.verdict.warn{background:#fffaeb;color:var(--warn)}
+.cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+.cta{background:var(--deep);color:#d8efef}.cta h2{color:#fff}.cta a{color:#9ff0f2}.cta .btn{background:var(--teal);border-color:var(--teal);color:var(--ink)}.cta .btn.ghost{background:transparent;color:#fff;border-color:#4f8a93}
+footer{padding:1.6rem 0 2.4rem;font-size:.85rem;color:var(--gray)}
+@media (max-width:480px){.wrap{padding:0 1rem}.rub{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Karat</span><span>Kanishk Thakar · 16 Dec 2026 · for Interview Engineer (India), remote contract</span></div></div>
+
+<header class="hero"><div class="wrap">
+<p class="kicker">job-boards.greenhouse.io/interviewengineering · the first line of every posting</p>
+<blockquote>“Come join Karat's <u>Interview Engineer</u> Community!”<br>&lt;a href="https://karat.com/candidates/interview-engineers/"&gt;<cite>Interview Engineer (India), and the same line in all 18 open postings. Read 16 Dec 2026.</cite></blockquote>
+<h1>An engineer clicks “Interview Engineer” and lands on the page for people being interviewed.</h1>
+<p class="lead">The underlined words at the top of all 18 Interview Engineer postings link to <code>/candidates/interview-engineers/</code>. That URL now 301-redirects to <code>/candidate-experience/</code>, which tells job candidates how to prepare for their Karat interview. And the “Become an IVE” button on your IVE page opens job 6611807002, which is closed, so Greenhouse drops the visitor on the job list with <code>?error=true</code>. I wrote a link check (fails 19 of 55 links today) and, for the role, an evidence-first interview scorecard built on the interview format you publish.</p>
+<div class="btns"><a class="btn" href="#demo">Try the scorecard</a><a class="btn ghost" href="#evidence">See the redirects</a></div>
+</div></header>
+
+<section id="evidence"><div class="wrap">
+<p class="kicker">Live evidence · checked 16 Dec 2026</p>
+<div class="strip">
+<div class="card"><div class="n">Link 1 of 18 postings · same in all</div><div class="shot">GET https://karat.com/candidates/interview-engineers/
+<span class="bad">301</span> → https://karat.com/candidate-experience/
+200  “The Karat Interview Experience”</div></div>
+<div class="card"><div class="n">What that page says</div><div class="shot">“Karat conducts live technical assessments as part of our clients’ hiring process … you will have the live support, guidance, and feedback of a professional Interview Engineer”</div></div>
+<div class="card"><div class="n">“Become an IVE” button · /become-an-interview-engineer/</div><div class="shot">GET boards.greenhouse.io/interviewengineering/jobs/6611807002
+301 → job-boards.greenhouse.io/…/jobs/6611807002
+<span class="bad">→ /interviewengineering?error=true</span>
+API: job 6611807002 <span class="bad">404</span></div></div>
+<div class="card"><div class="n">Count</div><div class="shot">open IVE postings            18
+“Interview Engineer” links   <span class="bad">18 → interviewee page</span>
+“on our website” links       18 → IVE page ✓
+privacy links                18 → 200 ✓
+IVE page Greenhouse button   <span class="bad">1 → closed job</span></div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>Eighteen postings. Two dead ends. Both on the way in.</h2>
+<p>An engineer reading the India posting sees “Interview Engineer” underlined in the first line and clicks it to learn what the job is. The page they get is written for the other side of the table: how to schedule your interview, what equipment to set up, how you will be evaluated. The posting’s second Karat link (“countries on our website”) is correct and opens the IVE page, so the fix is only the first link.</p>
+<p>The IVE page itself works: its “Current openings” list is built live from your Greenhouse board, so it always shows the 18 open roles. The single hard-coded link on that page, the “Become an IVE” button in the community section, is the one that points at a job that has since closed.</p>
+<div class="tbl"><table>
+<tr><th>Checked 16 Dec 2026</th><th>Today</th><th>Correct</th></tr>
+<tr><td>Posting link “Interview Engineer”</td><td class="bad">/candidates/interview-engineers/ → 301 → /candidate-experience/</td><td class="good">/become-an-interview-engineer/</td></tr>
+<tr><td>Postings affected</td><td class="bad">18 of 18</td><td class="good">0 of 18</td></tr>
+<tr><td>“Become an IVE” button</td><td class="bad">job 6611807002 (closed) → board ?error=true</td><td class="good">#open-positions, or the board root</td></tr>
+<tr><td>Status code the visitor sees</td><td>200 both times (no error page)</td><td>200</td></tr>
+<tr><td>Link check</td><td class="bad">pass 36, fail 19</td><td class="good">pass 55, fail 0</td></tr>
+</table></div>
+<details><summary>Full audit (60 pages in page-sitemap.xml, the 18 postings, headers)</summary>
+<ul id="auditlist">
+<li><b>Crawl:</b> karat.com/robots.txt asks for <code>Crawl-delay: 10</code>, so every karat.com request here was spaced 10 s apart.</li>
+<li><b>Routing:</b> 60 of 60 URLs in page-sitemap.xml return 200. One of them, <code>/get-demo/</code>, is a 301 to <code>/request-a-consult/</code>, so the sitemap lists a redirect. Canonicals match the final URL on 60 of 60.</li>
+<li><b>Titles and descriptions:</b> 1 duplicate title (“Request a Consult - Karat”, the redirect and its target). 28 of 60 pages have no meta description, 14 of them the “thank-you-…” pages that follow gated downloads; those 14 are in the sitemap with <code>index, follow</code>.</li>
+<li><b>h1:</b> 40 pages have exactly one, 15 have none (mostly thank-you pages), 5 have two.</li>
+<li><b>Structured data and lang:</b> JSON-LD on 60 of 60, 0 parse errors. <code>lang="en-US"</code> on 60 of 60. og:image on 60 of 60.</li>
+<li><b>Images:</b> 1,832 <code>&lt;img&gt;</code> tags across the 60 pages, 305 without an alt attribute.</li>
+<li><b>Performance:</b> median served HTML is 341 KB per page (inline SVG and scripts), large for a WordPress page.</li>
+<li><b>Greenhouse links:</b> exactly one hard-coded Greenhouse link across all 60 pages: the “Become an IVE” button (job 6611807002, closed).</li>
+<li><b>Postings:</b> 18 open (Argentina to United States). Each has 3 karat.com links and 1 YouTube link. 18 of 18 “Interview Engineer” links redirect to the interviewee page; 18 of 18 “on our website” links and 18 of 18 privacy links return 200; the “life as an Interview Engineer” video is public (oEmbed 200).</li>
+<li><b>IVE page:</b> “Current openings” is rendered in the browser from <code>boards-api.greenhouse.io/v1/boards/interviewengineering/jobs</code>, so it never goes stale. The served HTML says “All Locations” only, so the countries are invisible to anything that does not run JavaScript, including the posting’s own claim that the countries are listed “on our website”.</li>
+<li><b>Passive security headers (home):</b> HSTS (no includeSubDomains), CSP, X-Frame-Options DENY, X-Content-Type-Options, Referrer-Policy strict-origin-when-cross-origin, Permissions-Policy <code>microphone=(*)</code>. <code>/.well-known/security.txt</code> is 404. A made-up path returns a real 404. Nothing was tested beyond reading public responses.</li>
+</ul>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Point the old IVE URL at the IVE page, and the button at the live list.</h2>
+<p>One redirect change fixes all 18 postings without editing them: send <code>/candidates/interview-engineers/</code> to <code>/become-an-interview-engineer/</code> instead of <code>/candidate-experience/</code> (Yoast or Redirection, wherever the current 301 lives). Then change the “Become an IVE” button to <code>#open-positions</code>, the live list a few hundred pixels below it, so it can’t go stale again.</p>
+<p>It leaves the candidate-experience page, the posting text and the Greenhouse board alone. The check reads the live board, follows every karat.com link in every posting and every Greenhouse link on the IVE page, and fails on any link that ends on the interviewee page, a non-200, or a closed job.</p>
+<pre>
+# check_ive_links.py (core)
+def judge(kind, url, final, status, live_ids):
+    if status != 200:
+        return "%s returns %s" % (url, status)
+    if kind == "post-link" and final.startswith(FOR_INTERVIEWEES):
+        return "%s lands on %s, the page for people being interviewed" % (url, final)
+    m = re.search(r"/interviewengineering/jobs/(\d+)", url)
+    if m and int(m.group(1)) not in live_ids:
+        return "%s points at job %s, which is closed (now %s)" % (url, m.group(1), final)
+    return None
+</pre>
+<pre id="testout">
+$ python3 test_check_ive_links.py
+PASS post link today: lands on interviewee page
+PASS post link fixed: lands on IVE page
+PASS button today: closed job 6611807002
+PASS button fixed: live India job
+PASS button fixed: board root
+PASS privacy link 404s
+pass 6, fail 0
+
+$ python3 check_ive_links.py        # live, 16 Dec 2026, 10 s between karat.com requests
+FAIL Interview Engineer (Argentina) · https://karat.com/candidates/interview-engineers/ lands on https://karat.com/candidate-experience/, the page for people being interviewed
+FAIL Interview Engineer (Australia) · …
+...
+pass 36, fail 19 (of 55 links: 18 job posts + the IVE page)
+</pre>
+<p>One line to prove it after deploy:</p>
+<pre>curl -sIL https://karat.com/candidates/interview-engineers/ | grep -i '^location'   # want …/become-an-interview-engineer/</pre>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>Run the hour. Score only what you saw.</h2>
+<p>Your candidate page describes the interview: “a brief introduction, 10 min. of discussion questions, 40 min. of programming questions,” and “the most important thing we are evaluating is how successfully your code solves the problem.” The posting asks IVEs to mitigate bias and complete objective evaluations. This scorecard runs that hour: a segment clock, a coding question whose submitted code is run against tests in a sandboxed worker, and a rubric that will not produce a summary until every score has evidence and the notes pass a check for subjective or bias-prone wording.</p>
+<div class="demo">
+<div class="grid2">
+<div>
+<label>Interview clock (60 min)</label>
+<div class="segs"><div class="seg" id="s0">Intro</div><div class="seg" id="s1">Discussion 10</div><div class="seg" id="s2">Coding 40</div></div>
+<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap"><span class="clock" id="clock">00:00</span><button class="btn small" id="go" type="button">Start</button><button class="btn small ghost" id="ff" type="button">+5 min</button></div>
+<label for="code">Candidate’s code · question: merge overlapping meeting times</label>
+<textarea id="code" spellcheck="false"></textarea>
+<div class="btns" style="margin-top:.6rem"><button class="btn small" id="run" type="button">Run the 8 tests</button><button class="btn small ghost" id="fixed" type="button">Load a corrected version</button></div>
+<div id="tests" aria-live="polite"></div>
+</div>
+<div>
+<label>Rubric (1–4) with evidence</label>
+<div class="rub" id="rubric"></div>
+<div class="btns" style="margin-top:.6rem"><button class="btn small" id="sum" type="button">Write the summary</button></div>
+<div id="verdict" class="verdict warn" style="margin-top:.6rem">Not scored yet</div>
+<div id="lint"></div>
+<label>Summary for the recruiter</label>
+<div class="out" id="out">—</div>
+</div>
+</div>
+</div>
+<p><b>How it works.</b> The candidate’s function runs in a Web Worker built from a Blob, with a 2-second timeout, so an infinite loop can’t freeze the page. Eight tests cover the usual traps: unsorted input, touching intervals, nested intervals, a single meeting, an empty list. The rubric requires a short evidence note per score. Notes are checked against a list of phrases that describe the person instead of the work (“culture fit”, “confident”, “seems smart”, “accent”, “young”, “not a good fit”) and against scores that contradict the test results (a 4 for correctness with failing tests). Only then does it write the summary, quoting the evidence and the test count. Nothing leaves your browser.</p>
+</div></section>
+
+<section id="fit"><div class="wrap">
+<p class="kicker">Interview Engineer (India) · remote</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build and test software for US clients, and I like work where the score has to be backed by something you can point at.</p>
+<div class="cards">
+<div class="card"><h3>Evaluate the candidate’s coding approach</h3><p>I check results instead of trusting them. My exam timetable generator (OR-Tools CP-SAT) has an independent validator that re-checks every schedule, and my LeafScope study reported 99.41% internal but 17.51% external accuracy rather than the flattering number.</p></div>
+<div class="card"><h3>Completing objective evaluations</h3><p>The scorecard above refuses to summarise a score without evidence, and flags notes about the person rather than the work. That is the habit I would bring to every write-up.</p></div>
+<div class="card"><h3>Data structures and algorithms</h3><p>Python and TypeScript daily: constraint solving for timetables, streaming audio buffers and interruption in my speech-to-speech assistant, OCR pipelines with PaddleOCR and OpenCV.</p></div>
+<div class="card"><h3>Excellent English communication and professionalism</h3><p>At Taiuo Tech I work directly with US clients on FastAPI + Next.js + Expo projects, explaining trade-offs and failures in writing.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US/EU hours, including evenings and weekends when most interviews are booked, and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<p class="kicker" style="color:#9ff0f2">Next step</p>
+<h2>Want the IVE links fixed this week?</h2>
+<p>I can hand over the redirect rule and the link check for CI, or start on interviewer onboarding right away. <a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a></p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar@gmail.com?subject=Karat%20Interview%20Engineer%20(India)">Email me</a><a class="btn ghost" href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/karat">See the code</a></div>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Karat. The interview format quotes are from karat.com/candidate-experience; the question and scorecard are my own.</div></footer>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var BUGGY="function merge(meetings) {\n  // meetings: [[start, end], ...]\n  const out = [];\n  for (const [s, e] of meetings) {\n    const last = out[out.length - 1];\n    if (last && s < last[1]) last[1] = Math.max(last[1], e);\n    else out.push([s, e]);\n  }\n  return out;\n}";
+var FIXED="function merge(meetings) {\n  const sorted = meetings.map(m => m.slice()).sort((a, b) => a[0] - b[0]);\n  const out = [];\n  for (const [s, e] of sorted) {\n    const last = out[out.length - 1];\n    if (last && s <= last[1]) last[1] = Math.max(last[1], e);\n    else out.push([s, e]);\n  }\n  return out;\n}";
+var TESTS=[
+ {n:"already sorted, one overlap",in:[[1,3],[2,6],[8,10]],want:[[1,6],[8,10]]},
+ {n:"unsorted input",in:[[8,10],[1,3],[2,6]],want:[[1,6],[8,10]]},
+ {n:"touching intervals merge",in:[[1,4],[4,5]],want:[[1,5]]},
+ {n:"nested interval",in:[[1,10],[2,3],[4,8]],want:[[1,10]]},
+ {n:"single meeting",in:[[5,7]],want:[[5,7]]},
+ {n:"empty list",in:[],want:[]},
+ {n:"no overlaps",in:[[1,2],[3,4],[5,6]],want:[[1,2],[3,4],[5,6]]},
+ {n:"all merge, unsorted",in:[[6,8],[1,9],[2,4],[4,7]],want:[[1,9]]}];
+var last={pass:null,total:TESTS.length};
+$("code").value=BUGGY;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function runTests(){
+  var src=$("code").value;
+  var body="self.onmessage=function(ev){var T=ev.data,r=[];try{"+src+"\n;for(var i=0;i<T.length;i++){var got;try{got=merge(JSON.parse(JSON.stringify(T[i].in)));r.push({n:T[i].n,ok:JSON.stringify(got)===JSON.stringify(T[i].want),got:JSON.stringify(got),want:JSON.stringify(T[i].want)})}catch(e){r.push({n:T[i].n,ok:false,got:'threw '+e.message,want:JSON.stringify(T[i].want)})}}}catch(e){r=[{n:'code did not load',ok:false,got:e.message,want:'a merge() function'}]}postMessage(r)}";
+  var w;
+  try{w=new Worker(URL.createObjectURL(new Blob([body],{type:"text/javascript"})))}catch(e){$("tests").innerHTML='<div class="flag no">Could not start a worker here: '+esc(e.message)+'</div>';return}
+  var t=setTimeout(function(){w.terminate();last.pass=0;$("tests").innerHTML='<div class="flag no">Stopped after 2 s: the code did not finish (infinite loop?)</div>'},2000);
+  w.onmessage=function(ev){clearTimeout(t);w.terminate();var r=ev.data;last.pass=r.filter(function(x){return x.ok}).length;last.total=TESTS.length;
+    $("tests").innerHTML='<div class="flag '+(last.pass===TESTS.length?'ok':'no')+'"><b>'+last.pass+' of '+TESTS.length+' tests pass</b></div>'+r.filter(function(x){return!x.ok}).map(function(x){return'<div class="flag no">'+esc(x.n)+': got '+esc(x.got)+', want '+esc(x.want)+'</div>'}).join("")};
+  w.postMessage(TESTS);
+}
+var DIMS=[["Problem solving","Restated the problem, asked whether input is sorted, chose sort-then-sweep."],["Code correctness","Missed sorting first; fixed touching intervals after test 3 failed."],["Communication","Talked through the loop invariant before typing; seems smart and confident."],["Testing","Wrote two cases by hand (empty list, single meeting) before running tests."]];
+$("rubric").innerHTML=DIMS.map(function(d,i){return '<div><label for="ev'+i+'">'+d[0]+' · evidence</label><textarea id="ev'+i+'">'+esc(d[1])+'</textarea></div><div><label for="sc'+i+'">Score</label><select id="sc'+i+'"><option value="">–</option><option>1</option><option>2</option><option'+(i!==1?' selected':'')+'>3</option><option'+(i===1?' selected':'')+'>4</option></select></div>'}).join("");
+var BIAS=[/culture fit/i,/\bconfident\b/i,/seems? (smart|sharp|bright)/i,/\baccent\b/i,/\byoung\b/i,/\bold\b/i,/not a (good )?fit/i,/\bnervous\b/i,/\baggressive\b/i,/\blikeable\b/i,/gut feel/i,/\bgenius\b/i];
+function summary(){
+  var issues=[],rows=[];
+  DIMS.forEach(function(d,i){var ev=$("ev"+i).value.trim(),sc=$("sc"+i).value;
+    if(!sc)issues.push(["no",d[0]+": no score"]);
+    if(ev.length<15)issues.push(["no",d[0]+": evidence is missing or too short to check"]);
+    BIAS.forEach(function(re){var m=ev.match(re);if(m)issues.push(["warn",d[0]+": “"+m[0]+"” describes the person, not the work. Replace with what they did."])});
+    rows.push({dim:d[0],score:Number(sc),evidence:ev});});
+  if(last.pass===null)issues.push(["no","Run the tests first: the correctness score needs a result to stand on."]);
+  else{var c=rows[1].score;if(last.pass<last.total&&c>=4)issues.push(["no","Code correctness is "+c+" but only "+last.pass+" of "+last.total+" tests pass."]);if(last.pass===last.total&&c&&c<=1)issues.push(["warn","Code correctness is 1 but all tests pass. Say why in the evidence."])}
+  $("lint").innerHTML=issues.map(function(x){return'<div class="flag '+x[0]+'">'+esc(x[1])+'</div>'}).join("");
+  var hard=issues.filter(function(x){return x[0]==="no"}).length,soft=issues.length-hard;
+  if(issues.length){$("verdict").className="verdict "+(hard?"no":"warn");$("verdict").textContent=(hard?hard+" blocking, ":"")+soft+" wording issue"+(soft===1?"":"s")+". Fix to write the summary.";$("out").textContent="—";return}
+  $("verdict").className="verdict ok";$("verdict").textContent="Every score has evidence. Summary written.";
+  var avg=(rows.reduce(function(a,r){return a+r.score},0)/rows.length).toFixed(2);
+  $("out").textContent="Question: merge overlapping meeting times\nTests: "+last.pass+" of "+last.total+" pass\nSegment reached: "+segName()+"\n\n"+rows.map(function(r){return r.dim+": "+r.score+"/4\n  evidence: "+r.evidence}).join("\n")+"\n\nMean score: "+avg+" (scores only, no hire/no-hire call)";
+}
+var t0=null,acc=0,tick=null;
+function secs(){return acc+(t0?(Date.now()-t0)/1000:0)}
+function segName(){var m=secs()/60;return m<10?"Intro":(m<20?"Discussion":"Coding")}
+function draw(){var s=Math.floor(secs()),m=Math.floor(s/60);$("clock").textContent=("0"+m).slice(-2)+":"+("0"+(s%60)).slice(-2);var k=m<10?0:(m<20?1:2);for(var i=0;i<3;i++)$("s"+i).className="seg"+(i===k?" on":"")}
+$("go").addEventListener("click",function(){if(t0){acc=secs();t0=null;clearInterval(tick);this.textContent="Start"}else{t0=Date.now();tick=setInterval(draw,500);this.textContent="Pause"}draw()});
+$("ff").addEventListener("click",function(){acc+=300;draw()});
+$("run").addEventListener("click",runTests);
+$("fixed").addEventListener("click",function(){$("code").value=FIXED;runTests()});
+$("sum").addEventListener("click",summary);
+draw();
+})();
+</script>
+</body>
+</html>
