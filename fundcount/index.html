@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your API catalog invites agents in. Your robots.txt turns them away · a job sample by Kanishk Thakar</title>
+<meta name="description" content="fundcount.com advertises its WordPress REST API to AI agents through an RFC 9727 API catalog, ard.json and openapi.json, but robots.txt disallows /wp-json/ for every agent except four named ones. A check script, the robots.txt fix, and a time-weighted return test oracle for the Manual QA Engineer role.">
+<meta property="og:title" content="FundCount: 4 of 5 agent URLs blocked by your own robots.txt">
+<meta property="og:description" content="The API catalog, ard.json and openapi.json point agents at /wp-json/. robots.txt disallows it. Check, fix, and a TWR test oracle.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/fundcount/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0c11;--navy:#23233b;--navy2:#181829;--green:#50b658;--green2:#3f9442;--mint:#8fe391;--sky:#9fb4d8;--bg:#f5f7fb;--line:#dfe3ee;--text:#262833;--dim:#5b6075;--red:#b3261e;--sans:Roboto,-apple-system,Arial,sans-serif;--mono:"Roboto Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:16px/1.65 var(--sans);overflow-x:hidden}
+a{color:var(--green2);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+@media(min-width:700px){.wrap{padding:0 2.5rem}}
+.bar{background:var(--ink);color:#c9cfe0;font:12.5px/1.5 var(--sans);padding:.55rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{background:var(--navy);color:#fff;padding:3.2rem 0 3.4rem}
+h1,h2{font-family:var(--sans);font-weight:700;color:var(--ink);margin:0;letter-spacing:-.015em}
+header h1{color:#fff;font-size:clamp(1.9rem,5vw,3rem);line-height:1.12;margin:.4rem 0 1.1rem}
+h2{font-size:clamp(1.45rem,3.6vw,2.15rem);line-height:1.2;margin:0 0 .9rem}
+h3{font:700 1rem/1.4 var(--sans);color:var(--ink);margin:0 0 .35rem}
+.tag{display:inline-block;background:#e8f6e9;color:var(--green2);padding:3px 12px;border-radius:4px;font:500 11px/1.6 var(--mono);letter-spacing:.05em;text-transform:uppercase;margin:0 0 1rem}
+header .tag{background:rgba(143,227,145,.14);color:var(--mint)}
+blockquote{margin:0 0 1.4rem;padding:1rem 1.2rem;border-left:4px solid var(--green);background:rgba(255,255,255,.07);color:#fff;font-size:1.05rem;border-radius:0 6px 6px 0}
+blockquote cite{display:block;font:normal .78rem var(--sans);color:var(--sky);margin-top:.4rem}
+.lead{font-size:1.03rem;max-width:48rem;color:#e6e9f3}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;padding:.7rem 1.3rem;background:var(--green);color:#fff;font:700 .92rem var(--sans);text-decoration:none;border:2px solid var(--green);border-radius:6px;cursor:pointer}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.btn.line{background:#fff;color:var(--navy);border-color:var(--navy)}
+section{padding:3rem 0}
+section.alt{background:var(--bg)}
+.strip{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:1.1rem 1.2rem;min-width:0}
+.card .n{font:500 11px/1.4 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+.shot{font:12.5px/1.65 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.7rem .8rem;overflow-wrap:anywhere;margin:.55rem 0 0;color:var(--ink)}
+.bad{color:var(--red);font-weight:700}.good{color:var(--green2);font-weight:700}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+pre{background:var(--navy2);color:#eef0fb;padding:1rem;overflow-x:auto;font:12.5px/1.6 var(--mono);border-radius:6px;max-width:100%;margin:1rem 0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:1rem 0;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:36rem}
+th,td{text-align:left;padding:.55rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--dim);background:var(--bg)}
+details{border:1px solid var(--line);border-radius:8px;padding:.8rem 1.1rem;margin:1rem 0;background:#fff}
+summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details li{margin:.3rem 0}
+ol.ev li{margin:.35rem 0}
+.grid2{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));margin-top:1rem}
+.grid2>div{min-width:0}
+.cap{display:block;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--dim);margin:0 0 .4rem}
+textarea,select,input{font:12.5px/1.55 var(--mono);color:var(--ink)}
+textarea{width:100%;min-height:11rem;padding:.8rem;border:1px solid #c3c9dc;border-radius:6px;background:#fff;resize:vertical;margin-bottom:.6rem}
+input,select{padding:.45rem .6rem;border:1px solid #c3c9dc;border-radius:6px;background:#fff;max-width:100%}
+label{font-size:.9rem}
+.ctrl{display:flex;flex-wrap:wrap;gap:.6rem;margin:.7rem 0;align-items:center}
+.out{font:12.5px/1.6 var(--mono);background:#fff;border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;white-space:pre-wrap;overflow-wrap:anywhere;min-height:24rem;color:var(--ink)}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+.cta{background:var(--navy);color:#d7dbea}.cta h2{color:#fff}.cta a{color:var(--mint)}
+footer{padding:1.6rem 0 2.6rem;font-size:12.5px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with FundCount</span><span>Kanishk Thakar · 16 Dec 2026 · for Manual QA Engineer, remote</span></div></div>
+
+<header class="hero"><div class="wrap">
+<p class="tag">fundcount.com · robots.txt · api-catalog · ard.json · openapi.json</p>
+<blockquote>“OpenAPI 3.0.3 specification describing the WordPress REST API endpoints safe for agent access.”<cite>fundcount.com/.well-known/ard.json, read 16 Dec 2026</cite></blockquote>
+<h1>Your API catalog invites agents to /wp-json/. Your robots.txt turns them away.</h1>
+<p class="lead">fundcount.com publishes three agent-discovery files: an RFC 9727 API catalog, an <code>ard.json</code> and an <code>openapi.json</code>. Every response header links to them too. All three send agents to <code>https://www.fundcount.com/wp-json/</code>. Your <code>robots.txt</code> says <code>Disallow: /wp-json/</code> for every user agent except the four you name (GPTBot, ChatGPT-User, PerplexityBot, CCBot). So ClaudeBot, Googlebot, Bingbot and any other well-behaved agent that reads the catalog is told to go there and then told not to: 4 of the 5 advertised URLs are blocked. I wrote a standard-library check that fails on this today and the four-line robots.txt fix. For the job itself I built a time-weighted return test oracle from your own TWR guide: it recomputes the figure, tries the timing mistakes your guide warns about, and writes the TestRail case and the Jira bug.</p>
+<div class="btns"><a class="btn" href="#demo">Try the TWR test oracle</a><a class="btn ghost" href="#found">See the conflict</a></div>
+</div></header>
+
+<section id="evidence"><div class="wrap">
+<p class="tag">Live evidence · 16 Dec 2026 · checked twice (08:02 and 08:13 IST)</p>
+<div class="strip">
+<div class="card"><div class="n">1 of 3 · /.well-known/api-catalog</div><div class="shot">"item": [{ "href": "<span class="bad">https://www.fundcount.com/wp-json/</span>" }]<br>"service-desc": openapi.json<br>"service-doc": /.well-known/auth.md</div></div>
+<div class="card"><div class="n">2 of 3 · /openapi.json</div><div class="shot">servers: <span class="bad">https://www.fundcount.com/wp-json</span><br>paths: /wp/v2/posts, /wp/v2/pages,<br>/wp/v2/search (+ /{id})</div></div>
+<div class="card"><div class="n">3 of 3 · /robots.txt</div><div class="shot">User-agent: *<br><span class="bad">Disallow: /wp-json/</span><br>…<br>User-agent: *<br>Allow: /<br>→ merged; longest rule wins: <span class="bad">blocked</span></div></div>
+</div>
+</div></section>
+
+<section id="found" class="alt"><div class="wrap">
+<p class="tag">What I found</p>
+<h2>Three files say come in. One file says keep out.</h2>
+<p>The discovery files are well made. Your response headers link <code>api-catalog</code>, <code>service-desc</code>, <code>service-doc</code> and <code>ard</code>, the catalog validates as an RFC 9727 linkset, and <code>auth.md</code> explains how an agent gets an application password. The problem is one older line in robots.txt. The Yoast block at the top disallows <code>/wp-json/</code> and <code>/?rest_route=</code> for <code>User-agent: *</code>. A second <code>User-agent: *</code> group further down says <code>Allow: /</code>. Under RFC 9309 a crawler merges both groups and the longest matching rule wins, so <code>Disallow: /wp-json/</code> (9 characters) beats <code>Allow: /</code> (1 character). Bots with their own group (GPTBot, ChatGPT-User, PerplexityBot, CCBot) only read that group and get <code>Allow: /</code>, so they are fine. Everyone else is blocked from the API you advertise.</p>
+<p>It is easy to miss because nothing breaks for a person in a browser, and a quick manual test with an allowed bot looks fine. It only shows when you test as the agents the catalog is for.</p>
+<ol class="ev">
+<li><code>https://www.fundcount.com/wp-json/</code>: the catalog’s only <code>item</code>. Blocked for <code>*</code>, ClaudeBot, Googlebot, Bingbot.</li>
+<li><code>/wp-json/wp/v2/posts</code> (and <code>/{id}</code>): in openapi.json. Blocked for the same four.</li>
+<li><code>/wp-json/wp/v2/pages</code> (and <code>/{id}</code>): in openapi.json. Blocked.</li>
+<li><code>/wp-json/wp/v2/search</code>: in openapi.json. Blocked.</li>
+<li><code>https://www.fundcount.com/openapi.json</code>: in ard.json. Allowed.</li>
+</ol>
+<div class="tbl"><table>
+<thead><tr><th>Checked 16 Dec 2026</th><th>What the discovery files say</th><th>What robots.txt says</th></tr></thead>
+<tbody>
+<tr><td>/wp-json/</td><td>API catalog item, “safe for agent access”</td><td class="bad">Disallow (User-agent: *)</td></tr>
+<tr><td>/wp-json/wp/v2/posts · pages · search</td><td>Documented paths in openapi.json</td><td class="bad">Disallow (prefix /wp-json/)</td></tr>
+<tr><td>ClaudeBot, Googlebot, Bingbot</td><td>Pointed at /wp-json/ by the Link header on every page</td><td class="bad">No own group → fall back to * → blocked</td></tr>
+<tr><td>GPTBot, ChatGPT-User, PerplexityBot, CCBot</td><td>Same</td><td class="good">Own group, Allow: / → allowed</td></tr>
+<tr><td><b>Count</b></td><td colspan="2" class="bad">4 of 5 advertised agent URLs blocked for every unnamed agent; 16 agent × path conflicts for the 4 agents tested</td></tr>
+</tbody></table></div>
+<details><summary>Full audit (833 sitemap URLs, robots.txt, discovery files, headers, home page)</summary>
+<ul>
+<li><b>Routing:</b> 833 of 833 URLs in the 9 Yoast sitemaps return 200. A first pass at concurrency 4 got 503 on 57 of them (rate limiting); all 57 returned 200 when re-checked one at a time. 2 sitemap URLs 301 to other pages (<code>/best-alternative-investment-document-management-software/</code> and <code>/family-office-accounting-software-4-step-guide/</code>), so they shouldn’t be listed. <code>/news_events/</code> canonicalises to <code>/news-events/</code>. A made-up path returns a real 404.</li>
+<li><b>Metadata (776 pages parsed on the first pass):</b> every page has a canonical except the 57 not parsed; 316 have no meta description; 287 titles are over 60 characters; 32 pages have no h1 and 34 have more than one; 10 titles are shared by 2–3 pages each. JSON-LD parses on every page.</li>
+<li><b>Images:</b> 1,486 of 8,306 img tags across those pages have no alt attribute.</li>
+<li><b>Headers:</b> HSTS, X-Content-Type-Options, X-Frame-Options and a CSP (<code>frame-ancestors 'self'</code>, <code>object-src 'none'</code>) are present. Two different <code>Referrer-Policy</code> headers are sent (<code>strict-origin-when-cross-origin</code> and <code>no-referrer-when-downgrade</code>); browsers use the last valid one, the weaker one. Each of the 5 discovery <code>Link</code> relations is sent twice. <code>/.well-known/security.txt</code> is a 404.</li>
+<li><b>Home page:</b> 154,631 bytes of HTML, 41 script tags, 29 stylesheets, <code>lang="en-US"</code>.</li>
+<li><b>TWR guide (/time-weighted-return/):</b> all three figures in the worked example reproduce with dates of 1 Jan to 31 Dec: TWR 1.05 × 0.96 × 1.05 − 1 = 5.84%, Modified Dietz 4.18%, money-weighted (XIRR) 4.20%. The oracle below uses them as its self-tests.</li>
+<li><b>Not tested:</b> I did not call <code>/wp-json/</code> at all, because robots.txt disallows it. Nothing was submitted.</li>
+</ul>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="tag">The fix</p>
+<h2>Allow the routes you document, keep the rest closed.</h2>
+<p>Replace the single <code>Disallow: /wp-json/</code> line in the Yoast block with four Allow lines for exactly what openapi.json documents, followed by the same Disallow. Allow rules are longer than the Disallow, so they win for those paths, and every other REST route (users, settings, plugin endpoints) stays disallowed as it is today.</p>
+<p>Nothing else changes: the GPTBot/PerplexityBot groups, the Content-Signal line and the search Disallows stay. If you would rather keep crawlers off the API, the other honest fix is to drop the catalog item and the Link header instead. The check below passes either way.</p>
+<pre><code># robots.txt (Yoast → Tools → File editor), replacing "Disallow: /wp-json/"
+Allow: /wp-json/$
+Allow: /wp-json/wp/v2/posts
+Allow: /wp-json/wp/v2/pages
+Allow: /wp-json/wp/v2/search
+Disallow: /wp-json/</code></pre>
+<pre><code>$ python3 check_agent_paths.py --test
+pass  merged * groups keep the Disallow
+pass  unnamed bot falls back to *
+pass  named GPTBot group is used alone
+pass  ordinary pages stay allowed
+pass  longest match wins over Allow: /
+pass  fixed file allows the documented routes
+pass  fixed file still blocks the rest of /wp-json/
+pass  advertised URLs read from all three files
+pass  conflicts empty after fix
+pass 9, fail 0
+
+$ python3 check_agent_paths.py https://www.fundcount.com
+advertised agent URLs: 5
+BLOCKED  *              /wp-json/
+BLOCKED  ClaudeBot      /wp-json/
+…
+conflicts: 16        (exit 1 today; exit 0 after the fix)</code></pre>
+<p>Script (standard library only): <a href="check_agent_paths.py">check_agent_paths.py</a>. After deploy, one line proves it: <code>python3 check_agent_paths.py https://www.fundcount.com &amp;&amp; echo ok</code></p>
+</div></section>
+
+<section id="demo" class="alt"><div class="wrap">
+<p class="tag">For the job itself</p>
+<h2>A test oracle for time-weighted return.</h2>
+<p>Your post asks for thorough manual testing, detailed bug reports in Jira and test cases in TestRail, on a product that calculates performance from the general ledger. This tool is what I would keep open while testing a performance report. Enter the valuations and external flows, and the figure the system shows. It recomputes true TWR, Modified Dietz and the money-weighted return, tries the timing mistakes your own TWR guide lists (“flows on the wrong side of a valuation, or values from the wrong date”), says which one reproduces the system’s figure, and writes the TestRail case and the Jira bug. It starts with the worked example from your guide.</p>
+<div class="grid2">
+<div>
+<span class="cap">Valuation rows: date, value just before the flow, external flow (+ in, − out)</span>
+<textarea id="rows" spellcheck="false" aria-label="Valuation rows">2026-01-01, 1000000, 0
+2026-03-31, 1050000, 200000
+2026-09-30, 1200000, -300000
+2026-12-31, 945000, 0</textarea>
+<div class="ctrl"><label for="sys">System shows TWR (%)</label><input id="sys" value="5.84" size="8"><label for="scen">Load a case</label><select id="scen"><option value="guide">Guide example (correct)</option><option value="wrongside">Flow counted after the valuation</option><option value="mdasTwr">Report shows Modified Dietz as TWR</option><option value="stale">Value from the wrong date</option></select></div>
+<div class="ctrl"><button class="btn" id="run" type="button">Check</button><button class="btn line" id="tests" type="button">Run self-tests</button></div>
+</div>
+<div><span class="cap">Result, TestRail case and Jira bug</span><div class="out" id="out" aria-live="polite"></div></div>
+</div>
+<p><b>How it works.</b> The rows are split into sub-periods at every external flow; each return is end value ÷ (start value + flow at start) − 1 and they are chained by multiplication, exactly as your guide’s formula and Excel steps describe. Modified Dietz weights each flow by the share of the period’s days it was invested; the money-weighted return solves the XIRR equation by bisection. If the system figure doesn’t match TWR within 0.005 percentage points, the oracle recomputes the period under four known mistakes (flow on the wrong side of the valuation, MD shown as TWR, money-weighted shown as TWR, a stale end value) and names the one that reproduces it. Everything runs in your browser; nothing is uploaded.</p>
+</div></section>
+
+<section id="fit"><div class="wrap">
+<p class="tag">Manual QA Engineer · remote</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build and test data-heavy software, and I like finding the one line that makes two systems disagree.</p>
+<div class="cards">
+<div class="card"><h3>Thorough manual testing of desktop and web applications</h3><p>This page is a manual test of fundcount.com as an agent would use it: 833 sitemap URLs, three discovery files and robots.txt read against each other, with every claim checked twice.</p></div>
+<div class="card"><h3>Detailed bug reports</h3><p>Each finding here has steps, expected vs actual, a count and a one-line re-test. The oracle above writes Jira bugs in the same shape.</p></div>
+<div class="card"><h3>Proficient in SQL; read logs and stack traces</h3><p>I work in Python, SQL and PostgreSQL. For a university exam timetable generator (OR-Tools CP-SAT) I wrote an independent validator that re-checks every output against the input rules instead of trusting the solver.</p></div>
+<div class="card"><h3>Research from documentation and public sources</h3><p>The TWR oracle is built only from your public guide; the robots.txt check follows RFC 9309 and RFC 9727 rather than one parser’s behaviour.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US/EU hours and can start immediately. Comfortable writing in English for Jira and Confluence.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the robots.txt fix shipped this week?</h2>
+<p>I can apply the four lines, add the check to your release checklist, and turn the TWR oracle into TestRail cases for the next release. <a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="check_agent_paths.py">the check script</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with FundCount. FundCount did not commission or review it.</div></footer>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var DAY=864e5;
+function parse(txt){
+  var rows=[];txt.split(/\n/).forEach(function(l){l=l.trim();if(!l)return;var p=l.split(/\s*,\s*/);
+    var d=new Date(p[0]+'T00:00:00Z');var v=parseFloat(p[1]),f=parseFloat(p[2]||'0');
+    if(isNaN(d)||isNaN(v)||isNaN(f))throw new Error('Could not read row: '+l);rows.push({d:d,v:v,f:f});});
+  if(rows.length<2)throw new Error('Need at least a start row and an end row.');
+  for(var i=1;i<rows.length;i++)if(rows[i].d<=rows[i-1].d)throw new Error('Dates must increase: '+l);
+  return rows;}
+function twr(r){var g=1,subs=[];for(var i=1;i<r.length;i++){var s=r[i-1].v+r[i-1].f;var x=r[i].v/s-1;subs.push(x);g*=1+x;}return {twr:g-1,subs:subs};}
+function md(r){var T=(r[r.length-1].d-r[0].d)/DAY,start=r[0].v+r[0].f,end=r[r.length-1].v,net=0,w=0;
+  for(var i=1;i<r.length-1;i++){net+=r[i].f;w+=r[i].f*((r[r.length-1].d-r[i].d)/DAY)/T;}
+  return (end-start-net)/(start+w);}
+function xirr(r){var d0=r[0].d,cf=[{t:0,c:-(r[0].v+r[0].f)}];
+  for(var i=1;i<r.length-1;i++)cf.push({t:(r[i].d-d0)/DAY/365,c:-r[i].f});
+  cf.push({t:(r[r.length-1].d-d0)/DAY/365,c:r[r.length-1].v});
+  var npv=function(x){return cf.reduce(function(a,k){return a+k.c/Math.pow(1+x,k.t)},0)};
+  var lo=-0.99,hi=10;for(var k=0;k<200;k++){var m=(lo+hi)/2;if(npv(m)>0)lo=m;else hi=m;}return (lo+hi)/2;}
+function wrongSide(r){var c=r.map(function(x){return {d:x.d,v:x.v+x.f,f:0}});c[0]={d:r[0].d,v:r[0].v,f:r[0].f};return twr(c).twr;}
+function stale(r){var c=r.map(function(x){return {d:x.d,v:x.v,f:x.f}});c[c.length-1].v=c[c.length-2].v+c[c.length-2].f;return twr(c).twr;}
+function pct(x){return (x*100).toFixed(2)+'%'}
+function fmtd(d){return d.toISOString().slice(0,10)}
+function check(txt,sysPct){
+  var r=parse(txt),t=twr(r),m=md(r),x=xirr(r),sys=sysPct/100;
+  var res={rows:r,twr:t.twr,subs:t.subs,md:m,mwr:x,sys:sys,ok:Math.abs(sys-t.twr)<0.00005,cause:null};
+  if(!res.ok){var c=[['Modified Dietz reported as TWR',m],['Money-weighted return reported as TWR',x],['External flow applied after the valuation instead of before the next sub-period',wrongSide(r)],['End value taken from the wrong date (period-start value carried forward)',stale(r)]];
+    for(var i=0;i<c.length;i++)if(Math.abs(c[i][1]-sys)<0.00006){res.cause=c[i][0];break;}}
+  return res;}
+function report(res,label){
+  var r=res.rows,L=[];
+  L.push('Oracle: true TWR '+pct(res.twr)+'  ('+res.subs.map(function(s){return pct(s)}).join(' × ')+')');
+  L.push('        Modified Dietz '+pct(res.md)+' · money-weighted (XIRR) '+pct(res.mwr));
+  L.push('System shows: '+pct(res.sys)+'  →  '+(res.ok?'PASS (within 0.005 pp)':'FAIL'));
+  if(!res.ok)L.push('Likely cause: '+(res.cause||'none of the four known timing mistakes reproduces it; check prices and accruals'));
+  L.push('','── TestRail case ──');
+  L.push('Title: TWR for a period with '+(r.length-2)+' external flow(s) matches the chained sub-period return');
+  L.push('Preconditions: portfolio valued on each flow date; period '+fmtd(r[0].d)+' to '+fmtd(r[r.length-1].d));
+  L.push('Steps:');
+  r.forEach(function(x,i){if(i===0)L.push('  1. Opening value '+x.v.toLocaleString('en-US')+' on '+fmtd(x.d));
+    else if(i<r.length-1)L.push('  '+(i+1)+'. Value '+x.v.toLocaleString('en-US')+' on '+fmtd(x.d)+', then post flow '+(x.f>0?'+':'')+x.f.toLocaleString('en-US'));
+    else L.push('  '+(i+1)+'. Closing value '+x.v.toLocaleString('en-US')+' on '+fmtd(x.d)+'; run the performance report');});
+  L.push('Expected: TWR '+pct(res.twr)+'; Modified Dietz '+pct(res.md)+' if MD is selected');
+  if(!res.ok){L.push('','── Jira bug ──');
+    L.push('Summary: Performance report shows TWR '+pct(res.sys)+' instead of '+pct(res.twr)+' when external flows occur mid-period');
+    L.push('Environment: <build / DB snapshot>');
+    L.push('Steps to reproduce: TestRail case above'+(label?' ('+label+')':''));
+    L.push('Expected: '+pct(res.twr)+' (sub-periods '+res.subs.map(function(s){return pct(s)}).join(', ')+')');
+    L.push('Actual: '+pct(res.sys));
+    L.push('Notes: '+(res.cause?'figure reproduced exactly by: '+res.cause+'.':'not reproduced by known timing mistakes.')+' Attach report export and app log.');}
+  return L.join('\n');}
+var guide=$('rows').value;
+var S={guide:[guide,'5.84'],wrongside:[guide,null,'wrongside'],mdasTwr:[guide,null,'md'],stale:[guide,null,'stale']};
+$('scen').onchange=function(){var k=this.value,r=parse(guide),v;
+  if(k==='guide')v=5.84;else if(k==='wrongside')v=wrongSide(r)*100;else if(k==='mdasTwr')v=md(r)*100;else v=stale(r)*100;
+  $('rows').value=guide;$('sys').value=v.toFixed(4);go();};
+function go(){try{$('out').textContent=report(check($('rows').value,parseFloat($('sys').value)),$('scen').options[$('scen').selectedIndex].text);}catch(e){$('out').textContent='Input error: '+e.message;}}
+$('run').onclick=go;
+$('tests').onclick=function(){var r=parse(guide),T=[];
+  function t(n,ok){T.push((ok?'pass  ':'FAIL  ')+n)}
+  t('guide TWR is 5.84%',pct(twr(r).twr)==='5.84%');
+  t('sub-periods are 5.00%, -4.00%, 5.00%',twr(r).subs.map(pct).join()==='5.00%,-4.00%,5.00%');
+  t('Modified Dietz is 4.18% as in the guide',pct(md(r))==='4.18%');
+  t('money-weighted is 4.20% as in the guide (XIRR)',pct(xirr(r))==='4.20%');
+  t('correct figure passes',check(guide,5.84).ok);
+  t('MD shown as TWR is diagnosed',check(guide,md(r)*100).cause==='Modified Dietz reported as TWR');
+  t('wrong-side flow is diagnosed',/after the valuation/.test(check(guide,wrongSide(r)*100).cause||''));
+  t('stale end value is diagnosed',/wrong date/.test(check(guide,stale(r)*100).cause||''));
+  t('no flows: TWR equals simple return',Math.abs(twr(parse('2026-01-01,100,0\n2026-12-31,110,0')).twr-0.1)<1e-12);
+  t('bad dates are rejected',(function(){try{parse('2026-02-01,1,0\n2026-01-01,1,0');return false}catch(e){return true}})());
+  var f=T.filter(function(x){return x[0]==='F'}).length;T.push('pass '+(T.length-f)+', fail '+f);$('out').textContent=T.join('\n');};
+go();
+})();
+</script>
+</body>
+</html>
