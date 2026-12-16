@@ -94,7 +94,7 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:13px;border-top:1px soli
 <details><summary>Full audit (4 key pages, 87 links, headers)</summary>
 <ul>
 <li>Pages: /, /careers, /pricing, /docs/latest/docs/: 4 of 4 return 200, one h1 each, 0 of 76 images without alt.</li>
-<li>The 3 marketing pages have no rel=canonical and no og:title. The docs page has both.</li>
+<li>All 4 pages have a rel=canonical, an og:title and a meta description.</li>
 <li>/careers has 14 role cards and no JobPosting structured data, so none of the roles can appear in Google's job search.</li>
 <li>The Customer Success Manager role appears twice: once under Engineering (“Required Qualifications: 3+ years in Customer Success…”) and once under Marketing &amp; Sales (“Global | Remote”), with different text.</li>
 <li>Links: 87 unique on those pages. 82 return 200. The 5 others are scripted-request blocks or non-page hosts: LinkedIn 429, joinslack.clear.ml 403, Stack Overflow 403, plus the Algolia and Google Tag Manager hostnames referenced by the docs (404 at their roots, which is normal).</li>
