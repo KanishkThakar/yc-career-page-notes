@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Two Global Database regions with no status-page component · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Upstash's docs list 18 Global Database regions; status.upstash.com tracks 16. Central Canada and Cape Town have had no component since they reached the docs in January 2026. A tested CI check, plus an uptime-check policy simulator for the Cloud/SRE role.">
+<meta property="og:title" content="Upstash sells 18 Global Database regions. The status page tracks 16.">
+<meta property="og:description" content="An independent job sample by Kanishk Thakar: the finding, a tested region-parity check, and a simulator of Upstash's own uptime-check rules.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/upstash/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f5f5;--card:#fff;--line:#e4e4e7;--text:#022c22;--muted:#52525b;--faint:#71717b;--pri:#00bb7f;--pri-t:#007956;--mute-bg:#04785714;--red:#dc2626;--amber:#d97706;--r:12px}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--text);font:16px/1.6 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+p code{word-break:break-all}
+.mono,code,pre{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+a{color:var(--pri-t)}
+.notice{background:#022c22;color:#ecfdf5;font-size:13px;padding:8px 0}.notice b{color:#00d294}
+header{padding:52px 0 34px;background:linear-gradient(180deg,#ecfdf5,var(--bg))}
+.by{color:var(--faint);font-size:14px;margin:0 0 20px}
+blockquote{margin:0 0 24px;padding:14px 18px;border-left:3px solid var(--pri);background:var(--card);border-radius:0 var(--r) var(--r) 0;color:var(--muted);font-size:15px}
+blockquote cite{display:block;font-style:normal;font-size:12px;color:var(--faint);margin-top:6px}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em}
+h1{font-size:clamp(30px,5.2vw,48px);line-height:1.08;margin:0 0 18px}h1 em{font-style:normal;color:var(--pri-t)}
+h2{font-size:clamp(24px,3.6vw,34px);line-height:1.15;margin:0 0 14px}h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 14px}.lead{font-size:18px;color:#27272a;max-width:780px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none;font-size:15px;border:1px solid var(--line);color:var(--text);background:var(--card);cursor:pointer;font-family:inherit}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}.btn.sel{outline:2px solid var(--pri)}
+section{padding:50px 0;border-top:1px solid var(--line)}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--pri-t);margin:0 0 10px}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.ev .t{font-size:12px;color:var(--faint);font-family:"JetBrains Mono",monospace}.ev .n{font-family:"JetBrains Mono",monospace;font-size:24px;font-weight:600}
+.ev .n.bad{color:var(--red)}.ev .n.ok{color:var(--pri-t)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0;background:var(--card)}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.tbl th{color:var(--faint);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.bad{color:var(--red)}.good{color:var(--pri-t)}.warn{color:var(--amber)}
+pre{background:#09090b;color:#ecfdf5;border-radius:var(--r);padding:14px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:12px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-top:14px}summary{cursor:pointer;font-weight:600}
+details ul{margin:10px 0 0;padding-left:20px;font-size:14px;color:#27272a}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0}
+.ctrl label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}.ctrl input[type=range]{width:100%;accent-color:var(--pri)}
+.ctrl.chk label{justify-content:flex-start;gap:8px;align-items:center}
+.grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:10px}
+.cell{height:12px;background:#d1fae5}.cell.r{background:#fde68a}.cell.d{background:#fcd34d}.cell.f{background:#f87171}
+.lab{font-size:10px;font-family:"JetBrains Mono",monospace;color:var(--faint);background:var(--card);padding:0 4px;white-space:nowrap;overflow:hidden;line-height:12px}
+.legend span{display:inline-flex;align-items:center;gap:5px;margin-right:12px;font-size:12px;color:var(--muted)}.legend i{width:12px;height:12px;border-radius:2px;display:inline-block}
+.log{font-family:"JetBrains Mono",monospace;font-size:12.5px;background:#fafafa;border:1px solid var(--line);border-radius:8px;padding:10px;max-height:220px;overflow:auto;margin-top:10px}
+.log div{padding:1px 0}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.kpi{background:var(--mute-bg);border-radius:10px;padding:10px}.kpi b{display:block;font-family:"JetBrains Mono",monospace;font-size:18px}.kpi span{font-size:12px;color:var(--muted)}
+.fit h3{color:var(--pri-t)}
+.cta{background:#022c22;color:#ecfdf5;border-radius:16px;padding:26px}.cta a{color:#00d294}.cta h2{color:#fff}
+footer{padding:28px 0 48px;color:var(--faint);font-size:13px;border-top:1px solid var(--line)}
+@media (max-width:520px){header{padding:34px 0 22px}section{padding:36px 0}.tbl{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="notice"><div class="wrap"><b>Independent work sample · not affiliated with Upstash.</b> Upstash did not commission or review it.</div></div>
+
+<header><div class="wrap">
+<p class="by">Kanishk Thakar · 16 Dec 2026 · for Mid/Senior Software Engineer – Cloud/SRE (work from anywhere)</p>
+<blockquote>“Uptime percentages are recorded and published in the Upstash Status Page.”<cite>Upstash Uptime SLA, upstash.com/docs/common/help/sla, read 16 Dec 2026</cite></blockquote>
+<h1>Put a Global Database read replica in <em>Central Canada</em> or <em>Cape Town</em>, and the status page has nowhere to show its uptime.</h1>
+<p class="lead">The Global Database docs list 18 regions. The “Redis Global” group on status.upstash.com lists 16. The two missing ones, ca-central-1 and af-south-1, were added to the docs on 27 January 2026 and still have no component, so the place the SLA points to for uptime has no record for them. I wrote a CI check that diffs the docs table against the Statuspage API and fails on a gap (tests pass 7, fail 0). For the role itself I built a simulator of the uptime-check rules from your “How Upstash Monitors Uptime” post: 18 locations, one-minute checks, retry, degraded vs failed, and “resolved only when green from all 18”.</p>
+<div class="btns"><a class="btn pri" href="#demo">Try the check simulator</a><a class="btn" href="#found">See the region diff</a></div>
+</div></header>
+
+<section id="evidence"><div class="wrap">
+<p class="eyebrow">Live evidence · checked 16 Dec 2026, 14:10 UTC</p>
+<h2>Docs vs status page, region by region.</h2>
+<div class="strip">
+<div class="ev"><div class="t">Global Database regions in docs</div><div class="n">18</div><div class="mono" style="font-size:12px">14 AWS + 4 GCP</div></div>
+<div class="ev"><div class="t">“Redis Global” components on status.upstash.com</div><div class="n">16</div><div class="mono" style="font-size:12px">api/v2/components.json</div></div>
+<div class="ev"><div class="t">Central Canada · ca-central-1</div><div class="n bad">no component</div><div class="mono" style="font-size:12px">in docs since 27 Jan 2026</div></div>
+<div class="ev"><div class="t">Cape Town · af-south-1</div><div class="n bad">no component</div><div class="mono" style="font-size:12px">in docs since 27 Jan 2026</div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="eyebrow">What I found</p>
+<h2>18 regions sold. 16 on the status page. 2 without a record.</h2>
+<p>The <a href="https://upstash.com/docs/redis/features/globaldatabase">Global Database page</a> lists 14 AWS regions and 4 GCP regions you can pick as primary or read regions. <a href="https://status.upstash.com">status.upstash.com</a> (Atlassian Statuspage) groups Redis into “Redis Global” with 16 components and “Redis Regional” with 7. Every docs region matches a Global component by its region code except two. Neither name appears anywhere on the status page; the only “Canada” in its HTML is the phone-number picker for subscriptions.</p>
+<p>That matters for two reasons. A customer in Toronto or Johannesburg who checks the status page during an incident sees every component green, whatever their replica is doing. And the SLA says Prod Pack customers claim credits against the uptime the status page records, which doesn't exist for these two regions. The docs change came in the upstash/docs commit “update global database regions with AWS and GCP support” on 27 January 2026.</p>
+<div class="scroll"><table class="tbl">
+<tr><th>Checked</th><th>Region</th><th>Docs (Global Database)</th><th>Status page (Redis Global)</th></tr>
+<tr><td class="mono">16 Dec</td><td>Central Canada</td><td class="mono">ca-central-1</td><td class="bad">missing</td></tr>
+<tr><td class="mono">16 Dec</td><td>Cape Town, South Africa</td><td class="mono">af-south-1</td><td class="bad">missing</td></tr>
+<tr><td class="mono">16 Dec</td><td>Mumbai, India</td><td class="mono">ap-south-1</td><td class="good">Mumbai, India (ap-south-1)</td></tr>
+<tr><td class="mono">16 Dec</td><td>Iowa, USA (GCP)</td><td class="mono">us-central1</td><td class="good">Council Bluffs, Iowa, North America (us-central1)</td></tr>
+<tr><td class="mono">16 Dec</td><td>Other 14 regions</td><td>listed</td><td class="good">listed, codes match</td></tr>
+<tr><td class="mono">16 Dec</td><td>Total</td><td>18</td><td>16 → should be 18</td></tr>
+</table></div>
+<p class="mono" style="font-size:13px;color:var(--faint)">Reproduce: <code>curl -s https://status.upstash.com/api/v2/components.json | grep -c -E "ca-central-1|af-south-1"</code> → 0 (checked twice, HTML and API).</p>
+<details><summary>Full audit (passive, 16 Dec 2026)</summary>
+<ul id="audit">
+<li><b>Routing/SEO:</b> both sitemaps in robots.txt, 2,600 URLs: 1,067 of 1,067 site URLs and 1,533 of 1,533 docs URLs return 200 with no redirects. Docs: 1,533 self canonicals, 0 missing descriptions, 15 pages with more than one h1, 91 titles over 60 characters. Site: 97 sitemap entries are not HTML pages (82 blog author feed.xml files plus .md exports), 271 blog posts share one meta description (“Articles and tutorials on serverless technologies from Upstash…”), 11 pages (/careers, /contact, /customers …) set og:url to the homepage, 552 have no og:image. 0 invalid JSON-LD. A made-up path returns a real 404.</li>
+<li><b>Accessibility basics:</b> lang="en" on 970 of 970 HTML pages and 1,533 of 1,533 docs pages; every docs page has one image without alt in the server HTML, and the site has 159.</li>
+<li><b>Links:</b> 93 links on home, pricing, careers, the Cloud/SRE post, the Redis getting-started doc and /open-source: 93 × 200. The SLA's links (status page, latency monitor, terms PDF, Prod Pack pages) all 200.</li>
+<li><b>Status page:</b> 36 components; Redis Global 16, Redis Regional 7, Vector 3, QStash 2 (matches the docs: QStash runs in eu-central-1 and us-east-1). Component naming differs by group (“AWS - US-EAST-1”, “AWS US-EAST-1”, “US-EAST-1”, “N. Virginia, USA (us-east-1)”), which makes a script-based parity check harder than it needs to be.</li>
+<li><b>Careers:</b> 4 job pages, all 200 with self canonicals; 3 are marked “Not actively hiring” on the page and in the list, Cloud/SRE is open. /careers sets og:url to the homepage. No JobPosting JSON-LD on any of the 4.</li>
+<li><b>Passive security hygiene:</b> HTTPS with HSTS (max-age 63072000); http→https and www→apex redirect; an enforced CSP with frame-ancestors 'none'; security.txt present. 0 source maps referenced from the homepage HTML.</li>
+<li><b>Performance basics:</b> homepage HTML is 633 KB with 13 script tags and 3 stylesheets.</li>
+</ul></details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="eyebrow">The fix</p>
+<h2>Fail the docs build when a region has no status component.</h2>
+<p>Add the two components to the Redis Global group (or to whatever Terraform manages your Statuspage, next to the Checkly blocks). Then keep them in step: a small script reads the region table in <span class="mono">redis/features/globaldatabase.mdx</span>, reads the public Statuspage API, and exits 1 if any docs region has no component in “Redis Global”. It runs in the docs repo's CI, so the next new region can't ship without a status record.</p>
+<p>It only reads; it doesn't touch Statuspage, and it ignores the Regional, Vector and QStash groups, which use different names.</p>
+<pre>import json, re, sys, urllib.request
+CODE = re.compile(r"\|\s*[^|]+\|\s*([a-z]{2,}(?:-[a-z]+)*-?\d)\s*\|")
+
+def doc_regions(markdown):
+    return set(CODE.findall(markdown))
+
+def status_regions(components, group="Redis Global"):
+    ids = next(c["components"] for c in components if c.get("group") and c["name"] == group)
+    names = [c["name"] for c in components if c["id"] in ids]
+    return {m.group(1) for n in names if (m := re.search(r"\(([a-z0-9-]+)\)\s*$", n))}
+
+def diff(markdown, components):
+    d, s = doc_regions(markdown), status_regions(components)
+    return {"missing_on_status": sorted(d - s), "not_in_docs": sorted(s - d)}
+
+if __name__ == "__main__":
+    md = open(sys.argv[1]).read()
+    data = json.loads(urllib.request.urlopen(sys.argv[2]).read())
+    result = diff(md, data["components"]); print(json.dumps(result))
+    sys.exit(1 if result["missing_on_status"] else 0)</pre>
+<pre>$ python3 test_region_parity.py
+test_docs_list_18_regions ... ok
+test_fixed_status_passes ... ok
+test_gcp_names_parse ... ok
+test_nothing_extra ... ok
+test_other_groups_ignored ... ok
+test_status_lists_16 ... ok
+test_today_two_missing ... ok
+Ran 7 tests — OK (pass 7, fail 0)
+
+$ python3 region_parity.py redis/features/globaldatabase.mdx https://status.upstash.com/api/v2/components.json
+{"missing_on_status": ["af-south-1", "ca-central-1"], "not_in_docs": []}   # exit 1 today</pre>
+<p>After the components exist, the same command prints two empty lists and exits 0.</p>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="eyebrow">For the job itself · “detect problems earlier than our users”</p>
+<h2>Replay an incident against your uptime-check rules.</h2>
+<p>Your SRE post describes the external layer: every replica gets an HTTPS <span class="mono">/ping</span> check every minute from 18 locations, a failed request is retried after a short backoff before anything alerts, past 5 s is degraded and past 10 s is failed, Opsgenie pages on failure, degraded goes to Slack, and an incident is resolved only when the check is green again from all 18 locations. This simulator runs those rules over a 60-minute scenario and scores the outcome against the 99.99% Prod Pack SLA.</p>
+<div class="demo">
+<div class="btns" id="scen" style="margin-top:0"></div>
+<div class="ctrls">
+<div class="ctrl chk"><label><input type="checkbox" id="retry" checked> Retry once after backoff before alerting</label></div>
+<div class="ctrl"><label>Locations that must fail to page <span class="mono" id="vq"></span></label><input type="range" id="quorum" min="1" max="18" step="1" value="1"></div>
+<div class="ctrl"><label>Degraded above (s) <span class="mono" id="vdeg"></span></label><input type="range" id="deg" min="1" max="9" step="0.5" value="5"></div>
+<div class="ctrl"><label>Failed above (s) <span class="mono" id="vfail"></span></label><input type="range" id="fail" min="2" max="20" step="0.5" value="10"></div>
+</div>
+<div class="kpis" id="kpis"></div>
+<div class="legend" style="margin-top:12px"><span><i style="background:#d1fae5"></i>ok</span><span><i style="background:#fde68a"></i>failed, retry ok</span><span><i style="background:#fcd34d"></i>degraded</span><span><i style="background:#f87171"></i>failed after retry</span></div>
+<div class="scroll"><div class="grid" id="grid"></div></div>
+<div class="log" id="log"></div>
+<p class="mono" id="selftest" style="font-size:12px;color:var(--faint);margin-top:10px"></p>
+</div>
+<h3 style="margin-top:22px">How it works</h3>
+<p>Each scenario is a 60-minute × 18-location matrix of response times (the post doesn't name its 18 Checkly locations, so the labels here are illustrative), with 0 meaning a dropped request. Per minute and location, the check passes, is degraded (Slack), or fails; a failure is retried once with the second sample, as in the post. A minute is an outage minute when at least the chosen number of locations fail after retry. The first such minute pages; the incident resolves at the first minute when all 18 are green. Outage minutes are scored against a 30-day month (43,200 minutes): 99.99% leaves 4.32 minutes of budget, and the SLA's credit tiers (10% below 99.99%, 30% below 99.0%, 60% below 95.0%) come from the docs. Turn the quorum up and watch the Singapore routing scenario stop paging. That's the trade-off the post argues against.</p>
+</div></section>
+
+<section id="fit"><div class="wrap fit">
+<p class="eyebrow">Mid/Senior Software Engineer – Cloud/SRE · remote</p>
+<h2>Why I'd be good at this.</h2>
+<p class="lead">I'm Kanishk, an engineer in Mumbai. I like the part of the job where you prove a system is doing what everyone assumes it does.</p>
+<div class="grid2">
+<div class="card"><h3>“Improve our monitoring systems to detect problems earlier than our users”</h3><p>This page is that habit applied to you: an outside-in check that found two regions with no status record, plus a parity test so it can't drift again.</p></div>
+<div class="card"><h3>“Experience with Docker … Cloud platform/services”</h3><p>I ship Docker'd FastAPI services behind Next.js and Expo apps at Taiuo Tech for US clients, with PostgreSQL. Kubernetes and Terraform in production are what I'd be learning on your fleet; I won't claim them.</p></div>
+<div class="card"><h3>“Intermediate level Golang and/or Python”</h3><p>Python is my main language: FastAPI services, OCR pipelines with PaddleOCR and OpenCV, an OR-Tools CP-SAT exam scheduler with an independent validator.</p></div>
+<div class="card"><h3>“Passion to learn and try new things”</h3><p>On-device speech-to-speech in MLX with 24 kHz PCM streaming over WebSockets and interruption handling: latency and failure modes are the whole project.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US/EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap"><div class="cta">
+<h2>Want the two status components and the parity check this week?</h2>
+<p>I can add the CI check to the docs repo and draft the Statuspage Terraform for the missing components.</p>
+<p class="mono">kanishkthakar@gmail.com · <a href="#fix">the code</a> · <a href="#demo">the simulator</a></p>
+</div></div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Upstash. Upstash did not commission or review it.</div></footer>
+
+<script>
+(function(){
+"use strict";
+var LOC=["Virginia","Ohio","California","Oregon","Montréal","São Paulo","Ireland","London","Frankfurt","Stockholm","Milan","Cape Town","Mumbai","Singapore","Tokyo","Seoul","Sydney","Bahrain"];
+var M=60,L=LOC.length;
+function rng(s){return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+function base(R){var a=[];for(var m=0;m<M;m++){a[m]=[];for(var l=0;l<L;l++){var x=0.04+R()*0.15;a[m][l]=[x,0.04+R()*0.15];}}return a;}
+var SC={
+ blip:{name:"Dropped packet",note:"One request from Frankfurt drops at minute 12. The retry succeeds.",make:function(R){var a=base(R);a[12][8][0]=0;return a;}},
+ sing:{name:"Singapore routing",note:"Clients routed through Singapore can't reach the replica for 7 minutes (20–26). The other 17 locations are fine.",make:function(R){var a=base(R);for(var m=20;m<27;m++){a[m][13]=[0,0];}return a;}},
+ down:{name:"Replica down",note:"A replica stops answering at minute 30; failover keeps the database serving, but the replica check fails everywhere until minute 33.",make:function(R){var a=base(R);for(var m=30;m<34;m++)for(var l=0;l<L;l++)a[m][l]=[0,0];return a;}},
+ slow:{name:"Slow replica",note:"Responses climb to 6–8 s for 15 minutes (minutes 40–54). Up, but not fast.",make:function(R){var a=base(R);for(var m=40;m<55;m++)for(var l=0;l<L;l++){var s=6+R()*2;a[m][l]=[s,s];}return a;}},
+ flap:{name:"Flapping",note:"A replica fails from 3–6 locations every other minute between 10 and 21 before recovering.",make:function(R){var a=base(R);for(var m=10;m<22;m+=2){var k=3+Math.floor(R()*4);for(var j=0;j<k;j++){var l=Math.floor(R()*L);a[m][l]=[0,0];}}return a;}}
+};
+var cfg={retry:true,quorum:1,deg:5,fail:10},cur="sing";
+function judge(v,c){if(v===0||v>c.fail)return "f";if(v>c.deg)return "d";return "ok";}
+function run(a,c){
+  var grid=[],out=[],paged=-1,resolved=-1,open=false,slack=0,outMin=0,degMin=0,pages=0;
+  for(var m=0;m<M;m++){var row=[],failN=0,degN=0,allGreen=true;
+    for(var l=0;l<L;l++){var s1=judge(a[m][l][0],c),st=s1;
+      if(s1==="f"&&c.retry){var s2=judge(a[m][l][1],c);st=s2==="f"?"f":(s2==="d"?"d":"r");}
+      row.push(st);if(st==="f")failN++;if(st==="d")degN++;if(st!=="ok"&&st!=="r")allGreen=false;}
+    grid.push(row);
+    var outage=failN>=c.quorum;if(outage)outMin++;if(degN>0)degMin++;
+    if(outage&&!open){open=true;pages++;if(paged<0)paged=m;out.push([m,"page","Opsgenie page: "+failN+" location"+(failN>1?"s":"")+" failing after "+(c.retry?"retry":"one sample")]);}
+    if(degN>0&&(m===0||!grid[m-1].some(function(x){return x==="d";})))out.push([m,"slack","Slack #degraded: "+degN+" location"+(degN>1?"s":"")+" over "+c.deg+" s"]);
+    if(open&&allGreen){open=false;resolved=m;out.push([m,"resolve","Resolved: green from all 18 locations"]);}
+    else if(!open&&!outage&&failN>0)out.push([m,"note",failN+" location"+(failN>1?"s":"")+" failing, below the paging quorum"]);}
+  var up=100*(1-outMin/43200);
+  return {grid:grid,log:out,paged:paged,resolved:resolved,pages:pages,outMin:outMin,degMin:degMin,uptime:up,credit:up>=99.99?0:up>=99?10:up>=95?30:60};
+}
+var $=function(i){return document.getElementById(i);};
+function render(){
+  $("vq").textContent=cfg.quorum;$("vdeg").textContent=cfg.deg;$("vfail").textContent=cfg.fail;
+  var a=SC[cur].make(rng(42)),r=run(a,cfg);
+  $("kpis").innerHTML=[["pages",r.pages],["first page",r.paged<0?"none":"min "+r.paged],["resolved",r.resolved<0?(r.pages?"still open":"n/a"):"min "+r.resolved],["outage minutes",r.outMin],["degraded minutes",r.degMin],["month uptime",r.uptime.toFixed(4)+"%"],["SLA credit",r.credit+"%"]].map(function(k){return '<div class="kpi"><b>'+k[1]+'</b><span>'+k[0]+'</span></div>';}).join("");
+  var g=$("grid");g.style.gridTemplateColumns="70px repeat("+M+",minmax(6px,1fr))";var h="";
+  for(var l=0;l<L;l++){h+='<div class="lab">'+LOC[l]+'</div>';for(var m=0;m<M;m++){var s=r.grid[m][l];h+='<div class="cell'+(s==="ok"?"":" "+s)+'" title="'+LOC[l]+' · min '+m+' · '+s+'"></div>';}}
+  g.innerHTML=h;g.style.minWidth="460px";
+  $("log").innerHTML='<div style="color:var(--faint)">'+SC[cur].note+'</div>'+(r.log.length?r.log.map(function(e){var c=e[1]==="page"?"bad":e[1]==="resolve"?"good":e[1]==="slack"?"warn":"";return '<div class="'+c+'">min '+String(e[0]).padStart(2,"0")+" · "+e[2]+'</div>';}).join(""):'<div>No alerts. Nobody is woken up.</div>');
+}
+var sc=$("scen");Object.keys(SC).forEach(function(k){var b=document.createElement("button");b.className="btn";b.textContent=SC[k].name;b.onclick=function(){cur=k;[].forEach.call(sc.children,function(x){x.classList.remove("sel");});b.classList.add("sel");render();};if(k===cur)b.classList.add("sel");sc.appendChild(b);});
+$("retry").onchange=function(e){cfg.retry=e.target.checked;render();};
+["quorum","deg","fail"].forEach(function(k){$(k).oninput=function(e){cfg[k]=+e.target.value;if(cfg.fail<=cfg.deg){cfg.fail=cfg.deg+0.5;$("fail").value=cfg.fail;}render();};});
+function selfTest(){var res=[],D={retry:true,quorum:1,deg:5,fail:10};function t(n,ok){res.push([n,!!ok]);}
+  var R=function(k,c){return run(SC[k].make(rng(42)),c||D);};
+  t("dropped packet: retry means no page",R("blip").pages===0);
+  t("dropped packet without retry pages",R("blip",{retry:false,quorum:1,deg:5,fail:10}).pages===1);
+  t("Singapore-only routing pages at quorum 1",R("sing").paged===20);
+  t("quorum 3 misses the Singapore outage",R("sing",{retry:true,quorum:3,deg:5,fail:10}).pages===0);
+  t("replica down pages at minute 30",R("down").paged===30);
+  t("resolved only when all 18 are green",R("down").resolved===34);
+  t("4 outage minutes fit the 4.32-min budget",R("down").outMin===4&&R("down").credit===0);
+  t("7 Singapore minutes break 99.99% (10% credit)",R("sing").outMin===7&&R("sing").credit===10);
+  t("slow replica: Slack, no page",R("slow").pages===0&&R("slow").degMin===15);
+  t("slow replica pages if failed threshold is 5 s",R("slow",{retry:true,quorum:1,deg:4,fail:5}).pages===1);
+  t("99.99% budget is 4.32 min of 43,200",Math.abs(43200*0.0001-4.32)<1e-9);
+  var p=res.filter(function(x){return x[1];}).length;
+  $("selftest").textContent="self-tests: pass "+p+", fail "+(res.length-p)+(p<res.length?" · failed: "+res.filter(function(x){return !x[1];}).map(function(x){return x[0];}).join("; "):"");}
+render();selfTest();
+})();
+</script>
+</body>
+</html>
