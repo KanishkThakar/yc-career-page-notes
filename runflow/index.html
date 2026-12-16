@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Two Solutions API cards that 404 on every model page · a job sample by Kanishk Thakar</title>
+<meta name="description" content="All 51 runflow.io model pages link to /api/virtual-try-on and /api/image-upscaling, which return 404. A tested fix, plus an in-browser Sentinel-style eval harness for the Machine Learning Engineer role.">
+<meta property="og:title" content="Two Solutions API cards that 404 on every runflow.io model page">
+<meta property="og:description" content="An independent job sample by Kanishk Thakar: the finding, a tested fix, and an in-browser eval harness that blocks a scorer change when it ships a bad image.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/runflow/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090b;--bg2:#0d0d0f;--card:#111113;--line:#27272a;--text:#f4f4f5;--muted:#a1a1aa;--faint:#71717a;--amber:#fbbf24;--amber2:#f59e0b;--red:#f87171;--green:#4ade80;--r:12px}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--text);font:16px/1.6 Outfit,Inter,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.mono,code,pre,.tag{font-family:"Space Mono","JetBrains Mono",ui-monospace,monospace}
+a{color:var(--amber)}
+.notice{background:#1a1408;border-bottom:1px solid #fbbf2433;color:#fde68a;font-size:13px;padding:8px 0}
+.notice b{color:var(--amber)}
+header{padding:56px 0 36px;background:radial-gradient(ellipse at 70% -10%,#fbbf2414,transparent 60%)}
+.by{color:var(--faint);font-size:14px;margin:0 0 22px}
+blockquote{margin:0 0 26px;padding:14px 18px;border-left:3px solid var(--amber);background:var(--bg2);border-radius:0 var(--r) var(--r) 0;color:var(--muted);font-size:15px}
+blockquote cite{display:block;font-style:normal;font-size:12px;color:var(--faint);margin-top:6px}
+h1{font-size:clamp(30px,5.4vw,50px);line-height:1.08;margin:0 0 18px;letter-spacing:-.02em;font-weight:600}
+h1 em{font-style:normal;color:var(--amber)}
+h2{font-size:clamp(24px,3.6vw,34px);line-height:1.15;margin:0 0 14px;letter-spacing:-.01em;font-weight:600}
+h3{font-size:18px;margin:0 0 6px;font-weight:600}
+p{margin:0 0 14px}.lead{font-size:18px;color:#d4d4d8;max-width:760px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:600;text-decoration:none;font-size:15px;border:1px solid var(--line);color:var(--text);background:var(--card);cursor:pointer;font-family:inherit}
+.btn.pri{background:var(--amber);color:#09090b;border-color:var(--amber)}
+.btn:hover{border-color:#52525b}.btn.pri:hover{background:#fcd34d}
+section{padding:52px 0;border-top:1px solid #161616}
+.eyebrow{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin:0 0 10px}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:18px}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.ev .tag{font-size:12px;color:var(--faint)}
+.ev .st{font-family:"Space Mono",monospace;font-size:22px;color:var(--red);font-weight:700}
+.ev .st.ok{color:var(--green)}
+.ev .u{font-family:"Space Mono",monospace;font-size:13px;word-break:break-all}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+.tbl th{color:var(--faint);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bad{color:var(--red)}.good{color:var(--green)}.am{color:var(--amber)}
+pre{background:#050506;border:1px solid var(--line);border-radius:var(--r);padding:14px;overflow-x:auto;font-size:12.5px;line-height:1.5;color:#e4e4e7;margin:12px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-top:16px}
+summary{cursor:pointer;font-weight:600}
+details ul{margin:10px 0 0;padding-left:20px;color:#d4d4d8;font-size:14px}
+ul.ev-list{padding-left:18px;font-size:14px;color:#d4d4d8}ul.ev-list li{margin:3px 0;word-break:break-word}
+/* demo */
+.demo{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0}
+.ctrl label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.ctrl input[type=range]{width:100%;accent-color:var(--amber)}
+.verdict{border-radius:var(--r);padding:12px 14px;font-weight:600;margin:12px 0;border:1px solid}
+.verdict.block{background:#2a0f0f;border-color:#7f1d1d;color:#fecaca}
+.verdict.ok{background:#0b2414;border-color:#166534;color:#bbf7d0}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:10px}
+.th{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px;font-size:11px;font-family:"Space Mono",monospace;text-align:center}
+.th canvas{width:100%;height:auto;border-radius:6px;display:block;image-rendering:auto}
+.th.reg{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.th .l{color:var(--faint)}
+.mx{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.pill{display:inline-block;font-family:"Space Mono",monospace;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin:2px 4px 2px 0}
+.own{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;margin-top:10px}
+.own canvas{max-width:160px;border-radius:8px;border:1px solid var(--line)}
+input[type=file]{color:var(--muted);font-size:13px;max-width:100%}
+.fit h3{color:var(--amber)}
+.cta{background:linear-gradient(135deg,#1a1408,#0d0d0f);border:1px solid #fbbf2433;border-radius:16px;padding:26px}
+footer{padding:30px 0 50px;color:var(--faint);font-size:13px;border-top:1px solid #161616}
+@media (max-width:520px){header{padding:36px 0 24px}section{padding:38px 0}.tbl{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="notice"><div class="wrap"><b>Independent work sample · not affiliated with Runflow.</b> Runflow did not commission or review it.</div></div>
+
+<header><div class="wrap">
+<p class="by">Kanishk Thakar · 16 Dec 2026 · for Machine Learning Engineer (Sentinel), Remote · global</p>
+<blockquote>“Production-ready solutions … Virtual Try-On: Garment transfer with AI, zero photoshoots. Image Upscaling: 4x resolution enhancement for any image.”<cite>The card block on every runflow.io model page, read 16 Dec 2026</cite></blockquote>
+<h1>Open any of the 51 model pages and click <em>Virtual Try-On</em> or <em>Image Upscaling</em>. Both cards lead to a 404.</h1>
+<p class="lead">I crawled all 142 URLs in runflow.io's sitemap and followed every internal link on them. The model-page card block links to <span class="mono">/api/virtual-try-on</span> and <span class="mono">/api/image-upscaling</span>, which don't exist, while 25 of the 27 live Solutions API pages are missing from the sitemap. I wrote a small fix that makes the build refuse an unknown solution slug (tests pass 4, fail 0). For the role itself I built an eval harness in the browser: it scores labelled images with Sentinel-style analyzers and blocks a scorer change that would ship a bad image.</p>
+<div class="btns"><a class="btn pri" href="#demo">Try the eval harness</a><a class="btn" href="#found">See the broken links</a></div>
+</div></header>
+
+<section id="evidence"><div class="wrap">
+<p class="eyebrow">Live evidence · checked 16 Dec 2026, 09:10 UTC</p>
+<h2>What a visitor gets today.</h2>
+<div class="strip">
+<div class="ev"><div class="tag">card 3 of 4 · on 51 of 51 model pages</div><div class="st">404</div><div class="u">/api/virtual-try-on</div></div>
+<div class="ev"><div class="tag">card 4 of 4 · on 51 of 51 model pages</div><div class="st">404</div><div class="u">/api/image-upscaling</div></div>
+<div class="ev"><div class="tag">card 1 and 2 · same block</div><div class="st ok">200</div><div class="u">/api/ai-headshots · /api/background-removal</div></div>
+<div class="ev"><div class="tag">live API pages in sitemap.xml</div><div class="st">2 / 27</div><div class="u">/api lists 27 solutions; the sitemap lists 2</div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="eyebrow">What I found</p>
+<h2>142 pages. 193 internal links. 20 lead nowhere.</h2>
+<p>Every page under <span class="mono">/models/</span> ends with a “Production-ready solutions” block of four cards. The first two go to live pages. The other two, Virtual Try-On and Image Upscaling, point to slugs that the <a href="https://www.runflow.io/api">/api index</a> doesn't have. That block alone is 102 of the 126 broken link instances I found. Nobody needs to click deep to hit it: it is the last thing on every model page, right where someone who liked a model looks for the managed version.</p>
+<p>The rest are older cross-links: 5 run pages and the Image Quality Scorer link to 8 model URLs that don't resolve (FLUX.1 [dev] now lives under <span class="mono">/edit</span>), and 10 blog posts link to 9 posts and 1 API page that aren't published. Separately, the sitemap lists only <span class="mono">/api/background-removal</span> and <span class="mono">/api/ai-headshots</span>, so 25 live Solutions pages (Tag Removal, Logo Fix, Skin Fix, Smart Resize …) are only reachable through links.</p>
+<div class="scroll"><table class="tbl">
+<tr><th>Checked</th><th>What's broken</th><th>What it should be</th></tr>
+<tr><td class="mono">16 Dec</td><td><span class="mono">/api/virtual-try-on</span> → <span class="bad">404</span>, linked from 51 model pages</td><td>A live solution slug, or drop the card</td></tr>
+<tr><td class="mono">16 Dec</td><td><span class="mono">/api/image-upscaling</span> → <span class="bad">404</span>, linked from 51 model pages</td><td>e.g. <span class="mono">/api/smart-resize</span> (“1K to 4K”) <span class="good">200</span></td></tr>
+<tr><td class="mono">16 Dec</td><td>Image Quality Scorer's “FLUX.1 [dev]” link: <span class="mono">/models/black-forest-labs/flux-1-dev</span> <span class="bad">404</span></td><td><span class="mono">/models/black-forest-labs/flux-1-dev/edit</span> <span class="good">200</span></td></tr>
+<tr><td class="mono">16 Dec</td><td>sitemap.xml: 2 of 27 Solutions API pages</td><td>All 27, from the same list the /api index renders</td></tr>
+<tr><td class="mono">16 Dec</td><td><span class="mono">/case-study/dyver</span>: <span class="mono">noindex, nofollow</span>, yet in the sitemap at priority 0.8 and in llms.txt / llms-full.txt</td><td>Either indexable like <span class="mono">/case-study/betterpic</span>, or out of the sitemap</td></tr>
+<tr><td class="mono">16 Dec</td><td>Broken internal links, total</td><td><span class="bad">126</span> links on 67 of 142 sitemap pages → 0</td></tr>
+</table></div>
+<p class="mono" style="font-size:13px;color:var(--faint)">Reproduce: <code>curl -s -o /dev/null -w "%{http_code}\n" https://www.runflow.io/api/virtual-try-on</code> → 404 (checked twice, GET and HEAD).</p>
+<details><summary>The 20 broken internal URLs</summary>
+<ul class="ev-list">
+<li>/api/virtual-try-on (51 pages), /api/image-upscaling (51 pages)</li>
+<li>/models/black-forest-labs/flux-1-dev (2: /run/flux-dev, /tools/image-quality-scorer)</li>
+<li>/models/black-forest-labs/flux-1-schnell, /flux-2-dev, /flux-pro/kontext, /flux-kontext-pro, /flux-kontext-max, /flux-kontext-dev (from /run/flux-* pages)</li>
+<li>/models/google/nano-banana-2-edit (from /run/nano-banana)</li>
+<li>/api/pose-guided-generation (from a ComfyUI consistent-characters post)</li>
+<li>/blog/3d-to-product-photography, /blog/3d-to-ai-product-images-at-scale, /blog/product-photography-automation, /blog/ai-headshot-generator-api, /blog/comfyui-workflows, /blog/background-remover-api, /blog/ai-image-generator-api, /blog/gpt-image-api, /blog/comfyui-api</li>
+<li>Also 3 internal links that 308 (e.g. /products/sentinel → /sentinel). Those work; they just cost a hop.</li>
+</ul></details>
+<details><summary>Full audit (passive, 16 Dec 2026)</summary>
+<ul>
+<li><b>Routing/SEO:</b> 142 of 142 sitemap URLs return 200 with no redirect. 142 of 142 have a self-referencing canonical, exactly one h1, a meta description, og:title and og:image, and lang="en". 0 duplicate titles or descriptions. 69 titles are over 60 characters and 54 descriptions over 160. 0 invalid JSON-LD blocks. 1 page is noindex (Dyver, above). 3 /api pages in the sitemap (and all 27 /api pages) set og:url on runflow.io, which 308s to www. robots.txt allows /api and lists the sitemap. A made-up path returns a real 404.</li>
+<li><b>Links:</b> 193 unique internal links across all 142 pages: 170 × 200, 3 × 308, 20 × 404. 68 links on home, pricing, Sentinel, careers, the ML role and the scorer: the 404 above, plus the YouTube channel link (@Runflow-me) returning 404 to a plain request. The X link and the MCP endpoint (401) refuse scripted requests, so I'm not counting them.</li>
+<li><b>Accessibility basics:</b> lang set on 142 of 142; 0 images without alt in server HTML.</li>
+<li><b>Performance basics:</b> a model page is 152 KB of HTML with 14 script tags and 2 stylesheets; Vercel cache HIT on repeat.</li>
+<li><b>Passive security hygiene:</b> HTTPS with HSTS (max-age 63072000); http→https 308. The CSP is <i>report-only</i> (frame-ancestors 'self' included), so it doesn't enforce yet. No security.txt (404). 0 source maps referenced from the HTML.</li>
+<li><b>Feature check:</b> the Image Quality Scorer page renders its example scorecard and API sample; I didn't submit an image (5 free evaluations a day are for real users). The worked example's dimension scores average 59.5 against an overall 58, which fits a weighted rubric, so I'm not calling it a bug.</li>
+</ul></details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="eyebrow">The fix</p>
+<h2>Feed the cards and the sitemap from one list of live solutions.</h2>
+<p>Today the four cards are hard-coded slugs, and the sitemap has its own short list. Put the 27 slugs the /api index renders into one module. Model pages pick their cards through <span class="mono">featuredSolutions()</span>, which throws at build time on an unknown slug, and the sitemap adds every /api page from the same list.</p>
+<p>It leaves the card design, the /api pages themselves and the other routes alone. Which two live solutions replace Try-On and Upscaling is your call; I used Replace Background and Smart Resize in the test.</p>
+<pre>// lib/solutions.mjs
+export const SOLUTIONS = [
+  "ai-ad-creative","ai-headshots","ai-product-photography-api","background-color-fix",
+  "background-removal","background-separation","brand-design-fill","creative-product-shots-api",
+  "detail-fix","eye-color","fabric-fix","interior-design-api","logo-fix","neckline-collar-fix",
+  "object-removal","on-model-removal","outpainting","print-fix","product-isolation",
+  "prompt-based-image-editing","r3d-showcase","reference-based-inpainting","replace-background",
+  "skin-fix","smart-resize","tag-removal","virtual-staging-api",
+];
+const LIVE = new Set(SOLUTIONS);
+
+export function featuredSolutions(slugs) {
+  const missing = slugs.filter((s) =&gt; !LIVE.has(s));
+  if (missing.length) throw new Error(`Unknown solution slug(s): ${missing.join(", ")}`);
+  return slugs.map((s) =&gt; `/api/${s}`);
+}
+
+export function apiSitemapEntries(origin = "https://www.runflow.io") {
+  return ["/api", ...SOLUTIONS.map((s) =&gt; `/api/${s}`)].map((p) =&gt; origin + p);
+}</pre>
+<pre>$ node --test
+✔ today's model-page cards are rejected
+✔ live replacements pass
+✔ sitemap lists every live API page
+✔ no duplicate slugs
+# tests 4
+# pass 4
+# fail 0</pre>
+<p>After deploy, one line proves it (expect <span class="mono">200 200</span>):</p>
+<pre>for s in replace-background smart-resize; do curl -s -o /dev/null -w "%{http_code} " https://www.runflow.io/api/$s; done</pre>
+<p style="color:var(--muted);font-size:15px">For the other 18: a CI step that fetches sitemap.xml after each Vercel preview and fails on any internal 404 would have caught all of them. Dyver is a one-line decision: drop <span class="mono">noindex</span> or drop it from the sitemap and llms files.</p>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="eyebrow">For the job itself · Sentinel project 01</p>
+<h2>Catch the regression before the scorer ships it.</h2>
+<p>The role's first project is “the eval harness that catches regressions before they ship”: labelled samples per use case, run on every prompt change or model swap. This is a small working version. It draws 48 labelled images (24 headshots, 24 product shots, some with planted defects), scores each with four analyzers that run in your browser, and compares the shipped scorer (v1) with your edited candidate (v2). If v2 passes a bad image that v1 caught, it blocks.</p>
+<div class="demo">
+<div class="ctrls">
+<div class="ctrl"><label>Sharpness floor (Laplacian var) <span class="mono" id="vSharp"></span></label><input type="range" id="sharp" min="10" max="400" step="5"></div>
+<div class="ctrl"><label>Max clipped highlights % <span class="mono" id="vClip"></span></label><input type="range" id="clip" min="1" max="40" step="1"></div>
+<div class="ctrl"><label>Composition tolerance <span class="mono" id="vComp"></span></label><input type="range" id="comp" min="0.05" max="0.6" step="0.01"></div>
+<div class="ctrl"><label>Pass score (0–100) <span class="mono" id="vPass"></span></label><input type="range" id="pass" min="30" max="95" step="1"></div>
+</div>
+<div class="btns" style="margin-top:4px"><button class="btn" id="loosen">Try a looser candidate</button><button class="btn" id="reset">Reset v2 to v1</button><button class="btn" id="reseed">New sample set</button></div>
+<div id="verdict" class="verdict ok">…</div>
+<div class="mx" id="metrics"></div>
+<p class="mono" style="font-size:12px;color:var(--faint);margin:10px 0 0">Red border = regression (v1 right, v2 wrong). Label: G good / B bad. Under each: v1 → v2 verdict and v2 score.</p>
+<div class="thumbs" id="thumbs"></div>
+<h3 style="margin-top:22px">Score your own image</h3>
+<p style="font-size:14px;color:var(--muted)">Pick a JPG/PNG. It's read into a canvas on this page; nothing is uploaded.</p>
+<input type="file" id="file" accept="image/*">
+<div class="own" id="own"></div>
+<p class="mono" id="selftest" style="font-size:12px;color:var(--faint);margin-top:14px"></p>
+</div>
+<h3 style="margin-top:22px">How it works</h3>
+<p style="color:#d4d4d8">Each image is drawn on a 96×96 canvas with known defects (blur, blown highlights, off-centre subject, sensor noise), so the label is ground truth. Four analyzers read the pixels: sharpness is the variance of a 3×3 Laplacian on luminance, exposure is the share of pixels with a clipped channel, composition is how far the subject's centroid (pixels that differ in colour from the background corners) sits from the centre, and noise is the spread of those corners, with a fixed hard gate. A rubric per use case weights them into a 0–100 score with hard gates, the same shape as Sentinel's per-use-case criteria. The harness then builds a confusion matrix per use case for v1 and v2, lists every flip, and blocks on any new false pass (a bad image shipped) or a recall drop over 5 points. In production the analyzers would be the trained models and LLM judges; the harness around them stays this simple.</p>
+</div></section>
+
+<section id="fit"><div class="wrap fit">
+<p class="eyebrow">Machine Learning Engineer · remote</p>
+<h2>Why I'd be good at this.</h2>
+<p class="lead">I'm Kanishk, an engineer in Mumbai. I build vision and voice pipelines that have to decide, on their own, whether an input or an output is good enough.</p>
+<div class="grid2">
+<div class="card"><h3>“Designed an evaluation pipeline … and made it run reliably”</h3><p>My Hindi voice LoRA lab scores every run on WER, CER and timing. On LeafScope I reported 99.41% internal accuracy next to 17.51% on an external set, because the gap was the real result. That's Sentinel's project 02: find where the scorer is wrong.</p></div>
+<div class="card"><h3>Quality gates on real photos</h3><p>At Taiuo Tech I build FastAPI + Next.js + Expo skin-analysis workflows for US clients, with local vision models, photo-quality gates on the input and structured validation of the model's response. Same loop as “score input, generate, score output”.</p></div>
+<div class="card"><h3>“Comfortable shipping in TypeScript even if Python is your home”</h3><p>Python, PyTorch and FastAPI on the model side; TypeScript, React/Next.js and Node on the product side. This page's harness is plain TypeScript-style JS; the fix above is a Node module with tests.</p></div>
+<div class="card"><h3>Trained, fine-tuned, measured</h3><p>LoRA fine-tuning for Hindi voice, an 11-model thermal-comfort forecasting benchmark, and OCR pipelines with PaddleOCR and OpenCV (NyayaLens). I care more about the eval than the model.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US/EU hours and can start immediately, full-time or contract.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap"><div class="cta">
+<h2>Want the 404 cards fixed this week?</h2>
+<p>I can ship the solutions module, the sitemap change and a post-deploy link check, then start on the Sentinel eval harness.</p>
+<p class="mono">kanishkthakar@gmail.com · <a href="#fix">the code</a> · <a href="#demo">the harness</a></p>
+</div></div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Runflow. Runflow did not commission or review it.</div></footer>
+
+<script>
+(function(){
+"use strict";
+var N=96, USE=["headshot","product"];
+function rng(seed){var s=seed>>>0;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+// ---------- synthetic labelled samples ----------
+function drawSample(kind,d,R){
+  var c=document.createElement("canvas");c.width=c.height=N;var g=c.getContext("2d");
+  var bg=kind==="headshot"?"#8fb3d9":"#efefef";g.fillStyle=bg;g.fillRect(0,0,N,N);
+  var cx=N/2+d.offset*N*0.42*(R()<.5?-1:1), cy=N/2+(kind==="headshot"?4:0)+d.offset*N*0.2*(R()<.5?-1:1);
+  if(kind==="headshot"){
+    g.fillStyle="#22303f";g.beginPath();g.ellipse(cx,cy+34,30,22,0,0,Math.PI*2);g.fill();
+    g.fillStyle="#c99572";g.beginPath();g.ellipse(cx,cy-4,17,22,0,0,Math.PI*2);g.fill();
+    g.fillStyle="#3b2a1e";g.beginPath();g.ellipse(cx,cy-20,18,9,0,Math.PI,0);g.fill();
+    g.fillStyle="#1d1d1d";g.fillRect(cx-8,cy-7,4,3);g.fillRect(cx+4,cy-7,4,3);g.fillRect(cx-5,cy+7,10,2);
+  }else{
+    g.fillStyle="rgba(0,0,0,.18)";g.beginPath();g.ellipse(cx,cy+26,24,5,0,0,Math.PI*2);g.fill();
+    g.fillStyle="#b45309";g.fillRect(cx-16,cy-24,32,48);g.fillStyle="#fbbf24";g.fillRect(cx-16,cy-6,32,12);
+    g.fillStyle="#1c1917";g.fillRect(cx-6,cy-30,12,7);g.fillStyle="#fff";g.fillRect(cx-10,cy-3,20,2);
+  }
+  var im=g.getImageData(0,0,N,N),p=im.data;
+  if(d.blur>0){p=boxBlur(p,d.blur);}
+  for(var i=0;i<p.length;i+=4){for(var k=0;k<3;k++){var v=p[i+k]*d.gain+(d.noise?(R()-.5)*2*d.noise:0);p[i+k]=v<0?0:v>255?255:v;}}
+  im.data.set(p);g.putImageData(im,0,0);return c;
+}
+function boxBlur(src,r){var out=new Uint8ClampedArray(src.length),tmp=new Float32Array(src.length);
+  for(var pass=0;pass<2;pass++){var a=pass?tmp:src;var b=pass?out:tmp;
+    for(var y=0;y<N;y++)for(var x=0;x<N;x++){var s=[0,0,0],n=0;
+      for(var t=-r;t<=r;t++){var xx=pass?x:Math.min(N-1,Math.max(0,x+t)),yy=pass?Math.min(N-1,Math.max(0,y+t)):y;var j=(yy*N+xx)*4;s[0]+=a[j];s[1]+=a[j+1];s[2]+=a[j+2];n++;}
+      var o=(y*N+x)*4;b[o]=s[0]/n;b[o+1]=s[1]/n;b[o+2]=s[2]/n;b[o+3]=255;}}
+  return out;}
+function makeSet(seed){var R=rng(seed),set=[];
+  USE.forEach(function(kind){for(var i=0;i<24;i++){
+    var d={blur:0,gain:1,offset:R()*0.06,noise:R()*3},defect="none",r=i%8;
+    if(r===2){d.blur=3+Math.floor(R()*2);d.noise=R()*1.5;defect="blur";}
+    else if(r===4){d.gain=1.45+R()*0.35;defect="overexposed";}
+    else if(r===6){d.offset=0.55+R()*0.35;defect="off-centre";}
+    else if(r===7&&i>8){d.noise=38+R()*20;defect="noise";}
+    else if(r===5&&i<12){d.blur=1;defect="soft (still ok)";}
+    set.push({kind:kind,label:defect==="none"||defect==="soft (still ok)"?"good":"bad",defect:defect,canvas:drawSample(kind,d,R)});}});
+  return set;}
+// ---------- analyzers ----------
+function analyze(canvas){
+  var w=canvas.width,h=canvas.height,g=canvas.getContext("2d"),p=g.getImageData(0,0,w,h).data,L=new Float32Array(w*h),clip=0;
+  for(var i=0,j=0;i<p.length;i+=4,j++){L[j]=0.299*p[i]+0.587*p[i+1]+0.114*p[i+2];if(Math.max(p[i],p[i+1],p[i+2])>=250)clip++;}
+  var sum=0,sq=0,n=0;for(var y=1;y<h-1;y++)for(var x=1;x<w-1;x++){var k=y*w+x;var lap=4*L[k]-L[k-1]-L[k+1]-L[k-w]-L[k+w];sum+=lap;sq+=lap*lap;n++;}
+  var mean=sum/n,sharp=sq/n-mean*mean;
+  var cs=Math.max(4,Math.round(w*0.1)),corners=[[0,0],[w-cs,0],[0,h-cs],[w-cs,h-cs]],cm=0,cv=0,cn=0,bgL=0,bc=[0,0,0];
+  corners.forEach(function(o){for(var y=o[1];y<o[1]+cs;y++)for(var x=o[0];x<o[0]+cs;x++){var q=y*w+x,v=L[q];cm+=v;cv+=v*v;cn++;bc[0]+=p[q*4];bc[1]+=p[q*4+1];bc[2]+=p[q*4+2];}});bc=bc.map(function(v){return v/cn;});
+  bgL=cm/cn;var noise=Math.sqrt(Math.max(0,cv/cn-bgL*bgL));
+  var sx=0,sy=0,sn=0;for(var y2=0;y2<h;y2++)for(var x2=0;x2<w;x2++){var q2=(y2*w+x2)*4;if(Math.hypot(p[q2]-bc[0],p[q2+1]-bc[1],p[q2+2]-bc[2])>40){sx+=x2;sy+=y2;sn++;}}
+  var off=sn?Math.hypot(sx/sn/w-0.5,Math.max(0,Math.abs(sy/sn/h-0.5)-0.2))*2:1;
+  return {sharp:sharp,clipPct:100*clip/(w*h),off:off,noise:noise};}
+// ---------- rubric ----------
+var V1={sharp:70,clip:12,comp:0.3,pass:60},NOISE_GATE=10;
+function score(a,cfg,kind){
+  var sS=Math.min(1,a.sharp/(cfg.sharp*1.6)),sE=Math.max(0,1-a.clipPct/(cfg.clip*1.5)),sC=Math.max(0,1-a.off/(cfg.comp*1.8)),sN=Math.max(0,1-a.noise/26);
+  var w=kind==="headshot"?[0.35,0.25,0.25,0.15]:[0.3,0.3,0.2,0.2];
+  var s=Math.round(100*(w[0]*sS+w[1]*sE+w[2]*sC+w[3]*sN));
+  var gates=[];if(a.sharp<cfg.sharp)gates.push("blur");if(a.clipPct>cfg.clip)gates.push("clipped");if(a.off>cfg.comp)gates.push("composition");if(a.noise>NOISE_GATE)gates.push("noise");
+  return {score:s,pass:!gates.length&&s>=cfg.pass,gates:gates};}
+function confusion(set,res,kind){var m={tp:0,fp:0,tn:0,fn:0};set.forEach(function(s,i){if(s.kind!==kind)return;var p=res[i].pass,g=s.label==="good";if(p&&g)m.tp++;else if(p&&!g)m.fp++;else if(!p&&!g)m.tn++;else m.fn++;});
+  m.recall=m.tp/Math.max(1,m.tp+m.fn);m.precision=m.tp/Math.max(1,m.tp+m.fp);return m;}
+function compare(set,feats,v1,v2){
+  var r1=set.map(function(s,i){return score(feats[i],v1,s.kind);}),r2=set.map(function(s,i){return score(feats[i],v2,s.kind);});
+  var regs=[],newFP=0,out={r1:r1,r2:r2,per:{}};
+  set.forEach(function(s,i){var ok1=r1[i].pass===(s.label==="good"),ok2=r2[i].pass===(s.label==="good");if(ok1&&!ok2){regs.push(i);if(r2[i].pass)newFP++;}});
+  var drop=0;USE.forEach(function(k){var a=confusion(set,r1,k),b=confusion(set,r2,k);out.per[k]={v1:a,v2:b};drop=Math.max(drop,a.recall-b.recall);});
+  out.regs=regs;out.newFP=newFP;out.recallDrop=drop;out.block=newFP>0||drop>0.05;return out;}
+// ---------- UI ----------
+var seed=20261216,set=[],feats=[],v2=JSON.parse(JSON.stringify(V1));
+var $=function(id){return document.getElementById(id);};
+function syncInputs(){$("sharp").value=v2.sharp;$("clip").value=v2.clip;$("comp").value=v2.comp;$("pass").value=v2.pass;}
+function render(){
+  $("vSharp").textContent=v2.sharp+" (v1 "+V1.sharp+")";$("vClip").textContent=v2.clip+" (v1 "+V1.clip+")";$("vComp").textContent=(+v2.comp).toFixed(2)+" (v1 "+V1.comp+")";$("vPass").textContent=v2.pass+" (v1 "+V1.pass+")";
+  var c=compare(set,feats,V1,v2),vd=$("verdict");
+  vd.className="verdict "+(c.block?"block":"ok");
+  vd.textContent=c.block?"BLOCK: v2 would ship "+c.newFP+" bad image"+(c.newFP===1?"":"s")+" that v1 caught"+(c.recallDrop>0.05?", and recall drops "+Math.round(c.recallDrop*100)+" pts":"")+". "+c.regs.length+" regression"+(c.regs.length===1?"":"s")+" in 48 samples."
+    :"OK to ship: 0 new false passes, recall drop "+Math.round(c.recallDrop*100)+" pts, "+c.regs.length+" flip"+(c.regs.length===1?"":"s")+" in 48 samples.";
+  var h="";USE.forEach(function(k){var a=c.per[k].v1,b=c.per[k].v2;
+    h+='<div class="card"><h3 style="text-transform:capitalize">'+k+' · 24 samples</h3><table class="tbl" style="margin:6px 0"><tr><th></th><th>v1</th><th>v2</th></tr>'+
+    '<tr><td>good passed</td><td>'+a.tp+'</td><td>'+b.tp+'</td></tr><tr><td>bad shipped</td><td>'+a.fp+'</td><td class="'+(b.fp>a.fp?"bad":"")+'">'+b.fp+'</td></tr>'+
+    '<tr><td>bad caught</td><td>'+a.tn+'</td><td>'+b.tn+'</td></tr><tr><td>good rejected</td><td>'+a.fn+'</td><td>'+b.fn+'</td></tr>'+
+    '<tr><td>recall</td><td>'+Math.round(a.recall*100)+'%</td><td>'+Math.round(b.recall*100)+'%</td></tr></table></div>';});
+  $("metrics").innerHTML=h;
+  var t=$("thumbs");t.innerHTML="";
+  set.forEach(function(s,i){var d=document.createElement("div");d.className="th"+(c.regs.indexOf(i)>=0?" reg":"");
+    var cv=document.createElement("canvas");cv.width=cv.height=N;cv.getContext("2d").drawImage(s.canvas,0,0);d.appendChild(cv);
+    var l=document.createElement("div");l.innerHTML='<span class="l">'+(s.label==="good"?"G":"B")+" "+s.defect.split(" ")[0]+'</span><br>'+(c.r1[i].pass?"pass":"fail")+"→"+(c.r2[i].pass?"pass":"fail")+" "+c.r2[i].score;
+    d.title=s.kind+" · "+s.defect+" · sharp "+feats[i].sharp.toFixed(0)+" · clip "+feats[i].clipPct.toFixed(1)+"% · off "+feats[i].off.toFixed(2)+" · noise "+feats[i].noise.toFixed(1);
+    d.appendChild(l);t.appendChild(d);});
+}
+function build(){set=makeSet(seed);feats=set.map(function(s){return analyze(s.canvas);});render();}
+["sharp","clip","comp","pass"].forEach(function(k){$(k).addEventListener("input",function(e){v2[k]=+e.target.value;render();});});
+$("loosen").onclick=function(){v2={sharp:40,clip:30,comp:0.5,pass:45};syncInputs();render();};
+$("reset").onclick=function(){v2=JSON.parse(JSON.stringify(V1));syncInputs();render();};
+$("reseed").onclick=function(){seed=(seed*7+13)>>>0;build();};
+$("file").addEventListener("change",function(e){var f=e.target.files[0];if(!f)return;var img=new Image();img.onload=function(){
+  var s=Math.min(1,256/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.max(8,Math.round(img.width*s));c.height=Math.max(8,Math.round(img.height*s));
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);
+  var a=analyze(c),k=c.height>c.width?"headshot":"product",r1=score(a,V1,k),r2=score(a,v2,k),o=$("own");o.innerHTML="";o.appendChild(c);
+  var d=document.createElement("div");d.className="mono";d.style.fontSize="13px";
+  d.innerHTML="rubric: "+k+" (by aspect ratio)<br>sharpness "+a.sharp.toFixed(0)+"<br>clipped "+a.clipPct.toFixed(1)+"%<br>centroid offset "+a.off.toFixed(2)+"<br>background noise "+a.noise.toFixed(1)+"<br>v1: "+(r1.pass?'<span class="good">PASS</span>':'<span class="bad">FAIL</span>')+" "+r1.score+(r1.gates.length?" (gate: "+r1.gates.join(", ")+")":"")+"<br>v2: "+(r2.pass?'<span class="good">PASS</span>':'<span class="bad">FAIL</span>')+" "+r2.score;
+  o.appendChild(d);};img.src=URL.createObjectURL(f);});
+// ---------- self-tests ----------
+function selfTest(){var R=rng(7),res=[];function t(name,ok){res.push([name,!!ok]);}
+  var base={blur:0,gain:1,offset:0,noise:2};
+  var sharp=analyze(drawSample("product",base,R)),blur=analyze(drawSample("product",{blur:3,gain:1,offset:0,noise:2},R)),hot=analyze(drawSample("headshot",{blur:0,gain:1.7,offset:0,noise:2},R)),off=analyze(drawSample("headshot",{blur:0,gain:1,offset:0.8,noise:2},R)),noisy=analyze(drawSample("product",{blur:0,gain:1,offset:0,noise:50},R));
+  t("blur lowers Laplacian variance",blur.sharp<sharp.sharp/3);
+  t("overexposure raises clipped share",hot.clipPct>V1.clip);
+  t("off-centre subject is detected",off.off>V1.comp&&sharp.off<V1.comp);
+  t("noise raises corner spread",noisy.noise>sharp.noise*4);
+  t("clean sample passes v1",score(sharp,V1,"product").pass);
+  t("blurred sample fails v1 on the blur gate",score(blur,V1,"product").gates.indexOf("blur")>=0);
+  var s=makeSet(20261216),f=s.map(function(x){return analyze(x.canvas);});
+  t("v1 ships 0 bad images on the default set",USE.every(function(k){return confusion(s,s.map(function(x,i){return score(f[i],V1,x.kind);}),k).fp===0;}));
+  t("v1 vs v1 is never blocked",!compare(s,f,V1,V1).block);
+  t("a looser candidate is blocked",compare(s,f,V1,{sharp:40,clip:30,comp:0.5,pass:45}).block);
+  t("48 samples, 24 per use case",s.length===48&&s.filter(function(x){return x.kind==="headshot";}).length===24);
+  var pass=res.filter(function(r){return r[1];}).length;
+  $("selftest").textContent="self-tests: pass "+pass+", fail "+(res.length-pass)+(pass<res.length?" · failed: "+res.filter(function(r){return !r[1];}).map(function(r){return r[0];}).join("; "):"");}
+syncInputs();build();selfTest();
+})();
+</script>
+</body>
+</html>
