@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>“Indices as of” … no date · a job sample by Kanishk Thakar</title>
+<meta name="description" content="AVANA’s Commercial Loan Rates page fills its ‘Indices as of’ header from the 5-year CMT row’s releaseDate, which the rates API returns as null, so the header shows no date. A check, a one-line fix, and an in-browser broker-deal intake workflow with human review for the AI and Process Automation Specialist role.">
+<meta property="og:title" content="AVANA’s live rates page says “Indices as of” with no date">
+<meta property="og:description" content="1 of 11 indices has a releaseDate, and it isn’t the one the header reads. Check, fix, and a deal-intake workflow demo with evals.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/avana-companies/">
+<style>
+:root{--blue:#2854b5;--blue-l:#e9eef8;--blue-m:#bfceec;--ink:#080808;--ink2:#2b2b2b;--dim:#575757;--line:#ededed;--soft:#f6f6f6;--green:#0e8f66;--red:#b3261e;--amber:#9a6b00;--sans:Satoshi,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink2);font:16px/1.6 var(--sans);overflow-x:hidden}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:66rem;margin:0 auto;padding:0 1.25rem}
+@media(min-width:700px){.wrap{padding:0 2.5rem}}
+.bar{background:var(--ink);color:#cfcfcf;font-size:12.5px;padding:.55rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}.bar b{color:#fff}
+header.hero{padding:3.2rem 0 2.6rem;background:var(--blue-l)}
+.quote{font-size:.95rem;color:var(--dim);border-left:3px solid var(--blue);padding:.2rem 0 .2rem .9rem;margin:0 0 1.6rem;max-width:46em}
+.quote q{color:var(--ink);font-weight:600}
+h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.06;letter-spacing:-.03em;font-weight:700;color:var(--ink);margin:0 0 1.2rem;max-width:16em}
+h2{font-size:clamp(1.6rem,4.4vw,2.5rem);line-height:1.1;letter-spacing:-.02em;font-weight:700;color:var(--ink);margin:0 0 1rem}
+h3{font-size:1.05rem;font-weight:700;margin:0 0 .4rem;color:var(--ink)}
+.lede{font-size:1.1rem;max-width:44em;margin:0 0 1.6rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-flex;border-radius:900px;padding:.75rem 1.4rem;font-weight:700;text-decoration:none;border:2px solid var(--blue)}
+.btn.dark{background:var(--blue);color:#fff}.btn.light{background:#fff;color:var(--blue)}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+section{padding:3rem 0;border-bottom:1px solid var(--line)}
+.kicker{text-transform:uppercase;font-size:.75rem;letter-spacing:.08em;color:var(--blue);font-weight:700;margin:0 0 .6rem}
+.ev{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:.5rem;padding:1rem 1.1rem;min-width:0}
+.card .n{font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.mono,code,pre{font-family:var(--mono);font-size:.84rem}code{overflow-wrap:anywhere}
+pre{background:var(--ink);color:#f2f2f2;border-radius:.5rem;padding:1rem;overflow-x:auto;white-space:pre;max-width:100%}
+.bad{color:var(--red);font-weight:700}.good{color:var(--green);font-weight:700}.warn{color:var(--amber);font-weight:700}
+.tablewrap{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.9rem}.wide{min-width:34rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-weight:700}
+details{border:1px solid var(--line);border-radius:.5rem;padding:.8rem 1rem;margin-top:1.4rem}
+summary{cursor:pointer;font-weight:700}
+ul.tight{padding-left:1.2rem}ul.tight li{margin:.25rem 0}
+.demo{display:grid;gap:1.2rem}@media(min-width:900px){.demo{grid-template-columns:1fr 1fr}}
+label.f{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin:0 0 .3rem}
+textarea{width:100%;min-height:15rem;font:.85rem/1.5 var(--mono);border:1px solid var(--blue-m);border-radius:.5rem;padding:.7rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.chip,.b2{font:inherit;font-size:.85rem;border:1px solid var(--blue-m);background:#fff;border-radius:900px;padding:.35rem .85rem;cursor:pointer}
+.chip:hover,.b2:hover{border-color:var(--blue)}.b2.p{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
+.step{border-left:3px solid var(--blue-m);padding:.2rem 0 .6rem .9rem;margin-bottom:.4rem}
+.step.ok{border-color:var(--green)}.step.no{border-color:var(--red)}.step.hold{border-color:var(--amber)}
+.step h4{margin:0 0 .2rem;font-size:.92rem}
+.step pre{font-size:.76rem;padding:.6rem;margin:.3rem 0 0}
+.route{border-radius:.5rem;padding:.8rem 1rem;font-weight:700;margin-bottom:.8rem}
+.route.quote{background:#e5f6ef;color:var(--green);border:0}.route.ask{background:#fff4d6;color:var(--amber)}.route.out{background:#fde8e7;color:var(--red)}
+.tests{font-family:var(--mono);font-size:.8rem;background:var(--soft);border-radius:.5rem;padding:.7rem .9rem}
+.fit{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.cta{background:var(--blue);color:#fff}.cta h2{color:#fff}.cta a{color:#fff}
+footer{padding:2rem 0 3rem;color:var(--dim);font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span><b>Independent engineering work sample</b> · not affiliated with AVANA Companies</span><span>Kanishk Thakar · 16 Dec 2026 · for AI and Process Automation Specialist</span></div></div>
+
+<header class="hero"><div class="wrap">
+<p class="quote">AVANA’s Commercial Loan Rates page: <q>get transparent, up-to-date rates across every property type AVANA finances.</q> Right under it: <q>Indices as of</q>, and then no date.</p>
+<h1>Your live rates page says “Indices as of” and never says when.</h1>
+<p class="lede">The header takes its date from the first index card, 5-year CMT, and reads that row’s <code>releaseDate</code>. Your rates API returns <code>releaseDate: null</code> for 10 of its 11 indices, including 5-year CMT, so the header goes blank every day. The data is current (observed 14 Dec), so this is a one-line fix. I wrote a check for it. For the role itself, I built a small broker-deal intake workflow: email in, structured fields out, priced against your published rate sheet, routed with a human approval step and a log of every step.</p>
+<div class="btns"><a class="btn dark" href="#demo">Try the deal-intake workflow</a><a class="btn light" href="#found">See the evidence</a></div>
+</div></header>
+
+<section aria-label="Live evidence"><div class="wrap">
+<p class="kicker">Live evidence · checked 16 Dec 2026, 19:40 IST (and again before publishing)</p>
+<div class="ev">
+<div class="card"><div class="n">1 of 4 · the page’s own code</div><pre>document.getElementById('idx-date')
+  .textContent=' '+fmtDate(sorted[0].releaseDate);
+
+function fmtDate(str){if(!str)return '';…}</pre></div>
+<div class="card"><div class="n">2 of 4 · what the API returns</div><p class="mono">GET public-api.avanacapital.com/api/public/v1/cre-rates/indexes → 200<br>"indexName": "5-year CMT",<br>"observationDate": "2026-12-14",<br>"releaseDate": <span class="bad">null</span></p></div>
+<div class="card"><div class="n">3 of 4 · count</div><p><span class="bad">1 of 11</span> indices has a <code>releaseDate</code> (WSJ Prime). The page always puts 5-year CMT first, so the header reads one of the other 10.</p></div>
+<div class="card"><div class="n">4 of 4 · the check</div><pre>$ python3 check_rates_page.py
+FAIL header 'Indices as of' is blank:
+  5-year CMT has releaseDate=null
+  (observationDate 2026-12-14)
+11 indices (1 with a releaseDate),
+18 rate rows, 1 problem(s)</pre></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="kicker">What I found</p>
+<h2>Eleven indices. One release date. Not the one the header reads.</h2>
+<p>The rate page is good work: it pulls live indices and 18 property-type rates from AVANA’s own public API, and every one of the 18 rates follows the stated rule (5-year CMT + spread, or the floor if that is higher). I checked all 18 and found no mismatch. The only problem is the status line a visitor reads first. The script sorts the indices with 5-year CMT first, then writes that row’s <code>releaseDate</code> into “Indices as of”. Only WSJ Prime has a release date; the CMT and SOFR rows have <code>null</code>. <code>fmtDate(null)</code> returns an empty string, and the “—” placeholder is replaced by a space.</p>
+<p>So on a page that promises up-to-date rates, the line that should say how fresh they are is empty. The smaller “Updated Dec 14, 2026” label next to the cards uses <code>observationDate</code> and works, which is why this is easy to miss. I read this from the page’s script and today’s API response; I did not run your script.</p>
+<div class="tablewrap"><table class="wide">
+<thead><tr><th>Checked 16 Dec 2026</th><th>Today</th><th>Expected</th></tr></thead>
+<tbody>
+<tr><td>“Indices as of” header</td><td class="bad">blank (placeholder replaced by a space)</td><td>“Indices as of Dec 14, 2026”</td></tr>
+<tr><td>Field the header reads</td><td><code>sorted[0].releaseDate</code> (5-year CMT)</td><td><code>releaseDate || observationDate</code></td></tr>
+<tr><td>Indices with a releaseDate</td><td class="bad">1 of 11</td><td>11 of 11, or a fallback</td></tr>
+<tr><td>Rate rows matching max(5Y CMT + spread, floor)</td><td class="good">18 of 18</td><td>18 of 18</td></tr>
+<tr><td>Index observation date</td><td class="good">2026-12-14 on all 11</td><td>≤ 5 days old</td></tr>
+</tbody></table></div>
+
+<details><summary>Full audit (198 sitemap URLs plus /, 87 links on home/careers/contact)</summary>
+<ul class="tight">
+<li><b>Routing:</b> 199 of 199 pages (198 sitemap URLs plus /) return 200 with no redirects; a made-up path returns 404; robots.txt names the sitemap.</li>
+<li><b>robots.txt:</b> the <code>*</code> group disallows 5 template folders (<code>/home-pages/</code>, <code>/blog-pages/</code>, …), while GPTBot, OAI-SearchBot, ClaudeBot, anthropic-ai, PerplexityBot and cohere-ai get their own <code>Allow: /</code> groups. Crawlers follow only their own group, so those six may crawl the template folders the <code>*</code> group hides. None of the 198 sitemap URLs is in those folders.</li>
+<li><b>Metadata:</b> canonical on 199 of 199, all matching; description on 199 of 199; one h1 on 199 of 199; <code>lang="en"</code> on all.</li>
+<li><b>Share previews:</b> 0 of 199 pages set <code>og:image</code>, so links shared to LinkedIn or Slack show no image.</li>
+<li><b>Accessibility:</b> 0 of 4,811 images lack an alt attribute.</li>
+<li><b>Navigation copy:</b> the “Webinars” menu item’s subtitle is “Check documents and basics”, the same text as “What You’ll Need”.</li>
+<li><b>Links:</b> 87 checked: 83 return 200. The other 4 are bot-blocked or bare hosts (Webflow CDN root 403, Facebook 400, LinkedIn 429, x.com 404 to scripts), not confirmed breakages.</li>
+<li><b>Headers (passive):</b> HSTS (max-age=31536000) and nosniff set; no Content-Security-Policy, X-Frame-Options/frame-ancestors, Referrer-Policy or Permissions-Policy; no /.well-known/security.txt. Served via Cloudflare.</li>
+<li><b>Rates API (the page’s own two GETs):</b> both 200; 11 indices, 18 rate rows; SOFR rows are labelled “unofficial, pending CME feed” in the data and are hidden on the page, as intended.</li>
+</ul>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="kicker">The fix</p>
+<h2>Fall back to the observation date.</h2>
+<p>Change one line in the page’s embed so the header uses the release date when there is one and the observation date otherwise. Better still, have the API fill <code>releaseDate</code> for the H.15 rows too (the Fed publishes them the next business day), so the header and the cards agree.</p>
+<p>It changes nothing else: same sort, same cards, same table, same API calls.</p>
+<pre>- document.getElementById('idx-date').textContent=' '+fmtDate(sorted[0].releaseDate);
++ var d = sorted[0].releaseDate || sorted[0].observationDate;
++ document.getElementById('idx-date').textContent = d ? ' ' + fmtDate(d) : ' —';</pre>
+<p>A check that reads the same two endpoints and also re-verifies the rate rule and freshness, so it can run on a schedule (n8n Cron → Execute Command → Slack on failure):</p>
+<pre>$ python3 check_rates_page.py --test
+pass header blank when 5-year CMT has no releaseDate
+pass header fine when 5-year CMT has a releaseDate
+pass SOFR rows are hidden and never pick the header
+pass stale observation is flagged
+pass rate = index + spread
+pass rate = floor when index + spread is lower
+pass wrong rate is flagged
+pass 7, fail 0
+
+# after the fix to the API (or with the fallback on the page), this prints 0 problem(s):
+$ python3 check_rates_page.py</pre>
+<p><a href="check_rates_page.py">Download check_rates_page.py</a></p>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">For the job itself</p>
+<h2>Broker email in. Priced, checked, routed, logged.</h2>
+<p>The job post lists agents for “intake, document review, drafting, routing, and follow-up, with a human review step where needed”, structured outputs, and workflows that “fail safely”. This is that loop for one AVANA workflow, a broker’s deal submission. It extracts a structured deal, validates it, prices it against your published rate sheet (a snapshot of your API from 14 Dec), checks LTV, DSCR and loan size against the published limits, and routes it: soft-quote draft for a loan officer to approve, a follow-up asking for what’s missing, or outside the box. Nothing is sent and nothing leaves the browser.</p>
+<div class="demo">
+<div>
+<label class="f" for="mail">Broker email</label>
+<div class="chips" id="chips"></div>
+<textarea id="mail" spellcheck="false"></textarea>
+<div class="chips"><button class="b2 p" id="go">Run workflow</button><button class="b2" id="n8n">Copy n8n skeleton</button></div>
+<p style="font-size:.85rem;color:var(--dim)">The extractor here is deterministic rules so it runs offline and is testable. In production this step is an LLM call with a JSON schema and the same validator behind it; a field the model can’t find stays empty rather than guessed.</p>
+</div>
+<div id="out" aria-live="polite"></div>
+</div>
+<details><summary>How it works</summary>
+<p><b>1 Extract</b> property type (mapped to your 18 rate-sheet types), purpose, loan amount, price or value, NOI, owner-occupancy and the sender. <b>2 Validate</b> required fields and types; anything missing becomes a follow-up draft listing exactly what to send. <b>3 Price</b> with your rule: rate = max(5-year CMT 4.70% + the type’s spread, the type’s floor), max LTV, amortization and min DSCR from the same row. <b>4 Underwrite-lite</b>: LTV = loan ÷ value; annual debt service from the amortizing payment at that rate; DSCR = NOI ÷ debt service; loan size against the $1MM–$30MM range in your FAQ; SBA 504 owner-occupied deals use the 504 limits on your SBA page (up to 90% of project cost, $20MM total). <b>5 Route and log</b>: soft quote only when every check passes, and even then it is a draft held for a loan officer. Every step writes a log line.</p>
+</details>
+<p class="kicker" style="margin-top:1.4rem">Evals (run on page load)</p>
+<div class="tests" id="tests"></div>
+</div></section>
+
+<section><div class="wrap">
+<p class="kicker">AI and Process Automation Specialist · remote</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build AI workflows that check their own output and keep a person in the loop.</p>
+<div class="fit">
+<div class="card"><h3>AI agents with prompts, tool calls and a human review step</h3><p>I built Human Graph voice agents on local LLMs (Ollama) that use Playwright as a tool, ask for approval before acting, and write receipts of what they did.</p></div>
+<div class="card"><h3>Structured outputs and evaluating quality</h3><p>At Taiuo Tech I build FastAPI + Next.js workflows for US clients around local vision models, with photo-quality gates and structured response validation. My Hindi voice LoRA lab scores runs on WER, CER and timing.</p></div>
+<div class="card"><h3>Workflows that fail safely</h3><p>My exam-timetable generator for NMIMS reads spreadsheets with an LLM-assisted plan, solves with OR-Tools, and an independent validator rejects any bad output. The demo above logs every step and never sends without approval.</p></div>
+<div class="card"><h3>REST APIs, webhooks, JSON and JavaScript</h3><p>This page reads your rates API, re-checks its 18 rows, and runs the intake workflow in plain JavaScript. I haven’t used n8n in production; the skeleton above is my map of how this flow would sit in it.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US hours (Arizona included) and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the rates header fixed this week?</h2>
+<p>I can ship the one-line fix, put the check on a schedule with alerts, or build the intake flow for real. <a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="check_rates_page.py">the check script</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with AVANA Companies; they did not commission or review it. Rate figures are a snapshot of AVANA’s public rates API from 14 Dec 2026 and are not an offer; the sample emails are invented.</div></footer>
+
+<script>
+const CMT5=4.70, CMT_DATE='2026-12-14';
+// [type, spread, floor, rate, maxLtvAcq, maxLtvRefi, amortYears, minDscr] from /cre-rates, 14 Dec 2026
+const SHEET=[["Assisted Living Facility / Memory Care",2.5,6.25,7.2,65,65,25,1.3],["Automotive Repair & Service",3,6.25,7.7,65,65,25,1.3],["Auto Sales",2.5,6.25,7.2,65,65,25,1.3],["Education/Day School/Daycare",2.75,6.5,7.45,65,65,25,1.3],["Flex",2.5,6.25,7.2,70,70,25,1.2],["Healthcare",2.5,6.25,7.2,65,65,25,1.2],["Hospitality",3.25,7,7.95,65,65,25,1.3],["Industrial",2.5,6.25,7.2,70,70,25,1.2],["Medical Office",2.5,6.25,7.2,70,70,25,1.2],["Mini-storage/Self-Storage",2.5,6.25,7.2,70,70,25,1.2],["Mixed Use",3,6.25,7.7,75,75,25,1.25],["Mobile Home Park",2.5,6.25,7.2,70,70,25,1.2],["Multi-Family",2.5,6,7.2,75,75,30,1.2],["Office",2.75,6.25,7.45,70,70,25,1.3],["Other",2.5,6.25,7.2,65,65,25,1.3],["Restaurant",3,6.5,7.7,65,65,25,1.3],["Retail",2.5,6.25,7.2,65,65,25,1.2],["Skilled Nursing",2.5,6.25,7.2,65,65,25,1.35]];
+const TYPE_WORDS=[[/memory care|assisted living/i,0],[/auto(motive)? repair|body shop/i,1],[/auto sales|car dealer|dealership/i,2],[/daycare|day school|school/i,3],[/\bflex\b/i,4],[/skilled nursing/i,17],[/medical office|clinic/i,8],[/healthcare/i,5],[/hotel|motel|hospitality|inn\b/i,6],[/industrial/i,7],[/self[- ]storage|mini[- ]storage/i,9],[/mixed[- ]use/i,10],[/mobile home/i,11],[/multi[- ]?family|apartment/i,12],[/\boffice\b/i,13],[/restaurant|qsr/i,15],[/retail|strip (center|mall)/i,16]];
+const SAMPLES={
+ "Clean retail refi":"From: Dana Ruiz <dana@example-brokerage.com>\nSubject: Refi request - strip center, Mesa AZ\n\nHi AVANA team,\nLooking to refinance a 4-tenant retail strip center in Mesa, AZ.\nLoan amount: $2,400,000\nAppraised value: $4,000,000\nNOI: $310,000\nBorrower has owned it 6 years. Can you send a soft quote?\nThanks, Dana",
+ "Hotel, too much leverage":"From: Sam Patel <sam@example-capital.com>\nSubject: Acquisition - 92-key hotel, Dallas TX\n\nAcquisition of a 92-key select-service hotel.\nPurchase price: $11,000,000\nLoan amount: $8,250,000\nNOI: $1,150,000\nNot owner occupied.\nSam",
+ "Missing NOI":"From: Lee Wong <lee@example-advisors.com>\nSubject: Multifamily purchase\n\nClient is buying a 40-unit apartment building in Tucson.\nPurchase price: $6,500,000\nLoan amount: $4,500,000\nWill send the rent roll later.\nLee",
+ "SBA 504 owner-occupied":"From: Ana Gomez <ana@example-cdc.org>\nSubject: SBA 504 - owner-occupied industrial\n\nOperating business buying the industrial building it will occupy (owner occupied, 100%).\nPurchase price: $5,000,000\nLoan amount: $4,400,000\nNOI: $520,000\nAna",
+ "Too large":"From: Chris Hall <chris@example-re.com>\nSubject: Office tower refi\n\nRefinance of a Class A office tower.\nLoan amount: $45,000,000\nAppraised value: $80,000,000\nNOI: $6,100,000"};
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+function num(s){if(s==null)return null;const m=String(s).replace(/,/g,'').match(/\$?\s*([0-9]+(?:\.[0-9]+)?)\s*(mm|m|million|k)?/i);if(!m)return null;let v=parseFloat(m[1]);const u=(m[2]||'').toLowerCase();if(u==='k')v*=1e3;if(u==='m'||u==='mm'||u==='million')v*=1e6;return v;}
+function field(t,re){const m=t.match(re);return m?num(m[1]):null;}
+function extract(t){
+  const body=t;let typeIdx=null;for(const [re,i] of TYPE_WORDS){if(re.test(body)){typeIdx=i;break;}}
+  const from=(t.match(/^From:\s*(.+)$/mi)||[])[1]||null;
+  const purpose=/refinanc|\brefi\b/i.test(t)?'refinance':/acqui|purchas|buying/i.test(t)?'acquisition':/construct/i.test(t)?'construction':null;
+  return {broker:from,property_type:typeIdx==null?null:SHEET[typeIdx][0],purpose,
+    loan_amount:field(t,/loan amount:\s*([^\n]+)/i),
+    value:field(t,/(?:appraised value|value|purchase price|project cost):\s*([^\n]+)/i),
+    noi:field(t,/\bNOI:\s*([^\n]+)/i),
+    owner_occupied:/not owner[- ]occupied/i.test(t)?false:/owner[- ]occupied|will occupy/i.test(t)?true:false,
+    sba_504:/sba\s*504/i.test(t)};
+}
+function validate(d){const need=[];for(const k of ['property_type','purpose','loan_amount','value','noi']) if(d[k]==null) need.push(k);
+  if(d.loan_amount!=null&&d.loan_amount<=0) need.push('loan_amount (positive)');return need;}
+function payment(P,ratePct,years){const r=ratePct/100/12,n=years*12;return P*r/(1-Math.pow(1+r,-n))*12;}
+function price(d){const row=SHEET.find(r=>r[0]===d.property_type);const rate=Math.max(CMT5+row[1],row[2]);
+  const maxLtv=d.purpose==='refinance'?row[5]:row[4];return {rate:Math.round(rate*100)/100,maxLtv,amort:row[6],minDscr:row[7],sheetRate:row[3]};}
+function underwrite(d,p){const ltv=d.loan_amount/d.value*100;const ds=payment(d.loan_amount,p.rate,p.amort);const dscr=d.noi/ds;
+  const sba=d.sba_504&&d.owner_occupied;const ltvCap=sba?90:p.maxLtv;const size=sba?[0,20e6]:[1e6,30e6];
+  const checks=[['LTV',ltv<=ltvCap+1e-9,ltv.toFixed(1)+'% vs max '+ltvCap+'%'+(sba?' (SBA 504 project)':'')],
+    ['DSCR',dscr>=p.minDscr-1e-9,dscr.toFixed(2)+'x vs min '+p.minDscr.toFixed(2)+'x'],
+    ['Loan size',d.loan_amount>=size[0]&&d.loan_amount<=size[1],money(d.loan_amount)+' vs '+money(size[0])+'–'+money(size[1])]];
+  return {ltv,ds,dscr,checks};}
+function run(text){
+  const log=[];const L=(s,m)=>log.push({s,m});
+  const d=extract(text);L('extract','fields: '+Object.keys(d).filter(k=>d[k]!=null&&d[k]!==false).join(', '));
+  const need=validate(d);
+  if(need.length){L('validate','missing: '+need.join(', '));L('route','follow-up draft → loan officer review');
+    return {route:'ask',d,need,log};}
+  L('validate','all required fields present');
+  const p=price(d);L('price',d.property_type+': max(5Y CMT '+CMT5.toFixed(2)+' + '+(p.rate-CMT5).toFixed(2)+', floor) = '+p.rate.toFixed(2)+'%');
+  const u=underwrite(d,p);u.checks.forEach(c=>L('check',(c[1]?'pass ':'FAIL ')+c[0]+': '+c[2]));
+  const ok=u.checks.every(c=>c[1]);const outBox=!u.checks.find(c=>c[0]==='Loan size')[1];
+  const route=ok?'quote':(outBox?'out':'ask');
+  L('route',route==='quote'?'soft-quote draft → held for loan officer approval':route==='out'?'outside published box → refer to loan officer':'counter-structure follow-up → loan officer review');
+  return {route,d,p,u,log};}
+function draft(r){const name=(r.d.broker||'').split(/[<,]/)[0].trim().split(' ')[0]||'there';
+  if(r.route==='ask'&&r.need) return 'Hi '+name+',\nThanks for sending this over. To price it we still need: '+r.need.map(x=>({noi:'NOI (trailing 12 months)',loan_amount:'loan amount',value:'purchase price or value',property_type:'property type',purpose:'purpose (purchase or refinance)'}[x]||x)).join(', ')+'.\nOnce we have those, we can turn a soft quote within 1–2 business days.\n— AVANA (draft, pending loan officer review)';
+  if(r.route==='quote'&&r.d.sba_504&&r.d.owner_occupied) return 'Hi '+name+',\nThis looks like a fit for SBA 504: owner-occupied '+r.d.property_type.toLowerCase()+', LTV '+r.u.checks[0][2]+'. Typical stack: AVANA 1st mortgage ~50%, SBA debenture ~40%, borrower ~10%. AVANA 1st-mortgage pricing on our SBA page is 5-year CMT + 2.50% to 4.00% ('+(CMT5+2.5).toFixed(2)+'%–'+(CMT5+4).toFixed(2)+'% today). Not a commitment to lend; final terms at underwriting.\n— AVANA (draft, pending loan officer approval)';
+  if(r.route==='quote') return 'Hi '+name+',\nIndicative terms for your '+r.d.property_type.toLowerCase()+' '+r.d.purpose+': '+(r.p.rate-0.25).toFixed(2)+'%–'+(r.p.rate+0.25).toFixed(2)+'%, '+r.p.amort+'-yr amortization, up to '+r.p.maxLtv+'% LTV, min DSCR '+r.p.minDscr.toFixed(2)+'x. At '+money(r.d.loan_amount)+' that is about '+money(r.u.ds)+'/yr debt service (DSCR '+r.u.dscr.toFixed(2)+'x). Not a commitment to lend; final terms at underwriting.\n— AVANA (draft, pending loan officer approval)';
+  if(r.route==='ask') {const f=r.u.checks.filter(c=>!c[1]);return 'Hi '+name+',\nAs submitted this falls outside our box on '+f.map(c=>c[0]+' ('+c[2]+')').join('; ')+'. A lower loan amount or more equity may work; happy to discuss.\n— AVANA (draft, pending loan officer review)';}
+  return 'Hi '+name+',\nThis request is outside our published range ('+r.u.checks.filter(c=>!c[1]).map(c=>c[2]).join('; ')+'). Referring to a loan officer to confirm.\n— AVANA (draft, pending review)';}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function show(){const r=run(document.getElementById('mail').value);
+  const label={quote:'Soft-quote draft (held for loan officer approval)',ask:'Follow-up to broker (held for review)',out:'Outside the published box (refer)'}[r.route];
+  let h='<div class="route '+r.route+'">Route: '+label+'</div>';
+  h+='<div class="step ok"><h4>Structured deal</h4><pre>'+esc(JSON.stringify(r.d,null,1))+'</pre></div>';
+  r.log.forEach(x=>{const cls=/FAIL|missing/.test(x.m)?'no':(x.s==='route'?'hold':'ok');h+='<div class="step '+cls+'"><h4>'+x.s+'</h4>'+esc(x.m)+'</div>';});
+  h+='<div class="step hold"><h4>Draft (not sent)</h4><pre style="white-space:pre-wrap">'+esc(draft(r))+'</pre></div>';
+  document.getElementById('out').innerHTML=h;}
+const chips=document.getElementById('chips');
+Object.keys(SAMPLES).forEach((k,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=k;b.onclick=()=>{document.getElementById('mail').value=SAMPLES[k];show();};chips.appendChild(b);});
+document.getElementById('mail').value=SAMPLES['Clean retail refi'];
+document.getElementById('go').onclick=show;
+const N8N={name:"Broker deal intake (skeleton)",nodes:[
+ {parameters:{},name:"Outlook: new email in deals@",type:"n8n-nodes-base.microsoftOutlookTrigger",typeVersion:1,position:[0,0]},
+ {parameters:{jsCode:"// extract() + validate() from this page, or an LLM node with a JSON schema"},name:"Extract + validate",type:"n8n-nodes-base.code",typeVersion:2,position:[220,0]},
+ {parameters:{url:"https://public-api.avanacapital.com/api/public/v1/cre-rates"},name:"Get rate sheet",type:"n8n-nodes-base.httpRequest",typeVersion:4,position:[440,0]},
+ {parameters:{jsCode:"// price() + underwrite() + draft() from this page"},name:"Price, check, draft",type:"n8n-nodes-base.code",typeVersion:2,position:[660,0]},
+ {parameters:{},name:"Slack: loan officer approval",type:"n8n-nodes-base.slack",typeVersion:2,position:[880,0]},
+ {parameters:{},name:"HubSpot: create deal + log",type:"n8n-nodes-base.hubspot",typeVersion:2,position:[1100,0]}],
+ connections:{"Outlook: new email in deals@":{main:[[{node:"Extract + validate",type:"main",index:0}]]},"Extract + validate":{main:[[{node:"Get rate sheet",type:"main",index:0}]]},"Get rate sheet":{main:[[{node:"Price, check, draft",type:"main",index:0}]]},"Price, check, draft":{main:[[{node:"Slack: loan officer approval",type:"main",index:0}]]},"Slack: loan officer approval":{main:[[{node:"HubSpot: create deal + log",type:"main",index:0}]]}}};
+document.getElementById('n8n').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(N8N,null,1));document.getElementById('n8n').textContent='Copied (paste into n8n)';}catch(e){document.getElementById('n8n').textContent='Clipboard blocked';}};
+show();
+(function(){const T=[];const t=(n,f)=>{let ok=false;try{ok=!!f();}catch(e){}T.push([n,ok]);};
+ const R=k=>run(SAMPLES[k]);
+ t('retail refi → soft quote',()=>R('Clean retail refi').route==='quote');
+ t('retail priced at sheet rate 7.20%',()=>R('Clean retail refi').p.rate===7.2);
+ t('hotel at 75% LTV (max 65%) → not quoted',()=>{const r=R('Hotel, too much leverage');return r.route==='ask'&&r.u.checks.find(c=>c[0]==='LTV')[1]===false;});
+ t('hotel priced with its floor rule: max(4.70+3.25, 7.00) = 7.95%',()=>R('Hotel, too much leverage').p.rate===7.95);
+ t('missing NOI → follow-up asks for noi',()=>{const r=R('Missing NOI');return r.route==='ask'&&r.need.includes('noi');});
+ t('apartments map to Multi-Family',()=>R('Missing NOI').d.property_type==='Multi-Family');
+ t('SBA 504 owner-occupied 88% LTV uses the 90% cap',()=>R('SBA 504 owner-occupied').u.checks.find(c=>c[0]==='LTV')[1]);
+ t('$45MM → outside the box',()=>R('Too large').route==='out');
+ t('all 18 sheet rows obey max(5Y CMT + spread, floor)',()=>SHEET.every(r=>Math.abs(Math.max(CMT5+r[1],r[2])-r[3])<1e-9));
+ t('no route sends anything: every draft says pending',()=>Object.keys(SAMPLES).every(k=>/pending/.test(draft(R(k)))));
+ const p=T.filter(x=>x[1]).length;document.getElementById('tests').innerHTML=T.map(([n,ok])=>(ok?'pass ':'<span class="bad">FAIL</span> ')+esc(n)).join('<br>')+'<br><b>pass '+p+', fail '+(T.length-p)+'</b>';})();
+</script>
+</body>
+</html>
