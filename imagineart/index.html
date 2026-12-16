@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A card on your Insights page opens a blank page · a job sample by Kanishk Thakar</title>
+<meta name="description" content="imagine.art/insights links to a Claude video post that returns 410 Gone with an empty body, and the sitemap still lists it. A sitemap and hub link check (live: 6 problems across 715 URLs), the fix, and an in-browser agent-run trace inspector for the Agent Infrastructure Engineer role.">
+<meta property="og:title" content="A card on ImagineArt’s Insights page opens a blank page">
+<meta property="og:description" content="1 Insights card and 1 sitemap URL lead to a 410 with an empty body. Check, fix, and an agent-run trace inspector demo.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/imagineart/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141414;--black:#050506;--red:#ff3a22;--blue:#2f6bff;--paper:#fff;--soft:#f4f4f5;--line:#e4e4e7;--text:#27272a;--dim:#6b6b73;--bad:#d92d20;--good:#12805c;--warn:#b54708;--sans:Manrope,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--text);font:15.5px/1.65 var(--sans);overflow-x:hidden}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+@media(min-width:700px){.wrap{padding:0 2.5rem}}
+.bar{background:var(--black);color:#bdbdc4;font:12.5px/1.5 var(--sans);padding:.55rem 0;border-bottom:1px solid #222}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{background:var(--ink);color:#fff;padding:3.2rem 0 3.4rem}
+h1,h2{font-family:var(--sans);font-weight:800;color:var(--ink);margin:0;letter-spacing:-.02em}
+header h1{color:#fff;font-size:clamp(1.8rem,5vw,3rem);line-height:1.12;margin:.4rem 0 1.1rem}
+h2{font-size:clamp(1.4rem,3.6vw,2.1rem);line-height:1.2;margin:0 0 .9rem}
+h3{font:700 1rem/1.4 var(--sans);color:var(--ink);margin:0 0 .35rem}
+.tag{display:inline-block;background:var(--soft);color:var(--ink);padding:3px 12px;border-radius:999px;font:700 11px/1.6 var(--sans);letter-spacing:.06em;text-transform:uppercase;margin:0 0 1rem}
+header .tag{background:rgba(255,255,255,.1);color:#e7e7ea}
+blockquote{margin:0 0 1.4rem;padding:1rem 1.2rem;border-left:4px solid var(--red);background:rgba(255,255,255,.06);color:#fff;font-size:1.08rem;border-radius:0 18px 18px 0}
+blockquote cite{display:block;font:normal .78rem var(--sans);color:#a9a9b1;margin-top:.4rem}
+.lead{font-size:1.03rem;max-width:48rem;color:#e4e4e7}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;padding:.7rem 1.35rem;background:#fff;color:var(--ink);font:700 .92rem var(--sans);text-decoration:none;border:2px solid #fff;border-radius:999px;cursor:pointer}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.btn.line{background:#fff;color:var(--ink);border-color:var(--ink)}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+section{padding:3rem 0}
+section.alt{background:var(--soft)}
+.strip{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.1rem 1.2rem;min-width:0}
+.card .n{font:700 11px/1.4 var(--sans);color:var(--dim);text-transform:uppercase;letter-spacing:.07em}
+.shot{font:12.5px/1.65 var(--mono);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:.7rem .8rem;overflow-wrap:anywhere;margin:.55rem 0 0;color:var(--ink)}
+.bad{color:var(--bad);font-weight:700}.good{color:var(--good);font-weight:700}.warn{color:var(--warn);font-weight:700}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+pre{background:var(--black);color:#ececf0;padding:1rem;overflow-x:auto;font:12.5px/1.6 var(--mono);border-radius:12px;max-width:100%;margin:1rem 0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:18px;margin:1rem 0;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:38rem}
+th,td{text-align:left;padding:.55rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--dim);background:var(--soft)}
+details{border:1px solid var(--line);border-radius:18px;padding:.8rem 1.1rem;margin:1rem 0;background:#fff}
+summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details li{margin:.3rem 0}
+ol.ev li{margin:.35rem 0}
+.grid2{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));margin-top:1rem}
+.grid2>div{min-width:0}
+label.cap{display:block;font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:0 0 .4rem}
+textarea{width:100%;min-height:22rem;padding:.8rem;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:11.5px/1.55 var(--mono);resize:vertical}
+select,input[type=number]{font:600 .9rem var(--sans);padding:.5rem .8rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+input[type=number]{width:7.5rem}
+.ctrl{display:flex;flex-wrap:wrap;gap:.6rem;margin:.9rem 0;align-items:center}
+.sum{font:13px/1.5 var(--mono);color:var(--ink);padding:.65rem .9rem;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.step{border:1px solid var(--line);border-left:4px solid var(--good);border-radius:10px;background:#fff;padding:.45rem .75rem;margin:.4rem 0;font-size:.86rem}
+.step.err{border-left-color:var(--bad)}.step.warn{border-left-color:var(--warn)}.step.llm{border-left-color:var(--blue)}
+.step .meta{color:var(--dim);font:12px var(--mono)}
+.barw{height:6px;background:var(--soft);border-radius:999px;margin-top:.3rem;overflow:hidden}.barw i{display:block;height:100%;background:var(--ink)}
+.out pre{white-space:pre-wrap}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+.cta{background:var(--ink);color:#e4e4e7}.cta h2{color:#fff}.cta a{color:#9db8ff}
+footer{padding:1.6rem 0 2.6rem;font-size:12.5px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with ImagineArt or Vyro</span><span>Kanishk Thakar · 16 Dec 2026 · for Agent Infrastructure Engineer — Core Harness (India, remote)</span></div></div>
+
+<header class="hero"><div class="wrap">
+<p class="tag">imagine.art/insights · sitemap.xml · 715 URLs checked</p>
+<blockquote>“Claude video generation that stays on brand: references and a learnings file”<cite>Card on imagine.art/insights, read 16 Dec 2026</cite></blockquote>
+<h1>Click this card on your Insights page. You get a blank page.</h1>
+<p class="lead">The card links to <code>/insights/how-to-make-videos-with-claude</code>. That URL answers <code>410 Gone</code> with an empty body: no header, no navigation, no way back, just white. Your sitemap still lists it too, with yesterday’s date as lastmod. Everything else I checked works: 631 of 632 sitemap URLs return 200. I wrote a check that fails on this today and the change that makes it pass. For the job itself I built a small trace inspector for agent runs: paste a run’s events and it shows latency per step, context growth, tool-argument errors, identical retries and tool calls that could have run in parallel, and compares the run with a baseline.</p>
+<div class="btns"><a class="btn" href="#demo">Try the trace inspector</a><a class="btn ghost" href="#found">See the evidence</a></div>
+</div></header>
+
+<section id="evidence"><div class="wrap">
+<p class="tag">Live evidence · 16 Dec 2026, 06:40 and 06:47 IST · checked twice</p>
+<div class="strip">
+<div class="card"><div class="n">The card · 1 of the posts on /insights</div><div class="shot">GET /insights/how-to-make-videos-with-claude<br>→ <span class="bad">410</span> · body <span class="bad">0 bytes</span><br>x-robots-tag: noindex, nofollow<br>cache-control: public, max-age=86400</div></div>
+<div class="card"><div class="n">Sitemap · 1 of 632 URLs</div><div class="shot">sitemap-insights.xml<br>&lt;loc&gt;…/how-to-make-videos-with-claude&lt;/loc&gt;<br>&lt;lastmod&gt;<span class="bad">2026-12-15</span>&lt;/lastmod&gt;</div></div>
+<div class="card"><div class="n">Check · 715 URLs</div><div class="shot">410 from /insights: <span class="bad">1</span> · 410 in sitemap: <span class="bad">1</span><br>sitemap URLs that redirect: <span class="warn">3</span><br>empty child sitemap: <span class="warn">1</span><br>problems 6 · exit 1</div></div>
+</div>
+</div></section>
+
+<section id="found" class="alt"><div class="wrap">
+<p class="tag">What I found</p>
+<h2>715 links. One blank page, linked twice.</h2>
+<p>The post was taken down (the 410 and the <code>noindex</code> header say so on purpose), but two things still point at it: the Insights hub, which shows it as a card with its cover image, and <code>sitemap-insights.xml</code>, which tells crawlers it changed on 15 December. A reader who clicks the card lands on a page with nothing on it, which looks like the site is broken rather than the post being retired. The 410 response is also cached publicly for a day, so the blank page sticks even after the post comes back, if it does.</p>
+<p>The likely cause is ordinary: the post was unpublished, but the statically generated hub and sitemap were not revalidated, and the gone route returns a bare status with no page around it. The other findings are small: three sitemap URLs redirect with a 308 to the page that should be listed instead, and the sitemap index lists <code>sitemap-business-tool.xml</code>, which has no URLs.</p>
+<ol class="ev">
+<li><code>https://www.imagine.art/insights</code>: card “Claude video generation that stays on brand: references and a learnings file” links to the post.</li>
+<li><code>https://www.imagine.art/insights/how-to-make-videos-with-claude</code>: <code>410</code>, empty body, <code>x-robots-tag: noindex, nofollow</code>.</li>
+<li><code>https://www.imagine.art/sitemap-insights.xml</code>: still lists it, lastmod 2026-12-15.</li>
+<li>Redirecting sitemap URLs (308): <code>/apps/ai-product-photography</code> → <code>/ai-product-studio</code>; <code>/models/imagineart/imagineart-2-0</code> → <code>/apps/imagineart-2-0</code>; <code>/models/wan-4</code> → <code>/models/happy-wan</code>. In each case the target is also in the sitemap, so the old URL can just go.</li>
+<li><code>https://www.imagine.art/sitemap-business-tool.xml</code>: 200, an empty <code>&lt;urlset&gt;</code>.</li>
+</ol>
+<div class="tbl"><table>
+<thead><tr><th>Checked 16 Dec 2026</th><th>The retired post today</th><th>What it should be</th></tr></thead>
+<tbody>
+<tr><td>Status code</td><td>410</td><td>410 is right for a retired post</td></tr>
+<tr><td>Body</td><td class="bad">0 bytes (blank page)</td><td>A “this post was retired” page with site navigation and related posts</td></tr>
+<tr><td>Linked from /insights</td><td class="bad">yes, as a card</td><td>no</td></tr>
+<tr><td>In sitemap.xml</td><td class="bad">yes, lastmod 2026-12-15</td><td>no</td></tr>
+<tr><td>Robots</td><td>noindex, nofollow (header)</td><td>same</td></tr>
+<tr><td><b>Count</b></td><td colspan="2" class="bad">6 problems across 715 checked URLs (632 sitemap + 83 Insights links)</td></tr>
+</tbody></table></div>
+<details><summary>Full audit (632 sitemap URLs from 15 child sitemaps, 203 links on 5 key pages, headers)</summary>
+<ul>
+<li><b>Routing:</b> 631 of 632 sitemap URLs return 200 after redirects; 3 of 632 redirect (308) and 1 returns 410. <code>http://</code> and the bare domain redirect (308) to <code>https://www.imagine.art/</code>. A made-up path returns a real 404.</li>
+<li><b>Child sitemaps:</b> 15 listed in the index; 14 have URLs, 1 (business-tool) is empty.</li>
+<li><b>Canonicals:</b> 631 of 631 live pages have a canonical, none pointing elsewhere unexpectedly (the 3 redirected URLs canonicalise to their targets).</li>
+<li><b>Titles and descriptions:</b> 3 duplicate title pairs, all caused by the 3 redirecting URLs. 130 titles are over 60 characters and 116 descriptions over 160 (they will be cut in results, not broken).</li>
+<li><b>Headings:</b> 5 of 631 pages don’t have exactly one h1 (/privacy-policy and /ambassadors have none; /teams-plan has 2; /image-studio/ai-model-training has 7).</li>
+<li><b>Images:</b> 16,100 img tags across the sitemap pages; 12 without an alt attribute.</li>
+<li><b>Links:</b> 203 same-site links on home, /pricing, /insights, /imagine-computer and one Claude post; 197 return 200, 3 redirect, 1 is the 410 above (the 403/404 on asset hosts are preconnect hints, not links).</li>
+<li><b>Performance (home):</b> 298 KB of HTML, 15 scripts (1 without async/defer), 15 stylesheets.</li>
+<li><b>Passive security:</b> HSTS (2 years), <code>frame-ancestors 'none'</code>, X-Frame-Options, Referrer-Policy and nosniff are all set. No Permissions-Policy. No <code>/.well-known/security.txt</code>. No source maps referenced from the HTML.</li>
+</ul>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="tag">The fix</p>
+<h2>Retire posts in one place, and render the 410.</h2>
+<p>When a post is unpublished, the same action should revalidate the Insights hub and the sitemap, so neither can keep linking to it. In the Next.js app that is one call next to the unpublish handler (or the CMS webhook): <code>revalidatePath('/insights')</code> and <code>revalidatePath('/sitemap-insights.xml')</code>, plus filtering retired slugs in the sitemap route. Keep the 410, but return a real page with it: the site header, “This post was retired”, and three related posts. Drop the 3 redirected URLs from the sitemap and remove the empty business-tool sitemap from the index until it has URLs.</p>
+<p>It leaves every live page alone. The check below reads the sitemap index and the Insights hub, requests each URL without following redirects, and fails on anything that isn’t a 200. It runs in about a minute at 4 requests at a time, so it fits in CI after each deploy.</p>
+<pre><code># check_sitemap_links.py (excerpt; full file in the repo link below)
+def verdict(source, url, code):
+    if code == 200: return None
+    kind = {301: "redirects", 308: "redirects", 404: "is missing (404)",
+            410: "is gone (410)"}.get(code, f"answers {code}")
+    return f"{source} lists {url}, which {kind}"</code></pre>
+<pre><code>$ python3 check_sitemap_links.py --selftest
+selftest: pass 5, fail 0
+$ python3 check_sitemap_links.py https://www.imagine.art      # 16 Dec 2026, 06:47 IST
+FAIL sitemap lists https://www.imagine.art/apps/ai-product-photography, which redirects
+FAIL sitemap lists https://www.imagine.art/insights/how-to-make-videos-with-claude, which is gone (410)
+FAIL sitemap lists https://www.imagine.art/models/imagineart/imagineart-2-0, which redirects
+FAIL sitemap lists https://www.imagine.art/models/wan-4, which redirects
+FAIL /insights lists https://www.imagine.art/insights/how-to-make-videos-with-claude, which is gone (410)
+FAIL sitemap index lists https://www.imagine.art/sitemap-business-tool.xml, which has no URLs
+checked 715 URLs (632 from the sitemap): problems 6</code></pre>
+<p>After the fix, one line proves it (expect 0):</p>
+<pre><code>curl -s https://www.imagine.art/insights https://www.imagine.art/sitemap-insights.xml | grep -c how-to-make-videos-with-claude</code></pre>
+</div></section>
+
+<section id="demo" class="alt"><div class="wrap">
+<p class="tag">For the job itself</p>
+<h2>Read one agent run, step by step.</h2>
+<p>The role owns the harness behind Imagine Computer: the execution loop, tool routing, function schemas, retries, context, evaluation and observability. This tool is the first-pass view I’d want on any run. Paste a run as a JSON array of events (LLM calls and tool calls) with the tool schemas, or load the example. It lays out the timeline, marks failures, validates every tool call’s arguments against its schema, finds identical repeated calls (cache candidates) and back-to-back independent calls (parallel candidates, with the time they would save), tracks how the context grows, and compares the run to a baseline. Enter your own token prices to see cost. Nothing leaves your browser; the example is made-up.</p>
+<div class="ctrl">
+<button class="btn line" id="loadEx" type="button">Load example run (slide deck task)</button>
+<button class="btn dark" id="run" type="button">Inspect run</button>
+<label class="cap" for="ctx" style="margin:0">Context limit</label><input type="number" id="ctx" value="128000" min="1000" step="1000">
+<label class="cap" for="pin" style="margin:0">$ / 1M in</label><input type="number" id="pin" value="0" min="0" step="0.1">
+<label class="cap" for="pout" style="margin:0">$ / 1M out</label><input type="number" id="pout" value="0" min="0" step="0.1">
+<button class="btn line" id="selftest" type="button">Run the tool’s own tests</button>
+</div>
+<div class="grid2">
+<div><label class="cap" for="src">Run: {"schemas": {...}, "baseline": [...], "events": [...]}</label><textarea id="src" spellcheck="false"></textarea></div>
+<div><div id="sum" class="sum" aria-live="polite">No run yet. Load the example and press “Inspect run”.</div><div id="steps"></div></div>
+</div>
+<div class="grid2 out">
+<div><label class="cap">Findings</label><pre id="finds">–</pre></div>
+<div><label class="cap">Compared with baseline</label><pre id="cmp">–</pre></div>
+</div>
+<h3 style="margin-top:1.4rem">How it works</h3>
+<p>Each event has a <code>type</code> (<code>llm</code> or <code>tool</code>), a start time and duration in ms, and either token counts or a tool name, arguments and a result status. Tool arguments are checked against the schema for that tool: required keys, JSON types and enum values, the failure modes that make a model’s call bounce. A tool call with the same name and arguments as an earlier successful one is flagged as a cache candidate. Two or more successful tool calls issued by the same LLM step that ran one after another, where no call’s arguments reference another’s output (<code>$e4</code>-style) and none is a retry of a failed call, are flagged as parallel candidates; the saving is the sum of their durations minus the longest. Context is the input tokens of each LLM call, shown against the limit you set. The baseline comparison reports the change in wall time, tokens, tool errors and LLM calls, the numbers you would gate a harness change on.</p>
+</div></section>
+
+<section id="fit"><div class="wrap">
+<p class="tag">Agent Infrastructure Engineer — Core Harness · India, remote</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build agent and voice pipelines end to end, and I measure them before I trust them.</p>
+<div class="cards">
+<div class="card"><h3>Tool calling, structured outputs and unreliable LLM behaviour</h3><p>My Human Graph voice agents run on local models through Ollama and drive a browser with Playwright; every action needs an approval and leaves a receipt, so a bad tool call is caught before it does anything.</p></div>
+<div class="card"><h3>Streaming, retries and latency</h3><p>My on-device speech-to-speech pipeline (MLX, ASR → LLM → TTS) streams 24 kHz PCM over WebSockets with interruption handling and session memory, where every stage’s latency shows up in the conversation.</p></div>
+<div class="card"><h3>Evaluation that guides decisions</h3><p>My Hindi voice LoRA lab scores runs on WER, CER and timing, and my LeafScope work showed 99.41% internal vs 17.51% external accuracy: I trust held-out numbers, not demos.</p></div>
+<div class="card"><h3>Python and TypeScript in production</h3><p>At Taiuo Tech I build FastAPI + Next.js + Expo workflows for US clients, with structured response validation on model output before anything reaches the user.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with your India, Pakistan or US teams’ hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the blank page gone this week?</h2>
+<p>I can wire unpublish to revalidation, add the 410 page and the sitemap check, and then start on Superagent’s tracing and evals.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/kanishkthakar/yc-career-page-notes/tree/main/imagineart">code for this page</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with ImagineArt or Vyro.</div></footer>
+
+<script>
+(function(){
+var EX={
+ schemas:{
+  web_search:{required:['query'],props:{query:'string',max_results:'integer'}},
+  fetch_page:{required:['url'],props:{url:'string'}},
+  generate_image:{required:['prompt','aspect_ratio'],props:{prompt:'string',aspect_ratio:{enum:['1:1','16:9','9:16','4:3']},style:'string'}},
+  build_slides:{required:['title','slides'],props:{title:'string',slides:'array',theme:'string'}}
+ },
+ baseline:[
+  {id:'b1',type:'llm',step:1,t:0,ms:2100,in:3200,out:310},
+  {id:'b2',type:'tool',step:1,t:2100,ms:1500,name:'web_search',args:{query:'AI video tools market size 2026'},ok:true},
+  {id:'b3',type:'llm',step:2,t:3600,ms:2600,in:7800,out:520},
+  {id:'b4',type:'tool',step:2,t:6200,ms:5200,name:'generate_image',args:{prompt:'cover art, cinematic',aspect_ratio:'16:9'},ok:true},
+  {id:'b5',type:'llm',step:3,t:11400,ms:3900,in:12600,out:1800},
+  {id:'b6',type:'tool',step:3,t:15300,ms:2400,name:'build_slides',args:{title:'AI video market',slides:[]},ok:true}
+ ],
+ events:[
+  {id:'e1',type:'llm',step:1,t:0,ms:2300,in:3400,out:420},
+  {id:'e2',type:'tool',step:1,t:2300,ms:1600,name:'web_search',args:{query:'AI video tools market size 2026',max_results:'5'},ok:false,error:'max_results must be integer'},
+  {id:'e3',type:'llm',step:2,t:3900,ms:1900,in:4100,out:260},
+  {id:'e4',type:'tool',step:2,t:5800,ms:1500,name:'web_search',args:{query:'AI video tools market size 2026',max_results:5},ok:true},
+  {id:'e5',type:'tool',step:2,t:7300,ms:2200,name:'web_search',args:{query:'text-to-video model benchmarks 2026',max_results:5},ok:true},
+  {id:'e6',type:'tool',step:2,t:9500,ms:2600,name:'fetch_page',args:{url:'https://example.com/user-brief'},ok:true},
+  {id:'e7',type:'llm',step:3,t:12100,ms:3100,in:21800,out:640},
+  {id:'e8',type:'tool',step:3,t:15200,ms:5400,name:'generate_image',args:{prompt:'cover art, cinematic',aspect_ratio:'widescreen'},ok:false,error:'invalid aspect_ratio'},
+  {id:'e9',type:'tool',step:3,t:20600,ms:5100,name:'generate_image',args:{prompt:'cover art, cinematic',aspect_ratio:'16:9'},ok:true},
+  {id:'e10',type:'llm',step:4,t:25700,ms:2800,in:30200,out:380},
+  {id:'e11',type:'tool',step:4,t:28500,ms:1400,name:'web_search',args:{query:'AI video tools market size 2026',max_results:5},ok:true},
+  {id:'e12',type:'llm',step:5,t:29900,ms:4400,in:33900,out:2100},
+  {id:'e13',type:'tool',step:5,t:34300,ms:2500,name:'build_slides',args:{title:'AI video market',slides:[],theme:'dark'},ok:true}
+ ]
+};
+function jtype(v){ if(Array.isArray(v)) return 'array'; if(v===null) return 'null'; if(typeof v==='number') return Number.isInteger(v)?'integer':'number'; return typeof v; }
+function checkArgs(schemas,ev){
+  var s=schemas[ev.name], errs=[]; if(!s) return ['no schema for tool “'+ev.name+'”'];
+  var a=ev.args||{};
+  (s.required||[]).forEach(function(k){ if(!(k in a)) errs.push('missing required “'+k+'”'); });
+  Object.keys(a).forEach(function(k){ var p=s.props&&s.props[k];
+    if(p===undefined){ errs.push('unknown argument “'+k+'”'); return; }
+    if(typeof p==='object'&&p.enum){ if(p.enum.indexOf(a[k])<0) errs.push('“'+k+'” = '+JSON.stringify(a[k])+' not in '+p.enum.join(' | ')); return; }
+    var t=jtype(a[k]); if(!(t===p||(p==='number'&&t==='integer'))) errs.push('“'+k+'” is '+t+', schema says '+p); });
+  return errs;
+}
+function sig(ev){ return ev.name+' '+JSON.stringify(ev.args||{}); }
+function analyze(run,ctxLimit,pin,pout){
+  var ev=(run.events||[]).slice().sort(function(a,b){return a.t-b.t;}), schemas=run.schemas||{};
+  var llm=ev.filter(function(e){return e.type==='llm';}), tools=ev.filter(function(e){return e.type==='tool';});
+  var end=ev.reduce(function(m,e){return Math.max(m,e.t+e.ms);},0);
+  var tin=llm.reduce(function(s,e){return s+(e.in||0);},0), tout=llm.reduce(function(s,e){return s+(e.out||0);},0);
+  var schemaErrs=[], seen={}, repeats=[], par=[];
+  tools.forEach(function(e){ var er=checkArgs(schemas,e); if(er.length) schemaErrs.push({id:e.id,name:e.name,errs:er}); var k=sig(e); if(seen[k]&&seen[k].ok&&e.ok!==false) repeats.push({id:e.id,first:seen[k].id,name:e.name,ms:e.ms}); if(!seen[k]||!seen[k].ok) seen[k]=e; });
+  var bystep={}; tools.forEach(function(e){ (bystep[e.step]=bystep[e.step]||[]).push(e); });
+  Object.keys(bystep).forEach(function(st){ var all=bystep[st], failedNames=all.filter(function(x){return x.ok===false;}).map(function(x){return x.name;}); var g=all.filter(function(x){ return x.ok!==false && failedNames.indexOf(x.name)<0; }); if(g.length<2) return;
+    var seq=true; for(var i=1;i<g.length;i++){ if(g[i].t<g[i-1].t+g[i-1].ms) seq=false; }
+    var ids=g.map(function(x){return x.id;}), dep=g.some(function(x){ var s=JSON.stringify(x.args||{}); return ids.some(function(id){ return id!==x.id&&s.indexOf('$'+id)>=0; }); });
+    if(seq&&!dep){ var sum=g.reduce(function(s,x){return s+x.ms;},0), mx=Math.max.apply(null,g.map(function(x){return x.ms;})); par.push({step:+st,ids:ids,save:sum-mx}); } });
+  var failed=tools.filter(function(e){return e.ok===false;});
+  var peak=llm.reduce(function(m,e){return Math.max(m,e.in||0);},0);
+  var cost=(tin*pin+tout*pout)/1e6;
+  return {ev:ev,end:end,llm:llm.length,tools:tools.length,tin:tin,tout:tout,schemaErrs:schemaErrs,repeats:repeats,par:par,failed:failed,peak:peak,ctxPct:ctxLimit?Math.round(100*peak/ctxLimit):0,cost:cost};
+}
+function el(tag,cls,text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!==undefined) e.textContent=text; return e; }
+function fmt(ms){ return (ms/1000).toFixed(1)+' s'; }
+function pct(a,b){ if(!b) return 'n/a'; var p=Math.round(100*(a-b)/b); return (p>0?'+':'')+p+'%'; }
+function render(run){
+  var ctx=+document.getElementById('ctx').value||0, pin=+document.getElementById('pin').value||0, pout=+document.getElementById('pout').value||0;
+  var A=analyze(run,ctx,pin,pout), box=document.getElementById('steps'); box.innerHTML='';
+  var bad={}; A.schemaErrs.forEach(function(x){bad[x.id]=x.errs;}); var rep={}; A.repeats.forEach(function(x){rep[x.id]=x;});
+  A.ev.forEach(function(e){ var d=el('div','step'+(e.type==='llm'?' llm':'')+(e.ok===false?' err':(bad[e.id]||rep[e.id])?' warn':''));
+    d.appendChild(el('div','meta',fmt(e.t)+' · step '+e.step+' · '+(e.type==='llm'?'LLM':'tool '+e.name)+' · '+e.ms+' ms'+(e.type==='llm'?' · in '+e.in+' / out '+e.out+' tok':'')));
+    var txt=e.type==='llm'?'context '+(ctx?Math.round(100*e.in/ctx)+'% of limit':e.in+' tokens'):(e.ok===false?'failed: '+(e.error||'error'):'ok')+(bad[e.id]?' · schema: '+bad[e.id].join('; '):'')+(rep[e.id]?' · same call as '+rep[e.id].first+' (cache candidate)':'');
+    d.appendChild(el('div','',txt)); var b=el('div','barw'), i=el('i'); i.style.width=Math.max(2,Math.round(100*e.ms/A.end))+'%'; b.appendChild(i); d.appendChild(b); box.appendChild(d); });
+  document.getElementById('sum').textContent=fmt(A.end)+' wall · '+A.llm+' LLM calls · '+A.tools+' tool calls ('+A.failed.length+' failed) · '+(A.tin+A.tout)+' tokens'+(A.cost?' · $'+A.cost.toFixed(4):'')+' · peak context '+A.ctxPct+'%';
+  var f=[];
+  A.schemaErrs.forEach(function(x){ f.push('SCHEMA  '+x.id+' '+x.name+': '+x.errs.join('; ')); });
+  A.repeats.forEach(function(x){ f.push('REPEAT  '+x.id+' repeats '+x.first+' ('+x.name+', '+x.ms+' ms): serve from cache'); });
+  A.par.forEach(function(x){ f.push('PARALLEL step '+x.step+': '+x.ids.join(', ')+' ran one after another with no dependency; parallel saves '+x.save+' ms'); });
+  var wasted=A.failed.reduce(function(s,e){return s+e.ms;},0)+A.repeats.reduce(function(s,x){return s+x.ms;},0)+A.par.reduce(function(s,x){return s+x.save;},0);
+  f.push('');
+  f.push('Recoverable time: '+wasted+' ms of '+A.end+' ms ('+Math.round(100*wasted/A.end)+'%)');
+  if(A.schemaErrs.length) f.push('Every failed call here was a schema error: validate and repair arguments before dispatch, not after the tool rejects them.');
+  document.getElementById('finds').textContent=f.join('\n');
+  if(run.baseline){ var B=analyze({events:run.baseline,schemas:run.schemas},ctx,pin,pout);
+    document.getElementById('cmp').textContent=['metric        baseline   this run   change',
+     'wall time     '+pad(fmt(B.end))+pad(fmt(A.end))+pct(A.end,B.end),
+     'tokens        '+pad(B.tin+B.tout)+pad(A.tin+A.tout)+pct(A.tin+A.tout,B.tin+B.tout),
+     'LLM calls     '+pad(B.llm)+pad(A.llm)+pct(A.llm,B.llm),
+     'tool errors   '+pad(B.failed.length)+pad(A.failed.length)+(A.failed.length-B.failed.length>=0?'+':'')+(A.failed.length-B.failed.length),
+     'peak context  '+pad(B.peak)+pad(A.peak)+pct(A.peak,B.peak),
+     '',(A.end>B.end*1.1||A.failed.length>B.failed.length)?'Verdict: regression. Block the harness change until the findings are fixed.':'Verdict: no regression.'].join('\n'); }
+  else document.getElementById('cmp').textContent='No baseline in the input.';
+  return A;
+}
+function pad(v){ v=String(v); while(v.length<11) v+=' '; return v; }
+function run(){
+  var s=document.getElementById('src').value.trim(); if(!s){ s=JSON.stringify(EX,null,1); document.getElementById('src').value=s; }
+  var r; try{ r=JSON.parse(s); if(!r.events) throw new Error('expected an object with "events"'); }catch(e){ document.getElementById('sum').textContent='Could not read that run: '+e.message; return; }
+  render(r);
+}
+document.getElementById('loadEx').onclick=function(){ document.getElementById('src').value=JSON.stringify(EX,null,1); run(); };
+document.getElementById('run').onclick=run;
+document.getElementById('selftest').onclick=function(){
+  var A=analyze(EX,128000,0,0), B=analyze({events:EX.baseline,schemas:EX.schemas},128000,0,0);
+  var cases=[
+   function(){ return A.llm===5 && A.tools===8 && A.end===36800; },
+   function(){ return A.failed.length===2; },
+   function(){ return A.schemaErrs.length===2 && A.schemaErrs[0].id==='e2' && /integer/.test(A.schemaErrs[0].errs[0]); },
+   function(){ return A.schemaErrs[1].id==='e8' && /not in/.test(A.schemaErrs[1].errs[0]); },
+   function(){ return A.repeats.length===1 && A.repeats[0].id==='e11' && A.repeats[0].first==='e4'; },
+   function(){ return A.par.length===1 && A.par[0].step===2 && A.par[0].save===1500+2200; },
+   function(){ return A.peak===33900 && A.ctxPct===26; },
+   function(){ return checkArgs(EX.schemas,{name:'build_slides',args:{title:'x'}})[0]==='missing required “slides”'; },
+   function(){ return checkArgs(EX.schemas,{name:'nope',args:{}})[0].indexOf('no schema')===0; },
+   function(){ return B.failed.length===0 && B.repeats.length===0 && B.par.length===0; },
+   function(){ return Math.abs(analyze(EX,128000,1,2).cost-((A.tin*1+A.tout*2)/1e6))<1e-12; }
+  ];
+  var pass=0, fail=[]; cases.forEach(function(f,i){ var ok=false; try{ ok=f(); }catch(e){} if(ok) pass++; else fail.push(i+1); });
+  document.getElementById('sum').textContent='Tool self-test: pass '+pass+', fail '+fail.length+(fail.length?' (cases '+fail.join(', ')+')':'');
+};
+})();
+</script>
+</body>
+</html>
