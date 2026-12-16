@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Filter your jobs by Canada and two Ontario roles are in California · a job sample by Kanishk Thakar</title>
+<meta name="description" content="On the Forbes Advisor Rippling job board, two remote VP roles labelled “Ontario, CA” are filed under California, United States, while the other four Ontario roles are under Ontario, Canada. A board data-quality check, the fix, and a Meta Ads insights ingestion and validation demo for the Data Engineer L2 role.">
+<meta property="og:title" content="Forbes Advisor jobs: 2 of 6 Ontario roles filed under California">
+<meta property="og:description" content="“Ontario, CA” is read as California. A data-quality check on the public board, the fix, and a Meta Ads ingestion pipeline demo with retries, dedupe and reconciliation.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/forbes-advisor/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--blue:#3453a7;--blue2:#233a7a;--sky:#e9eefa;--green:#2c816a;--green2:#1f5f4e;--bg:#f6f7f9;--line:#e1e4ea;--text:#24272d;--dim:#5a606b;--red:#b42318;--ok:#1f7a4d;--sans:"Trebuchet MS","Segoe UI",Arial,sans-serif;--head:"Source Serif 4",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:16px/1.65 var(--sans);overflow-x:hidden}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+@media(min-width:700px){.wrap{padding:0 2.5rem}}
+.bar{background:#0d1530;color:#c9d1e8;font:12.5px/1.5 var(--sans);padding:.55rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{background:var(--blue2);color:#fff;padding:3.2rem 0 3.4rem}
+h1,h2{font-family:var(--head);font-weight:700;color:var(--ink);margin:0;letter-spacing:-.01em}
+header h1{color:#fff;font-size:clamp(1.9rem,5vw,3rem);line-height:1.12;margin:.4rem 0 1.1rem}
+h2{font-size:clamp(1.45rem,3.6vw,2.15rem);line-height:1.2;margin:0 0 .9rem}
+h3{font:700 1rem/1.4 var(--sans);color:var(--ink);margin:0 0 .35rem}
+.tag{display:inline-block;background:var(--sky);color:var(--blue2);padding:3px 12px;border-radius:4px;font:500 11px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;margin:0 0 1rem}
+header .tag{background:rgba(255,255,255,.12);color:#cfe0ff}
+blockquote{margin:0 0 1.4rem;padding:1rem 1.2rem;border-left:4px solid #8fb3ff;background:rgba(255,255,255,.08);color:#fff;font-size:1.05rem;border-radius:0 6px 6px 0}
+blockquote cite{display:block;font:normal .78rem var(--sans);color:#b9c6e6;margin-top:.4rem}
+.lead{font-size:1.03rem;max-width:48rem;color:#e6ebf7}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;padding:.7rem 1.3rem;background:var(--green);color:#fff;font:700 .92rem var(--sans);text-decoration:none;border:2px solid var(--green);border-radius:6px;cursor:pointer}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.btn.line{background:#fff;color:var(--green2);border-color:var(--green)}
+section{padding:3rem 0}
+section.alt{background:var(--bg)}
+.strip{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:1.1rem 1.2rem;min-width:0}
+.card .n{font:500 11px/1.4 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.04em}
+.shot{font:12.5px/1.65 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.7rem .8rem;overflow-wrap:anywhere;margin:.55rem 0 0;color:var(--ink)}
+.bad{color:var(--red);font-weight:700}.good{color:var(--ok);font-weight:700}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+pre{background:#0d1530;color:#e8ecf7;padding:1rem;overflow-x:auto;font:12.5px/1.6 var(--mono);border-radius:6px;max-width:100%;margin:1rem 0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:1rem 0;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:36rem}
+th,td{text-align:left;padding:.55rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--dim);background:var(--bg)}
+details{border:1px solid var(--line);border-radius:8px;padding:.8rem 1.1rem;margin:1rem 0;background:#fff}
+summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details li{margin:.3rem 0}
+ol.ev li{margin:.35rem 0}
+.grid2{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));margin-top:1rem}
+.grid2>div{min-width:0}
+.cap{display:block;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--dim);margin:0 0 .4rem}
+label{font-size:.92rem;display:flex;gap:.45rem;align-items:center;margin:.35rem 0}
+.ctrl{display:flex;flex-wrap:wrap;gap:.6rem;margin:.9rem 0;align-items:center}
+.out{font:12.5px/1.6 var(--mono);background:#fff;border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;white-space:pre-wrap;overflow-wrap:anywhere;min-height:28rem;color:var(--ink)}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+.cta{background:var(--blue2);color:#d6def2}.cta h2{color:#fff}.cta a{color:#cfe0ff}
+footer{padding:1.6rem 0 2.6rem;font-size:12.5px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with Forbes Advisor</span><span>Kanishk Thakar · 16 Dec 2026 · for Data Engineer L2, remote (Mumbai/Chennai)</span></div></div>
+
+<header class="hero"><div class="wrap">
+<p class="tag">ats.rippling.com/forbes-advisor · 71 rows · 65 jobs · location filter</p>
+<blockquote>“Implement basic data validation checks. Monitor pipelines and resolve data issues.”<cite>Forbes Advisor, Data Engineer L2 post, read 16 Dec 2026</cite></blockquote>
+<h1>Filter your job board by Canada. Two of the Ontario roles are in California.</h1>
+<p class="lead">Your public job board has six remote roles in Ontario. Four are labelled “Ontario, Canada” and sit under Canada in the location filter. The other two, <b>VP, Commercial Development</b> and <b>VP, New Channels &amp; Distribution</b>, are labelled “Ontario, CA”, and Rippling files them under <b>California, United States</b>. Anyone in Toronto who picks Canada sees 4 roles, not 6. The cause is a two-letter code: “CA” is read as the state, not the country. I ran the data-validation checks your post asks for on that public board, wrote the check and the fix, and for the job itself built a Meta Ads insights ingestion pipeline you can run in the browser: cursor pagination, retries on rate limits, dedupe, CTR/CPC/CPA, and a campaign-to-ad reconciliation.</p>
+<div class="btns"><a class="btn" href="#demo">Run the Meta Ads pipeline</a><a class="btn ghost" href="#found">See the misfiled roles</a></div>
+</div></header>
+
+<section id="evidence"><div class="wrap">
+<p class="tag">Live evidence · 16 Dec 2026 · checked twice (08:21 in the board’s filter, 08:25 via the board API)</p>
+<div class="strip">
+<div class="card"><div class="n">Location filter → Canada → Ontario</div><div class="shot">“<b>4 roles</b> across all departments in Ontario, Canada”<br>Paid Social Lead · Senior Product Manager, Insurance · Business Analytics Manager · Data Science Manager</div></div>
+<div class="card"><div class="n">Location filter → United States → California</div><div class="shot">“<span class="bad">2 roles</span> across all departments in California, United States”<br>VP, Commercial Development (Remote) · <span class="bad">Ontario, CA</span><br>VP, New Channels &amp; Distribution (Remote) · <span class="bad">Ontario, CA</span></div></div>
+<div class="card"><div class="n">Same two roles, other copies</div><div class="shot">VP, Commercial Development (Remote): Wilmington, DE · London, United Kingdom · <span class="bad">Ontario, CA</span><br>VP, New Channels &amp; Distribution: same three</div></div>
+</div>
+</div></section>
+
+<section id="found" class="alt"><div class="wrap">
+<p class="tag">What I found</p>
+<h2>Six Ontario roles. Two filed in the wrong country.</h2>
+<p>Rippling stores a structured country and state for each work location and builds the board’s filter from it. The label you see is separate. For the two VP roles, posted on 8 Dec 2026, the location was entered as “Ontario, CA”, which resolves to the city of Ontario in California. Every other Ontario posting on the board is in Canada, and both VP roles already have a US copy in Wilmington, DE and a UK copy in London, so the third copy is almost certainly meant for Canada. If it really is Ontario, California, the label is right and only the duplicate-looking US copy needs a look.</p>
+<p>The same checks turned up smaller label issues that don’t change filtering but do split counts in any report built on this data: titles with stray spaces, one city written three ways, and repeated postings.</p>
+<ol class="ev">
+<li>Misfiled: <code>VP, Commercial Development (Remote)</code> (a6dbdcca…) and <code>VP, New Channels &amp; Distribution (Remote)</code> (a3b8f7e7…): “Ontario, CA” → US / California.</li>
+<li>Ontario written 3 ways: “Ontario, Canada” (3), “Ontario,  Canada” with two spaces (1), “Ontario, CA” (2).</li>
+<li>Mumbai and Chennai written 3 ways each: “Mumbai, India”, “Remote (Mumbai, India)”, “Remote (Mumbai, IN)” (and the same for Chennai). This role uses “India”; the Data Engineer L3 uses “IN”.</li>
+<li>6 of 65 job ids have titles with a leading or trailing space (e.g. “Data Engineer - L2 ”, “ Business Analytics Manager (Remote)”).</li>
+<li>“Creative Director, Paid Social (Remote)” appears as 3 separate postings in Wilmington, DE (posted 4 Jun, 3 Dec and 4 Dec 2026), and “SEM Strategist (Remote)” as 2 in Tel Aviv. The second SEM posting’s body describes a “Senior Strategist of Growth” for owned and operated products, so its title may be the wrong one.</li>
+</ol>
+<div class="tbl"><table>
+<thead><tr><th>Checked 16 Dec 2026</th><th>VP roles (“Ontario, CA”)</th><th>Other Ontario roles</th></tr></thead>
+<tbody>
+<tr><td>Label</td><td class="bad">Ontario, CA</td><td>Ontario, Canada</td></tr>
+<tr><td>Filter country / state</td><td class="bad">United States / California</td><td>Canada / Ontario</td></tr>
+<tr><td>Shown when a candidate picks Canada</td><td class="bad">No</td><td>Yes</td></tr>
+<tr><td>Board API <code>?country=CA&amp;state=ON</code></td><td class="bad">not returned</td><td>4 returned</td></tr>
+<tr><td><b>Count</b></td><td colspan="2" class="bad">2 of 6 Ontario postings filed under the wrong country; 71 rows, 65 job ids checked</td></tr>
+</tbody></table></div>
+<details><summary>Full audit (board API, location filter, job pages, forbes.com)</summary>
+<ul>
+<li><b>Board:</b> 71 rows from the public board API (65 job ids; 6 ids are listed under two or three locations). All 71 render on the board page. Filtering by every country in the list (US, CA, GB, IL, IN) and by state for US/California and Canada/Ontario: only Ontario is filed under two countries.</li>
+<li><b>This role:</b> “Data Engineer - L2 ” (trailing space), listed as Remote (Chennai, India) and Remote (Mumbai, India), created 5 Jun 2026, still open. The application form has 6 required India screening questions.</li>
+<li><b>Job pages:</b> 8 opened (5 duplicate candidates, 2 VP roles, 1 Ontario control); all 200 with full descriptions; no pay range published on any of them.</li>
+<li><b>forbes.com/advisor:</b> not audited. The site answers automated requests with a DataDome 403, and I did not try to get around it. robots.txt (200) lists <code>/advisor/sitemap.xml</code>, disallows <code>/advisor/journey/</code> for all agents and blocks <code>/advisor</code> for one named bot.</li>
+<li><b>Not done:</b> no forms submitted, no login, only read requests one at a time.</li>
+</ul>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="tag">The fix</p>
+<h2>Write the country out, then let a check catch the next one.</h2>
+<p>In Rippling, edit the work location on the two VP postings to Ontario, Canada (the same location the other four use). The label and the filter both follow. While there, trim the six titles and pick one style for India locations (“India” or “IN”), so any report grouped by title or city counts each job once.</p>
+<p>The script below runs the checks from your post on the public board: it asks the board which jobs it files under each country and state and fails when one place name lands in two countries. It also lists the label issues as warnings. Standard library, one request at a time.</p>
+<pre><code>$ python3 check_board_locations.py --test
+pass  Ontario filed under US/CA and CA/ON is flagged
+pass  country-only filters are ignored
+pass  fixed filing passes
+pass  place() strips Remote(...) and spacing
+pass  leading/trailing spaces in titles are flagged
+pass  Mumbai spelled two ways is flagged
+pass  same title and place, two ids is flagged
+pass 7, fail 0
+
+$ python3 check_board_locations.py forbes-advisor
+postings: 71 rows, 65 job ids
+MISFILED  ontario    filed under CA/ON, US/CA
+          US/CA: ['Ontario, CA']
+          CA/ON: ['Ontario,  Canada', 'Ontario, Canada']
+LABEL     title spacing                    'Data Engineer - L2 '
+LABEL     one place, 3 labels              'Mumbai, India' | 'Remote (Mumbai, IN)' | 'Remote (Mumbai, India)'
+LABEL     3 postings, same title and place Creative Director, Paid Social (Remote) @ Wilmington, DE
+…
+misfiled places: 1        (exit 1 today; exit 0 after the fix)</code></pre>
+<p>Script: <a href="check_board_locations.py">check_board_locations.py</a>. After the edit, one line proves it: <code>python3 check_board_locations.py forbes-advisor &amp;&amp; echo ok</code></p>
+</div></section>
+
+<section id="demo" class="alt"><div class="wrap">
+<p class="tag">For the job itself</p>
+<h2>A Meta Ads insights pipeline that survives page two.</h2>
+<p>The role is ingestion from Meta Ads into datasets for campaign reporting and lead-funnel tracking, with pagination, retries and validation. This demo runs that pipeline against a simulated Insights API in your browser. The simulator returns ad-level daily rows in pages with <code>paging.cursors.after</code>, throws rate-limit errors (code 17, “User request limit reached”) and a 500 on some calls, and repeats a row across a page boundary, which is what happens when data shifts while you page. Toggle the safeguards off to see what a naive loader reports, then on to see the numbers reconcile.</p>
+<div class="grid2">
+<div>
+<span class="cap">Pipeline settings</span>
+<label><input type="checkbox" id="retry" checked> Retry with exponential backoff (max 5)</label>
+<label><input type="checkbox" id="dedupe" checked> Dedupe on (ad_id, date_start)</label>
+<label><input type="checkbox" id="recon" checked> Reconcile ad rows against campaign-level insights</label>
+<label><input type="checkbox" id="chaos" checked> Inject rate limits, a 500 and a page-boundary duplicate</label>
+<div class="ctrl"><button class="btn" id="run" type="button">Run ingestion</button><button class="btn line" id="tests" type="button">Run self-tests</button></div>
+<p style="font-size:.9rem;color:var(--dim)">Data: 3 campaigns, 6 ad sets, 12 ads, 7 days (84 rows), page size 25, seeded so every run is the same.</p>
+</div>
+<div><span class="cap">Run log, validation and campaign report</span><div class="out" id="out" aria-live="polite"></div></div>
+</div>
+<p><b>How it works.</b> A seeded generator builds the account (campaign → ad set → ad), daily impressions, clicks, spend and <code>actions</code> with <code>action_type: "lead"</code>, plus the campaign-level totals the API would return for <code>level=campaign</code>. The loader follows <code>after</code> cursors until there is no <code>next</code>, retries throttling and 5xx with backoff (simulated time, so it runs instantly), never retries a 400, dedupes on the natural key, computes CTR = clicks ÷ impressions, CPC = spend ÷ clicks, CPA = spend ÷ leads, and checks: no gaps in the date range, CTR ≤ 1, no negative spend, and ad-level sums equal campaign totals for impressions, clicks, spend and leads. Nothing leaves the page.</p>
+</div></section>
+
+<section id="fit"><div class="wrap">
+<p class="tag">Data Engineer L2 · remote</p>
+<h2>Why I’d be good at this.</h2>
+<p>I’m Kanishk, an engineer from Mumbai. I build Python data pipelines and the checks that tell you when to stop trusting them.</p>
+<div class="cards">
+<div class="card"><h3>Proficiency in Python and strong SQL</h3><p>Python, SQL and PostgreSQL are my daily tools; I build services in FastAPI. My degree is a B.Tech in Data Science (NMIMS MPSTME).</p></div>
+<div class="card"><h3>Data ingestion from APIs: pagination, retries</h3><p>The demo above is that loop. At Wavenet Technologies, as a software developer intern, I worked on AI and data pipelines.</p></div>
+<div class="card"><h3>Implement basic data validation checks</h3><p>For a university exam timetable generator I ingested messy spreadsheets with an LLM-assisted reading plan and wrote an independent validator for every output. On LeafScope I reported 99.41% internal vs 17.51% external accuracy instead of the flattering number.</p></div>
+<div class="card"><h3>Clear communication of technical work and issues</h3><p>This page is the format I’d use for a pipeline incident: what broke, how many rows, the evidence, the fix and the one-line re-check.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US/EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want the board fixed and the check scheduled this week?</h2>
+<p>I can make the two location edits, tidy the labels, and run the check daily so the next misfiled posting is caught the day it goes up. <a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="check_board_locations.py">the check script</a></p>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Forbes Advisor or Forbes. Forbes Advisor did not commission or review it. The ads data in the demo is simulated.</div></footer>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function rng(seed){var s=seed>>>0;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296;}}
+function buildAccount(){var R=rng(42),rows=[],camps=[],days=7,start=Date.UTC(2026,11,1);
+  for(var c=0;c<3;c++){var cid='2385'+(1000+c),cname=['Credit Cards · Prospecting','Insurance · Retargeting','Business Formation · Lead Gen'][c];camps.push({campaign_id:cid,campaign_name:cname});
+    for(var a=0;a<2;a++){var asid=cid+'0'+a;
+      for(var d=0;d<2;d++){var adid=asid+'0'+d;
+        for(var k=0;k<days;k++){var imp=Math.floor(2000+R()*18000),clk=Math.floor(imp*(0.005+R()*0.03)),sp=Math.round(clk*(0.4+R()*1.6)*100)/100,ld=Math.floor(clk*(0.02+R()*0.1));
+          var ds=new Date(start+k*864e5).toISOString().slice(0,10);
+          rows.push({campaign_id:cid,campaign_name:cname,adset_id:asid,ad_id:adid,date_start:ds,date_stop:ds,impressions:String(imp),clicks:String(clk),spend:sp.toFixed(2),actions:[{action_type:'lead',value:String(ld)}]});}}}}
+  var tot={};rows.forEach(function(r){var t=tot[r.campaign_id]=tot[r.campaign_id]||{campaign_id:r.campaign_id,impressions:0,clicks:0,spend:0,leads:0};t.impressions+=+r.impressions;t.clicks+=+r.clicks;t.spend+=+r.spend;t.leads+=+r.actions[0].value;});
+  Object.keys(tot).forEach(function(k){tot[k].spend=Math.round(tot[k].spend*100)/100});
+  return {rows:rows,campaignTotals:tot,camps:camps,days:days,start:start};}
+function makeApi(acct,chaos){var calls=0,PAGE=25;
+  return function(after){calls++;
+    if(chaos&&(calls===2||calls===3))return {status:400,body:{error:{message:'(#17) User request limit reached',type:'OAuthException',code:17,is_transient:true}}};
+    if(chaos&&calls===5)return {status:500,body:{error:{message:'An unknown error occurred',code:1,is_transient:true}}};
+    var off=after?parseInt(atob(after),10):0;var page=acct.rows.slice(off,off+PAGE);
+    if(chaos&&off===PAGE*2&&page.length)page=[acct.rows[off-1]].concat(page);
+    var next=off+PAGE<acct.rows.length?btoa(String(off+PAGE)):null;
+    var body={data:page,paging:{cursors:{before:btoa(String(off)),after:btoa(String(off+page.length))}}};if(next){body.paging.cursors.after=next;body.paging.next='https://graph.facebook.com/v.../act_.../insights?after='+next;}
+    return {status:200,body:body};};}
+function transient(res){var e=res.body&&res.body.error;if(res.status>=500)return true;return !!(e&&(e.code===17||e.code===4||e.code===613||e.code===80000||e.is_transient));}
+function ingest(opt){var acct=buildAccount(),api=makeApi(acct,opt.chaos),log=[],out=[],after=null,clock=0,attempts=0,pages=0;
+  while(true){var res=api(after);attempts++;
+    if(res.status!==200){var e=res.body.error;
+      if(opt.retry&&transient(res)){var tries=(ingest._t=(ingest._t||0)+1);if(tries>5){log.push('GIVE UP after 5 retries');break;}var wait=Math.pow(2,tries)*1000;clock+=wait;log.push('call '+attempts+': '+res.status+' code '+e.code+' "'+e.message+'" → retry in '+wait/1000+'s');continue;}
+      log.push('call '+attempts+': '+res.status+' code '+e.code+' "'+e.message+'" → '+(opt.retry?'not retryable':'no retry')+', stopping');break;}
+    ingest._t=0;pages++;out=out.concat(res.body.data);log.push('call '+attempts+': 200, '+res.body.data.length+' rows'+(res.body.paging.next?'':' (last page)'));
+    if(!res.body.paging.next)break;after=res.body.paging.cursors.after;}
+  ingest._t=0;
+  var raw=out.length,dups=0;if(opt.dedupe){var seen={};out=out.filter(function(r){var k=r.ad_id+'|'+r.date_start;if(seen[k]){dups++;return false;}seen[k]=1;return true;});}
+  var rows=out.map(function(r){var imp=+r.impressions,clk=+r.clicks,sp=+r.spend,ld=0;(r.actions||[]).forEach(function(a){if(a.action_type==='lead')ld+=+a.value;});
+    return {campaign_id:r.campaign_id,campaign_name:r.campaign_name,ad_id:r.ad_id,date:r.date_start,impressions:imp,clicks:clk,spend:sp,leads:ld,ctr:imp?clk/imp:null,cpc:clk?sp/clk:null,cpa:ld?sp/ld:null};});
+  var checks=[],agg={};rows.forEach(function(r){var a=agg[r.campaign_id]=agg[r.campaign_id]||{name:r.campaign_name,impressions:0,clicks:0,spend:0,leads:0,dates:{}};a.impressions+=r.impressions;a.clicks+=r.clicks;a.spend+=r.spend;a.leads+=r.leads;a.dates[r.date]=1;});
+  var expectRows=acct.rows.length;checks.push(['row count '+rows.length+' of '+expectRows+' expected',rows.length===expectRows]);
+  checks.push(['CTR ≤ 1 and spend ≥ 0 on every row',rows.every(function(r){return (r.ctr==null||r.ctr<=1)&&r.spend>=0})]);
+  var gaps=acct.camps.filter(function(c){return !agg[c.campaign_id]||Object.keys(agg[c.campaign_id].dates).length!==acct.days}).length;checks.push(['no date gaps ('+gaps+' campaign(s) with missing days)',gaps===0]);
+  if(opt.recon)acct.camps.forEach(function(c){var a=agg[c.campaign_id]||{impressions:0,clicks:0,spend:0,leads:0},t=acct.campaignTotals[c.campaign_id];
+    var ok=a.impressions===t.impressions&&a.clicks===t.clicks&&Math.abs(a.spend-t.spend)<0.005&&a.leads===t.leads;
+    checks.push(['reconcile '+c.campaign_name+': ad sum '+a.impressions+' impr / $'+a.spend.toFixed(2)+' vs campaign '+t.impressions+' / $'+t.spend.toFixed(2),ok]);});
+  return {log:log,raw:raw,dups:dups,rows:rows,agg:agg,checks:checks,pages:pages,clock:clock,acct:acct};}
+function fmt(r,opt){var L=['Run log ('+r.pages+' pages, simulated wait '+r.clock/1000+'s):'].concat(r.log.map(function(x){return '  '+x}));
+  L.push('','Loaded '+r.raw+' raw rows'+(opt.dedupe?', removed '+r.dups+' duplicate(s)':' (no dedupe)')+' → '+r.rows.length+' rows','','Validation:');
+  r.checks.forEach(function(c){L.push('  '+(c[1]?'PASS ':'FAIL ')+c[0])});
+  L.push('','Campaign report (CTR · CPC · CPA):');
+  Object.keys(r.agg).forEach(function(k){var a=r.agg[k];L.push('  '+a.name);L.push('    '+a.impressions.toLocaleString('en-US')+' impr · '+a.clicks.toLocaleString('en-US')+' clicks · $'+a.spend.toFixed(2)+' · '+a.leads+' leads');
+    L.push('    CTR '+(a.clicks/a.impressions*100).toFixed(2)+'% · CPC $'+(a.spend/a.clicks).toFixed(2)+' · CPA $'+(a.leads?(a.spend/a.leads).toFixed(2):'n/a'));});
+  var f=r.checks.filter(function(c){return !c[1]}).length;L.push('',f?f+' check(s) failed: do not publish this dataset':'All checks passed: safe to publish');return L.join('\n');}
+function opts(){return {retry:$('retry').checked,dedupe:$('dedupe').checked,recon:$('recon').checked,chaos:$('chaos').checked};}
+function go(){var o=opts();$('out').textContent=fmt(ingest(o),o);}
+$('run').onclick=go;
+$('tests').onclick=function(){var T=[];function t(n,ok){T.push((ok?'pass  ':'FAIL  ')+n)}
+  var good=ingest({retry:true,dedupe:true,recon:true,chaos:true});
+  t('robust run loads all 84 rows',good.rows.length===84);
+  t('robust run removes exactly 1 duplicate',good.dups===1);
+  t('robust run passes every check',good.checks.every(function(c){return c[1]}));
+  t('rate limit + 500 cost 3 retries',good.log.filter(function(x){return /retry in/.test(x)}).length===3);
+  var noRetry=ingest({retry:false,dedupe:true,recon:true,chaos:true});
+  t('without retries the run stops early and fails the row count',noRetry.rows.length<84&&!noRetry.checks[0][1]);
+  var noDedupe=ingest({retry:true,dedupe:false,recon:true,chaos:true});
+  t('without dedupe reconciliation catches the double count',noDedupe.checks.some(function(c){return /reconcile/.test(c[0])&&!c[1]}));
+  var clean=ingest({retry:false,dedupe:false,recon:true,chaos:false});
+  t('clean API needs no safeguards',clean.checks.every(function(c){return c[1]}));
+  t('CPA uses lead actions only',(function(){var r=good.rows[0];return Math.abs(r.cpa-r.spend/r.leads)<1e-9||r.leads===0})());
+  t('400 that is not transient is not retried',!transient({status:400,body:{error:{code:100,message:'Invalid parameter'}}}));
+  var f=T.filter(function(x){return x[0]==='F'}).length;T.push('pass '+(T.length-f)+', fail '+f);$('out').textContent=T.join('\n');};
+go();
+})();
+</script>
+</body>
+</html>
