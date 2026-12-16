@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>33 of your 59 page titles never say GitStart · a job sample by Kanishk Thakar</title>
+<meta name="description" content="On gitstart.com, 33 of 59 sitemap pages end their title with “| ○˚” and never name the company, including /studio/ and 14 changelog entries. A check, the fix, and a ticket-quality linter built from GitStart's own ticket guide for the JavaScript Engineer role.">
+<meta property="og:title" content="GitStart: 33 of 59 titles end in “| ○˚”">
+<meta property="og:description" content="Search results and tabs show “Blog | ○˚”. Check, one-line fix, and a ticket linter with evals.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/gitstart/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d10;--card:#16161b;--card2:#1f2028;--fg:#f3f4f6;--dim:#9ca3af;--line:#2a2b33;--pink:#ed86d7;--pink2:#f5aee6;--ok:#4ade80;--bad:#f87171;--sans:"Mona Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 var(--sans);overflow-x:hidden}
+a{color:var(--pink2);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+@media(min-width:700px){.wrap{padding:0 2.5rem}}
+.bar{border-bottom:1px solid var(--line);color:var(--dim);font:12.5px/1.5 var(--sans);padding:.6rem 0}
+.bar .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+header.hero{padding:3.4rem 0 3rem}
+h1,h2{font-weight:700;margin:0;letter-spacing:-.025em}
+h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.1;margin:.4rem 0 1.1rem}
+h2{font-size:clamp(1.45rem,3.6vw,2.15rem);line-height:1.2;margin:0 0 .9rem}
+h3{font:600 1rem/1.4 var(--sans);margin:0 0 .35rem}
+.tag{display:inline-block;border:1px solid rgba(237,134,215,.4);color:var(--pink2);padding:3px 12px;border-radius:999px;font:500 11px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;margin:0 0 1rem}
+blockquote{margin:0 0 1.4rem;padding:1rem 1.2rem;border-left:3px solid var(--pink);background:var(--card);border-radius:0 12px 12px 0;font:13px/1.6 var(--mono);overflow-wrap:anywhere}
+blockquote cite{display:block;font:normal .8rem var(--sans);color:var(--dim);margin-top:.4rem}
+.lead{font-size:1.05rem;max-width:48rem;color:#d1d5db}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;padding:.65rem 1.2rem;background:var(--fg);color:#111827;font:600 .92rem var(--sans);text-decoration:none;border:1px solid var(--fg);border-radius:8px;cursor:pointer}
+.btn.line{background:transparent;color:var(--fg);border-color:#374151}
+section{padding:3rem 0;border-top:1px solid var(--line)}
+.strip{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem;min-width:0}
+.card .n{font:500 11px/1.4 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.04em}
+.shot{font:12.5px/1.65 var(--mono);background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:.7rem .8rem;overflow-wrap:anywhere;margin:.55rem 0 0}
+.serp{margin-top:.6rem;background:#fff;color:#202124;border-radius:8px;padding:.7rem .8rem;font:14px/1.4 Arial,sans-serif}
+.serp small{color:#4d5156;font-size:12px}.serp b{color:#1a0dab;font-weight:400;font-size:17px;display:block;margin:.15rem 0}
+.bad{color:var(--bad);font-weight:600}.good{color:var(--ok);font-weight:600}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+pre{background:var(--card);border:1px solid var(--line);padding:1rem;overflow-x:auto;font:12.5px/1.6 var(--mono);border-radius:10px;max-width:100%;margin:1rem 0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:1rem 0;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:34rem}
+th,td{text-align:left;padding:.55rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--dim)}
+details{border:1px solid var(--line);border-radius:12px;padding:.8rem 1.1rem;margin:1rem 0;background:var(--card)}
+summary{cursor:pointer;font-weight:600}
+details li{margin:.3rem 0}
+.grid2{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));margin-top:1rem}
+.grid2>div{min-width:0}
+.cap{display:block;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--dim);margin:0 0 .4rem}
+textarea,select{font:12.5px/1.55 var(--mono);color:var(--fg)}
+textarea{width:100%;min-height:17rem;padding:.8rem;border:1px solid #374151;border-radius:10px;background:var(--card);resize:vertical}
+select{padding:.45rem .6rem;border:1px solid #374151;border-radius:8px;background:var(--card);max-width:100%}
+.ctrl{display:flex;flex-wrap:wrap;gap:.7rem;margin:.8rem 0;align-items:center}
+.out{font:12.5px/1.6 var(--mono);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;white-space:pre-wrap;overflow-wrap:anywhere;min-height:17rem}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+.muted{color:var(--dim);font-size:.9rem}
+footer{border-top:1px solid var(--line);color:var(--dim);padding:2rem 0;font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Independent engineering work sample · not affiliated with GitStart</span><span>Kanishk Thakar · 16 Dec 2026 · for JavaScript Engineer</span></div></div>
+
+<header class="hero"><div class="wrap">
+<span class="tag">gitstart.com · page titles</span>
+<blockquote>&lt;title&gt;Ticket Studio - Craft Beautiful Tickets | ○˚&lt;/title&gt;<cite>gitstart.com/studio/, read 16 Dec 2026. The suffix is the logo's shape typed as characters (a circle and a degree sign). The word "GitStart" isn't in the title.</cite></blockquote>
+<h1>Search for your blog and the result says “Blog | ○˚”. 33 of your 59 page titles never say GitStart.</h1>
+<p class="lead">The marketing site's title template ends every page with <code>| ○˚</code>. That's the brand mark, but search results, browser tabs, bookmarks and screen readers get two symbols instead of a name, and four blog index pages share the exact title "Blog | ○˚". I wrote a check over the sitemap, a one-line fix, and for the role itself a ticket-quality linter built from GitStart's own "Writing Effective Tickets" guide.</p>
+<div class="btns"><a class="btn" href="#demo">Try the ticket linter</a><a class="btn line" href="#found">See the evidence</a></div>
+</div></header>
+
+<section><div class="wrap">
+<span class="tag">Live evidence · 16 Dec 2026, 20:20 IST and re-checked the same evening</span>
+<div class="strip">
+<div class="card"><span class="n">how a result could read (simulated)</span><h3>/blog/</h3><div class="serp"><small>gitstart.com › blog</small><b>Blog | ○˚</b>GitStart is a ticket to PR platform enabling elastic engineering capacity…</div><p class="muted" style="margin:.5rem 0 0">Search engines may rewrite titles; this is the title you send.</p></div>
+<div class="card"><span class="n">newest product page</span><h3>/studio/</h3><div class="shot">"Ticket Studio - Craft Beautiful Tickets | ○˚"<br>contains "GitStart": <span class="bad">no</span></div></div>
+<div class="card"><span class="n">duplicates</span><h3>4 + 4 pages</h3><div class="shot">"Blog | ○˚" × 4 (/blog/, /blog/2/, /blog/news/, /blog/people/)<br>"Case studies | ○˚" × 4</div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<span class="tag">What I found</span>
+<h2>59 sitemap pages. 33 titles with no company name.</h2>
+<p>gitstart.com has two templates. The docs (Starlight) end titles with "GitStart's Documentation", which is fine. The marketing pages end with <code>| ○˚</code>. Where the page's own words don't include "GitStart", nothing in the title does: the blog, 14 changelog entries, the developers page, Ticket Studio. A title is what a searcher, a bookmark list and a screen reader announce first; "circle, degree" isn't a name anyone can search for.</p>
+<div class="tbl"><table>
+<thead><tr><th>Section (checked 16 Dec 2026)</th><th>Titles without "GitStart"</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>/changelog/*</td><td class="bad">14</td><td>Enable multi-factor authentication for your account | ○˚</td></tr>
+<tr><td>/blog/*</td><td class="bad">11</td><td>Blog | ○˚ (×4)</td></tr>
+<tr><td>Top-level (/studio/, /developers/, …)</td><td class="bad">5</td><td>Ticket Studio - Craft Beautiful Tickets | ○˚</td></tr>
+<tr><td>/case-studies/*</td><td class="bad">3</td><td>Case studies | ○˚ (×4)</td></tr>
+<tr><td>Docs (Starlight)</td><td class="good">0</td><td>Writing Effective Tickets | GitStart's Documentation</td></tr>
+<tr><td><b>All 59 sitemap pages</b></td><td class="bad"><b>33</b></td><td>2 titles each shared by 4 pages</td></tr>
+</tbody></table></div>
+
+<details><summary>Full audit (59 sitemap URLs, robots, headers, 404)</summary>
+<ul>
+<li><b>Status:</b> 59 of 59 sitemap URLs (from sitemap-index.xml → sitemap-0.xml) return 200.</li>
+<li><b>robots.txt is 404</b>, so the sitemap isn't declared anywhere a crawler looks first; docs pages point to it with <code>&lt;link rel="sitemap"&gt;</code>.</li>
+<li><b>404 page</b> is titled "404 | GitStart's Documentation" and has <code>og:url</code> /404/ — the docs theme's 404 serves the whole site, including marketing paths like /careers and /privacy (the real policy is at /privacy-policy).</li>
+<li><b>Canonicals:</b> the marketing pages have none (46 of 59 without a canonical); docs pages have them.</li>
+<li><b>Social:</b> home has og:image 1200×630 with alt text "The GitStart logo on a black background".</li>
+<li><b>Headers (home):</b> HTTPS on Vercel with HSTS (2 years). No CSP, X-Frame-Options or Referrer-Policy header; <code>/.well-known/security.txt</code> 404 (a trust page lives at trust.gitstart.com).</li>
+<li><b>Contact:</b> no email on the pages checked; sales via cal.com.</li>
+</ul>
+<p class="muted">Raw files kept privately. Passive checks only: plain GET requests.</p>
+</details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<span class="tag">The fix</span>
+<h2>Put the name in the title template.</h2>
+<p>Keep the mark in the logo and use the word in the title. In the Astro layout that renders <code>&lt;title&gt;</code>, change the suffix; for the four paginated blog pages and four case-study lists, add the section or page number so each title is unique.</p>
+<p>Docs titles, og:title (already "GitStart - …" on the home page) and the visual design stay as they are.</p>
+<pre>---
+// src/layouts/Layout.astro
+const { title, page } = Astro.props;
+-const fullTitle = `${title} | ○˚`;
++const fullTitle = title.toLowerCase().includes("gitstart")
++  ? title
++  : `${title}${page &gt; 1 ? ` (page ${page})` : ""} | GitStart`;
+---
+&lt;title&gt;{fullTitle}&lt;/title&gt;</pre>
+<p>A stdlib check reads every sitemap URL's title. Tests and today's run:</p>
+<pre>$ python3 check_titles.py --test
+pass 5, fail 0
+
+$ python3 check_titles.py
+NO BRAND  /studio/       Ticket Studio - Craft Beautiful Tickets | ○˚
+NO BRAND  /developers/   Developers | ○˚
+…
+DUPLICATE 'Blog | ○˚' on 4 pages
+59 pages checked, 33 titles without 'GitStart', 2 titles shared by 2+ pages   (exit 1)</pre>
+<p>After deploy: <code>python3 check_titles.py &amp;&amp; echo clean</code>. Script: <a href="check_titles.py">check_titles.py</a>.</p>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<span class="tag">For the job itself</span>
+<h2>Score a ticket before anyone writes the PR.</h2>
+<p>GitStart engineers turn client tickets into PRs, and your guide says vague tickets "lead to delays, misunderstandings, and additional review cycles". This linter checks a ticket against the four "Key Elements of Effective Tickets" from that guide (context, specific requirements, explicit acceptance criteria, supporting resources) plus its scoping rules (under five working days, assumptions and dependencies stated), then writes the clarifying questions to send back. Plain JavaScript, nothing leaves your browser.</p>
+<div class="ctrl"><label for="ex">Ticket:</label><select id="ex"></select><button class="btn" id="run">Lint</button><button class="btn line" id="all">Run all 6</button></div>
+<div class="grid2">
+<div><span class="cap">Ticket text (edit it)</span><textarea id="src" aria-label="Ticket text"></textarea></div>
+<div><span class="cap">Score · gaps · questions for the client</span><div class="out" id="out" aria-live="polite"></div></div>
+</div>
+<div class="out" id="sum" style="min-height:0;margin-top:1rem" aria-live="polite">Press "Run all 6" to compare the linter's verdict with the label on each ticket.</div>
+<p class="muted"><b>How it works.</b> Each element is detected from headings and cues (a "Context"/"Background" section or a why-sentence; bullet requirements with concrete nouns like component, endpoint or file; "Acceptance criteria" with testable verbs like returns, shows, passes; links, file paths or "follow the example in"). Vague words ("improve", "better", "etc.", "somehow", "ASAP") are flagged, as are estimates over five days. A ticket is "ready" at 80/100 with acceptance criteria present. Ticket 1 is modeled on the guide's "Effective Ticket Example" (reworded); the other five are invented. All six are labelled ready or not-ready by me. It is a heuristic harness, the kind of fast pre-check an LLM spec writer would sit behind, not a benchmark.</p>
+</div></section>
+
+<section><div class="wrap">
+<span class="tag">JavaScript Engineer · remote (anywhere)</span>
+<h2>Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai who ships JavaScript and TypeScript across the stack.</p>
+<div class="cards">
+<div class="card"><h3>JavaScript, Node.js and React/Next.js</h3><p>TypeScript and JavaScript daily; at Taiuo Tech I built Next.js and Expo/React Native front ends over FastAPI services for US clients.</p></div>
+<div class="card"><h3>Async programming and WebSockets</h3><p>My on-device speech-to-speech system streams 24 kHz PCM over WebSockets with interruption handling and session memory — event-loop and backpressure problems end to end.</p></div>
+<div class="card"><h3>Debug across layers, edge cases and failure scenarios</h3><p>Human Graph drives Playwright browser actions from spoken requests with approvals, cancellation and receipts; NyayaLens routes conflicting OCR readings to review instead of guessing.</p></div>
+<div class="card"><h3>Learn by building, iterate on feedback</h3><p>Each check on this page ships with tests (pass 5, fail 0) and a one-line verify command; that's how I'd want my PRs reviewed.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Can overlap with US hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap"><div class="card" style="padding:2rem 1.5rem">
+<h2>Want “| GitStart” back in your titles this week?</h2>
+<p class="muted">I can change the template, de-duplicate the paginated titles, add robots.txt with the sitemap, and put the check in CI. <a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="check_titles.py">the check script</a></p>
+</div></div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with GitStart. GitStart did not commission or review it.</div></footer>
+
+<script>
+const EX=[
+{name:"1. Modeled on the guide's example",ready:true,text:`Context:
+On desktop widths the 'Plans' section of the landing page puts the comparison paragraph on the left; it belongs on the right. The section also inlines many SVGs, which makes it hard to maintain.
+
+Requirements:
+- Move the comparison paragraph to the right side on desktop widths only; no change on mobile or tablet.
+- Move the inline SVGs into files and import them in the Plans section with the Astro Image component. Follow the example in the 'Partners' section.
+
+Acceptance Criteria:
+- On desktop widths the paragraph is shown on the right; other widths are unchanged.
+- No inline SVGs remain in the Plans section; icons are imported with the Astro Image component.
+Estimate: 1 day`},
+{name:"2. One-liner",ready:false,text:`Make the dashboard better and faster, fix bugs etc. ASAP.`},
+{name:"3. Good API ticket",ready:true,text:`Context:
+Clients export invoices from the billing page; large accounts time out because GET /api/invoices returns every row. Finance users need this for month-end.
+
+Requirements:
+- Add cursor pagination to the GET /api/invoices endpoint (limit default 50, max 200).
+- Update the InvoicesTable component in src/components/billing/ to load the next page on scroll.
+- Follow the pattern used in src/api/customers.ts.
+
+Acceptance criteria:
+- The endpoint returns at most 200 rows and a next_cursor field.
+- The table shows the first 50 invoices in under 1 second for the test account.
+- Existing invoice tests pass; new tests cover an empty page and the last page.
+
+Assumptions: cursor = invoice id. Depends on: none.
+Estimate: 3 days`},
+{name:"4. Requirements, no acceptance criteria",ready:false,text:`Context: users want dark mode.
+
+Requirements:
+- Add a dark theme to the settings page and the navbar component.
+- Store the preference.
+
+Design: https://figma.com/file/example`},
+{name:"5. Too big",ready:false,text:`Context:
+We are migrating from Express to Next.js API routes because the Express server is hard to deploy.
+
+Requirements:
+- Move all 42 endpoints in server/routes to app/api.
+- Rewrite auth middleware.
+
+Acceptance criteria:
+- All endpoints return the same responses as before.
+Estimate: 3 weeks`},
+{name:"6. Bug with repro",ready:true,text:`Background:
+Since release 2.14, the signup form accepts emails with trailing spaces, which then fail login. Affects new users on web.
+
+Requirements:
+- Trim whitespace in the email field of SignupForm.tsx before validation and before the POST /api/signup call.
+- Add the same trim in the API handler as a guard.
+
+Steps to reproduce: enter "a@b.com " and submit; then log in with "a@b.com".
+
+Acceptance criteria:
+- Signup with "a@b.com " stores "a@b.com".
+- Login with "a@b.com" succeeds for that user.
+- A unit test covers leading and trailing spaces.
+Estimate: 1 day`}
+];
+const VAGUE=/\b(better|improve|faster|nicer|etc\.?|somehow|asap|stuff|things|clean ?up|as needed)\b/gi;
+function lint(t){
+ const L=t.toLowerCase(),G=[],Q=[];let s=0;
+ const ctx=/\b(context|background|problem)\s*:/.test(L)||/\bbecause\b|\bso that\b|\bneed(s)? this\b/.test(L);
+ if(ctx)s+=20;else{G.push("no context");Q.push("What problem does this solve, and who uses it?")}
+ const reqSec=/\brequirements?\s*:/.test(L),bullets=(t.match(/^\s*[-*]\s+/gm)||[]).length,concrete=/(component|endpoint|\/api\/|\.(tsx?|jsx?|py|astro)\b|page|form|table|section|route|field)/i.test(t);
+ if(reqSec&&bullets>=2&&concrete)s+=25;else if(reqSec||bullets){s+=10;G.push("requirements not specific");Q.push("Which files, components or endpoints should change?")}else{G.push("no requirements");Q.push("What exactly should be built or changed?")}
+ const acSec=/acceptance criteria\s*:/i.test(t);const acBody=acSec?t.slice(t.search(/acceptance criteria\s*:/i)):"";const testable=/(returns?|shows?|stores?|succeeds?|passes|is (correctly )?\w+ed|are \w+ed|under \d|at most|at least|cover)/i.test(acBody);
+ if(acSec&&testable)s+=25;else if(acSec){s+=10;G.push("acceptance criteria not testable");Q.push("How will we verify each criterion?")}else{G.push("no acceptance criteria");Q.push("How do we know this ticket is done?")}
+ const res=/(https?:\/\/|\bfigma\b|follow the (example|pattern)|src\/|\.tsx?\b|steps to reproduce|mockup)/i.test(t);
+ if(res)s+=15;else{G.push("no supporting resources");Q.push("Is there a design, an existing example to follow, or repro steps?")}
+ const est=t.match(/estimate:\s*(\d+)\s*(day|week)/i);let days=est?(+est[1])*(/week/i.test(est[2])?5:1):null;
+ if(days!==null&&days>5){G.push(`estimate ${days} working days > 5`);Q.push("Can this be split into tickets of under five working days?")}else s+=10;
+ if(/assumption|depends on|dependenc/i.test(t))s+=5;
+ const vague=[...new Set((t.match(VAGUE)||[]).map(x=>x.toLowerCase()))];if(vague.length){s-=5*vague.length;G.push("vague: "+vague.join(", "))}
+ s=Math.max(0,Math.min(100,s));const ready=s>=80&&acSec&&!(days>5);
+ return{s,ready,G,Q};
+}
+const sel=document.getElementById("ex"),src=document.getElementById("src"),out=document.getElementById("out"),sum=document.getElementById("sum");
+EX.forEach((e,i)=>{const o=document.createElement("option");o.value=i;o.textContent=e.name;sel.appendChild(o)});
+function load(){src.value=EX[sel.value].text;run()}
+function run(){const r=lint(src.value);out.textContent=`${r.ready?"READY":"NOT READY"} · score ${r.s}/100\n\n`+(r.G.length?"Gaps:\n"+r.G.map(g=>"- "+g).join("\n")+"\n\nQuestions to send back:\n"+r.Q.map((q,i)=>`${i+1}. ${q}`).join("\n"):"No gaps against the guide's checklist.")}
+function all(){let ok=0;const lines=EX.map(e=>{const r=lint(e.text);const hit=r.ready===e.ready;ok+=hit;return`${hit?"✓":"✗"} ${e.name}: ${r.ready?"ready":"not ready"} (${r.s}) · label ${e.ready?"ready":"not ready"}`});sum.textContent=lines.join("\n")+`\n\n${ok} of ${EX.length} verdicts match the labels`}
+sel.onchange=load;document.getElementById("run").onclick=run;document.getElementById("all").onclick=all;load();
+</script>
+</body>
+</html>
