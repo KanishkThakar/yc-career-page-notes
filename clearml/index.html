@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Apply for Customer Solution Engineer, and the email says Senior DevOps · a job sample by Kanishk Thakar</title>
+<meta name="description" content="On clear.ml/careers, 2 of 14 Apply buttons put another role in the email subject and 7 more say “Applyting”. A tested checker and fix, plus an in-browser clearml.conf checker for the QA Engineer role.">
+<meta property="og:title" content="Apply for Customer Solution Engineer at ClearML. The email says Senior DevOps.">
+<meta property="og:description" content="An independent job sample by Kanishk Thakar: 8 of 14 Apply subjects wrong, a fix (tests pass 9, fail 0), and a clearml.conf checker.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kanishkthakar.github.io/yc-career-page-notes/clearml/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06090D;--surface:#0E151B;--surface2:#121c24;--line:#1E2A33;--text:#d9e2e8;--muted:#9aa8b3;--white:#fff;--lime:#AFE61E;--teal:#14AA8C;--sky:#50BEFF;--blue:#0096FF;--red:#ff8a7a;--amber:#ffc65c;--r:12px}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--text);font:16px/1.6 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+code,pre,.mono{font-family:"Geist Mono",ui-monospace,Menlo,monospace}p code{word-break:break-word}
+a{color:var(--sky)}
+.notice{background:var(--lime);color:#06090D;font-size:13px;padding:8px 0}
+header{padding:54px 0 38px;background:linear-gradient(180deg,#0b1218,#06090D)}
+.by{color:var(--muted);font-size:14px;margin:0 0 20px}
+blockquote{margin:0 0 24px;padding:14px 18px;border-left:3px solid var(--lime);background:var(--surface);border-radius:0 var(--r) var(--r) 0;color:var(--muted);font-size:15px}
+blockquote cite{display:block;font-style:normal;font-size:12px;margin-top:6px}
+h1,h2{color:var(--white);font-weight:600;letter-spacing:-.02em}
+h1{font-size:clamp(30px,5.2vw,50px);line-height:1.08;margin:0 0 18px}
+h2{font-size:clamp(24px,3.6vw,36px);line-height:1.15;margin:0 0 14px}h3{font-size:17px;margin:0 0 6px;color:var(--white)}
+p{margin:0 0 14px}.lead{font-size:18px;max-width:820px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;font-weight:500;text-decoration:none;font-size:15px;border:1px solid var(--line);color:var(--white);background:var(--surface);cursor:pointer;font-family:inherit}
+.btn.pri{background:var(--lime);color:#06090D;border-color:var(--lime)}
+section{padding:50px 0;border-top:1px solid var(--line)}
+.eyebrow{font-family:"Geist Mono",monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--lime);margin:0 0 10px}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.ev{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.ev .t{font-size:12px;color:var(--muted);font-family:"Geist Mono",monospace}.ev .n{font-family:"Geist Mono",monospace;font-size:20px;font-weight:600;color:var(--red);word-break:break-word}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0;background:var(--surface)}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.tbl th{color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase}
+.bad{color:var(--red);font-weight:600}.good{color:var(--lime);font-weight:600}.warn{color:var(--amber);font-weight:600}
+pre{background:#0a1015;border:1px solid var(--line);color:#d9e2e8;border-radius:var(--r);padding:14px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:12px 0}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:14px}summary{cursor:pointer;font-weight:600;color:var(--white)}
+details ul{margin:10px 0 0;padding-left:20px;font-size:14px}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+textarea{width:100%;min-height:270px;font:12px/1.45 "Geist Mono",Menlo,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--white);background:#0a1015}
+.f{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--surface2)}
+.f.ok{border-left-color:var(--lime)}.f.warn{border-left-color:var(--amber)}
+.f .h{font-weight:600;color:var(--white)}.f .e{font-family:"Geist Mono",monospace;font-size:12px;color:var(--muted);word-break:break-word}
+.cta{background:var(--surface);border:1px solid var(--lime);border-radius:14px;padding:26px}.cta h2{color:var(--white)}
+footer{padding:28px 0 46px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media (max-width:520px){header{padding:34px 0 22px}section{padding:36px 0}.tbl{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="notice"><div class="wrap"><b>Independent work sample · not affiliated with ClearML.</b> ClearML did not commission or review it.</div></div>
+
+<header><div class="wrap">
+<p class="by">Kanishk Thakar · 16 Dec 2026 · for QA Engineer</p>
+<blockquote>“Our QA team handles both manual and automated testing of the ClearML solution, including web user-interface as well as Python client”<cite>the QA Engineer post on clear.ml/careers, read 16 Dec 2026</cite></blockquote>
+<h1>Apply for Customer Solution Engineer, and the email says Senior DevOps.</h1>
+<p class="lead">Every role on clear.ml/careers has an Apply button that opens an email to jobs@clear.ml with the role in the subject. I checked all 14. Two put a different role in the subject: Customer Success Manager sends “Solutions Engineer” and Customer Solution Engineer sends “Senior DevOps Engineer”. Seven of the 14 say “Applyting for”, and one says “Applying forAccount Executive”. Anyone sorting jobs@ by subject gets candidates in the wrong pile. I wrote a checker and a fix that builds every subject from the card's own title (tests pass 9, fail 0). For the QA role I built a clearml.conf checker from your docs that catches the api/web server mix-up your own config file warns about.</p>
+<div class="btns"><a class="btn pri" href="#demo">Try the clearml.conf checker</a><a class="btn" href="#found">See the 14 subjects</a></div>
+</div></header>
+
+<section id="evidence"><div class="wrap">
+<p class="eyebrow">Live evidence · clear.ml/careers, checked twice on 16 Dec 2026 (UTC)</p>
+<h2>What lands in jobs@clear.ml.</h2>
+<div class="strip">
+<div class="ev"><div class="t">Apply buttons checked</div><div class="n" style="color:var(--white)">14 of 14</div></div>
+<div class="ev"><div class="t">subject names another role</div><div class="n">2</div></div>
+<div class="ev"><div class="t">subject says “Applyting”</div><div class="n">7</div></div>
+<div class="ev"><div class="t">subjects exactly right</div><div class="n" style="color:var(--lime)">6 of 14</div></div>
+</div>
+</div></section>
+
+<section id="found"><div class="wrap">
+<p class="eyebrow">What I found</p>
+<h2>Fourteen buttons. Eight subjects wrong. Two point at another job.</h2>
+<p>The subjects look copied from the card above and not edited. The Customer Success Manager card under “Engineering” reuses the Solutions Engineer subject, and the Customer Solution Engineer card reuses Senior DevOps Engineer. Both are easy to miss, because the button looks right and only the email is wrong. A Customer Solution Engineer applicant could be screened against the Senior DevOps bar (“At least 5 years of experience with a leading cloud provider”), or filed under a role that may close first.</p>
+<div class="scroll"><table class="tbl">
+<tr><th>Checked</th><th>Card on the page</th><th>Subject today</th><th>Subject after the fix</th></tr>
+<tr><td class="mono">16 Dec</td><td>Customer Solution Engineer</td><td class="bad">Applyting for Senior DevOps Engineer</td><td class="good">Applying for Customer Solution Engineer</td></tr>
+<tr><td class="mono">16 Dec</td><td>Customer Success Manager (Engineering tab)</td><td class="bad">Applyting for Solutions Engineer</td><td class="good">Applying for Customer Success Manager</td></tr>
+<tr><td class="mono">16 Dec</td><td>QA Engineer</td><td class="warn">Applyting for QA Engineer</td><td class="good">Applying for QA Engineer</td></tr>
+<tr><td class="mono">16 Dec</td><td>Solutions Engineer · Senior Python Engineer (IC) · Solutions Architect · Senior DevOps Engineer</td><td class="warn">Applyting for … (4 more)</td><td class="good">Applying for …</td></tr>
+<tr><td class="mono">16 Dec</td><td>Account Executive</td><td class="warn">Applying forAccount Executive</td><td class="good">Applying for Account Executive</td></tr>
+<tr><td class="mono">16 Dec</td><td>6 other cards</td><td class="good">correct</td><td class="good">unchanged</td></tr>
+</table></div>
+<details><summary>Full audit (4 key pages, 87 links, headers)</summary>
+<ul>
+<li>Pages: /, /careers, /pricing, /docs/latest/docs/: 4 of 4 return 200, one h1 each, 0 of 76 images without alt.</li>
+<li>The 3 marketing pages have no rel=canonical and no og:title. The docs page has both.</li>
+<li>/careers has 14 role cards and no JobPosting structured data, so none of the roles can appear in Google's job search.</li>
+<li>The Customer Success Manager role appears twice: once under Engineering (“Required Qualifications: 3+ years in Customer Success…”) and once under Marketing &amp; Sales (“Global | Remote”), with different text.</li>
+<li>Links: 87 unique on those pages. 82 return 200. The 5 others are scripted-request blocks or non-page hosts: LinkedIn 429, joinslack.clear.ml 403, Stack Overflow 403, plus the Algolia and Google Tag Manager hostnames referenced by the docs (404 at their roots, which is normal).</li>
+<li>Headers: HSTS max-age=31536000 and X-Frame-Options SAMEORIGIN on all 4. I didn't see a Content-Security-Policy header.</li>
+<li>Docs vs default config: the configuration reference says “You must use a secure protocol … Use https, not http”, while the shipped default clearml.conf uses http://localhost:8080/8008/8081. That's fine for a local server, but the checker below treats http as a warning on localhost and an error elsewhere so the two don't clash.</li>
+</ul></details>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<p class="eyebrow">The fix</p>
+<h2>Build every subject from the card's own title.</h2>
+<p>Instead of typing a subject into each button, generate the mailto from the role title the card already shows. A copied card can then never carry another role's subject, and a typo in “Applying” can only happen once. In WordPress this is one line in the template that renders a role; the script below does the same thing for the static page and is what I tested.</p>
+<p>It keeps the address (jobs@clear.ml), the button text and the layout. Only the subject changes.</p>
+<pre>// careers template: one source for the subject
+function applyHref(title) {
+  return "mailto:jobs@clear.ml?subject=" + encodeURIComponent("Applying for " + title.trim());
+}
+// e.g. applyHref("Customer Solution Engineer")
+//  -&gt; mailto:jobs@clear.ml?subject=Applying%20for%20Customer%20Solution%20Engineer</pre>
+<pre># check_apply_subjects.py (excerpt): pairs each Apply mailto with the card title above it
+def problems(pairs):
+    found = []
+    for title, subject in pairs:
+        if subject == f"Applying for {title}": continue
+        kind = "typo" if re.sub(r"\W", "", title.lower()) in re.sub(r"\W", "", subject.lower()) else "wrong role"
+        found.append((title, subject, kind))
+    return found</pre>
+<pre>$ python3 test_check_apply_subjects.py
+pass finds all 14 Apply buttons
+pass every button has a role title
+pass live page: 8 problems
+pass live page: 2 wrong-role subjects
+pass Customer Solution Engineer is sent as Senior DevOps
+pass QA Engineer subject misspelled
+pass fixed page: 0 problems
+pass fixed page: still 14 buttons
+pass fixed page: same address jobs@clear.ml
+
+pass 9, fail 0</pre>
+<p>After deploy, one line proves it:</p>
+<pre>curl -s https://clear.ml/careers | python3 check_apply_subjects.py   # today: "apply buttons: 14, problems: 8"; after: "problems: 0"</pre>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="eyebrow">For the job itself</p>
+<h2>Check a clearml.conf before the SDK does.</h2>
+<p>The QA Engineer post asks for SDK testing of the clearml Python packages and an understanding of client-server architecture and Docker. The most common client-server failure I'd expect in SDK test runs is a wrong <span class="mono">api</span> section, and your own default file warns about it: “Notice: 'api_server' is the api server (default port 8008), not the web server.” Paste an <span class="mono">api { }</span> block. The checker reads the three server URLs, the credentials and verify_certificate, applies the rules from your configuration docs, and prints the matching CLEARML_* environment variables for CI. Secrets are masked and nothing leaves the page.</p>
+<div class="demo">
+<div class="btns" style="margin-top:0;margin-bottom:12px"><button class="btn" data-p="ok">Default self-hosted</button><button class="btn" data-p="swap">Swapped ports</button><button class="btn" data-p="http">Public host over http</button><button class="btn" data-p="hosted">app.clear.ml</button></div>
+<div class="cols">
+<div><textarea id="conf" spellcheck="false" aria-label="clearml.conf api section"></textarea>
+<div class="btns"><button class="btn pri" id="run">Check config</button></div></div>
+<div id="out" aria-live="polite"></div>
+</div>
+<p class="mono" id="selftest" style="font-size:12px;color:var(--muted);margin-top:12px"></p>
+</div>
+<details><summary>How it works</summary>
+<p style="margin-top:10px">A small parser pulls <span class="mono">api_server</span>, <span class="mono">web_server</span>, <span class="mono">files_server</span>, the access and secret keys and <span class="mono">verify_certificate</span> out of HOCON-style text (quotes, <span class="mono">:</span> or <span class="mono">=</span>, inline <span class="mono">credentials {…}</span>). Then it applies rules taken from the docs and the shipped default file: API on 8008, web on 8080, files on 8081 for a local server; api./app./files. hosts for a domain setup; https everywhere except localhost; one base domain for all three; both keys present and not the sample key; verify_certificate left on. Each failure names the line to change. The same rules could run as a pytest fixture before an SDK test suite, so a broken config fails in one second instead of after a timeout.</p>
+</details>
+</div></section>
+
+<section id="fit"><div class="wrap">
+<p class="eyebrow">QA Engineer · remote</p>
+<h2>Why I'd be good at this.</h2>
+<p>I'm Kanishk, an engineer from Mumbai. I test what I build against real inputs, and I write the checker before I trust the result.</p>
+<div class="grid2">
+<div class="card"><h3>Design and run testing for new features</h3><p>My exam-timetable generator (OR-Tools CP-SAT) ships with an independent validator that re-checks every schedule the solver returns. This page's checker found 8 problems in 14 buttons the same way.</p></div>
+<div class="card"><h3>Experience with Python</h3><p>Python is my main language: FastAPI services at Taiuo Tech for US clients, PaddleOCR + OpenCV pipelines in NyayaLens, and PyTorch for my models.</p></div>
+<div class="card"><h3>Web UI testing and automation</h3><p>I've driven real browsers with Playwright in my Human Graph voice-agent project, and I build the Next.js front ends I test.</p></div>
+<div class="card"><h3>Client-server architecture and Docker</h3><p>My speech-to-speech assistant streams 24 kHz PCM between client and server over WebSockets, with interruption handling. I package services with Docker.</p></div>
+<div class="card"><h3>Remote from Mumbai</h3><p>Remote from Mumbai: can overlap with US/EU hours and can start immediately.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="cta">
+<h2>Want the Apply subjects fixed this week?</h2>
+<p>I can ship the template change, add the subject check to CI, and turn the config rules into a pytest fixture for the SDK suite.</p>
+<p><a href="mailto:kanishkthakar@gmail.com">kanishkthakar@gmail.com</a> · <a href="https://github.com/KanishkThakar">github.com/KanishkThakar</a> · <a href="#fix">the code on this page</a></p>
+</div>
+</div></section>
+
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with ClearML. Independent work sample prepared by Kanishk Thakar. ClearML did not commission or review it.</div></footer>
+
+<script>
+(function(){
+var P={
+ok:'api {\n    web_server: "http://localhost:8080"\n    api_server: "http://localhost:8008"\n    files_server: "http://localhost:8081"\n    credentials {"access_key": "MY_ACCESS_KEY_123", "secret_key": "my-secret-value-456"}\n    verify_certificate: True\n}',
+swap:'api {\n    web_server: "http://localhost:8008"\n    api_server: "http://localhost:8080"\n    files_server: "http://localhost:8081"\n    credentials {"access_key": "MY_ACCESS_KEY_123", "secret_key": "my-secret-value-456"}\n    verify_certificate: True\n}',
+http:'api {\n    web_server: "http://app.ml.example.com"\n    api_server: "http://api.ml.example.com"\n    files_server: "https://files.storage.example.net"\n    credentials {"access_key": "MY_ACCESS_KEY_123"}\n    verify_certificate: False\n}',
+hosted:'api {\n    web_server: https://app.clear.ml\n    api_server: https://api.clear.ml\n    files_server: https://files.clear.ml\n    credentials {\n        "access_key" = "MY_ACCESS_KEY_123"\n        "secret_key" = "my-secret-value-456"\n    }\n}'};
+var SAMPLE_KEY="EGRTCO8JMSIGI6S39GTP43NFWXDQOW";
+function val(t,k){var m=t.match(new RegExp('"?'+k+'"?\\s*[:=]\\s*"?([^"\\s,}]+)"?'));return m?m[1]:null;}
+function parse(t){var vc=val(t,"verify_certificate");
+  return {api:val(t,"api_server"),web:val(t,"web_server"),files:val(t,"files_server"),ak:val(t,"access_key"),sk:val(t,"secret_key"),verify:vc===null?null:!/^(false|0|no)$/i.test(vc)};}
+function U(u){try{return new URL(u);}catch(e){return null;}}
+function local(h){return /^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)$/.test(h);}
+function base(h){var p=h.split(".");return p.length>2?p.slice(-2).join("."):h;}
+function port(u){return u.port||(u.protocol==="https:"?"443":"80");}
+function check(c){
+  var R=[],add=function(l,h,e){R.push({l:l,h:h,e:e});};
+  var names={api:"api_server",web:"web_server",files:"files_server"},want={api:"8008",web:"8080",files:"8081"},pre={api:"api.",web:"app.",files:"files."};
+  var u={},lh=[];
+  ["api","web","files"].forEach(function(k){
+    if(!c[k]){add("bad",names[k]+" is missing","Every SDK call needs it.");return;}
+    u[k]=U(c[k]); if(!u[k]){add("bad",names[k]+" is not a URL",c[k]);return;}
+    var h=u[k].hostname;
+    if(u[k].protocol!=="https:"){ if(local(h))lh.push(names[k]);
+      else add("bad",names[k]+" uses http on a public host",c[k]+' → the docs say "Use https, not http."');}
+    if(local(h)&&u[k].port&&u[k].port!==want[k]){
+      var other=Object.keys(want).filter(function(x){return want[x]===u[k].port;})[0];
+      add("bad",names[k]+" is on port "+u[k].port+(other?" (the "+names[other].replace("_server","")+" server's port)":""),"Expected :"+want[k]+" for a default self-hosted server.");}
+    if(!local(h)&&/^(api|app|files)\./.test(h)&&h.indexOf(pre[k])!==0)add("bad",names[k]+" points at "+h,"Expected a host starting with "+pre[k]);
+  });
+  if(lh.length)add("warn",lh.join(", ")+" use http on localhost","Fine for a local server; the docs require https anywhere else.");
+  var hs=["api","web","files"].filter(function(k){return u[k];}).map(function(k){return u[k].hostname;});
+  if(hs.length===3&&!hs.every(local)){var b=hs.map(base);if(!(b[0]===b[1]&&b[1]===b[2]))add("warn","The three servers use different base domains",b.join(" · ")+": check this is intended (e.g. files on S3/GCS is set elsewhere).");}
+  if(u.api&&u.web&&u.api.origin===u.web.origin)add("bad","api_server and web_server are the same URL",u.api.origin);
+  if(!c.ak)add("bad","access_key is missing","Create credentials in the web app (Settings → Workspace) or set CLEARML_API_ACCESS_KEY.");
+  if(!c.sk)add("bad","secret_key is missing","Set it in credentials {…} or CLEARML_API_SECRET_KEY.");
+  if(c.ak===SAMPLE_KEY)add("bad","access_key is the sample key from the default file","Replace it with your own credentials.");
+  if(c.verify===false)add("warn","verify_certificate is False","The default file says: set to False only if you have a very good reason.");
+  if(!R.some(function(r){return r.l!=="ok"&&r.l!=="warn";})&&!R.length)add("ok","All checks pass","3 servers, credentials present, certificate verification on.");
+  return R;
+}
+function mask(s){return s?s.slice(0,3)+"…"+"*".repeat(Math.max(0,Math.min(6,s.length-3))):"";}
+function env(c){return ["CLEARML_API_HOST="+(c.api||""),"CLEARML_WEB_HOST="+(c.web||""),"CLEARML_FILES_HOST="+(c.files||""),"CLEARML_API_ACCESS_KEY="+mask(c.ak),"CLEARML_API_SECRET_KEY="+mask(c.sk)].concat(c.verify===false?["CLEARML_API_HOST_VERIFY_CERT=false"]:[]).join("\n");}
+function esc(s){return String(s).replace(/[&<>"]/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch];});}
+var ta=document.getElementById("conf"),out=document.getElementById("out");
+function run(){var c=parse(ta.value),R=check(c),bad=R.filter(function(r){return r.l==="bad";}).length,w=R.filter(function(r){return r.l==="warn";}).length;
+  out.innerHTML='<p><b class="'+(bad?"bad":"good")+'">'+bad+' errors</b> · <b class="'+(w?"warn":"good")+'">'+w+' warnings</b></p>'+
+  R.map(function(r){return '<div class="f '+(r.l==="bad"?"":r.l)+'"><div class="h">'+esc(r.h)+'</div><div class="e">'+esc(r.e)+'</div></div>';}).join("")+
+  '<p style="margin-top:12px;font-size:13px;color:var(--muted)">Same settings as environment variables (secrets masked):</p><pre>'+esc(env(c))+'</pre>';}
+document.getElementById("run").onclick=run;
+var bs=document.querySelectorAll("button[data-p]");for(var i=0;i<bs.length;i++){bs[i].onclick=(function(b){return function(){ta.value=P[b.getAttribute("data-p")];run();};})(bs[i]);}
+ta.value=P.swap;run();
+// self-tests
+var T=[],ok=function(n,x){T.push((x?"pass ":"FAIL ")+n);},n=function(p,l){return check(parse(P[p])).filter(function(r){return r.l===l;}).length;};
+ok("default self-hosted: 0 errors",n("ok","bad")===0);
+ok("swapped ports: 2 errors",n("swap","bad")===2);
+ok("public http: http errors + missing secret",n("http","bad")===3);
+ok("public http: verify off + mixed domains warned",n("http","warn")===2);
+ok("hosted app.clear.ml: all pass",check(parse(P.hosted)).length===1&&check(parse(P.hosted))[0].l==="ok");
+ok("parser reads = and unquoted values",parse(P.hosted).api==="https://api.clear.ml"&&parse(P.hosted).sk==="my-secret-value-456");
+ok("secrets masked in env output",env(parse(P.ok)).indexOf("my-secret-value-456")<0);
+ok("sample key from default file flagged",check(parse('api_server: "http://localhost:8008"\nweb_server: "http://localhost:8080"\nfiles_server: "http://localhost:8081"\ncredentials {"access_key": "'+SAMPLE_KEY+'", "secret_key": "x"}')).some(function(r){return /sample key/.test(r.h);}));
+var pass=T.filter(function(x){return x.indexOf("pass")===0;}).length;
+document.getElementById("selftest").textContent="self-tests: pass "+pass+", fail "+(T.length-pass);
+window.__selftest={pass:pass,fail:T.length-pass,T:T};
+})();
+</script>
+</body>
+</html>
